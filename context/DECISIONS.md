@@ -1434,3 +1434,7 @@ Preserve the published public-intelligence bytes and generation time when only t
 ### D-S418.7 — Readable IGNIS instrument badge
 
 Keep the orange Current IGNIS label on its dark instrument background in the light theme. The inherited white badge overlay produced 1.33:1 small-text contrast. Verify the scoped correction in rendered desktop and mobile views without changing other themes or shared badges.
+
+## D-S418 — Retain validated release tooling (2026-11-30)
+
+Keep Wrangler 4.163.0 and the validated lockfile for this release. Main's later Wrangler 4.166.0 update remains in Git ancestry, but its changed dependency set has an unresolved package-trust BLOCK and REVIEW results. Defer that tooling adoption to a separate trust review; integrate the current observational data without changing release tooling or browser/runtime authority.
