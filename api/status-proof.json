@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-status-proof.mjs",
-  "generatedAt": "2026-11-30T06:30:51.475Z",
+  "generatedAt": "2026-11-30T06:48:10.722Z",
   "publicSafe": true,
   "note": "Unified, self-grading proof manifest. Each proof carries its own source generatedAt + staleness. One fetch verifies the studio's live posture.",
   "summary": {
@@ -12,7 +12,7 @@
     "trustScore": 61,
     "worstStale": {
       "key": "identity-migration-receipt",
-      "ageSeconds": 8312737,
+      "ageSeconds": 8313776,
       "generatedAt": "2026-08-26T01:25:14.581Z"
     },
     "seedRisk": [
@@ -30,9 +30,9 @@
       },
       {
         "key": "supabase-control-plane",
-        "ageHours": 405,
+        "ageHours": 406,
         "staleAfterH": 168,
-        "pctOfWindow": 241
+        "pctOfWindow": 242
       }
     ]
   },
@@ -41,7 +41,7 @@
       "present": true,
       "source": "/api/uptime.json",
       "generatedAt": "2026-11-30T06:30:48.041Z",
-      "freshnessSeconds": 3,
+      "freshnessSeconds": 1043,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -202,7 +202,7 @@
       "present": true,
       "source": "/api/worker-route-provenance.json",
       "generatedAt": "2026-11-18T08:35:23.346Z",
-      "freshnessSeconds": 1029328,
+      "freshnessSeconds": 1030367,
       "staleAfterH": 6,
       "stale": true,
       "data": {
@@ -337,7 +337,7 @@
       "present": true,
       "source": "/api/deploy-currency.json",
       "generatedAt": "2026-11-30T06:30:48.602Z",
-      "freshnessSeconds": 3,
+      "freshnessSeconds": 1042,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -535,8 +535,8 @@
     "field-win": {
       "present": true,
       "source": "/api/field-win.json",
-      "generatedAt": "2026-11-30T04:35:37.284Z",
-      "freshnessSeconds": 6914,
+      "generatedAt": "2026-11-30T06:47:56.028Z",
+      "freshnessSeconds": 15,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -551,12 +551,12 @@
           "boundary": "2026-06-05",
           "label": "S173 critical path + S175 origin migration to CF Pages",
           "verdict": "improved",
-          "lcpDeltaPct": -69.5,
+          "lcpDeltaPct": -70.2,
           "confidence": "high",
           "preSamples": 38,
-          "postSamples": 154,
+          "postSamples": 153,
           "preLcpP75": 9489,
-          "postLcpP75": 2896
+          "postLcpP75": 2830
         },
         "confirmed": [
           {
@@ -564,46 +564,46 @@
             "boundary": "2026-06-05",
             "label": "S173 critical path + S175 origin migration to CF Pages",
             "verdict": "improved",
-            "lcpDeltaPct": -69.5,
+            "lcpDeltaPct": -70.2,
             "confidence": "high",
             "preSamples": 38,
-            "postSamples": 154,
+            "postSamples": 153,
             "preLcpP75": 9489,
-            "postLcpP75": 2896
+            "postLcpP75": 2830
           },
           {
             "route": "/games/",
             "boundary": "2026-06-05",
             "label": "S173 critical path + S175 origin migration to CF Pages",
             "verdict": "improved",
-            "lcpDeltaPct": -19.1,
+            "lcpDeltaPct": -49.1,
             "confidence": "low",
             "preSamples": 8,
-            "postSamples": 47,
+            "postSamples": 44,
             "preLcpP75": 2000,
-            "postLcpP75": 1617
+            "postLcpP75": 1018
           },
           {
             "route": "/games/gridiron-gm/",
             "boundary": "2026-06-05",
             "label": "S173 critical path + S175 origin migration to CF Pages",
-            "verdict": "regressed",
-            "lcpDeltaPct": 45.9,
+            "verdict": "neutral",
+            "lcpDeltaPct": 5.6,
             "confidence": "low",
             "preSamples": 5,
-            "postSamples": 120,
+            "postSamples": 113,
             "preLcpP75": 1294,
-            "postLcpP75": 1888
+            "postLcpP75": 1366
           }
         ],
-        "generatedAt": "2026-11-30T04:35:37.284Z"
+        "generatedAt": "2026-11-30T06:47:56.028Z"
       }
     },
     "ai-discovery-health": {
       "present": true,
       "source": "/api/ai-discovery-health.json",
       "generatedAt": "2026-11-30T04:35:50.901Z",
-      "freshnessSeconds": 6901,
+      "freshnessSeconds": 7940,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -637,7 +637,7 @@
       "present": true,
       "source": "/api/ci-status.json",
       "generatedAt": "2026-11-23T04:06:41.894Z",
-      "freshnessSeconds": 613450,
+      "freshnessSeconds": 614489,
       "staleAfterH": 96,
       "stale": true,
       "data": {
@@ -918,7 +918,7 @@
       "present": true,
       "source": "/api/newsroom-run.json",
       "generatedAt": "2026-11-23T04:06:41.894Z",
-      "freshnessSeconds": 613450,
+      "freshnessSeconds": 614489,
       "staleAfterH": 48,
       "stale": true,
       "data": {
@@ -969,7 +969,7 @@
       "present": true,
       "source": "/api/promotion-receipt.json",
       "generatedAt": "2026-11-03T02:31:55.485Z",
-      "freshnessSeconds": 2347136,
+      "freshnessSeconds": 2348175,
       "staleAfterH": 336,
       "stale": true,
       "data": {
@@ -1088,7 +1088,7 @@
       "present": true,
       "source": "/api/site-health.json",
       "generatedAt": "2026-11-20T05:34:50.969Z",
-      "freshnessSeconds": 867361,
+      "freshnessSeconds": 868400,
       "staleAfterH": 48,
       "stale": true,
       "data": {
@@ -1116,7 +1116,7 @@
       "present": true,
       "source": "/api/staging-health.json",
       "generatedAt": "2026-11-30T06:30:48.527Z",
-      "freshnessSeconds": 3,
+      "freshnessSeconds": 1042,
       "staleAfterH": 168,
       "stale": false,
       "data": {
@@ -1317,7 +1317,7 @@
       "present": true,
       "source": "/api/identity-migration-receipt.json",
       "generatedAt": "2026-08-26T01:25:14.581Z",
-      "freshnessSeconds": 8312737,
+      "freshnessSeconds": 8313776,
       "staleAfterH": 336,
       "stale": true,
       "data": {
@@ -1489,7 +1489,7 @@
       "present": true,
       "source": "/api/supabase-control-plane.json",
       "generatedAt": "2026-11-13T09:03:11.261Z",
-      "freshnessSeconds": 1459660,
+      "freshnessSeconds": 1460699,
       "staleAfterH": 168,
       "stale": true,
       "data": {
@@ -1561,13 +1561,13 @@
     "geo-vitals": {
       "present": true,
       "source": "/api/geo-vitals.json",
-      "generatedAt": "2026-11-30T06:30:51.177Z",
-      "freshnessSeconds": 0,
+      "generatedAt": "2026-11-30T06:47:56.200Z",
+      "freshnessSeconds": 15,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-11-30T06:30:51.177Z",
+        "generatedAt": "2026-11-30T06:47:56.200Z",
         "generatedBy": "scripts/build-geo-vitals.mjs",
         "publicSafe": true,
         "note": "Per-country field vitals from real visits. Countries under 3 samples are bucketed as \"other\" (privacy). Rows under 20 samples are confidence:\"low\" — render those as \"insufficient samples\", not as a measurement. dataWindow reports when the underlying visits actually happened; readers must surface staleness rather than trusting generatedAt.",
@@ -1575,36 +1575,65 @@
         "confidenceSamples": 20,
         "dataWindow": {
           "firstDay": "2026-05-25",
-          "lastDay": "2026-07-02",
-          "days": 38
+          "lastDay": "2026-11-30",
+          "days": 69
         },
         "countries": [
           {
             "country": "US",
-            "samples": 464,
-            "lcpP75": 992,
-            "ttfbP75": 157,
+            "samples": 796,
+            "lcpP75": 1244,
+            "ttfbP75": 194,
             "confidence": "high",
             "colos": [
               "ATL",
+              "BGR",
               "BOS",
+              "CDG",
+              "CLT",
               "CMH",
               "DEN",
               "DFW",
+              "DUB",
               "EWR",
+              "GRU",
+              "HNL",
               "IAD",
               "LAX",
               "MCI",
+              "MIA",
+              "MSP",
               "ORD",
+              "PDX",
+              "PHX",
+              "PIT",
+              "SAN",
               "SEA",
-              "SJC"
+              "SJC",
+              "SMF",
+              "STL",
+              "TLH",
+              "YYZ"
+            ]
+          },
+          {
+            "country": "CA",
+            "samples": 20,
+            "lcpP75": 1676,
+            "ttfbP75": 520,
+            "confidence": "high",
+            "colos": [
+              "BOS",
+              "YUL",
+              "YVR",
+              "YYZ"
             ]
           },
           {
             "country": "GB",
-            "samples": 8,
-            "lcpP75": 1388,
-            "ttfbP75": 437,
+            "samples": 19,
+            "lcpP75": 968,
+            "ttfbP75": 323,
             "confidence": "low",
             "colos": [
               "LHR",
@@ -1612,26 +1641,39 @@
             ]
           },
           {
+            "country": "TR",
+            "samples": 18,
+            "lcpP75": 1228,
+            "ttfbP75": 307,
+            "confidence": "low",
+            "colos": [
+              "AMS",
+              "FRA"
+            ]
+          },
+          {
             "country": "IN",
-            "samples": 7,
+            "samples": 8,
             "lcpP75": 1340,
             "ttfbP75": 906,
             "confidence": "low",
             "colos": [
               "BOM",
               "BOS",
+              "CDG",
               "SIN"
             ]
           },
           {
-            "country": "CA",
+            "country": "BR",
             "samples": 6,
-            "lcpP75": 9960,
-            "ttfbP75": 1286,
+            "lcpP75": 3848,
+            "ttfbP75": 668,
             "confidence": "low",
             "colos": [
-              "YVR",
-              "YYZ"
+              "CWB",
+              "GIG",
+              "GRU"
             ]
           },
           {
@@ -1646,6 +1688,49 @@
             ]
           },
           {
+            "country": "AU",
+            "samples": 5,
+            "lcpP75": 2956,
+            "ttfbP75": 896,
+            "confidence": "low",
+            "colos": [
+              "PER",
+              "SIN",
+              "SYD"
+            ]
+          },
+          {
+            "country": "EG",
+            "samples": 5,
+            "lcpP75": 988,
+            "ttfbP75": 197,
+            "confidence": "low",
+            "colos": [
+              "MRS"
+            ]
+          },
+          {
+            "country": "NL",
+            "samples": 5,
+            "lcpP75": 2204,
+            "ttfbP75": 1037,
+            "confidence": "low",
+            "colos": [
+              "AMS"
+            ]
+          },
+          {
+            "country": "SE",
+            "samples": 5,
+            "lcpP75": 142,
+            "ttfbP75": 0,
+            "confidence": "low",
+            "colos": [
+              "ARN",
+              "GOT"
+            ]
+          },
+          {
             "country": "BY",
             "samples": 4,
             "lcpP75": 18604,
@@ -1656,56 +1741,79 @@
             ]
           },
           {
-            "country": "EG",
+            "country": "ES",
             "samples": 4,
-            "lcpP75": 2184,
-            "ttfbP75": 710,
+            "lcpP75": 1280,
+            "ttfbP75": 417,
             "confidence": "low",
             "colos": [
-              "MRS"
+              "MAD"
             ]
           },
           {
-            "country": "NL",
-            "samples": 3,
-            "lcpP75": 2992,
-            "ttfbP75": 1037,
+            "country": "NP",
+            "samples": 4,
+            "lcpP75": 1764,
+            "ttfbP75": 617,
             "confidence": "low",
             "colos": [
-              "AMS"
+              "BOM",
+              "KTM"
             ]
           },
           {
-            "country": "TR",
+            "country": "DE",
             "samples": 3,
-            "lcpP75": 764,
-            "ttfbP75": 307,
+            "lcpP75": 428,
+            "ttfbP75": 529,
             "confidence": "low",
             "colos": [
               "FRA"
             ]
           },
           {
+            "country": "IT",
+            "samples": 3,
+            "lcpP75": 3412,
+            "ttfbP75": 2752,
+            "confidence": "low",
+            "colos": [
+              "FCO",
+              "MXP"
+            ]
+          },
+          {
+            "country": "PT",
+            "samples": 3,
+            "lcpP75": 1128,
+            "ttfbP75": 768,
+            "confidence": "low",
+            "colos": [
+              "LIS"
+            ]
+          },
+          {
             "country": "other",
-            "samples": 21,
-            "lcpP75": 1284,
-            "ttfbP75": 538,
+            "samples": 25,
+            "lcpP75": 1584,
+            "ttfbP75": 374,
             "confidence": "high",
             "colos": [
               "ARN",
-              "BOM",
               "BRU",
               "BUD",
+              "CDG",
               "DME",
-              "FCO",
+              "EZE",
               "FRA",
-              "GRU",
-              "LIS",
-              "MAD",
+              "GBE",
+              "MIA",
               "MNL",
               "MRS",
+              "MXP",
               "PRG",
               "SIN",
+              "VNO",
               "WAW"
             ]
           }
@@ -1716,7 +1824,7 @@
       "present": true,
       "source": "/api/funnel-summary.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7021851,
+      "freshnessSeconds": 7022891,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2113,7 +2221,7 @@
       "present": true,
       "source": "/api/attention-pressure.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7021851,
+      "freshnessSeconds": 7022891,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2144,7 +2252,7 @@
       "present": true,
       "source": "/api/canonical-destination-reachability.json",
       "generatedAt": "2026-11-30T04:35:43.405Z",
-      "freshnessSeconds": 6908,
+      "freshnessSeconds": 7947,
       "staleAfterH": 36,
       "stale": false,
       "data": {
@@ -2531,7 +2639,7 @@
       "present": true,
       "source": "/api/public-status.json",
       "generatedAt": "2026-11-30T00:00:00.000Z",
-      "freshnessSeconds": 23451,
+      "freshnessSeconds": 24491,
       "staleAfterH": 720,
       "stale": false,
       "data": {
@@ -2594,7 +2702,7 @@
       "present": true,
       "source": "/api/security-posture.json",
       "generatedAt": "2026-11-30T00:00:00.000Z",
-      "freshnessSeconds": 23451,
+      "freshnessSeconds": 24491,
       "staleAfterH": 720,
       "stale": false,
       "data": {
