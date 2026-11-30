@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T20:32:00.050Z",
+  "generatedAt": "2026-11-30T23:30:43.064Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -9,15 +9,15 @@
   "hasScheduledStale": false,
   "scheduledCoverage": {
     "total": 17,
-    "observed": 9,
-    "healthy": 8,
-    "unknown": 8,
+    "observed": 5,
+    "healthy": 4,
+    "unknown": 12,
     "stale": 0,
     "dead": 1
   },
-  "terminalState": "unknown",
+  "terminalState": "in_progress",
   "knownTerminalBlockers": [],
-  "summary": "CI gate status is unknown.",
+  "summary": "CI gates are still running.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-10-30T21:19:31.294Z",
     "currentBehindStreak": 0,
     "newestGradableAt": "2026-11-03T02:31:55.485Z",
-    "newestAgeHours": 666,
+    "newestAgeHours": 669,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -37,43 +37,43 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "unknown",
-      "rawStatus": "unknown",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
       "conclusion": null,
-      "updatedAt": null,
-      "url": null,
-      "headSha": null,
-      "event": null
+      "updatedAt": "2026-11-30T23:24:37Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/46536346262",
+      "headSha": "41d391853d45b048fe120cdd962a3ac4cb33ef40",
+      "event": "push"
     },
     {
       "name": "Accessibility Audit",
-      "status": "unknown",
-      "rawStatus": "unknown",
-      "conclusion": null,
-      "updatedAt": null,
-      "url": null,
-      "headSha": null,
-      "event": null
+      "status": "success",
+      "rawStatus": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-11-30T23:28:21Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/46536346244",
+      "headSha": "41d391853d45b048fe120cdd962a3ac4cb33ef40",
+      "event": "push"
     },
     {
       "name": "Lighthouse CI",
-      "status": "unknown",
-      "rawStatus": "unknown",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
       "conclusion": null,
-      "updatedAt": null,
-      "url": null,
-      "headSha": null,
-      "event": null
+      "updatedAt": "2026-11-30T23:24:37Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/46536346473",
+      "headSha": "41d391853d45b048fe120cdd962a3ac4cb33ef40",
+      "event": "push"
     },
     {
       "name": "Deploy Cloudflare Worker",
-      "status": "unknown",
-      "rawStatus": "unknown",
-      "conclusion": null,
-      "updatedAt": null,
-      "url": null,
-      "headSha": null,
-      "event": null
+      "status": "success",
+      "rawStatus": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-11-30T23:27:46Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/46536346352",
+      "headSha": "41d391853d45b048fe120cdd962a3ac4cb33ef40",
+      "event": "push"
     }
   ],
   "scheduledWorkflows": [
@@ -90,28 +90,24 @@
     },
     {
       "name": "CI Health Monitor",
-      "lastConclusion": "failure",
-      "lastUpdatedAt": "2026-11-30T09:18:47Z",
-      "recentConclusions": [
-        "failure"
-      ],
+      "lastConclusion": "unknown",
+      "lastUpdatedAt": null,
+      "recentConclusions": [],
       "dead": false,
-      "streak": 1,
-      "state": "healthy",
-      "ageHours": 11.22,
+      "streak": 0,
+      "state": "unknown",
+      "ageHours": null,
       "staleAfterHours": 48
     },
     {
       "name": "Cloudflare Analytics Pull",
-      "lastConclusion": "success",
-      "lastUpdatedAt": "2026-11-30T07:03:25Z",
-      "recentConclusions": [
-        "success"
-      ],
+      "lastConclusion": "unknown",
+      "lastUpdatedAt": null,
+      "recentConclusions": [],
       "dead": false,
       "streak": 0,
-      "state": "healthy",
-      "ageHours": 13.48,
+      "state": "unknown",
+      "ageHours": null,
       "staleAfterHours": 48
     },
     {
@@ -138,15 +134,13 @@
     },
     {
       "name": "Investor KPI Snapshot (daily)",
-      "lastConclusion": "success",
-      "lastUpdatedAt": "2026-11-30T07:18:12Z",
-      "recentConclusions": [
-        "success"
-      ],
+      "lastConclusion": "unknown",
+      "lastUpdatedAt": null,
+      "recentConclusions": [],
       "dead": false,
       "streak": 0,
-      "state": "healthy",
-      "ageHours": 13.23,
+      "state": "unknown",
+      "ageHours": null,
       "staleAfterHours": 48
     },
     {
@@ -185,15 +179,16 @@
     {
       "name": "The Desk — Scheduled Publish",
       "lastConclusion": "failure",
-      "lastUpdatedAt": "2026-11-30T18:22:08Z",
+      "lastUpdatedAt": "2026-11-30T22:20:13Z",
       "recentConclusions": [
+        "failure",
         "failure",
         "failure"
       ],
       "dead": true,
-      "streak": 2,
+      "streak": 3,
       "state": "dead",
-      "ageHours": 2.16,
+      "ageHours": 1.18,
       "staleAfterHours": 48
     },
     {
@@ -202,32 +197,29 @@
       "lastUpdatedAt": "2026-11-30T18:53:24Z",
       "recentConclusions": [
         "success",
-        "success",
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.64,
+      "ageHours": 4.62,
       "staleAfterHours": 48
     },
     {
       "name": "Public REST Contract Canary",
-      "lastConclusion": "success",
-      "lastUpdatedAt": "2026-11-30T08:34:13Z",
-      "recentConclusions": [
-        "success"
-      ],
+      "lastConclusion": "unknown",
+      "lastUpdatedAt": null,
+      "recentConclusions": [],
       "dead": false,
       "streak": 0,
-      "state": "healthy",
-      "ageHours": 11.96,
+      "state": "unknown",
+      "ageHours": null,
       "staleAfterHours": 48
     },
     {
       "name": "Refresh Live Data",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-11-30T20:28:09Z",
+      "lastUpdatedAt": "2026-11-30T20:32:13Z",
       "recentConclusions": [
         "success",
         "success",
@@ -236,7 +228,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.06,
+      "ageHours": 2.98,
       "staleAfterHours": 48
     },
     {
@@ -253,7 +245,7 @@
     {
       "name": "uptime-probe",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-11-30T20:15:08Z",
+      "lastUpdatedAt": "2026-11-30T23:14:03Z",
       "recentConclusions": [
         "success",
         "success",
@@ -275,7 +267,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 7.37,
+      "ageHours": 10.35,
       "staleAfterHours": 48
     },
     {
