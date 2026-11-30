@@ -29,6 +29,7 @@
  * It makes no semantic pixel claim (semanticVerified remains false).
  */
 import crypto from 'node:crypto';
+import { selectEditionDraftFiles } from './lib/desk-subscription-author.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -429,7 +430,8 @@ async function main() {
   // (non-zero, via the same `no drafts` path): downstream promotion is gated on
   // this step succeeding, so making a draftless run exit 0 would hand `art.ok`
   // to a slot that authored nothing.
-  const files = (fs.existsSync(DRAFT_DIR) ? fs.readdirSync(DRAFT_DIR) : [])
+  const edition = arg('--edition');
+  const files = edition ? selectEditionDraftFiles(DRAFT_DIR,date,edition) : (fs.existsSync(DRAFT_DIR) ? fs.readdirSync(DRAFT_DIR) : [])
     .filter((name) => name.startsWith(`${date}--`) && name.endsWith('.json'));
   if (!files.length) {
     console.error(`no drafts for ${date} — nothing to render (dropped slot, not an art failure)`);

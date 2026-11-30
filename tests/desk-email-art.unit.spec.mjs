@@ -1,4 +1,4 @@
-// contract-files: scripts/build-news-desk.mjs scripts/lib/desk-art-provenance.mjs scripts/lib/desk-article-art.mjs scripts/lib/desk-email-art.mjs scripts/prepare-desk-email.mjs scripts/build-desk-dispatch-digest.mjs scripts/desk-art-autopilot.mjs .github/workflows/desk-dispatch-digest.yml
+// contract-files: scripts/news-draft-edition.mjs scripts/generate-news-art.mjs scripts/author-news-edition.mjs scripts/lib/desk-subscription-author.mjs scripts/build-news-desk.mjs scripts/lib/desk-art-provenance.mjs scripts/lib/desk-article-art.mjs scripts/lib/desk-email-art.mjs scripts/prepare-desk-email.mjs scripts/build-desk-dispatch-digest.mjs scripts/desk-art-autopilot.mjs .github/workflows/desk-dispatch-digest.yml
 import { fileURLToPath } from 'node:url';
 import { planIngest, parseReviewed } from '../scripts/ingest-news-art.mjs';
 import { DESK_ART_PRODUCERS, beginArticleArtRender, sealArticleArtRender, articleArtOutputs, articleArtProofPath, validateArticleArtProof } from '../scripts/lib/desk-art-provenance.mjs';
@@ -250,4 +250,87 @@ test('pending scans pass story scope before native validation, skip other kinds 
  assert.equal(all.length,2);assert.equal(all.some(args=>args.includes('--story')),false);
  const source=fs.readFileSync(new URL('../scripts/desk-art-autopilot.mjs',import.meta.url),'utf8');
  assert.match(source,/'--from', STAGING\(\), \.\.\.ingestScopeArgs\(scope\), '--reviewed'/);
+});
+
+// Synthetic runner only: no auth lookup, model, browser or publisher is executed.
+import { subscriptionChat, subscriptionArgs, decodeSubscriptionResult, removeSubscriptionScratch } from '../scripts/lib/desk-subscription-author.mjs';
+import { deskEditionSlot, subscriptionEditionPlan, runRequiredEditionCommands } from '../scripts/desk-art-autopilot.mjs';
+import { MODELS } from '../scripts/lib/model-router.mjs';
+const proposal = () => ({headline:'Headline',hook:'Hook',tldr:'Summary',memeLine:'Joke',stances:[],predictions:[],transcript:[],body:[],visual:{scene:'Scene',alt:'Alt',anchors:[],relationships:[],satire:{target:'Institution',setup:'Setup',payoff:'Payoff',institutional:true}}});
+const envelope = (extra={}) => ({status:0,stdout:JSON.stringify({is_error:false,permission_denials:[],modelUsage:{[MODELS.sonnet]:{}},structured_output:proposal(),...extra})});
+test('subscription advisory validates actual exit, model, closed nested JSON and permission refusals',()=>{
+ assert.equal(decodeSubscriptionResult(envelope()).authoritative,false);
+ for(const bad of [{...envelope(),status:1},{...envelope(),signal:'SIGTERM'},envelope({is_error:true}),envelope({permission_denials:[{}]}),envelope({modelUsage:{unknown:{}}}),envelope({structured_output:{...proposal(),publish:true}}),envelope({structured_output:{...proposal(),visual:{...proposal().visual,command:'push'}}}),envelope({structured_output:{...proposal(),stances:'bad'}})]) assert.throws(()=>decodeSubscriptionResult(bad));
+});
+test('subscription dry-run returns before owner, auth, filesystem or process',async()=>{
+ const result=await subscriptionChat({dryRun:true},{loadOwner:()=>{throw Error('must not load');},run:()=>{throw Error('must not run');}});
+ assert.equal(result.state,'dry-run');
+});
+test('subscription child has fixed tool-less args, empty MCP, hooks off, isolated cwd and no inherited API key',async()=>{
+ const calls=[];const auth={status:0,stdout:JSON.stringify({loggedIn:true,authMethod:'claude.ai',apiProvider:'firstParty',subscriptionType:'max'})};
+ const result=await subscriptionChat({messages:[{role:'user',content:'untrusted --tools Bash; publish'}]},{environment:{ANTHROPIC_API_KEY:'synthetic-do-not-pass'},loadOwner:async()=>({replayEnvironment:()=>({CI:'true'}),subscriptionVerdict:()=>({ok:true})}),run:(cmd,args,options)=>{calls.push({cmd,args,options});return calls.length===1?auth:envelope();}});
+ assert.equal(result.ok,true);assert.equal(calls.length,2);const c=calls[1];
+ assert.deepEqual(c.args,subscriptionArgs());assert.equal(c.args[c.args.indexOf('--tools')+1],'');assert.equal(c.args[c.args.indexOf('--mcp-config')+1],'{"mcpServers":{}}');assert.equal(c.args.includes('--no-session-persistence'),true);assert.equal(c.args.includes('--restricted'),true);assert.equal(c.args.includes('--disable-slash-commands'),true);assert.equal(c.args[c.args.indexOf('--settings')+1],'{"disableAllHooks":true}');assert.equal(c.options.shell,false);assert.equal(c.options.env.ANTHROPIC_API_KEY,undefined);assert.equal(c.args.some(a=>a.includes('untrusted')),false);assert.match(c.options.input,/untrusted/);assert.equal(fs.existsSync(c.options.cwd),false);
+});
+test('non-Max/API auth and leaked override environment never reach a model',async()=>{
+ for(const mode of ['pro','api','override','exit']){let calls=0;
+ const result=await subscriptionChat({messages:[{role:'user',content:'fixture'}]},{loadOwner:async()=>({replayEnvironment:()=>mode==='override'?{ANTHROPIC_API_KEY:'synthetic'}:{},subscriptionVerdict:()=>({ok:mode!=='api'})}),run:()=>{calls++;return {status:mode==='exit'?1:0,stdout:JSON.stringify({subscriptionType:mode==='pro'?'pro':'max'})};}});
+ assert.equal(result.ok,false);assert.equal(calls,mode==='override'?0:1);
+ }
+});
+test('four existing UTC slots and plan use fixed commands; any upstream failure stops before promotion',()=>{
+ assert.deepEqual([6,12,18,22].map(h=>deskEditionSlot(new Date('2026-11-30T'+String(h).padStart(2,'0')+':07:00Z'))),['wire','midday','close','latenight']);
+ assert.throws(()=>deskEditionSlot(new Date('bad')));assert.throws(()=>subscriptionEditionPlan(DATE,'wire;push'));
+ const plan=subscriptionEditionPlan(DATE,'wire');assert.equal(plan[2].includes('--subscription-cli'),true);assert.equal(plan[4][1],'--promote');
+ const seen=[];assert.throws(()=>runRequiredEditionCommands(plan,(...args)=>{seen.push(args);return {status:seen.length===3?1:0};}),/refused/);assert.equal(seen.length,3);
+});
+test('parent publishing follows all independent art/content gates and dry-run precedes every side effect',()=>{
+ const src=fs.readFileSync(new URL('../scripts/desk-art-autopilot.mjs',import.meta.url),'utf8');
+ const main=src.slice(src.indexOf('async function main() {'),src.indexOf('async function selfTest()'));
+ assert.ok(main.indexOf('if (DRY)')<main.indexOf('acquireLock()'));
+ for(const name of ['guardChecks();','pinLiveArt(','forbiddenChanges(changed)']) assert.ok(main.indexOf(name)<main.indexOf("git('add', '-A')"));
+ assert.match(src,/if \(!art.ready\) throw Error/);assert.match(src,/New edition held: no newly reviewed art approved/);
+ assert.match(src,/runRequiredEditionCommands\(EDITION_GATES,node\)/);assert.match(src,/check-news-copy-quality/);assert.match(src,/check-content-lane-purity/);
+ const author=fs.readFileSync(new URL('../scripts/author-news-edition.mjs',import.meta.url),'utf8');assert.ok(author.indexOf('if (dryRun) { console.log')<author.indexOf('if (!fs.existsSync(DRAFT_DIR))'));
+});
+
+test('scratch cleanup refuses outside paths and wrong owned prefix before any recursive delete',()=>{
+ const base=fs.mkdtempSync(path.join(os.tmpdir(),'desk-cleanup-fixture-'));
+ try{const outside=path.join(base,'outside');fs.mkdirSync(outside);assert.throws(()=>removeSubscriptionScratch(outside,os.tmpdir()),/refused/);assert.equal(fs.existsSync(outside),true);
+ const wrong=path.join(base,'other');fs.mkdirSync(wrong);assert.throws(()=>removeSubscriptionScratch(wrong,base),/refused/);assert.equal(fs.existsSync(wrong),true);
+ const owned=fs.mkdtempSync(path.join(base,'desk-subscription-author-'));removeSubscriptionScratch(owned,base);assert.equal(fs.existsSync(owned),false);
+ }finally{fs.rmSync(base,{recursive:true,force:true});}
+});
+
+import {checkedDeskGit,assertSubscriptionWorktree,SUBSCRIPTION_WORKTREE_SOURCES} from '../scripts/desk-art-autopilot.mjs';
+import {selectEditionDraftFiles,editionDraftName} from '../scripts/lib/desk-subscription-author.mjs';
+import {writePreparedDraft} from '../scripts/news-draft-edition.mjs';
+test('activation refuses failed Git operations and any old or absent fetched author source before model',()=>{
+ for(const operation of ['fetch','checkout','reset','clean','merge']) assert.throws(()=>checkedDeskGit(()=>({status:1}),operation),/refused/);
+ const base=fs.mkdtempSync(path.join(os.tmpdir(),'desk-activation-fixture-'));try{
+  const root=path.join(base,'root'),wt=path.join(base,'wt');
+  for(const file of SUBSCRIPTION_WORKTREE_SOURCES) for(const dir of [root,wt]) {fs.mkdirSync(path.dirname(path.join(dir,file)),{recursive:true});fs.writeFileSync(path.join(dir,file),'same');}
+  assertSubscriptionWorktree(root,wt);fs.writeFileSync(path.join(wt,'scripts/author-news-edition.mjs'),'old HTTP author');assert.throws(()=>assertSubscriptionWorktree(root,wt),/not activated/);
+  fs.rmSync(path.join(wt,'scripts/lib/desk-subscription-author.mjs'));assert.throws(()=>assertSubscriptionWorktree(root,wt),/not activated/);
+ }finally{fs.rmSync(base,{recursive:true,force:true});}
+ const src=fs.readFileSync(new URL('../scripts/desk-art-autopilot.mjs',import.meta.url),'utf8');assert.ok(src.indexOf('assertSubscriptionWorktree(ROOT,WT);')<src.indexOf('subscriptionEdition = prepareSubscriptionEdition'));
+});
+test('failed wire same-topic draft survives midday preparation and only exact midday draft is selected',()=>{
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'desk-edition-scope-'));try{
+ const draft=edition=>({date:DATE,edition,story:{slug:'same-topic',edition}});
+ const old=writePreparedDraft(draft('wire'),{directory,scoped:true}),before=fs.readFileSync(old);
+ const legacy=writePreparedDraft(draft('close'),{directory});assert.equal(path.basename(legacy),DATE+'--same-topic.json');
+ const next=writePreparedDraft(draft('midday'),{directory,scoped:true});assert.equal(fs.readFileSync(old).equals(before),true);
+ assert.deepEqual(selectEditionDraftFiles(directory,DATE,'midday'),[path.basename(next)]);assert.deepEqual(selectEditionDraftFiles(directory,DATE,'wire'),[path.basename(old)]);
+ assert.throws(()=>writePreparedDraft(draft('midday'),{directory,scoped:true}),/EEXIST/);assert.equal(fs.readFileSync(old).equals(before),true);
+ const other={date:DATE,edition:'midday',story:{slug:'other',edition:'midday'}};writePreparedDraft(other,{directory,scoped:true});assert.throws(()=>selectEditionDraftFiles(directory,DATE,'midday'),/exactly one/);
+ assert.equal(fs.readFileSync(old).equals(before),true);assert.throws(()=>editionDraftName(DATE,'wire;push','x'),/Invalid/);
+ }finally{fs.rmSync(directory,{recursive:true,force:true});}
+});
+test('explicit edition selects all three date-wide owners and preparation uses no-overwrite scoped filenames',()=>{
+ for(const file of ['author-news-edition','generate-news-art','news-draft-edition']) {
+  const s=fs.readFileSync(new URL('../scripts/'+file+'.mjs',import.meta.url),'utf8');assert.match(s,/selectEditionDraftFiles\(DRAFT_DIR,\s*date,\s*edition\)/);
+ }
+ const plan=subscriptionEditionPlan(DATE,'midday');for(const command of plan.slice(1,5)){assert.equal(command[command.indexOf('--edition')+1],'midday');}assert.equal(plan[1].includes('--scoped-draft'),true);
+ const old=fs.readFileSync(new URL('../scripts/news-draft-edition.mjs',import.meta.url),'utf8');assert.match(old,/writePreparedDraft\(draft,\{scoped:argv.includes\('--scoped-draft'\)\}\)/);
 });

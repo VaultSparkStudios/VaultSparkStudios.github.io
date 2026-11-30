@@ -15,7 +15,7 @@
  * dispatch directly: CI's restricted release path does the deploy.
  *
  *   node scripts/desk-art-autopilot.mjs               # full run
- *   node scripts/desk-art-autopilot.mjs --dry-run     # generate + review, publish nothing
+ *   node scripts/desk-art-autopilot.mjs --dry-run     # plan only: no processes, models or writes
  *   node scripts/desk-art-autopilot.mjs --no-deploy   # push but do not dispatch the release
  *   node scripts/desk-art-autopilot.mjs --story 2026-10-05/<slug> --kind satire --force
  *                                                     # founder-requested re-roll, then publish
@@ -204,6 +204,7 @@ const flag = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 
 const DRY = argv.includes('--dry-run');
 const NO_DEPLOY = argv.includes('--no-deploy');
 let REVIEW_DEPS = null;
+let subscriptionEdition = null;
 
 function log(msg) {
   const line = `${new Date().toISOString()} ${msg}`;
@@ -244,18 +245,25 @@ function commonDir(cwd) {
   return r.status === 0 ? path.resolve(cwd, r.out.trim()) : null;
 }
 
+export function checkedDeskGit(run, ...args) {
+  const result = run(...args);
+  if (!result || result.status !== 0) throw Error('Desk worktree Git operation refused: ' + args[0]);
+  return result;
+}
 function prepareWorktree() {
-  sh('git', ['fetch', '-q', 'origin', 'main'], { cwd: ROOT });
+  checkedDeskGit((...args) => sh('git',args,{cwd:ROOT}), 'fetch', '-q', 'origin', 'main');
   const ours = fs.existsSync(path.join(WT, '.git')) && samePath(commonDir(WT), commonDir(ROOT));
   if (!ours) {
     if (fs.existsSync(WT)) throw new Error(`${WT} exists but is not a worktree of this repo; refusing to touch it`);
     const r = sh('git', ['worktree', 'add', '--detach', WT, 'origin/main'], { cwd: ROOT });
     if (r.status !== 0) throw new Error(`worktree add failed: ${r.out.slice(-300)}`);
   }
-  git('merge', '--abort');
-  git('checkout', '-q', '--detach', 'origin/main');
-  git('reset', '-q', '--hard', 'origin/main');
-  git('clean', '-qfd');
+  const merge = git('rev-parse', '--verify', '--quiet', 'MERGE_HEAD');
+  if (merge.status === 0) checkedDeskGit(git,'merge','--abort');
+  else if (merge.status !== 1) throw Error('Desk worktree merge state unreadable');
+  checkedDeskGit(git,'checkout','-q','--detach','origin/main');
+  checkedDeskGit(git,'reset','-q','--hard','origin/main');
+  checkedDeskGit(git,'clean','-qfd');
   const nm = path.join(WT, 'node_modules');
   if (!fs.existsSync(nm)) fs.symlinkSync(path.join(ROOT, 'node_modules'), nm, 'junction');
 }
@@ -334,11 +342,83 @@ function markDailyReroll(item, day) {
   fs.writeFileSync(recordFile, JSON.stringify(record, null, 2));
 }
 
+/** Same four existing UTC slots; no new scheduler or input-selected command. */
+export function deskEditionSlot(now = new Date()) {
+  const hour = now.getUTCHours();
+  if (!Number.isFinite(now.getTime())) throw Error('Invalid edition clock');
+  return hour < 12 ? 'wire' : hour < 18 ? 'midday' : hour < 22 ? 'close' : 'latenight';
+}
+export function subscriptionEditionPlan(date, edition) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !['wire','midday','close','latenight'].includes(edition)) throw Error('Invalid edition scope');
+  return [
+    ['scripts/news-trend-radar.mjs','--scan'],
+    ['scripts/news-draft-edition.mjs','--prepare','--date',date,'--edition',edition,'--scoped-draft'],
+    ['scripts/author-news-edition.mjs','--date',date,'--edition',edition,'--subscription-cli','--attempts','3'],
+    ['scripts/generate-news-art.mjs','--date',date,'--edition',edition],
+    ['scripts/news-draft-edition.mjs','--promote','--date',date,'--edition',edition],
+    ['scripts/build-news-desk.mjs','--rebuild'],
+  ];
+}
+export function runRequiredEditionCommands(commands, run) {
+  for (const command of commands) {
+    const result = run(...command);
+    if (!result || result.status !== 0) throw Error('Desk edition step refused: ' + command[0]);
+  }
+}
+export const SUBSCRIPTION_WORKTREE_SOURCES = [
+  'scripts/desk-art-autopilot.mjs','scripts/author-news-edition.mjs','scripts/lib/desk-subscription-author.mjs',
+  'scripts/news-draft-edition.mjs','scripts/generate-news-art.mjs','scripts/news-trend-radar.mjs','scripts/lib/model-router.mjs',
+];
+export function assertSubscriptionWorktree(root, worktree) {
+  for (const file of SUBSCRIPTION_WORKTREE_SOURCES) {
+    const source=path.join(root,file), target=path.join(worktree,file);
+    if (!fs.existsSync(source) || !fs.existsSync(target) || !fs.lstatSync(target).isFile()
+        || fs.lstatSync(target).isSymbolicLink() || sha256(source)!==sha256(target))
+      throw Error('Subscription author not activated on fetched main; worktree source mismatch: '+file);
+  }
+}
+function prepareSubscriptionEdition(now) {
+  const date = now.toISOString().slice(0,10), edition = deskEditionSlot(now);
+  const file = path.join(WT,'data/news-desk/days',date+'.json');
+  if (fs.existsSync(file)) {
+    const day = JSON.parse(fs.readFileSync(file,'utf8'));
+    if (day.date !== date || !Array.isArray(day.stories)) throw Error('Edition source malformed');
+    if (day.stories.some(story => story.edition === edition)) { log('current edition already published; art backlog only'); return null; }
+  }
+  runRequiredEditionCommands(subscriptionEditionPlan(date,edition),node);
+  const day = JSON.parse(fs.readFileSync(file,'utf8'));
+  if (day.date !== date || !day.stories.some(story => story.edition === edition && story.authoredBy?.route === 'claude-max-cli')) throw Error('Subscription edition provenance absent');
+  log('subscription proposal passed existing standards and procedural-art gate; reviewed source art still required');
+  return { date, edition };
+}
+const EDITION_CASCADE = [
+  'build-news-desk-stats','build-news-freshness','build-news-desk-engagement','build-news-desk-reactions',
+  'build-lqip-map','inject-lqip','build-shell-assets','generate-news-pages','build-news-visual-receipts',
+  'build-news-critique-packets','build-home-desk-module','build-newsroom-run','build-status-proof',
+  'build-citation','generate-sitemap','build-sitemap-page','build-intent-map','build-stats-surface',
+  'build-studio-timeline','build-candidate-artifact-manifest','build-deploy-currency','build-release-proof',
+].map(name => ['scripts/'+name+'.mjs', ...(name === 'generate-news-pages' ? ['--apply'] : [])]);
+const EDITION_GATES = [
+  ['scripts/build-news-desk.mjs','--check'],['scripts/build-news-desk-engagement.mjs','--check'],
+  ['scripts/generate-news-pages.mjs','--check'],['scripts/check-news-ai-disclosure.mjs'],
+  ['scripts/check-news-claim-parity.mjs'],['scripts/check-news-copy-quality.mjs'],
+  ['scripts/check-news-stats-coherence.mjs'],['scripts/check-news-engagement-coherence.mjs'],
+  ['scripts/build-news-freshness.mjs','--check','--require-daily'],['scripts/build-news-freshness.mjs','--require-today'],
+  ['scripts/crawl-all-pages.mjs'],['scripts/check-content-lane-purity.mjs','--self-test'],
+];
+
 function regenerate() {
+  if (subscriptionEdition) { runRequiredEditionCommands(EDITION_CASCADE,node); return; }
   for (const s of [['scripts/build-lqip-map.mjs'], ['scripts/generate-news-pages.mjs', '--apply'], ['scripts/build-news-visual-receipts.mjs'], ['scripts/build-news-critique-packets.mjs'], ['scripts/build-home-desk-module.mjs']]) node(...s);
 }
 
 function guardChecks() {
+  if (subscriptionEdition) {
+    const day = JSON.parse(fs.readFileSync(path.join(WT,'data/news-desk/days',subscriptionEdition.date+'.json'),'utf8'));
+    const art = inspectDeskEmailArt({root:WT,day,stories:day.stories.filter(s=>s.edition===subscriptionEdition.edition)});
+    if (!art.ready) throw Error('New edition held: required reviewed source images/derivatives are not ready');
+    runRequiredEditionCommands(EDITION_GATES,node);
+  }
   for (const s of [['scripts/build-news-desk.mjs', '--check'], ['scripts/check-news-claim-parity.mjs'], ['scripts/check-news-ai-disclosure.mjs'], ['scripts/test-news-article-layout.mjs'], ['scripts/csp-audit.mjs']]) {
     const r = node(...s);
     if (r.status !== 0) throw new Error(`guard failed: ${s.join(' ')} — ${lines(r.out).slice(-1)[0] || ''}`);
@@ -457,7 +537,11 @@ export async function dispatchRelease({ expectedSha, runCommand = sh, pause = sl
   return 1;
 }
 
+function logPreview() { console.log('desk-art-autopilot --dry-run: existing four-slot plan only; no lock, worktree, fetch, models, files or publishing'); }
+
 async function main() {
+  // Unlike the historical preview, dry-run never starts another model or writer.
+  if (DRY) { explicitArtScope({story:flag('--story'),kind:flag('--kind')}); logPreview(); return 0; }
   const startedAt = new Date().toISOString();
   if (!acquireLock()) { log('another autopilot run is active; exiting'); return 0; }
   try {
@@ -465,6 +549,10 @@ async function main() {
     const prepareOnly = argv.includes('--prepare-only');
     if (prepareOnly && (!scope.stories.length || !scope.kind)) throw new Error('--prepare-only requires explicit --story and banner/satire --kind');
     prepareWorktree();
+    if (!scope.stories.length && !prepareOnly && !argv.includes('--art-only')) {
+      assertSubscriptionWorktree(ROOT,WT);
+      subscriptionEdition = prepareSubscriptionEdition(new Date(startedAt));
+    }
     let preparation = null;
     const approved = { banner: [], satire: [] };
     if (prepareOnly) {
@@ -506,7 +594,10 @@ async function main() {
     }
     const total = approved.banner.length + approved.satire.length;
     log(`approved: ${approved.banner.length} banner, ${approved.satire.length} satire`);
-    if (DRY || total === 0) { log(DRY ? 'dry run: nothing published' : 'nothing to publish'); return 0; }
+    if (total === 0) {
+      if (subscriptionEdition) throw Error('New edition held: no newly reviewed art approved');
+      log('nothing to publish; no daily image-generation success claimed'); return 0;
+    }
 
     if (prepareOnly) {
       const r = node(...preparation.args);

@@ -46,6 +46,7 @@ import {
   validateStoryVisual, repairVisualAnchors, normalizeVisualText, visualAnchorCorpus,
 } from './lib/news-desk.mjs';
 import { chat, extractJson, selfTestDeskInference } from './lib/desk-inference.mjs';
+import { subscriptionChat, selectEditionDraftFiles } from './lib/desk-subscription-author.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DRAFT_DIR = path.join(ROOT, '.cache', 'news-drafts');
@@ -399,17 +400,18 @@ export function authoredBy(result, attempt) {
     fellBack: Boolean(fellBackFrom),
     attempt,
     at: new Date().toISOString(),
+    ...(result?.authoringRoute ? { route: result.authoringRoute } : {}),
   };
 }
 
-async function authorDraft(draft, { attempts, dryRun }) {
+export async function authorDraft(draft, { attempts, dryRun, infer = chat, draftFile = null }) {
   const messages = buildPrompt(draft);
   let last = null;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     // Structured newsroom JSON needs the model's output, not an unbounded
     // hidden reasoning trace. Qwen3.6 documents this hard switch for its
     // OpenAI-compatible vLLM/SGLang API.
-    const result = await chat({
+    const result = await infer({
       messages,
       maxTokens: AUTHOR_MAX_TOKENS,
       temperature: 0.7,
@@ -444,7 +446,7 @@ async function authorDraft(draft, { attempts, dryRun }) {
     candidate.story.authoredBy = authoredBy(result, attempt);
     const verdict = evaluate(candidate);
     if (verdict.ok) {
-      if (!dryRun) fs.writeFileSync(draftPathFor(draft), `${JSON.stringify(candidate, null, 2)}\n`);
+      if (!dryRun) fs.writeFileSync(draftFile || draftPathFor(draft), `${JSON.stringify(candidate, null, 2)}\n`);
       return { ok: true, attempt, model: result.model ?? null, fellBackFrom: result.fellBackFrom ?? null, draft: candidate, findings: verdict.findings };
     }
     last = verdict;
@@ -460,12 +462,17 @@ async function main() {
   const date = argValue('--date');
   const attempts = Math.max(1, Number(argValue('--attempts', '3')) || 3);
   const dryRun = process.argv.includes('--dry-run');
+  const infer = process.argv.includes('--subscription-cli') ? subscriptionChat : chat;
+  const edition = argValue('--edition');
+  // Preview is never an inference request, auth check or draft write.
+  if (dryRun) { console.log('author-news-edition --dry-run: plan only; no processes, model calls or writes'); return; }
 
+  const scopedFiles = edition ? selectEditionDraftFiles(DRAFT_DIR,date,edition) : null;
   if (!fs.existsSync(DRAFT_DIR)) {
     console.log('author-news-edition: no drafts to author');
     return;
   }
-  const files = fs.readdirSync(DRAFT_DIR)
+  const files = scopedFiles || fs.readdirSync(DRAFT_DIR)
     .filter((f) => f.endsWith('.json') && (!date || f.startsWith(date)))
     .sort();
   if (!files.length) {
@@ -477,7 +484,7 @@ async function main() {
   for (const file of files) {
     const draft = JSON.parse(fs.readFileSync(path.join(DRAFT_DIR, file), 'utf8'));
     if (!blankFields(draft).length) { console.log(`✓ ${file} — already complete`); authored += 1; continue; }
-    const result = await authorDraft(draft, { attempts, dryRun });
+    const result = await authorDraft(draft, { attempts, dryRun, infer, draftFile:path.join(DRAFT_DIR,file) });
     if (result.ok) {
       authored += 1;
       console.log(`✓ ${file} — authored on attempt ${result.attempt} by ${result.model || 'unknown'}${result.fellBackFrom ? ` (standby; ${result.fellBackFrom} unavailable)` : ''}`);

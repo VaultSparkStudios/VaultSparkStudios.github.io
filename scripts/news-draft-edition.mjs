@@ -37,6 +37,7 @@
  */
 
 import fs from 'node:fs';
+import { editionDraftName, selectEditionDraftFiles } from './lib/desk-subscription-author.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -946,6 +947,14 @@ const draftPath = (date, slug) => path.join(DRAFT_DIR, `${date}--${slug}.json`);
 
 /* ── Modes ─────────────────────────────────────────────────────────────── */
 
+export function writePreparedDraft(draft,{directory=DRAFT_DIR,scoped=false}={}) {
+  const name=scoped?editionDraftName(draft.date,draft.edition,draft.story.slug):draft.date+'--'+draft.story.slug+'.json';
+  fs.mkdirSync(directory,{recursive:true});
+  const out=path.join(directory,name);
+  fs.writeFileSync(out,JSON.stringify(draft,null,2)+'\n',scoped?{encoding:'utf8',flag:'wx'}:'utf8');
+  return out;
+}
+
 async function prepare(argv) {
   const arg = (n, d = null) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
   const queue = readJson(QUEUE_PATH);
@@ -1034,9 +1043,7 @@ async function prepare(argv) {
   const standing = personaForm(readJson(LEDGER_PATH, { entries: [] }));
   const draft = buildDraft(topic, { date, edition, standing, sources, followUp });
 
-  fs.mkdirSync(DRAFT_DIR, { recursive: true });
-  const out = draftPath(date, draft.story.slug);
-  fs.writeFileSync(out, `${JSON.stringify(draft, null, 2)}\n`, 'utf8');
+  const out = writePreparedDraft(draft,{scoped:argv.includes('--scoped-draft')});
 
   const missing = blankFields(draft);
   console.log(`✓ draft prepared → ${path.relative(ROOT, out)}`);
@@ -1098,8 +1105,8 @@ function promote(argv) {
   if (!date) { console.error('✗ --promote requires --date YYYY-MM-DD'); process.exitCode = 1; return; }
   if (!fs.existsSync(DRAFT_DIR)) { console.error('✗ no drafts'); process.exitCode = 1; return; }
 
-  const drafts = fs.readdirSync(DRAFT_DIR)
-    .filter((f) => f.startsWith(date) && f.endsWith('.json'))
+  const edition = arg('--edition');
+  const drafts = (edition ? selectEditionDraftFiles(DRAFT_DIR,date,edition) : fs.readdirSync(DRAFT_DIR).filter((f) => f.startsWith(date) && f.endsWith('.json')))
     .map((f) => readJson(path.join(DRAFT_DIR, f)))
     .filter(Boolean);
   if (!drafts.length) { console.error(`✗ no drafts for ${date}`); process.exitCode = 1; return; }

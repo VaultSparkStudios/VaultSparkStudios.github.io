@@ -5264,6 +5264,21 @@ body.light-mode .intel-suite a[aria-current="page"] small {
     min-width: 139.6px;
   }
 }
+/* Keep all four signed-in header controls within narrow phone widths. */
+@media (max-width: 430px) {
+  .site-header .nav-right:has(.vs-account-chip) .vs-palette-loader-trigger {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+  }
+  .site-header .nav-right:has(.vs-account-chip) .vs-palette-loader-trigger > .spark-mini + span {
+    display: none;
+  }
+}
 @media (min-width: 641px) and (max-width: 720px) {
   .nav-right {
     min-width: 241.2px;
