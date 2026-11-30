@@ -1,18 +1,18 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-11-10",
+  "generatedAt": "2026-11-30",
   "generatedBy": "scripts/build-news-desk-stats.mjs",
   "publicSafe": true,
   "runtimeAiCost": 0,
   "honesty": "Accuracy is withheld until enough calls have been graded to mean anything.",
   "minGradedForAccuracy": 4,
   "desk": {
-    "days": 78,
+    "days": 79,
     "firstDate": "2026-08-07",
-    "latestDate": "2026-11-10",
-    "stories": 203,
-    "words": 76142,
-    "minutes": 374,
+    "latestDate": "2026-11-30",
+    "stories": 204,
+    "words": 76532,
+    "minutes": 376,
     "voices": 8,
     "voiceIds": [
       "dot",
@@ -39,6 +39,7 @@
       "404media.co",
       "9to5google.com",
       "9to5mac.com",
+      "aboutamazon.com",
       "alexeyondata.substack.com",
       "anthropic.com",
       "apollo.com",
@@ -91,14 +92,14 @@
       "whitehouse.gov",
       "wired.com"
     ],
-    "sourceCount": 55,
-    "facts": 640,
-    "panels": 203,
+    "sourceCount": 56,
+    "facts": 646,
+    "panels": 204,
     "formats": {
       "bit": 4,
       "roast": 7,
       "quick": 13,
-      "explainer": 53,
+      "explainer": 54,
       "debate": 123,
       "deep": 1
     },
@@ -106,12 +107,12 @@
       "midday": 56,
       "wire": 52,
       "close": 41,
-      "latenight": 52
+      "latenight": 53
     },
     "shapes": {
       "split": 68,
       "solo": 6,
-      "agree": 111,
+      "agree": 112,
       "lean": 18
     },
     "predictions": {
@@ -9137,6 +9138,50 @@
       "predictions": {
         "onRecord": 2,
         "open": 2,
+        "graded": 0,
+        "correct": 0
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "slug": "aws-launches-quick-docs-sheets-and-slides",
+      "words": 390,
+      "minutes": 2,
+      "voices": [
+        "rex",
+        "dot"
+      ],
+      "voiceCount": 2,
+      "stanceCount": 2,
+      "sources": [
+        "aboutamazon.com",
+        "engadget.com"
+      ],
+      "sourceCount": 2,
+      "factCount": 6,
+      "panels": 1,
+      "panelBy": "rex",
+      "format": "explainer",
+      "edition": "latenight",
+      "isLead": true,
+      "shape": "agree",
+      "spread": 1,
+      "label": "2 voices, broadly agreed",
+      "positions": [
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "verdict": "underhyped"
+        },
+        {
+          "personaId": "dot",
+          "direction": 0,
+          "verdict": "fair"
+        }
+      ],
+      "predictions": {
+        "onRecord": 0,
+        "open": 0,
         "graded": 0,
         "correct": 0
       }
