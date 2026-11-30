@@ -1,16 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-11-30T23:13:51.017Z",
+  "generatedAt": "2026-11-30T23:40:27.658Z",
   "candidateReady": false,
   "candidateFindings": [
     "staging-build-sha-mismatch",
-    "staging-artifact-root-mismatch"
+    "staging-artifact-root-mismatch",
+    "staging-artifact-leaf-count-mismatch",
+    "/:localShellParity",
+    "/studio/:localShellParity",
+    "/membership/:localShellParity"
   ],
-  "candidateBuildSha": "639bce39af5e0bd07c4a6dd3934ca1c29d6a4dfc",
+  "candidateBuildSha": "9cd977f458dda6244e247a13b2db980b5cfe898d",
   "stagingBuildSha": "aa506d16fb1c9d34f008323e6db7e068b66bef22",
   "artifactManifest": {
-    "candidateRoot": "dd8ca467ab5354c264212a3b6529ce23e507434aecfda04b678c3d041ebc992e",
-    "candidateLeafCount": 79,
+    "candidateRoot": "16eed95c0cc97b0ba7e819ce29a9703b67005582f01ae07a4baa10b2b2b9d4d1",
+    "candidateLeafCount": 84,
     "stagingRoot": "c4737b62d79bc67a10c961459a3fa01c16c9deac09ca5279bb913ca0a0c1d165",
     "stagingLeafCount": 79,
     "matched": false
@@ -86,7 +90,7 @@
       ]
     },
     {
-      "route": "/studio-pulse/",
+      "route": "/studio/",
       "prodStatus": 200,
       "stagingStatus": 200,
       "stagingReachable": true,
@@ -97,11 +101,9 @@
         "assets/ambient-feature.shell-dbfd95a4bb.js",
         "assets/nav-sheet.shell-c0fddc0c73.js",
         "assets/nav-toggle.shell-8c1f2155b5.js",
-        "assets/public-intelligence.shell-c86a6ecc39.js",
+        "assets/pwa-install.shell-30b48f0ae6.js",
         "assets/pwa-nav.shell-5f63b6b75a.js",
         "assets/schema-injector.shell-33115efcde.js",
-        "assets/sentry-init.shell-64fc9a90a4.js",
-        "assets/studio-pulse-live.shell-5fc734ef84.js",
         "assets/style.shell-56ae8098ff.css",
         "assets/theme-toggle.shell-c2c9a3a78c.js"
       ],
@@ -110,11 +112,9 @@
         "assets/ambient-feature.shell-dbfd95a4bb.js",
         "assets/nav-sheet.shell-c0fddc0c73.js",
         "assets/nav-toggle.shell-8c1f2155b5.js",
-        "assets/public-intelligence.shell-c86a6ecc39.js",
+        "assets/pwa-install.shell-30b48f0ae6.js",
         "assets/pwa-nav.shell-5f63b6b75a.js",
         "assets/schema-injector.shell-33115efcde.js",
-        "assets/sentry-init.shell-64fc9a90a4.js",
-        "assets/studio-pulse-live.shell-5fc734ef84.js",
         "assets/style.shell-56ae8098ff.css",
         "assets/theme-toggle.shell-c2c9a3a78c.js"
       ],
