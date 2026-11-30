@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-e0527e8a074dea12';
+const CACHE_NAME = 'vaultspark-shell-86e5c2c75da9ad7c';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -30,7 +30,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/spark-compass.shell-1220404832.js',
   '/assets/spark-compass.shell-59bed42877.css',
   '/assets/pwa-install.shell-30b48f0ae6.js',
-  '/assets/style.shell-4e79cfea95.css',
+  '/assets/style.shell-aa42c09b0c.css',
   '/assets/news-desk.shell-6bea3d432e.css',
   '/assets/news-article.shell-04db2fa975.css',
   '/assets/theme-toggle.shell-c2c9a3a78c.js',
@@ -53,13 +53,13 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/contact-page.shell-1ffbd979e9.js',
   '/assets/membership-interview.shell-166b7790cf.js',
   '/assets/membership-idle-loader.shell-202362ca41.js',
-  '/assets/ignis-platform.shell-0540285fff.js',
+  '/assets/ignis-platform.shell-ea89bed65c.js',
   '/assets/sentry-init.shell-64fc9a90a4.js',
-  '/assets/vault-pulse.shell-141c057d30.js',
+  '/assets/vault-pulse.shell-baa35696d2.js',
   '/assets/recent-ships.shell-001af71d31.js',
   '/assets/members-directory.shell-2c3992e2b6.js',
-  '/assets/home-idle-loader.shell-e374bfdd38.js',
-  '/assets/ambient-core.shell-1393921d90.js',
+  '/assets/home-idle-loader.shell-0c14ce1f04.js',
+  '/assets/ambient-core.shell-f1b5c6ef6d.js',
   '/assets/ambient-feature.shell-dbfd95a4bb.js',
   '/assets/proof-verify.shell-4b68e2855f.js',
   '/assets/desk-reactions.shell-523b04a01e.js',
@@ -177,9 +177,9 @@ const NON_CACHEABLE_SHELL_SOURCES = [
 ];
 const STATIC_ASSETS = [
   '/',
-  '/assets/style.shell-4e79cfea95.css',
+  '/assets/style.shell-aa42c09b0c.css',
   '/assets/shell-health.shell-0995bd7945.js',
-  '/assets/ambient-core.shell-1393921d90.js',
+  '/assets/ambient-core.shell-f1b5c6ef6d.js',
   '/assets/ambient-feature.shell-dbfd95a4bb.js',
   '/assets/kit.js',
   '/assets/icon-32.png',
@@ -271,7 +271,7 @@ const STATIC_ASSETS = [
   '/assets/rank-projector.js',
   '/assets/changelog-reactions.shell-1ddedc6d81.js',
   '/assets/vault-resonance.js',
-  '/assets/vault-pulse.shell-141c057d30.js',
+  '/assets/vault-pulse.shell-baa35696d2.js',
   // S105 assets — Eternal credits splash pipeline
   '/assets/eternal-credits.js',
   // S113 (P7 + P3) — sitewide ambient additions
