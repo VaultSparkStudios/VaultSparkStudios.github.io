@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T23:30:43.064Z",
+  "generatedAt": "2026-11-30T23:43:55.576Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -9,15 +9,15 @@
   "hasScheduledStale": false,
   "scheduledCoverage": {
     "total": 17,
-    "observed": 5,
-    "healthy": 4,
-    "unknown": 12,
+    "observed": 6,
+    "healthy": 5,
+    "unknown": 11,
     "stale": 0,
     "dead": 1
   },
-  "terminalState": "in_progress",
+  "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "CI gates are still running.",
+  "summary": "One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-10-30T21:19:31.294Z",
     "currentBehindStreak": 0,
     "newestGradableAt": "2026-11-03T02:31:55.485Z",
-    "newestAgeHours": 669,
+    "newestAgeHours": 669.2,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -37,10 +37,10 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-11-30T23:24:37Z",
+      "status": "failure",
+      "rawStatus": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2026-11-30T23:41:54Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/46536346262",
       "headSha": "41d391853d45b048fe120cdd962a3ac4cb33ef40",
       "event": "push"
@@ -57,10 +57,10 @@
     },
     {
       "name": "Lighthouse CI",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-11-30T23:24:37Z",
+      "status": "success",
+      "rawStatus": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-11-30T23:43:53Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/46536346473",
       "headSha": "41d391853d45b048fe120cdd962a3ac4cb33ef40",
       "event": "push"
@@ -112,13 +112,15 @@
     },
     {
       "name": "The Desk Dispatch — Daily Digest",
-      "lastConclusion": "unknown",
-      "lastUpdatedAt": null,
-      "recentConclusions": [],
+      "lastConclusion": "success",
+      "lastUpdatedAt": "2026-11-30T23:35:26Z",
+      "recentConclusions": [
+        "success"
+      ],
       "dead": false,
       "streak": 0,
-      "state": "unknown",
-      "ageHours": null,
+      "state": "healthy",
+      "ageHours": 0.14,
       "staleAfterHours": 48
     },
     {
@@ -182,13 +184,12 @@
       "lastUpdatedAt": "2026-11-30T22:20:13Z",
       "recentConclusions": [
         "failure",
-        "failure",
         "failure"
       ],
       "dead": true,
-      "streak": 3,
+      "streak": 2,
       "state": "dead",
-      "ageHours": 1.18,
+      "ageHours": 1.4,
       "staleAfterHours": 48
     },
     {
@@ -202,7 +203,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 4.62,
+      "ageHours": 4.84,
       "staleAfterHours": 48
     },
     {
@@ -228,7 +229,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.98,
+      "ageHours": 3.2,
       "staleAfterHours": 48
     },
     {
@@ -245,7 +246,7 @@
     {
       "name": "uptime-probe",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-11-30T23:14:03Z",
+      "lastUpdatedAt": "2026-11-30T23:40:40Z",
       "recentConclusions": [
         "success",
         "success",
@@ -254,7 +255,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.28,
+      "ageHours": 0.05,
       "staleAfterHours": 48
     },
     {
@@ -267,7 +268,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 10.35,
+      "ageHours": 10.57,
       "staleAfterHours": 48
     },
     {
