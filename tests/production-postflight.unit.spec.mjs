@@ -192,6 +192,9 @@ test('unexpected target file inserted during copy is refused by complete destina
 
 test('public input fingerprint includes served bytes, Worker/config/package and producer import closure',()=>{const rows=productionInputRows(root);for(const f of ['index.html','cloudflare/wrangler.toml','config/served-surface.json','package.json','package-lock.json',...PRODUCTION_INPUT_PRODUCERS])assert.ok(rows.some(r=>r.file===f),f);assert.match(productionInputFingerprint(rows),/^[a-f0-9]{24}$/);});
 
+test('absent tracked obsolete shell is not copied; mandatory current shell remains required',()=>{const obsolete='assets/old.shell-abcdef1234.js';fs.writeFileSync(path.join(root,obsolete),'obsolete');git(['add',obsolete]);fs.unlinkSync(path.join(root,obsolete));const s=source(),dist=path.join(base,'dist-absent-tracked');const r=copyCompiledPublicBuild(root,dist,s);assert.ok(r.fileCount>0);assert.equal(fs.existsSync(path.join(dist,obsolete)),false);const current=shellPaths(root)[0],raw=fs.readFileSync(path.join(root,current));try{fs.unlinkSync(path.join(root,current));const currentSource=source();assert.throws(()=>copyCompiledPublicBuild(root,path.join(base,'dist-missing-current'),currentSource));}finally{fs.writeFileSync(path.join(root,current),raw);}});
+
+
 }
 
 // Source/build view regression namespace 3; synthetic local fixtures only, never native/provider acceptance.

@@ -11,10 +11,9 @@ function exactDestinationRows(target){
 }
 export function copyCompiledPublicBuild(root,dist,productionSource){
  const expectedManifestSha256=productionSource.rawManifestSha256,beforeInputs=productionInputRows(root);if(productionInputFingerprint(beforeInputs)!==productionSource.fingerprint)throw Error('compiled-dist-full-input-fingerprint');
- const run=spawnSync('git',['ls-files','-co','--exclude-standard','-z'],{cwd:root,windowsHide:true,encoding:'utf8',maxBuffer:16777216});if(run.status!==0)throw Error('compiled-dist-Git');
  const policy=JSON.parse(readOwned(root,'config/served-surface.json'));
- // Reuse the positive deployment classifier; shellPaths adds current generated assets even if Git-ignored.
- const names=[...new Set([...run.stdout.split('\0').filter(Boolean),...CORE_PATHS,...OBSERVED_PATHS,...shellPaths(root)])].filter(f=>isServed(f,policy)).sort();
+ // Use the already-authenticated existing input inventory; shellPaths keeps mandatory current generated assets even if Git-ignored.
+ const names=[...new Set([...beforeInputs.map(row=>row.file),...CORE_PATHS,...OBSERVED_PATHS,...shellPaths(root)])].filter(f=>isServed(f,policy)).sort();
  if(!names.length||names.length>20000||names.some(f=>/(?:^|\/)(?:\.env(?:\.|$)|secrets(?:\/|$))|\.(?:pem|key|p12)$/i.test(f)))throw Error('compiled-dist-public-scope');
  assertArchiveSources(root,names);const rows=names.map(file=>{const raw=readOwned(root,file,67108864);return {file,bytes:raw.length,sha256:sha256(raw)};});
  if(rows.reduce((sum,r)=>sum+r.bytes,0)>536870912)throw Error('compiled-dist-byte-bound');
