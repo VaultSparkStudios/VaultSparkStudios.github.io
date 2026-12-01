@@ -1,39 +1,23 @@
 ## S418 current waves — 2026-11-30
 
-- [x] Recover prior work and retain the current arc's startup and selected audit.
-- [x] Implement and run focused checks for checkout closure, adult eligibility and service-only push admission.
-- [x] Verify the current Worker executable on isolated staging with existing bindings preserved.
-- [x] Restore The Desk's current story and images through the content lane.
-- [ ] Complete backend staging verification and final source-bound visual review.
-- [ ] Pass the complete current source suite and required candidate workflows.
-- [ ] Verify affected authenticated journeys and external marketing cleanup without creating unauthorized accounts.
-- [ ] Resolve production scope, verify authorized delivery, then finish closeout.
+- [x] Recover work; retain startup/audit.
+- [x] Source-check closed checkout, adult eligibility and service-only push.
+- [x] Verify staging Worker/bindings.
+- [x] Publish current Desk story/images.
+- [ ] Verify backend and final visuals.
+- [ ] Pass full source/required CI.
+- [ ] Verify member/investor refusal, recovery, logout and marketing cleanup.
+- [ ] Resolve scope; verify staging, production, rollback and closeout.
 
-Daily cloud publishing still needs the inference endpoint repaired. Envolt subscriber migration is deferred until delivery, consent, unsubscribe and rollback capabilities exist.
-
-## S418 — acceptance pending
-
-See [IMPLEMENT_PLAN](../docs/IMPLEMENT_PLAN.md) and audit. Hosted proof required.
-
-- [ ] Verify current CI/source for all 12 outcomes.
-- [ ] Verify candidate member/approved-investor journeys: refusal, recovery, logout.
-- [ ] Verify final-candidate staging, authorized delivery, production readback and rollback.
-- [ ] Reconcile inherited outcomes; public-safe closeout follows acceptance.
-
-## S417 — recovery
-
-- [x] Reconstruct committed work and partial release record.
-- [ ] Verify cumulative deployments preserve the approved executable baseline.
-- [ ] Complete affected account acceptance and release evidence; retain holds.
-
-S412–417 acceptance stays open; recovery earns no release credit.
+All twelve outcomes: [IMPLEMENT_PLAN](../docs/IMPLEMENT_PLAN.md). Inference repair and marketing access remain dependencies; keep the current subscriber provider.
 
 <!-- S417-active-waves -->
-## S417 — selected outcomes
+## S417 — recovery and selected outcomes
 
-- [x] Point-award probe9/9; injection, supply-chain, served-surface and consent source hardening.
-- [ ] Full source, push, staging and production readback.
-- [ ] Complete docs/S417_REMAINING_PLAN.md.
+- [x] Reconstruct partial record; point-award9/9 and source hardening.
+- [ ] Complete docs/S417_REMAINING_PLAN.md: full source, push, account/staging/production acceptance and preserved executable baseline. Retain holds.
+
+S412–417 remain partial; recovery earns no release credit.
 
 <!-- S416-active-waves -->
 ## S416 selected outcomes
@@ -51,11 +35,11 @@ Staging passed; auth/remaining waves pending. Evidence: docs/S416_VERIFICATION_L
 
 ## S415 selected outcomes
 
-- [x] Fresh monotonic startup, native binding and nine-axis audit/plan admission.
-- [x] Candidate-only generation and exact artifact admission/extraction locally verified (7 tests; independent source review passed). Live import and baseline review remain separate.
-- [x] Recover stale Windows Games references left by S414: nine original-detail-reviewed cells; unchanged Windows matrix10/10 at the original tolerance, with retries and snapshot updates off. Linux reference acceptance verified at36eb710:70/70 first attempt; final merged candidate remains separate.
-- [x] Repair unmodeled UTC news freshness input; 16 focused tests pass across UTC and shared-output ordering repairs, with original step360 failure preserved.
-- [x] Stabilize Oracle fragment arrival after late score wrapping; scene alignment and normal Linux70/70 verified at36eb710 (run43185231081).
+- [x] Startup, native binding and nine-axis audit/plan admitted.
+- [x] Local artifact admission/extraction:7 tests and independent review; live import/baseline review separate.
+- [x] Historical Games references:9 reviewed cells; Windows10/10, original tolerance, no retries/updates; Linux70/70 first attempt at36eb710. Final merged candidate separate.
+- [x] UTC news/shared-output ordering:16 tests pass; original step360 failure preserved.
+- [x] Oracle arrival/scene alignment and Linux70/70 at36eb710 (run43185231081).
 - [ ] Finish merged candidate full source verification and exact required E2E, Lighthouse and accessibility checks.
 - [ ] Affected deployed authentication, current isolated staging parity, authorized production promotion/readback and full closeout.
 

@@ -86,7 +86,7 @@
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  2d old (2026-11-28)                            ║
+║  ✓  Revenue sig.  3d old (2026-11-28)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        12/17 (71%)  ·  3 failing                      ║
 ║  ⚠  Codex trust   local hooks/config not trusted                 ║

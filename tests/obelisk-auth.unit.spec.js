@@ -1037,7 +1037,7 @@ test('S367: a near-expiry compatibility token is renewed from the edge, and a re
 
 
 async function progressionFixture({tokenSubject='own-user',anonymous=false}={}) {
- const kv=new FakeKv(),env={RATE_LIMIT:kv,OBELISK_SESSION_SIGNING_KEY:'progression-only-signing-fixture-key',SUPABASE_URL:'https://isolated-data.test',SUPABASE_ANON_KEY:'configured-public-key',SUPABASE_SERVICE_ROLE_KEY:'never-profile-read-service-key'};
+ const kv=new FakeKv(),env={RATE_LIMIT:kv,OBELISK_SESSION_SIGNING_KEY:'progression-only-signing-fixture-key',SUPABASE_URL:'https://isolated-data.test',SUPABASE_ANON_KEY:'configured-public-key',SUPABASE_SERVICE_ROLE_KEY:'never-profile-fixture-key'};
  const sid='p'.repeat(48),exp=Math.floor(Date.now()/1000)+3600;
  const token=b64url('{}')+'.'+b64url(JSON.stringify({sub:tokenSubject,exp}))+'.fixture';
  if(!anonymous)await kv.put('auth:session:'+sid,JSON.stringify({obelisk:{sub:'own-obelisk',idTokenExpiresAt:Date.now()+3600000},supabase:{user:{id:'own-user'},access_token:token,expires_at:exp},link:{userId:'own-user'}}));

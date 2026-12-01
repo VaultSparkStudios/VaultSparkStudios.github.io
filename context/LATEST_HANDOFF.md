@@ -1,10 +1,6 @@
 ## S418 active verification checkpoint — 2026-11-30
 
-Continue the existing bound S418 arc. Do not start another arc or borrow prior completion evidence. The twelve selected outcomes remain in IMPLEMENT_PLAN. Main contains the source changes; normal build and focused checks pass. The current Worker executable is verified on isolated staging with all existing bindings preserved. Complete current backend, visual, full-source, required hosted and affected account acceptance remain open.
-
-The Desk's November 30 story and images are live. Daily schedules are configured; the cloud inference endpoint still needs its owner to repair it. Keep the current subscriber provider while Envolt's newsletter capability remains unimplemented. External marketing cleanup lacks access and must remain explicitly incomplete.
-
-Prepare and verify checkout closure on staging. Production is held by the recorded conflict between checkout closure and the narrower authorized production scope. No new accounts, announcements or lifecycle changes are authorized by that direction. Preserve original failed attempts, rollback evidence, release holds, existing data and the session lock. Final closeout and native completion require actual acceptance; this is an active checkpoint only.
+Resume this bound S418 arc and its twelve IMPLEMENT_PLAN outcomes. Main source, normal build and focused checks pass; the current Worker executable is verified on isolated staging with bindings preserved. Backend, final visual/source/required CI and authenticated acceptance remain pending. The Desk's current story/images are live; cloud inference repair and external marketing access remain dependencies. Keep the current subscriber provider. Verify checkout closure on staging; production scope remains conflicted. No new accounts, announcements or lifecycle changes. Preserve evidence, rollback, holds, data and lock. No completed closeout or native goal is claimed.
 
 ## S418 source work and remaining acceptance
 
