@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T22:37:09.129Z",
+  "generatedAt": "2026-12-01T22:40:03.846Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -9,15 +9,15 @@
   "hasScheduledStale": false,
   "scheduledCoverage": {
     "total": 17,
-    "observed": 13,
-    "healthy": 13,
-    "unknown": 4,
+    "observed": 12,
+    "healthy": 12,
+    "unknown": 5,
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "in_progress",
+  "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "CI gates are still running.",
+  "summary": "One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -37,10 +37,10 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-01T22:17:49Z",
+      "status": "failure",
+      "rawStatus": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-01T22:39:42Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/46758176349",
       "headSha": "1197811b33dd4a72f898679ca0b0c2bb8af60539",
       "event": "push"
@@ -57,10 +57,10 @@
     },
     {
       "name": "Lighthouse CI",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-01T22:27:05Z",
+      "status": "success",
+      "rawStatus": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-12-01T22:37:55Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/46758176046",
       "headSha": "1197811b33dd4a72f898679ca0b0c2bb8af60539",
       "event": "push"
@@ -89,7 +89,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.08,
+      "ageHours": 0.13,
       "staleAfterHours": 48
     },
     {
@@ -102,7 +102,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 13.3,
+      "ageHours": 13.35,
       "staleAfterHours": 48
     },
     {
@@ -115,7 +115,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 15.59,
+      "ageHours": 15.63,
       "staleAfterHours": 48
     },
     {
@@ -139,7 +139,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 13.5,
+      "ageHours": 13.55,
       "staleAfterHours": 48
     },
     {
@@ -152,7 +152,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 15.24,
+      "ageHours": 15.29,
       "staleAfterHours": 48
     },
     {
@@ -165,20 +165,18 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 8.78,
+      "ageHours": 8.83,
       "staleAfterHours": 48
     },
     {
       "name": "Generate Leaderboard API",
-      "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-01T06:40:02Z",
-      "recentConclusions": [
-        "success"
-      ],
+      "lastConclusion": "unknown",
+      "lastUpdatedAt": null,
+      "recentConclusions": [],
       "dead": false,
       "streak": 0,
-      "state": "healthy",
-      "ageHours": 15.95,
+      "state": "unknown",
+      "ageHours": null,
       "staleAfterHours": 48
     },
     {
@@ -204,7 +202,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.22,
+      "ageHours": 0.27,
       "staleAfterHours": 48
     },
     {
@@ -219,7 +217,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.73,
+      "ageHours": 3.78,
       "staleAfterHours": 48
     },
     {
@@ -243,7 +241,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 13.93,
+      "ageHours": 13.98,
       "staleAfterHours": 48
     },
     {
@@ -256,7 +254,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 15.81,
+      "ageHours": 15.85,
       "staleAfterHours": 48
     },
     {
@@ -271,7 +269,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.01,
+      "ageHours": 0.05,
       "staleAfterHours": 48
     },
     {
@@ -284,7 +282,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 9.4,
+      "ageHours": 9.44,
       "staleAfterHours": 48
     },
     {
