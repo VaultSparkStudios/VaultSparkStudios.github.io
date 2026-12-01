@@ -34,13 +34,18 @@ assert('portal has push settings anchor', /id="push"/.test(portalHtml));
 const adminTpl = read('vault-member/admin/vault-command.tpl');
 assert('portal has admin test push button (gated admin template)', /id="admin-push-test-btn"/.test(adminTpl));
 assert('admin test push button is not in public portal HTML', !/id="admin-push-test-btn"/.test(portalHtml));
-assert('admin push test invokes send-push', /functions\.invoke\('send-push'/.test(portalFeatures));
+assert('admin browser bulk push is unavailable', /id="admin-push-test-btn" disabled/.test(adminTpl) && !/functions\.invoke\('send-push'/.test(portalFeatures));
 
 assert('service worker handles push events', /self\.addEventListener\('push'/.test(worker));
 assert('service worker shows notifications', /showNotification\(data\.title/.test(worker));
 assert('service worker opens notification URL on click', /clients\.openWindow\(url\)/.test(worker));
 
 assert('send-push requires POST', /req\.method !== 'POST'/.test(edge));
+assert('send-push admits only the configured service-role bearer before reading the body',
+  edge.includes("req.headers.get('authorization') !== `Bearer ${serviceKey}`") &&
+  edge.indexOf('if (!serviceKey ||') < edge.indexOf('await req.json()'));
+assert('send-push initializes delivery only after a recipient result',
+  edge.indexOf('webpush.setVapidDetails(') > edge.indexOf('subs.length === 0'));
 assert('send-push only handles INSERT payloads', /payload\.type !== 'INSERT'/.test(edge));
 assert('send-push routes notifications by category', /function notificationFor\(payload: any\)/.test(edge));
 assert('send-push reads classified_files record title', /table === 'classified_files'/.test(edge) && /record\.title/.test(edge));

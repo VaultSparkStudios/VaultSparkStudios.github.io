@@ -66,3 +66,81 @@ test('owned REST refusal remains unknown, not a successful deny observation',asy
 test('gateway failure remains unknown without a truth request',async()=>{
   let calls=0;assert.equal(await serviceRoleKey({getSecret:async()=>{throw Error('fixture unavailable');},fetchImpl:async()=>{calls++;throw Error('must not fetch');}}),null);assert.equal(calls,0);
 });
+
+
+// send-push: execute the actual TypeScript entrypoint with inert provider imports.
+import {readFileSync as readPushSource} from 'node:fs';
+import vmPush from 'node:vm';
+import {transformSync as transformPush} from 'esbuild';
+const pushSource = readPushSource(new URL('../supabase/functions/send-push/index.ts', import.meta.url), 'utf8');
+const pushCode = transformPush(pushSource, {loader:'ts',format:'cjs',target:'es2022'}).code;
+function pushFixture({key='owned-service-fixture',subs=[]}={}) {
+  const calls={env:[],client:0,select:0,vapid:0,send:0,remove:0,body:0};
+  let handler;
+  const webpush={setVapidDetails(){calls.vapid++;},async sendNotification(){calls.send++;throw Error('external delivery forbidden');}};
+  const supabase={from(table){assert.equal(table,'push_subscriptions');return {
+    async select(columns){assert.equal(columns,'endpoint, keys, user_id');calls.select++;return {data:subs,error:null};},
+    delete(){calls.remove++;throw Error('deletion forbidden');}
+  };}};
+  const modules={
+    'npm:web-push@3.6.7':webpush,
+    'https://esm.sh/@supabase/supabase-js@2.119.2':{createClient(url,credential){calls.client++;assert.equal(url,'https://stage-fixture.invalid');assert.equal(credential,key);return supabase;}}
+  };
+  vmPush.runInNewContext(pushCode,{
+    exports:{},require(name){assert.ok(Object.hasOwn(modules,name),name);return modules[name];},
+    Deno:{env:{get(name){calls.env.push(name);return name==='SUPABASE_SERVICE_ROLE_KEY'?key:name==='SUPABASE_URL'?'https://stage-fixture.invalid':undefined;}},serve(fn){assert.equal(handler,undefined);handler=fn;}},
+    Response,console:{error(){throw Error('unexpected handler error');}}
+  });
+  assert.equal(typeof handler,'function');
+  assert.equal(calls.client+calls.vapid+calls.send+calls.select+calls.remove,0,'entrypoint boot is inert');
+  const request=(authorization,method='POST')=>({method,headers:new Headers(authorization===null?{}:{authorization}),async json(){calls.body++;return {type:'INSERT',table:'classified_files',record:{title:'Public fixture'}};}});
+  return {calls,handler,request};
+}
+for (const [label,authorization] of [
+  ['missing',null],['anonymous','Bearer anonymous-fixture'],['malformed','not-a-bearer'],
+  ['decoded role spoof','Bearer fixture.eyJyb2xlIjoic2VydmljZV9yb2xlIn0.fixture'],
+  ['wrong case','bearer owned-service-fixture']
+]) test(`send-push refuses ${label} before body/client/recipient/VAPID access`,async()=>{
+  const {calls,handler,request}=pushFixture();
+  assert.equal((await handler(request(authorization))).status,401);
+  assert.equal(calls.body+calls.client+calls.select+calls.vapid+calls.send+calls.remove,0);
+  assert.deepEqual(calls.env,['SUPABASE_SERVICE_ROLE_KEY']);
+});
+test('send-push missing configured service key fails closed even with bearer text',async()=>{
+  const {calls,handler,request}=pushFixture({key:''});
+  assert.equal((await handler(request('Bearer owned-service-fixture'))).status,401);
+  assert.equal(calls.body+calls.client+calls.select+calls.vapid+calls.send+calls.remove,0);
+});
+test('send-push keyless OPTIONS needs no environment/client/VAPID initialization',async()=>{
+  const {calls,handler,request}=pushFixture({key:''});
+  assert.equal((await handler(request(null,'OPTIONS'))).status,405);
+  assert.deepEqual(calls.env,[]);
+  assert.equal(calls.body+calls.client+calls.select+calls.vapid+calls.send+calls.remove,0);
+});
+test('send-push exact owned service bearer reads zero recipients without delivery or VAPID initialization',async()=>{
+  const {calls,handler,request}=pushFixture();
+  const response=await handler(request('Bearer owned-service-fixture'));
+  assert.equal(response.status,200);assert.deepEqual(await response.json(),{ok:true,sent:0});
+  assert.equal(calls.body,1);assert.equal(calls.client,1);assert.equal(calls.select,1);
+  assert.equal(calls.vapid+calls.send+calls.remove,0);
+  assert.deepEqual(calls.env,['SUPABASE_SERVICE_ROLE_KEY','SUPABASE_URL']);
+});
+
+test('send-push browser admin control remains unavailable without permission, subscription, DB or bulk invocation',async()=>{
+  const source=readPushSource(new URL('../vault-member/portal-features.js',import.meta.url),'utf8');
+  const start=source.indexOf('    async function adminTestPush() {');
+  const end=source.indexOf('    // ── Kudos system',start);
+  assert.ok(start>=0&&end>start);
+  const btn={disabled:false,textContent:''},fb={},feedback=[];
+  const forbidden=new Proxy({}, {get(){throw Error('browser provider capability must not be accessed');}});
+  const invoke=vmPush.runInNewContext(source.slice(start,end)+';adminTestPush',{
+    document:{getElementById(id){assert.ok(['admin-push-test-btn','admin-push-test-fb'].includes(id));return id==='admin-push-test-btn'?btn:fb;}},
+    navigator:forbidden,Notification:forbidden,VSSupabase:forbidden,
+    showAdminFeedback(...args){feedback.push(args);}
+  });
+  await invoke();assert.equal(btn.disabled,true);assert.equal(btn.textContent,'Browser test unavailable');
+  assert.equal(feedback.length,1);assert.equal(feedback[0][0],fb);assert.equal(feedback[0][2],false);
+  assert.match(feedback[0][1],/unavailable/);
+  const template=readPushSource(new URL('../vault-member/admin/vault-command.tpl',import.meta.url),'utf8');
+  assert.match(template,/id="admin-push-test-btn" disabled>Browser test unavailable<\/button>/);
+});

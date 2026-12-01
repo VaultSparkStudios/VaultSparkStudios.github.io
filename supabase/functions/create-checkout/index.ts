@@ -12,13 +12,14 @@
 // Set secrets:
 //   supabase secrets set STRIPE_SECRET_KEY=sk_live_...
 //   supabase secrets set APP_URL=https://vaultsparkstudios.com
-// Optional (default off): ANNUAL_ENABLED=true re-opens annual checkout.
+// D-S434.3: new checkout is closed; ANNUAL_ENABLED cannot bypass closure.
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2';
 import Stripe from 'https://esm.sh/stripe@14.25.0?target=deno';
 import { normalizePlanKey } from '../_shared/membershipAccess.ts';
 import {
+  checkoutClosure,
   annualGate,
   envFlagEnabled,
   existingSubscriptionGate,
@@ -27,10 +28,7 @@ import {
   isUsablePriceId,
 } from './policy.ts';
 
-const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '', {
-  apiVersion: '2023-10-16',
-  httpClient: Stripe.createFetchHttpClient(),
-});
+
 
 const APP_URL = Deno.env.get('APP_URL') ?? 'https://vaultsparkstudios.com';
 const ANNUAL_ENABLED = envFlagEnabled(Deno.env.get('ANNUAL_ENABLED'));
@@ -63,6 +61,14 @@ function buildCorsHeaders(origin: string | null) {
 serve(async (req: Request) => {
   const cors = buildCorsHeaders(req.headers.get('Origin'));
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+
+  const closed = checkoutClosure();
+  if (closed) return json(closed.body, cors, closed.status);
+
+const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '', {
+  apiVersion: '2023-10-16',
+  httpClient: Stripe.createFetchHttpClient(),
+});
 
   try {
     const authHeader = req.headers.get('Authorization');

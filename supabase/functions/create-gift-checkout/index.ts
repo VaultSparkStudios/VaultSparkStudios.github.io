@@ -3,23 +3,21 @@
 //
 // D-S368.1: gifting is paused until it is rebuilt with a real 30-day expiry and a
 // founder-set price. Every request answers 410 {code:'gift_unavailable'} without
-// touching Stripe unless GIFT_ENABLED=true is set explicitly.
+// touching Stripe. D-S434.3 closure cannot be bypassed by GIFT_ENABLED.
 //
 // Deploy: supabase functions deploy create-gift-checkout
 // Secrets needed:
 //   STRIPE_SECRET_KEY
 //   STRIPE_GIFT_PRICE_ID   (one-time price for a VaultSparked gift; the price is founder-set, none is live)
 //   APP_URL
-//   GIFT_ENABLED           (optional, default off — only "true"/"1"/"yes"/"on" re-open gifting)
+//   GIFT_ENABLED           (legacy gate only; cannot bypass D-S434.3 closure)
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2';
 import Stripe from 'https://esm.sh/stripe@14.25.0?target=deno';
+import { checkoutClosure } from '../create-checkout/policy.ts';
 
-const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '', {
-  apiVersion: '2023-10-16',
-  httpClient: Stripe.createFetchHttpClient(),
-});
+
 const APP_URL = Deno.env.get('APP_URL') ?? 'https://vaultsparkstudios.com';
 const GIFT_PRICE_ID = Deno.env.get('STRIPE_GIFT_PRICE_ID') ?? '';
 const GIFT_ENABLED = /^(true|1|yes|on)$/i.test((Deno.env.get('GIFT_ENABLED') ?? '').trim());
@@ -38,7 +36,15 @@ serve(async (req: Request) => {
   const cors = buildCorsHeaders(req.headers.get('Origin'));
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
 
-  // Gift subscriptions are hidden until rebuilt (D-S368.1).
+  const closed = checkoutClosure('gift');
+  if (closed) return json(closed.body, cors, closed.status);
+
+const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '', {
+  apiVersion: '2023-10-16',
+  httpClient: Stripe.createFetchHttpClient(),
+});
+
+  // Legacy gift gate remains behind the unconditional D-S434.3 closure.
   if (!GIFT_ENABLED) {
     return json({ error: 'Gift memberships are not available right now.', code: 'gift_unavailable' }, cors, 410);
   }

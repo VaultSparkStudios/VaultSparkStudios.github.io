@@ -98,3 +98,18 @@ export function existingSubscriptionGate(
 export function isUsablePriceId(priceId: unknown): priceId is string {
   return typeof priceId === 'string' && priceId.startsWith('price_') && !/REPLACE_ME/i.test(priceId);
 }
+
+// D-S434.3: new paid memberships and gifts are closed. No environment flag can
+// reopen checkout; reopening requires a separately reviewed source decision.
+export const CHECKOUT_AVAILABILITY = Object.freeze({
+  mode: 'closed',
+  label: 'Paid checkout unavailable',
+  message: 'New paid memberships and gifts are currently unavailable.',
+  informationPath: '/membership/#checkout-availability',
+});
+export function checkoutClosure(kind: 'membership' | 'gift' = 'membership'): PolicyRejection {
+  return { status: 410, body: {
+    error: CHECKOUT_AVAILABILITY.message,
+    code: kind === 'gift' ? 'gift_unavailable' : 'checkout_unavailable',
+  } };
+}

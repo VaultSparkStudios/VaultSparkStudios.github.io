@@ -2,9 +2,10 @@
   "schemaVersion": "1.0",
   "releaseState": "hold",
   "hold": true,
-  "updatedAt": "2026-07-24",
+  "updatedAt": "2026-12-01",
   "reasons": [
-    "real-provider-e2e-pending"
+    "real-provider-e2e-pending",
+    "checkout-policy-confirmation-pending"
   ],
   "promotionContract": {
     "requiresWorkflowDispatch": true,
@@ -16,6 +17,21 @@
       "auth/**",
       "surface:identity",
       "worker:identity"
+    ],
+    "checkout-policy-confirmation-pending": [
+      "checkout/**",
+      "membership/**",
+      "gift/**",
+      "terms/**",
+      "vault-member/**",
+      "supabase/functions/create-checkout/**",
+      "supabase/functions/create-gift-checkout/**",
+      "assets/account-chip.js",
+      "assets/account-chip.shell-*.js",
+      "assets/vault-oracle.js",
+      "assets/vault-oracle.shell-*.js",
+      "assets/membership-value-calculator.js",
+      "assets/membership-value-calculator.shell-*.js"
     ]
   },
   "blastRadiusAddedAt": "2026-08-17",
@@ -23,5 +39,6 @@
   "reasonsTrimmedAt": "2026-08-01",
   "reasonsTrimmedNote": "S302 (D-S302.5): supabase-migration-pending, eternal-function-pending and supabase-control-plane-partial are resolved — the control plane probes ready and both runtime planes were verified in S301. independent-release-gate-no-go is derived and enforced by no script; it existed only here and in the receipt it feeds. Trimmed so api/release-proof.json stops publishing three resolved blockers on a public trust surface. validatePromotionDependencies still passes: it requires reasons to be a superset of the receipt blockers while hold is true, and the receipt now emits exactly real-provider-e2e-pending.",
   "authorityReconciledAt": "2026-11-13",
-  "authorityReconciledNote": "The current control-plane receipt verifies all four authority planes, and the identity migration receipt lists only real-provider-e2e-pending. Removed the resolved partial-authority reason and its redundant radius. The existing native-provider hold and its acceptance requirements remain enforced."
+  "authorityReconciledNote": "The current control-plane receipt verifies all four authority planes, and the identity migration receipt lists only real-provider-e2e-pending. Removed the resolved partial-authority reason and its redundant radius. The existing native-provider hold and its acceptance requirements remain enforced.",
+  "checkoutPolicyHoldNote": "Checkout and account-age changes remain staging-only pending explicit production authorization. This hold does not report live checkout or existing-account eligibility. Unrelated editorial Desk content is outside this radius."
 }

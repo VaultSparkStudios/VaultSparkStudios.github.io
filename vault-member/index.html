@@ -638,6 +638,7 @@
                  here are the enforced ones in api/membership-tiers.json; prices are
                  painted from that feed by portal-core.js (static values = fallback). -->
             <div class="dashboard-full" id="upgrade" style="scroll-margin-top:calc(var(--nav-height,78px) + 1rem);">
+            <p class="cta-note">New paid memberships and gifts are currently unavailable. Existing subscribers can still use Manage billing to manage or cancel their subscription.</p>
             <!-- VaultSparked CTA (shown to free members only — toggled by portal-auth.js) -->
             <div id="vaultsparked-cta-panel">
               <div class="vaultsparked-cta">
@@ -657,13 +658,13 @@
                   <li>PromoGrind live odds</li>
                   <li>500 bonus Vault Points every renewal</li>
                 </ul>
-                <button type="button" class="cta-btn" id="vaultsparked-upgrade-btn">
-                  Get VaultSparked →
+                <button type="button" class="cta-btn" id="vaultsparked-upgrade-btn" disabled aria-disabled="true">
+                  Checkout unavailable
                 </button>
                 <p data-checkout-feedback role="status" aria-live="polite" style="font-size:0.8rem;color:var(--muted);min-height:1rem;margin:0.6rem 0 0;position:relative;z-index:1;"></p>
                 <p class="cta-note" style="position:relative;z-index:1;">
                   Want the deepest tier?
-                  <button type="button" id="vaultsparked-eternal-from-free-btn" style="background:none;border:0;padding:0;color:var(--text);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;">Go Eternal →</button>
+                  <button type="button" id="vaultsparked-eternal-from-free-btn" disabled aria-disabled="true" style="background:none;border:0;padding:0;color:var(--text);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;">Checkout unavailable</button>
                   ($<span data-tier-price="vault_sparked_pro">29.99</span>/month, unlimited IGNIS + Eternal Dispatch)
                 </p>
                 <p class="cta-note">Billed monthly. Cancel any time from Manage billing. Free Vault Member features stay free. <a href="/membership/#compare" style="color:var(--gold);">Compare tiers</a></p>
@@ -689,8 +690,8 @@
                   <li>Purple Eternal profile theme</li>
                   <li>1,000 bonus Vault Points every renewal</li>
                 </ul>
-                <button type="button" class="cta-btn" id="vaultsparked-pro-upgrade-btn" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);">
-                  Go Eternal →
+                <button type="button" class="cta-btn" id="vaultsparked-pro-upgrade-btn" disabled aria-disabled="true" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);">
+                  Checkout unavailable
                 </button>
                 <p data-checkout-feedback role="status" aria-live="polite" style="font-size:0.8rem;color:var(--muted);min-height:1rem;margin:0.6rem 0 0;position:relative;z-index:1;"></p>
                 <p class="cta-note" style="position:relative;z-index:1;">Already on VaultSparked? You switch in <strong>Manage billing</strong>, where your new plan replaces the old one.</p>

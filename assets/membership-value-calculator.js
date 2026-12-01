@@ -237,12 +237,9 @@
       }
       if (profEl) profEl.textContent = profile;
       if (cta) {
-        if (rec.id === 'sparked') {
-          cta.textContent = 'Get Sparked — ' + money(price) + '/mo →';
-          cta.href = '/vaultsparked/';
-        } else if (rec.id === 'eternal') {
-          cta.textContent = 'Go Eternal →';
-          cta.href = '/vaultsparked/';
+        if (rec.id === 'sparked' || rec.id === 'eternal') {
+          cta.textContent = 'Paid checkout unavailable';
+          cta.href = '/membership/#checkout-availability';
         } else {
           cta.textContent = 'Join Free →';
           cta.href = '/vault-member/#register';

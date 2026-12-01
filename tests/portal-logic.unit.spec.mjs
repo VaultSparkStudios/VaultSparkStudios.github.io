@@ -221,13 +221,26 @@ test('checkout responses map to the billing contract; code wins over error text'
   assert.equal(L.classifyCheckoutResponse(500, null).kind, 'error');
 });
 
-test('portal checkout never retries without the promo on a plan-state answer', () => {
+test('closed portal checkout never reads identity or invokes a purchase, including promo and annual plans', async () => {
   const core = read('vault-member/portal-core.js');
-  assert.match(core, /outcome\.kind === 'invalid_promo' \|\| unreadable/);
-  assert.match(core, /outcome\.kind === 'plan_change_via_billing'[\s\S]{0,260}this\.openCustomerPortal\(/);
-  assert.match(core, /outcome\.kind === 'already_subscribed'/);
-  assert.match(core, /outcome\.kind === 'annual_not_offered'/);
-  assert.match(core, /promo_code: promo/);
+  const start = core.indexOf('      async startPlanCheckout(');
+  const end = core.indexOf('      startVaultSparkedCheckout()', start);
+  assert.ok(start >= 0 && end > start);
+  for (const plan of ['vault_sparked', 'vault_sparked_pro', 'vault_sparked_annual', 'unknown']) {
+    const feedback = { textContent: '' };
+    const button = { textContent: 'Upgrade', disabled: false, parentElement: { querySelector: () => feedback } };
+    const denied = new Proxy({}, { get() { assert.fail('Closed checkout cannot access identity or purchase clients'); } });
+    const controller = vm.runInNewContext('({' + core.slice(start, end) + '})', {
+      document: { getElementById: () => button },
+      VSSupabase: denied,
+      readPendingPromo() { assert.fail('Closed checkout cannot consume a promotion'); },
+      fetch() { assert.fail('Closed checkout cannot issue a network request'); },
+    });
+    await controller.startPlanCheckout(plan, 'purchase-button', 'Upgrade');
+    assert.equal(button.disabled, true);
+    assert.equal(button.textContent, 'Checkout unavailable');
+    assert.match(feedback.textContent, /currently unavailable/);
+  }
 });
 
 // ── Your Games ─────────────────────────────────────────────────────────────

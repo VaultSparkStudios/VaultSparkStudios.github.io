@@ -152,7 +152,7 @@
         '<a role="menuitem" href="/vault-member/#settings">Settings</a>' +
         '<div class="vs-account-menu__sep" role="separator" aria-hidden="true"></div>' +
         // Eternal is the top tier, so there is nothing to upgrade to.
-        (tier === 'ETERNAL' ? '' : '<a role="menuitem" href="/vault-member/#upgrade">Upgrade membership</a>') +
+        (tier === 'ETERNAL' ? '' : '<a role="menuitem" href="/membership/#checkout-availability">Checkout unavailable</a>') +
         '<a role="menuitem" href="/changelog/#requests">Feedback loop</a>' +
         '<div class="vs-account-menu__sep" role="separator" aria-hidden="true"></div>' +
         '<button type="button" role="menuitem" class="vs-account-menu__danger" data-vs-signout>Sign out</button>' +

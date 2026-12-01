@@ -23,8 +23,10 @@ const now = new Date(2026, 5, 15);
 const verdict = (y, m) => screen.evaluate(String(y), String(m), now);
 
 check('adult passes', verdict(1990, 3).ok === true);
-check('13 with the birthday month already past passes', verdict(2013, 5).ok === true);
-check('13 this month is treated as not yet reached', verdict(2013, 6).reason === 'under-age');
+check('18 with the birthday month already past passes', verdict(2008, 5).ok === true);
+check('18 this month is treated as not yet reached', verdict(2008, 6).reason === 'under-age');
+check('17 with a birthday already past is refused', verdict(2009, 1).reason === 'under-age');
+check('13 is refused', verdict(2013, 1).reason === 'under-age');
 check('12 is refused', verdict(2014, 1).reason === 'under-age');
 check('a young child is refused', verdict(2020, 1).reason === 'under-age');
 check('missing year is incomplete', screen.evaluate('', '4', now).reason === 'incomplete');
@@ -34,7 +36,8 @@ check('a future year is invalid', verdict(2030, 1).reason === 'invalid');
 check('month 13 is invalid', verdict(2000, 13).reason === 'invalid');
 check('an impossible age is invalid', verdict(1800, 1).reason === 'invalid');
 check('non-numeric input is invalid', screen.evaluate('abc', '1', now).reason === 'invalid');
-check('minimum age matches the Terms (13)', screen.MIN_AGE === 13);
+check('minimum age is 18', screen.MIN_AGE === 18);
+check('Terms match the account age boundary', /at least 18 years old to create or use a Vault Member account/.test(fs.readFileSync(path.join(ROOT, 'terms/index.html'), 'utf8')));
 
 // The refusal message must not reveal which answer would have passed.
 const refusal = screen.message('under-age');

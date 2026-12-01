@@ -424,8 +424,8 @@
       } else {
         message = 'Ask IGNIS is unlocked for VaultSparked members only. VaultSparked: 40 questions a month. VaultSparked Eternal: unlimited.';
         pills = [
-          { label: 'Unlock VaultSparked →', href: '/vault-member/#upgrade' },
-          { label: 'Go Eternal →', href: '/vault-member/#upgrade' }
+          { label: 'Checkout unavailable', href: '/membership/#checkout-availability' },
+          { label: 'Checkout unavailable', href: '/membership/#checkout-availability' }
         ];
       }
       append(log, message, 'ignis');
@@ -622,7 +622,7 @@
           ]);
         } else if (err && err.code === 'quota_exceeded') {
           renderAccessPills(log, [
-            { label: 'Go Eternal →', href: '/vault-member/#upgrade' }
+            { label: 'Checkout unavailable', href: '/membership/#checkout-availability' }
           ]);
         }
       }).finally(function () {

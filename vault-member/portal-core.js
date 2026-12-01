@@ -265,63 +265,14 @@
         showAuth();
       },
 
-      // D-S368.1 — one checkout path for both paid tiers (monthly only). Plan keys
-      // stay internal: vault_sparked = VaultSparked, vault_sparked_pro =
-      // VaultSparked Eternal. A promo code carried in from an offer link
-      // (?promo=CODE, see readPendingPromo) rides along as promo_code; the edge
-      // function validates it against live Stripe promotion codes.
+      // D-S434.3: no new paid checkout. Existing Manage billing is separate.
       async startPlanCheckout(plan, btnId, idleLabel) {
         const btn = document.getElementById(btnId);
         const feedback = btn && btn.parentElement ? btn.parentElement.querySelector('[data-checkout-feedback]') : null;
-        const say = (msg) => { if (feedback) feedback.textContent = msg || ''; };
-        if (btn) { btn.textContent = 'Redirecting…'; btn.disabled = true; }
-        say('');
-        try {
-          const { data: { session } } = await VSSupabase.auth.getSession();
-          if (!session) { showAuth(); return; }
-          const invoke = (body) => VSSupabase.functions.invoke('create-checkout', {
-            headers: { Authorization: `Bearer ${session.access_token}` },
-            body,
-          });
-          const promo = plan === 'vault_sparked' ? readPendingPromo() : null;
-          let { data, error } = await invoke(promo ? { plan, promo_code: promo } : { plan });
-          let outcome = data?.url ? { kind: 'redirect', url: data.url } : classifyCheckout(await readCheckoutResponse(error, data));
-          // An unknown or expired offer code must not block the upgrade: say so,
-          // forget the code, and continue at the standard price. Only a rejected
-          // promo (or an unreadable body) retries; the plan-state answers below
-          // (already_subscribed, plan_change_via_billing, annual_not_offered)
-          // are final and never re-sent without the code.
-          const unreadable = outcome.kind === 'error' && !(error && error.context);
-          if (promo && (outcome.kind === 'invalid_promo' || unreadable)) {
-            clearPendingPromo();
-            say('Offer code ' + promo + ' is not active any more, so checkout continues at the standard price.');
-            ({ data, error } = await invoke({ plan }));
-            outcome = data?.url ? { kind: 'redirect', url: data.url } : classifyCheckout(await readCheckoutResponse(error, data));
-          }
-          if (outcome.kind === 'redirect') {
-            if (promo) clearPendingPromo();
-            window.location.href = outcome.url;
-            return;
-          }
-          if (btn) { btn.textContent = idleLabel; btn.disabled = false; }
-          if (outcome.kind === 'already_subscribed') {
-            say(outcome.message);
-            if (typeof showToast === 'function') showToast(outcome.message, { emoji: '✓' });
-            return;
-          }
-          if (outcome.kind === 'plan_change_via_billing') {
-            say(outcome.message);
-            if (typeof showToast === 'function') showToast(outcome.message, { emoji: '↔' });
-            await this.openCustomerPortal({ say });
-            return;
-          }
-          if (outcome.kind === 'annual_not_offered') { say(outcome.message); return; }
-          throw new Error(error?.message || 'Checkout unavailable');
-        } catch (err) {
-          if (btn) { btn.textContent = idleLabel; btn.disabled = false; }
-          say('Checkout is unavailable right now. Please try again in a moment.');
-          if (window.Sentry) Sentry.captureException(err);
-        }
+        const message = 'New paid memberships and gifts are currently unavailable.';
+        if (btn) { btn.textContent = 'Checkout unavailable'; btn.disabled = true; }
+        if (feedback) feedback.textContent = message;
+        if (typeof showToast === 'function') showToast(message);
       },
 
       startVaultSparkedCheckout() {

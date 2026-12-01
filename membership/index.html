@@ -1041,7 +1041,7 @@
       </div>
       <div class="mem-hero-actions mj-member-only">
         <a class="button" href="/vault-member/" data-track-event="membership_primary_cta_click" data-track-category="membership" data-track-label="go_to_portal" data-track-location="/membership/">Go to your portal</a>
-        <a class="button-secondary" href="/vault-member/#upgrade" data-track-event="membership_primary_cta_click" data-track-category="membership" data-track-label="upgrade_tier" data-track-location="/membership/">Upgrade your tier</a>
+        <a class="button-secondary" href="#checkout-availability" data-track-event="membership_primary_cta_click" data-track-category="membership" data-track-label="upgrade_tier" data-track-location="/membership/">Checkout unavailable</a>
         <a class="button-ghost" href="/ranks/" data-track-event="membership_primary_cta_click" data-track-category="membership" data-track-label="view_ranks" data-track-location="/membership/">View rank ladder</a>
       </div>
       <p id="membership-intel-note" class="mj-anon-only" style="margin:1rem auto 0;max-width:52ch;text-align:center;color:var(--dim);font-size:0.9rem;line-height:1.65;">New website memberships are currently opened by invitation. Obelisk provides shared Studio sign-in; project access is described separately.</p>
@@ -1297,8 +1297,8 @@
             <li><span class="check check-sparked" aria-hidden="true">✓</span> 500 bonus Vault Points every renewal</li>
           </ul>
           <div class="mem-tier-actions">
-            <a href="/vault-member/#upgrade" class="mem-tier-cta mem-cta-sparked" data-track-event="membership_tier_cta_click" data-track-category="membership" data-track-label="vaultsparked" data-track-plan="vault_sparked" data-track-location="/membership/">Get VaultSparked</a>
-            <a href="/vault-member/#upgrade" class="mem-tier-cta-member mem-cta-sparked" data-track-event="membership_tier_cta_click" data-track-category="membership" data-track-label="vaultsparked_member" data-track-plan="vault_sparked" data-track-location="/membership/">Upgrade to VaultSparked</a>
+            <a href="#checkout-availability" class="mem-tier-cta mem-cta-sparked" data-track-event="membership_tier_cta_click" data-track-category="membership" data-track-label="vaultsparked" data-track-plan="vault_sparked" data-track-location="/membership/">Checkout unavailable</a>
+            <a href="#checkout-availability" class="mem-tier-cta-member mem-cta-sparked" data-track-event="membership_tier_cta_click" data-track-category="membership" data-track-label="vaultsparked_member" data-track-plan="vault_sparked" data-track-location="/membership/">Checkout unavailable</a>
             <p class="mem-tier-cta-note">Sits on top of a free Vault Member account.</p>
           </div>
         </article>
@@ -1320,14 +1320,15 @@
             <li><span class="check check-eternal" aria-hidden="true">✓</span> 1,000 bonus Vault Points every renewal</li>
           </ul>
           <div class="mem-tier-actions">
-            <a href="/vault-member/#upgrade" class="mem-tier-cta mem-cta-eternal" data-track-event="membership_tier_cta_click" data-track-category="membership" data-track-label="vaultsparked_eternal" data-track-plan="vault_sparked_pro" data-track-location="/membership/">Go Eternal</a>
-            <a href="/vault-member/#upgrade" class="mem-tier-cta-member mem-cta-eternal" data-track-event="membership_tier_cta_click" data-track-category="membership" data-track-label="vaultsparked_eternal_member" data-track-plan="vault_sparked_pro" data-track-location="/membership/">Upgrade to Eternal</a>
+            <a href="#checkout-availability" class="mem-tier-cta mem-cta-eternal" data-track-event="membership_tier_cta_click" data-track-category="membership" data-track-label="vaultsparked_eternal" data-track-plan="vault_sparked_pro" data-track-location="/membership/">Checkout unavailable</a>
+            <a href="#checkout-availability" class="mem-tier-cta-member mem-cta-eternal" data-track-event="membership_tier_cta_click" data-track-category="membership" data-track-label="vaultsparked_eternal_member" data-track-plan="vault_sparked_pro" data-track-location="/membership/">Checkout unavailable</a>
             <p class="mem-tier-cta-note">Sits on top of a free Vault Member account.</p>
           </div>
         </article>
       </div>
 
-      <div class="mem-billing-notes" role="note" aria-label="Billing notes">
+      <div class="mem-billing-notes" id="checkout-availability" role="note" aria-label="Billing notes">
+        <div class="mem-billing-note"><strong>Paid checkout unavailable.</strong><span>New paid memberships and gifts are currently unavailable. Existing subscribers can manage billing in their Vault Member portal.</span></div>
         <div class="mem-billing-note">
           <strong>Annual plans: coming later.</strong>
           <span>Every tier is billed monthly today. Annual billing is not on sale yet.</span>
@@ -1413,7 +1414,7 @@
         </details>
         <details class="mem-faq-item">
           <summary>How do I upgrade to VaultSparked or VaultSparked Eternal?</summary>
-          <p>Sign in to your Vault Member portal and open the <a href="/vault-member/#upgrade">upgrade panel</a>. Checkout runs through Stripe, and the new tier appears on your account once payment confirms.</p>
+          <p>New paid memberships and gifts are currently unavailable. Existing subscribers can use Manage billing in their Vault Member portal to manage or cancel their current subscription.</p>
         </details>
         <details class="mem-faq-item">
           <summary>Is there an annual plan?</summary>

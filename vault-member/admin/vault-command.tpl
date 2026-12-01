@@ -161,9 +161,9 @@
   <!-- Push Notification Test -->
   <div class="settings-block admin-panel-full">
     <h3>Push Notification Test</h3>
-    <p class="p-desc-admin">Send a test push notification to your own browser to verify VAPID keys and the <code>send-push</code> Edge Function are working.</p>
+    <p class="p-desc-admin">Browser test delivery is unavailable. Push delivery is reserved for server-triggered events.</p>
     <div class="p-flex-row">
-      <button type="button" class="admin-submit-btn" id="admin-push-test-btn">Send Test Push</button>
+      <button type="button" class="admin-submit-btn" id="admin-push-test-btn" disabled>Browser test unavailable</button>
       <span class="admin-feedback" id="admin-push-test-fb"></span>
     </div>
   </div>

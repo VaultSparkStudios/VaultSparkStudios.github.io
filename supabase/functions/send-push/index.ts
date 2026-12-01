@@ -22,24 +22,15 @@
  *      Table:  classified_files
  *      Events: INSERT
  *      URL:    <Edge Function URL>
+ *      Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY> (server-side only)
  *
  * 4. Deploy:
  *      supabase functions deploy send-push
  * ──────────────────────────────────────────────────────────────────────────────
  */
 
-import webpush from 'npm:web-push@3';
+import webpush from 'npm:web-push@3.6.7';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2';
-
-const VAPID_PUBLIC_KEY  = Deno.env.get('VAPID_PUBLIC_KEY')  ?? '';
-const VAPID_PRIVATE_KEY = Deno.env.get('VAPID_PRIVATE_KEY') ?? '';
-const VAPID_SUBJECT     = Deno.env.get('VAPID_SUBJECT')     ?? 'mailto:hello@vaultsparkstudios.com';
-const SUPABASE_URL      = Deno.env.get('SUPABASE_URL')!;
-const SERVICE_KEY       = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-
-webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
-
-const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
 function notificationFor(payload: any) {
   const record = payload.record ?? {};
@@ -94,6 +85,12 @@ async function serve(req: Request): Promise<Response> {
     return new Response('Method Not Allowed', { status: 405 });
   }
 
+  // This bulk-delivery route admits only the configured server webhook credential.
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+  if (!serviceKey || req.headers.get('authorization') !== `Bearer ${serviceKey}`) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+
   try {
     const payload = await req.json();
 
@@ -108,6 +105,8 @@ async function serve(req: Request): Promise<Response> {
     }
     const notifPayload = JSON.stringify(notification);
 
+    const supabase = createClient(Deno.env.get('SUPABASE_URL') ?? '', serviceKey);
+
     // Fetch all push subscriptions (service role bypasses RLS)
     const { data: subs, error } = await supabase
       .from('push_subscriptions')
@@ -116,6 +115,13 @@ async function serve(req: Request): Promise<Response> {
     if (error || !subs || subs.length === 0) {
       return new Response(JSON.stringify({ ok: true, sent: 0 }), { status: 200 });
     }
+
+    // Initialize delivery only after admission and an actual recipient result.
+    webpush.setVapidDetails(
+      Deno.env.get('VAPID_SUBJECT') ?? 'mailto:hello@vaultsparkstudios.com',
+      Deno.env.get('VAPID_PUBLIC_KEY') ?? '',
+      Deno.env.get('VAPID_PRIVATE_KEY') ?? ''
+    );
 
     // Send push to all subscriptions; remove stale ones (410 Gone)
     const stale: string[] = [];

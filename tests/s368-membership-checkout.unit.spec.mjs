@@ -118,9 +118,11 @@ test('create-checkout no longer reserves a phase slot at session creation', () =
   assert.ok(src.indexOf('stripe.customers.create') > dup, 'no Stripe customer is created before the duplicate check');
 });
 
-test('create-gift-checkout answers 410 gift_unavailable before any Stripe call unless GIFT_ENABLED', () => {
+test('legacy gift gate remains behind unconditional closure and before Stripe calls', () => {
   const src = read('supabase/functions/create-gift-checkout/index.ts');
+  const closed = src.indexOf("checkoutClosure('gift')");
   const gate = src.indexOf('if (!GIFT_ENABLED)');
+  assert.ok(closed > 0 && closed < gate, 'no GIFT_ENABLED value bypasses closure');
   assert.ok(gate > 0);
   assert.ok(gate < src.indexOf('stripe.checkout.sessions.create'));
   assert.ok(gate < src.indexOf('supabase.auth.getUser'));

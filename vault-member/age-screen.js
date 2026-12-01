@@ -7,12 +7,12 @@
  * refusal is remembered on this device for a day so the form cannot simply be
  * re-submitted with a different date.
  *
- * The minimum age matches the Terms of Service (13).
+ * The minimum age matches the Terms of Service (18).
  */
 (function (root) {
   'use strict';
 
-  var MIN_AGE = 13;
+  var MIN_AGE = 18;
   var MAX_AGE = 120;
   var BLOCK_KEY = 'vs_age_screen_block';
   var BLOCK_MS = 24 * 60 * 60 * 1000;

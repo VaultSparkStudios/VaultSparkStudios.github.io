@@ -117,7 +117,12 @@ test('portal: upgrade anchor, Eternal panel, no gift checkout', () => {
   const core = read('vault-member/portal-core.js');
   assert.match(core, /startVaultSparkedEternalCheckout/);
   assert.match(core, /'vault_sparked_pro'/);
-  assert.match(core, /promo_code: promo/);
+  const start = core.indexOf('async startPlanCheckout(');
+  const end = core.indexOf('startVaultSparkedCheckout()', start);
+  assert.ok(start >= 0 && end > start);
+  assert.match(core.slice(start, end), /Checkout unavailable/);
+  assert.ok(!/functions\.invoke|openCustomerPortal/.test(core.slice(start, end)), 'new checkout cannot call payment or billing APIs');
+  for (const id of ['vaultsparked-upgrade-btn', 'vaultsparked-pro-upgrade-btn', 'vaultsparked-eternal-from-free-btn']) assert.match(html, new RegExp('id="' + id + '"[^>]*disabled'));
   assert.ok(!/gift-sub-btn/.test(core), 'gift handler wiring removed');
 });
 

@@ -6,58 +6,61 @@ import { stripTypeScriptTypes } from 'node:module';
 import * as policy from '../supabase/functions/create-checkout/policy.ts';
 import { normalizePlanKey } from '../supabase/functions/_shared/membershipAccess.ts';
 
-function checkout({ annual = false, authenticated = true } = {}) {
-  let handler, captured;
-  const chain = { select() { return this; }, eq() { return this; }, async maybeSingle() { return { data: null }; } };
-  const supabase = {
-    auth: { async getUser() { return authenticated ? { data: { user: { id: 'owned-test-member', email: 'member@example.test' } } } : { data: { user: null }, error: {} }; } },
-    from() { return chain; },
-    async rpc() { return { data: { ok: true, stripe_price_id: 'price_test_phase', phase: 2 } }; },
-  };
+// D-S434.3 supersedes positive new-checkout expectations. Existing price and
+// webhook policy coverage remains in s368-membership-checkout.unit.spec.mjs.
+function checkout(slug, flags = {}) {
+  let handler;
+  const calls = { stripe: 0, httpClient: 0, supabase: 0, network: 0, secretReads: 0 };
   class Stripe {
-    static createFetchHttpClient() { return {}; }
-    customers = { async create() { return { id: 'cus_test_owned' }; } };
-    checkout = { sessions: { async create(params) { captured = params; return { url: 'https://checkout.stripe.test/session' }; } } };
+    constructor() { calls.stripe += 1; throw new Error('New checkout must not construct Stripe'); }
+    static createFetchHttpClient() { calls.httpClient += 1; throw new Error('No Stripe HTTP client'); }
   }
-  const source = fs.readFileSync(new URL('../supabase/functions/create-checkout/index.ts', import.meta.url), 'utf8')
+  const source = fs.readFileSync(new URL(`../supabase/functions/${slug}/index.ts`, import.meta.url), 'utf8')
     .replace(/^import[\s\S]*?from\s+['"][^'"]+['"];\s*$/gm, '');
   vm.runInNewContext(stripTypeScriptTypes(source), {
-    ...policy, normalizePlanKey, Stripe, createClient: () => supabase,
+    ...policy, normalizePlanKey, Stripe,
+    createClient: () => { calls.supabase += 1; throw new Error('No account lookup for closed checkout'); },
+    fetch: () => { calls.network += 1; throw new Error('No network'); },
     serve: fn => { handler = fn; }, Request, Response, console,
-    Deno: { env: { get: key => ({ APP_URL: 'https://vaultsparkstudios.com', ANNUAL_ENABLED: String(annual), STRIPE_PRICE_ID: 'price_legacy' })[key] } },
+    Deno: { env: { get: key => { if (key === 'STRIPE_SECRET_KEY') calls.secretReads += 1; return ({ APP_URL: 'https://vaultsparkstudios.com', ANNUAL_ENABLED: 'true', GIFT_ENABLED: 'true', STRIPE_PRICE_ID: 'price_legacy', STRIPE_GIFT_PRICE_ID: 'price_gift', ...flags })[key]; } } },
   });
-  return { async request(plan) { return handler(new Request('https://functions.example.test/create-checkout', {
-    method: 'POST', headers: { Authorization: 'Bearer test-token', 'Content-Type': 'application/json' }, body: JSON.stringify({ plan }),
-  })); }, params: () => captured };
+  return { calls, async request({ method = 'POST', plan = 'vault_sparked', bearer = true } = {}) {
+    return handler(new Request('https://functions.example.test/' + slug, { method,
+      headers: { ...(bearer ? { Authorization: 'Bearer synthetic-owned-member' } : {}), Origin: 'https://vaultsparkstudios.com', 'Content-Type': 'application/json' },
+      ...(method === 'POST' ? { body: JSON.stringify({ plan, recipient_username: 'synthetic' }) } : {}),
+    }));
+  } };
 }
 
-test('actual website checkout payload discloses renewal without changing the phase price', async () => {
-  for (const plan of ['vault_sparked', 'vault_sparked_pro']) {
-    const route = checkout();
-    assert.equal((await route.request(plan)).status, 200);
-    const params = route.params();
-    assert.match(params.custom_text.submit.message, /renews automatically/);
-    assert.match(params.custom_text.submit.message, /billing interval shown/);
-    assert.match(params.custom_text.submit.message, /Manage billing/);
-    assert.match(params.custom_text.submit.message, /https:\/\/vaultsparkstudios\.com\/subscription-terms\//);
-    assert.ok(params.custom_text.submit.message.length <= 1200);
-    assert.equal(params.line_items[0].price, 'price_test_phase');
-    assert.equal(params.metadata.plan, plan);
+test('actual membership handler closes every new checkout before any client or secret access, regardless of legacy flags', async () => {
+  for (const plan of ['vault_sparked', 'vault_sparked_pro', 'vault_sparked_annual', 'vault_sparked_pro_annual', 'promogrind_pro', 'unknown']) {
+    for (const bearer of [false, true]) {
+      const route = checkout('create-checkout');
+      const response = await route.request({ plan, bearer });
+      assert.equal(response.status, 410);
+      assert.equal((await response.json()).code, 'checkout_unavailable');
+      assert.deepEqual(route.calls, { stripe: 0, httpClient: 0, supabase: 0, network: 0, secretReads: 0 });
+    }
   }
 });
 
-test('legacy PromoGrind checkout does not receive website membership terms', async () => {
-  const route = checkout();
-  assert.equal((await route.request('promogrind_pro')).status, 200);
-  assert.equal(route.params().custom_text, undefined);
-  assert.equal(route.params().line_items[0].price, 'price_legacy');
+test('actual gift handler stays closed even when GIFT_ENABLED and price are configured', async () => {
+  for (const bearer of [false, true]) {
+    const route = checkout('create-gift-checkout');
+    const response = await route.request({ bearer });
+    assert.equal(response.status, 410);
+    assert.equal((await response.json()).code, 'gift_unavailable');
+    assert.deepEqual(route.calls, { stripe: 0, httpClient: 0, supabase: 0, network: 0, secretReads: 0 });
+  }
 });
 
-test('renewal disclosure does not reopen annual billing or create a session for an invalid identity', async () => {
-  const annual = checkout();
-  assert.equal((await annual.request('vault_sparked_annual')).status, 400);
-  assert.equal(annual.params(), undefined);
-  const denied = checkout({ authenticated: false });
-  assert.equal((await denied.request('vault_sparked')).status, 401);
-  assert.equal(denied.params(), undefined);
+test('preflight retains owned CORS without opening checkout; other methods fail closed', async () => {
+  for (const slug of ['create-checkout', 'create-gift-checkout']) {
+    const route = checkout(slug);
+    const preflight = await route.request({ method: 'OPTIONS' });
+    assert.equal(preflight.status, 200);
+    assert.equal(preflight.headers.get('Access-Control-Allow-Origin'), 'https://vaultsparkstudios.com');
+    assert.equal((await route.request({ method: 'GET' })).status, 410);
+    assert.deepEqual(route.calls, { stripe: 0, httpClient: 0, supabase: 0, network: 0, secretReads: 0 });
+  }
 });
