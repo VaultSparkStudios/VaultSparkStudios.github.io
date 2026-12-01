@@ -86,7 +86,7 @@
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  3d old (2026-11-28)                            ║
+║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        13/17 (76%)  ·  2 failing                      ║
 ║  ⚠  Codex trust   local hooks/config not trusted                 ║
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Complete backend staging verification and   ║
-║        Complete backend staging verification and final source-b  ║
-║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Pass the complete current source suite and  ║
-║        Pass the complete current source suite and required cand  ║
+║   86  [VERIFY]       Verify backend and final visuals.           ║
+║        Verify backend and final visuals. is a 418-session-old c  ║
 ║                                                                  ║
-║   80  [VERIFY]       Verify affected authenticated journeys and  ║
-║        Verify affected authenticated journeys and external mark  ║
+║   84  [PRODUCT]      Complete docs/S417_REMAINING_PLAN.md: full  ║
+║        Complete docs/S417_REMAINING_PLAN.md: full source, push,  ║
 ║                                                                  ║
-║   77  [VERIFY]       Resolve production scope, verify authorize  ║
-║        Resolve production scope, verify authorized delivery, th  ║
+║   83  [VERIFY]       Pass full source/required CI.               ║
+║        Pass full source/required CI. is a 418-session-old carry  ║
+║                                                                  ║
+║   80  [VERIFY]       Verify member/investor refusal, recovery,   ║
+║        Verify member/investor refusal, recovery, logout and mar  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
