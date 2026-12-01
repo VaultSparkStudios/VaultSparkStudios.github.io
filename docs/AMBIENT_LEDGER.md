@@ -14,7 +14,7 @@
 | `assets/scroll-reveal.js` | core | sitewide-core | — | — | — |
 | `assets/scroll-depth.js` | core | sitewide-core | — | — | — |
 | `assets/breadcrumb-render.js` | core | sitewide-core | — | — | — |
-| `assets/signed-in-state.js` | core | split-candidate | 6.6kb | session gated | low |
+| `assets/signed-in-state.js` | core | split-candidate | 8kb | session gated | low |
 | `assets/account-chip-loader.js` | core | sitewide-core | — | — | — |
 | `assets/ambient-loader.js` | core | split-candidate | 27kb | session gated | medium |
 | `assets/hover-prefetch.js` | core | sitewide-core | — | — | — |

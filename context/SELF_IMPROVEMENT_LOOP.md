@@ -7,11 +7,11 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 ---
 
 <!-- rolling-status-start -->
-## Rolling Status (auto-updated each closeout)
-Sparkline (last8):939 ·939 ·939 ·939 ·939 ·939 ·939 ·835 (↓)
-Avgs — 3:904.3 |5:918.2 |10:928.6
-Last session:2026-11-22 |Session 417 |Total:835/1000 |Velocity:0
-  └ Recovered partial closeout; release/account acceptance remains open.
+## Rolling Status (partial delivery record)
+Sparkline (last8):939 ·939 ·939 ·939 ·939 ·939 ·835 ·740 (↓)
+Avgs — 3:838.0 |5:878.4 |10:908.7
+Last session:2026-12-01 |Session 418 |Total:740/1000 |Velocity:1 |Recorded [DEBT] delta:0 (stable)
+  └ Partial delivery; current full source, backend and native acceptance remain open.
 <!-- rolling-status-end -->
 
 > Older entries through S401 live verbatim in `context/archive/SIL_S1-S401.md` (exact committed pre-rotation snapshot). Recent complete entries follow.
@@ -2346,3 +2346,17 @@ Recovered S417 record from committed main and its authoritative handoff. Securit
 Product rubric: devHealth 90/100 · creativeAlignment 94/100 · momentum 65/100 · engagement 90/100 · processQuality 60/100 · crossRepoCoherence 85/100 · securityPosture 90/100 · ecosystemIntegration 80/100 · capitalEfficiency 95/100 · automationCoverage 86/100
 
 Total: 835/1000. Velocity: 0 newly verified feature deliveries in recovery. Reduced momentum/process scores reflect unfinished release acceptance and stale writeback; historical 939 is not current acceptance. Doctor has zero blocking failures; historical build proofs remain candidate-specific. Brainstorm commitments: cumulative-baseline regression proof and affected-account acceptance, tracked as [SIL] in TASK_BOARD.
+
+
+## Session 418 — 2026-12-01 — partial delivery review
+
+devHealth 78/100 · creativeAlignment 88/100 · momentum 60/100 · engagement 82/100 · processQuality 55/100 · crossRepoCoherence 75/100 · securityPosture 82/100 · ecosystemIntegration 60/100 · capitalEfficiency 90/100 · automationCoverage 70/100
+
+Total:740/1000. Lower process, momentum and integration scores reflect repeated qualification cycles, failed current full/hosted compliance and unfinished backend/native delivery. Rendered review and rollback preservation are verified in their recorded scopes, not full-release credit. Measured startup Now→Done engineering velocity:1 (S334 local mobile authority, independently reconciled). Of28 initially-open non-SIL rows,26 remain unchecked; the disproved performance premise is resolved as a non-checkbox standing guardrail with no delivery credit. explicit [DEBT] rows:0→0, delta0/stable. This measures the inherited board, not all S418 work or unrecorded debt. Historical scores remain unchanged.
+
+Two commitments: freeze all writebacks before final captures; distinguish existing-account observations from a new-profile native ceremony. Both remain open [SIL] tasks in TASK_BOARD.
+
+
+### S418 followthrough evidence note — 2026-12-01
+
+The existing partial score740/1000 and measured inherited engineering velocity1 are retained, not re-awarded for continued work. The two existing S418 improvement commitments remain open until the final source/writeback freeze and correctly scoped account observations actually pass. Review separated a skipped tablet capture from retained old PNG bytes and preserved the original receipt before correcting only two references; the producer repair now requires a successful current capture before recording a screenshot. Final source/native/provider/release acceptance remains unmeasured.

@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { PAGES: ALL_PAGES, VIEWPORTS: ALL_VIEWPORTS, candidateBinding, sourceBinding, validateRecords } = require('../scripts/lib/mobile-runtime-contract.cjs');
+const { captureCurrentCaseScreenshot } = require('../scripts/lib/mobile-audit-capture.cjs');
 
 // S355: no silent production default. playwright.config.js loads .env.playwright.local*,
 // which set BASE_URL to the production origin for the credentialed member specs, so this
@@ -39,7 +40,7 @@ const PAGES = routeFilter.size ? ALL_PAGES.filter((page) => routeFilter.has(page
 const VIEWPORTS = viewportFilter.size ? ALL_VIEWPORTS.filter((viewport) => viewportFilter.has(viewport.name)) : ALL_VIEWPORTS;
 const SOURCE_FILES = [
   'assets/style.css', 'assets/membership-interview.js', 'assets/rank-projector.js', 'assets/page-sigil.js', 'assets/rank-orb.js',
-  'assets/vault-genome-strip.js', 'tests/mobile-audit.spec.js', 'scripts/lib/mobile-runtime-contract.cjs',
+  'assets/vault-genome-strip.js', 'tests/mobile-audit.spec.js', 'scripts/lib/mobile-runtime-contract.cjs', 'scripts/lib/mobile-audit-capture.cjs',
   'scripts/build-shell-assets.mjs', 'studio-hub/src/styles/hub.css',
   ...PAGES.map((page) => page.url === '/' ? 'index.html' : `${page.url.slice(1)}index.html`),
 ].filter((file) => fs.existsSync(path.join(__dirname, '..', file)));
@@ -294,9 +295,11 @@ for (const vp of VIEWPORTS) {
 
         // screenshot only mobile widths + new finding pages
         const shotPath = path.join(OUT_DIR, `${p.id}__${vp.name}.png`);
-        if (vp.isMobile || issues.length > 0) {
-          await page.screenshot({ path: shotPath, fullPage: true }).catch(() => {});
-        }
+        const screenshot = await captureCurrentCaseScreenshot({
+          requested: vp.isMobile || issues.length > 0,
+          file: path.relative(path.join(__dirname, '..'), shotPath).replace(/\\/g, '/'),
+          capture: () => page.screenshot({ path: shotPath, fullPage: true }),
+        });
 
         const record = {
           page: p.id,
@@ -306,7 +309,7 @@ for (const vp of VIEWPORTS) {
           status: resp.status(),
           issues,
           console: errors.slice(0, 10),
-          screenshot: fs.existsSync(shotPath) ? path.relative(path.join(__dirname, '..'), shotPath).replace(/\\/g, '/') : null,
+          screenshot,
         };
         appendFinding(record);
         const blockingIssues = issues.filter((issue) => issue.severity === 'P0' || issue.severity === 'P1');

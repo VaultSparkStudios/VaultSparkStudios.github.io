@@ -692,3 +692,24 @@ Three read-only audits and a research pass produced the public-beta plan. Applie
 Recovered S417 record from committed main and its authoritative handoff. Security/compliance and legal changes are committed; the handoff records consent scripts and served-folder pruning live, while the Worker untrusted-content rule and profile age screen remain unpromoted. Historical source and hosted checks cover their named candidates only. Real affected account journeys, full current staging parity and production promotion remain unfinished. This recovery closes the record as partial; it does not declare the prior beta plan or this new arc complete. Fresh doctor: 13 passing, 4 warnings, 0 blocking failures. Unit suite is running; no passing claim is made for it yet.
 
 S417 recovery verification update: npm run test:unit exited 0; 864 passed, 6 skipped, 0 failed across its three commands. Full build/release acceptance remains unverified.
+
+
+## Session 418 — 2026-12-01 — partial delivery/handoff
+
+Source 3a9660c55294 has a successful normal build, preserved mobile evidence and current rendered reviews. At 3a9660c55294, the primary browser E2E job passed; the required E2E workflow failed compliance step239. Lighthouse candidate and staging checks both passed, as did both accessibility checks. This does not establish a complete current source or release pass: local full565 failed on private-gallery discovery; the galleries were preserved outside the product tree and focused CSP checks then passed. Hosted compliance failed the missing S418 closeout boundary; its public-intelligence check passed.
+
+The latest backend13 installation failed and rolled back cleanly. Actual parser evidence identifies six JWT-protected routes rejected by the gateway plugin allowlist; The stage gateway repair is prepared, inert and independently reviewed; actual founder approval is pending. Authentication remains enforced. Final verification after this record is unmeasured at record time. Existing-account observations remain separate from the admitted new-profile pair, which cannot run under the no-new-accounts instruction. Kit access, Desk cloud inference repair and the D-S434 production-scope resolution remain open. The Desk keeps Brevo; Envolt remains design-only. No arc, native goal, production release or full closeout success is claimed.
+
+Recorded outcomes remain candidate-specific. Final verification following this writeback is unmeasured; historical failures and rollback evidence remain preserved. No autopilot success, arc/native completion or production acceptance is asserted.
+
+
+## Session 418 — authorized closeout followthrough checkpoint — 2026-12-01
+
+The founder explicitly requested closeout, normal main commit/push and full deployment followthrough. The reviewed scanner correction and gateway repair are authorized. Exact-E primary E2E, both Lighthouse jobs and both accessibility jobs passed; the required E2E workflow failed its compliance full-check at step239 because the committed checkout lacked this session closeout boundary. The separate local full run failed on private gallery discovery; that failure and the following partial diagnostic remain preserved and are not a complete source pass. Backend gateway health has positive read-only observations, but formal transition reconciliation, backend13, final candidate checks, affected account/provider acceptance and production readback remain separate unfinished outcomes. No new account, paid operation, public launch or completed release is recorded by this entry.
+
+The current Desk owning suite passed 67/67; this is local verification, not publication. Current gateway qualification passed separately; selected13 acceptance remains pending after an upstream rejection in the latest diagnostic. No deployment or full closeout success is inferred.
+
+
+## S418 Desk content production verification — 2026-12-01
+
+The December 1 Desk edition and reviewed image updates are live. Content candidate 7b2370af626cfb594f81c2f9e758846bda31f6c9 passed its staging-first release; the story and Desk index returned HTTP 200, the index linked the new story, and all three served images matched the reviewed bytes. The guarded publishing repair passed 67 owning tests and actual review of 84 captures. This is Desk content acceptance; the broader S418 source/backend/native/provider release remains open, and the separate cloud inference repair is still an owner dependency.

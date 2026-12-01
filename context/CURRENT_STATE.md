@@ -1,3 +1,23 @@
+## S418 scoped backend boundary verification — 2026-12-01
+
+Scoped isolated backend acceptance now passed: thirteen source-bound worker boots, both direct/public checkout closures, twelve missing/malformed authorization denials and four signature/algorithm/expiry probes. Existing resources and temporary-file cleanup were verified. This does not establish native-user, provider or production-executable equivalence; stored staging role credentials remain expired and require a bounded currency refresh.
+
+## S418 Desk content production verification — 2026-12-01
+
+The December 1 Desk edition and reviewed image updates are live. Content candidate 7b2370af626cfb594f81c2f9e758846bda31f6c9 passed its staging-first release; the story and Desk index returned HTTP 200, the index linked the new story, and all three served images matched the reviewed bytes. The guarded publishing repair passed 67 owning tests and actual review of 84 captures. This is Desk content acceptance; the broader S418 source/backend/native/provider release remains open, and the separate cloud inference repair is still an owner dependency.
+
+## S418 authorized followthrough checkpoint — 2026-12-01
+
+The founder has now authorized the reviewed gateway repair, the bounded scanner correction, closeout, normal main publication and deployment followthrough. Authorization is no longer pending. The original gateway transition remains a failed formal guard outcome, with full old-config equality false and no claimed rollback restoration. A separate actual current-gateway qualification passed on 2026-12-01 at 08:52:49 UTC: genuine parser exit 0, all nine other services exact, cleanup complete and legacy Auth/REST 401. The latest selected13 diagnostic reached all thirteen direct function probes and confirmed ordinary checkout is closed. The gift-checkout request was rejected before reaching its function, so selected13 acceptance remains pending. This attempt stopped before route activation and closed its owned runtime and temporary resources. Earlier failed attempts and their exact routing restoration remain historical evidence, not a claim that the latest attempt activated or rolled back routes. No authenticated, native/provider or production acceptance is inferred.
+
+Current scoped image and mobile evidence remains bound to its actual candidate. The latest exact-E primary browser, Lighthouse and accessibility jobs passed; compliance failed at missing closeout evidence. Subsequent source repairs require their own final normal build, pixels, complete source check and exact required CI. Preserve the failed and partial records; no completed arc or release is claimed.
+
+## S418 partial delivery record — 2026-12-01
+
+Source 3a9660c55294 has a successful normal build, preserved mobile evidence and current rendered reviews. At 3a9660c55294, the primary browser E2E job passed; the required E2E workflow failed compliance step239. Lighthouse candidate and staging checks both passed, as did both accessibility checks. This does not establish a complete current source or release pass: local full565 failed on private-gallery discovery; the galleries were preserved outside the product tree and focused CSP checks then passed. Hosted compliance failed the missing S418 closeout boundary; its public-intelligence check passed.
+
+The latest backend13 installation failed and rolled back cleanly. Actual parser evidence identifies six JWT-protected routes rejected by the gateway plugin allowlist; The stage gateway repair is prepared, inert and independently reviewed; actual founder approval is pending. Authentication remains enforced. Final verification after this record is unmeasured at record time. Existing-account observations remain separate from the admitted new-profile pair, which cannot run under the no-new-accounts instruction. Kit access, Desk cloud inference repair and the D-S434 production-scope resolution remain open. The Desk keeps Brevo; Envolt remains design-only. No arc, native goal, production release or full closeout success is claimed.
+
 ## S418 verification checkpoint — 2026-11-30
 
 The Desk's November 30 story and images are live; unattended cloud publishing still needs its inference endpoint repaired. Keep the current subscriber provider until Envolt delivery exists. Adult eligibility, closed checkout and service-only push changes pass focused source checks. The current Worker executable is verified on isolated staging with existing bindings preserved. Backend, final visual/source/CI and authenticated acceptance remain open. Production closure awaits resolution of the recorded promotion-scope conflict; external marketing cleanup lacks access. Existing holds remain. This is an active checkpoint, not closeout or release completion.

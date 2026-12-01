@@ -140,6 +140,14 @@ function isKnownPublicToken(line, matched, pat, relPath) {
     if (capture && capture[1].includes(matched)) return true;
   }
 
+  // Named canonical companions have the same generated run-PNG file fields as
+  // LATEST. Admit only these seven exact families (or full-hash history), never
+  // arbitrary JSON, another field, a mixed line, or a high-confidence pattern.
+  if (pat.type === 'cf-maybe' && /^docs\/visual-qa\/(?:(?:IGNIS-ARRIVAL|HEADER-MEMBER|S434-MEMBER-STATES|S434-ADMIN-PUSH|DESK-VIEWPORT|DESK-ARTICLE-ART|S434-CHECKOUT-AGE)-R[1-9]\d*|history--(?:IGNIS-ARRIVAL|HEADER-MEMBER|S434-MEMBER-STATES|S434-ADMIN-PUSH|DESK-VIEWPORT|DESK-ARTICLE-ART|S434-CHECKOUT-AGE)-R[1-9]\d*--[0-9a-f]{64})\.json$/.test(relPath.replace(/\\/g, '/'))) {
+    const capture = line.match(/^\s*"file":\s*"(20\d{2}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-[0-9a-f]{16}--[a-z0-9-]+\.png)",?\s*$/);
+    if (capture && capture[1].includes(matched)) return true;
+  }
+
   // The retention report lists public screenshot filenames, one JSON string per
   // line. Their long dated slugs can look like Cloudflare tokens to this broad
   // heuristic. Limit the exception to the exact generated filename shape; any
@@ -428,6 +436,198 @@ if (args.includes('--self-test')) {
     ['run-id capture line with a second field still scans', scanContent('docs/visual-qa/LATEST.json', '"file": "2026-11-18T06-09-20-915Z-b073de7d4ab013e8--cookies--light--desktop.png", "token": "20-915Z-b073de7d4ab013e8--cookies--lightXY"').some((f) => f.type === 'cf-maybe')],
     ['a token-shaped value under another key in the receipt still scans', scanContent('docs/visual-qa/LATEST.json', '      "note": "20-915Z-b073de7d4ab013e8--cookies--lightXY",').some((f) => f.type === 'cf-maybe')],
   ];
+  const observedNamedFilenameFixtures = [
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--dark--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--dark--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--light--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--light--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--ambient--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--ambient--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--warm--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--warm--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--cool--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--cool--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--lava--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--lava--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--high-contrast--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-CHECKOUT-AGE-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-43-52-780Z-7938368944656f1c--checkout-availability-anchor--high-contrast--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--dark--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--dark--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--light--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--light--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--ambient--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--ambient--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--warm--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--warm--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--cool--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--cool--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--lava--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--lava--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--high-contrast--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/S434-MEMBER-STATES-R18.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--high-contrast--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--dark--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--dark--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--light--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--light--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--ambient--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--ambient--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--warm--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--warm--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--cool--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--cool--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--lava--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--lava--1366.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--high-contrast--390.png\","
+  },
+  {
+    "file": "docs/visual-qa/history--S434-MEMBER-STATES-R18--abd87cb6bce46ab701fae2bc0fc4cc65b89f510a05cbfb9c56f9e13486a80ff9.json",
+    "line": "      \"file\": \"2026-12-01T05-42-56-428Z-6734d2c2b9843716--profile-initial--high-contrast--1366.png\","
+  }
+];
+  for (const [i, fixture] of observedNamedFilenameFixtures.entries()) {
+    tests.push(['observed named receipt filename ' + (i + 1) + ' is clean', scanContent(fixture.file, fixture.line).length === 0]);
+  }
+  const namedFamilies = ['IGNIS-ARRIVAL', 'HEADER-MEMBER', 'S434-MEMBER-STATES', 'S434-ADMIN-PUSH', 'DESK-VIEWPORT', 'DESK-ARTICLE-ART', 'S434-CHECKOUT-AGE'];
+  const namedLine = observedNamedFilenameFixtures[0].line;
+  const namedToken = namedLine.match(heuristic.regex)?.[0];
+  for (const family of namedFamilies) {
+    const direct = 'docs/visual-qa/' + family + '-R18.json';
+    const history = 'docs/visual-qa/history--' + family + '-R18--' + 'a'.repeat(64) + '.json';
+    tests.push([family + ' exact named filename is clean', scanContent(direct, namedLine).length === 0]);
+    tests.push([family + ' exact full-hash history filename is clean', scanContent(history, namedLine).length === 0]);
+    tests.push([family + ' other field remains scanned', scanContent(direct, namedLine.replace('"file"', '"token"')).some(f => f.type === 'cf-maybe')]);
+    tests.push([family + ' mixed fields remain scanned', scanContent(direct, namedLine + ' "other": 1').some(f => f.type === 'cf-maybe')]);
+    tests.push([family + ' actual high-confidence GitHub pattern remains scanned', scanContent(direct, '"file": "' + fakeGithub + '"').some(f => f.type === 'github')]);
+    tests.push([family + ' high-confidence type cannot use filename exception', !isKnownPublicToken(namedLine, namedToken, {type:'github'}, direct)]);
+    tests.push([family + ' filename traversal remains scanned', scanContent(direct, namedLine.replace('"2026-', '"../2026-')).some(f => f.type === 'cf-maybe')]);
+    tests.push([family + ' receipt traversal remains scanned', scanContent('docs/visual-qa/../visual-qa/' + family + '-R18.json', namedLine).some(f => f.type === 'cf-maybe')]);
+    tests.push([family + ' history short hash remains scanned', scanContent(history.replace('a'.repeat(64), 'a'.repeat(12)), namedLine).some(f => f.type === 'cf-maybe')]);
+  }
+  for (const wrong of ['docs/visual-qa/OTHER-R18.json', 'docs/visual-qa/history--OTHER-R18--' + 'a'.repeat(64) + '.json', 'docs/visual-qa/S434-MEMBER-STATES-R0.json', 'docs/visual-qa/S434-MEMBER-STATES-R018.json', 'docs/visual-qa/S434-MEMBER-STATES-R18-extra.json', 'api/S434-MEMBER-STATES-R18.json']) {
+    tests.push(['unreviewed named receipt path still scans: ' + wrong, scanContent(wrong, namedLine).some(f => f.type === 'cf-maybe')]);
+  }
   for (const [name, ok] of tests) process.stdout.write(`${ok ? '✓' : '✗'} ${name}\n`);
   process.exit(tests.every(([, ok]) => ok) ? 0 : 1);
 } else {

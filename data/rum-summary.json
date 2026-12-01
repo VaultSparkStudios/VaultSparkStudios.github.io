@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-11-23T17:34:07.008Z",
+  "generatedAt": "2026-12-01T09:52:58.364Z",
   "generatedBy": "scripts/pull-rum-summary.mjs",
   "source": "data\\rum-history.ndjson",
   "windowDays": 7,
@@ -10,58 +10,46 @@
     "cls": 0.1,
     "inp": 200
   },
-  "totalSamples": 7,
+  "totalSamples": 9,
   "sufficientRoutes": 0,
   "cwvPassRate": null,
   "cwvPassRouteCount": 0,
   "cwvMeasuredRouteCount": 0,
   "routes": {
-    "/": {
+    "/games/": {
       "samples": 1,
       "sufficient": false,
       "cwvPass": true,
       "p75": {
-        "lcp": 763,
+        "lcp": 0,
         "cls": 0,
         "inp": 0,
-        "fcp": 62,
-        "ttfb": 0
+        "fcp": 147,
+        "ttfb": 85
       }
     },
     "/games/franchise-architect/": {
-      "samples": 2,
-      "sufficient": false,
-      "cwvPass": true,
-      "p75": {
-        "lcp": 366,
-        "cls": 0,
-        "inp": 64,
-        "fcp": 311,
-        "ttfb": 390
-      }
-    },
-    "/games/gridiron-gm/": {
       "samples": 3,
       "sufficient": false,
       "cwvPass": true,
       "p75": {
-        "lcp": 1228,
-        "cls": 0.002,
-        "inp": 0,
-        "fcp": 1228,
-        "ttfb": 611
+        "lcp": 520,
+        "cls": 0.0015,
+        "inp": 80,
+        "fcp": 520,
+        "ttfb": 129
       }
     },
-    "/news/2026-09-01/anthropic-releases-claude-fable-5-1-and-claude-mythos/": {
-      "samples": 1,
+    "/games/gridiron-gm/": {
+      "samples": 5,
       "sufficient": false,
-      "cwvPass": false,
+      "cwvPass": true,
       "p75": {
-        "lcp": 3160,
-        "cls": 0.0017,
-        "inp": 0,
-        "fcp": 3160,
-        "ttfb": 1274
+        "lcp": 656,
+        "cls": 0.0015,
+        "inp": 40,
+        "fcp": 656,
+        "ttfb": 203
       }
     }
   }

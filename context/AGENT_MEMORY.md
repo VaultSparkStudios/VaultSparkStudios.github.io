@@ -1,3 +1,7 @@
+## S418 current durable continuation — 2026-12-01
+
+Continue the same bound S418 invocation, not a new arc. Scoped source, image and Worker proofs retain their exact historical candidates. Gateway/scanner repairs and closeout/main/deployment followthrough are authorized; verify their actual outcomes. Keep final source, backend13, affected existing-account/provider, production scope/readback and external marketing dependencies distinct. A retained PNG is not a current capture; record only successful current screenshot calls. Closeout narrative must precede capture source; later evidence-only successors cannot contain ordinary context changes. Do not borrow old full checks or treat positive read-only health as native acceptance.
+
 <!-- S406-explicit-closeout-production-2026-10-29 -->
 # Current durable memory — S406 explicit closeout
 

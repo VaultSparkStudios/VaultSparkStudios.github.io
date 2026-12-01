@@ -1,3 +1,16 @@
+## S418 scoped backend boundary verification — 2026-12-01
+
+Scoped isolated backend acceptance now passed: thirteen source-bound worker boots, both direct/public checkout closures, twelve missing/malformed authorization denials and four signature/algorithm/expiry probes. Existing resources and temporary-file cleanup were verified. This does not establish native-user, provider or production-executable equivalence; stored staging role credentials remain expired and require a bounded currency refresh.
+
+Last reviewed: 2026-12-01 (S418 partial record)
+Overall status: yellow — final verification unmeasured at record time.
+
+## S418 partial delivery record — 2026-12-01
+
+Source 3a9660c55294 has a successful normal build, preserved mobile evidence and current rendered reviews. At 3a9660c55294, the primary browser E2E job passed; the required E2E workflow failed compliance step239. Lighthouse candidate and staging checks both passed, as did both accessibility checks. This does not establish a complete current source or release pass: local full565 failed on private-gallery discovery; the galleries were preserved outside the product tree and focused CSP checks then passed. Hosted compliance failed the missing S418 closeout boundary; its public-intelligence check passed.
+
+The current stage gateway separately passed qualification, while its earlier failed transition remains preserved and full old-configuration equality remains false. The latest selected13 diagnostic reached all thirteen direct function probes and confirmed ordinary checkout is closed. The gift-checkout request was rejected before reaching its function, so selected13 acceptance remains pending. This attempt stopped before route activation and closed its owned runtime and temporary resources. Earlier failed attempts and their exact routing restoration remain historical evidence, not a claim that the latest attempt activated or rolled back routes. Authentication remains enforced. Final verification after this record is unmeasured. No native/provider, production release or full closeout success is claimed. The admitted new-profile pair remains subject to the no-new-accounts instruction. Marketing access, Desk cloud inference repair and the recorded production-scope hold remain open. The Desk keeps Brevo; Envolt remains design-only.
+
 Last reviewed: 2026-11-22 (S417 recovered partial closeout)
 Overall status: yellow — S417 partial record recovered; full release acceptance pending.
 

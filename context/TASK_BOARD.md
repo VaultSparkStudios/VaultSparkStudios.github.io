@@ -1,15 +1,19 @@
-## S418 current waves — 2026-11-30
+## S418 Desk content production verification — 2026-12-01
 
-- [x] Recover work; retain startup/audit.
-- [x] Source-check closed checkout, adult eligibility and service-only push.
-- [x] Verify staging Worker/bindings.
-- [x] Publish current Desk story/images.
-- [ ] Verify backend and final visuals.
-- [ ] Pass full source/required CI.
-- [ ] Verify member/investor refusal, recovery, logout and marketing cleanup.
-- [ ] Resolve scope; verify staging, production, rollback and closeout.
+The December 1 Desk edition and reviewed image updates are live. Content candidate 7b2370af626cfb594f81c2f9e758846bda31f6c9 passed its staging-first release; the story and Desk index returned HTTP 200, the index linked the new story, and all three served images matched the reviewed bytes. The guarded publishing repair passed 67 owning tests and actual review of 84 captures. This is Desk content acceptance; the broader S418 source/backend/native/provider release remains open, and the separate cloud inference repair is still an owner dependency.
 
-All twelve outcomes: [IMPLEMENT_PLAN](../docs/IMPLEMENT_PLAN.md). Inference repair and marketing access remain dependencies; keep the current subscriber provider.
+## S418 partial delivery — 2026-12-01
+
+- [x] Source repairs, current Worker staging, scoped pixels and evidence preservation.
+- [x] Obtain scoped authorization for the reviewed gateway and scanner repairs.
+- [x] Reconcile current gateway and verify scoped backend13 installation/boundaries — 29 installation observations and four JWT probes passed; general credential/native/provider readiness remains separate.
+- [ ] Final source/build, rendered receipts, full565 and exact hosted acceptance.
+- [ ] Existing-account/provider acceptance; no new profiles/accounts.
+- [ ] Kit access, Desk cloud repair and D-S434 production scope remain open.
+- [ ] [SIL] Complete frozen writebacks before final capture.
+- [ ] [SIL] Distinguish scoped account observations from new-profile acceptance.
+
+Twelve outcomes: [IMPLEMENT_PLAN](../docs/IMPLEMENT_PLAN.md). Partial record; no native/arc completion. The Desk keeps Brevo; Envolt remains design-only.
 
 <!-- S417-active-waves -->
 ## S417 — recovery and selected outcomes
@@ -574,7 +578,7 @@ Completed single-line rows are preserved verbatim in [TASK_BOARD_ARCHIVE.md](arc
 
 - [x] **[S334][CI/P1] Two CI workflows are red, neither newly broken by S334 — confirm before touching either.** `E2E Test Suite / compliance` fails on `sibling-readme-missing` for Call-Of-Doodie, Gridiron-GM, mindframe and Solara: those sibling repos are not checked out on the runner, and the job was already failing this way at `8a44a027` (00:32 on 2026-09-01, before any S334 commit). The `e2e` job itself passes, including the Mobile rendered-runtime release contract. `Lighthouse CI` fails on one route at a time with a different route each run — `/community/` at −0.11 on `3881729`, then a news article at 0.88 vs 0.90 on `ae8a11f` — which is lab volatility on that runner, not a regression. Do NOT lower either threshold; corroborate across runs first. **S335: confirmed, not touched; the sibling-readme failure is runner-environmental and Lighthouse volatility policy is shared — left as-is per triage note.**
 
-- [ ] **[S334][MOBILE/P2] The mobile audit measures PRODUCTION by default, so it cannot see an undeployed change.** playwright's baseURL defaults to `https://vaultsparkstudios.com`, and a local pass on a not-yet-deployed page is measuring the OLD live page. That is exactly how a P1 tap-target on the new pathway route reached CI: six local runs passed because they were probing the previous version. Set `BASE_URL` to a local preview when verifying an unshipped change, and add a route to the audit list only AFTER the deploy that ships it. Also run it at default concurrency — a `--workers=4` pass raced on findings.jsonl and persisted 139 of 215 cells, which reads as missing matrix cells rather than lost writes.
+- [x] **[S334][MOBILE/P2] The mobile audit measures PRODUCTION by default, so it cannot see an undeployed change.** playwright's baseURL defaults to `https://vaultsparkstudios.com`, and a local pass on a not-yet-deployed page is measuring the OLD live page. That is exactly how a P1 tap-target on the new pathway route reached CI: six local runs passed because they were probing the previous version. Set `BASE_URL` to a local preview when verifying an unshipped change, and add a route to the audit list only AFTER the deploy that ships it. Also run it at default concurrency — a `--workers=4` pass raced on findings.jsonl and persisted 139 of 215 cells, which reads as missing matrix cells rather than lost writes. — **DONE S418:** local BASE_URL/production opt-in; 215 probes/131 current PNGs, omissions retained.
 
 - [x] **[S334][BUILD/P2] One generator is non-idempotent and it makes the receipt cascade unwinnable.** Every `npm run build` rewrites a single `<style id="vs-yas-style">` line on `changelog/index.html`, which changes the candidate manifest, which invalidates the hash-bound mobile and visual receipts, which costs a ~26-minute re-probe. Find the writer (no script in `scripts/` greps for `vs-yas`) and make its output deterministic. Until then, the working order is: build once, settle, capture receipts, push — and never run a build between capture and push. **S335: root cause was a cascade gap, not non-determinism (D-S335.8); route-consolidation writer removed, 16 duplicate build invocations dropped, idempotence proven by a second build with an empty git status.**
 
@@ -584,7 +588,7 @@ Completed single-line rows are preserved verbatim in [TASK_BOARD_ARCHIVE.md](arc
 
 - [x] **[S334][UX/P2] The footer still names two retired routes.** `Vault Portal` (`/vault-portal/`) and `Value Breakdown` (`/membership-value/`) remain in the sitewide footer. Both now resolve via edge 301s rather than 404s, so nothing is broken — but the footer advertises routes that no longer exist as destinations. The footer is written by `propagate-nav.mjs`, which is the documented S329 landmine (its hand-maintained arrays are stale against the registry-driven pages), so this needs the arrays reconciled first, not a direct edit. **S335: propagate-nav footer reconciled (4 retired links → live anchors), 13 stubs deleted for good — the generator that re-rendered them is now a court.**
 
-- [ ] **[S334][PERF/P3] Two audit items were disproved, not deferred — do not re-raise them without new measurement.** The homepage's inline CSS is page-unique (7% overlap with the shared sheet) and its measured mobile LCP is ~900ms; the member dashboard measures FCP 860ms at 1,414 DOM nodes. A controlled A/B also confirmed S275's blocking-stylesheet decision (724ms vs 752ms median FCP), and the alarming 4,724ms `/games/` reading was a cold-start artifact of the first page load in a fresh browser process. Any future perf work here starts from a warmed-browser measurement, not from document size.
+- **RESOLVED S418 — no action; standing guardrail, no delivery credit.** **[S334][PERF/P3] Two audit items were disproved, not deferred — do not re-raise them without new measurement.** The homepage's inline CSS is page-unique (7% overlap with the shared sheet) and its measured mobile LCP is ~900ms; the member dashboard measures FCP 860ms at 1,414 DOM nodes. A controlled A/B also confirmed S275's blocking-stylesheet decision (724ms vs 752ms median FCP), and the alarming 4,724ms `/games/` reading was a cold-start artifact of the first page load in a fresh browser process. Any future perf work here starts from a warmed-browser measurement, not from document size.
 
 - [ ] **[S333][NEWS/P1] Readable-source breadth is the last untouched lever, and it is now isolated.** ~70 topics are blocked by nothing except having no readable body: they are corroborated, castable, fresh, and unusable because every source is a Google News redirect. Corroboration cannot help them and clustering cannot either. The only remaining approaches are more publisher-direct feeds (probe reachability and 72h freshness first, as S333 did — four were added this way) or resolving aggregator items to publisher URLs by matching on entities rather than the current same-outlet headline rule. Measure with `--scan`, whose single-blocker headroom tally now reports this number directly.
 

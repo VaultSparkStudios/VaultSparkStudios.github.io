@@ -12,7 +12,8 @@ import sharp from 'sharp';
 import { imageHash, inspectDeskEmailArt, verifyDeskEmailArt, deskArtGenerationCommands, validDeskDate } from '../scripts/lib/desk-email-art.mjs';
 import { prepareDeskEmail, parsePreparationArgs } from '../scripts/prepare-desk-email.mjs';
 import { main as digest, SITE, BREVO_API } from '../scripts/build-desk-dispatch-digest.mjs';
-import { explicitArtScope, scopedPendingImages, existingArtPreparation, pendingImages, ingestScopeArgs, reviewArtRounds } from '../scripts/desk-art-autopilot.mjs';
+import { explicitArtScope, scopedPendingImages, existingArtPreparation, pendingImages, ingestScopeArgs, reviewArtRounds, refreshIngestedArtProvenance, reviewedDeskResumeSnapshot, admitReviewedDeskResume, SUBSCRIPTION_WORKTREE_SOURCES as resumeAuthorSources } from '../scripts/desk-art-autopilot.mjs';
+import { normalizeRaster } from '../scripts/ingest-news-art.mjs';
 import { EDITORIAL_PANEL_BUDGETS, SATIRE_CARTOON_BUDGETS } from '../scripts/lib/news-memes.mjs';
 
 const DATE='2026-11-09', now=new Date(DATE+'T23:30:00Z');
@@ -69,6 +70,67 @@ const quiet=async fn=>{const log=console.log;console.log=()=>{};try{return await
 
 test('required reviewed banner passes without an undeclared optional cartoon',()=>{
  const f=fixture();try{assert.equal(f.inspect().ready,true);assert.deepEqual(f.inspect().rows.map(r=>r.kind),['banner']);assert.equal(deskArtGenerationCommands(f.inspect()).length,0);}finally{f.clean();}
+});
+
+test('final ingest refresh uses the actual encoder after satire changes full-story provenance',async()=>{
+ const f=fixture({count:2});try{
+  const story=f.day.stories[0],id=DATE+'--'+story.slug,source=story.visual.artSource;
+  const sourceBefore=fs.readFileSync(path.join(f.root,source));
+  const unrelated=[...articleArtOutputs(DATE,'story-1','banner'),articleArtProofPath(DATE,'story-1','banner')]
+   .map(file=>({file,bytes:fs.readFileSync(path.join(f.root,file))}));
+  story.visual.satireCartoon={artSource:'data/news-desk/art/'+id+'--satire.png',kind:'satire-cartoon',sha256:imageHash(png),reviewer:'offline fixture',semanticVerified:false,caricature:false,persona:'dot',register:'chart',caption:story.memeLine.text,alt:'AI-generated satirical cartoon showing an imaginary fixture illustration for an offline workflow test.'};
+  f.write(story.visual.satireCartoon.artSource,png);f.save();
+  await renderArticleArt(f.root,f.day,story,'satire');
+  assert.deepEqual(f.inspect().rows.find(r=>r.slug===story.slug&&r.kind==='banner').reasons,['derivative-provenance-stale-inputs']);
+  assert.equal(f.inspect().rows.find(r=>r.kind==='satire').ready,true);
+  const dayBefore=fs.readFileSync(path.join(f.root,'data/news-desk/days/'+DATE+'.json')),calls=[];
+  const result=await refreshIngestedArtProvenance({root:f.root,approved:{banner:[],satire:[id+'@'+imageHash(png).slice(0,16)+'+none']},runNode:async(...args)=>{
+   calls.push(args);await renderArticleArt(f.root,f.day,story,'banner');return{status:0};
+  }});
+  assert.deepEqual(calls,[['scripts/build-news-desk.mjs','--rebuild','--refresh-art-only',DATE+'/'+story.slug]]);
+  assert.deepEqual(result,{selectedStories:1,refreshedBanners:[DATE+'/'+story.slug]});assert.equal(f.inspect().ready,true);
+  assert.ok(fs.readFileSync(path.join(f.root,source)).equals(sourceBefore));
+  assert.ok(fs.readFileSync(path.join(f.root,'data/news-desk/days/'+DATE+'.json')).equals(dayBefore));
+  for(const row of unrelated)assert.ok(fs.readFileSync(path.join(f.root,row.file)).equals(row.bytes),row.file);
+ }finally{f.clean();}
+});
+
+test('final ingest refresh refuses unreviewed source before any encoder invocation',async()=>{
+ const f=fixture();try{f.day.stories[0].visual.pixelInspection.reviewed=false;f.save();let calls=0;
+  await assert.rejects(refreshIngestedArtProvenance({root:f.root,approved:{banner:[DATE+'--story-0@'+imageHash(png).slice(0,16)],satire:[]},runNode:()=>{calls++;throw Error('must not encode');}}),/source\/derivative repair/);
+  assert.equal(calls,0);
+ }finally{f.clean();}
+});
+
+test('final ingest refresh refuses failed encoding and a false successful no-op',async()=>{
+ const f=fixture();try{f.day.stories[0].hook+=' changed';f.save();const options={root:f.root,approved:{banner:[DATE+'--story-0@'+imageHash(png).slice(0,16)],satire:[]}};
+  await assert.rejects(refreshIngestedArtProvenance({...options,runNode:()=>({status:1})}),/encoding failed/);
+  await assert.rejects(refreshIngestedArtProvenance({...options,runNode:()=>({status:0})}),/remains unverified/);
+  assert.equal(f.inspect().ready,false);
+ }finally{f.clean();}
+});
+
+async function reviewedResumeFixture(){
+ const art=fixture(),root=fs.mkdtempSync(path.join(os.tmpdir(),'desk-reviewed-resume-')),worktree=path.join(root,'.cache/desk-art-staging/_wt');fs.mkdirSync(worktree,{recursive:true});fs.cpSync(art.root,worktree,{recursive:true});art.clean();
+ const write=(file,bytes)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes);};
+ const common=path.join(root,'.git'),gitDir=path.join(common,'worktrees','resume');fs.mkdirSync(gitDir,{recursive:true});write(path.join(worktree,'.git'),'gitdir: '+gitDir+'\n');
+ for(const file of resumeAuthorSources){let data=fs.existsSync(path.join(worktree,file))?fs.readFileSync(path.join(worktree,file)):Buffer.from('fixture source');write(path.join(worktree,file),data);write(path.join(root,file),file==='scripts/desk-art-autopilot.mjs'?fs.readFileSync(new URL('../scripts/desk-art-autopilot.mjs',import.meta.url)):data);}
+ const dayFile=path.join(worktree,'data/news-desk/days/'+DATE+'.json'),day=JSON.parse(fs.readFileSync(dayFile)),story=day.stories[0],id=DATE+'--'+story.slug,stage=path.join(worktree,'.cache/desk-art-staging',id);
+ write(path.join(stage,'art.png'),png);const stagedSha=imageHash(png),normalized=await normalizeRaster(path.join(stage,'art.png'),stagedSha);write(path.join(worktree,story.visual.artSource),normalized);story.visual.pixelInspection.sha256=imageHash(normalized);write(dayFile,JSON.stringify(day));
+ const review={banner:{pass:true,caricature:false,checks:{noText:true,noRealPerson:true,landmarksMatchCountry:true,fitsStory:true,notPlaceholder:true},reasons:[],reviewer:'auto-review:codex (D-S368.10)',sha256:stagedSha}};write(path.join(stage,'review.json'),JSON.stringify(review));
+ const buffers=Object.fromEntries(articleArtOutputs(DATE,story.slug,'banner').map(file=>[file,fs.readFileSync(path.join(worktree,file))]));sealArticleArtRender(worktree,beginArticleArtRender(worktree,day,story,'banner'),day,story,buffers);
+ const commands=[],run=(cwd,...args)=>{commands.push(args);let out;if(args.join(' ')==='rev-parse --git-common-dir')out=common;else if(args.join(' ')==='rev-parse --show-toplevel')out=worktree;else if(args.join(' ')==='rev-parse --absolute-git-dir')out=gitDir;else if(args[0]==='worktree'&&args[1]==='list')out='worktree '+worktree+'\0HEAD '+'a'.repeat(40)+'\0detached\0';else if(args.join(' ')==='rev-parse HEAD')out='a'.repeat(40);else if(args[0]==='status')out='?? data/news-desk/days/'+DATE+'.json\0';else throw Error('Mutating or unexpected Git command: '+args.join(' '));return{status:0,out};};
+ const checkpoint={schemaVersion:1,kind:'desk-reviewed-ingest-resume-v1',reviewedBy:'root',operatorSha256:imageHash(fs.readFileSync(path.join(root,'scripts/desk-art-autopilot.mjs'))),snapshot:reviewedDeskResumeSnapshot({root,worktree,run}),authorSources:resumeAuthorSources.map(file=>({file,sha256:imageHash(fs.readFileSync(path.join(worktree,file)))})),edition:{date:DATE,edition:'wire'},images:[{id,kind:'banner',reviewSha256:imageHash(fs.readFileSync(path.join(stage,'review.json'))),stagedSha256:stagedSha,sourceSha256:imageHash(normalized)}],pixelReview:{file:'.cache/S418/fixture.json',sha256:'0'.repeat(64)}};
+ return{root,worktree,run,commands,checkpoint,gitDir,stage,dayFile,clean:()=>fs.rmSync(root,{recursive:true,force:true})};
+}
+test('reviewed-ingest resume admits the exact dirty tree and normalized reviewed source without preparation or models',async()=>{
+ const f=await reviewedResumeFixture();try{const before=fs.readFileSync(f.dayFile),pixels=[];const admitted=await admitReviewedDeskResume(f.checkpoint,{root:f.root,worktree:f.worktree,run:f.run,validatePixels:async()=>{pixels.push('validated');}});assert.equal(admitted.approved.banner.length,1);assert.equal(admitted.approved.satire.length,0);await admitted.revalidatePixels();assert.equal(pixels.length,2);assert.ok(fs.readFileSync(f.dayFile).equals(before));assert.equal(f.commands.some(a=>['checkout','reset','clean','fetch','merge'].includes(a[0])||a[0]==='worktree'&&a[1]!=='list'),false);}finally{f.clean();}
+});
+test('reviewed-ingest resume refuses dirty drift, changed review/source and unrelated author code',async()=>{
+ for(const kind of ['dirty','review','source','author']){const f=await reviewedResumeFixture();try{if(kind==='dirty')fs.appendFileSync(f.dayFile,' ');if(kind==='review')fs.appendFileSync(path.join(f.stage,'review.json'),' ');if(kind==='source')fs.appendFileSync(path.join(f.worktree,'data/news-desk/art/'+DATE+'--story-0.png'),'drift');if(kind==='author')fs.appendFileSync(path.join(f.root,'scripts/author-news-edition.mjs'),'drift');let pixels=0;await assert.rejects(admitReviewedDeskResume(f.checkpoint,{root:f.root,worktree:f.worktree,run:f.run,validatePixels:async()=>{pixels++;}}),/refused/);assert.equal(pixels,0);}finally{f.clean();}}
+});
+test('reviewed-ingest resume refuses duplicate approvals, missing pixel approval and an in-progress merge',async()=>{
+ const f=await reviewedResumeFixture();try{const options={root:f.root,worktree:f.worktree,run:f.run};const duplicate=structuredClone(f.checkpoint);duplicate.images.push(duplicate.images[0]);await assert.rejects(admitReviewedDeskResume(duplicate,{...options,validatePixels:async()=>{throw Error('must not reach pixels');}}),/image identity/);await assert.rejects(admitReviewedDeskResume(f.checkpoint,{...options,validatePixels:async()=>{throw Error('actual pixel approval missing');}}),/pixel approval missing/);fs.writeFileSync(path.join(f.gitDir,'MERGE_HEAD'),'merge');assert.throws(()=>reviewedDeskResumeSnapshot(options),/in-progress/);}finally{f.clean();}
 });
 for(const [name,change]of[
  ['procedural fallback',f=>{f.day.stories[0].visual.generatedArt=false;f.day.stories[0].visual.pixelInspection.kind='procedural-fallback';f.day.stories[0].visual.pixelInspection.reviewed=false;}],

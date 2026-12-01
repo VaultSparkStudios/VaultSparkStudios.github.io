@@ -247,7 +247,7 @@ export function checkedDeskGit(run, ...args) {
   return result;
 }
 /** Preserve dirty/unpublished owned worktrees without resetting or deleting any bytes. */
-export function prepareOwnedDeskWorktree({ root = ROOT, worktree = WT, run = (cwd, ...args) => sh('git', args, { cwd }) } = {}) {
+export function prepareOwnedDeskWorktree({ root = ROOT, worktree = WT, run = (cwd, ...args) => sh('git', args, { cwd }), inspectOnly = false } = {}) {
   root = path.resolve(root); worktree = path.resolve(worktree);
   const home = path.join(root, '.cache', 'desk-art-staging');
   const present = file => { try { fs.lstatSync(file); return true; } catch (error) { if (error.code === 'ENOENT') return false; throw error; } };
@@ -260,7 +260,7 @@ export function prepareOwnedDeskWorktree({ root = ROOT, worktree = WT, run = (cw
       if (present(current) && (fs.lstatSync(current).isSymbolicLink() || !fs.lstatSync(current).isDirectory())) throw Error('Desk worktree parent is linked or not a directory');
     }
   }
-  safeParents(home); fs.mkdirSync(home, { recursive: true }); safeParents(home);
+  safeParents(home); if (!inspectOnly) fs.mkdirSync(home, { recursive: true }); safeParents(home);
   const checked = (cwd, ...args) => checkedDeskGit((...a) => run(cwd, ...a), ...args).out;
   const common = cwd => fs.realpathSync(path.resolve(cwd, checked(cwd, 'rev-parse', '--git-common-dir').trim()));
   const rootCommon = common(root);
@@ -277,6 +277,11 @@ export function prepareOwnedDeskWorktree({ root = ROOT, worktree = WT, run = (cw
   const status = cwd => checked(cwd, 'status', '--porcelain=v1', '-z', '--untracked-files=all');
   const allStatus = cwd => checked(cwd, 'status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignored=matching');
   const head = cwd => checked(cwd, 'rev-parse', 'HEAD').trim();
+  if (inspectOnly) {
+    const gitDir = identity(worktree);
+    if (['MERGE_HEAD', 'rebase-merge', 'rebase-apply', 'CHERRY_PICK_HEAD', 'REVERT_HEAD'].some(f => present(path.join(gitDir, f)))) throw Error('Desk resume has an in-progress Git operation');
+    return { worktree, gitDir, commonGitDir: rootCommon, head: head(worktree), status: status(worktree) };
+  }
   const destination = checked(root, 'rev-parse', '--verify', 'origin/main').trim();
   if (!/^[a-f0-9]{40}$/.test(destination)) throw Error('Desk origin/main identity unreadable');
   let preserved = null;
@@ -442,10 +447,13 @@ export function subscriptionEditionPlan(date, edition) {
   ];
 }
 export function runRequiredEditionCommands(commands, run) {
+  const receipts = [];
   for (const command of commands) {
     const result = run(...command);
     if (!result || result.status !== 0) throw Error('Desk edition step refused: ' + command[0]);
+    receipts.push({command,actualExit:result.status,outputSha256:crypto.createHash('sha256').update(result.out||'').digest('hex')});
   }
+  return receipts;
 }
 export const SUBSCRIPTION_WORKTREE_SOURCES = [
   'scripts/desk-art-autopilot.mjs','scripts/author-news-edition.mjs','scripts/lib/desk-subscription-author.mjs',
@@ -489,22 +497,137 @@ const EDITION_GATES = [
   ['scripts/crawl-all-pages.mjs'],['scripts/check-content-lane-purity.mjs','--self-test'],
 ];
 
+/** Re-encode selected reviewed banners after the final ingest changes full-story inputs. */
+export async function refreshIngestedArtProvenance({ root = WT, approved, runNode = node } = {}) {
+  const selected = new Map();
+  for (const entry of [...approved.banner, ...approved.satire]) {
+    const match = /^(\d{4}-\d{2}-\d{2})--([a-z0-9][a-z0-9-]*)@[a-f0-9]{16}(?:\+(?:caricature|none))?$/.exec(entry);
+    if (!match) throw Error('Invalid ingested art identity');
+    const [, date, slug] = match;
+    if (new Date(date + 'T00:00:00Z').toISOString().slice(0, 10) !== date) throw Error('Invalid ingested art date');
+    if (!selected.has(date)) selected.set(date, new Set());
+    selected.get(date).add(slug);
+  }
+  const inspect = () => [...selected].map(([date, slugs]) => {
+    const day = JSON.parse(fs.readFileSync(path.join(root, 'data/news-desk/days', date + '.json')));
+    const stories = day.stories.filter(story => slugs.has(story.slug));
+    if (day.date !== date || stories.length !== slugs.size) throw Error('Ingested art story missing');
+    return inspectDeskEmailArt({ root, day, stories });
+  });
+  const before = inspect(), refresh = [];
+  for (const local of before) for (const target of local.targets) {
+    if (target.kind !== 'banner' || target.action !== 'rebuild'
+      || target.reasons.length !== 1 || target.reasons[0] !== 'derivative-provenance-stale-inputs') {
+      throw Error('Ingested art requires source/derivative repair before publication');
+    }
+    refresh.push(target.story);
+  }
+  if (refresh.length) {
+    const result = await runNode('scripts/build-news-desk.mjs', '--rebuild', '--refresh-art-only', [...new Set(refresh)].sort().join(','));
+    if (!result || result.status !== 0) throw Error('Final reviewed banner encoding failed');
+  }
+  if (inspect().some(local => !local.ready)) throw Error('Final ingested art provenance remains unverified');
+  return { selectedStories: [...selected.values()].reduce((n, slugs) => n + slugs.size, 0), refreshedBanners: [...new Set(refresh)].sort() };
+}
+
+/** Exact dirty-tree admission only; never fetch, checkout, reset, generate or ingest. */
+export function reviewedDeskResumeSnapshot({ root = ROOT, worktree = WT, run } = {}) {
+  const state = prepareOwnedDeskWorktree({ root, worktree, run, inspectOnly: true });
+  const files = [];
+  for (const entry of state.status.split('\0').filter(Boolean)) {
+    const status = entry.slice(0, 2), file = entry.slice(3);
+    if (/[RCU]/.test(status) || !file || file.includes('\\') || path.isAbsolute(file) || file.split('/').some(p => !p || p === '.' || p === '..') || forbiddenChanges([file]).length) throw Error('Desk resume dirty path refused');
+    const target = path.join(worktree, file);
+    if (!fs.existsSync(target)) { if (!status.includes('D')) throw Error('Desk resume input missing'); files.push({ file, sha256: null }); continue; }
+    let current = worktree;
+    for (const part of file.split('/')) { current = path.join(current, part); if (fs.lstatSync(current).isSymbolicLink()) throw Error('Desk resume linked input'); }
+    const stat = fs.lstatSync(target);if (!stat.isFile() || stat.nlink !== 1) throw Error('Desk resume nonregular input');
+    files.push({ file, sha256: sha256(target) });
+  }
+  return { head: state.head, commonGitDir: state.commonGitDir, statusSha256: crypto.createHash('sha256').update(state.status).digest('hex'), files: files.sort((a,b)=>a.file.localeCompare(b.file)) };
+}
+
+function resumeFileHash(base, file) {
+  base=path.resolve(base);file=path.resolve(file);
+  if(!file.startsWith(base+path.sep))throw Error('Desk resume file escapes owner');
+  let current=base;for(const part of path.relative(base,file).split(path.sep)){current=path.join(current,part);if(fs.lstatSync(current).isSymbolicLink())throw Error('Desk resume linked file');}
+  const before=fs.statSync(file);if(!before.isFile()||before.nlink!==1||before.size>33554432)throw Error('Desk resume file bound');
+  const hash=sha256(file),after=fs.statSync(file);if(['dev','ino','size','mtimeMs','ctimeMs','nlink'].some(k=>before[k]!==after[k]))throw Error('Desk resume file changed during read');return hash;
+}
+
+export async function admitReviewedDeskResume(checkpoint, { root = ROOT, worktree = WT, run, validatePixels } = {}) {
+  const need = (ok, why) => { if (!ok) throw Error('Desk reviewed-ingest resume refused: ' + why); };
+  need(checkpoint?.schemaVersion === 1 && checkpoint.kind === 'desk-reviewed-ingest-resume-v1' && checkpoint.reviewedBy === 'root', 'reviewed checkpoint');
+  need(Object.keys(checkpoint).sort().join('|')===['schemaVersion','kind','reviewedBy','operatorSha256','snapshot','authorSources','edition','images','pixelReview'].sort().join('|'),'checkpoint fields');
+  need(checkpoint.operatorSha256 === resumeFileHash(root,path.join(root, 'scripts/desk-art-autopilot.mjs')), 'current operator');
+  need(JSON.stringify(reviewedDeskResumeSnapshot({ root, worktree, run })) === JSON.stringify(checkpoint.snapshot), 'dirty snapshot changed');
+  need(Array.isArray(checkpoint.authorSources) && checkpoint.authorSources.length === SUBSCRIPTION_WORKTREE_SOURCES.length, 'author source set');
+  for (const [i,file] of SUBSCRIPTION_WORKTREE_SOURCES.entries()) {
+    const row = checkpoint.authorSources[i];need(row.file === file && row.sha256 === resumeFileHash(worktree,path.join(worktree,file)), 'worktree author source');
+    if (file !== 'scripts/desk-art-autopilot.mjs') need(row.sha256 === resumeFileHash(root,path.join(root,file)), 'other author source changed');
+  }
+  const edition = checkpoint.edition;need(edition && /^\d{4}-\d{2}-\d{2}$/.test(edition.date) && ['wire','midday','close','latenight'].includes(edition.edition), 'edition');
+  need(Array.isArray(checkpoint.images) && checkpoint.images.length > 0 && checkpoint.images.length <= 128, 'reviewed image set');
+  const approved = { banner: [], satire: [] }, seen = new Set(), { normalizeRaster, normalizeSatireRaster } = await import('./ingest-news-art.mjs');
+  for (const row of checkpoint.images) {
+    need(/^\d{4}-\d{2}-\d{2}--[a-z0-9][a-z0-9-]*$/.test(row.id) && ['banner','satire'].includes(row.kind) && !seen.has(row.id+'|'+row.kind), 'image identity');seen.add(row.id+'|'+row.kind);
+    const directory = path.join(worktree,'.cache/desk-art-staging',row.id), reviewFile = path.join(directory,'review.json');
+    need(resumeFileHash(worktree,reviewFile) === row.reviewSha256, 'review bytes');const review = JSON.parse(fs.readFileSync(reviewFile))[row.kind];
+    need(parseVerdict(JSON.stringify(review),row.kind).pass && review.reviewer === REVIEWER && review.sha256 === row.stagedSha256, 'actual source review');
+    const staged = path.join(directory,row.kind === 'banner' ? 'art.png' : 'satire.png');need(resumeFileHash(worktree,staged) === row.stagedSha256, 'staged pixels');
+    const normalized = await (row.kind === 'banner' ? normalizeRaster : normalizeSatireRaster)(staged,row.stagedSha256);
+    const source = path.join(worktree,'data/news-desk/art',row.id+(row.kind==='satire'?'--satire':'')+'.png');
+    need(crypto.createHash('sha256').update(normalized).digest('hex') === row.sourceSha256 && resumeFileHash(worktree,source) === row.sourceSha256 && resumeFileHash(worktree,staged)===row.stagedSha256, 'normalized reviewed source');
+    approved[row.kind].push(approvalEntry(row.id,row.stagedSha256,row.kind,review.caricature));
+  }
+  const dates = [...new Set(checkpoint.images.map(r=>r.id.slice(0,10)))];
+  for (const date of dates) { const day=JSON.parse(fs.readFileSync(path.join(worktree,'data/news-desk/days',date+'.json'))), ids=new Set(checkpoint.images.filter(r=>r.id.startsWith(date+'--')).map(r=>r.id.slice(12))),stories=day.stories.filter(s=>ids.has(s.slug));need(stories.length===ids.size&&inspectDeskEmailArt({root:worktree,day,stories}).ready,'strict art readiness');if(date===edition.date)need(stories.some(s=>s.edition===edition.edition),'current edition story'); }
+  need(checkpoint.images.some(r=>r.id.startsWith(edition.date+'--')), 'current edition image');
+  const revalidatePixels = validatePixels || (() => validateReviewedDeskResumePixels(checkpoint.pixelReview,{root,worktree}));
+  await revalidatePixels();
+  return { approved, edition, revalidatePixels };
+}
+
+export function validateReviewedDeskResumePixels(ref, { root = ROOT, worktree = WT } = {}) {
+  if (!ref || !/^\.cache\/S418\/[A-Za-z0-9_./-]+\.json$/.test(ref.file) || ref.file.split('/').includes('..') || resumeFileHash(root,path.join(root,ref.file)) !== ref.sha256) throw Error('Desk resume pixel review bytes refused');
+  const ledger=JSON.parse(fs.readFileSync(path.join(root,ref.file)));
+  if(ledger.reviewer!=='/root'||ledger.complete!==true||ledger.findings?.length!==0||ledger.carry!==false||ledger.images?.length!==84||ledger.manifests?.length!==3)throw Error('Desk resume actual pixel coverage refused');
+  return import('./lib/visual-capture-provenance.mjs').then(({validateVisualCapture})=>{
+    const expected=new Map();
+    const kinds=new Set();
+    for(const r of ledger.manifests){const file=path.resolve(root,r.file),relative=path.relative(worktree,file).replaceAll('\\','/');if(!/^\.cache\/S418-Desk-resume-pixels\/(?:viewport|new-banner|satire)\/runs\/[A-Za-z0-9-]+\/manifest\.json$/.test(relative)||sha256(file)!==r.sha256||kinds.has(r.kind))throw Error('Desk resume capture manifest refused');kinds.add(r.kind);const m=JSON.parse(fs.readFileSync(file));if(m.captureProvenance.producer!=='scripts/capture-theme-matrix.mjs'||m.shots.length!==({viewport:42,'new-banner':14,satire:28})[r.kind])throw Error('Desk resume capture owner or scope refused');for(const image of validateVisualCapture(worktree,path.dirname(file),m,m.captureProvenance.source.files))expected.set(path.join(path.dirname(file),image.file),image.sha256);}
+    if(expected.size!==84||new Set(ledger.images.map(r=>r.path)).size!==84)throw Error('Desk resume pixel set refused');
+    for(const row of ledger.images)if(row.imageViewed!==true||row.inspectionCarry!==false||expected.get(path.resolve(root,row.path))!==row.sha256)throw Error('Desk resume unseen or changed pixel');
+  });
+}
+
 function regenerate() {
-  if (subscriptionEdition) { runRequiredEditionCommands(EDITION_CASCADE,node); return; }
-  for (const s of [['scripts/build-lqip-map.mjs'], ['scripts/generate-news-pages.mjs', '--apply'], ['scripts/build-news-visual-receipts.mjs'], ['scripts/build-news-critique-packets.mjs'], ['scripts/build-home-desk-module.mjs']]) node(...s);
+  if (subscriptionEdition) return runRequiredEditionCommands(EDITION_CASCADE,node);
+  const receipts=[];for (const s of [['scripts/build-lqip-map.mjs'], ['scripts/generate-news-pages.mjs', '--apply'], ['scripts/build-news-visual-receipts.mjs'], ['scripts/build-news-critique-packets.mjs'], ['scripts/build-home-desk-module.mjs']]) receipts.push({command:s,actualExit:node(...s).status});return receipts;
 }
 
 function guardChecks() {
+  const receipts=[];
   if (subscriptionEdition) {
     const day = JSON.parse(fs.readFileSync(path.join(WT,'data/news-desk/days',subscriptionEdition.date+'.json'),'utf8'));
     const art = inspectDeskEmailArt({root:WT,day,stories:day.stories.filter(s=>s.edition===subscriptionEdition.edition)});
     if (!art.ready) throw Error('New edition held: required reviewed source images/derivatives are not ready');
-    runRequiredEditionCommands(EDITION_GATES,node);
+    receipts.push(...runRequiredEditionCommands(EDITION_GATES,node));
   }
   for (const s of [['scripts/build-news-desk.mjs', '--check'], ['scripts/check-news-claim-parity.mjs'], ['scripts/check-news-ai-disclosure.mjs'], ['scripts/test-news-article-layout.mjs'], ['scripts/csp-audit.mjs']]) {
     const r = node(...s);
     if (r.status !== 0) throw new Error(`guard failed: ${s.join(' ')} — ${lines(r.out).slice(-1)[0] || ''}`);
+    receipts.push({command:s,actualExit:r.status,outputSha256:crypto.createHash('sha256').update(r.out||'').digest('hex')});
   }
+  return receipts;
+}
+
+/** Local preview of the same canonical tail; never stages, commits, pushes or dispatches. */
+export function previewReviewedDeskIngest({date,edition}) {
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date||!['wire','midday','close','latenight'].includes(edition))throw Error('Invalid preview edition');
+  if(!acquireLock())throw Error('Desk autopilot is active; preview refused');const previous=subscriptionEdition;
+  try{reviewedDeskResumeSnapshot();subscriptionEdition={date,edition};return{generated:regenerate(),guards:guardChecks(),published:false,committed:false,pushed:false,modelsInvoked:false};}
+  finally{subscriptionEdition=previous;fs.rmSync(LOCK,{force:true});}
 }
 
 export function recordArtCommitReceipt({ root = WT, startedAt, runGit = git, completedAt = new Date().toISOString() }) {
@@ -627,17 +750,26 @@ async function main() {
   const startedAt = new Date().toISOString();
   if (!acquireLock()) { log('another autopilot run is active; exiting'); return 0; }
   try {
+    let resume = null;
+    if (flag('--resume-reviewed-ingest') || flag('--resume-checkpoint-sha256')) {
+      const file=flag('--resume-reviewed-ingest'),hash=flag('--resume-checkpoint-sha256');
+      if (!/^\.cache\/S418\/Desk-reviewed-ingest-resume-v1\/ROOT-REVIEWED-CHECKPOINT\.json$/.test(file||'') || !/^[a-f0-9]{64}$/.test(hash||'') || resumeFileHash(ROOT,path.join(ROOT,file))!==hash || JSON.stringify(argv)!==JSON.stringify(['--resume-reviewed-ingest',file,'--resume-checkpoint-sha256',hash,...(NO_DEPLOY?['--no-deploy']:[])])) throw Error('Exact reviewed Desk resume arguments required');
+      resume=await admitReviewedDeskResume(JSON.parse(fs.readFileSync(path.join(ROOT,file))));
+    }
     const scope = explicitArtScope({ story: flag('--story'), kind: flag('--kind') });
     const prepareOnly = argv.includes('--prepare-only');
     if (prepareOnly && (!scope.stories.length || !scope.kind)) throw new Error('--prepare-only requires explicit --story and banner/satire --kind');
-    prepareWorktree();
+    if (!resume) prepareWorktree();
+    if (!resume) {
     if (!scope.stories.length && !prepareOnly && !argv.includes('--art-only')) {
       assertSubscriptionWorktree(ROOT,WT);
       subscriptionEdition = prepareSubscriptionEdition(new Date(startedAt));
     }
+    }
     let preparation = null;
     const approved = { banner: [], satire: [] };
-    if (prepareOnly) {
+    if (resume) { Object.assign(approved,resume.approved);subscriptionEdition=resume.edition;log('resuming exact reviewed ingests; no worktree checkout, models, source review or ingest'); }
+    else if (prepareOnly) {
       preparation = existingArtPreparation(WT, scope);
       Object.assign(approved, preparation.approved);
       log('prepare-only: reusing reviewed sources; no model generation or review');
@@ -671,7 +803,8 @@ async function main() {
       log('nothing to publish; no daily image-generation success claimed'); return 0;
     }
 
-    if (prepareOnly) {
+    if (resume) { /* Existing ingested bytes were admitted above; never ingest them again. */ }
+    else if (prepareOnly) {
       const r = node(...preparation.args);
       if (r.status !== 0) throw new Error('Scoped source-preserving derivative rebuild failed');
       // Verify producer-bound output against the unchanged reviewed sources.
@@ -688,8 +821,10 @@ async function main() {
       log(`ingest ${k}: ${lines(r.out).slice(-2).join(' | ')}`);
       if (r.status !== 0) throw new Error(`ingest ${k} failed`);
     }
+    await refreshIngestedArtProvenance({ approved });
     regenerate();
     guardChecks();
+    if (resume) await resume.revalidatePixels();
     const liveProofs = pinLiveArt([...approved.banner, ...approved.satire]);
     const changed = lines(git('status', '--porcelain').out).map((l) => l.slice(3).trim());
     const bad = forbiddenChanges(changed);

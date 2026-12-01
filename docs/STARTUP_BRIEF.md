@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-01 (last closed Session 417; active/next Session 418) -->
-<!-- semantic-freshness: hash=0980f796f200a999 next=418 silSession=417 silScore=835 handoff=- tests=- -->
+<!-- generated-at: 2026-12-01 (last closed Session 418; active/next Session 419) -->
+<!-- semantic-freshness: hash=d6568e65a5d7736d next=419 silSession=418 silScore=740 handoff=- tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 417 · active/next Session 418 · generated 2026-12-01.
+> **Fast-boot brief** — last closed Session 418 · active/next Session 419 · generated 2026-12-01.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,12 +15,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 418 · 2026-12-01 · FOUNDER MODE                         ║
+║  Session 419 · 2026-12-01 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S417) - WHAT SHIPPED ══════════════════════════╗
-║  S417 partial record recovered; fresh arc and release acceptanc  ║
+╔══ LAST SESSION (S418) - WHAT SHIPPED ══════════════════════════╗
+║  S418 as-of checkpoint: Desk content deployed with live byte ve  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -41,9 +41,9 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    835/1000   ████████████████████░░░░   84%                     ║
-║    SIL v3.0  ·  Avg3: 904.3  ·  Velocity 0→                      ║
-║    Last active: 1d  ·  Last closeout: 9d  ·  (active = newest…   ║
+║    740/1000   █████████████████░░░░░░░   74%                     ║
+║    SIL v3.0  ·  Avg3: 838  ·  Velocity 1→                        ║
+║    Last active: 0d  ·  Last closeout: 0d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -53,15 +53,15 @@
 ║    Momentum          92    █████████░  ▇▇▇▇▇▇▇▇ →                ║
 ║    Engagement        96    ██████████  ▇▇▇▇▇▇▇▇ →                ║
 ║    Process Qual      88    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Coherence         85    █████████░  ········ →                ║
-║    Security          90    █████████░  ········ →                ║
-║    Ecosystem         80    ████████░░  ········ →                ║
-║    Capital           95    ██████████  ········ →                ║
-║    Automation        86    █████████░  ········ →                ║
+║    Coherence         75    ████████░░  ········ →                ║
+║    Security          82    ████████░░  ········ →                ║
+║    Ecosystem         60    ██████░░░░  ········ →                ║
+║    Capital           90    █████████░  ········ →                ║
+║    Automation        70    ███████░░░  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 417 ═══════════════════════════╗
+╔══ WHERE WE LEFT OFF  ·  Session 418 ═══════════════════════════╗
 ║  Shipped:  see LATEST_HANDOFF.md                                 ║
 ║  Tests:    Source UNVERIFIED: 141/564 steps; partial (changed…   ║
 ║  Deploy:   current release UNVERIFIED                            ║
@@ -69,27 +69,27 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no session lock — agent identity unavailable, so there is…   ║
+║     no ledger measurement yet this session — a byte estimate…    ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠  Tests         Source UNVERIFIED: 141/564 steps; partial…     ║
-║  ⛔  Velocity      0   ·  Debt: →                                 ║
+║  ⚠  Velocity      1   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   37d                                            ║
-║  ⛔  IGNIS         44726 FORGE  ·  18d old                        ║
-║  ⛔  Truth         yellow — S417 partial record recovered;…       ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
+║  ✓  IGNIS         44582 FORGE  ·  0d old                         ║
+║  ⛔  Truth         yellow — final verification unmeasured at…     ║
+║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
-║  ✓  Entropy       0.175  (healthy)                               ║
+║  ✓  Entropy       0.173  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
 ║  ✓  Revenue sig.  3d old (2026-11-28)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
-║  ⛔  Doctor        13/17 (76%)  ·  2 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  5/56 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -109,32 +109,32 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
-║  Velocity:   ▂▂▂▄  0→  (last 5 sessions)                         ║
+║  Velocity:   ▂▂▂▄  1→  (last 5 sessions)                         ║
 ║  Intent:     ?% achieved last 5                                  ║
 ║  Streak:     — (last intent not achieved)                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  0/1000  (↓835 vs current 835)                       ║
+║  Projected:  0/1000  (↓740 vs current 740)                       ║
 ║  All categories forecast stable or rising.                       ║
-║  Calibration: MAE 191 over last 10 forecasts                     ║
+║  Calibration: MAE 264.6 over last 10 forecasts                   ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
+║   96  [PRODUCT]      Final source/build, rendered receipts, ful  ║
+║        Final source/build, rendered receipts, full565 and exact  ║
+║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   86  [VERIFY]       Verify backend and final visuals.           ║
-║        Verify backend and final visuals. is a 418-session-old c  ║
+║   93  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
+║        Kit access, Desk cloud repair and D-S434 production scop  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Complete docs/S417_REMAINING_PLAN.md: full  ║
-║        Complete docs/S417_REMAINING_PLAN.md: full source, push,  ║
+║   90  [PRODUCT]      Complete frozen writebacks before final ca  ║
+║        Complete frozen writebacks before final capture. is open  ║
 ║                                                                  ║
-║   83  [VERIFY]       Pass full source/required CI.               ║
-║        Pass full source/required CI. is a 418-session-old carry  ║
-║                                                                  ║
-║   80  [VERIFY]       Verify member/investor refusal, recovery,   ║
-║        Verify member/investor refusal, recovery, logout and mar  ║
+║   87  [PRODUCT]      Distinguish scoped account observations fr  ║
+║        Distinguish scoped account observations from new-profile  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 417 · active/next Session 418 · 2026-12-01*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 418 · active/next Session 419 · 2026-12-01*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

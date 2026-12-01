@@ -1,5 +1,5 @@
 <!-- generated-by: scripts/report-ambient-coverage.mjs -->
-<!-- generated-at: 2026-11-23 -->
+<!-- generated-at: 2026-12-01 -->
 
 # Ambient Bundle — Activation Shape Report
 
@@ -8,8 +8,8 @@
 > condition — the shortlist for a future conditional/lazy split. Runtime
 > confirmation via the Playwright harness is the follow-up step.
 
-- Sources: **16**  ·  Total: **98.0 KB** (raw)
-- Guarded (conditional): **13** modules · **74.2 KB** — split candidates
+- Sources: **16**  ·  Total: **99.5 KB** (raw)
+- Guarded (conditional): **13** modules · **75.6 KB** — split candidates
 - Always-on: **3** modules · **23.9 KB**
 
 ## By size (split candidates flagged)
@@ -19,7 +19,7 @@
 | `ambient-loader.js` | 27.0 KB | 🔶 guarded | session gated |
 | `command-palette-loader.js` | 16.4 KB | always | — |
 | `page-sigil.js` | 8.7 KB | 🔶 guarded | — |
-| `signed-in-state.js` | 6.6 KB | 🔶 guarded | session gated |
+| `signed-in-state.js` | 8.0 KB | 🔶 guarded | session gated |
 | `adaptive-speculation.js` | 5.5 KB | 🔶 guarded | — |
 | `breadcrumb-render.js` | 5.5 KB | always | — |
 | `native-feel.js` | 4.6 KB | 🔶 guarded | viewport gated, capability gated |
