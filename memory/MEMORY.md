@@ -1,3 +1,5 @@
+- [S418 partial closeout](S418.md): E4 source/main verified; hosted visual comparison and current staging activation remain open.
+
 - [S411 local recovery](S411-recovery.md): source549/mobile215/scoped visual532 verified; release and the new native full arc remain pending.
 
 - [S395 completed arc](S395.md): complete served coverage, full product and independent full closing publication verified; docs/RELEASE_S395.json.

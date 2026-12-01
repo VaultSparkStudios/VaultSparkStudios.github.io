@@ -1,8 +1,9 @@
-## S418 verification checkpoint — 2026-12-01T21:18:50.797Z
+## S418 partial verification checkpoint — 2026-12-01T22:51:08.148Z
 
-Backend and Worker credential currency passed the later read-only qualification; the original operation failure stays historical. Candidate 8eb4808be673612a81cd90594b6519913ac28b86 passed its normal build, 350 rendered reviews and 215 mobile cases. Its full-suite attempt stopped at the startup-context limit; lossless completed-row compaction now passes that budget. Final source/hosted checks, frontend activation, native/provider and production acceptance remain pending. Earlier completed rows and the full checkpoint are retained in [the task archive](archive/TASK_BOARD_ARCHIVE.md).
+E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539` passed normal build,350 original reviews,215 mobile cases,full565 and normal main push. Compliance/accessibility/Lighthouse passed; primary E2E failed the Membership iPhone SE light comparison. Static seal passed; fresh predecessor capture failed before mutation, so activation remains pending. Agent inventory refresh/new source cycle and authorized image review remain next; no full-release acceptance.
 
-- [ ] Complete final-source build, fresh required rendered evidence, full565 and exact hosted acceptance.
+- [x] Shared current E4 normal build, rendered/mobile evidence,full565 and normal main publication.
+- [ ] Primary E2E comparison, exact hosted acceptance and current frontend/static activation.
 - [ ] Complete permitted native/provider and production outcomes; preserve existing holds and profile restrictions.
 
 ## S418 Desk content production verification — 2026-12-01
@@ -14,7 +15,8 @@ The December 1 Desk edition and reviewed image updates are live. Content candida
 - [x] Source repairs, current Worker staging, scoped pixels and evidence preservation.
 - [x] Obtain scoped authorization for the reviewed gateway and scanner repairs.
 - [x] Historical scoped gateway/backend13 boundary verification — 29 installation observations and four JWT probes passed; general credential/native/provider readiness remains separate.
-- [ ] Final source/build, rendered receipts, full565 and exact hosted acceptance.
+- [x] Current integrated E4 source/build, rendered/mobile and full565 proof (shared above).
+- [ ] Complete primary E2E and exact hosted acceptance.
 - [ ] Existing-account/provider acceptance; no new profiles/accounts.
 - [ ] Kit access, Desk cloud repair and D-S434 production scope remain open.
 - [ ] [SIL] Complete frozen writebacks before final capture.
@@ -26,7 +28,8 @@ Twelve outcomes: [IMPLEMENT_PLAN](../docs/IMPLEMENT_PLAN.md). Partial record; no
 ## S417 — recovery and selected outcomes
 
 - [x] Reconstruct partial record; point-award9/9 and source hardening.
-- [ ] Complete docs/S417_REMAINING_PLAN.md: full source, push, account/staging/production acceptance and preserved executable baseline. Retain holds.
+- [x] Current E4 full source and main push verified (shared proof; no retrospective release credit).
+- [ ] S417 account/current staging/production acceptance and executable-baseline reconciliation; retain holds.
 
 S412–417 remain partial; recovery earns no release credit.
 
@@ -36,7 +39,8 @@ S412–417 remain partial; recovery earns no release credit.
 - [x] Fresh startup, native binding, nine-axis audit and plan admission.
 - [x] Isolated Worker/static staging verified:22 private controls,4,185 files,42 HTTPS/TLS/data/policy checks.
 - [ ] Verify affected signup/sign-in and real member/approved-investor journeys.
-- [ ] Safely integrate main; verify full source, required workflows/staging parity, authorized main/production and readback.
+- [x] Current integrated E4 full source and normal main publication verified (shared proof).
+- [ ] Required primary E2E/current staging parity, permitted production and served readback.
 - [ ] Finish S415/S416 writeback and closeout, then native-completion audit.
 
 Staging passed; auth/remaining waves pending. Evidence: docs/S416_VERIFICATION_LEDGER.json. History retains its scope.
@@ -46,7 +50,8 @@ Staging passed; auth/remaining waves pending. Evidence: docs/S416_VERIFICATION_L
 
 ## S415 selected outcomes
 
-- [ ] Finish merged candidate full source verification and exact required E2E, Lighthouse and accessibility checks.
+- [x] Current E4 full source, Lighthouse and accessibility passed (shared proof).
+- [ ] Complete required primary E2E for the accepted publication candidate.
 - [ ] Affected deployed authentication, current isolated staging parity, authorized production promotion/readback and full closeout.
 
 Waves1–3 locally verified;4 release acceptance in progress;5 full closeout pending. Evidence: docs/S415_IMPLEMENTATION_CHECKPOINT.json.
@@ -54,8 +59,10 @@ Waves1–3 locally verified;4 release acceptance in progress;5 full closeout pen
 <!-- S414-recovery-boundary -->
 ## S414 recovered acceptance boundary
 
-- [ ] Reproduce the initial fixture-navigation timeout; complete full source verification.
-- [ ] Integrate current main safely and complete exact candidate required checks.
+- [x] Current integrated E4 full source verification passed (shared proof).
+- [ ] Reproduce the historical S414 fixture-navigation timeout; current passing tests do not prove that reproduction.
+- [x] Current E4 normal main publication verified (shared proof).
+- [ ] Complete exact candidate required primary E2E and remaining acceptance.
 - [ ] Verify affected authenticated journeys and current staging parity before authorized production promotion/readback.
 
 Wave 1 recovery checkpoint complete; prior release and full closeout remain partial. New invocation requires its own full startup/audit/implementation/closeout.
@@ -66,7 +73,8 @@ Wave 1 recovery checkpoint complete; prior release and full closeout remain part
 - [ ] Verify the final publication candidate after public-documentation projections and final source freeze; intermediate worktree proof does not cover those changes.
 - [ ] Complete isolated access/security acceptance and affected member/investor journeys before data-route exposure.
 - [ ] Exact candidate native visual/required CI, current staging parity and rollback.
-- [ ] Authorized main/production promotion, served readback and full closeout.
+- [x] Current E4 normal main publication verified (shared proof).
+- [ ] Permitted production promotion, served readback and full closeout.
 
 <!-- S412-active-waves -->
 S412: startup and audit verified; two code repairs verified locally; reference/account acceptance and closeout pending. Deployment authorization persists.
@@ -88,7 +96,8 @@ The isolated account target/adapter is agent-owned coordination work, not a requ
 
 - [ ] Exact current hosted checks and current staging verification.
 - [ ] Affected real new-member and approved-investor journeys.
-- [ ] Authorized main publication, production promotion/readback and final closeout.
+- [x] Current E4 normal main publication verified (shared proof).
+- [ ] Permitted production promotion/readback and final closeout.
 
 Wave1 prior implementation recovered; Wave2 local integration verified; Wave3 release acceptance pending. No release completion claimed.
 

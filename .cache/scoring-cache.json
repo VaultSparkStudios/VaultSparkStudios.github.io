@@ -1,20 +1,20 @@
 {
   "inputHash": "no-inputs",
-  "iqScore": 45133,
-  "cachedAt": "2026-11-04T04:39:43.651Z",
+  "iqScore": 44792,
+  "cachedAt": "2026-12-01T22:58:04.873Z",
   "dirtyAdapters": [],
   "evidenceGraph": {
-    "generatedAt": "2026-11-04T04:39:43.636Z",
+    "generatedAt": "2026-12-01T22:58:04.869Z",
     "project": "vaultsparkstudios-website",
     "nodes": [
       {
         "id": "pillar:perception",
         "type": "pillar",
         "label": "PERCEPTION",
-        "summary": "PERCEPTION scored 5404/10,000 (C)",
+        "summary": "PERCEPTION scored 5373/10,000 (C)",
         "confidence": 0.75,
         "freshness": 1,
-        "impact": 0.540435,
+        "impact": 0.537262,
         "metadata": {
           "grade": "C",
           "question": "What can IGNIS see?"
@@ -96,7 +96,7 @@
         "summary": "Event Volume scored 404/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.40381,
+        "impact": 0.40351,
         "metadata": {
           "grade": "C",
           "pillar": "perception"
@@ -162,10 +162,10 @@
         "id": "cluster:perception.signal_richness",
         "type": "cluster",
         "label": "Signal Richness",
-        "summary": "Signal Richness scored 757/1000",
+        "summary": "Signal Richness scored 756/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.75691,
+        "impact": 0.7563799999999999,
         "metadata": {
           "grade": "A",
           "pillar": "perception"
@@ -182,7 +182,7 @@
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 2486.43
+          "rawInput": 1985.04
         }
       },
       {
@@ -231,10 +231,10 @@
         "id": "cluster:perception.metadata_completeness",
         "type": "cluster",
         "label": "Metadata Completeness",
-        "summary": "Metadata Completeness scored 371/1000",
+        "summary": "Metadata Completeness scored 367/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.37093,
+        "impact": 0.36718,
         "metadata": {
           "grade": "D",
           "pillar": "perception"
@@ -289,23 +289,23 @@
         "summary": "Label Coverage % = 9.6/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.09630000000000001,
+        "impact": 0.0955,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 22.58
+          "rawInput": 22.46
         }
       },
       {
         "id": "cluster:perception.temporal_coverage",
         "type": "cluster",
         "label": "Temporal Coverage",
-        "summary": "Temporal Coverage scored 605/1000",
+        "summary": "Temporal Coverage scored 585/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.60509,
+        "impact": 0.5851900000000001,
         "metadata": {
-          "grade": "B",
+          "grade": "C",
           "pillar": "perception"
         }
       },
@@ -313,14 +313,14 @@
         "id": "factor:perception.temporal_coverage.distribution_evenness",
         "type": "factor",
         "label": "Distribution Evenness",
-        "summary": "Distribution Evenness = 0.3/100",
+        "summary": "Distribution Evenness = 0.2/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0033,
+        "impact": 0.0017000000000000001,
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 2.84
+          "rawInput": 3.16
         }
       },
       {
@@ -334,45 +334,45 @@
         "metadata": {
           "transfer": "linear",
           "baseline": false,
-          "rawInput": 4.64
+          "rawInput": 4.55
         }
       },
       {
         "id": "factor:perception.temporal_coverage.weekend_weekday_ratio",
         "type": "factor",
         "label": "Weekend/Weekday Ratio",
-        "summary": "Weekend/Weekday Ratio = 95.5/100",
+        "summary": "Weekend/Weekday Ratio = 95.9/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9553,
+        "impact": 0.9593,
         "metadata": {
           "transfer": "gaussian",
           "baseline": false,
-          "rawInput": 31.99
+          "rawInput": 30.75
         }
       },
       {
         "id": "factor:perception.temporal_coverage.observation_window_days",
         "type": "factor",
         "label": "Observation Window Days",
-        "summary": "Observation Window Days = 94.6/100",
+        "summary": "Observation Window Days = 95.2/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9462,
+        "impact": 0.9521,
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 212.19
+          "rawInput": 239.96
         }
       },
       {
         "id": "cluster:perception.data_quality",
         "type": "cluster",
         "label": "Data Quality",
-        "summary": "Data Quality scored 595/1000",
+        "summary": "Data Quality scored 589/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.5949099999999999,
+        "impact": 0.58946,
         "metadata": {
           "grade": "C",
           "pillar": "perception"
@@ -389,7 +389,7 @@
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 5.38
+          "rawInput": 5.35
         }
       },
       {
@@ -424,14 +424,14 @@
         "id": "factor:perception.data_quality.data_consistency_score",
         "type": "factor",
         "label": "Data Consistency Score",
-        "summary": "Data Consistency Score = 85.1/100",
+        "summary": "Data Consistency Score = 85.2/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.8514,
+        "impact": 0.8515999999999999,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 95.6
+          "rawInput": 95.61
         }
       },
       {
@@ -441,7 +441,7 @@
         "summary": "Data Provenance scored 719/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.71942,
+        "impact": 0.71908,
         "metadata": {
           "grade": "B",
           "pillar": "perception"
@@ -510,7 +510,7 @@
         "summary": "Noise Filtering scored 822/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.82152,
+        "impact": 0.82156,
         "metadata": {
           "grade": "A",
           "pillar": "perception"
@@ -579,7 +579,7 @@
         "summary": "Coverage Gaps scored 120/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.12046,
+        "impact": 0.12001,
         "metadata": {
           "grade": "F",
           "pillar": "perception"
@@ -596,7 +596,7 @@
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 120
+          "rawInput": 143
         }
       },
       {
@@ -610,7 +610,7 @@
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 37.39
+          "rawInput": 41.92
         }
       },
       {
@@ -624,7 +624,7 @@
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 75.6
+          "rawInput": 87.48
         }
       },
       {
@@ -648,7 +648,7 @@
         "summary": "Perception Depth scored 325/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.32505,
+        "impact": 0.32503,
         "metadata": {
           "grade": "D",
           "pillar": "perception"
@@ -714,10 +714,10 @@
         "id": "pillar:trajectory",
         "type": "pillar",
         "label": "TRAJECTORY",
-        "summary": "TRAJECTORY scored 3852/10,000 (D)",
+        "summary": "TRAJECTORY scored 3892/10,000 (D)",
         "confidence": 0.75,
         "freshness": 1,
-        "impact": 0.38518,
+        "impact": 0.38924000000000003,
         "metadata": {
           "grade": "D",
           "question": "Where is this going?"
@@ -727,12 +727,12 @@
         "id": "cluster:trajectory.session_depth",
         "type": "cluster",
         "label": "Session Depth",
-        "summary": "Session Depth scored 594/1000",
+        "summary": "Session Depth scored 605/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.59408,
+        "impact": 0.6045900000000001,
         "metadata": {
-          "grade": "C",
+          "grade": "B",
           "pillar": "trajectory"
         }
       },
@@ -761,7 +761,7 @@
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 156
+          "rawInput": 158
         }
       },
       {
@@ -775,7 +775,7 @@
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 159
+          "rawInput": 161
         }
       },
       {
@@ -789,17 +789,17 @@
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 235.5
+          "rawInput": 238.5
         }
       },
       {
         "id": "cluster:trajectory.score_stability",
         "type": "cluster",
         "label": "Score Stability",
-        "summary": "Score Stability scored 572/1000",
+        "summary": "Score Stability scored 578/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.5720599999999999,
+        "impact": 0.57751,
         "metadata": {
           "grade": "C",
           "pillar": "trajectory"
@@ -816,7 +816,7 @@
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 341
+          "rawInput": 804
         }
       },
       {
@@ -851,10 +851,10 @@
         "id": "factor:trajectory.score_stability.score_cv_inv",
         "type": "factor",
         "label": "Score CV (Inverse)",
-        "summary": "Score CV (Inverse) = 88.8/100",
+        "summary": "Score CV (Inverse) = 88.9/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.8879,
+        "impact": 0.8887,
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
@@ -865,10 +865,10 @@
         "id": "cluster:trajectory.velocity_trajectory",
         "type": "cluster",
         "label": "Velocity Trajectory",
-        "summary": "Velocity Trajectory scored 306/1000",
+        "summary": "Velocity Trajectory scored 302/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.30552999999999997,
+        "impact": 0.30163,
         "metadata": {
           "grade": "D",
           "pillar": "trajectory"
@@ -881,11 +881,11 @@
         "summary": "Velocity Trend Strength = 1.7/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0174,
+        "impact": 0.0173,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 0.08
+          "rawInput": 0.01
         }
       },
       {
@@ -895,11 +895,11 @@
         "summary": "Velocity Predictability = 7.9/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0791,
+        "impact": 0.079,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 19.87
+          "rawInput": 19.85
         }
       },
       {
@@ -909,25 +909,25 @@
         "summary": "Velocity R² = 8.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0803,
+        "impact": 0.0799,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 0.08
+          "rawInput": 0.01
         }
       },
       {
         "id": "factor:trajectory.velocity_trajectory.velocity_cv_inv",
         "type": "factor",
         "label": "Velocity CV (Inverse)",
-        "summary": "Velocity CV (Inverse) = 11.1/100",
+        "summary": "Velocity CV (Inverse) = 10.9/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.11130000000000001,
+        "impact": 0.1091,
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 1.08
+          "rawInput": 1.09
         }
       },
       {
@@ -1003,10 +1003,10 @@
         "id": "cluster:trajectory.predictability_index",
         "type": "cluster",
         "label": "Predictability Index",
-        "summary": "Predictability Index scored 507/1000",
+        "summary": "Predictability Index scored 491/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.50716,
+        "impact": 0.49073,
         "metadata": {
           "grade": "C",
           "pillar": "trajectory"
@@ -1072,10 +1072,10 @@
         "id": "cluster:trajectory.session_type_distribution",
         "type": "cluster",
         "label": "Session Type Distribution",
-        "summary": "Session Type Distribution scored 519/1000",
+        "summary": "Session Type Distribution scored 547/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.5191399999999999,
+        "impact": 0.5467799999999999,
         "metadata": {
           "grade": "C",
           "pillar": "trajectory"
@@ -1092,7 +1092,21 @@
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 59
+          "rawInput": 60
+        }
+      },
+      {
+        "id": "factor:trajectory.session_type_distribution.type_diversity_trend",
+        "type": "factor",
+        "label": "Type Diversity Trend",
+        "summary": "Type Diversity Trend = 0.0/100",
+        "confidence": 0.3,
+        "freshness": 1,
+        "impact": 0,
+        "metadata": {
+          "transfer": "sigmoid",
+          "baseline": true,
+          "rawInput": 0
         }
       },
       {
@@ -1106,21 +1120,7 @@
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 13.68
-        }
-      },
-      {
-        "id": "factor:trajectory.session_type_distribution.type_diversity_trend",
-        "type": "factor",
-        "label": "Type Diversity Trend",
-        "summary": "Type Diversity Trend = 1.7/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.0173,
-        "metadata": {
-          "transfer": "sigmoid",
-          "baseline": false,
-          "rawInput": -2
+          "rawInput": 14.14
         }
       },
       {
@@ -1134,17 +1134,17 @@
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 28
+          "rawInput": 29
         }
       },
       {
         "id": "cluster:trajectory.trend_decomposition",
         "type": "cluster",
         "label": "Trend Decomposition",
-        "summary": "Trend Decomposition scored 176/1000",
+        "summary": "Trend Decomposition scored 199/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.17618,
+        "impact": 0.199,
         "metadata": {
           "grade": "F",
           "pillar": "trajectory"
@@ -1161,7 +1161,7 @@
         "metadata": {
           "transfer": "gaussian",
           "baseline": false,
-          "rawInput": 4741.42
+          "rawInput": 4760.47
         }
       },
       {
@@ -1175,45 +1175,45 @@
         "metadata": {
           "transfer": "gaussian",
           "baseline": false,
-          "rawInput": 19
+          "rawInput": 23
         }
       },
       {
-        "id": "factor:trajectory.trend_decomposition.structural_trend_strength",
+        "id": "factor:trajectory.trend_decomposition.trend_stability",
         "type": "factor",
-        "label": "Structural Trend Strength",
-        "summary": "Structural Trend Strength = 4.7/100",
+        "label": "Trend Stability",
+        "summary": "Trend Stability = 2.2/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0473,
+        "impact": 0.022400000000000003,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 13
+          "rawInput": 37.66
         }
       },
       {
-        "id": "factor:trajectory.trend_decomposition.decomposition_model_fit_r2",
+        "id": "factor:trajectory.trend_decomposition.cyclical_pattern_count",
         "type": "factor",
-        "label": "Decomposition Model Fit R²",
-        "summary": "Decomposition Model Fit R² = 4.7/100",
+        "label": "Cyclical Pattern Count",
+        "summary": "Cyclical Pattern Count = 93.4/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0473,
+        "impact": 0.9338,
         "metadata": {
-          "transfer": "sigmoid",
+          "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 13
+          "rawInput": 12
         }
       },
       {
         "id": "cluster:trajectory.inflection_detection",
         "type": "cluster",
         "label": "Inflection Detection",
-        "summary": "Inflection Detection scored 334/1000",
+        "summary": "Inflection Detection scored 331/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.33427999999999997,
+        "impact": 0.33052,
         "metadata": {
           "grade": "D",
           "pillar": "trajectory"
@@ -1226,63 +1226,63 @@
         "summary": "Average Inflection Magnitude = 2.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0199,
+        "impact": 0.019799999999999998,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 1.81
+          "rawInput": 1.75
         }
       },
       {
         "id": "factor:trajectory.inflection_detection.impact_duration",
         "type": "factor",
         "label": "Impact Duration",
-        "summary": "Impact Duration = 3.4/100",
+        "summary": "Impact Duration = 3.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0338,
+        "impact": 0.0305,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 8.61
-        }
-      },
-      {
-        "id": "factor:trajectory.inflection_detection.inflection_count",
-        "type": "factor",
-        "label": "Inflection Count",
-        "summary": "Inflection Count = 7.4/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.0742,
-        "metadata": {
-          "transfer": "sigmoid",
-          "baseline": false,
-          "rawInput": 19
+          "rawInput": 7.3
         }
       },
       {
         "id": "factor:trajectory.inflection_detection.inflection_frequency",
         "type": "factor",
         "label": "Inflection Frequency",
-        "summary": "Inflection Frequency = 91.0/100",
+        "summary": "Inflection Frequency = 92.8/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9104000000000001,
+        "impact": 0.9278,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 86.36
+          "rawInput": 92
+        }
+      },
+      {
+        "id": "factor:trajectory.inflection_detection.inflection_count",
+        "type": "factor",
+        "label": "Inflection Count",
+        "summary": "Inflection Count = 9.9/100",
+        "confidence": 0.8,
+        "freshness": 1,
+        "impact": 0.0993,
+        "metadata": {
+          "transfer": "sigmoid",
+          "baseline": false,
+          "rawInput": 23
         }
       },
       {
         "id": "cluster:trajectory.goal_alignment",
         "type": "cluster",
         "label": "Goal Alignment",
-        "summary": "Goal Alignment scored 312/1000",
+        "summary": "Goal Alignment scored 300/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.31225,
+        "impact": 0.30041,
         "metadata": {
           "grade": "D",
           "pillar": "trajectory"
@@ -1348,10 +1348,10 @@
         "id": "cluster:trajectory.trajectory_confidence",
         "type": "cluster",
         "label": "Trajectory Confidence",
-        "summary": "Trajectory Confidence scored 443/1000",
+        "summary": "Trajectory Confidence scored 455/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.4427,
+        "impact": 0.45457,
         "metadata": {
           "grade": "C",
           "pillar": "trajectory"
@@ -1375,14 +1375,14 @@
         "id": "factor:trajectory.trajectory_confidence.alternatives_count_inv",
         "type": "factor",
         "label": "Alternatives Count (Inverse)",
-        "summary": "Alternatives Count (Inverse) = 0.3/100",
+        "summary": "Alternatives Count (Inverse) = 0.1/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0032,
+        "impact": 0.001,
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 19
+          "rawInput": 23
         }
       },
       {
@@ -1420,7 +1420,7 @@
         "summary": "EXECUTION scored 3671/10,000 (D)",
         "confidence": 0.75,
         "freshness": 1,
-        "impact": 0.367132,
+        "impact": 0.367133,
         "metadata": {
           "grade": "D",
           "question": "How well does it deliver?"
@@ -1568,10 +1568,10 @@
         "id": "cluster:execution.delivery_diversity",
         "type": "cluster",
         "label": "Delivery Diversity",
-        "summary": "Delivery Diversity scored 174/1000",
+        "summary": "Delivery Diversity scored 173/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.17368,
+        "impact": 0.1734,
         "metadata": {
           "grade": "F",
           "pillar": "execution"
@@ -1640,7 +1640,7 @@
         "summary": "Commit Discipline scored 391/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.39127999999999996,
+        "impact": 0.39113,
         "metadata": {
           "grade": "D",
           "pillar": "execution"
@@ -1664,14 +1664,14 @@
         "id": "factor:execution.commit_discipline.commit_frequency_cv_inv",
         "type": "factor",
         "label": "Commit Frequency Consistency",
-        "summary": "Commit Frequency Consistency = 0.4/100",
+        "summary": "Commit Frequency Consistency = 0.2/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0036,
+        "impact": 0.0021,
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 2.79
+          "rawInput": 3.07
         }
       },
       {
@@ -1913,10 +1913,10 @@
         "id": "cluster:execution.efficiency",
         "type": "cluster",
         "label": "Efficiency",
-        "summary": "Efficiency scored 362/1000",
+        "summary": "Efficiency scored 363/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.36234,
+        "impact": 0.36289,
         "metadata": {
           "grade": "D",
           "pillar": "execution"
@@ -1982,10 +1982,10 @@
         "id": "cluster:execution.quality_assurance",
         "type": "cluster",
         "label": "Quality Assurance",
-        "summary": "Quality Assurance scored 700/1000",
+        "summary": "Quality Assurance scored 699/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.69956,
+        "impact": 0.69939,
         "metadata": {
           "grade": "B",
           "pillar": "execution"
@@ -2120,10 +2120,10 @@
         "id": "pillar:vitality",
         "type": "pillar",
         "label": "VITALITY",
-        "summary": "VITALITY scored 5931/10,000 (C)",
+        "summary": "VITALITY scored 5425/10,000 (C)",
         "confidence": 0.75,
         "freshness": 1,
-        "impact": 0.593058,
+        "impact": 0.542517,
         "metadata": {
           "grade": "C",
           "question": "Is it alive and thriving?"
@@ -2133,12 +2133,12 @@
         "id": "cluster:vitality.event_recency",
         "type": "cluster",
         "label": "Event Recency",
-        "summary": "Event Recency scored 750/1000",
+        "summary": "Event Recency scored 678/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.7503200000000001,
+        "impact": 0.6781900000000001,
         "metadata": {
-          "grade": "A",
+          "grade": "B",
           "pillar": "vitality"
         }
       },
@@ -2202,10 +2202,10 @@
         "id": "cluster:vitality.session_recency",
         "type": "cluster",
         "label": "Session Recency",
-        "summary": "Session Recency scored 546/1000",
+        "summary": "Session Recency scored 551/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.54626,
+        "impact": 0.55074,
         "metadata": {
           "grade": "C",
           "pillar": "vitality"
@@ -2218,25 +2218,39 @@
         "summary": "Session Frequency Trend = 0.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0004,
+        "impact": 0.0002,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": -3.87
+          "rawInput": -4.23
         }
       },
       {
         "id": "factor:vitality.session_recency.session_gap_pattern_inv",
         "type": "factor",
         "label": "Session Gap Pattern (Inverted)",
-        "summary": "Session Gap Pattern (Inverted) = 3.4/100",
+        "summary": "Session Gap Pattern (Inverted) = 2.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0341,
+        "impact": 0.0197,
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 1.67
+          "rawInput": 1.94
+        }
+      },
+      {
+        "id": "factor:vitality.session_recency.session_continuity",
+        "type": "factor",
+        "label": "Session Continuity",
+        "summary": "Session Continuity = 2.2/100",
+        "confidence": 0.8,
+        "freshness": 1,
+        "impact": 0.022000000000000002,
+        "metadata": {
+          "transfer": "sigmoid",
+          "baseline": false,
+          "rawInput": 3.11
         }
       },
       {
@@ -2254,30 +2268,44 @@
         }
       },
       {
-        "id": "factor:vitality.session_recency.session_decay_score",
-        "type": "factor",
-        "label": "Session Decay Score",
-        "summary": "Session Decay Score = 95.6/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.9556999999999999,
-        "metadata": {
-          "transfer": "exponential",
-          "baseline": false,
-          "rawInput": 0.19
-        }
-      },
-      {
         "id": "cluster:vitality.cadence_alignment",
         "type": "cluster",
         "label": "Cadence Alignment",
-        "summary": "Cadence Alignment scored 494/1000",
+        "summary": "Cadence Alignment scored 324/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.49372000000000005,
+        "impact": 0.32424000000000003,
         "metadata": {
-          "grade": "C",
+          "grade": "D",
           "pillar": "vitality"
+        }
+      },
+      {
+        "id": "factor:vitality.cadence_alignment.last_interval_ratio",
+        "type": "factor",
+        "label": "Last Interval Ratio",
+        "summary": "Last Interval Ratio = 0.0/100",
+        "confidence": 0.8,
+        "freshness": 1,
+        "impact": 0,
+        "metadata": {
+          "transfer": "gaussian",
+          "baseline": false,
+          "rawInput": 16.74
+        }
+      },
+      {
+        "id": "factor:vitality.cadence_alignment.cadence_streak",
+        "type": "factor",
+        "label": "Cadence Streak",
+        "summary": "Cadence Streak = 0.0/100",
+        "confidence": 0.8,
+        "freshness": 1,
+        "impact": 0,
+        "metadata": {
+          "transfer": "logarithmic",
+          "baseline": false,
+          "rawInput": 0
         }
       },
       {
@@ -2287,11 +2315,11 @@
         "summary": "Cadence Disruption Count (Inverted) = 0.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0004,
+        "impact": 0.0003,
         "metadata": {
           "transfer": "exponential",
           "baseline": false,
-          "rawInput": 26
+          "rawInput": 27
         }
       },
       {
@@ -2309,41 +2337,13 @@
         }
       },
       {
-        "id": "factor:vitality.cadence_alignment.interval_cv_inv",
-        "type": "factor",
-        "label": "Interval CV (Inverted)",
-        "summary": "Interval CV (Inverted) = 3.4/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.0341,
-        "metadata": {
-          "transfer": "exponential",
-          "baseline": false,
-          "rawInput": 1.67
-        }
-      },
-      {
-        "id": "factor:vitality.cadence_alignment.cadence_adaptation_rate",
-        "type": "factor",
-        "label": "Cadence Adaptation Rate",
-        "summary": "Cadence Adaptation Rate = 96.0/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.9595,
-        "metadata": {
-          "transfer": "sigmoid",
-          "baseline": false,
-          "rawInput": 3.81
-        }
-      },
-      {
         "id": "cluster:vitality.momentum_vector",
         "type": "cluster",
         "label": "Momentum Vector",
         "summary": "Momentum Vector scored 506/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.50569,
+        "impact": 0.50625,
         "metadata": {
           "grade": "C",
           "pillar": "vitality"
@@ -2360,7 +2360,7 @@
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": -51.35
+          "rawInput": -56.12
         }
       },
       {
@@ -2374,21 +2374,7 @@
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": -1233.79
-        }
-      },
-      {
-        "id": "factor:vitality.momentum_vector.momentum_vs_historical_peak",
-        "type": "factor",
-        "label": "Momentum vs Historical Peak",
-        "summary": "Momentum vs Historical Peak = 1.7/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.0173,
-        "metadata": {
-          "transfer": "sigmoid",
-          "baseline": false,
-          "rawInput": 0
+          "rawInput": -1352.9
         }
       },
       {
@@ -2398,23 +2384,37 @@
         "summary": "Momentum Sustainability = 1.7/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0174,
+        "impact": 0.0173,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 0.08
+          "rawInput": 0.01
+        }
+      },
+      {
+        "id": "factor:vitality.momentum_vector.momentum_vs_historical_peak",
+        "type": "factor",
+        "label": "Momentum vs Historical Peak",
+        "summary": "Momentum vs Historical Peak = 2.3/100",
+        "confidence": 0.8,
+        "freshness": 1,
+        "impact": 0.0233,
+        "metadata": {
+          "transfer": "sigmoid",
+          "baseline": false,
+          "rawInput": 3.85
         }
       },
       {
         "id": "cluster:vitality.file_staleness",
         "type": "cluster",
         "label": "File Staleness",
-        "summary": "File Staleness scored 763/1000",
+        "summary": "File Staleness scored 744/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.7630399999999999,
+        "impact": 0.74414,
         "metadata": {
-          "grade": "A",
+          "grade": "B",
           "pillar": "vitality"
         }
       },
@@ -2478,12 +2478,12 @@
         "id": "cluster:vitality.recovery_responsiveness",
         "type": "cluster",
         "label": "Recovery Responsiveness",
-        "summary": "Recovery Responsiveness scored 652/1000",
+        "summary": "Recovery Responsiveness scored 527/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.6516799999999999,
+        "impact": 0.52719,
         "metadata": {
-          "grade": "B",
+          "grade": "C",
           "pillar": "vitality"
         }
       },
@@ -2491,14 +2491,14 @@
         "id": "factor:vitality.recovery_responsiveness.no_gaps_streak",
         "type": "factor",
         "label": "No-Gaps Streak",
-        "summary": "No-Gaps Streak = 96.0/100",
+        "summary": "No-Gaps Streak = 0.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9595999999999999,
+        "impact": 0,
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 39
+          "rawInput": 0
         }
       },
       {
@@ -2516,44 +2516,58 @@
         }
       },
       {
-        "id": "factor:vitality.recovery_responsiveness.recovery_readiness",
-        "type": "factor",
-        "label": "Recovery Readiness",
-        "summary": "Recovery Readiness = 94.1/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.9414,
-        "metadata": {
-          "transfer": "sigmoid",
-          "baseline": false,
-          "rawInput": 99.03
-        }
-      },
-      {
         "id": "factor:vitality.recovery_responsiveness.recovery_resilience",
         "type": "factor",
         "label": "Recovery Resilience",
         "summary": "Recovery Resilience = 94.1/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9408,
+        "impact": 0.9409000000000001,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 98.67
+          "rawInput": 98.7
+        }
+      },
+      {
+        "id": "factor:vitality.recovery_responsiveness.recovery_readiness",
+        "type": "factor",
+        "label": "Recovery Readiness",
+        "summary": "Recovery Readiness = 89.5/100",
+        "confidence": 0.8,
+        "freshness": 1,
+        "impact": 0.8946999999999999,
+        "metadata": {
+          "transfer": "sigmoid",
+          "baseline": false,
+          "rawInput": 82.72
         }
       },
       {
         "id": "cluster:vitality.metabolic_rate",
         "type": "cluster",
         "label": "Metabolic Rate",
-        "summary": "Metabolic Rate scored 539/1000",
+        "summary": "Metabolic Rate scored 445/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.53876,
+        "impact": 0.44468,
         "metadata": {
           "grade": "C",
           "pillar": "vitality"
+        }
+      },
+      {
+        "id": "factor:vitality.metabolic_rate.energy_consistency",
+        "type": "factor",
+        "label": "Energy Consistency",
+        "summary": "Energy Consistency = 3.6/100",
+        "confidence": 0.8,
+        "freshness": 1,
+        "impact": 0.0359,
+        "metadata": {
+          "transfer": "sigmoid",
+          "baseline": false,
+          "rawInput": 42.52
         }
       },
       {
@@ -2567,7 +2581,7 @@
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 1607.14
+          "rawInput": 1528.57
         }
       },
       {
@@ -2581,45 +2595,31 @@
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 62.4
+          "rawInput": 63.6
         }
       },
       {
         "id": "factor:vitality.metabolic_rate.metabolic_efficiency",
         "type": "factor",
         "label": "Metabolic Efficiency",
-        "summary": "Metabolic Efficiency = 4.9/100",
+        "summary": "Metabolic Efficiency = 5.1/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0493,
+        "impact": 0.0513,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 13.54
-        }
-      },
-      {
-        "id": "factor:vitality.metabolic_rate.sustained_effort_ratio",
-        "type": "factor",
-        "label": "Sustained Effort Ratio",
-        "summary": "Sustained Effort Ratio = 92.7/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.9269,
-        "metadata": {
-          "transfer": "sigmoid",
-          "baseline": false,
-          "rawInput": 91.67
+          "rawInput": 14.08
         }
       },
       {
         "id": "cluster:vitality.health_indicators",
         "type": "cluster",
         "label": "Health Indicators",
-        "summary": "Health Indicators scored 335/1000",
+        "summary": "Health Indicators scored 324/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.33523000000000003,
+        "impact": 0.32379,
         "metadata": {
           "grade": "D",
           "pillar": "vitality"
@@ -2636,7 +2636,21 @@
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": -51.35
+          "rawInput": -56.12
+        }
+      },
+      {
+        "id": "factor:vitality.health_indicators.health_trend",
+        "type": "factor",
+        "label": "Health Trend",
+        "summary": "Health Trend = 0.0/100",
+        "confidence": 0.8,
+        "freshness": 1,
+        "impact": 0,
+        "metadata": {
+          "transfer": "sigmoid",
+          "baseline": false,
+          "rawInput": -165.2
         }
       },
       {
@@ -2668,27 +2682,13 @@
         }
       },
       {
-        "id": "factor:vitality.health_indicators.health_trend",
-        "type": "factor",
-        "label": "Health Trend",
-        "summary": "Health Trend = 4.5/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.0455,
-        "metadata": {
-          "transfer": "sigmoid",
-          "baseline": false,
-          "rawInput": -6
-        }
-      },
-      {
         "id": "cluster:vitality.burnout_detection",
         "type": "cluster",
         "label": "Burnout Detection",
-        "summary": "Burnout Detection scored 818/1000",
+        "summary": "Burnout Detection scored 844/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.81836,
+        "impact": 0.84396,
         "metadata": {
           "grade": "A",
           "pillar": "vitality"
@@ -2754,27 +2754,41 @@
         "id": "cluster:vitality.seasonal_patterns",
         "type": "cluster",
         "label": "Seasonal Patterns",
-        "summary": "Seasonal Patterns scored 576/1000",
+        "summary": "Seasonal Patterns scored 543/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.57565,
+        "impact": 0.54315,
         "metadata": {
           "grade": "C",
           "pillar": "vitality"
         }
       },
       {
-        "id": "factor:vitality.seasonal_patterns.day_of_week_pattern",
+        "id": "factor:vitality.seasonal_patterns.monthly_cycle",
         "type": "factor",
-        "label": "Day of Week Pattern",
-        "summary": "Day of Week Pattern = 5.7/100",
+        "label": "Monthly Cycle",
+        "summary": "Monthly Cycle = 5.3/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0567,
+        "impact": 0.0528,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 15.4
+          "rawInput": 14.46
+        }
+      },
+      {
+        "id": "factor:vitality.seasonal_patterns.day_of_week_pattern",
+        "type": "factor",
+        "label": "Day of Week Pattern",
+        "summary": "Day of Week Pattern = 5.5/100",
+        "confidence": 0.8,
+        "freshness": 1,
+        "impact": 0.0553,
+        "metadata": {
+          "transfer": "sigmoid",
+          "baseline": false,
+          "rawInput": 15.07
         }
       },
       {
@@ -2806,27 +2820,13 @@
         }
       },
       {
-        "id": "factor:vitality.seasonal_patterns.time_of_day_pattern",
-        "type": "factor",
-        "label": "Time of Day Pattern",
-        "summary": "Time of Day Pattern = 9.5/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.0951,
-        "metadata": {
-          "transfer": "sigmoid",
-          "baseline": false,
-          "rawInput": 22.41
-        }
-      },
-      {
         "id": "pillar:synthesis",
         "type": "pillar",
         "label": "SYNTHESIS",
-        "summary": "SYNTHESIS scored 3662/10,000 (D)",
+        "summary": "SYNTHESIS scored 3653/10,000 (D)",
         "confidence": 0.75,
         "freshness": 1,
-        "impact": 0.366237,
+        "impact": 0.365274,
         "metadata": {
           "grade": "D",
           "question": "How connected is the knowledge?"
@@ -2836,10 +2836,10 @@
         "id": "cluster:synthesis.portfolio_context",
         "type": "cluster",
         "label": "Portfolio Context",
-        "summary": "Portfolio Context scored 511/1000",
+        "summary": "Portfolio Context scored 507/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.51124,
+        "impact": 0.50714,
         "metadata": {
           "grade": "C",
           "pillar": "synthesis"
@@ -2849,14 +2849,14 @@
         "id": "factor:synthesis.portfolio_context.portfolio_growth_rate",
         "type": "factor",
         "label": "Portfolio Growth Rate",
-        "summary": "Portfolio Growth Rate = 0.6/100",
+        "summary": "Portfolio Growth Rate = 0.3/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.005600000000000001,
+        "impact": 0.0034999999999999996,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": -51.35
+          "rawInput": -56.12
         }
       },
       {
@@ -2877,14 +2877,14 @@
         "id": "factor:synthesis.portfolio_context.portfolio_synergy_index",
         "type": "factor",
         "label": "Portfolio Synergy Index",
-        "summary": "Portfolio Synergy Index = 2.2/100",
+        "summary": "Portfolio Synergy Index = 1.9/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0222,
+        "impact": 0.0187,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 3.23
+          "rawInput": 1.03
         }
       },
       {
@@ -3046,7 +3046,7 @@
         "summary": "Decision Network scored 619/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.6193200000000001,
+        "impact": 0.61921,
         "metadata": {
           "grade": "B",
           "pillar": "synthesis"
@@ -3084,14 +3084,14 @@
         "id": "factor:synthesis.decision_network.decision_graph_connectivity",
         "type": "factor",
         "label": "Decision Graph Connectivity",
-        "summary": "Decision Graph Connectivity = 2.1/100",
+        "summary": "Decision Graph Connectivity = 2.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.021400000000000002,
+        "impact": 0.0203,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 2.72
+          "rawInput": 2.04
         }
       },
       {
@@ -3112,10 +3112,10 @@
         "id": "cluster:synthesis.genome_readiness",
         "type": "cluster",
         "label": "Genome Readiness",
-        "summary": "Genome Readiness scored 336/1000",
+        "summary": "Genome Readiness scored 340/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.33592,
+        "impact": 0.33956000000000003,
         "metadata": {
           "grade": "D",
           "pillar": "synthesis"
@@ -3250,10 +3250,10 @@
         "id": "cluster:synthesis.knowledge_graph",
         "type": "cluster",
         "label": "Knowledge Graph",
-        "summary": "Knowledge Graph scored 346/1000",
+        "summary": "Knowledge Graph scored 343/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.3461,
+        "impact": 0.34319,
         "metadata": {
           "grade": "D",
           "pillar": "synthesis"
@@ -3319,10 +3319,10 @@
         "id": "cluster:synthesis.insight_cross_pollination",
         "type": "cluster",
         "label": "Insight Cross-Pollination",
-        "summary": "Insight Cross-Pollination scored 589/1000",
+        "summary": "Insight Cross-Pollination scored 585/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.58873,
+        "impact": 0.58461,
         "metadata": {
           "grade": "C",
           "pillar": "synthesis"
@@ -3388,10 +3388,10 @@
         "id": "cluster:synthesis.ecosystem_integration",
         "type": "cluster",
         "label": "Ecosystem Integration",
-        "summary": "Ecosystem Integration scored 267/1000",
+        "summary": "Ecosystem Integration scored 262/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.26749,
+        "impact": 0.26230000000000003,
         "metadata": {
           "grade": "D",
           "pillar": "synthesis"
@@ -3457,10 +3457,10 @@
         "id": "cluster:synthesis.collective_intelligence",
         "type": "cluster",
         "label": "Collective Intelligence",
-        "summary": "Collective Intelligence scored 372/1000",
+        "summary": "Collective Intelligence scored 376/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.37162,
+        "impact": 0.3755,
         "metadata": {
           "grade": "D",
           "pillar": "synthesis"
@@ -3526,10 +3526,10 @@
         "id": "pillar:cognition",
         "type": "pillar",
         "label": "COGNITION",
-        "summary": "COGNITION scored 4547/10,000 (C)",
+        "summary": "COGNITION scored 4532/10,000 (C)",
         "confidence": 0.75,
         "freshness": 1,
-        "impact": 0.45467799999999997,
+        "impact": 0.453233,
         "metadata": {
           "grade": "C",
           "question": "How well does IGNIS think and reason?"
@@ -3542,7 +3542,7 @@
         "summary": "Logical Consistency scored 424/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.4238,
+        "impact": 0.42381,
         "metadata": {
           "grade": "C",
           "pillar": "cognition"
@@ -3608,10 +3608,10 @@
         "id": "cluster:cognition.causal_reasoning",
         "type": "cluster",
         "label": "Causal Reasoning",
-        "summary": "Causal Reasoning scored 267/1000",
+        "summary": "Causal Reasoning scored 261/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.26668000000000003,
+        "impact": 0.26138,
         "metadata": {
           "grade": "D",
           "pillar": "cognition"
@@ -3642,7 +3642,7 @@
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": -147.29
+          "rawInput": -100.95
         }
       },
       {
@@ -3680,7 +3680,7 @@
         "summary": "Abstraction Ability scored 680/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.67986,
+        "impact": 0.67988,
         "metadata": {
           "grade": "B",
           "pillar": "cognition"
@@ -3735,21 +3735,21 @@
         "summary": "History Depth = 96.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9599,
+        "impact": 0.96,
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 44
+          "rawInput": 50
         }
       },
       {
         "id": "cluster:cognition.learning_rate",
         "type": "cluster",
         "label": "Learning Rate",
-        "summary": "Learning Rate scored 500/1000",
+        "summary": "Learning Rate scored 502/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.49989,
+        "impact": 0.50193,
         "metadata": {
           "grade": "C",
           "pillar": "cognition"
@@ -3762,7 +3762,7 @@
         "summary": "Canon Growth Rate = 0.3/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0031,
+        "impact": 0.003,
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
@@ -3780,7 +3780,7 @@
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 177.85
+          "rawInput": 81.12
         }
       },
       {
@@ -3794,7 +3794,7 @@
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 372
+          "rawInput": 374
         }
       },
       {
@@ -3815,10 +3815,10 @@
         "id": "cluster:cognition.decision_quality",
         "type": "cluster",
         "label": "Decision Quality",
-        "summary": "Decision Quality scored 528/1000",
+        "summary": "Decision Quality scored 522/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.528,
+        "impact": 0.52176,
         "metadata": {
           "grade": "C",
           "pillar": "cognition"
@@ -3884,10 +3884,10 @@
         "id": "cluster:cognition.assumption_tracking",
         "type": "cluster",
         "label": "Assumption Tracking",
-        "summary": "Assumption Tracking scored 366/1000",
+        "summary": "Assumption Tracking scored 365/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.36565,
+        "impact": 0.36547,
         "metadata": {
           "grade": "D",
           "pillar": "cognition"
@@ -3953,10 +3953,10 @@
         "id": "cluster:cognition.inference_chains",
         "type": "cluster",
         "label": "Inference Chains",
-        "summary": "Inference Chains scored 276/1000",
+        "summary": "Inference Chains scored 278/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.27602,
+        "impact": 0.27838,
         "metadata": {
           "grade": "D",
           "pillar": "cognition"
@@ -4022,10 +4022,10 @@
         "id": "cluster:cognition.anomaly_detection",
         "type": "cluster",
         "label": "Anomaly Detection",
-        "summary": "Anomaly Detection scored 642/1000",
+        "summary": "Anomaly Detection scored 638/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.64193,
+        "impact": 0.63775,
         "metadata": {
           "grade": "B",
           "pillar": "cognition"
@@ -4094,7 +4094,7 @@
         "summary": "Meta-Reasoning scored 414/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.41379000000000005,
+        "impact": 0.41387,
         "metadata": {
           "grade": "C",
           "pillar": "cognition"
@@ -4160,10 +4160,10 @@
         "id": "cluster:cognition.cognitive_load",
         "type": "cluster",
         "label": "Cognitive Load",
-        "summary": "Cognitive Load scored 462/1000",
+        "summary": "Cognitive Load scored 460/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.46232,
+        "impact": 0.45963,
         "metadata": {
           "grade": "C",
           "pillar": "cognition"
@@ -4180,7 +4180,7 @@
         "metadata": {
           "transfer": "gaussian",
           "baseline": false,
-          "rawInput": 372
+          "rawInput": 374
         }
       },
       {
@@ -4215,24 +4215,24 @@
         "id": "factor:cognition.cognitive_load.session_interval_ideal",
         "type": "factor",
         "label": "Session Interval Ideal",
-        "summary": "Session Interval Ideal = 92.5/100",
+        "summary": "Session Interval Ideal = 90.5/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9254000000000001,
+        "impact": 0.9052,
         "metadata": {
           "transfer": "gaussian",
           "baseline": false,
-          "rawInput": 3.54
+          "rawInput": 3.69
         }
       },
       {
         "id": "pillar:foresight",
         "type": "pillar",
         "label": "FORESIGHT",
-        "summary": "FORESIGHT scored 4019/10,000 (C)",
+        "summary": "FORESIGHT scored 4144/10,000 (C)",
         "confidence": 0.75,
         "freshness": 1,
-        "impact": 0.40186,
+        "impact": 0.414396,
         "metadata": {
           "grade": "C",
           "question": "How accurately does IGNIS predict?"
@@ -4242,27 +4242,13 @@
         "id": "cluster:foresight.trend_extrapolation",
         "type": "cluster",
         "label": "Trend Extrapolation",
-        "summary": "Trend Extrapolation scored 286/1000",
+        "summary": "Trend Extrapolation scored 365/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.28598,
+        "impact": 0.36451999999999996,
         "metadata": {
           "grade": "D",
           "pillar": "foresight"
-        }
-      },
-      {
-        "id": "factor:foresight.trend_extrapolation.recent_trend_strength",
-        "type": "factor",
-        "label": "Recent Trend Strength",
-        "summary": "Recent Trend Strength = 1.8/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.018000000000000002,
-        "metadata": {
-          "transfer": "sigmoid",
-          "baseline": false,
-          "rawInput": 0.5
         }
       },
       {
@@ -4272,49 +4258,63 @@
         "summary": "History Depth for Trend = 96.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9599,
+        "impact": 0.96,
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 44
+          "rawInput": 50
+        }
+      },
+      {
+        "id": "factor:foresight.trend_extrapolation.pillar_trend_consensus",
+        "type": "factor",
+        "label": "Pillar Trend Consensus",
+        "summary": "Pillar Trend Consensus = 8.0/100",
+        "confidence": 0.8,
+        "freshness": 1,
+        "impact": 0.07980000000000001,
+        "metadata": {
+          "transfer": "sigmoid",
+          "baseline": false,
+          "rawInput": 20
         }
       },
       {
         "id": "factor:foresight.trend_extrapolation.linear_trend_accuracy",
         "type": "factor",
         "label": "Linear Trend Accuracy",
-        "summary": "Linear Trend Accuracy = 4.7/100",
+        "summary": "Linear Trend Accuracy = 8.4/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0473,
+        "impact": 0.0837,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 13
+          "rawInput": 20.64
         }
       },
       {
         "id": "factor:foresight.trend_extrapolation.extrapolation_confidence",
         "type": "factor",
         "label": "Extrapolation Confidence",
-        "summary": "Extrapolation Confidence = 4.7/100",
+        "summary": "Extrapolation Confidence = 8.4/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0473,
+        "impact": 0.0837,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 13
+          "rawInput": 20.64
         }
       },
       {
         "id": "cluster:foresight.risk_detection",
         "type": "cluster",
         "label": "Risk Detection",
-        "summary": "Risk Detection scored 316/1000",
+        "summary": "Risk Detection scored 327/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.31556,
+        "impact": 0.32705,
         "metadata": {
           "grade": "D",
           "pillar": "foresight"
@@ -4380,10 +4380,10 @@
         "id": "cluster:foresight.opportunity_mapping",
         "type": "cluster",
         "label": "Opportunity Mapping",
-        "summary": "Opportunity Mapping scored 402/1000",
+        "summary": "Opportunity Mapping scored 404/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.40153,
+        "impact": 0.40414999999999995,
         "metadata": {
           "grade": "C",
           "pillar": "foresight"
@@ -4452,7 +4452,7 @@
         "summary": "Scenario Quality scored 302/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.30207999999999996,
+        "impact": 0.30218,
         "metadata": {
           "grade": "D",
           "pillar": "foresight"
@@ -4518,10 +4518,10 @@
         "id": "cluster:foresight.prediction_accuracy",
         "type": "cluster",
         "label": "Prediction Accuracy",
-        "summary": "Prediction Accuracy scored 503/1000",
+        "summary": "Prediction Accuracy scored 479/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.5026700000000001,
+        "impact": 0.47916000000000003,
         "metadata": {
           "grade": "C",
           "pillar": "foresight"
@@ -4573,24 +4573,24 @@
         "id": "factor:foresight.prediction_accuracy.trend_prediction_accuracy",
         "type": "factor",
         "label": "Trend Prediction Accuracy",
-        "summary": "Trend Prediction Accuracy = 94.3/100",
+        "summary": "Trend Prediction Accuracy = 94.2/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9427,
+        "impact": 0.9423,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 99.99
+          "rawInput": 99.65
         }
       },
       {
         "id": "cluster:foresight.calibration",
         "type": "cluster",
         "label": "Calibration",
-        "summary": "Calibration scored 395/1000",
+        "summary": "Calibration scored 393/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.39456,
+        "impact": 0.39261,
         "metadata": {
           "grade": "D",
           "pillar": "foresight"
@@ -4645,21 +4645,21 @@
         "summary": "Event Quality Calibration = 4.8/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0481,
+        "impact": 0.0479,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 13.21
+          "rawInput": 13.18
         }
       },
       {
         "id": "cluster:foresight.horizon_coverage",
         "type": "cluster",
         "label": "Horizon Coverage",
-        "summary": "Horizon Coverage scored 765/1000",
+        "summary": "Horizon Coverage scored 766/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.76539,
+        "impact": 0.76589,
         "metadata": {
           "grade": "A",
           "pillar": "foresight"
@@ -4704,7 +4704,7 @@
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 218
+          "rawInput": 214
         }
       },
       {
@@ -4718,17 +4718,17 @@
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 252
+          "rawInput": 218
         }
       },
       {
         "id": "cluster:foresight.early_warning",
         "type": "cluster",
         "label": "Early Warning",
-        "summary": "Early Warning scored 297/1000",
+        "summary": "Early Warning scored 352/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.29679,
+        "impact": 0.35158,
         "metadata": {
           "grade": "D",
           "pillar": "foresight"
@@ -4794,10 +4794,10 @@
         "id": "cluster:foresight.predictive_value",
         "type": "cluster",
         "label": "Predictive Value",
-        "summary": "Predictive Value scored 367/1000",
+        "summary": "Predictive Value scored 371/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.36737000000000003,
+        "impact": 0.37056,
         "metadata": {
           "grade": "D",
           "pillar": "foresight"
@@ -4849,24 +4849,24 @@
         "id": "factor:foresight.predictive_value.predictive_value_score",
         "type": "factor",
         "label": "Overall Predictive Value",
-        "summary": "Overall Predictive Value = 2.9/100",
+        "summary": "Overall Predictive Value = 3.9/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0287,
+        "impact": 0.0385,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 6.5
+          "rawInput": 10.32
         }
       },
       {
         "id": "cluster:foresight.anticipatory_action",
         "type": "cluster",
         "label": "Anticipatory Action",
-        "summary": "Anticipatory Action scored 442/1000",
+        "summary": "Anticipatory Action scored 431/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.44243,
+        "impact": 0.43113999999999997,
         "metadata": {
           "grade": "C",
           "pillar": "foresight"
@@ -4932,10 +4932,10 @@
         "id": "pillar:creativity",
         "type": "pillar",
         "label": "CREATIVITY",
-        "summary": "CREATIVITY scored 3565/10,000 (D)",
+        "summary": "CREATIVITY scored 3562/10,000 (D)",
         "confidence": 0.75,
         "freshness": 1,
-        "impact": 0.356479,
+        "impact": 0.356204,
         "metadata": {
           "grade": "D",
           "question": "How innovative is the work?"
@@ -4948,7 +4948,7 @@
         "summary": "Novelty Assessment scored 595/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.59538,
+        "impact": 0.59539,
         "metadata": {
           "grade": "C",
           "pillar": "creativity"
@@ -5017,7 +5017,7 @@
         "summary": "Cross-Pollination scored 211/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.21095,
+        "impact": 0.21146,
         "metadata": {
           "grade": "D",
           "pillar": "creativity"
@@ -5086,7 +5086,7 @@
         "summary": "Brainstorm Fertility scored 321/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.32131,
+        "impact": 0.32083,
         "metadata": {
           "grade": "D",
           "pillar": "creativity"
@@ -5221,10 +5221,10 @@
         "id": "cluster:creativity.pattern_breaking",
         "type": "cluster",
         "label": "Pattern Breaking",
-        "summary": "Pattern Breaking scored 509/1000",
+        "summary": "Pattern Breaking scored 516/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.5087200000000001,
+        "impact": 0.51554,
         "metadata": {
           "grade": "C",
           "pillar": "creativity"
@@ -5248,14 +5248,14 @@
         "id": "factor:creativity.pattern_breaking.creative_risk_taking",
         "type": "factor",
         "label": "Creative Risk Taking",
-        "summary": "Creative Risk Taking = 2.5/100",
+        "summary": "Creative Risk Taking = 2.4/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0248,
+        "impact": 0.024300000000000002,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 4.63
+          "rawInput": 4.38
         }
       },
       {
@@ -5290,10 +5290,10 @@
         "id": "cluster:creativity.contrarian_analysis",
         "type": "cluster",
         "label": "Contrarian Analysis",
-        "summary": "Contrarian Analysis scored 345/1000",
+        "summary": "Contrarian Analysis scored 343/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.34506,
+        "impact": 0.34318,
         "metadata": {
           "grade": "D",
           "pillar": "creativity"
@@ -5359,10 +5359,10 @@
         "id": "cluster:creativity.serendipity_detection",
         "type": "cluster",
         "label": "Serendipity Detection",
-        "summary": "Serendipity Detection scored 362/1000",
+        "summary": "Serendipity Detection scored 361/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.36158999999999997,
+        "impact": 0.36119,
         "metadata": {
           "grade": "D",
           "pillar": "creativity"
@@ -5421,7 +5421,7 @@
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 0.26
+          "rawInput": 0.25
         }
       },
       {
@@ -5431,7 +5431,7 @@
         "summary": "What-If Generation scored 488/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.48783,
+        "impact": 0.48793000000000003,
         "metadata": {
           "grade": "C",
           "pillar": "creativity"
@@ -5497,10 +5497,10 @@
         "id": "cluster:creativity.innovation_pipeline",
         "type": "cluster",
         "label": "Innovation Pipeline",
-        "summary": "Innovation Pipeline scored 210/1000",
+        "summary": "Innovation Pipeline scored 208/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.21,
+        "impact": 0.20763,
         "metadata": {
           "grade": "D",
           "pillar": "creativity"
@@ -5566,12 +5566,12 @@
         "id": "cluster:creativity.creative_confidence",
         "type": "cluster",
         "label": "Creative Confidence",
-        "summary": "Creative Confidence scored 401/1000",
+        "summary": "Creative Confidence scored 398/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.40108,
+        "impact": 0.39803,
         "metadata": {
-          "grade": "C",
+          "grade": "D",
           "pillar": "creativity"
         }
       },
@@ -5607,14 +5607,14 @@
         "id": "factor:creativity.creative_confidence.velocity_confidence",
         "type": "factor",
         "label": "Velocity Confidence",
-        "summary": "Velocity Confidence = 90.2/100",
+        "summary": "Velocity Confidence = 90.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9018999999999999,
+        "impact": 0.9,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 84.28
+          "rawInput": 83.85
         }
       },
       {
@@ -5635,10 +5635,10 @@
         "id": "pillar:expression",
         "type": "pillar",
         "label": "EXPRESSION",
-        "summary": "EXPRESSION scored 4946/10,000 (C)",
+        "summary": "EXPRESSION scored 4931/10,000 (C)",
         "confidence": 0.75,
         "freshness": 1,
-        "impact": 0.494648,
+        "impact": 0.493097,
         "metadata": {
           "grade": "C",
           "question": "How well does IGNIS communicate?"
@@ -5648,10 +5648,10 @@
         "id": "cluster:expression.insight_density",
         "type": "cluster",
         "label": "Insight Density",
-        "summary": "Insight Density scored 502/1000",
+        "summary": "Insight Density scored 503/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.50238,
+        "impact": 0.50269,
         "metadata": {
           "grade": "C",
           "pillar": "expression"
@@ -5661,10 +5661,10 @@
         "id": "factor:expression.insight_density.canon_entry_density",
         "type": "factor",
         "label": "Canon Entry Density",
-        "summary": "Canon Entry Density = 0.3/100",
+        "summary": "Canon Entry Density = 0.2/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0025,
+        "impact": 0.0024,
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
@@ -5717,10 +5717,10 @@
         "id": "cluster:expression.recommendation_quality",
         "type": "cluster",
         "label": "Recommendation Quality",
-        "summary": "Recommendation Quality scored 299/1000",
+        "summary": "Recommendation Quality scored 291/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.29889,
+        "impact": 0.2907,
         "metadata": {
           "grade": "D",
           "pillar": "expression"
@@ -5786,10 +5786,10 @@
         "id": "cluster:expression.narrative_coherence",
         "type": "cluster",
         "label": "Narrative Coherence",
-        "summary": "Narrative Coherence scored 476/1000",
+        "summary": "Narrative Coherence scored 479/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.47623000000000004,
+        "impact": 0.47923000000000004,
         "metadata": {
           "grade": "C",
           "pillar": "expression"
@@ -5810,20 +5810,6 @@
         }
       },
       {
-        "id": "factor:expression.narrative_coherence.score_trend_coherence",
-        "type": "factor",
-        "label": "Score Trend Coherence",
-        "summary": "Score Trend Coherence = 4.7/100",
-        "confidence": 0.8,
-        "freshness": 1,
-        "impact": 0.0473,
-        "metadata": {
-          "transfer": "sigmoid",
-          "baseline": false,
-          "rawInput": 13
-        }
-      },
-      {
         "id": "factor:expression.narrative_coherence.history_continuity",
         "type": "factor",
         "label": "History Continuity",
@@ -5838,29 +5824,43 @@
         }
       },
       {
-        "id": "factor:expression.narrative_coherence.event_temporal_ordering",
+        "id": "factor:expression.narrative_coherence.adapter_narrative_consistency",
         "type": "factor",
-        "label": "Event Temporal Ordering",
-        "summary": "Event Temporal Ordering = 93.9/100",
+        "label": "Adapter Narrative Consistency",
+        "summary": "Adapter Narrative Consistency = 93.6/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9390999999999999,
+        "impact": 0.9358,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 97.57
+          "rawInput": 95.68
+        }
+      },
+      {
+        "id": "factor:expression.narrative_coherence.improvement_narrative",
+        "type": "factor",
+        "label": "Improvement Narrative",
+        "summary": "Improvement Narrative = 6.5/100",
+        "confidence": 0.8,
+        "freshness": 1,
+        "impact": 0.0647,
+        "metadata": {
+          "transfer": "exponential",
+          "baseline": false,
+          "rawInput": 1.35
         }
       },
       {
         "id": "cluster:expression.communication_effectiveness",
         "type": "cluster",
         "label": "Communication Effectiveness",
-        "summary": "Communication Effectiveness scored 602/1000",
+        "summary": "Communication Effectiveness scored 599/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.60151,
+        "impact": 0.59921,
         "metadata": {
-          "grade": "B",
+          "grade": "C",
           "pillar": "expression"
         }
       },
@@ -5924,10 +5924,10 @@
         "id": "cluster:expression.explanation_depth",
         "type": "cluster",
         "label": "Explanation Depth",
-        "summary": "Explanation Depth scored 281/1000",
+        "summary": "Explanation Depth scored 280/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.28134,
+        "impact": 0.28046,
         "metadata": {
           "grade": "D",
           "pillar": "expression"
@@ -5993,10 +5993,10 @@
         "id": "cluster:expression.voice_consistency",
         "type": "cluster",
         "label": "Voice Consistency",
-        "summary": "Voice Consistency scored 562/1000",
+        "summary": "Voice Consistency scored 561/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.56223,
+        "impact": 0.56137,
         "metadata": {
           "grade": "C",
           "pillar": "expression"
@@ -6048,24 +6048,24 @@
         "id": "factor:expression.voice_consistency.event_type_consistency",
         "type": "factor",
         "label": "Event Type Consistency",
-        "summary": "Event Type Consistency = 93.4/100",
+        "summary": "Event Type Consistency = 93.6/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9336,
+        "impact": 0.9358,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 94.57
+          "rawInput": 95.68
         }
       },
       {
         "id": "cluster:expression.warning_accuracy",
         "type": "cluster",
         "label": "Warning Accuracy",
-        "summary": "Warning Accuracy scored 563/1000",
+        "summary": "Warning Accuracy scored 561/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.5631,
+        "impact": 0.56098,
         "metadata": {
           "grade": "C",
           "pillar": "expression"
@@ -6131,10 +6131,10 @@
         "id": "cluster:expression.evidence_quality",
         "type": "cluster",
         "label": "Evidence Quality",
-        "summary": "Evidence Quality scored 651/1000",
+        "summary": "Evidence Quality scored 646/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.65065,
+        "impact": 0.64638,
         "metadata": {
           "grade": "B",
           "pillar": "expression"
@@ -6165,21 +6165,21 @@
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 372
+          "rawInput": 374
         }
       },
       {
         "id": "factor:expression.evidence_quality.history_evidence_depth",
         "type": "factor",
         "label": "History Evidence Depth",
-        "summary": "History Evidence Depth = 95.9/100",
+        "summary": "History Evidence Depth = 96.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9587,
+        "impact": 0.9595,
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 44
+          "rawInput": 50
         }
       },
       {
@@ -6203,7 +6203,7 @@
         "summary": "Audience Adaptation scored 678/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.67835,
+        "impact": 0.67837,
         "metadata": {
           "grade": "B",
           "pillar": "expression"
@@ -6272,7 +6272,7 @@
         "summary": "Meta-Communication scored 359/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.35913999999999996,
+        "impact": 0.35914999999999997,
         "metadata": {
           "grade": "D",
           "pillar": "expression"
@@ -6338,10 +6338,10 @@
         "id": "pillar:potential",
         "type": "pillar",
         "label": "POTENTIAL",
-        "summary": "POTENTIAL scored 4903/10,000 (C)",
+        "summary": "POTENTIAL scored 5018/10,000 (C)",
         "confidence": 0.75,
         "freshness": 1,
-        "impact": 0.490284,
+        "impact": 0.501782,
         "metadata": {
           "grade": "C",
           "question": "What is the unrealized ceiling?"
@@ -6354,7 +6354,7 @@
         "summary": "Growth Trajectory scored 453/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.45315,
+        "impact": 0.45311,
         "metadata": {
           "grade": "C",
           "pillar": "potential"
@@ -6371,7 +6371,7 @@
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 177.85
+          "rawInput": 81.12
         }
       },
       {
@@ -6381,25 +6381,25 @@
         "summary": "History Depth = 96.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9599,
+        "impact": 0.96,
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 44
+          "rawInput": 50
         }
       },
       {
         "id": "factor:potential.growth_trajectory.commitment_trend_r2",
         "type": "factor",
         "label": "Commitment Trend R²",
-        "summary": "Commitment Trend R² = 4.7/100",
+        "summary": "Commitment Trend R² = 8.4/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0473,
+        "impact": 0.0837,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 13
+          "rawInput": 20.64
         }
       },
       {
@@ -6420,10 +6420,10 @@
         "id": "cluster:potential.capability_gaps",
         "type": "cluster",
         "label": "Capability Gaps",
-        "summary": "Capability Gaps scored 535/1000",
+        "summary": "Capability Gaps scored 537/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.53532,
+        "impact": 0.5366299999999999,
         "metadata": {
           "grade": "C",
           "pillar": "potential"
@@ -6489,10 +6489,10 @@
         "id": "cluster:potential.resource_utilization",
         "type": "cluster",
         "label": "Resource Utilization",
-        "summary": "Resource Utilization scored 432/1000",
+        "summary": "Resource Utilization scored 431/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.43231,
+        "impact": 0.43089,
         "metadata": {
           "grade": "C",
           "pillar": "potential"
@@ -6558,79 +6558,79 @@
         "id": "cluster:potential.ceiling_distance",
         "type": "cluster",
         "label": "Ceiling Distance",
-        "summary": "Ceiling Distance scored 491/1000",
+        "summary": "Ceiling Distance scored 581/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.49083,
+        "impact": 0.58068,
         "metadata": {
           "grade": "C",
           "pillar": "potential"
         }
       },
       {
-        "id": "factor:potential.ceiling_distance.tier_progress",
+        "id": "factor:potential.ceiling_distance.next_tier_distance",
         "type": "factor",
-        "label": "Tier Progress",
-        "summary": "Tier Progress = 1.8/100",
+        "label": "Next Tier Distance",
+        "summary": "Next Tier Distance = 1.9/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0184,
+        "impact": 0.019299999999999998,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 0.81
+          "rawInput": 1.4
         }
       },
       {
         "id": "factor:potential.ceiling_distance.historical_max_distance",
         "type": "factor",
         "label": "Historical Max Distance",
-        "summary": "Historical Max Distance = 3.4/100",
+        "summary": "Historical Max Distance = 3.8/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0341,
+        "impact": 0.0381,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 8.75
+          "rawInput": 10.18
         }
       },
       {
-        "id": "factor:potential.ceiling_distance.next_tier_distance",
+        "id": "factor:potential.ceiling_distance.tier_progress",
         "type": "factor",
-        "label": "Next Tier Distance",
-        "summary": "Next Tier Distance = 6.9/100",
+        "label": "Tier Progress",
+        "summary": "Tier Progress = 93.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0691,
+        "impact": 0.9301999999999999,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 18.03
+          "rawInput": 93.02
         }
       },
       {
-        "id": "factor:potential.ceiling_distance.theoretical_max_from_data",
+        "id": "factor:potential.ceiling_distance.worst_pillar_ceiling",
         "type": "factor",
-        "label": "Theoretical Max from Data",
-        "summary": "Theoretical Max from Data = 7.7/100",
+        "label": "Worst Pillar Ceiling",
+        "summary": "Worst Pillar Ceiling = 92.2/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.07730000000000001,
+        "impact": 0.9224,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 19.56
+          "rawInput": 90
         }
       },
       {
         "id": "cluster:potential.unlock_conditions",
         "type": "cluster",
         "label": "Unlock Conditions",
-        "summary": "Unlock Conditions scored 467/1000",
+        "summary": "Unlock Conditions scored 477/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.46667000000000003,
+        "impact": 0.47731999999999997,
         "metadata": {
           "grade": "C",
           "pillar": "potential"
@@ -6699,7 +6699,7 @@
         "summary": "Scaling Readiness scored 567/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.5672999999999999,
+        "impact": 0.56739,
         "metadata": {
           "grade": "C",
           "pillar": "potential"
@@ -6751,24 +6751,24 @@
         "id": "factor:potential.scaling_readiness.multi_session_maturity",
         "type": "factor",
         "label": "Multi-Session Maturity",
-        "summary": "Multi-Session Maturity = 95.9/100",
+        "summary": "Multi-Session Maturity = 96.0/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9587,
+        "impact": 0.9595,
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 44
+          "rawInput": 50
         }
       },
       {
         "id": "cluster:potential.latent_patterns",
         "type": "cluster",
         "label": "Latent Patterns",
-        "summary": "Latent Patterns scored 638/1000",
+        "summary": "Latent Patterns scored 639/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.63782,
+        "impact": 0.63913,
         "metadata": {
           "grade": "B",
           "pillar": "potential"
@@ -6834,10 +6834,10 @@
         "id": "cluster:potential.improvement_velocity",
         "type": "cluster",
         "label": "Improvement Velocity",
-        "summary": "Improvement Velocity scored 214/1000",
+        "summary": "Improvement Velocity scored 209/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.21359999999999998,
+        "impact": 0.20865,
         "metadata": {
           "grade": "D",
           "pillar": "potential"
@@ -6861,10 +6861,10 @@
         "id": "factor:potential.improvement_velocity.canon_velocity",
         "type": "factor",
         "label": "Canon Velocity",
-        "summary": "Canon Velocity = 0.3/100",
+        "summary": "Canon Velocity = 0.2/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.0025,
+        "impact": 0.0024,
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
@@ -6892,21 +6892,21 @@
         "summary": "Session Velocity Signal = 2.4/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.024300000000000002,
+        "impact": 0.0242,
         "metadata": {
           "transfer": "sigmoid",
           "baseline": false,
-          "rawInput": 4.35
+          "rawInput": 4.3
         }
       },
       {
         "id": "cluster:potential.architectural_capacity",
         "type": "cluster",
         "label": "Architectural Capacity",
-        "summary": "Architectural Capacity scored 713/1000",
+        "summary": "Architectural Capacity scored 714/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.71341,
+        "impact": 0.71366,
         "metadata": {
           "grade": "B",
           "pillar": "potential"
@@ -6944,14 +6944,14 @@
         "id": "factor:potential.architectural_capacity.history_architecture_depth",
         "type": "factor",
         "label": "History Architecture Depth",
-        "summary": "History Architecture Depth = 95.5/100",
+        "summary": "History Architecture Depth = 95.8/100",
         "confidence": 0.8,
         "freshness": 1,
-        "impact": 0.9551000000000001,
+        "impact": 0.9576,
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 44
+          "rawInput": 50
         }
       },
       {
@@ -6975,7 +6975,7 @@
         "summary": "Genome Readiness scored 445/1000",
         "confidence": 0.7,
         "freshness": 1,
-        "impact": 0.44466,
+        "impact": 0.44491,
         "metadata": {
           "grade": "C",
           "pillar": "potential"
@@ -7034,7 +7034,7 @@
         "metadata": {
           "transfer": "logarithmic",
           "baseline": false,
-          "rawInput": 372
+          "rawInput": 374
         }
       },
       {
@@ -7050,13 +7050,13 @@
         }
       },
       {
-        "id": "event:social-dashboard-vaultsparkstudios-website-081c0e9739579d87",
+        "id": "event:social-dashboard-vaultsparkstudios-website-69cea46c555946db",
         "type": "event",
         "label": "ops.social-proxy",
         "summary": "ops.social-proxy from social-dashboard",
-        "confidence": 0.7199981313931505,
-        "freshness": 0.999997404712709,
-        "impact": 0.6999981832988963,
+        "confidence": 0.7199994194894702,
+        "freshness": 0.9999991937353754,
+        "impact": 0.6999994356147627,
         "metadata": {
           "adapter": "social-dashboard",
           "adapterId": "social-dashboard-vaultsparkstudios-website",
@@ -7066,39 +7066,7 @@
             "social-dashboard",
             "proxy"
           ],
-          "timestamp": "2026-11-04T04:39:42.987Z"
-        }
-      },
-      {
-        "id": "adapter:studio-hub",
-        "type": "insight",
-        "label": "studio-hub",
-        "summary": "Evidence adapter studio-hub",
-        "confidence": 0.72,
-        "freshness": 1,
-        "impact": 0.45,
-        "metadata": {
-          "adapterId": "studio-hub-vaultsparkstudios-website"
-        }
-      },
-      {
-        "id": "event:studio-hub-vaultsparkstudios-website-c82399d945d27e63",
-        "type": "event",
-        "label": "ops.hub-proxy",
-        "summary": "ops.hub-proxy from studio-hub",
-        "confidence": 0.7199962050291877,
-        "freshness": 0.9999947292072052,
-        "impact": 0.6999963104450436,
-        "metadata": {
-          "adapter": "studio-hub",
-          "adapterId": "studio-hub-vaultsparkstudios-website",
-          "sourceId": "studio-hub-vaultsparkstudios-website",
-          "tags": [
-            "ops-signals",
-            "studio-hub",
-            "proxy"
-          ],
-          "timestamp": "2026-11-04T04:39:42.977Z"
+          "timestamp": "2026-12-01T22:58:04.668Z"
         }
       },
       {
@@ -7114,13 +7082,13 @@
         }
       },
       {
-        "id": "event:pr-reviews-vaultsparkstudios-website-40a1303d477069b2",
+        "id": "event:pr-reviews-vaultsparkstudios-website-352dbbae70735bb1",
         "type": "event",
         "label": "ops.review-proxy",
         "summary": "ops.review-proxy from pr-reviews",
-        "confidence": 0.7199980967358822,
-        "freshness": 0.9999973565776142,
-        "impact": 0.6999981496043299,
+        "confidence": 0.7199994166013594,
+        "freshness": 0.9999991897241103,
+        "impact": 0.6999994328068772,
         "metadata": {
           "adapter": "pr-reviews",
           "adapterId": "pr-reviews-vaultsparkstudios-website",
@@ -7130,7 +7098,39 @@
             "pr-reviews",
             "proxy"
           ],
-          "timestamp": "2026-11-04T04:39:42.975Z"
+          "timestamp": "2026-12-01T22:58:04.667Z"
+        }
+      },
+      {
+        "id": "adapter:studio-hub",
+        "type": "insight",
+        "label": "studio-hub",
+        "summary": "Evidence adapter studio-hub",
+        "confidence": 0.72,
+        "freshness": 1,
+        "impact": 0.45,
+        "metadata": {
+          "adapterId": "studio-hub-vaultsparkstudios-website"
+        }
+      },
+      {
+        "id": "event:studio-hub-vaultsparkstudios-website-6d76723e2f398cd2",
+        "type": "event",
+        "label": "ops.hub-proxy",
+        "summary": "ops.hub-proxy from studio-hub",
+        "confidence": 0.7199988332031915,
+        "freshness": 0.999998379448877,
+        "impact": 0.6999988656142139,
+        "metadata": {
+          "adapter": "studio-hub",
+          "adapterId": "studio-hub-vaultsparkstudios-website",
+          "sourceId": "studio-hub-vaultsparkstudios-website",
+          "tags": [
+            "ops-signals",
+            "studio-hub",
+            "proxy"
+          ],
+          "timestamp": "2026-12-01T22:58:04.667Z"
         }
       },
       {
@@ -7146,13 +7146,13 @@
         }
       },
       {
-        "id": "event:founder-approvals-vaultsparkstudios-website-692973567c7210c1",
+        "id": "event:founder-approvals-vaultsparkstudios-website-9bb89adff1250bde",
         "type": "event",
         "label": "ops.founder-direction",
         "summary": "ops.founder-direction from founder-approvals",
-        "confidence": 0.7199979927640875,
-        "freshness": 0.9999972121723438,
-        "impact": 0.6999980485206406,
+        "confidence": 0.7199993877202508,
+        "freshness": 0.9999991496114595,
+        "impact": 0.6999994047280216,
         "metadata": {
           "adapter": "founder-approvals",
           "adapterId": "founder-approvals-vaultsparkstudios-website",
@@ -7162,39 +7162,7 @@
             "founder-approvals",
             "proxy"
           ],
-          "timestamp": "2026-11-04T04:39:42.939Z"
-        }
-      },
-      {
-        "id": "adapter:revenue",
-        "type": "insight",
-        "label": "revenue",
-        "summary": "Evidence adapter revenue",
-        "confidence": 0.72,
-        "freshness": 1,
-        "impact": 0.45,
-        "metadata": {
-          "adapterId": "revenue-vaultsparkstudios-website"
-        }
-      },
-      {
-        "id": "event:revenue-vaultsparkstudios-website-56e1b9de364efdaa",
-        "type": "event",
-        "label": "ops.revenue-readiness",
-        "summary": "ops.revenue-readiness from revenue",
-        "confidence": 0.7199993802936803,
-        "freshness": 0.9999991392967782,
-        "impact": 0.6999993975077446,
-        "metadata": {
-          "adapter": "revenue",
-          "adapterId": "revenue-vaultsparkstudios-website",
-          "sourceId": "revenue-vaultsparkstudios-website",
-          "tags": [
-            "ops-signals",
-            "revenue",
-            "proxy"
-          ],
-          "timestamp": "2026-11-04T04:39:42.883Z"
+          "timestamp": "2026-12-01T22:58:04.657Z"
         }
       },
       {
@@ -7210,13 +7178,13 @@
         }
       },
       {
-        "id": "event:analytics-vaultsparkstudios-website-387d2b9f34f9e613",
+        "id": "event:analytics-vaultsparkstudios-website-0b230a81f74842b2",
         "type": "event",
         "label": "ops.analytics-snapshot",
         "summary": "ops.analytics-snapshot from analytics",
-        "confidence": 0.719998552094012,
-        "freshness": 0.9999979890194611,
-        "impact": 0.6999985923136227,
+        "confidence": 0.7199995744847733,
+        "freshness": 0.9999994090066295,
+        "impact": 0.6999995863046407,
         "metadata": {
           "adapter": "analytics",
           "adapterId": "analytics-vaultsparkstudios-website",
@@ -7226,39 +7194,39 @@
             "analytics",
             "proxy"
           ],
-          "timestamp": "2026-11-04T04:39:42.882Z"
+          "timestamp": "2026-12-01T22:58:04.648Z"
         }
       },
       {
-        "id": "adapter:incidents",
+        "id": "adapter:revenue",
         "type": "insight",
-        "label": "incidents",
-        "summary": "Evidence adapter incidents",
+        "label": "revenue",
+        "summary": "Evidence adapter revenue",
         "confidence": 0.72,
         "freshness": 1,
         "impact": 0.45,
         "metadata": {
-          "adapterId": "incidents-vaultsparkstudios-website"
+          "adapterId": "revenue-vaultsparkstudios-website"
         }
       },
       {
-        "id": "event:incidents-vaultsparkstudios-website-edd9c22508800688",
+        "id": "event:revenue-vaultsparkstudios-website-4d09a4a8f1d84afc",
         "type": "event",
-        "label": "ops.incident-posture",
-        "summary": "ops.incident-posture from incidents",
-        "confidence": 0.7199913010554341,
-        "freshness": 0.9999879181325474,
-        "impact": 0.6999915426927832,
+        "label": "ops.revenue-readiness",
+        "summary": "ops.revenue-readiness from revenue",
+        "confidence": 0.7199998176363005,
+        "freshness": 0.9999997467170841,
+        "impact": 0.6999998227019588,
         "metadata": {
-          "adapter": "incidents",
-          "adapterId": "incidents-vaultsparkstudios-website",
-          "sourceId": "incidents-vaultsparkstudios-website",
+          "adapter": "revenue",
+          "adapterId": "revenue-vaultsparkstudios-website",
+          "sourceId": "revenue-vaultsparkstudios-website",
           "tags": [
             "ops-signals",
-            "incidents",
+            "revenue",
             "proxy"
           ],
-          "timestamp": "2026-11-04T04:39:42.881Z"
+          "timestamp": "2026-12-01T22:58:04.648Z"
         }
       },
       {
@@ -7274,13 +7242,13 @@
         }
       },
       {
-        "id": "event:deploys-vaultsparkstudios-website-52b6b854d945f091",
+        "id": "event:deploys-vaultsparkstudios-website-29433b78ddfba2da",
         "type": "event",
         "label": "ops.deploy-status",
         "summary": "ops.deploy-status from deploys",
-        "confidence": 0.7199737302011062,
-        "freshness": 0.9999635141682031,
-        "impact": 0.6999744599177421,
+        "confidence": 0.7199923061074044,
+        "freshness": 0.9999893140380617,
+        "impact": 0.6999925198266431,
         "metadata": {
           "adapter": "deploys",
           "adapterId": "deploys-vaultsparkstudios-website",
@@ -7290,7 +7258,39 @@
             "deploys",
             "proxy"
           ],
-          "timestamp": "2026-11-04T04:39:42.876Z"
+          "timestamp": "2026-12-01T22:58:04.647Z"
+        }
+      },
+      {
+        "id": "adapter:incidents",
+        "type": "insight",
+        "label": "incidents",
+        "summary": "Evidence adapter incidents",
+        "confidence": 0.72,
+        "freshness": 1,
+        "impact": 0.45,
+        "metadata": {
+          "adapterId": "incidents-vaultsparkstudios-website"
+        }
+      },
+      {
+        "id": "event:incidents-vaultsparkstudios-website-a26a716538340c3e",
+        "type": "event",
+        "label": "ops.incident-posture",
+        "summary": "ops.incident-posture from incidents",
+        "confidence": 0.7199974353599995,
+        "freshness": 0.9999964379999994,
+        "impact": 0.6999975065999995,
+        "metadata": {
+          "adapter": "incidents",
+          "adapterId": "incidents-vaultsparkstudios-website",
+          "sourceId": "incidents-vaultsparkstudios-website",
+          "tags": [
+            "ops-signals",
+            "incidents",
+            "proxy"
+          ],
+          "timestamp": "2026-12-01T22:58:04.647Z"
         }
       },
       {
@@ -7306,13 +7306,13 @@
         }
       },
       {
-        "id": "event:sil-unknown-11d4ed0bda4e0f9d",
+        "id": "event:sil-unknown-b9a55ac67b086282",
         "type": "event",
         "label": "sil.scan",
         "summary": "sil.scan from nerve-sil",
-        "confidence": 0.8999986173168425,
-        "freshness": 0.9999984636853806,
-        "impact": 0.9499985405011115,
+        "confidence": 0.8999995956642356,
+        "freshness": 0.9999995507380395,
+        "impact": 0.9499995732011375,
         "metadata": {
           "adapter": "nerve-sil",
           "adapterId": "nerve-sil-vaultsparkstudios-website",
@@ -7322,7 +7322,7 @@
             "self-improvement",
             "scoring"
           ],
-          "timestamp": "2026-11-04T04:39:42.868Z"
+          "timestamp": "2026-12-01T22:58:04.645Z"
         }
       },
       {
@@ -7338,13 +7338,13 @@
         }
       },
       {
-        "id": "event:canon-unknown-48eb4d87f3839795",
+        "id": "event:canon-unknown-e716d63d9e018edf",
         "type": "event",
         "label": "canon.scan",
         "summary": "canon.scan from nerve-canon",
-        "confidence": 0.799998657028465,
-        "freshness": 0.9999983212855811,
-        "impact": 0.6499989088356277,
+        "confidence": 0.7999995860372077,
+        "freshness": 0.9999994825465095,
+        "impact": 0.6499996636552312,
         "metadata": {
           "adapter": "nerve-canon",
           "adapterId": "nerve-canon-vaultsparkstudios-website",
@@ -7354,7 +7354,7 @@
             "decisions",
             "governance"
           ],
-          "timestamp": "2026-11-04T04:39:42.797Z"
+          "timestamp": "2026-12-01T22:58:04.611Z"
         }
       },
       {
@@ -7370,13 +7370,13 @@
         }
       },
       {
-        "id": "event:docs-unknown-d906723a939aa6e7",
+        "id": "event:docs-unknown-1707682431205a9a",
         "type": "event",
         "label": "docs.scan",
         "summary": "docs.scan from nerve-docs",
-        "confidence": 0.8499984946725818,
-        "freshness": 0.9999982290265669,
-        "impact": 0.9249983618495744,
+        "confidence": 0.8499995328879225,
+        "freshness": 0.9999994504563794,
+        "impact": 0.924999491672151,
         "metadata": {
           "adapter": "nerve-docs",
           "adapterId": "nerve-docs-vaultsparkstudios-website",
@@ -7385,7 +7385,7 @@
             "documentation",
             "docs"
           ],
-          "timestamp": "2026-11-04T04:39:42.751Z"
+          "timestamp": "2026-12-01T22:58:04.595Z"
         }
       },
       {
@@ -7401,13 +7401,13 @@
         }
       },
       {
-        "id": "event:tasks-unknown-2624331cc5db9279",
+        "id": "event:tasks-unknown-99f6b594cb70e66f",
         "type": "event",
         "label": "tasks.board",
         "summary": "tasks.board from nerve-tasks",
-        "confidence": 0.8999982364475732,
-        "freshness": 0.9999980404973035,
-        "impact": 0.8999982364475732,
+        "confidence": 0.8999994295978134,
+        "freshness": 0.9999993662197927,
+        "impact": 0.8999994295978134,
         "metadata": {
           "adapter": "nerve-tasks",
           "adapterId": "nerve-tasks-vaultsparkstudios-website",
@@ -7416,11 +7416,11 @@
             "tasks",
             "planning"
           ],
-          "timestamp": "2026-11-04T04:39:42.657Z"
+          "timestamp": "2026-12-01T22:58:04.553Z"
         }
       },
       {
-        "id": "risk:incidents-vaultsparkstudios-website-edd9c22508800688",
+        "id": "risk:incidents-vaultsparkstudios-website-a26a716538340c3e",
         "type": "risk",
         "label": "Contradiction pressure 1",
         "summary": "ops.incident-posture raises contradiction pressure through incidents.",
@@ -7428,7 +7428,7 @@
         "freshness": 1,
         "impact": 0.722,
         "metadata": {
-          "sourceEvent": "incidents-vaultsparkstudios-website-edd9c22508800688"
+          "sourceEvent": "incidents-vaultsparkstudios-website-a26a716538340c3e"
         }
       },
       {
@@ -7447,10 +7447,10 @@
         }
       },
       {
-        "id": "decision:af47b3698b7aaaa4",
+        "id": "decision:6c84acc9c5a19a98",
         "type": "decision",
         "label": "Recommendation 1",
-        "summary": "Priority: Improve CREATIVITY (grade D, score 3565/10,000)",
+        "summary": "Priority: Improve CREATIVITY (grade D, score 3562/10,000)",
         "confidence": 0.65,
         "freshness": 1,
         "impact": 0.6,
@@ -7650,7 +7650,7 @@
         "from": "factor:perception.metadata_completeness.label_coverage_pct",
         "to": "cluster:perception.metadata_completeness",
         "relation": "weakens",
-        "weight": 0.8073999999999999,
+        "weight": 0.809,
         "rationale": "Percentage of events with a label or category annotation"
       },
       {
@@ -7664,7 +7664,7 @@
         "from": "factor:perception.temporal_coverage.distribution_evenness",
         "to": "cluster:perception.temporal_coverage",
         "relation": "weakens",
-        "weight": 0.9934000000000001,
+        "weight": 0.9965999999999999,
         "rationale": "How evenly events are spread across the observation window (CV of daily counts)"
       },
       {
@@ -7678,14 +7678,14 @@
         "from": "factor:perception.temporal_coverage.weekend_weekday_ratio",
         "to": "cluster:perception.temporal_coverage",
         "relation": "supports",
-        "weight": 0.9106000000000001,
+        "weight": 0.9186000000000001,
         "rationale": "Balance of weekend vs weekday events (ideal ~30%)"
       },
       {
         "from": "factor:perception.temporal_coverage.observation_window_days",
         "to": "cluster:perception.temporal_coverage",
         "relation": "supports",
-        "weight": 0.8924000000000001,
+        "weight": 0.9041999999999999,
         "rationale": "Total span in days from earliest to latest event"
       },
       {
@@ -7720,7 +7720,7 @@
         "from": "factor:perception.data_quality.data_consistency_score",
         "to": "cluster:perception.data_quality",
         "relation": "supports",
-        "weight": 0.7028,
+        "weight": 0.7031999999999999,
         "rationale": "Consistency of quality metrics across events (low CV = high consistency)"
       },
       {
@@ -7930,7 +7930,7 @@
         "from": "factor:trajectory.score_stability.score_cv_inv",
         "to": "cluster:trajectory.score_stability",
         "relation": "supports",
-        "weight": 0.7758000000000002,
+        "weight": 0.7774000000000001,
         "rationale": "Coefficient of variation of scores — lower is better"
       },
       {
@@ -7944,28 +7944,28 @@
         "from": "factor:trajectory.velocity_trajectory.velocity_trend_strength",
         "to": "cluster:trajectory.velocity_trajectory",
         "relation": "weakens",
-        "weight": 0.9652,
+        "weight": 0.9654,
         "rationale": "How strong the velocity trend is (R² × direction)"
       },
       {
         "from": "factor:trajectory.velocity_trajectory.velocity_predictability",
         "to": "cluster:trajectory.velocity_trajectory",
         "relation": "weakens",
-        "weight": 0.8418000000000001,
+        "weight": 0.8420000000000001,
         "rationale": "How predictable velocity is from session to session"
       },
       {
         "from": "factor:trajectory.velocity_trajectory.velocity_r2",
         "to": "cluster:trajectory.velocity_trajectory",
         "relation": "weakens",
-        "weight": 0.8393999999999999,
+        "weight": 0.8402,
         "rationale": "How well velocity fits a linear trend"
       },
       {
         "from": "factor:trajectory.velocity_trajectory.velocity_cv_inv",
         "to": "cluster:trajectory.velocity_trajectory",
         "relation": "weakens",
-        "weight": 0.7774,
+        "weight": 0.7818,
         "rationale": "Consistency of velocity — lower CV is better"
       },
       {
@@ -8053,18 +8053,18 @@
         "rationale": "Count of unclassified sessions — lower is better"
       },
       {
+        "from": "factor:trajectory.session_type_distribution.type_diversity_trend",
+        "to": "cluster:trajectory.session_type_distribution",
+        "relation": "weakens",
+        "weight": 1,
+        "rationale": "Is session type diversity increasing over time"
+      },
+      {
         "from": "factor:trajectory.session_type_distribution.type_optimal_mix_distance_inv",
         "to": "cluster:trajectory.session_type_distribution",
         "relation": "weakens",
         "weight": 1,
         "rationale": "Distance from ideal session type distribution"
-      },
-      {
-        "from": "factor:trajectory.session_type_distribution.type_diversity_trend",
-        "to": "cluster:trajectory.session_type_distribution",
-        "relation": "weakens",
-        "weight": 0.9654,
-        "rationale": "Is session type diversity increasing over time"
       },
       {
         "from": "factor:trajectory.session_type_distribution.unique_session_types",
@@ -8095,18 +8095,18 @@
         "rationale": "Number of detected trend change points — ~2 is ideal"
       },
       {
-        "from": "factor:trajectory.trend_decomposition.structural_trend_strength",
+        "from": "factor:trajectory.trend_decomposition.trend_stability",
         "to": "cluster:trajectory.trend_decomposition",
         "relation": "weakens",
-        "weight": 0.9053999999999999,
-        "rationale": "Strength of the underlying structural trend"
+        "weight": 0.9551999999999999,
+        "rationale": "How stable the structural trend is over time"
       },
       {
-        "from": "factor:trajectory.trend_decomposition.decomposition_model_fit_r2",
+        "from": "factor:trajectory.trend_decomposition.cyclical_pattern_count",
         "to": "cluster:trajectory.trend_decomposition",
-        "relation": "weakens",
-        "weight": 0.9053999999999999,
-        "rationale": "How well the decomposition model fits the data"
+        "relation": "supports",
+        "weight": 0.8675999999999999,
+        "rationale": "Number of detected cyclical patterns"
       },
       {
         "from": "cluster:trajectory.inflection_detection",
@@ -8119,29 +8119,29 @@
         "from": "factor:trajectory.inflection_detection.avg_inflection_magnitude",
         "to": "cluster:trajectory.inflection_detection",
         "relation": "weakens",
-        "weight": 0.9601999999999999,
+        "weight": 0.9604,
         "rationale": "Mean magnitude of inflection points"
       },
       {
         "from": "factor:trajectory.inflection_detection.impact_duration",
         "to": "cluster:trajectory.inflection_detection",
         "relation": "weakens",
-        "weight": 0.9323999999999999,
+        "weight": 0.9390000000000001,
         "rationale": "Average duration of inflection impact"
-      },
-      {
-        "from": "factor:trajectory.inflection_detection.inflection_count",
-        "to": "cluster:trajectory.inflection_detection",
-        "relation": "weakens",
-        "weight": 0.8515999999999999,
-        "rationale": "Number of detected inflection points"
       },
       {
         "from": "factor:trajectory.inflection_detection.inflection_frequency",
         "to": "cluster:trajectory.inflection_detection",
         "relation": "supports",
-        "weight": 0.8208000000000001,
+        "weight": 0.8556,
         "rationale": "Frequency of inflection point occurrence"
+      },
+      {
+        "from": "factor:trajectory.inflection_detection.inflection_count",
+        "to": "cluster:trajectory.inflection_detection",
+        "relation": "weakens",
+        "weight": 0.8014,
+        "rationale": "Number of detected inflection points"
       },
       {
         "from": "cluster:trajectory.goal_alignment",
@@ -8196,7 +8196,7 @@
         "from": "factor:trajectory.trajectory_confidence.alternatives_count_inv",
         "to": "cluster:trajectory.trajectory_confidence",
         "relation": "weakens",
-        "weight": 0.9936,
+        "weight": 0.998,
         "rationale": "Number of plausible alternative trajectories — fewer is better"
       },
       {
@@ -8336,7 +8336,7 @@
         "from": "factor:execution.commit_discipline.commit_frequency_cv_inv",
         "to": "cluster:execution.commit_discipline",
         "relation": "weakens",
-        "weight": 0.9928,
+        "weight": 0.9958,
         "rationale": "Inverse CV of commit intervals (regular cadence = higher score)"
       },
       {
@@ -8609,15 +8609,22 @@
         "from": "factor:vitality.session_recency.session_frequency_trend",
         "to": "cluster:vitality.session_recency",
         "relation": "weakens",
-        "weight": 0.9992,
+        "weight": 0.9995999999999999,
         "rationale": "Trend in sessions per week over time"
       },
       {
         "from": "factor:vitality.session_recency.session_gap_pattern_inv",
         "to": "cluster:vitality.session_recency",
         "relation": "weakens",
-        "weight": 0.9318000000000001,
+        "weight": 0.9606,
         "rationale": "Consistency of session intervals - low CV = high score"
+      },
+      {
+        "from": "factor:vitality.session_recency.session_continuity",
+        "to": "cluster:vitality.session_recency",
+        "relation": "weakens",
+        "weight": 0.956,
+        "rationale": "Ratio of recent sessions to total sessions"
       },
       {
         "from": "factor:vitality.session_recency.overdue_index_inv",
@@ -8627,13 +8634,6 @@
         "rationale": "How overdue the next session is relative to average cadence"
       },
       {
-        "from": "factor:vitality.session_recency.session_decay_score",
-        "to": "cluster:vitality.session_recency",
-        "relation": "supports",
-        "weight": 0.9113999999999999,
-        "rationale": "Longer-term decay signal for sessions (30-day half-life)"
-      },
-      {
         "from": "cluster:vitality.cadence_alignment",
         "to": "pillar:vitality",
         "relation": "supports",
@@ -8641,10 +8641,24 @@
         "rationale": "Cadence Alignment contributes to VITALITY"
       },
       {
+        "from": "factor:vitality.cadence_alignment.last_interval_ratio",
+        "to": "cluster:vitality.cadence_alignment",
+        "relation": "weakens",
+        "weight": 1,
+        "rationale": "Ratio of last interval to average (ideal = 1.0)"
+      },
+      {
+        "from": "factor:vitality.cadence_alignment.cadence_streak",
+        "to": "cluster:vitality.cadence_alignment",
+        "relation": "weakens",
+        "weight": 1,
+        "rationale": "Consecutive sessions within ideal cadence range"
+      },
+      {
         "from": "factor:vitality.cadence_alignment.cadence_disruption_count_inv",
         "to": "cluster:vitality.cadence_alignment",
         "relation": "weakens",
-        "weight": 0.9992,
+        "weight": 0.9994,
         "rationale": "Number of cadence breaks (interval > 2x average)"
       },
       {
@@ -8653,20 +8667,6 @@
         "relation": "weakens",
         "weight": 0.9990000000000001,
         "rationale": "R-squared of intervals - how predictable is the cadence"
-      },
-      {
-        "from": "factor:vitality.cadence_alignment.interval_cv_inv",
-        "to": "cluster:vitality.cadence_alignment",
-        "relation": "weakens",
-        "weight": 0.9318000000000001,
-        "rationale": "Coefficient of variation of intervals - low = consistent cadence"
-      },
-      {
-        "from": "factor:vitality.cadence_alignment.cadence_adaptation_rate",
-        "to": "cluster:vitality.cadence_alignment",
-        "relation": "supports",
-        "weight": 0.919,
-        "rationale": "How quickly cadence adjusts after disruptions"
       },
       {
         "from": "cluster:vitality.momentum_vector",
@@ -8690,18 +8690,18 @@
         "rationale": "Composite of velocity + score momentum"
       },
       {
-        "from": "factor:vitality.momentum_vector.momentum_vs_historical_peak",
-        "to": "cluster:vitality.momentum_vector",
-        "relation": "weakens",
-        "weight": 0.9654,
-        "rationale": "Current velocity as percentage of historical peak"
-      },
-      {
         "from": "factor:vitality.momentum_vector.momentum_sustainability",
         "to": "cluster:vitality.momentum_vector",
         "relation": "weakens",
-        "weight": 0.9652,
+        "weight": 0.9654,
         "rationale": "R-squared of velocity trend - sustained vs erratic momentum"
+      },
+      {
+        "from": "factor:vitality.momentum_vector.momentum_vs_historical_peak",
+        "to": "cluster:vitality.momentum_vector",
+        "relation": "weakens",
+        "weight": 0.9534,
+        "rationale": "Current velocity as percentage of historical peak"
       },
       {
         "from": "cluster:vitality.file_staleness",
@@ -8748,8 +8748,8 @@
       {
         "from": "factor:vitality.recovery_responsiveness.no_gaps_streak",
         "to": "cluster:vitality.recovery_responsiveness",
-        "relation": "supports",
-        "weight": 0.9191999999999999,
+        "relation": "weakens",
+        "weight": 1,
         "rationale": "Consecutive sessions without a gap from the end"
       },
       {
@@ -8760,18 +8760,18 @@
         "rationale": "Are recovery times improving over time"
       },
       {
-        "from": "factor:vitality.recovery_responsiveness.recovery_readiness",
-        "to": "cluster:vitality.recovery_responsiveness",
-        "relation": "supports",
-        "weight": 0.8828,
-        "rationale": "Preparedness for next recovery based on current state"
-      },
-      {
         "from": "factor:vitality.recovery_responsiveness.recovery_resilience",
         "to": "cluster:vitality.recovery_responsiveness",
         "relation": "supports",
-        "weight": 0.8815999999999999,
+        "weight": 0.8818,
         "rationale": "Overall resilience - ability to maintain trajectory after gaps"
+      },
+      {
+        "from": "factor:vitality.recovery_responsiveness.recovery_readiness",
+        "to": "cluster:vitality.recovery_responsiveness",
+        "relation": "supports",
+        "weight": 0.7894,
+        "rationale": "Preparedness for next recovery based on current state"
       },
       {
         "from": "cluster:vitality.metabolic_rate",
@@ -8779,6 +8779,13 @@
         "relation": "supports",
         "weight": 0.1,
         "rationale": "Metabolic Rate contributes to VITALITY"
+      },
+      {
+        "from": "factor:vitality.metabolic_rate.energy_consistency",
+        "to": "cluster:vitality.metabolic_rate",
+        "relation": "weakens",
+        "weight": 0.9281999999999999,
+        "rationale": "How consistent is the daily event rate (low CV)"
       },
       {
         "from": "factor:vitality.metabolic_rate.activity_energy_index",
@@ -8798,15 +8805,8 @@
         "from": "factor:vitality.metabolic_rate.metabolic_efficiency",
         "to": "cluster:vitality.metabolic_rate",
         "relation": "weakens",
-        "weight": 0.9014,
+        "weight": 0.8974,
         "rationale": "Output per unit of energy - velocity per event count"
-      },
-      {
-        "from": "factor:vitality.metabolic_rate.sustained_effort_ratio",
-        "to": "cluster:vitality.metabolic_rate",
-        "relation": "supports",
-        "weight": 0.8538,
-        "rationale": "Ratio of multi-day work streaks to total active days"
       },
       {
         "from": "cluster:vitality.health_indicators",
@@ -8823,6 +8823,13 @@
         "rationale": "Score trajectory slope as health signal"
       },
       {
+        "from": "factor:vitality.health_indicators.health_trend",
+        "to": "cluster:vitality.health_indicators",
+        "relation": "weakens",
+        "weight": 1,
+        "rationale": "Overall health trend direction"
+      },
+      {
         "from": "factor:vitality.health_indicators.infrastructure_health",
         "to": "cluster:vitality.health_indicators",
         "relation": "weakens",
@@ -8835,13 +8842,6 @@
         "relation": "weakens",
         "weight": 0.9654,
         "rationale": "Community engagement from review and collaboration events"
-      },
-      {
-        "from": "factor:vitality.health_indicators.health_trend",
-        "to": "cluster:vitality.health_indicators",
-        "relation": "weakens",
-        "weight": 0.909,
-        "rationale": "Overall health trend direction"
       },
       {
         "from": "cluster:vitality.burnout_detection",
@@ -8886,10 +8886,17 @@
         "rationale": "Seasonal Patterns contributes to VITALITY"
       },
       {
+        "from": "factor:vitality.seasonal_patterns.monthly_cycle",
+        "to": "cluster:vitality.seasonal_patterns",
+        "relation": "weakens",
+        "weight": 0.8944,
+        "rationale": "Monthly activity cycle pattern from week-over-week comparison"
+      },
+      {
         "from": "factor:vitality.seasonal_patterns.day_of_week_pattern",
         "to": "cluster:vitality.seasonal_patterns",
         "relation": "weakens",
-        "weight": 0.8865999999999999,
+        "weight": 0.8894,
         "rationale": "Activity concentration by day of week"
       },
       {
@@ -8907,13 +8914,6 @@
         "rationale": "Strength of seasonal patterns from weekly variance"
       },
       {
-        "from": "factor:vitality.seasonal_patterns.time_of_day_pattern",
-        "to": "cluster:vitality.seasonal_patterns",
-        "relation": "weakens",
-        "weight": 0.8098000000000001,
-        "rationale": "Activity concentration by time of day"
-      },
-      {
         "from": "cluster:synthesis.portfolio_context",
         "to": "pillar:synthesis",
         "relation": "supports",
@@ -8924,7 +8924,7 @@
         "from": "factor:synthesis.portfolio_context.portfolio_growth_rate",
         "to": "cluster:synthesis.portfolio_context",
         "relation": "weakens",
-        "weight": 0.9887999999999999,
+        "weight": 0.993,
         "rationale": "Rate of portfolio expansion from event volume trend"
       },
       {
@@ -8938,7 +8938,7 @@
         "from": "factor:synthesis.portfolio_context.portfolio_synergy_index",
         "to": "cluster:synthesis.portfolio_context",
         "relation": "weakens",
-        "weight": 0.9556,
+        "weight": 0.9626,
         "rationale": "Degree of synergy between different event types"
       },
       {
@@ -9043,7 +9043,7 @@
         "from": "factor:synthesis.decision_network.decision_graph_connectivity",
         "to": "cluster:synthesis.decision_network",
         "relation": "weakens",
-        "weight": 0.9571999999999999,
+        "weight": 0.9594,
         "rationale": "Connectivity of the decision dependency graph from shared tags"
       },
       {
@@ -9365,7 +9365,7 @@
         "from": "factor:cognition.abstraction_ability.history_depth",
         "to": "cluster:cognition.abstraction_ability",
         "relation": "supports",
-        "weight": 0.9198,
+        "weight": 0.92,
         "rationale": "Number of historical scoring sessions — temporal abstraction"
       },
       {
@@ -9379,7 +9379,7 @@
         "from": "factor:cognition.learning_rate.canon_growth_rate",
         "to": "cluster:cognition.learning_rate",
         "relation": "weakens",
-        "weight": 0.9937999999999999,
+        "weight": 0.9940000000000001,
         "rationale": "Rate of new canon entries per session"
       },
       {
@@ -9610,7 +9610,7 @@
         "from": "factor:cognition.cognitive_load.session_interval_ideal",
         "to": "cluster:cognition.cognitive_load",
         "relation": "supports",
-        "weight": 0.8508000000000001,
+        "weight": 0.8103999999999999,
         "rationale": "Time between sessions is in ideal range (~3 days)"
       },
       {
@@ -9621,31 +9621,31 @@
         "rationale": "Trend Extrapolation contributes to FORESIGHT"
       },
       {
-        "from": "factor:foresight.trend_extrapolation.recent_trend_strength",
-        "to": "cluster:foresight.trend_extrapolation",
-        "relation": "weakens",
-        "weight": 0.9640000000000001,
-        "rationale": "R² of recent 5 scores — near-term predictability"
-      },
-      {
         "from": "factor:foresight.trend_extrapolation.history_depth_for_trend",
         "to": "cluster:foresight.trend_extrapolation",
         "relation": "supports",
-        "weight": 0.9198,
+        "weight": 0.92,
         "rationale": "Enough history to make reliable extrapolations"
+      },
+      {
+        "from": "factor:foresight.trend_extrapolation.pillar_trend_consensus",
+        "to": "cluster:foresight.trend_extrapolation",
+        "relation": "weakens",
+        "weight": 0.8403999999999999,
+        "rationale": "Most pillars trending in same direction — unified forecast"
       },
       {
         "from": "factor:foresight.trend_extrapolation.linear_trend_accuracy",
         "to": "cluster:foresight.trend_extrapolation",
         "relation": "weakens",
-        "weight": 0.9053999999999999,
+        "weight": 0.8326,
         "rationale": "R² of linear fit to IQ history — predictable trend"
       },
       {
         "from": "factor:foresight.trend_extrapolation.extrapolation_confidence",
         "to": "cluster:foresight.trend_extrapolation",
         "relation": "weakens",
-        "weight": 0.9053999999999999,
+        "weight": 0.8326,
         "rationale": "Combined R² and history depth — overall extrapolation quality"
       },
       {
@@ -9785,7 +9785,7 @@
         "from": "factor:foresight.prediction_accuracy.trend_prediction_accuracy",
         "to": "cluster:foresight.prediction_accuracy",
         "relation": "supports",
-        "weight": 0.8854,
+        "weight": 0.8846,
         "rationale": "Linear trend accurately predicts next score"
       },
       {
@@ -9820,7 +9820,7 @@
         "from": "factor:foresight.calibration.event_quality_calibration",
         "to": "cluster:foresight.calibration",
         "relation": "weakens",
-        "weight": 0.9037999999999999,
+        "weight": 0.9042,
         "rationale": "Event quality scores are well-distributed"
       },
       {
@@ -9925,7 +9925,7 @@
         "from": "factor:foresight.predictive_value.predictive_value_score",
         "to": "cluster:foresight.predictive_value",
         "relation": "weakens",
-        "weight": 0.9426000000000001,
+        "weight": 0.9229999999999999,
         "rationale": "Combined metric of foresight utility"
       },
       {
@@ -10121,7 +10121,7 @@
         "from": "factor:creativity.pattern_breaking.creative_risk_taking",
         "to": "cluster:creativity.pattern_breaking",
         "relation": "weakens",
-        "weight": 0.9504,
+        "weight": 0.9514,
         "rationale": "Score volatility as proxy for creative risk-taking"
       },
       {
@@ -10303,7 +10303,7 @@
         "from": "factor:creativity.creative_confidence.velocity_confidence",
         "to": "cluster:creativity.creative_confidence",
         "relation": "supports",
-        "weight": 0.8038,
+        "weight": 0.8,
         "rationale": "Stable positive velocity — confident pace"
       },
       {
@@ -10324,7 +10324,7 @@
         "from": "factor:expression.insight_density.canon_entry_density",
         "to": "cluster:expression.insight_density",
         "relation": "weakens",
-        "weight": 0.995,
+        "weight": 0.9952,
         "rationale": "Canon entries per session — insight capture rate"
       },
       {
@@ -10398,13 +10398,6 @@
         "rationale": "Commit messages use consistent tagging — coherent commits"
       },
       {
-        "from": "factor:expression.narrative_coherence.score_trend_coherence",
-        "to": "cluster:expression.narrative_coherence",
-        "relation": "weakens",
-        "weight": 0.9053999999999999,
-        "rationale": "IQ score follows a coherent trend — consistent narrative"
-      },
-      {
         "from": "factor:expression.narrative_coherence.history_continuity",
         "to": "cluster:expression.narrative_coherence",
         "relation": "supports",
@@ -10412,11 +10405,18 @@
         "rationale": "No gaps in score history — continuous narrative"
       },
       {
-        "from": "factor:expression.narrative_coherence.event_temporal_ordering",
+        "from": "factor:expression.narrative_coherence.adapter_narrative_consistency",
         "to": "cluster:expression.narrative_coherence",
         "relation": "supports",
-        "weight": 0.8782,
-        "rationale": "Events are well-ordered temporally — coherent timeline"
+        "weight": 0.8715999999999999,
+        "rationale": "Same adapters contributing consistently — reliable story"
+      },
+      {
+        "from": "factor:expression.narrative_coherence.improvement_narrative",
+        "to": "cluster:expression.narrative_coherence",
+        "relation": "weakens",
+        "weight": 0.8706,
+        "rationale": "Improvements per session are stable — coherent improvement story"
       },
       {
         "from": "cluster:expression.communication_effectiveness",
@@ -10520,7 +10520,7 @@
         "from": "factor:expression.voice_consistency.event_type_consistency",
         "to": "cluster:expression.voice_consistency",
         "relation": "supports",
-        "weight": 0.8672,
+        "weight": 0.8715999999999999,
         "rationale": "Consistent event types across sessions"
       },
       {
@@ -10583,7 +10583,7 @@
         "from": "factor:expression.evidence_quality.history_evidence_depth",
         "to": "cluster:expression.evidence_quality",
         "relation": "supports",
-        "weight": 0.9174000000000001,
+        "weight": 0.919,
         "rationale": "Deep history as longitudinal evidence"
       },
       {
@@ -10681,14 +10681,14 @@
         "from": "factor:potential.growth_trajectory.history_depth_growth",
         "to": "cluster:potential.growth_trajectory",
         "relation": "supports",
-        "weight": 0.9198,
+        "weight": 0.92,
         "rationale": "Enough history to measure trajectory — data for growth"
       },
       {
         "from": "factor:potential.growth_trajectory.commitment_trend_r2",
         "to": "cluster:potential.growth_trajectory",
         "relation": "weakens",
-        "weight": 0.9053999999999999,
+        "weight": 0.8326,
         "rationale": "How well does a growth model fit — committed trajectory"
       },
       {
@@ -10776,32 +10776,32 @@
         "rationale": "Ceiling Distance contributes to POTENTIAL"
       },
       {
-        "from": "factor:potential.ceiling_distance.tier_progress",
+        "from": "factor:potential.ceiling_distance.next_tier_distance",
         "to": "cluster:potential.ceiling_distance",
         "relation": "weakens",
-        "weight": 0.9632,
-        "rationale": "Progress within current tier — how close to tier boundary"
+        "weight": 0.9614,
+        "rationale": "Distance to next tier threshold — near-term ceiling"
       },
       {
         "from": "factor:potential.ceiling_distance.historical_max_distance",
         "to": "cluster:potential.ceiling_distance",
         "relation": "weakens",
-        "weight": 0.9318000000000001,
+        "weight": 0.9238,
         "rationale": "Distance from historical maximum — recovery potential"
       },
       {
-        "from": "factor:potential.ceiling_distance.next_tier_distance",
+        "from": "factor:potential.ceiling_distance.tier_progress",
         "to": "cluster:potential.ceiling_distance",
-        "relation": "weakens",
-        "weight": 0.8618000000000001,
-        "rationale": "Distance to next tier threshold — near-term ceiling"
+        "relation": "supports",
+        "weight": 0.8603999999999999,
+        "rationale": "Progress within current tier — how close to tier boundary"
       },
       {
-        "from": "factor:potential.ceiling_distance.theoretical_max_from_data",
+        "from": "factor:potential.ceiling_distance.worst_pillar_ceiling",
         "to": "cluster:potential.ceiling_distance",
-        "relation": "weakens",
-        "weight": 0.8453999999999999,
-        "rationale": "Theoretical score if all data were perfect — gap to ideal"
+        "relation": "supports",
+        "weight": 0.8447999999999999,
+        "rationale": "Distance of worst pillar from 10K — maximum upside"
       },
       {
         "from": "cluster:potential.unlock_conditions",
@@ -10870,7 +10870,7 @@
         "from": "factor:potential.scaling_readiness.multi_session_maturity",
         "to": "cluster:potential.scaling_readiness",
         "relation": "supports",
-        "weight": 0.9174000000000001,
+        "weight": 0.919,
         "rationale": "Enough sessions to establish baseline — scaling readiness"
       },
       {
@@ -10926,7 +10926,7 @@
         "from": "factor:potential.improvement_velocity.canon_velocity",
         "to": "cluster:potential.improvement_velocity",
         "relation": "weakens",
-        "weight": 0.995,
+        "weight": 0.9952,
         "rationale": "Canon entries per session — knowledge capture speed"
       },
       {
@@ -10940,7 +10940,7 @@
         "from": "factor:potential.improvement_velocity.session_velocity_signal",
         "to": "cluster:potential.improvement_velocity",
         "relation": "weakens",
-        "weight": 0.9514,
+        "weight": 0.9516,
         "rationale": "Average velocity signal from sessions"
       },
       {
@@ -10968,7 +10968,7 @@
         "from": "factor:potential.architectural_capacity.history_architecture_depth",
         "to": "cluster:potential.architectural_capacity",
         "relation": "supports",
-        "weight": 0.9102000000000001,
+        "weight": 0.9152000000000001,
         "rationale": "Deep history supports architectural analysis"
       },
       {
@@ -11014,98 +11014,98 @@
         "rationale": "Event volume supporting genome analysis"
       },
       {
-        "from": "event:social-dashboard-vaultsparkstudios-website-081c0e9739579d87",
+        "from": "event:social-dashboard-vaultsparkstudios-website-69cea46c555946db",
         "to": "adapter:social-dashboard",
         "relation": "cites",
         "weight": 0.6,
         "rationale": "Event ops.social-proxy was ingested from social-dashboard."
       },
       {
-        "from": "event:studio-hub-vaultsparkstudios-website-c82399d945d27e63",
-        "to": "adapter:studio-hub",
-        "relation": "cites",
-        "weight": 0.6,
-        "rationale": "Event ops.hub-proxy was ingested from studio-hub."
-      },
-      {
-        "from": "event:pr-reviews-vaultsparkstudios-website-40a1303d477069b2",
+        "from": "event:pr-reviews-vaultsparkstudios-website-352dbbae70735bb1",
         "to": "adapter:pr-reviews",
         "relation": "cites",
         "weight": 0.6,
         "rationale": "Event ops.review-proxy was ingested from pr-reviews."
       },
       {
-        "from": "event:founder-approvals-vaultsparkstudios-website-692973567c7210c1",
+        "from": "event:studio-hub-vaultsparkstudios-website-6d76723e2f398cd2",
+        "to": "adapter:studio-hub",
+        "relation": "cites",
+        "weight": 0.6,
+        "rationale": "Event ops.hub-proxy was ingested from studio-hub."
+      },
+      {
+        "from": "event:founder-approvals-vaultsparkstudios-website-9bb89adff1250bde",
         "to": "adapter:founder-approvals",
         "relation": "cites",
         "weight": 0.6,
         "rationale": "Event ops.founder-direction was ingested from founder-approvals."
       },
       {
-        "from": "event:revenue-vaultsparkstudios-website-56e1b9de364efdaa",
-        "to": "adapter:revenue",
-        "relation": "cites",
-        "weight": 0.6,
-        "rationale": "Event ops.revenue-readiness was ingested from revenue."
-      },
-      {
-        "from": "event:analytics-vaultsparkstudios-website-387d2b9f34f9e613",
+        "from": "event:analytics-vaultsparkstudios-website-0b230a81f74842b2",
         "to": "adapter:analytics",
         "relation": "cites",
         "weight": 0.6,
         "rationale": "Event ops.analytics-snapshot was ingested from analytics."
       },
       {
-        "from": "event:incidents-vaultsparkstudios-website-edd9c22508800688",
-        "to": "adapter:incidents",
+        "from": "event:revenue-vaultsparkstudios-website-4d09a4a8f1d84afc",
+        "to": "adapter:revenue",
         "relation": "cites",
         "weight": 0.6,
-        "rationale": "Event ops.incident-posture was ingested from incidents."
+        "rationale": "Event ops.revenue-readiness was ingested from revenue."
       },
       {
-        "from": "event:deploys-vaultsparkstudios-website-52b6b854d945f091",
+        "from": "event:deploys-vaultsparkstudios-website-29433b78ddfba2da",
         "to": "adapter:deploys",
         "relation": "cites",
         "weight": 0.6,
         "rationale": "Event ops.deploy-status was ingested from deploys."
       },
       {
-        "from": "event:sil-unknown-11d4ed0bda4e0f9d",
+        "from": "event:incidents-vaultsparkstudios-website-a26a716538340c3e",
+        "to": "adapter:incidents",
+        "relation": "cites",
+        "weight": 0.6,
+        "rationale": "Event ops.incident-posture was ingested from incidents."
+      },
+      {
+        "from": "event:sil-unknown-b9a55ac67b086282",
         "to": "adapter:nerve-sil",
         "relation": "cites",
         "weight": 0.6,
         "rationale": "Event sil.scan was ingested from nerve-sil."
       },
       {
-        "from": "event:canon-unknown-48eb4d87f3839795",
+        "from": "event:canon-unknown-e716d63d9e018edf",
         "to": "adapter:nerve-canon",
         "relation": "cites",
         "weight": 0.6,
         "rationale": "Event canon.scan was ingested from nerve-canon."
       },
       {
-        "from": "event:canon-unknown-48eb4d87f3839795",
+        "from": "event:canon-unknown-e716d63d9e018edf",
         "to": "pillar:synthesis",
         "relation": "supports",
         "weight": 0.4,
         "rationale": "Event tag canon links to synthesis"
       },
       {
-        "from": "event:docs-unknown-d906723a939aa6e7",
+        "from": "event:docs-unknown-1707682431205a9a",
         "to": "adapter:nerve-docs",
         "relation": "cites",
         "weight": 0.6,
         "rationale": "Event docs.scan was ingested from nerve-docs."
       },
       {
-        "from": "event:tasks-unknown-2624331cc5db9279",
+        "from": "event:tasks-unknown-99f6b594cb70e66f",
         "to": "adapter:nerve-tasks",
         "relation": "cites",
         "weight": 0.6,
         "rationale": "Event tasks.board was ingested from nerve-tasks."
       },
       {
-        "from": "risk:incidents-vaultsparkstudios-website-edd9c22508800688",
+        "from": "risk:incidents-vaultsparkstudios-website-a26a716538340c3e",
         "to": "pillar:creativity",
         "relation": "contradicts",
         "weight": 0.6379999999999999,
@@ -11126,7 +11126,7 @@
         "rationale": "score-trajectory contradiction (score-oscillation) pressures creativity: Score improved in some recent sessions"
       },
       {
-        "from": "decision:af47b3698b7aaaa4",
+        "from": "decision:6c84acc9c5a19a98",
         "to": "pillar:creativity",
         "relation": "explains",
         "weight": 0.5,
@@ -11163,7 +11163,7 @@
     ]
   },
   "evidenceCentrality": {
-    "generatedAt": "2026-11-04T04:39:43.638Z",
+    "generatedAt": "2026-12-01T22:58:04.870Z",
     "project": "vaultsparkstudios-website",
     "nodeCount": 541,
     "edgeCount": 521,
@@ -11186,8 +11186,8 @@
         "nodeLabel": "TRAJECTORY",
         "nodeType": "pillar",
         "pageRankScore": 0.884,
-        "expectedAuthority": 0.289,
-        "surpriseScore": 3.06,
+        "expectedAuthority": 0.292,
+        "surpriseScore": 3.03,
         "isSurprise": true,
         "inDegree": 11,
         "outDegree": 0,
@@ -11199,8 +11199,8 @@
         "nodeLabel": "SYNTHESIS",
         "nodeType": "pillar",
         "pageRankScore": 0.882,
-        "expectedAuthority": 0.275,
-        "surpriseScore": 3.21,
+        "expectedAuthority": 0.274,
+        "surpriseScore": 3.22,
         "isSurprise": true,
         "inDegree": 11,
         "outDegree": 0,
@@ -11212,8 +11212,8 @@
         "nodeLabel": "PERCEPTION",
         "nodeType": "pillar",
         "pageRankScore": 0.874,
-        "expectedAuthority": 0.405,
-        "surpriseScore": 2.16,
+        "expectedAuthority": 0.403,
+        "surpriseScore": 2.17,
         "isSurprise": true,
         "inDegree": 10,
         "outDegree": 0,
@@ -11253,8 +11253,8 @@
         "nodeLabel": "SYNTHESIS",
         "nodeType": "pillar",
         "pageRankScore": 0.882,
-        "expectedAuthority": 0.275,
-        "surpriseScore": 3.21,
+        "expectedAuthority": 0.274,
+        "surpriseScore": 3.22,
         "isSurprise": true,
         "inDegree": 11,
         "outDegree": 0,
@@ -11275,6 +11275,6 @@
         "contradictEdges": 0
       }
     ],
-    "summary": "Top authority: \"CREATIVITY\" (PageRank 1.000). 3 outlier signal(s): \"CREATIVITY\" (3.74× expected), \"SYNTHESIS\" (3.21× expected), \"EXECUTION\" (3.17× expected)."
+    "summary": "Top authority: \"CREATIVITY\" (PageRank 1.000). 3 outlier signal(s): \"CREATIVITY\" (3.74× expected), \"SYNTHESIS\" (3.22× expected), \"EXECUTION\" (3.17× expected)."
   }
 }

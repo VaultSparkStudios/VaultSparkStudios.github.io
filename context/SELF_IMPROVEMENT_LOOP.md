@@ -2364,3 +2364,8 @@ The existing partial score740/1000 and measured inherited engineering velocity1 
 ## S418 as-of continuation — 2026-12-01T11:38:31.678Z
 
 Original M4 remains failed; separate current-state qualification passed. Final source and full release acceptance remain open. Preserve the existing 740 score and velocity 1; no new completion credit or historical score rewrite is claimed.
+
+
+### S418 partial closeout evidence note — 2026-12-01T22:51:08.148Z
+
+E4 full565 and normal main publication are verified. Primary E2E and current staging activation remain unaccepted. Keep740/1000, existing categories and inherited velocity1 unchanged; do not count shared evidence as a separate delivery for every inherited session. Preserve the lossless task archive and original capture identities.

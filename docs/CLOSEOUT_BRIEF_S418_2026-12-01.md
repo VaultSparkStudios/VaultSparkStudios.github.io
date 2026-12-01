@@ -1,62 +1,15 @@
-```
-╔═════════════════════════════════════════════════════════════════════════════════════════════╗
-║  STUDIO OPS · CLOSEOUT IMPACT BRIEF                                                           ║
-║  Session S418 · 2026-12-01 · agent: codex · repo: VaultSparkStudios.github.io                 ║
-╠═════════════════════════════════════════════════════════════════════════════════════════════╣
-║                                                                                               ║
-║  HEADLINE                                                                                     ║
-║    Desk publication is live; staging credential currency is verified; final release           ║
-║    remains open.                                                                              ║
-║                                                                                               ║
-║  PROJECT IMPACT     ██████░░░░   60/100                                                       ║
-║  ECOSYSTEM IMPACT   ██░░░░░░░░   20/100                                                       ║
-║                                                                                               ║
-╚═════════════════════════════════════════════════════════════════════════════════════════════╝
+# S418 partial closeout checkpoint
 
-  ITEMS                                                       (sorted: left × right)
-  ───────────────────────────────────────────────────────────────────────────────────────────
+As of 2026-12-01T22:51:08.148Z. Functional candidate `1197811b33dd4a72f898679ca0b0c2bb8af60539`; G4 rendered source `43119a13a13ed3cef1001371626e1e6bdeaa45e6`.
 
-  [S418-worker]  isolated-worker-readback                         PROJ 6  ·  ECOS 2
-         ── security ────────────────────────────────────────────────────────────────────────
-         A later read-only qualification verified current staging role credentials, thirteen
-         function boots, both role API boundaries and the closed gift route. Worker code and
-         twenty-three binding definitions match; only its provider-generated trigger
-         annotation changed. The original outer failure is preserved. Frontend,
-         native/provider and production acceptance remain open.
-         → Current private WORKER_BUILD_BINDING.json and typed upload proof
+E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539` passed normal R27 build, genuine full565 source verification and normal main publication. Rendered evidence retains G4 `43119a13a13ed3cef1001371626e1e6bdeaa45e6`:350 reviewed originals (329 public captures and21 private comparisons), with215 passing mobile cases. Three temporarily paused metadata writers were restored and read back active.
 
-  [S418-source]  verified-source-and-visual-work                  PROJ 6  ·  ECOS 2
-         ── ux ──────────────────────────────────────────────────────────────────────────────
-         At its recorded source, all350 fresh originals were reviewed, mobile215/215 and
-         normal build passed. Those candidate identities remain historical while the final
-         source integrates current metadata; fresh final-source capture and complete
-         exact-candidate verification remain required.
-         → docs/visual-qa/LATEST.json; docs/mobile-audit/receipt.json
+Exact-E4 compliance, accessibility and Lighthouse jobs passed. The primary browser suite failed one Membership iPhone SE light screenshot comparison on its first attempt and retry; a separate Games retry was flaky. The CI images have not been downloaded or inspected under the pending artifact approval. No current UI cause or reference update is inferred. A reference-only change would require its own source/evidence/check cycle.
 
-  [S418-desk-recovery]  reviewed-desk-publishing-recovery         PROJ 6  ·  ECOS 2
-         ── content ─────────────────────────────────────────────────────────────────────────
-         The publishing correction and guarded recovery passed 67 owning tests and
-         independent review. All 84 current desktop/mobile images across seven themes were
-         inspected. The content passed staging-first production release; the story and index
-         are live and all three served images byte-matched.
-         → scripts/desk-art-autopilot.mjs; tests/desk-email-art.unit.spec.mjs
+The E4 static package sealed successfully, but the original current-predecessor check failed before host mutation and before a snapshot was issued. Frontend activation has not occurred. A scheduled Desk content staging run changed the predecessor inventory; the original guard correctly refused E4 activation. Read-only diagnosis established predecessor static-inventory/hash drift:11,199 files became11,706. The observed running workloads, data, source graph and Caddy configuration remain unchanged. The original refusal was correct. An inventory-only factual refresh has been prepared through the existing deriver for a later reviewed source cycle; it has not been applied. Earlier readback remains historical.
 
-  ───────────────────────────────────────────────────────────────────────────────────────────
+Remaining agent work: review the prepared inventory-only factual refresh, reconcile actual Pages/staging parity, obtain a fresh original snapshot under the reviewed source, inspect any authorized comparison images, repair only a demonstrated cause, run the new candidate cycle required by source/reference/fact changes, and verify permitted activation and served bytes. Required CI and release acceptance remain incomplete. Pages reported a held promotion; production deploy, purge and native postflight steps were skipped.
 
-  FOLLOW-UPS
-    • Backend and Worker credential currency is verified; complete final frontend materialization and staging activation.
-    • Complete the final source, fresh capture, full565 and exact hosted checks; prior evidence keeps its original identity.
-    • Preserve the no-new-profile restriction and unresolved production scope; no release acceptance is inferred.
+No new profiles are authorized. Kit access remains unavailable; the Desk cloud inference route remains a Studio Ops dependency. D-S434 production scope remains held. Keep Brevo until Envolt delivery is verified. No complete arc, native goal or production release is claimed.
 
-  BLOCKERS
-    • D-S434 production STOP; checkout/account-age changes remain staging-only.
-    • Kit unavailable; Desk cloud inference owner reply pending. The Desk keeps Brevo; Envolt remains design-only.
-
-  ACTION GATE
-    3 items shipped · ready to commit & push? [y/N]
-
-```
-
----
-
-*Generated by `scripts/render-closeout-brief.mjs` · spec: `docs/CLOSEOUT_BRIEF_SPEC.md`*
+SIL740/1000 and inherited velocity1 remain unchanged. This partial checkpoint is not native/arc completion or a production-release receipt; a later documentation commit is not presumed deployed.

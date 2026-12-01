@@ -1,3 +1,7 @@
+## S418 partial truth checkpoint — 2026-12-01T22:51:08.148Z
+
+Verified E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539`:normal build,full565,normal main push and compliance/accessibility/Lighthouse. Primary E2E failed the Membership comparison; no image-based cause is inferred. Static seal passed, current predecessor capture refused before mutation, and frontend activation did not occur. Scheduled Desk staging changed inventory; the guarded factual refresh is prepared but unapplied. Original failures and G4 capture identity remain intact. A newer documentation/main tip is not presumed deployed. Agent work, holds and detailed evidence are recorded in the [handoff](LATEST_HANDOFF.md) and [canonical brief](../docs/CLOSEOUT_BRIEF_S418_2026-12-01.md). Full arc/native/production acceptance remains open; SIL740/velocity1 unchanged.
+
 ## S418 latest as-of checkpoint — 2026-12-01T11:38:31.678Z
 
 The original M4 operation failed its outer verifier and remains unaccepted. A separate current-state qualification passed: The isolated staging backend and Worker credential currency are verified in a later read-only qualification. All thirteen selected function boots, both role-token API checks and the closed gift route passed; source, data volumes and unrelated services were preserved. The new Worker version has the same code and twenty-three binding definitions; its only settings difference is the provider-generated trigger annotation. The earlier outer operation failure is retained. Frontend activation and full release acceptance remain pending. Observed raw HostConfig equality after start was true. This observed equality is distinct from the earlier pre-start default normalization and does not rewrite the failed operation.
@@ -11,7 +15,7 @@ Native/provider, full exact-source/hosted verification, production and full clos
 Scoped isolated backend acceptance now passed: thirteen source-bound worker boots, both direct/public checkout closures, twelve missing/malformed authorization denials and four signature/algorithm/expiry probes. Existing resources and temporary-file cleanup were verified. This does not establish native-user, provider or production-executable equivalence; stored staging role credentials remain expired and require a bounded currency refresh.
 
 Last reviewed: 2026-12-01 (S418 partial record)
-Overall status: yellow — final verification unmeasured at record time.
+Overall status: yellow — E4 source/main verified; hosted visual comparison and current staging remain unaccepted.
 
 ## S418 partial delivery record — 2026-12-01
 

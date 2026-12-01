@@ -6,11 +6,11 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 
 ## Score Summary
 
-- Overall opportunity pressure: **80/100**
+- Overall opportunity pressure: **78/100**
 - Health: **yellow**
 - Current SIL: **740/1000**
 - CI health: **check gh run list**
-- Current focus: S418 staging backend and Worker credential currency verified; final frontend and release evidence remain open
+- Current focus: S418 E4 full source and main publication verified; primary browser comparison and current staging activation remain open
 
 ## Strategic Read
 
@@ -22,44 +22,48 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [PRODUCT] Complete final-source build, fresh required rendered evidence, full56…
-Final score: **96**
-Complete final-source build, fresh required rendered evidence, full565 and exact hosted acceptance.
-Why it matters: Complete final-source build, fresh required rendered evidence, full565 is open, local, and unblocked — can ship this session.
-
-#### 2. [VERIFY] Post-push CI confirmation
+#### 1. [VERIFY] Post-push CI confirmation
 Final score: **96**
 Confirm Lighthouse, Accessibility, and E2E after the local-preview CI recovery lands.
 Why it matters: The current implementation is only complete once the remote browser gates prove the runner is auditing the real artifact.
 
 First command: `gh run list --limit 10`
 
-#### 3. [PRODUCT] Final source/build, rendered receipts, full565 and exact hosted accep…
-Final score: **93**
-Final source/build, rendered receipts, full565 and exact hosted acceptance.
-Why it matters: Final source/build, rendered receipts, full565 and exact hosted accept is open, local, and unblocked — can ship this session.
-
-#### 4. [PRODUCT] Kit access, Desk cloud repair and D-S434 production scope remain open.
+#### 2. [PRODUCT] Kit access, Desk cloud repair and D-S434 production scope remain open.
 Final score: **90**
 Kit access, Desk cloud repair and D-S434 production scope remain open.
 Why it matters: Kit access, Desk cloud repair and D-S434 production scope remain open. is open, local, and unblocked — can ship this session.
 
-### NEXT
-
-#### 1. [PRODUCT] Complete frozen writebacks before final capture.
+#### 3. [PRODUCT] Complete frozen writebacks before final capture.
 Final score: **87**
 [SIL] Complete frozen writebacks before final capture.
 Why it matters: Complete frozen writebacks before final capture. is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Distinguish scoped account observations from new-profile acceptance.
+#### 4. [VERIFY] Primary E2E comparison, exact hosted acceptance and current frontend/…
+Final score: **86**
+Primary E2E comparison, exact hosted acceptance and current frontend/static activation.
+Why it matters: Primary E2E comparison, exact hosted acceptance and current frontend/s is a 418-session-old carry-forward; verify or close it so it stops polluting the hit list.
+
+First command: `npm run build:check && node scripts/csp-audit.mjs`
+
+### NEXT
+
+#### 1. [PRODUCT] Distinguish scoped account observations from new-profile acceptance.
 Final score: **84**
 [SIL] Distinguish scoped account observations from new-profile acceptance.
 Why it matters: Distinguish scoped account observations from new-profile acceptance. is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Complete docs/S417_REMAINING_PLAN.md: full source, push, account/stag…
+#### 2. [VERIFY] Complete primary E2E and exact hosted acceptance.
+Final score: **83**
+Complete primary E2E and exact hosted acceptance.
+Why it matters: Complete primary E2E and exact hosted acceptance. is a 418-session-old carry-forward; verify or close it so it stops polluting the hit list.
+
+First command: `npm run build:check && node scripts/csp-audit.mjs`
+
+#### 3. [PRODUCT] S417 account/current staging/production acceptance and executable-bas…
 Final score: **81**
-Complete docs/S417_REMAINING_PLAN.md: full source, push, account/staging/production acceptance and preserved executable baseline. Retain holds.
-Why it matters: Complete docs/S417_REMAINING_PLAN.md: full source, push, account/stagi is open, local, and unblocked — can ship this session.
+S417 account/current staging/production acceptance and executable-baseline reconciliation; retain holds.
+Why it matters: S417 account/current staging/production acceptance and executable-base is open, local, and unblocked — can ship this session.
 
 #### 4. [INTELLIGENCE] Finish S415/S416 writeback and closeout, then native-completion audit.
 Final score: **75**
@@ -82,17 +86,19 @@ Final score: **66**
 Affected deployed authentication, current isolated staging parity, authorized production promotion/readback and full closeout.
 Why it matters: Affected deployed authentication, current isolated staging parity, aut is open, local, and unblocked — can ship this session.
 
-#### 2. [VERIFY] Safely integrate main; verify full source, required workflows/staging…
+#### 2. [VERIFY] Required primary E2E/current staging parity, permitted production and…
 Final score: **65**
-Safely integrate main; verify full source, required workflows/staging parity, authorized main/production and readback.
-Why it matters: Safely integrate main; verify full source, required workflows/staging  is a 418-session-old carry-forward; verify or close it so it stops polluting the hit list.
+Required primary E2E/current staging parity, permitted production and served readback.
+Why it matters: Required primary E2E/current staging parity, permitted production and  is a 418-session-old carry-forward; verify or close it so it stops polluting the hit list.
 
-First command: `npm run build:check`
+First command: `npm run build:check && node scripts/csp-audit.mjs`
 
-#### 3. [PRODUCT] Integrate current main safely and complete exact candidate required c…
-Final score: **60**
-Integrate current main safely and complete exact candidate required checks.
-Why it matters: Integrate current main safely and complete exact candidate required ch is open, local, and unblocked — can ship this session.
+#### 3. [VERIFY] Complete required primary E2E for the accepted publication candidate.
+Final score: **59**
+Complete required primary E2E for the accepted publication candidate.
+Why it matters: Complete required primary E2E for the accepted publication candidate. is a 418-session-old carry-forward; verify or close it so it stops polluting the hit list.
+
+First command: `npm run build:check && node scripts/csp-audit.mjs`
 
 ### DEFERRED / GATED
 
@@ -138,18 +144,18 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 
 ## Recommended Build Order
 
-1. Complete final-source build, fresh required rendered evidence, full56…
-2. Post-push CI confirmation
-3. Final source/build, rendered receipts, full565 and exact hosted accep…
-4. Kit access, Desk cloud repair and D-S434 production scope remain open.
-5. Complete frozen writebacks before final capture.
-6. Distinguish scoped account observations from new-profile acceptance.
-7. Complete docs/S417_REMAINING_PLAN.md: full source, push, account/stag…
+1. Post-push CI confirmation
+2. Kit access, Desk cloud repair and D-S434 production scope remain open.
+3. Complete frozen writebacks before final capture.
+4. Primary E2E comparison, exact hosted acceptance and current frontend/…
+5. Distinguish scoped account observations from new-profile acceptance.
+6. Complete primary E2E and exact hosted acceptance.
+7. S417 account/current staging/production acceptance and executable-bas…
 8. Finish S415/S416 writeback and closeout, then native-completion audit.
 9. Verify affected signup/sign-in and real member/approved-investor jour…
 10. Affected deployed authentication, current isolated staging parity, au…
-11. Safely integrate main; verify full source, required workflows/staging…
-12. Integrate current main safely and complete exact candidate required c…
+11. Required primary E2E/current staging parity, permitted production and…
+12. Complete required primary E2E for the accepted publication candidate.
 
 ## Best Immediate Move
 

@@ -1,3 +1,7 @@
+## S418 partial checkpoint — 2026-12-01T22:51:08.148Z
+
+E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539`:normal R27/full565/main push verified; scoped350-original/215-mobile evidence retains G4 identity. Compliance/accessibility/Lighthouse passed; primary Membership comparison failed. Static sealed, not activated:scheduled Desk staging changed predecessor inventory. Factual refresh prepared, unapplied; image approval pending. Continue agent source/staging work; no arc/native/production completion. SIL740/velocity1 unchanged. Details and holds:[handoff](LATEST_HANDOFF.md),[brief](../docs/CLOSEOUT_BRIEF_S418_2026-12-01.md).
+
 ## S418 latest as-of checkpoint — 2026-12-01T11:38:31.678Z
 
 The original M4 operation failed its outer verifier and remains unaccepted. A separate current-state qualification passed: The isolated staging backend and Worker credential currency are verified in a later read-only qualification. All thirteen selected function boots, both role-token API checks and the closed gift route passed; source, data volumes and unrelated services were preserved. The new Worker version has the same code and twenty-three binding definitions; its only settings difference is the provider-generated trigger annotation. The earlier outer operation failure is retained. Frontend activation and full release acceptance remain pending. Observed raw HostConfig equality after start was true. This observed equality is distinct from the earlier pre-start default normalization and does not rewrite the failed operation.

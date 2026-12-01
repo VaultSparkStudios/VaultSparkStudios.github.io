@@ -1452,3 +1452,8 @@ Honor the founder's explicit closeout/main/publication/deployment instruction wi
 ### S418 bounded staging inventory capacity — 2026-12-01
 
 The first read observed 10,187 files in the existing staging predecessor; a fresh read after resumption observed 11,199. Both exceed the inventory reader’s former 10,000-file limit. The reviewed reader now admits at most 20,000 files; directory ownership, symlink checks, file hashes, per-file bounds and the output limit are preserved. Candidate deployment remains capped at 10,000 files and 512 MiB. The actual candidate input inventory fits those limits. The original read-only reader returned the full existing inventory successfully after the correction; this observation does not establish frontend activation, native acceptance or production promotion. Preserve earlier source and test identities, and qualify the final source separately.
+
+
+### S418 partial acceptance and documentation identity — 2026-12-01T22:51:08.148Z
+
+Preserve actual E4 local-source/main acceptance separately from failed primary E2E, the unactivated static package and held production. A future reference change starts a new source cycle; do not relabel current evidence or rewrite historical failures. Agent-owned inventory-fact refresh, new source cycle and image comparison remain visible. No new creative, identity, pricing, launch-date or scope decision is introduced.

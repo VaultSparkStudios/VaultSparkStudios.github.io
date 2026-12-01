@@ -20,7 +20,7 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S418) - WHAT SHIPPED ══════════════════════════╗
-║  S418 Desk content is live; later read-only qualification verif  ║
+║  S418 E4 full source and main publication verified; primary bro  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -63,7 +63,7 @@
 
 ╔══ WHERE WE LEFT OFF  ·  Session 418 ═══════════════════════════╗
 ║  Shipped:  see LATEST_HANDOFF.md                                 ║
-║  Tests:    Source UNVERIFIED: 141/564 steps; partial (changed…   ║
+║  Tests:    Source UNVERIFIED: 433/565 steps; partial (changed…   ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -74,15 +74,15 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⚠  Tests         Source UNVERIFIED: 141/564 steps; partial…     ║
+║  ⚠  Tests         Source UNVERIFIED: 433/565 steps; partial…     ║
 ║  ⚠  Velocity      1   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   37d                                            ║
 ║  ✓  IGNIS         44372 FORGE  ·  0d old                         ║
-║  ⛔  Truth         yellow — final verification unmeasured at…     ║
+║  ⛔  Truth         yellow — E4 source/main verified; hosted…      ║
 ║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
-║  ✓  Entropy       0.173  (healthy)                               ║
+║  ✓  Entropy       0.178  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Complete final-source build, fresh require  ║
-║        Complete final-source build, fresh required rendered evi  ║
-║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
-║                                                                  ║
-║   93  [PRODUCT]      Final source/build, rendered receipts, ful  ║
-║        Final source/build, rendered receipts, full565 and exact  ║
 ║                                                                  ║
 ║   90  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
 ║        Kit access, Desk cloud repair and D-S434 production scop  ║
 ║                                                                  ║
 ║   87  [PRODUCT]      Complete frozen writebacks before final ca  ║
 ║        Complete frozen writebacks before final capture. is open  ║
+║                                                                  ║
+║   86  [VERIFY]       Primary E2E comparison, exact hosted accep  ║
+║        Primary E2E comparison, exact hosted acceptance and curr  ║
+║                                                                  ║
+║   84  [PRODUCT]      Distinguish scoped account observations fr  ║
+║        Distinguish scoped account observations from new-profile  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

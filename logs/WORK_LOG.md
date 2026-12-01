@@ -721,3 +721,8 @@ The original M4 operation failed its outer verifier and remains unaccepted. A se
 The earlier rendered review covered 350 originals (329 public and 21 private comparisons); the mobile owner passed 215 cases. Those proofs retain their historical candidate identities. Current source integration requires a new final source, normal build and fresh required captures. The last recovery proof and intervening M3 rollback-unknown failure remain separate historical records. No Worker code change is inferred from this credential operation.
 
 Native/provider, full exact-source/hosted verification, production and full closeout acceptance remain open. Existing production holds and account-creation restrictions remain in force. The previously verified Desk content publication is distinct from the full application release.
+
+
+## S418 partial closeout checkpoint — 2026-12-01T22:51:08.148Z
+
+E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539` passed normal R27 build,full565 and normal main push. G4-scoped350-original/215-mobile evidence, three restored metadata writers, and compliance/accessibility/Lighthouse are verified. Primary E2E failed; static sealed but was not activated after inventory drift correctly stopped predecessor capture. Inventory-only fact refresh is prepared, unapplied; approved image review and the next source/staging cycle remain agent work. Production stayed held. See the [canonical brief](../docs/CLOSEOUT_BRIEF_S418_2026-12-01.md). SIL740/velocity1 and prior failures/history remain unchanged; no arc/native/production completion.

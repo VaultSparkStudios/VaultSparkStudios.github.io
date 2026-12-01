@@ -1,31 +1,33 @@
 <!-- generated-by: scripts/render-closeout-board.mjs v1.1 -->
-<!-- generated-at: 2026-11-23 (Session 417 closeout) -->
+<!-- generated-at: 2026-12-01 (Session 418 closeout) -->
 
 # Closeout Status Board — VaultSparkStudios.github.io
 
 ```
-╔══ SESSION CLOSEOUT · VaultSparkStudios.github.io · S417 ═══════╗
-║  Date: 2026-11-23  ·  SIL: 835/1000  ·  Velocity: 0 stable       ║
+╔══ SESSION CLOSEOUT · VaultSparkStudios.github.io · S418 ═══════╗
+║  Date: 2026-12-01  ·  SIL: 740/1000  ·  Velocity: 1 stable       ║
 ║  Mode: FOUNDER  ·  Agent: codex                                  ║
-║  Autopilot: BYPASSED (S417) — no receipt; run node scripts/clos  ║
+║  Autopilot: BYPASSED (S418) — no receipt; run node scripts/clos  ║
 ║  Live:  🌐 LIVE  →  https://vaultsparkstudios.com/               ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
-║  ✓ chore(uptime): publish availability + geo-vitals + staging p  ║
-║  ✓ chore: refresh live data feeds [skip ci]                      ║
-║  ✓ (only 2 non-automation commit(s) in the last 30; more histor  ║
+║  ✓ test: record final source-bound desktop and mobile evidence   ║
+║  ✓ fix: preserve task history and resolve mobile audit test fix  ║
+║  ✓ test: record final source visual and mobile verification      ║
+║  ✓ fix: refresh bounded staging inventory and activation facts   ║
+║  ✓ chore: refresh vault narrative [skip ci]                      ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 835/1000 ═══════════════════════════════════════╗
-║    Dev Health         90   █████████░                            ║
-║    Alignment          94   █████████░                            ║
-║    Momentum           65   ███████░░░                            ║
-║    Engagement         90   █████████░                            ║
-║    Process Qual       60   ██████░░░░                            ║
-║    Coherence          85   █████████░                            ║
-║    Security           90   █████████░                            ║
-║    Ecosystem          80   ████████░░                            ║
-║    Capital            95   ██████████                            ║
-║    Automation         86   █████████░                            ║
+╔══ SCORES · SIL 740/1000 ═══════════════════════════════════════╗
+║    Dev Health         78   ████████░░                            ║
+║    Alignment          88   █████████░                            ║
+║    Momentum           60   ██████░░░░                            ║
+║    Engagement         82   ████████░░                            ║
+║    Process Qual       55   ██████░░░░                            ║
+║    Coherence          75   ████████░░                            ║
+║    Security           82   ████████░░                            ║
+║    Ecosystem          60   ██████░░░░                            ║
+║    Capital            90   █████████░                            ║
+║    Automation         70   ███████░░░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
 ║  ✓ context/CURRENT_STATE.md                                      ║
@@ -40,8 +42,8 @@
 ║  · Codex agent memory                                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 16 files  ·  M:15 A:0 D:0 ?:1                          ║
-║  Ahead: 0  ·  Behind: 0                                          ║
+║  Changes: 29 files  ·  M:28 A:0 D:0 ?:1                          ║
+║  Ahead: 0  ·  Behind: 9                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ DEPLOYMENT ══════════════════════════════════════════════════╗
@@ -49,11 +51,11 @@
 ║  Live:     https://vaultsparkstudios.com/  ·  🌐 LIVE (SPARKED)  ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ POST-SESSION SIGNALS ════════════════════════════════════════╗
-║  Doctor:        13/17                                            ║
+║  Doctor:        14/17                                            ║
 ║  Compliance:    —                                                ║
 ║  Tests:         ⚠ no test run recorded — run: node scripts/run-  ║
 ║  Validation:    unknown                                          ║
-║  IGNIS:         10d ago                                          ║
+║  IGNIS:         1d ago                                           ║
 ║  Truth:         yellow                                           ║
 ║  Sanitization:  —                                                ║
 ║  shells:        unknown · missing/stale enumeration              ║
