@@ -1722,7 +1722,7 @@
       if (tier === 'free') {
         value.textContent = '—';
         setBar(0);
-        hint.innerHTML = 'Ask IGNIS opens with VaultSparked. <a href="/vault-member/#upgrade" style="color:var(--gold);font-weight:700;">Upgrade to ask IGNIS →</a>';
+        hint.innerHTML = 'Ask IGNIS opens with VaultSparked. <a href="/membership/#checkout-availability" style="color:var(--gold);font-weight:700;">Paid checkout unavailable</a>';
         return;
       }
 
@@ -1762,7 +1762,7 @@
         setBar(pct);
         bar.setAttribute('aria-valuetext', used + ' of ' + limit + ' questions used');
         if (remaining === 0) {
-          hint.innerHTML = 'Quota spent — resets on the 1st (UTC). <a href="/vault-member/#upgrade" style="color:#c084fc;font-weight:700;">VaultSparked Eternal removes the cap →</a>';
+          hint.innerHTML = 'Quota spent — resets on the 1st (UTC). <a href="/membership/#checkout-availability" style="color:#c084fc;font-weight:700;">Paid checkout unavailable</a>';
         } else {
           hint.textContent = remaining + ' left this month · resets on the 1st (UTC).';
         }
@@ -1784,7 +1784,7 @@
         el.innerHTML = '<div style="padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);">'
           + '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;">Locked Surface</div>'
           + '<div style="font-size:0.92rem;color:var(--text);margin-bottom:0.45rem;">Ask IGNIS, the Sparked archive and beta keys, and the Eternal Dispatch briefing unlock with VaultSparked and VaultSparked Eternal.</div>'
-          + '<a href="/vault-member/#upgrade" style="display:inline-flex;align-items:center;gap:0.35rem;color:var(--gold);font-weight:700;text-decoration:none;">See upgrade options →</a>'
+          + '<a href="/membership/#checkout-availability" style="display:inline-flex;align-items:center;gap:0.35rem;color:var(--gold);font-weight:700;text-decoration:none;">Checkout availability</a>'
           + '</div>';
         return;
       }
@@ -1795,7 +1795,7 @@
         el.innerHTML = '<div style="padding:1rem 1.1rem;border-radius:14px;background:rgba(192,132,252,0.06);border:1px solid rgba(192,132,252,0.18);">'
           + '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#c084fc;margin-bottom:0.5rem;">Your Sparked digest</div>'
           + '<div id="sparked-digest-list" style="display:flex;flex-direction:column;gap:0.45rem;font-size:0.88rem;color:var(--dim);">Loading the Desk…</div>'
-          + '<div style="font-size:0.8rem;color:var(--muted);margin-top:0.7rem;">VaultSparked Eternal adds unlimited IGNIS and the Eternal Dispatch briefing → <a href="/vault-member/#upgrade" style="color:#c084fc;font-weight:700;">Go Eternal</a></div>'
+          + '<div style="font-size:0.8rem;color:var(--muted);margin-top:0.7rem;">VaultSparked Eternal adds unlimited IGNIS and the Eternal Dispatch briefing → <a href="/membership/#checkout-availability" style="color:#c084fc;font-weight:700;">Checkout unavailable</a></div>'
           + '</div>';
         loadSparkedDigest();
         return;
