@@ -10,7 +10,7 @@
  *   CI release (desk-content-release.yml: staging-first, then production).
  *
  * Everything happens in a private detached worktree (.cache/desk-art-staging/_wt)
- * reset to origin/main each run, so the founder's working tree is never read,
+ * updated to origin/main after preserving dirty/unpublished work, so the founder's working tree is never read,
  * written or pushed. The PC never touches the staging server or the production
  * dispatch directly: CI's restricted release path does the deploy.
  *
@@ -213,6 +213,7 @@ function log(msg) {
 }
 
 function sh(cmd, args, { cwd = WT, timeout = 30 * 60_000, input } = {}) {
+  if (cmd === 'git' && process.platform === 'win32') args = ['-c', 'core.longpaths=true', ...args];
   const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', timeout, input, maxBuffer: 256 << 20, windowsHide: true });
   return { status: r.status ?? 1, out: `${r.stdout || ''}${r.stderr || ''}` };
 }
@@ -240,30 +241,86 @@ export function samePath(a, b, platform = process.platform) {
   return norm(a) === norm(b);
 }
 
-function commonDir(cwd) {
-  const r = sh('git', ['rev-parse', '--git-common-dir'], { cwd });
-  return r.status === 0 ? path.resolve(cwd, r.out.trim()) : null;
-}
-
 export function checkedDeskGit(run, ...args) {
   const result = run(...args);
   if (!result || result.status !== 0) throw Error('Desk worktree Git operation refused: ' + args[0]);
   return result;
 }
+/** Preserve dirty/unpublished owned worktrees without resetting or deleting any bytes. */
+export function prepareOwnedDeskWorktree({ root = ROOT, worktree = WT, run = (cwd, ...args) => sh('git', args, { cwd }) } = {}) {
+  root = path.resolve(root); worktree = path.resolve(worktree);
+  const home = path.join(root, '.cache', 'desk-art-staging');
+  const present = file => { try { fs.lstatSync(file); return true; } catch (error) { if (error.code === 'ENOENT') return false; throw error; } };
+  if (!samePath(worktree, path.join(home, '_wt'))) throw Error('Desk worktree path is not the owned slot');
+  function safeParents(target) {
+    if (!samePath(target, root) && !target.startsWith(root + path.sep)) throw Error('Desk worktree path escapes root');
+    let current = root;
+    for (const part of ['', ...path.relative(root, target).split(path.sep).filter(Boolean)]) {
+      if (part) current = path.join(current, part);
+      if (present(current) && (fs.lstatSync(current).isSymbolicLink() || !fs.lstatSync(current).isDirectory())) throw Error('Desk worktree parent is linked or not a directory');
+    }
+  }
+  safeParents(home); fs.mkdirSync(home, { recursive: true }); safeParents(home);
+  const checked = (cwd, ...args) => checkedDeskGit((...a) => run(cwd, ...a), ...args).out;
+  const common = cwd => fs.realpathSync(path.resolve(cwd, checked(cwd, 'rev-parse', '--git-common-dir').trim()));
+  const rootCommon = common(root);
+  function identity(cwd) {
+    safeParents(cwd);
+    const gitFile = path.join(cwd, '.git');
+    if (!fs.lstatSync(gitFile).isFile() || fs.lstatSync(gitFile).nlink !== 1 || fs.lstatSync(gitFile).isSymbolicLink() || !samePath(checked(cwd, 'rev-parse', '--show-toplevel').trim(), cwd) || !samePath(common(cwd), rootCommon)) throw Error('Desk worktree identity mismatch');
+    const gitDir = fs.realpathSync(checked(cwd, 'rev-parse', '--absolute-git-dir').trim());
+    if (!gitDir.startsWith(path.join(rootCommon, 'worktrees') + path.sep)) throw Error('Desk worktree administrative identity mismatch');
+    const registered = checked(root, 'worktree', 'list', '--porcelain', '-z').split('\0').filter(v => v.startsWith('worktree ')).map(v => v.slice(9));
+    if (registered.filter(v => samePath(v, cwd)).length !== 1) throw Error('Desk worktree registration mismatch');
+    return gitDir;
+  }
+  const status = cwd => checked(cwd, 'status', '--porcelain=v1', '-z', '--untracked-files=all');
+  const allStatus = cwd => checked(cwd, 'status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignored=matching');
+  const head = cwd => checked(cwd, 'rev-parse', 'HEAD').trim();
+  const destination = checked(root, 'rev-parse', '--verify', 'origin/main').trim();
+  if (!/^[a-f0-9]{40}$/.test(destination)) throw Error('Desk origin/main identity unreadable');
+  let preserved = null;
+  if (present(worktree)) {
+    const gitDir = identity(worktree), beforeHead = head(worktree), beforeStatus = allStatus(worktree);
+    const inProgress = ['MERGE_HEAD', 'rebase-merge', 'rebase-apply', 'CHERRY_PICK_HEAD', 'REVERT_HEAD'].some(f => present(path.join(gitDir, f)));
+    const ancestor = run(worktree, 'merge-base', '--is-ancestor', 'HEAD', 'origin/main');
+    if (![0, 1].includes(ancestor.status)) throw Error('Desk worktree ancestry unreadable');
+    if (status(worktree) || inProgress || ancestor.status === 1) {
+      preserved = path.join(home, '_wt-preserved-' + new Date().toISOString().replace(/[^0-9TZ]/g, '') + '-' + crypto.randomUUID());
+      if (present(preserved)) throw Error('Desk preservation destination already exists');
+      const journal = preserved + '.json', receipt = { scope: 'Owned Desk worktree preservation only', source: worktree, preserved, commonGitDir: rootCommon, beforeHead, beforeStatusSha256: crypto.createHash('sha256').update(beforeStatus).digest('hex'), moveAttempted: true, verified: false, inspectFirst: true };
+      receipt.beforeStatusFile = preserved + '.status-before';
+      fs.writeFileSync(receipt.beforeStatusFile, beforeStatus, { flag: 'wx' });
+      fs.writeFileSync(journal, JSON.stringify(receipt, null, 2) + '\n', { flag: 'wx' });
+      try {
+        checked(root, 'worktree', 'move', worktree, preserved);
+        if (present(worktree) || !samePath(identity(preserved), gitDir) || head(preserved) !== beforeHead || allStatus(preserved) !== beforeStatus) throw Error('Desk preserved worktree proof mismatch');
+        receipt.afterStatusFile = preserved + '.status-after';
+        const afterStatus = allStatus(preserved);
+        if (afterStatus !== beforeStatus) throw Error('Desk preservation status changed during proof');
+        fs.writeFileSync(receipt.afterStatusFile, afterStatus, { flag: 'wx' });
+        receipt.afterStatusSha256 = crypto.createHash('sha256').update(afterStatus).digest('hex');
+        receipt.verified = true; receipt.inspectFirst = false;
+      } catch (error) {
+        receipt.error = String(error.message); fs.writeFileSync(journal, JSON.stringify(receipt, null, 2) + '\n');
+        throw Error('Desk preservation incomplete; inspect before retry: ' + journal);
+      }
+      fs.writeFileSync(journal, JSON.stringify(receipt, null, 2) + '\n');
+    }
+  }
+  if (!present(worktree)) {
+    try { checked(root, 'worktree', 'add', '--detach', worktree, 'origin/main'); }
+    catch (error) { throw Error('Desk worktree add failed; inspect before retry: ' + error.message); }
+  }
+  identity(worktree);
+  // Normal checkout refuses tracked/untracked conflicts AND ignored art collisions.
+  checked(worktree, 'checkout', '-q', '--detach', '--no-overwrite-ignore', 'origin/main');
+  if (head(worktree) !== destination || status(worktree)) throw Error('Desk clean worktree preparation incomplete; inspect before retry');
+  return { worktree, preserved, head: destination };
+}
 function prepareWorktree() {
   checkedDeskGit((...args) => sh('git',args,{cwd:ROOT}), 'fetch', '-q', 'origin', 'main');
-  const ours = fs.existsSync(path.join(WT, '.git')) && samePath(commonDir(WT), commonDir(ROOT));
-  if (!ours) {
-    if (fs.existsSync(WT)) throw new Error(`${WT} exists but is not a worktree of this repo; refusing to touch it`);
-    const r = sh('git', ['worktree', 'add', '--detach', WT, 'origin/main'], { cwd: ROOT });
-    if (r.status !== 0) throw new Error(`worktree add failed: ${r.out.slice(-300)}`);
-  }
-  const merge = git('rev-parse', '--verify', '--quiet', 'MERGE_HEAD');
-  if (merge.status === 0) checkedDeskGit(git,'merge','--abort');
-  else if (merge.status !== 1) throw Error('Desk worktree merge state unreadable');
-  checkedDeskGit(git,'checkout','-q','--detach','origin/main');
-  checkedDeskGit(git,'reset','-q','--hard','origin/main');
-  checkedDeskGit(git,'clean','-qfd');
+  prepareOwnedDeskWorktree();
   const nm = path.join(WT, 'node_modules');
   if (!fs.existsSync(nm)) fs.symlinkSync(path.join(ROOT, 'node_modules'), nm, 'junction');
 }
@@ -340,6 +397,31 @@ function markDailyReroll(item, day) {
   const record = JSON.parse(fs.readFileSync(recordFile, 'utf8'));
   record[item.kind] = { ...record[item.kind], dailyReroll: day };
   fs.writeFileSync(recordFile, JSON.stringify(record, null, 2));
+}
+
+/** Every generated reroll receives a review; the last pass cannot generate again. */
+export function reviewArtRounds({ today, approved, pendingImages, reviewImage, rerollImage, markDaily, logger }) {
+  const regular = new Map(), daily = new Set();
+  for (let round = 0; round <= MAX_REROLLS + 1; round += 1) {
+    const pending = pendingImages().filter(p => !approved[p.kind].some(a => a.startsWith(`${p.id}@`)));
+    if (!pending.length) break;
+    const rerolls = [];
+    for (const item of pending) {
+      const v = reviewImage(item), key = `${item.kind}:${item.id}`;
+      logger(`review ${item.kind} ${item.id}: ${v.pass ? 'PASS' : 'FAIL'}${v.caricature ? ' (caricature)' : ''}${v.pass ? '' : ` — ${v.reasons.join('; ')}`}`);
+      if (v.pass) approved[item.kind].push(approvalEntry(item.id, v.sha, item.kind, v.caricature));
+      else if (round === MAX_REROLLS + 1) logger(`review ${item.kind} ${item.id}: final review failed; story keeps its fallback`);
+      else if (v.attempts <= MAX_REROLLS && (regular.get(key) || 0) < MAX_REROLLS) {
+        regular.set(key, (regular.get(key) || 0) + 1); rerolls.push(item);
+      } else if (!daily.has(key) && dailyRerollDue(v, today)) {
+        markDaily(item, today); daily.add(key); rerolls.push(item);
+        logger(`review ${item.kind} ${item.id}: re-rolls exhausted; daily critique-guided re-roll`);
+      } else logger(`review ${item.kind} ${item.id}: re-rolls exhausted; story keeps its fallback`);
+    }
+    if (!rerolls.length) break;
+    for (const item of rerolls) rerollImage(item);
+  }
+  return approved;
 }
 
 /** Same four existing UTC slots; no new scheduler or input-selected command. */
@@ -571,25 +653,15 @@ async function main() {
     if (generation.status !== 0) throw new Error('Scoped art generation failed; review/publication refused');
 
     const today = startedAt.slice(0, 10);
-    for (let round = 0; round <= MAX_REROLLS; round += 1) {
-      const pending = scopedPendingImages(pendingImages(scope), scope).filter((p) => !approved[p.kind].some((a) => a.startsWith(`${p.id}@`)));
-      if (!pending.length) break;
-      const rerolls = [];
-      for (const item of pending) {
-        const v = review(item);
-        log(`review ${item.kind} ${item.id}: ${v.pass ? 'PASS' : 'FAIL'}${v.caricature ? ' (caricature)' : ''}${v.pass ? '' : ` — ${v.reasons.join('; ')}`}`);
-        if (v.pass) approved[item.kind].push(approvalEntry(item.id, v.sha, item.kind, v.caricature));
-        else if (v.attempts <= MAX_REROLLS) rerolls.push(item);
-        else if (dailyRerollDue(v, today)) { markDailyReroll(item, today); rerolls.push(item); log(`review ${item.kind} ${item.id}: re-rolls exhausted; daily critique-guided re-roll`); }
-        else log(`review ${item.kind} ${item.id}: re-rolls exhausted; story keeps its fallback`);
-      }
-      if (!rerolls.length) break;
-      for (const item of rerolls) {
+    reviewArtRounds({ today, approved,
+      pendingImages: () => scopedPendingImages(pendingImages(scope), scope),
+      reviewImage: review, markDaily: markDailyReroll, logger: log,
+      rerollImage: item => {
         const [date, ...rest] = item.id.split('--');
         log(`re-roll ${item.kind} ${item.id}`);
         node('scripts/generate-news-art-codex.mjs', '--kind', item.kind, '--force', '--story', `${date}/${rest.join('--')}`);
-      }
-    }
+      },
+    });
 
     }
     const total = approved.banner.length + approved.satire.length;

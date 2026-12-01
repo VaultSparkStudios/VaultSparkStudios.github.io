@@ -12,7 +12,7 @@ import sharp from 'sharp';
 import { imageHash, inspectDeskEmailArt, verifyDeskEmailArt, deskArtGenerationCommands, validDeskDate } from '../scripts/lib/desk-email-art.mjs';
 import { prepareDeskEmail, parsePreparationArgs } from '../scripts/prepare-desk-email.mjs';
 import { main as digest, SITE, BREVO_API } from '../scripts/build-desk-dispatch-digest.mjs';
-import { explicitArtScope, scopedPendingImages, existingArtPreparation, pendingImages, ingestScopeArgs } from '../scripts/desk-art-autopilot.mjs';
+import { explicitArtScope, scopedPendingImages, existingArtPreparation, pendingImages, ingestScopeArgs, reviewArtRounds } from '../scripts/desk-art-autopilot.mjs';
 import { EDITORIAL_PANEL_BUDGETS, SATIRE_CARTOON_BUDGETS } from '../scripts/lib/news-memes.mjs';
 
 const DATE='2026-11-09', now=new Date(DATE+'T23:30:00Z');
@@ -145,7 +145,10 @@ test('explicit scope excludes every unrelated staged story and kind from the act
  assert.deepEqual(scopedPendingImages(items,explicitArtScope()),items);
  assert.throws(()=>explicitArtScope({story:'../outside',kind:'banner'}));assert.throws(()=>explicitArtScope({kind:'unknown'}));
  const source=fs.readFileSync(new URL('../scripts/desk-art-autopilot.mjs',import.meta.url),'utf8');
- assert.match(source,/const pending = scopedPendingImages\(pendingImages\(scope\), scope\)/);
+ assert.match(source,/pendingImages:\s*\(\)\s*=>\s*scopedPendingImages\(pendingImages\(scope\), scope\)/);
+ const reviewed=[],approved={banner:[],satire:[]};
+ reviewArtRounds({today:DATE,approved,pendingImages:()=>scopedPendingImages(items,scope),logger:()=>{},reviewImage:item=>{reviewed.push(item);return {pass:true,caricature:false,reasons:[],sha:'a'.repeat(64),attempts:1};},rerollImage:()=>{throw Error('No generation expected');},markDaily:()=>{throw Error('No daily reroll expected');}});
+ assert.deepEqual(reviewed,[items[0]]);assert.equal(approved.banner.length,1);assert.deepEqual(approved.satire,[]);
 });
 
 test('preparation follows actual digest selection rather than repairing unrelated day stories',async()=>{
@@ -334,3 +337,39 @@ test('explicit edition selects all three date-wide owners and preparation uses n
  const plan=subscriptionEditionPlan(DATE,'midday');for(const command of plan.slice(1,5)){assert.equal(command[command.indexOf('--edition')+1],'midday');}assert.equal(plan[1].includes('--scoped-draft'),true);
  const old=fs.readFileSync(new URL('../scripts/news-draft-edition.mjs',import.meta.url),'utf8');assert.match(old,/writePreparedDraft\(draft,\{scoped:argv.includes\('--scoped-draft'\)\}\)/);
 });
+
+// Real local Git worktree fixtures only; no provider/model/publication operations.
+{
+const {prepareOwnedDeskWorktree:prepare}=await import('../scripts/desk-art-autopilot.mjs');
+const {spawnSync}=await import('../scripts/lib/safe-spawn.mjs');
+const checkedDeskGit=(run,...a)=>{const r=run(...a);if(r.status!==0)throw Error('Git refused '+a.join(' ')+': '+r.out);return r;};
+function fixture(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'vs-desk-recovery-')),worktree=path.join(root,'.cache/desk-art-staging/_wt');const run=(cwd,...args)=>{const r=spawnSync('git',args,{cwd,encoding:'utf8',windowsHide:true,timeout:30000,maxBuffer:16777216});return {status:r.status,out:(r.stdout||'')+(r.stderr||'')}};const git=(...a)=>checkedDeskGit((...x)=>run(root,...x),...a).out.trim();git('init','-q');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');git('config','core.autocrlf','false');git('config','core.hooksPath',path.join(root,'.nohooks'));fs.writeFileSync(path.join(root,'file.txt'),'base');fs.writeFileSync(path.join(root,'.gitignore'),'.cache/\nignored.png\n');git('add','file.txt','.gitignore');git('commit','-qm','base');git('update-ref','refs/remotes/origin/main','HEAD');git('worktree','add','--detach',worktree,'origin/main');return {root,worktree,run,git,call:(override={})=>prepare({root,worktree,run,...override}),advance:(file='next.txt')=>{fs.writeFileSync(path.join(root,file),'next');git('add','-f',file);git('commit','-qm','advance');git('update-ref','refs/remotes/origin/main','HEAD');}};}
+test('dirty tracked/untracked and ignored art preserved byte-exact before clean owned worktree',t=>{const f=fixture(t);fs.writeFileSync(path.join(f.worktree,'file.txt'),'dirty');fs.writeFileSync(path.join(f.worktree,'draft.txt'),'unpublished');fs.writeFileSync(path.join(f.worktree,'ignored.png'),Buffer.from([0,1,255]));const r=f.call();assert.ok(r.preserved);assert.equal(fs.readFileSync(path.join(r.preserved,'file.txt'),'utf8'),'dirty');assert.equal(fs.readFileSync(path.join(r.preserved,'draft.txt'),'utf8'),'unpublished');assert.deepEqual(fs.readFileSync(path.join(r.preserved,'ignored.png')),Buffer.from([0,1,255]));assert.equal(fs.readFileSync(path.join(f.worktree,'file.txt'),'utf8'),'base');assert.equal(JSON.parse(fs.readFileSync(r.preserved+'.json')).verified,true);});
+test('clean ancestor updates in place and retains ignored art without preservation',t=>{const f=fixture(t);fs.writeFileSync(path.join(f.worktree,'ignored.png'),'art');f.advance();const r=f.call();assert.equal(r.preserved,null);assert.equal(fs.readFileSync(path.join(f.worktree,'ignored.png'),'utf8'),'art');assert.ok(fs.existsSync(path.join(f.worktree,'next.txt')));});
+test('clean unpublished commit is preserved instead of reset',t=>{const f=fixture(t);fs.writeFileSync(path.join(f.worktree,'own.txt'),'unpublished');checkedDeskGit((...a)=>f.run(f.worktree,...a),'add','own.txt');checkedDeskGit((...a)=>f.run(f.worktree,...a),'commit','-qm','private');const r=f.call();assert.ok(r.preserved);assert.ok(fs.existsSync(path.join(r.preserved,'own.txt')));});
+test('foreign common directory refused before mutation',t=>{const f=fixture(t),other=fixture(t);assert.throws(()=>f.call({run:(cwd,...a)=>a.includes('--git-common-dir')&&cwd===f.worktree?{status:0,out:path.join(other.root,'.git')}:f.run(cwd,...a)}),/identity mismatch/);assert.ok(fs.existsSync(f.worktree));});
+test('failed move keeps inspect-first journal and never adds/resets/cleans',t=>{const f=fixture(t);fs.writeFileSync(path.join(f.worktree,'draft.txt'),'x');const seen=[];assert.throws(()=>f.call({run:(cwd,...a)=>{seen.push(a);return a[0]==='worktree'&&a[1]==='move'?{status:1,out:'fixture failure'}:f.run(cwd,...a)}}),/inspect before retry/);assert.ok(fs.existsSync(f.worktree));assert.equal(seen.some(a=>a[0]==='reset'||a[0]==='clean'||a[0]==='worktree'&&a[1]==='add'),false);const journal=fs.readdirSync(path.dirname(f.worktree)).find(x=>x.endsWith('.json'));assert.equal(JSON.parse(fs.readFileSync(path.join(path.dirname(f.worktree),journal))).inspectFirst,true);});
+test('ignored file collision refuses checkout without discarding art',t=>{const f=fixture(t);fs.writeFileSync(path.join(f.worktree,'ignored.png'),'old art');f.advance('ignored.png');assert.throws(()=>f.call(),/refused.*checkout/);assert.equal(fs.readFileSync(path.join(f.worktree,'ignored.png'),'utf8'),'old art');});
+test('partial moved proof failure leaves preserved bytes and refuses new worktree',t=>{const f=fixture(t);fs.writeFileSync(path.join(f.worktree,'draft.txt'),'keep');assert.throws(()=>f.call({run:(cwd,...a)=>cwd.includes('_wt-preserved-')&&a.join(' ')==='rev-parse HEAD'?{status:0,out:'0'.repeat(40)+'\n'}:f.run(cwd,...a)}),/inspect before retry/);assert.equal(fs.existsSync(f.worktree),false);const name=fs.readdirSync(path.dirname(f.worktree)).find(x=>x.startsWith('_wt-preserved-')&&!x.endsWith('.json'));assert.equal(fs.readFileSync(path.join(path.dirname(f.worktree),name,'draft.txt'),'utf8'),'keep');assert.equal(JSON.parse(fs.readFileSync(path.join(path.dirname(f.worktree),name+'.json'))).verified,false);});
+
+test('Windows Git subprocesses opt into long paths without changing config or non-Git calls',()=>{const source=fs.readFileSync(new URL('../scripts/desk-art-autopilot.mjs',import.meta.url),'utf8'),a=source.indexOf('function sh(cmd, args,'),z=source.indexOf('\nconst git =',a),body=source.slice(a,z);const calls=[];function invoke(platform){return new Function('spawnSync','process','WT',body+';return sh;')((cmd,args)=>{calls.push({cmd,args});return {status:0,stdout:'',stderr:''}},{platform},'fixture');}invoke('win32')('git',['status']);invoke('linux')('git',['status']);invoke('win32')('node',['--version']);assert.deepEqual(calls,[{cmd:'git',args:['-c','core.longpaths=true','status']},{cmd:'git',args:['status']},{cmd:'node',args:['--version']}]);});
+
+test('default Desk runner inherits existing heavy Git timeout instead of imposing 120 seconds',()=>{const source=fs.readFileSync(new URL('../scripts/desk-art-autopilot.mjs',import.meta.url),'utf8'),a=source.indexOf('export function prepareOwnedDeskWorktree('),z=source.indexOf('\nfunction prepareWorktree()',a),body=source.slice(a,z).replace('export function','function');const root=fs.mkdtempSync(path.join(os.tmpdir(),'vs-desk-timeout-')),worktree=path.join(root,'.cache/desk-art-staging/_wt'),calls=[];const prepareDefault=new Function('fs','path','crypto','samePath','checkedDeskGit','sh',body+';return prepareOwnedDeskWorktree;')(fs,path,crypto,(x,y)=>path.resolve(x).toLowerCase()===path.resolve(y).toLowerCase(),checkedDeskGit,(cmd,args,options)=>{calls.push({cmd,args,options});throw Error('default-runner-observed');});assert.throws(()=>prepareDefault({root,worktree}),/default-runner-observed/);assert.equal(calls.length,1);assert.deepEqual(calls[0].options,{cwd:root});assert.match(source,/function sh\(cmd, args, \{ cwd = WT, timeout = 30 \* 60_000/);});
+
+}
+
+// Callback-only owner flow tests: no actual model generation or publication.
+{
+
+function artFlow({ passes = [], constantAttempts = false, exhausted = false, todayUsed = false } = {}) {
+ const item={id:'2026-11-30--story',kind:'satire',revision:0}, events=[], approved={banner:[],satire:[]};let day=todayUsed?'2026-11-30':null;
+ reviewArtRounds({today:'2026-11-30',approved,pendingImages:()=>[item],logger:()=>{},reviewImage:i=>{events.push('review:'+i.revision);return {pass:passes.includes(i.revision),caricature:false,reasons:['fixture critique'],sha:(i.revision+1).toString(16).repeat(64),attempts:constantAttempts?1:exhausted?5+i.revision:1+i.revision,dailyReroll:day};},rerollImage:i=>{events.push('generate:'+(i.revision+1));i.revision++;},markDaily:(_i,d)=>{events.push('daily');day=d;}});return {item,events,approved};
+}
+test('last daily generated image receives review and only its passing hash is approved',()=>{const r=artFlow({passes:[3]});assert.deepEqual(r.events,['review:0','generate:1','review:1','generate:2','review:2','daily','generate:3','review:3']);assert.deepEqual(r.approved.satire,['2026-11-30--story@'+'4'.repeat(16)+'+none']);});
+test('final failed image remains unapproved and cannot trigger another generation',()=>{const r=artFlow();assert.equal(r.item.revision,3);assert.equal(r.events.filter(x=>x.startsWith('review:')).length,4);assert.deepEqual(r.approved,{banner:[],satire:[]});assert.equal(r.events.at(-1),'review:3');});
+test('same-byte nonadvancing attempt counters still cap regular rerolls at two plus one daily',()=>{const r=artFlow({constantAttempts:true});assert.equal(r.item.revision,3);assert.equal(r.events.filter(x=>x==='daily').length,1);assert.equal(r.events.at(-1),'review:3');});
+test('an initial pass does not generate another image',()=>{const r=artFlow({passes:[0]});assert.deepEqual(r.events,['review:0']);assert.equal(r.approved.satire.length,1);});
+test('exhausted prior attempts get only one daily reroll and its review',()=>{const r=artFlow({exhausted:true});assert.deepEqual(r.events,['review:0','daily','generate:1','review:1']);assert.equal(r.approved.satire.length,0);});
+test('already used daily allowance never generates or approves a failed image',()=>{const r=artFlow({exhausted:true,todayUsed:true});assert.deepEqual(r.events,['review:0']);assert.equal(r.approved.satire.length,0);});
+
+}
