@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T05:41:17.060Z",
+  "generatedAt": "2026-12-01T10:20:23.617Z",
   "review": {
     "mode": "automated-only",
     "renderedPixelsReviewed": false
   },
   "source": {
     "algorithm": "sha256",
-    "sha256": "7ce2cbd3c06dbab924c8106ed235bc69b4158583f356377473ee1c055136f0a6",
+    "sha256": "b3c16bdb3344f07af422e2b2a56c19ad1f1bfba40b8ad25682d8ece872cc551f",
     "files": [
       "assets/membership-interview.js",
       "assets/page-sigil.js",
@@ -48,6 +48,7 @@
       "projects/vorn/index.html",
       "roadmap/index.html",
       "scripts/build-shell-assets.mjs",
+      "scripts/lib/mobile-audit-capture.cjs",
       "scripts/lib/mobile-runtime-contract.cjs",
       "status/index.html",
       "studio-hub/index.html",
@@ -142,7 +143,7 @@
       },
       {
         "path": "index.html",
-        "sha256": "ce559c276299d34246132344cd76fdd6ebc57f914c6e28334f3bd9d58367ef14"
+        "sha256": "99f24f0dbf0010d97876c4ba748124a3e366580078017e62790976c77b8231e8"
       },
       {
         "path": "journal/vault-opened/index.html",
@@ -217,6 +218,10 @@
         "sha256": "bd55ba9de5a5d0def09e40d0ae828d642f9de638852c5a729f96dec9a3de752f"
       },
       {
+        "path": "scripts/lib/mobile-audit-capture.cjs",
+        "sha256": "d5a602feed98d27e9c056fe58eaef5d1f430fdc3940448e9cddff81858ec9708"
+      },
+      {
         "path": "scripts/lib/mobile-runtime-contract.cjs",
         "sha256": "d81428bccb4db3a04f7eeaf12e3080433d6b044d78c29e6a8c5aba72a4e543ba"
       },
@@ -238,7 +243,7 @@
       },
       {
         "path": "tests/mobile-audit.spec.js",
-        "sha256": "08c10c20b631d85c9ded62cd2d4ed6a27a1ddd0641f56344449f26277b65b6d3"
+        "sha256": "9d7bcd914610e35966a31e4fb67c926c02aee709bff42fba13671c6e0ab52978"
       },
       {
         "path": "universe/dreadspike/index.html",
@@ -260,9 +265,9 @@
   },
   "candidate": {
     "manifest": "api/candidate-artifact-manifest.json",
-    "manifestSha256": "375d6a938fb1aeaf3597e5f949cee92434f83f7ffc35938613fc2cf3496be16a",
-    "candidateSha": "37066072e3b40c6cafd06111cfeb1c566b2daac6",
-    "root": "85a1114e6e65b8b17f9e859f40f5d3084d057c1b6d91ba88e6ca4972226dabef"
+    "manifestSha256": "58e10b053ad1fe6a3634b178fb40a34647ca7fda9e2b45887c6a6b3f76838e29",
+    "candidateSha": "067342f77a289ae7f04f60c3624c2f08bd81211c",
+    "root": "c5eb984c704bd67c6c9004d68bec0a487befc1585478b0b4b3b49467162a132d"
   },
   "matrix": {
     "routes": [
@@ -483,35 +488,35 @@
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/home__iphone-se.png",
-      "sha256": "187f532a7b9bcc6985cd843a728e5d502d88fb23ec74d909f22d18c0ecbc506b"
+      "sha256": "21bcb81ce3294ebf049bada0792ad7564555e37aa7bbf71de902357a40d07169"
     },
     {
       "route": "/games/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/games-landing__iphone-se.png",
-      "sha256": "4e5261ff56596cbb3db252050dede85a069e8e976e6a721d52fe58908942c2da"
+      "sha256": "32069c50e5fd283e2de0b9be535168b400ae343dc9bfd355eb3e4a1014da06ee"
     },
     {
       "route": "/games/call-of-doodie/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-cod__iphone-se.png",
-      "sha256": "5e9a5e838eb56427d70f8180e8abf531b75f2bcf677a8ab7d02931ce7461e6f6"
+      "sha256": "50a5935d74f9e439722c39e807f6fad4f78593fa9c34875d475fe89def8a93bc"
     },
     {
       "route": "/games/gridiron-gm/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-gridiron__iphone-se.png",
-      "sha256": "c2a8cb1a3ab86448e6de00e187f581c0a3680d2c632327d6f415952aed113b7c"
+      "sha256": "c3debd716c833498bf41ec6d45e3a40faf6c11e8218735c4d2f20b599dcf8e51"
     },
     {
       "route": "/games/solara/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-solara__iphone-se.png",
-      "sha256": "e690a42de163453e8e51ec07286f1345c2e5899ff3da15b7d16b7b0374eed675"
+      "sha256": "d067d39994c609216e3caf4eca85470ee7717338d6d4cdbfb22af994428515b8"
     },
     {
       "route": "/games/vaultfront/",
@@ -539,21 +544,21 @@
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-unknown__iphone-se.png",
-      "sha256": "408201e57880527e1f61b60c0876f02e7e3f6dd677314343e454777086865819"
+      "sha256": "19a3b923acf53b42f1c5ae1455973eb0ae3b8320e60d60f5e23679c9d7b9b0e4"
     },
     {
       "route": "/games/franchise-architect/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-vs-fb-gm__iphone-se.png",
-      "sha256": "f8e2335206cef33c4189dd9bae385d4eaf0f9401df0f088a0d58e266fd55a45d"
+      "sha256": "8db6db7d22828c8f84b4f2f0c97f1a7cea33d04a25a48ac2ded689e043a35763"
     },
     {
       "route": "/projects/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/projects-landing__iphone-se.png",
-      "sha256": "6005b786c60135c085261d81a25f74c4f97da643aa7cf07504e626056671be4c"
+      "sha256": "e485fb3df69ff439dae8a22f32be727be1c2db6dc85bddfa1135d03dc7e5f03a"
     },
     {
       "route": "/projects/vorn/",
@@ -574,7 +579,7 @@
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/project-promogrind__iphone-se.png",
-      "sha256": "dd42c11509bebfcb66406296e1c4965539e8c1fd8047e48cb066847e3fc3cbc4"
+      "sha256": "0ffd2a21ca14392e0a20df96b4f4a2df2259c80fb1bbd9cf39c24c3e30fc12dc"
     },
     {
       "route": "/projects/statvault/",
@@ -588,7 +593,7 @@
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/project-canon__iphone-se.png",
-      "sha256": "d50e0b144f3eff9ecc3da62ca8ccb723e651517ab3ea30b7811fde7ebdd0a20b"
+      "sha256": "663ed09d11fd4618632ce3e9ce76c8230a7764cd41253ecde79e62a6b7f39469"
     },
     {
       "route": "/projects/ideaforge/",
@@ -609,28 +614,28 @@
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/project-signal__iphone-se.png",
-      "sha256": "0753a568c89eb83eb0a1b3a00c78b44ddd38bfd94b0f28a2fc0aff281839c415"
+      "sha256": "33b7949153342f7b71c3f78b7b2a5317d9842b54ee529bc63a1c0babd9429845"
     },
     {
       "route": "/projects/vault-member/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/project-vmember__iphone-se.png",
-      "sha256": "c0354dca4fa9255e05fff91b0378783ae3c302957cfe6ccfbad3a373d12b252f"
+      "sha256": "ea84590d591a8b6db1c110a34606020bc4670a3887ee7e3e3761247d213f3732"
     },
     {
       "route": "/projects/vault-pipeline/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/project-vpipe__iphone-se.png",
-      "sha256": "878ddffafbbed634ce6ad4922c6c4d8bbb257c700db9296aed42a885a10b7d8a"
+      "sha256": "27fe832323128388f62c0a774e2f614fa2a37689e2c545d8a5055fb8c6f26c78"
     },
     {
       "route": "/universe/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/universe-landing__iphone-se.png",
-      "sha256": "211873e33fe5c87e4f6dc476a8a536786808584c11306f4638d03553a6fdfa24"
+      "sha256": "755912b5be4d81b61fd8fa431496287dea4b41677796e7a38f9b036bf1fe618d"
     },
     {
       "route": "/universe/voidfall/",
@@ -651,14 +656,14 @@
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/membership__iphone-se.png",
-      "sha256": "c2f8223d26b3bd02bcc3a6ee04ec8b4ab758dbaac1add959755de3e9e1487577"
+      "sha256": "ff0fb39120ed569631a4ef8569322547afa846e7821fcd78cc3ede39d71141a2"
     },
     {
       "route": "/how-we-build/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/how-we-build__iphone-se.png",
-      "sha256": "62b750a99a4535d359b8d97b28ee9380268861d7666e037f89e563977e3993d3"
+      "sha256": "11b75b467c60528a57ff30238159db9364df29d5a34f4f48450d424a1476ab0d"
     },
     {
       "route": "/vault-member/",
@@ -672,35 +677,35 @@
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/studio__iphone-se.png",
-      "sha256": "72b8a15d77cbcb164aa7af44b7b74749b979e67adf79f47e3e50819710214530"
+      "sha256": "fd09b8bc35c284d87bee1fb2d836403fd9177b092f849024f1553cf8c5850b23"
     },
     {
       "route": "/studio-hub/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/studio-hub__iphone-se.png",
-      "sha256": "c136f580f9cd16cf151d0d85fcd59ce4186688c787a7665f859f12f05c71750f"
+      "sha256": "28d5bcbee73a5573d663ef306af65b367307d11f1365f14b4045ecca1adf5cf6"
     },
     {
       "route": "/studio-pulse/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/studio-pulse__iphone-se.png",
-      "sha256": "6c7a50358be7a844ffa27892a8e1dd7133d403205137349cd373f734c7e75cf2"
+      "sha256": "70487177700fbb7caa4aec2924746329d3c099b979db4a57ad5bbe5cbd1ea5a8"
     },
     {
       "route": "/ignis/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/ignis__iphone-se.png",
-      "sha256": "e1a275da165b853f6c8e11f5bd8d98aa551f88a9e23e35b39e3469cb9bdefbb7"
+      "sha256": "f3b4a7cf2a643a49d99a2e990caa89df3bc5bac4a6c873103854f2ce3cf62f19"
     },
     {
       "route": "/leaderboards/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/leaderboards__iphone-se.png",
-      "sha256": "454c652f26f2d09a6409dca85c292fa6b0fa45bf34c65407bfa026d07bf11a9e"
+      "sha256": "5317d54f370f9a5d239d9d404ffcbb0b171252a8400788e6d6acdd72c757a6f0"
     },
     {
       "route": "/journal/",
@@ -714,7 +719,7 @@
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/journal-post__iphone-se.png",
-      "sha256": "dbfbaca3e3fa4a272ba24e61797171f06e804b932a4215f9af5803d20bcc6408"
+      "sha256": "7c185c104da60e10db82c957d21bca7adf5ba45e57908ea2dc6b882e12909c5c"
     },
     {
       "route": "/contact/",
@@ -742,35 +747,35 @@
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/press__iphone-se.png",
-      "sha256": "6a16d46a6e580ab8b3b2874d3bf2f4c490e1574daa795d8ee322a2f7826dae72"
+      "sha256": "706b78b6ede6ba775ffdbd73e7e5b26104764c2d98187a52aab13d8a2e3c68ce"
     },
     {
       "route": "/changelog/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/changelog__iphone-se.png",
-      "sha256": "5ff01ff7f4f8682c1cef1ca2c52f526fa59309988eb1af1229d6a930ae4b45f2"
+      "sha256": "5391ad6c714dd672762838a5eb029af9b3dad3ff4692b4b31030bca6998a5924"
     },
     {
       "route": "/status/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/status__iphone-se.png",
-      "sha256": "86a7567dcdfbb93193c900692178cbe8ee41901b0b5833fef078ad4fd8bbc1d4"
+      "sha256": "97c9b0e3577728ebd5d7e11ecbd0da951eec1a2eb9bb19416802114a7f257bb2"
     },
     {
       "route": "/notebook/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/notebook__iphone-se.png",
-      "sha256": "4e750a16b629cdbafbd8e29bca612ab27c79911bcfda3968d9d810f5f8cbdca1"
+      "sha256": "f9d89f9d9842262beecbf514a6c0b5fddb4028b52ba771610126b25d277c77ba"
     },
     {
       "route": "/community/",
       "viewport": "iphone-se",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/community__iphone-se.png",
-      "sha256": "b75e90597d6a2074aafffb68787ebcc44897053b810120e4b80804abb179bac8"
+      "sha256": "1de6f7c8f7a06afef8211f3caf49c5c6f631014600c75dc622b0d02b8d5b9f70"
     },
     {
       "route": "/pathways/players/",
@@ -784,42 +789,42 @@
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/home__iphone-14.png",
-      "sha256": "2d306c758849680d4b1e8adddfd2ea04ed036c4b5a7f17db5dbf032244bdbcd9"
+      "sha256": "bc4df250e05f227aea70d2da4dbcd5b2e9936b42045e698d22900a1a032977f8"
     },
     {
       "route": "/games/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/games-landing__iphone-14.png",
-      "sha256": "b06ef2911b57e3a3fb41d098bc3095166594c81400ecd8acc633bc9d8adad352"
+      "sha256": "6d79a7b32bc04eca11e5ff4d313743923d430dddc18beb9c232002fbc47966f3"
     },
     {
       "route": "/games/call-of-doodie/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-cod__iphone-14.png",
-      "sha256": "ec8707361dd2b034fccbade5debea80442e4d2fc921a0fcdd78eba61fe62d915"
+      "sha256": "bf18da72190d6e50e2a73f62dd6805d1dc52f8b585b6694e01845b68d5150f93"
     },
     {
       "route": "/games/gridiron-gm/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-gridiron__iphone-14.png",
-      "sha256": "e9629b77888c1bd1f510ac2d009cbb5ef31adbec4b5758c5355e9a01a2670286"
+      "sha256": "b682ba16b9e2393542cd4580e5c1950404c2bcfbf7eaeac1a365f161be46d77d"
     },
     {
       "route": "/games/solara/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-solara__iphone-14.png",
-      "sha256": "9d3c672acc07a737f5678baa1f63109b47e79b695d29ad7c6043ec70fe60cf37"
+      "sha256": "c5b0f310dac17bcb582f14e643e664035b44edac42eda15ed6ce49f42d73f940"
     },
     {
       "route": "/games/vaultfront/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-vaultfront__iphone-14.png",
-      "sha256": "bf719b19fa86c4e0590c8ed8c21d1692daba8de35dbf5ea15192fe29b39a042a"
+      "sha256": "da5bf1354ff27dfd4d077ced88420f5d88b56612450df45a5ef20283c2172ff8"
     },
     {
       "route": "/games/mindframe/",
@@ -840,21 +845,21 @@
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-unknown__iphone-14.png",
-      "sha256": "73e528adee25356e8628cd6d6d67e0c658e80944c87e4e994d110fe4f5c1c911"
+      "sha256": "e921cb8f4f152621d35a59616f895b70a080143876941b29df9b1cf6197711e2"
     },
     {
       "route": "/games/franchise-architect/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-vs-fb-gm__iphone-14.png",
-      "sha256": "9bf020bdbd42cf1f80222d0cd3d6cf4477653e83fba8bc8245885174f8d023e5"
+      "sha256": "f7ba626f7dd7d0eb63201514a014de3fe513e7d85fca99b88a84e1238b593046"
     },
     {
       "route": "/projects/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/projects-landing__iphone-14.png",
-      "sha256": "9af3be0a61154f1b47de823de17ff63a07ea40eba5ea400bff583717009f9319"
+      "sha256": "2c5f2660e989d0f49bfd27851a995aa51ee6edad6a49ace21843c1e07d9bf539"
     },
     {
       "route": "/projects/vorn/",
@@ -875,7 +880,7 @@
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/project-promogrind__iphone-14.png",
-      "sha256": "5e61251867cdd203fcd15de9e3251e23352cbeb8c0321d009d72ec75896ced6f"
+      "sha256": "94546c09b516c9430ccf8c849a83d185074d20efef8ce92612e36a33230e92e4"
     },
     {
       "route": "/projects/statvault/",
@@ -910,28 +915,28 @@
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/project-signal__iphone-14.png",
-      "sha256": "557b95569366b77cf45bdf0e21881518317e5796d34cc0913835757c092ab50e"
+      "sha256": "eb75ac0d96bb3d6cf661a88468bac6cb74c95878ac6a06bbc9aadfa8daed1c0d"
     },
     {
       "route": "/projects/vault-member/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/project-vmember__iphone-14.png",
-      "sha256": "089bb8f9e0fe578291983ff9435fa3c1ea7ed87abb535241a7e09347d91b8d7e"
+      "sha256": "51c52d1d66dadc092b317d1a8a25dc94159415b194a91b3ef75f05223647f3c9"
     },
     {
       "route": "/projects/vault-pipeline/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/project-vpipe__iphone-14.png",
-      "sha256": "a7e9d05bf1c82449be7459654b51fd5a192e9bb7255b5e76eb2e3f4744293576"
+      "sha256": "c2893ca7fecc69a8a887168a6599c08f99f64e7ac26552175cbda67f7afa1454"
     },
     {
       "route": "/universe/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/universe-landing__iphone-14.png",
-      "sha256": "e80e5fc9f720a1fd59800e615ef66ffd860070ed3095d33108e26fc06b465990"
+      "sha256": "ed21afda00595af8de21329e1f14ce6926951d206de89654c94d86ebac22a7d9"
     },
     {
       "route": "/universe/voidfall/",
@@ -945,21 +950,21 @@
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/universe-dreadspike__iphone-14.png",
-      "sha256": "2b2a2bbfe0361a149b99f1015db235829e9680c00c0f24f65b5eb681f677d4a7"
+      "sha256": "f69ba5c2744ba6c671cb3dbf034f9dc3599397df5a012e674b4a5efb79e23aec"
     },
     {
       "route": "/membership/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/membership__iphone-14.png",
-      "sha256": "54343891de4adcab9e40ba6710c3df147ece30da998e0783b10823dfb2053e9f"
+      "sha256": "28c2700b23124eb325c5df988e22864b702252dc7d2a34c43176f2ad3a9d75e1"
     },
     {
       "route": "/how-we-build/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/how-we-build__iphone-14.png",
-      "sha256": "e14efd3ace5eb38e79160a852fb4cb1c271ab237a684e7d4414766b1af7207a2"
+      "sha256": "4fad80f462cba046dbedbe73b1189ef78addfd65bb87fa01a6e4ab5d6480d378"
     },
     {
       "route": "/vault-member/",
@@ -973,42 +978,42 @@
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/studio__iphone-14.png",
-      "sha256": "e834c17da00cfd4ceffff86703d569508a6b18c90da2b7590fd677fe3e95dadc"
+      "sha256": "859583d9b792ba9c6e9564b699c8505996da50c08c1419fd2231e88d328b4d61"
     },
     {
       "route": "/studio-hub/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/studio-hub__iphone-14.png",
-      "sha256": "c9aee6693d3aa469fa0a15f256ab3677fdd164945dc58b6f4b76a81a8736b0aa"
+      "sha256": "beb024b12a46f5494170962cd80e9dfb480061d5b2c58b251c0963fece81a8be"
     },
     {
       "route": "/studio-pulse/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/studio-pulse__iphone-14.png",
-      "sha256": "01745ea9a84099a4289d5368c3bcdeb1ca971f8ca162611196a8ab086b51cb79"
+      "sha256": "7dacde8e65d91a82f18f9b4aeaba0b1953909a5b45aaf5582da96b2bba21de1b"
     },
     {
       "route": "/ignis/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/ignis__iphone-14.png",
-      "sha256": "02ad81f75689d1ba4530bf042eea1e159ad5a834ae0836aa8b2c622522fc7b6f"
+      "sha256": "e351e51515058001535e54c0dcf9b1314d027329398d5497feeb72660afc3ecb"
     },
     {
       "route": "/leaderboards/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/leaderboards__iphone-14.png",
-      "sha256": "4d2866a0fcb833ac93d13885b39ec36b66a70cda5eff377b4f583840d7e455e6"
+      "sha256": "d5123a99771984255516da76ef17f1b5afd21903b2d67ea47149f2c5f1ac88a4"
     },
     {
       "route": "/journal/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/journal__iphone-14.png",
-      "sha256": "c4ca614a2f07218e467e6c0e0fe0ecf14ca6dc05f2cd8db0a8938f60d88344db"
+      "sha256": "4f437bd306d8c506be240938f437252c6fb0e4bb413513a9e4bad80bde571fc8"
     },
     {
       "route": "/journal/vault-opened/",
@@ -1043,35 +1048,35 @@
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/press__iphone-14.png",
-      "sha256": "e6c5b298ae14eb679e92c27ba812769bfa02d00dc194713341a1b73e27478414"
+      "sha256": "8ca26528ae42f6ae623ed61fdd1d102068aed0a2aac6895435ed9be55731d513"
     },
     {
       "route": "/changelog/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/changelog__iphone-14.png",
-      "sha256": "9022a61a8d7f1ea57c830000713b2d15b1cf5e8b45c35cfce95a559302a9fec8"
+      "sha256": "a5b8d05d5fda21bb383fd9115b5b57c7c3427c2f8be07e133f43175603dd0bea"
     },
     {
       "route": "/status/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/status__iphone-14.png",
-      "sha256": "9184a5f16f1964b22eb459c1dc754a5a81333c36e0a8ff9496801a460e201c56"
+      "sha256": "b022a613b99a15da0c008a700febc2dfe78726582b20d4a328155bb4aaef773b"
     },
     {
       "route": "/notebook/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/notebook__iphone-14.png",
-      "sha256": "a95793a9434c4334a294c86f48ba3f93704470d699a291baee43bf00f01f0daf"
+      "sha256": "3b4fcf9ba42dd7df8abbc0d9c7a9cbf510666af13b81eabc8c39b4091ce9f5ed"
     },
     {
       "route": "/community/",
       "viewport": "iphone-14",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/community__iphone-14.png",
-      "sha256": "d5595529709b3470dc895c079d791ffc8428142804ca9bcbcf994276673da630"
+      "sha256": "cee93887a808c7d72870eb4e8fc0ce6cbb2b4ce00c437e4c4b526b05f804daaf"
     },
     {
       "route": "/pathways/players/",
@@ -1085,28 +1090,28 @@
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/home__iphone-pro-max.png",
-      "sha256": "bb5ccb63d4b698cf381d35d46ff931d78f66b6baea711f04a11b60f9416c8d0b"
+      "sha256": "03263bfbc32f3cb994824ceee2bb280691520863f3ed1b13f72ef33c593e550a"
     },
     {
       "route": "/games/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/games-landing__iphone-pro-max.png",
-      "sha256": "67a044259228bfadd8fd533b621a3b667f4514594aeb55002d325c813571e740"
+      "sha256": "9cce033ba8e42cc59cbb844500e77e2fff9bb777ce6cc3af8bf21468d43bf3f2"
     },
     {
       "route": "/games/call-of-doodie/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-cod__iphone-pro-max.png",
-      "sha256": "927a435b85d49698ff07c895bc39d23c8b8586b30b076eea9dafc80322b05f04"
+      "sha256": "7068d3ed7e907ad6df6d65a447070597010a0397f46b5ab371b075366cb8a21e"
     },
     {
       "route": "/games/gridiron-gm/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-gridiron__iphone-pro-max.png",
-      "sha256": "bc46a7534303356a78ff52566a0144cdf95eddba8f5a51b9555b69947a128f2a"
+      "sha256": "1aaedbc7889f8e9ef36616ce2816d55f38970b4a7e636890e2d54cbfadfa92cb"
     },
     {
       "route": "/games/solara/",
@@ -1134,28 +1139,28 @@
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-the-exodus__iphone-pro-max.png",
-      "sha256": "e9c2ba22ee0a559b92be040701366847493dd8340b55d0f56064ff52c9779413"
+      "sha256": "b973c96ed1d89b96330f8f5db889b16f5cec65640f4ae49eaf107340a937ed2f"
     },
     {
       "route": "/games/project-unknown/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-unknown__iphone-pro-max.png",
-      "sha256": "534c8263a249d011ab87b57016bd67e06515967319d1f27ac2b7e8e9c92b8096"
+      "sha256": "9091de3ed14d06c41942a51f57f93b7f3140fba83665851ac9360be9b65cb66c"
     },
     {
       "route": "/games/franchise-architect/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/game-vs-fb-gm__iphone-pro-max.png",
-      "sha256": "b542e88d1b905a8440af9cfe78df30aa17834d98f445059b2bb1c754595bfb91"
+      "sha256": "c31ec1029369e5655118f2f897078c45fe58252e7d5cdc263af472a6ca18f4b3"
     },
     {
       "route": "/projects/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/projects-landing__iphone-pro-max.png",
-      "sha256": "33be8fad3582fbafb1254cfd8df6b74869f957786e85546520ca623779b7a8b5"
+      "sha256": "4e0bafdbc74f973dd91baf9e7301a37b7848a6b10a3929b10d5f90085c1d1018"
     },
     {
       "route": "/projects/vorn/",
@@ -1225,14 +1230,14 @@
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/project-vpipe__iphone-pro-max.png",
-      "sha256": "546654dc6498ea8aef89716eb70dae3f89588ab4c5431d2414cac291f3d5c90f"
+      "sha256": "ea9671a8cd694522dc50d25f123b0a711d24b3237b1478914005a8be90f373d0"
     },
     {
       "route": "/universe/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/universe-landing__iphone-pro-max.png",
-      "sha256": "9cb86156fd276aabfbba2b05e926c42f1260b7231cc332c552dad7ec3d0a0e0b"
+      "sha256": "16f2faf701b7ecea380adff828a4d545b2e40d9e21ed775b46d6c3a716a4ae8d"
     },
     {
       "route": "/universe/voidfall/",
@@ -1246,21 +1251,21 @@
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/universe-dreadspike__iphone-pro-max.png",
-      "sha256": "918c4be5783331717b5b7c508066581409f939a19b675efad866ed2cc3172db1"
+      "sha256": "96274cfa26e803e42303b71df618c0df9b9a23c228dcd12b06312ce327cedc66"
     },
     {
       "route": "/membership/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/membership__iphone-pro-max.png",
-      "sha256": "1bf1994aed72bea60aa4771bafb9d2e66d737ff6288bdcdbf9e1e62edf3df524"
+      "sha256": "55741fa58aabd54917b971b10ddc95dd292acf77f805ce630cdf403a7487beb9"
     },
     {
       "route": "/how-we-build/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/how-we-build__iphone-pro-max.png",
-      "sha256": "64e5c69755460dbbbc5124b9fa9490c964480f39feaef1c7998d5ac9c3a0902f"
+      "sha256": "7e1431235bf19ba7afe46ad5d74945bdae946107221dbf41690ada15d039f9a1"
     },
     {
       "route": "/vault-member/",
@@ -1274,28 +1279,28 @@
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/studio__iphone-pro-max.png",
-      "sha256": "1f8be67f0ac6be6f488f6d1917f28b3a5845498b40ea05e8b9f996a14a5a21ac"
+      "sha256": "7905a5d187a73f17e08f79e95bde1424756de3a8aeabb1609ec275d2788f64d7"
     },
     {
       "route": "/studio-hub/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/studio-hub__iphone-pro-max.png",
-      "sha256": "4ab623a6240b1c250799a4cfe4bb9e6d9bcf6f1f0dc443f04f5c30f4708f6d86"
+      "sha256": "e838b7a67f88c3dbfee00b7861f94d43eb7b53dd3bdd39b29b30430c7bf96beb"
     },
     {
       "route": "/studio-pulse/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/studio-pulse__iphone-pro-max.png",
-      "sha256": "6e65ed94b5d6341137951eeea206a8c8f5171b5df7fb9ef789a24af5b4b92578"
+      "sha256": "ffb3570acf8fd88bbf368559dc7cfbc70827958ecf5047323bb1bf60239999ff"
     },
     {
       "route": "/ignis/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/ignis__iphone-pro-max.png",
-      "sha256": "0b5dbf34820898c84c72329e3cbfbef2c649641d48f8ad8e4abbc50bb4db590f"
+      "sha256": "63634da17b54b934c8d3917ec22c4227a4f632489d0a6c06188fa861b8e25910"
     },
     {
       "route": "/leaderboards/",
@@ -1351,84 +1356,49 @@
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/changelog__iphone-pro-max.png",
-      "sha256": "22c14636f44af3b1f48da66a1003b75878bf1a5a14b435836b0b0746dded6c97"
+      "sha256": "d5503834555caffcb73c82e84ce92055b2000f791b1db3da07e995cc1ca87fa3"
     },
     {
       "route": "/status/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/status__iphone-pro-max.png",
-      "sha256": "99fe7fcdac66618e4b41418ad5ff915b883c364c6eee7210f0bc0457b39de790"
+      "sha256": "323c4afcbfe8f4c7c9a2b9af365aba085a5f6ca21ca1d4deb04914de43803c68"
     },
     {
       "route": "/notebook/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/notebook__iphone-pro-max.png",
-      "sha256": "69ece32b0445b47e4bb04b0b7ece77cfb66ca8ddb638cf1ae0953e41a59902c3"
+      "sha256": "56c330a203747903f36f33b25b3f5d234a487a61785245041df744270e482584"
     },
     {
       "route": "/community/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/community__iphone-pro-max.png",
-      "sha256": "9bf376170675c6b4bb0f938288722431bd6442833e101736035c548fb916c1b2"
+      "sha256": "d4b05afe8ec1bb51075046947031bb9907c72fc64cdc8e7cb5088fa4b30eae9b"
     },
     {
       "route": "/pathways/players/",
       "viewport": "iphone-pro-max",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/pathway-players__iphone-pro-max.png",
-      "sha256": "8d8cd189772c7cef11b45de74364d32f3f683ba4b9d8f1341503314f65d9e7df"
+      "sha256": "edc92671145d9fddfff0be6ecd330916ce606ff2c5dbdb2d19d3d833cc802b4f"
     },
     {
       "route": "/",
       "viewport": "ipad-portrait",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/home__ipad-portrait.png",
-      "sha256": "ee1d9251da9ddc622bc04f0f4f1c0c52af8b3d8b2a76ae637dd84323541d4e54"
+      "sha256": "39180ca8b8af750e2e0221f9c35d5792538f0d38991e1c05e65f024acd0d417d"
     },
     {
       "route": "/",
       "viewport": "ipad-landscape",
       "theme": "runtime-default",
       "file": "docs/mobile-audit/home__ipad-landscape.png",
-      "sha256": "2a697ac4484d6661dc9113aac6b2dc950d2b77d72b48d1fc93f2d969a3272154"
+      "sha256": "d503c60a2ccec7ca0d0a1690d9914168ef440af41c5e915808ba7adc3652cf10"
     }
-  ],
-  "captureOmissions": {
-    "kind": "Correction of inherited screenshot links; current probes retained unchanged",
-    "originalReceiptSha256": "f83cd2593ef2b71c0915346f7ccbb605a58361f56e0bff5b31b719408ba4f764",
-    "originalFindingsSha256": "a49782aacb239355eada67d969e6786e628459014e498b920ed2917137dd0d6a",
-    "originalCaptureCount": 133,
-    "currentCaptureCount": 131,
-    "probes": 215,
-    "omitted": [
-      {
-        "route": "/press/",
-        "viewport": "ipad-portrait",
-        "theme": "runtime-default",
-        "file": "docs/mobile-audit/press__ipad-portrait.png",
-        "sha256": "6f38b19663a29f68ae7a80f276e439716c8211fd5fd5c1a70cf0cb5954921a22",
-        "currentProbeStatus": 200,
-        "currentProbeIssues": [],
-        "freshScreenshotTaken": false,
-        "priorFile": ".cache/S418/R18-mobile-v1/preceding-audit/press__ipad-portrait.png",
-        "priorSha256": "6f38b19663a29f68ae7a80f276e439716c8211fd5fd5c1a70cf0cb5954921a22"
-      },
-      {
-        "route": "/press/",
-        "viewport": "ipad-landscape",
-        "theme": "runtime-default",
-        "file": "docs/mobile-audit/press__ipad-landscape.png",
-        "sha256": "10487a77206edec76ef5dcfaffb385c83acf55dc3fbb9fa6bac1a7a9361d1cd3",
-        "currentProbeStatus": 200,
-        "currentProbeIssues": [],
-        "freshScreenshotTaken": false,
-        "priorFile": ".cache/S418/R18-mobile-v1/preceding-audit/press__ipad-landscape.png",
-        "priorSha256": "10487a77206edec76ef5dcfaffb385c83acf55dc3fbb9fa6bac1a7a9361d1cd3"
-      }
-    ],
-    "scope": "Two Press tablet probes passed but took no fresh screenshot because no issue triggered desktop/tablet capture. Retained old pixels are historical only; no current pixel or manual/native acceptance."
-  }
+  ]
 }
