@@ -1,3 +1,16 @@
+## S418 current waves — 2026-11-30
+
+- [x] Recover prior work and retain the current arc's startup and selected audit.
+- [x] Implement and run focused checks for checkout closure, adult eligibility and service-only push admission.
+- [x] Verify the current Worker executable on isolated staging with existing bindings preserved.
+- [x] Restore The Desk's current story and images through the content lane.
+- [ ] Complete backend staging verification and final source-bound visual review.
+- [ ] Pass the complete current source suite and required candidate workflows.
+- [ ] Verify affected authenticated journeys and external marketing cleanup without creating unauthorized accounts.
+- [ ] Resolve production scope, verify authorized delivery, then finish closeout.
+
+Daily cloud publishing still needs the inference endpoint repaired. Envolt subscriber migration is deferred until delivery, consent, unsubscribe and rollback capabilities exist.
+
 ## S418 — acceptance pending
 
 See [IMPLEMENT_PLAN](../docs/IMPLEMENT_PLAN.md) and audit. Hosted proof required.

@@ -1,3 +1,11 @@
+## S418 verification checkpoint — 2026-11-30
+
+The Desk's November 30 story and images are live through the content-only lane. Daily schedules exist; reliable unattended publishing still depends on repairing the cloud inference endpoint. Subscriber delivery remains with the existing provider; Envolt's newsletter implementation is not ready for migration.
+
+Current source adds an adult eligibility screen, closes membership and gift checkout before payment-provider access, and restricts push delivery to service authority. Focused checks and the normal build pass. The current Worker executable is verified on isolated staging with existing bindings preserved. Backend rollout, complete current visual/source/hosted checks and affected authenticated journeys remain pending. These source and staging results do not establish production acceptance.
+
+Production promotion of the checkout closure awaits resolution of the recorded conflict between the closure direction and the narrower production safety-fix scope. Account deletion's external marketing cleanup remains unverified without provider access. Existing release holds remain enforced. This checkpoint supersedes older current-state claims only for these named facts; it is not a completed arc or closeout.
+
 ## S417 recovered boundary — 2026-11-22
 
 Recovered S417 record from committed main and its authoritative handoff. Security/compliance and legal changes are committed; the handoff records consent scripts and served-folder pruning live, while the Worker untrusted-content rule and profile age screen remain unpromoted. Historical source and hosted checks cover their named candidates only. Real affected account journeys, full current staging parity and production promotion remain unfinished. This recovery closes the record as partial; it does not declare the prior beta plan or this new arc complete.
