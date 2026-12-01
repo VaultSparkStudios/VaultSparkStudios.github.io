@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-deploy-currency.mjs",
-  "generatedAt": "2026-12-01T01:51:34.407Z",
+  "generatedAt": "2026-12-01T02:24:36.719Z",
   "publicSafe": true,
   "privacy": {
     "responseBodiesRecorded": false,
@@ -14,17 +14,17 @@
     ]
   },
   "state": "stale",
-  "observedAt": "2026-12-01T01:51:34.407Z",
+  "observedAt": "2026-12-01T02:24:36.719Z",
   "observedOrigin": "multi-vantage-quorum",
   "deployedSha": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
   "deployedShaShort": "69b4772b1e4d",
-  "repoTipShaShort": "29656a82da0c",
-  "commitsBehind": 830,
+  "repoTipShaShort": "06de2f9a18bd",
+  "commitsBehind": 837,
   "deployedCommitAt": "2026-11-18T08:40:25.000Z",
-  "ageHours": 304.8,
-  "undeployedContentCommits": 32,
-  "oldestUndeployedContentAt": "2026-11-20T06:16:25Z",
-  "contentLagHours": 259.6,
+  "ageHours": 305.6,
+  "undeployedContentCommits": 0,
+  "oldestUndeployedContentAt": null,
+  "contentLagHours": null,
   "ageDays": 12.7,
   "thresholds": {
     "warnHours": 12,
@@ -45,19 +45,19 @@
     "state": "overlay-agreed",
     "required": 2,
     "agreementCount": 2,
-    "observedAt": "2026-12-01T01:51:34.407Z",
+    "observedAt": "2026-12-01T02:24:36.719Z",
     "agreedShaShort": "69b4772b1e4d",
     "agreedSha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
-    "contentLaneHeadShort": "acc3b57987f7",
-    "contentLaneHeadSha256": "10a3aa6192f4c48270435f3fe0231b15902085acedea88936577578404e053a6",
-    "contentLanePathSetSha256": "017f1a3beccd2f2c8537ae8f51b1ebaa29d24874ae2554a6bf77c17085a29193",
+    "contentLaneHeadShort": "25ae4c270c8f",
+    "contentLaneHeadSha256": "fc815a4ae8e93138eec0b3da1c7a598015866eb8170eddb3ad64e3574d27f477",
+    "contentLanePathSetSha256": "c07546be65b766e09113819d1a7609f30c4dee84960f27077f228c9a0001085e",
     "interpretation": "provider baseline plus workflow-attested content overlay",
     "evidence": [
       {
         "id": "routed-apex",
         "evidenceClass": "routed-http",
         "state": "challenged",
-        "observedAt": "2026-12-01T01:51:34.407Z",
+        "observedAt": "2026-12-01T02:24:36.719Z",
         "shaShort": null,
         "sha256": null,
         "httpStatus": 403,
@@ -71,26 +71,26 @@
         "id": "provider-origin",
         "evidenceClass": "provider-origin-http",
         "state": "observed",
-        "observedAt": "2026-12-01T01:51:34.429Z",
+        "observedAt": "2026-12-01T02:24:36.750Z",
         "shaShort": "69b4772b1e4d",
         "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
         "httpStatus": 200,
         "reason": null,
         "evidenceIdSha256": null,
-        "contentLaneHeadShort": "acc3b57987f7",
-        "contentLaneHeadSha256": "10a3aa6192f4c48270435f3fe0231b15902085acedea88936577578404e053a6",
-        "contentLanePathSetSha256": "017f1a3beccd2f2c8537ae8f51b1ebaa29d24874ae2554a6bf77c17085a29193"
+        "contentLaneHeadShort": "25ae4c270c8f",
+        "contentLaneHeadSha256": "fc815a4ae8e93138eec0b3da1c7a598015866eb8170eddb3ad64e3574d27f477",
+        "contentLanePathSetSha256": "c07546be65b766e09113819d1a7609f30c4dee84960f27077f228c9a0001085e"
       },
       {
         "id": "cloudflare-pages-api",
         "evidenceClass": "provider-metadata",
         "state": "observed",
-        "observedAt": "2026-12-01T01:51:34.430Z",
-        "shaShort": "acc3b57987f7",
-        "sha256": "10a3aa6192f4c48270435f3fe0231b15902085acedea88936577578404e053a6",
+        "observedAt": "2026-12-01T02:24:36.751Z",
+        "shaShort": "25ae4c270c8f",
+        "sha256": "fc815a4ae8e93138eec0b3da1c7a598015866eb8170eddb3ad64e3574d27f477",
         "httpStatus": 200,
         "reason": null,
-        "evidenceIdSha256": "3c4c640f8e1cbed56cd40d7132354138e3ec9bfd174358a982a9b4a506f4faaa",
+        "evidenceIdSha256": "afd71ae1e1a343ac5ff949bc866a4e7f30974175e2419b1a4af6ed259fe6adcc",
         "contentLaneHeadShort": null,
         "contentLaneHeadSha256": null,
         "contentLanePathSetSha256": null
@@ -98,13 +98,13 @@
       {
         "id": "github-deploy-step",
         "evidenceClass": "workflow-attestation",
-        "state": "unobserved",
-        "observedAt": "2026-12-01T01:51:34.432Z",
-        "shaShort": null,
-        "sha256": null,
-        "httpStatus": 403,
-        "reason": "http-403",
-        "evidenceIdSha256": null,
+        "state": "observed",
+        "observedAt": "2026-12-01T02:24:36.753Z",
+        "shaShort": "2402309b8175",
+        "sha256": "e0bdad5376b10f7967d14855ba652c17ce4219a392e5895f0691967bb1731846",
+        "httpStatus": 200,
+        "reason": null,
+        "evidenceIdSha256": "73d687499caca620e2572d49fbf1a6efeb164932030b9ab7402f822c88ec6161",
         "contentLaneHeadShort": null,
         "contentLaneHeadSha256": null,
         "contentLanePathSetSha256": null
@@ -112,13 +112,18 @@
     ],
     "disagreements": [
       {
-        "shaShort": "69b4772b1e4d",
-        "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
+        "shaShort": "2402309b8175",
+        "sha256": "e0bdad5376b10f7967d14855ba652c17ce4219a392e5895f0691967bb1731846",
         "count": 1
       },
       {
-        "shaShort": "acc3b57987f7",
-        "sha256": "10a3aa6192f4c48270435f3fe0231b15902085acedea88936577578404e053a6",
+        "shaShort": "25ae4c270c8f",
+        "sha256": "fc815a4ae8e93138eec0b3da1c7a598015866eb8170eddb3ad64e3574d27f477",
+        "count": 1
+      },
+      {
+        "shaShort": "69b4772b1e4d",
+        "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
         "count": 1
       }
     ]
@@ -126,7 +131,7 @@
   "shellParity": {
     "state": "drift",
     "route": "/",
-    "observedAt": "2026-12-01T01:51:34.407Z",
+    "observedAt": "2026-12-01T02:24:36.719Z",
     "expectedFrom": "e07ebac3196d55c5e683039c1b5817f0da6526bc02db77406bdc9d8976a37ca1",
     "supersededBy": null,
     "ageHours": 0,
