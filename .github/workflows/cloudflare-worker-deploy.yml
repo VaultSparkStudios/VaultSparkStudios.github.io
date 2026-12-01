@@ -56,7 +56,7 @@ jobs:
     name: Deploy Security Headers Worker
     runs-on: ubuntu-24.04
     permissions:
-      contents: read
+      contents: write
       deployments: write
     # Requires CF_WORKER_API_TOKEN secret (Cloudflare API token with
     # Workers Scripts: Edit + Zone: Read + R2 Bucket Read/Edit permissions).

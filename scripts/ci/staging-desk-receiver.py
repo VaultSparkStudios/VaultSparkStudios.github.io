@@ -71,6 +71,7 @@ def owned_path(file, directory=False):
 
 
 def owned_config(file):
+    maximum = 524288 if file == HEADERS else 65536
     owned_path(file)
     fd = os.open(file, os.O_RDONLY | os.O_NOFOLLOW)
     try:
@@ -79,8 +80,8 @@ def owned_config(file):
         if (current.st_dev, current.st_ino) != (os.lstat(file).st_dev, os.lstat(file).st_ino):
             raise ValueError('staging config identity changed')
         with os.fdopen(fd, 'rb', closefd=False) as stream:
-            raw = stream.read(65537)
-        if len(raw) > 65536:
+            raw = stream.read(maximum + 1)
+        if len(raw) > maximum:
             raise ValueError('staging config exceeds bound')
         return raw
     finally:
@@ -357,6 +358,24 @@ def self_test():
         except (ValueError, FileNotFoundError):
             return True
         return False
+    # Exercise the actual reader, with fake root-owned file metadata/FD only; no host read.
+    # 472308 is the measured current headers byte count, not a fabricated claim about its body.
+    def bounded_config_fixture(file, raw):
+        metadata = SimpleNamespace(st_mode=stat.S_IFREG | 0o644, st_uid=0, st_nlink=1, st_dev=1, st_ino=2)
+        with patch.object(os, 'O_NOFOLLOW', 0x20000, create=True), patch(__name__ + '.owned_path') as owner_check, patch('os.open', return_value=9) as opened, patch('os.fstat', return_value=metadata), patch('os.lstat', return_value=metadata), patch('os.fdopen', return_value=io.BytesIO(raw)), patch('os.close') as closed:
+            result = owned_config(file)
+            owner_check.assert_called_once_with(file)
+            opened.assert_called_once_with(file, os.O_RDONLY | os.O_NOFOLLOW)
+            closed.assert_called_once_with(9)
+            return result
+    for size in (472308, 524288):
+        raw = b'#' * size
+        assert bounded_config_fixture(HEADERS, raw) == raw
+    assert refused(lambda: bounded_config_fixture(HEADERS, b'#' * 524289))
+    for file in (VHOST, Path('/etc/caddy/unrecognized.caddy')):
+        assert bounded_config_fixture(file, b'#' * 65536) == b'#' * 65536
+        assert refused(lambda: bounded_config_fixture(file, b'#' * 65537))
+    print('staging config bounds: measured-size472308 and headers524288 pass;524289 refuses;vhost/default65536 retained')
     legacy = '/opt/studio/staging/website'
     variant = legacy + '-variant-S415-' + 'a' * 24
     for root in (legacy, variant):

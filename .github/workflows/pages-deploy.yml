@@ -116,7 +116,7 @@ jobs:
   deploy:
     runs-on: ubuntu-24.04
     permissions:
-      contents: read
+      contents: write
       deployments: write
     # Push/schedule runs are source-publication receipts only while held. Every
     # production-mutating step below consumes the same promotion-gate output.
