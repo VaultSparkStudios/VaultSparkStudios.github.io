@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-01T00:00:00.000Z",
+  "generatedBy": "scripts/build-news-critique-packets.mjs",
+  "generatedFrom": "published Desk claim receipts and hash-bound visual review evidence; no runtime model call",
+  "story": {
+    "id": "2026-12-01/anthropic-is-pausing-the-release-of-advanced-ai-models",
+    "url": "https://vaultsparkstudios.com/news/2026-12-01/anthropic-is-pausing-the-release-of-advanced-ai-models/",
+    "claimsFeed": "https://vaultsparkstudios.com/api/news-desk-claims.ndjson"
+  },
+  "facts": [
+    {
+      "id": "fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-01-6de9e4e2502a",
+      "hash": "6de9e4e2502a7689f58fbf510fa4159cde3c0898c820687cfd5b9985b9c99aef",
+      "text": "Anthropic also said it will implement a 14-day waiting period before using newly trained AI to research future models.",
+      "sourceUrl": "https://www.cnn.com/2026/11/30/tech/anthropic-pause-ai-models-safety-concerns",
+      "sourceHost": "cnn.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-01/anthropic-is-pausing-the-release-of-advanced-ai-models/#fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-01-6de9e4e2502a"
+    },
+    {
+      "id": "fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-02-feb277bc585c",
+      "hash": "feb277bc585c7cf9547acb5e7014e18495034f0be3faba18252db063ae058138",
+      "text": "The move comes after Anthropic made a blockbuster stock market debut on November 19 that reached a $2 trillion valuation in its first day of trading, though it has since settled to around $1.3 trillion.",
+      "sourceUrl": "https://www.cnn.com/2026/11/30/tech/anthropic-pause-ai-models-safety-concerns",
+      "sourceHost": "cnn.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-01/anthropic-is-pausing-the-release-of-advanced-ai-models/#fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-02-feb277bc585c"
+    },
+    {
+      "id": "fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-03-a54bc18a7886",
+      "hash": "a54bc18a7886861bfe2326d3f8424f4df78017241d7007b151e0246accf0e6cb",
+      "text": "Anthropic has paused the general release of new advanced artificial intelligence models to ensure safety and security measures keep up with the pace of development, CEO Dario Amodei wrote in an essay published Monday.",
+      "sourceUrl": "https://www.cnn.com/2026/11/30/tech/anthropic-pause-ai-models-safety-concerns",
+      "sourceHost": "cnn.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-01/anthropic-is-pausing-the-release-of-advanced-ai-models/#fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-03-a54bc18a7886"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "stance",
+      "id": "mara:overhyped",
+      "persona": "mara",
+      "text": "The general-release pause is a stated commitment, but the sourced facts give no end condition. Without a measurable restart test, outsiders cannot grade whether safety caught up.",
+      "confidence": 0.68,
+      "verdict": "overhyped",
+      "direction": -1,
+      "factRefs": [
+        "fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-01-6de9e4e2502a",
+        "fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-02-feb277bc585c",
+        "fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-03-a54bc18a7886"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "stance",
+      "id": "rex:underhyped",
+      "persona": "rex",
+      "text": "The 14-day wait before newly trained AI is used to research future models puts a clock on AI helping build AI. That rule deserves as much attention as the release pause.",
+      "confidence": 0.72,
+      "verdict": "underhyped",
+      "direction": 1,
+      "factRefs": [
+        "fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-01-6de9e4e2502a",
+        "fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-02-feb277bc585c",
+        "fact-2026-12-01-anthropic-is-pausing-the-release-of-advanced-ai-models-03-a54bc18a7886"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "prediction",
+      "id": "p-2026-12-01-mara-1",
+      "persona": "mara",
+      "text": "By January 31, 2027, Anthropic will not have published numeric pass/fail thresholds that must be met to end its general-release pause.",
+      "confidence": 0.76,
+      "resolveBy": "2027-01-15",
+      "status": "open",
+      "factRefs": [],
+      "evidenceStatus": "unlinked"
+    },
+    {
+      "kind": "prediction",
+      "id": "p-2026-12-01-rex-2",
+      "persona": "rex",
+      "text": "By March 31, 2027, Anthropic will make at least one new advanced AI model generally available.",
+      "confidence": 0.74,
+      "resolveBy": "2027-03-31",
+      "status": "open",
+      "factRefs": [],
+      "evidenceStatus": "unlinked"
+    }
+  ],
+  "visualEvidence": {
+    "art": "data/news-desk/art/2026-12-01--anthropic-is-pausing-the-release-of-advanced-ai-models.png",
+    "artSha256": "71373f3d373f2bf84bcc24d3f204e1973dbbf5156ec691e404de3ca8dd07d090",
+    "pageSha256": "7031250427e4eab4942d4ec6a029e0a00903b8984c9af225b54db054e59ffc3d",
+    "safeZone": {
+      "xPct": 5,
+      "yPct": 8,
+      "widthPct": 90,
+      "heightPct": 84,
+      "contract": "editorial focal content and legible text stay inside this inset"
+    },
+    "review": {
+      "pixelsReviewed": true,
+      "semanticVerified": false,
+      "reviewer": "auto-review:codex (D-S368.10)"
+    },
+    "sceneFingerprint": "b5fa0ae191581b91c970ac7f52fa701dfb489dcb4a14b5270dad498ed1750aee",
+    "promotionEligible": false
+  },
+  "critiqueProtocol": {
+    "posture": "Treat facts as sourced evidence, stances as arguments, predictions as falsifiable claims, and unlinked claims as unsupported by this packet.",
+    "questions": [
+      "Do the cited facts entail the linked claim, merely support it, or leave a gap?",
+      "Which material counterevidence or alternative explanation is absent?",
+      "Is the stated confidence calibrated to the evidence and uncertainty?",
+      "Does the visual framing clarify the argument or bias interpretation?",
+      "What observation would falsify each prediction by its resolve-by date?"
+    ]
+  }
+}

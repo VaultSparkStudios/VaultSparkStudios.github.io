@@ -1,18 +1,18 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-01",
   "generatedBy": "scripts/build-news-desk-stats.mjs",
   "publicSafe": true,
   "runtimeAiCost": 0,
   "honesty": "Accuracy is withheld until enough calls have been graded to mean anything.",
   "minGradedForAccuracy": 4,
   "desk": {
-    "days": 79,
+    "days": 80,
     "firstDate": "2026-08-07",
-    "latestDate": "2026-11-30",
-    "stories": 204,
-    "words": 76532,
-    "minutes": 376,
+    "latestDate": "2026-12-01",
+    "stories": 205,
+    "words": 76973,
+    "minutes": 378,
     "voices": 8,
     "voiceIds": [
       "dot",
@@ -52,6 +52,7 @@
       "blogs.nvidia.com",
       "channelnewsasia.com",
       "cnbc.com",
+      "cnn.com",
       "deepmind.google",
       "diff.wikimedia.org",
       "engadget.com",
@@ -92,32 +93,32 @@
       "whitehouse.gov",
       "wired.com"
     ],
-    "sourceCount": 56,
-    "facts": 646,
-    "panels": 204,
+    "sourceCount": 57,
+    "facts": 649,
+    "panels": 205,
     "formats": {
       "bit": 4,
       "roast": 7,
       "quick": 13,
       "explainer": 54,
-      "debate": 123,
+      "debate": 124,
       "deep": 1
     },
     "editions": {
       "midday": 56,
-      "wire": 52,
+      "wire": 53,
       "close": 41,
       "latenight": 53
     },
     "shapes": {
-      "split": 68,
+      "split": 69,
       "solo": 6,
       "agree": 112,
       "lean": 18
     },
     "predictions": {
-      "onRecord": 251,
-      "open": 251,
+      "onRecord": 253,
+      "open": 253,
       "graded": 0,
       "correct": 0,
       "wrong": 0,
@@ -9182,6 +9183,49 @@
       "predictions": {
         "onRecord": 0,
         "open": 0,
+        "graded": 0,
+        "correct": 0
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "slug": "anthropic-is-pausing-the-release-of-advanced-ai-models",
+      "words": 441,
+      "minutes": 2,
+      "voices": [
+        "mara",
+        "rex"
+      ],
+      "voiceCount": 2,
+      "stanceCount": 2,
+      "sources": [
+        "cnn.com"
+      ],
+      "sourceCount": 1,
+      "factCount": 3,
+      "panels": 1,
+      "panelBy": "mara",
+      "format": "debate",
+      "edition": "wire",
+      "isLead": true,
+      "shape": "split",
+      "spread": 2,
+      "label": "2 voices, and they split",
+      "positions": [
+        {
+          "personaId": "mara",
+          "direction": -1,
+          "verdict": "overhyped"
+        },
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "verdict": "underhyped"
+        }
+      ],
+      "predictions": {
+        "onRecord": 2,
+        "open": 2,
         "graded": 0,
         "correct": 0
       }
