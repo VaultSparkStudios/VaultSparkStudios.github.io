@@ -1603,3 +1603,31 @@ Current runtime refresh after closeout metadata: core root 7e43682899e85fac6a1ea
 <!-- S411-local-recovery-closeout -->
 # Session 411 — verified local recovery; release pending
 
+
+
+---
+<!-- archived S418 as-of checkpoint: 2026-12-01T11:48:14.417Z -->
+
+## S418 latest as-of checkpoint — 2026-12-01T11:38:31.678Z
+
+The original M4 operation failed its outer verifier and remains unaccepted. A separate current-state qualification passed: The isolated staging backend and Worker credential currency are verified in a later read-only qualification. All thirteen selected function boots, both role-token API checks and the closed gift route passed; source, data volumes and unrelated services were preserved. The new Worker version has the same code and twenty-three binding definitions; its only settings difference is the provider-generated trigger annotation. The earlier outer operation failure is retained. Frontend activation and full release acceptance remain pending. Observed raw HostConfig equality after start was true. This observed equality is distinct from the earlier pre-start default normalization and does not rewrite the failed operation.
+
+The earlier rendered review covered 350 originals (329 public and 21 private comparisons); the mobile owner passed 215 cases. Those proofs retain their historical candidate identities. Current source integration requires a new final source, normal build and fresh required captures. The last recovery proof and intervening M3 rollback-unknown failure remain separate historical records. No Worker update is inferred from this stage operation.
+
+Native/provider, full exact-source/hosted verification, production and full closeout acceptance remain open. Existing production holds and account-creation restrictions remain in force. The previously verified Desk content publication is distinct from the full application release.
+
+Continue this bound S418 session. Complete these source-as-of writebacks before the final source commit and new capture freeze. Never include later narrative edits in an evidence-only commit. Later release outcomes belong in private acceptance receipts/final reporting, or a separate honest documentation closeout identity.
+
+## Where We Left Off — Session 418 authorized followthrough — 2026-12-01
+
+Continue the same bound S418 arc and its selected twelve outcomes. The founder explicitly requested completion, closeout, current memory/context/CDR/task records, normal commit/push to main and deployment. This is an as-of checkpoint, not a completed arc or full release claim.
+
+The December 1 Desk story and image updates are live. Candidate 7b2370af626cfb594f81c2f9e758846bda31f6c9 passed staging-first content release 46613603753; the story and index returned HTTP 200, the index linked the story, and all three served images matched the reviewed bytes. The guarded publishing correction passed all 67 owning tests and independent review. All 84 current captures across seven themes and desktop/mobile were visually inspected; preparation passed 22 generation steps and 17 guards, and capture provenance remained valid afterward. The local four-slot schedule remains enabled. Cloud inference correction remains a separate Studio Ops dependency. Keep Brevo; Envolt delivery is not ready.
+
+The isolated gateway qualified independently from the preserved failed transition. Selected13 installation then passed 29 source-bound observations: thirteen worker boots, both direct and public closed-checkout responses, and missing/malformed authorization denials. Four additional public JWT probes passed: a fresh anonymous probe reached the closed gift handler; forged, unsigned and expired variants were denied before the worker. Existing resources and source bytes were preserved, and temporary secret/operation files were closed. These are scoped stage code and boundary proofs, not native-user, provider or production-executable acceptance. The stored staging anonymous/service role credentials remain expired; their bounded currency refresh and affected journeys are still unfinished.
+
+Root main integrated the published Desk and metadata commits normally at 0af9d21e204a7fcc70571a5b2c58621bbeefc9ac. All nineteen authored work-in-progress files were restored byte-exact. The complete earlier source and generated work remains in a verified stash/private preimages; stale generated news output was preserved rather than replayed over the new edition. Reviewed mobile capture and scanner repairs remain in the pending source candidate. The project doctor reported zero blocking failures; advisories remain recorded.
+
+Next owner: the current website session. Finish the bounded stage credential cutover with rollback and real readback, complete all source-mutating closeout steps, then establish the final source/build and fresh required rendered evidence. Preserve capture identity through only admitted evidence successors. Run the genuine complete source suite, exact required CI, current staging/access checks and permitted production promotion; earlier passing jobs and partial diagnostic tails do not satisfy the final candidate. Final checks after this record are unmeasured. The ignored S418 checkpoint and exact receipts retain operational details and prior failures.
+
+Keep the no-new-accounts direction: the admitted new-profile pair is not an existing-account shortcut. Kit access is unavailable; external marketing cleanup is unverified. The recorded D-S434 checkout/account-age production-scope conflict remains on hold. No spending, announcement, legal filing or lifecycle change is authorized by this handoff. Preserve data, credentials, rights and rollback; do not mark the native goal complete from source-only or partial acceptance.

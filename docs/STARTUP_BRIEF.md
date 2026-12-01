@@ -20,7 +20,7 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S418) - WHAT SHIPPED ══════════════════════════╗
-║  S418 as-of checkpoint: Desk content deployed with live byte ve  ║
+║  S418 Desk content is live; later read-only qualification verif  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -78,7 +78,7 @@
 ║  ⚠  Velocity      1   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   37d                                            ║
-║  ✓  IGNIS         44582 FORGE  ·  0d old                         ║
+║  ✓  IGNIS         44372 FORGE  ·  0d old                         ║
 ║  ⛔  Truth         yellow — final verification unmeasured at…     ║
 ║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Final source/build, rendered receipts, ful  ║
-║        Final source/build, rendered receipts, full565 and exact  ║
+║   96  [PRODUCT]      Complete final-source build, fresh require  ║
+║        Complete final-source build, fresh required rendered evi  ║
 ║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
+║   93  [PRODUCT]      Final source/build, rendered receipts, ful  ║
+║        Final source/build, rendered receipts, full565 and exact  ║
+║                                                                  ║
+║   90  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
 ║        Kit access, Desk cloud repair and D-S434 production scop  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Complete frozen writebacks before final ca  ║
+║   87  [PRODUCT]      Complete frozen writebacks before final ca  ║
 ║        Complete frozen writebacks before final capture. is open  ║
-║                                                                  ║
-║   87  [PRODUCT]      Distinguish scoped account observations fr  ║
-║        Distinguish scoped account observations from new-profile  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

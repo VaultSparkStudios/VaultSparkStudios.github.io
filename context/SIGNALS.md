@@ -3,7 +3,7 @@
 ║  ⚠  Velocity      1   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   37d                                            ║
-║  ✓  IGNIS         44582 FORGE  ·  0d old                         ║
+║  ✓  IGNIS         44372 FORGE  ·  0d old                         ║
 ║  ⛔  Truth         yellow — final verification unmeasured at…     ║
 ║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║

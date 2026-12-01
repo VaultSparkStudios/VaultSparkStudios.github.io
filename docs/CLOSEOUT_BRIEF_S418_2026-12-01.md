@@ -5,7 +5,8 @@
 ╠═════════════════════════════════════════════════════════════════════════════════════════════╣
 ║                                                                                               ║
 ║  HEADLINE                                                                                     ║
-║    Partial authorized followthrough; final release acceptance remains open.                   ║
+║    Desk publication is live; staging credential currency is verified; final release           ║
+║    remains open.                                                                              ║
 ║                                                                                               ║
 ║  PROJECT IMPACT     ██████░░░░   60/100                                                       ║
 ║  ECOSYSTEM IMPACT   ██░░░░░░░░   20/100                                                       ║
@@ -17,17 +18,19 @@
 
   [S418-worker]  isolated-worker-readback                         PROJ 6  ·  ECOS 2
          ── security ────────────────────────────────────────────────────────────────────────
-         The current staging Worker executable and existing bindings were independently read
-         back. Debug-map equivalence, native authentication and production promotion are not
-         claimed.
+         A later read-only qualification verified current staging role credentials, thirteen
+         function boots, both role API boundaries and the closed gift route. Worker code and
+         twenty-three binding definitions match; only its provider-generated trigger
+         annotation changed. The original outer failure is preserved. Frontend,
+         native/provider and production acceptance remain open.
          → Current private WORKER_BUILD_BINDING.json and typed upload proof
 
   [S418-source]  verified-source-and-visual-work                  PROJ 6  ·  ECOS 2
          ── ux ──────────────────────────────────────────────────────────────────────────────
-         Normal build, mobile preservation and scoped original browser image reviews
-         succeeded at their recorded candidates. At 3a9660c55294, the primary browser E2E job
-         passed; the required E2E workflow failed compliance step239. Lighthouse candidate
-         and staging checks both passed, as did both accessibility checks.
+         At its recorded source, all350 fresh originals were reviewed, mobile215/215 and
+         normal build passed. Those candidate identities remain historical while the final
+         source integrates current metadata; fresh final-source capture and complete
+         exact-candidate verification remain required.
          → docs/visual-qa/LATEST.json; docs/mobile-audit/receipt.json
 
   [S418-desk-recovery]  reviewed-desk-publishing-recovery         PROJ 6  ·  ECOS 2
@@ -41,9 +44,9 @@
   ───────────────────────────────────────────────────────────────────────────────────────────
 
   FOLLOW-UPS
-    • Gateway qualification and scoped selected13 installation/JWT boundaries passed. Stored staging role credentials remain expired; finish the bounded currency refresh before broader stage readiness.
-    • Final source/build/capture/full565/exact CI remains unmeasured at record time.
-    • Existing-account acceptance remains scoped; no new profile/account creation.
+    • Backend and Worker credential currency is verified; complete final frontend materialization and staging activation.
+    • Complete the final source, fresh capture, full565 and exact hosted checks; prior evidence keeps its original identity.
+    • Preserve the no-new-profile restriction and unresolved production scope; no release acceptance is inferred.
 
   BLOCKERS
     • D-S434 production STOP; checkout/account-age changes remain staging-only.

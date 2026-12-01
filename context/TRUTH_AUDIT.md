@@ -1,3 +1,11 @@
+## S418 latest as-of checkpoint — 2026-12-01T11:38:31.678Z
+
+The original M4 operation failed its outer verifier and remains unaccepted. A separate current-state qualification passed: The isolated staging backend and Worker credential currency are verified in a later read-only qualification. All thirteen selected function boots, both role-token API checks and the closed gift route passed; source, data volumes and unrelated services were preserved. The new Worker version has the same code and twenty-three binding definitions; its only settings difference is the provider-generated trigger annotation. The earlier outer operation failure is retained. Frontend activation and full release acceptance remain pending. Observed raw HostConfig equality after start was true. This observed equality is distinct from the earlier pre-start default normalization and does not rewrite the failed operation.
+
+The earlier rendered review covered 350 originals (329 public and 21 private comparisons); the mobile owner passed 215 cases. Those proofs retain their historical candidate identities. Current source integration requires a new final source, normal build and fresh required captures. The last recovery proof and intervening M3 rollback-unknown failure remain separate historical records. No Worker code change is inferred from this credential operation.
+
+Native/provider, full exact-source/hosted verification, production and full closeout acceptance remain open. Existing production holds and account-creation restrictions remain in force. The previously verified Desk content publication is distinct from the full application release.
+
 ## S418 scoped backend boundary verification — 2026-12-01
 
 Scoped isolated backend acceptance now passed: thirteen source-bound worker boots, both direct/public checkout closures, twelve missing/malformed authorization denials and four signature/algorithm/expiry probes. Existing resources and temporary-file cleanup were verified. This does not establish native-user, provider or production-executable equivalence; stored staging role credentials remain expired and require a bounded currency refresh.

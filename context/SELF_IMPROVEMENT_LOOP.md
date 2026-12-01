@@ -2360,3 +2360,7 @@ Two commitments: freeze all writebacks before final captures; distinguish existi
 ### S418 followthrough evidence note — 2026-12-01
 
 The existing partial score740/1000 and measured inherited engineering velocity1 are retained, not re-awarded for continued work. The two existing S418 improvement commitments remain open until the final source/writeback freeze and correctly scoped account observations actually pass. Review separated a skipped tablet capture from retained old PNG bytes and preserved the original receipt before correcting only two references; the producer repair now requires a successful current capture before recording a screenshot. Final source/native/provider/release acceptance remains unmeasured.
+
+## S418 as-of continuation — 2026-12-01T11:38:31.678Z
+
+Original M4 remains failed; separate current-state qualification passed. Final source and full release acceptance remain open. Preserve the existing 740 score and velocity 1; no new completion credit or historical score rewrite is claimed.
