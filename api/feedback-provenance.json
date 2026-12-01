@@ -1,36 +1,57 @@
 {
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-01",
   "generatedBy": "scripts/build-feedback-provenance.mjs",
   "source": "api/commit-map.json (theme-classified, public commit subjects only)",
   "kind": "feedback-provenance",
   "note": "Recent forge moves in the areas people flag. A correlation surface, not a per-ticket link.",
-  "themeCount": 1,
+  "themeCount": 3,
   "themes": [
     {
       "key": "conversion",
       "label": "Conversion",
-      "count": 3,
+      "count": 2,
       "commits": [
         {
-          "sha": "2e7aeb25",
-          "move": "Shipped",
-          "tone": "sparked",
-          "summary": "neutral age screen at profile completion; opt-in newsletter; changelog source fix",
-          "ts": "2026-11-20T06:05:59.000Z"
+          "sha": "24a458f8",
+          "move": "Hardened",
+          "tone": "forge",
+          "summary": "record reviewed themes and member header captures",
+          "ts": "2026-11-30T22:32:52.000Z"
         },
         {
-          "sha": "d8f089b5",
+          "sha": "21dd5ace",
+          "move": "Fixed",
+          "tone": "fix",
+          "summary": "restore daily Desk authoring and narrow member navigation",
+          "ts": "2026-11-30T21:55:25.000Z"
+        }
+      ]
+    },
+    {
+      "key": "speed",
+      "label": "Speed",
+      "count": 1,
+      "commits": [
+        {
+          "sha": "0870ed99",
+          "move": "Fixed",
+          "tone": "fix",
+          "summary": "package verified build inputs without stale assets",
+          "ts": "2026-11-30T23:18:17.000Z"
+        }
+      ]
+    },
+    {
+      "key": "frontdoor",
+      "label": "Front door",
+      "count": 1,
+      "commits": [
+        {
+          "sha": "3fec021c",
           "move": "Tended",
           "tone": "muted",
-          "summary": "age screen at profile completion, opt-in newsletter, changelog source fix (local, not pushed)",
-          "ts": "2026-11-19T06:49:14.000Z"
-        },
-        {
-          "sha": "2429f8f7",
-          "move": "Shipped",
-          "tone": "sparked",
-          "summary": "plain-language takedown and subscription pages; correct stale public claims",
-          "ts": "2026-11-18T09:58:02.000Z"
+          "summary": "Record current rendered and mobile release verification",
+          "ts": "2026-11-30T20:14:40.000Z"
         }
       ]
     }
