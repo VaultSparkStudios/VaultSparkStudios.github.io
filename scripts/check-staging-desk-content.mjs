@@ -2,6 +2,8 @@
 // @verification-scope content-release
 /** Exact candidate/staging parity for every file in an automated Desk release. */
 import crypto from 'node:crypto';
+import {prepareDeskVariantArtifact} from './check-content-hotfix-gate.mjs';
+import {loadDeskVariant,deskVariantStamp,DESK_BASELINE_ORIGINS} from './lib/desk-baseline-variant.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from './lib/safe-spawn.mjs';
@@ -49,19 +51,30 @@ async function main() {
   const paths = listed.length ? [...new Set(listed)].sort() : expected;
   if (JSON.stringify(paths) !== JSON.stringify(expected)) throw new Error('release paths differ from the current production-baseline Desk partition');
   if (paths.some((file) => !isDeskContentPath(file))) throw new Error('non-Desk release path refused');
+  let prepared=null,origin=STAGING;
+  if(process.argv.includes('--desk-variant')){
+    if(stage.contentLaneHead!==head)throw Error('Prepared staging content source differs from candidate');
+    const artifact=await prepareDeskVariantArtifact({root:ROOT,role:'staging',paths,baselineSha:stage.sha});
+    prepared=loadDeskVariant({root:ROOT,planFile:artifact.planFile,candidateRoot:artifact.preparedRoot,role:'staging'});
+    const derived=deskVariantStamp(prepared.plan),installed=stage.contentLaneVariant;
+    // Current marker is post-install; its raw hash/plan ID necessarily differs from the original CAS plan.
+    for(const key of ['kind','role','sourceCommit','baselineSha','baselineShellManifestSha256','sourceManifestSha256','sourceSetSha256','preparedSetSha256','rawSourceEqual'])if(installed?.[key]!==derived[key])throw Error('Installed/rederived prepared association mismatch: '+key);
+    origin=DESK_BASELINE_ORIGINS.staging;
+  }
   let next = 0;
   async function worker() {
     while (next < paths.length) {
       const file = paths[next++];
       const route = routeFor(file);
-      const response = await fetch(`${STAGING}${route}?desk-parity=${Date.now()}-${next}`, { signal: AbortSignal.timeout(20_000) });
+      const response = await fetch(`${origin}${route}?desk-parity=${Date.now()}-${next}`, { signal: AbortSignal.timeout(20_000) });
       if (!response.ok) throw new Error(`${route} staging HTTP ${response.status}`);
-      const candidate = normalise(route, fs.readFileSync(path.join(ROOT, file)));
-      const served = normalise(route, Buffer.from(await response.arrayBuffer()));
+      const candidate = prepared?prepared.readPrepared(file):normalise(route, fs.readFileSync(path.join(ROOT, file)));
+      const live=Buffer.from(await response.arrayBuffer());const served = prepared?live:normalise(route,live);
       if (digest(candidate) !== digest(served)) throw new Error(`${route} candidate/staging byte mismatch`);
     }
   }
   await Promise.all(Array.from({ length: Math.min(6, paths.length) }, () => worker()));
+  if(prepared)prepared.revalidate();
   console.log(`staging Desk parity: ${paths.length} exact route(s), head ${head.slice(0, 12)}, staging ${stage.contentLaneHead.slice(0, 12)}`);
 }
 

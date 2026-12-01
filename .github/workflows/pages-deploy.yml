@@ -339,12 +339,15 @@ jobs:
         # the tree it lands in is a broken page, however pure its diff was.
         if: steps.content-lane.outputs.deployable == 'true'
         env:
+          DESK_ONLY: ${{ inputs.confirm_desk }}
           BASELINE: ${{ steps.content-baseline.outputs.baseline }}
           LANE_PATHS: ${{ steps.content-lane.outputs.paths }}
         run: |
           set -euo pipefail
           [[ "$BASELINE" =~ ^[0-9a-f]{40}$ ]] || { echo "Missing resolved artifact baseline" >&2; exit 1; }
-          node scripts/check-content-hotfix-gate.mjs \
+          VARIANT_ARGS=()
+          if [ "$DESK_ONLY" = "true" ]; then VARIANT_ARGS=(--desk-variant production); fi
+          node scripts/check-content-hotfix-gate.mjs "${VARIANT_ARGS[@]}" \
             --paths "$LANE_PATHS" \
             "--baseline=$BASELINE" \
             --emit-github-output
@@ -359,7 +362,7 @@ jobs:
           [[ "$DESK_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid Desk candidate SHA" >&2; exit 1; }
           [ "$(git rev-parse HEAD)" = "$DESK_HEAD_SHA" ] || { echo "Desk candidate checkout mismatch" >&2; exit 1; }
           git merge-base --is-ancestor HEAD origin/main || { echo "Desk candidate is not on main" >&2; exit 1; }
-          node scripts/check-staging-desk-content.mjs --head "$DESK_HEAD_SHA" --paths "$LANE_PATHS"
+          node scripts/check-staging-desk-content.mjs --desk-variant --head "$DESK_HEAD_SHA" --paths "$LANE_PATHS"
 
       - name: Validate caller and Worker capability slice
         # A hash-named browser bundle is executable even though it is safe to
@@ -463,6 +466,7 @@ jobs:
         # serves, then overlay only the promotable partition. Every withheld path
         # keeps its baseline copy, so no identity work is promoted.
         env:
+          DESK_VARIANT_PLAN: ${{ steps.content-refs.outputs.desk_variant_plan }}
           BASELINE: ${{ steps.content-baseline.outputs.baseline }}
           LANE_PATHS: ${{ steps.content-refs.outputs.paths }}
         run: |
@@ -473,11 +477,18 @@ jobs:
           node scripts/prune-served-surface.mjs --dist /tmp/pages-dist
           count=0
           PATH_SET_SHA=$(printf '%s\n' $LANE_PATHS | sort | sha256sum | awk '{print $1}')
-          for p in $LANE_PATHS; do
-            mkdir -p "/tmp/pages-dist/$(dirname "$p")"
-            cp "$p" "/tmp/pages-dist/$p"
-            count=$((count+1))
-          done
+          VARIANT_ARGS=()
+          if [ -n "$DESK_VARIANT_PLAN" ]; then
+            node scripts/check-content-hotfix-gate.mjs --apply-desk-variant --desk-variant-plan "$DESK_VARIANT_PLAN" --dist /tmp/pages-dist
+            VARIANT_ARGS=(--desk-variant-plan "$DESK_VARIANT_PLAN" --candidate-root /tmp/pages-dist)
+            for p in $LANE_PATHS; do count=$((count+1)); done
+          else
+            for p in $LANE_PATHS; do
+              mkdir -p "/tmp/pages-dist/$(dirname "$p")"
+              cp "$p" "/tmp/pages-dist/$p"
+              count=$((count+1))
+            done
+          fi
           echo "content-lane overlaid $count path(s) onto $BASELINE"
           # Honesty (CANON-031): production is the BASELINE tree plus a content
           # patch — it is NOT at HEAD. Stamping HEAD would make deploy-currency
@@ -489,9 +500,10 @@ jobs:
           mkdir -p /tmp/pages-dist/api
           printf '{\n  "schemaVersion": "1.1",\n  "generatedAt": "%s",\n  "sha": "%s",\n  "baselineSha": "%s",\n  "builtAt": "%s",\n  "deployedBy": "pages-deploy-content-lane",\n  "contentLaneHead": "%s",\n  "contentLanePaths": "%s",\n  "contentLanePathSetSha256": "%s",\n  "workflowRunId": "%s"\n}\n' \
             "$DAY" "$BASELINE" "$BASELINE" "$NOW" "$CANDIDATE_SHA" "$count paths" "$PATH_SET_SHA" "$GITHUB_RUN_ID" > /tmp/pages-dist/api/build-sha.json
+          if [ -n "$DESK_VARIANT_PLAN" ]; then node scripts/check-content-hotfix-gate.mjs --stamp-desk-variant --desk-variant-plan "$DESK_VARIANT_PLAN" --dist /tmp/pages-dist; fi
           mkdir -p /tmp/pages-dist/data
           curl -fsS https://vaultsparkstudios-website.pages.dev/data/content-deploy-history.ndjson -o /tmp/content-deploy-history.ndjson || : > /tmp/content-deploy-history.ndjson
-          node scripts/build-content-release-receipt.mjs \
+          node scripts/build-content-release-receipt.mjs "${VARIANT_ARGS[@]}" \
             --paths "$LANE_PATHS" \
             --baseline "$BASELINE" \
             --head "$CANDIDATE_SHA" \
@@ -592,6 +604,7 @@ jobs:
       - name: Exact live News freshness (description, icon contract, art bytes)
         if: steps.promotion-gate.outputs.allowed == 'true' || (steps.hotfix-gate.outputs.allowed == 'true' && contains(steps.hotfix-gate.outputs.paths, 'news/index.html')) || (steps.content-refs.outputs.allowed == 'true' && contains(steps.content-refs.outputs.paths, 'news/index.html'))
         env:
+          DESK_VARIANT_PLAN: ${{ steps.content-refs.outputs.desk_variant_plan }}
           # GitHub datacenter IPs are challenged by the canonical edge. Verify
           # exact deployed bytes at the unchallenged Pages origin, then require
           # the custom domain to answer either with those exact bytes or its
@@ -599,11 +612,13 @@ jobs:
           # hangs/5xx).
           NEWS_RELEASE_CONTENT_ORIGIN: https://vaultsparkstudios-website.pages.dev
         run: |
+          VARIANT_ARGS=()
+          if [ -n "$DESK_VARIANT_PLAN" ]; then VARIANT_ARGS=(--desk-variant-plan "$DESK_VARIANT_PLAN" --candidate-root /tmp/pages-dist); fi
           # Pages can acknowledge a deployment a few seconds before every
           # pages.dev edge serves the new HTML. Keep the exact-byte gate strict,
           # but give propagation a short bounded window before failing closed.
           for attempt in 1 2 3 4 5; do
-            if node scripts/check-live-news-release.mjs --json-out .cache/live-news-release-result.json; then
+            if node scripts/check-live-news-release.mjs "${VARIANT_ARGS[@]}" --json-out .cache/live-news-release-result.json; then
               exit 0
             fi
             if [ "$attempt" -lt 5 ]; then
@@ -616,6 +631,7 @@ jobs:
       - name: Finalize durable News release verification
         if: steps.content-refs.outputs.allowed == 'true' && contains(steps.content-refs.outputs.paths, 'news/index.html')
         env:
+          DESK_VARIANT_PLAN: ${{ steps.content-refs.outputs.desk_variant_plan }}
           # Reuse the exact-byte origin contract from the preceding gate. The
           # canonical edge may intentionally challenge GitHub datacenter IPs;
           # that documented 403 is an edge verdict, not stale content.
@@ -623,13 +639,15 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          node scripts/build-content-release-receipt.mjs --finalize \
+          VARIANT_ARGS=()
+          if [ -n "$DESK_VARIANT_PLAN" ]; then VARIANT_ARGS=(--desk-variant-plan "$DESK_VARIANT_PLAN" --candidate-root /tmp/pages-dist); fi
+          node scripts/build-content-release-receipt.mjs "${VARIANT_ARGS[@]}" --finalize \
             --verification-result .cache/live-news-release-result.json \
             --output /tmp/pages-dist/api/content-deploy-receipt.json \
             --history-output /tmp/pages-dist/data/content-deploy-history.ndjson \
             --continuity-output /tmp/pages-dist/api/content-release-continuity.json
           npx wrangler@4 pages deploy /tmp/pages-dist --project-name vaultsparkstudios-website --branch main --commit-dirty=true
-          node scripts/check-live-news-release.mjs
+          node scripts/check-live-news-release.mjs "${VARIANT_ARGS[@]}"
 
 
       - name: Request actual production native postflight

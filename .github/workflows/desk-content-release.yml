@@ -75,7 +75,7 @@ jobs:
         # A prior narrow Desk allowlist can leave files absent at staging even
         # when its receipt names a recent HEAD. Restage the complete candidate
         # slice from the production baseline, then verify every path below.
-        run: node scripts/deploy-staging-desk-content.mjs --plan --full --production-baseline "$PRODUCTION_BASELINE"
+        run: node scripts/deploy-staging-desk-content.mjs --plan --desk-variant --full --production-baseline "$PRODUCTION_BASELINE"
 
       - name: Prepare the restricted staging key
         if: steps.production.outputs.deployable == 'true' && steps.staging.outputs.staging_delta == 'yes'
@@ -96,13 +96,13 @@ jobs:
           DESK_STAGING_KEY_PATH: ${{ runner.temp }}/desk-staging-key
           DESK_STAGING_KNOWN_HOSTS_PATH: ${{ runner.temp }}/desk-staging-known-hosts
           DESK_STAGING_TARGET: vss-desk-deploy@${{ secrets.DESK_STAGING_HOST }}
-        run: node scripts/deploy-staging-desk-content.mjs --deploy --full --production-baseline "$PRODUCTION_BASELINE"
+        run: node scripts/deploy-staging-desk-content.mjs --deploy --desk-variant --full --production-baseline "$PRODUCTION_BASELINE"
 
       - name: Verify every production candidate path on staging
         if: steps.production.outputs.deployable == 'true'
         env:
           LANE_PATHS: ${{ steps.production.outputs.paths }}
-        run: node scripts/check-staging-desk-content.mjs --paths "$LANE_PATHS"
+        run: node scripts/check-staging-desk-content.mjs --desk-variant --paths "$LANE_PATHS"
 
       - name: Dispatch the pinned production content lane
         if: steps.production.outputs.deployable == 'true'

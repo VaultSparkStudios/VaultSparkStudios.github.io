@@ -31,6 +31,7 @@
  *   node scripts/check-deploy-currency-gate.mjs --json    # doctor probe
  *   node scripts/check-deploy-currency-gate.mjs --self-test
  */
+import {validateDeskVariantReceipt} from './lib/desk-baseline-variant.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -133,7 +134,7 @@ export function evaluateWithContent(receipt, contentReceipt, now = Date.now()) {
   const workflowRunId = String(contentReceipt.workflowUrl || '').slice(workflowPrefix.length);
   const valid = contentReceipt.type === 'content-release-verification'
     && contentReceipt.publicSafe === true
-    && contentReceipt.contentVerdict === 'exact'
+    && (contentReceipt.contentVerdict === 'exact' && !contentReceipt.preparedArtifact || contentReceipt.contentVerdict === 'prepared-exact' && validateDeskVariantReceipt(contentReceipt))
     && /^[a-f0-9]{64}$/i.test(contentReceipt.receiptId || '')
     && /^[a-f0-9]{40}$/i.test(contentReceipt.contentLaneHead || '')
     && /^[a-f0-9]{64}$/i.test(contentReceipt.manifestRoot || '')
@@ -152,7 +153,7 @@ export function evaluateWithContent(receipt, contentReceipt, now = Date.now()) {
     pass: true,
     warn: true,
     state: 'content-current',
-    detail: 'content lane exact at ' + contentReceipt.contentLaneHead.slice(0, 12)
+    detail: (contentReceipt.contentVerdict==='prepared-exact'?'content lane prepared-exact at ':'content lane exact at ') + contentReceipt.contentLaneHead.slice(0, 12)
       + ' · receipt ' + contentReceipt.receiptId.slice(0, 12)
       + ' · ' + contentReceipt.promotedCount + ' paths · raw full-release signal ' + raw.state,
   };

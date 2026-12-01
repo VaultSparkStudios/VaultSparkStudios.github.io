@@ -4,10 +4,14 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {prepareDeskVariantArtifact} from './check-content-hotfix-gate.mjs';
+import {loadDeskVariant,deskVariantAssociation,deskVariantStamp} from './lib/desk-baseline-variant.mjs';
 import { spawnSync } from './lib/safe-spawn.mjs';
 
 import { admitDeployment } from './lib/deploy-argv.mjs';
-const admitted = admitDeployment({"name":"deploy-staging-desk-content","boolFlags":["--self-test","--plan","--full","--deploy"],"valueFlags":["--production-baseline"],"modes":["--self-test","--plan","--deploy"],"usage":"node scripts/deploy-staging-desk-content.mjs [--plan | --deploy] [--full] [--production-baseline <sha>] | --self-test"});
+let admitted;
+const admit = () => admitDeployment({"name":"deploy-staging-desk-content","boolFlags":["--self-test","--plan","--full","--deploy","--desk-variant"],"valueFlags":["--production-baseline"],"modes":["--self-test","--plan","--deploy"],"usage":"node scripts/deploy-staging-desk-content.mjs [--plan | --deploy] [--full] [--production-baseline <sha>] | --self-test"});
 const { deskContentPartition, selfTestDeskContentPaths } = await import('./lib/desk-content-paths.mjs');
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -61,7 +65,8 @@ async function plan() {
   const part = deskContentPartition(changedPaths(`${from}..${head}`));
   const paths = part.promotable.filter((value) => fs.existsSync(path.join(ROOT, value)));
   if (paths.length !== part.promotable.length) throw new Error('Desk diff includes a missing candidate file');
-  return { baseline: receipt.sha, from, head, paths };
+  const artifact=process.argv.includes('--desk-variant')&&paths.length?await prepareDeskVariantArtifact({root:ROOT,role:'staging',paths,baselineSha:receipt.sha}):null;
+  return { baseline: receipt.sha, from, head, paths,artifact };
 }
 
 function emitGithub(value) {
@@ -69,12 +74,27 @@ function emitGithub(value) {
   fs.appendFileSync(process.env.GITHUB_OUTPUT, `staging_paths=${value.paths.length}\nstaging_delta=${value.paths.length ? 'yes' : 'no'}\nstaging_head=${value.head}\nstaging_baseline=${value.baseline}\n`);
 }
 
+export function assertDeskVariantPackageBounds({files,manifestBytes,totalBytes}){if(!Number.isSafeInteger(files)||files<1||files>512||!Number.isSafeInteger(manifestBytes)||manifestBytes<1||manifestBytes>524288||!Number.isSafeInteger(totalBytes)||totalBytes<0||totalBytes>150*1024*1024)throw Error('Prepared archive receiver limits');}
+
+export function packageDeskVariantArchive({root=ROOT,artifact}) {
+  const ctx=loadDeskVariant({root,planFile:artifact.planFile,candidateRoot:artifact.preparedRoot,role:'staging'}),{plan}=ctx;
+  const manifest={schemaVersion:2,baselineSha:plan.baseline.sha,headSha:plan.sourceCommit,pathSetSha256:sha256(plan.rows.map(r=>r.file).join('\n')+'\n'),files:Object.fromEntries(plan.rows.map(r=>[r.file,r.preparedSha256])),variant:deskVariantAssociation(plan),variantStamp:deskVariantStamp(plan)};
+  const encoded=Buffer.from(JSON.stringify(manifest)+'\n');assertDeskVariantPackageBounds({files:plan.rows.length,manifestBytes:encoded.length,totalBytes:plan.rows.reduce((n,r)=>n+r.preparedBytes,0)});
+  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'vss-desk-'));
+  try {
+    const stage=path.join(temp,'files');fs.mkdirSync(path.join(stage,'.cache'),{recursive:true});fs.writeFileSync(path.join(stage,'.cache/staging-desk-release.json'),encoded,{flag:'wx'});
+    for(const row of plan.rows){const file=path.join(stage,row.file);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,ctx.readPrepared(row.file),{flag:'wx'});}
+    const list=path.join(temp,'paths.txt'),archive=path.join(temp,'payload.tgz');fs.writeFileSync(list,Buffer.from(['.cache/staging-desk-release.json',...plan.rows.map(r=>r.file)].join('\0')+'\0'));
+    checked(run('tar',['-czf',archive,'--null','-T',list],{cwd:stage,timeout:300000}),'Prepared Desk archive');ctx.revalidate();const payload=fs.readFileSync(archive);if(payload.length>50*1024*1024)throw Error('Prepared archive compressed limit');return {payload,sha256:sha256(payload),bytes:payload.length,manifest};
+  } finally {const resolved=path.resolve(temp),base=fs.realpathSync(os.tmpdir());if(path.dirname(resolved)!==base||!path.basename(resolved).startsWith('vss-desk-')||fs.lstatSync(resolved).isSymbolicLink()||fs.realpathSync(resolved)!==resolved)throw Error('temporary cleanup path refused');fs.rmSync(resolved,{recursive:true,force:true});}
+}
 async function deploy(value) {
   const key = process.env.DESK_STAGING_KEY_PATH;
   const target = process.env.DESK_STAGING_TARGET;
   const knownHosts = process.env.DESK_STAGING_KNOWN_HOSTS_PATH;
   if (!key || !target || !knownHosts || !fs.existsSync(key) || !fs.existsSync(knownHosts)) throw new Error('restricted staging SSH inputs missing');
   if (!/^vss-desk-deploy@[A-Za-z0-9.-]+$/.test(target)) throw new Error('staging SSH target is not the restricted account');
+  if(value.artifact){const packaged=packageDeskVariantArchive({artifact:value.artifact});const result=run('ssh',['-i',key,'-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o',`UserKnownHostsFile=${knownHosts}`,target,'deploy-desk-content'],{input:packaged.payload,encoding:null,timeout:300000,maxBuffer:1024*1024});if(result.status!==0)throw Error('restricted prepared staging deploy failed: '+String(result.stderr||'').slice(0,350));console.log(String(result.stdout||'').trim());return;}
   const pathset = sha256(`${value.paths.join('\n')}\n`);
   const files = Object.fromEntries(value.paths.map((name) => [name, sha256(fs.readFileSync(path.join(ROOT, name)))]));
   const cache = path.join(ROOT, '.cache');
@@ -103,6 +123,8 @@ async function deploy(value) {
   }
 }
 
+async function main(){
+admitted=admit();
 try {
   if (process.argv.includes('--self-test')) {
     console.log(`deploy-staging-desk-content --self-test: ${selfTestDeskContentPaths()} path cases, ${selfTestDiffBase()} ancestry cases`);
@@ -116,3 +138,6 @@ try {
   console.error(`deploy-staging-desk-content: ${error.message}`);
   process.exit(1);
 }
+
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();

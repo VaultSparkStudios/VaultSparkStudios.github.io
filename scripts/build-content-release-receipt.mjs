@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadDeskVariant, deskVariantAssociation } from './lib/desk-baseline-variant.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha256 = (value) => crypto.createHash('sha256').update(value).digest('hex');
@@ -29,20 +30,36 @@ function writeArtifacts({ receipt, rows, output, historyOutput, continuityOutput
   fs.writeFileSync(continuityOutput, `${JSON.stringify({ schemaVersion: '1.0', generatedAt: receipt.generatedAt, head: rows.at(-1).receiptId, depth: rows.length, current: receipt }, null, 2)}\n`);
 }
 
+
+function preparedMode() {
+  for (const flag of ['--desk-variant-plan', '--candidate-root']) {
+    const at = argv.indexOf(flag);
+    if (argv.filter(v => v === flag).length > 1 || (at >= 0 && (!argv[at + 1] || argv[at + 1].startsWith('--')))) throw Error(`invalid ${flag}`);
+  }
+  const planFile = arg('--desk-variant-plan'), candidateRoot = arg('--candidate-root');
+  if (Boolean(planFile) !== Boolean(candidateRoot)) throw Error('prepared Desk plan and candidate root must be paired');
+  return planFile ? loadDeskVariant({ root: ROOT, planFile, candidateRoot, role: 'production' }) : null;
+}
+const preparedLeaves = context => context.plan.rows.map(row => ({path:row.file,sha256:row.preparedSha256,bytes:row.preparedBytes,sourceSha256:row.sourceSha256,sourceBytes:row.sourceBytes}));
+const leavesRoot = leaves => sha256(Buffer.from(leaves.map(leaf => `${leaf.path}\0${leaf.sha256}\0${leaf.bytes}`).join('\n')));
+
 function initial() {
-  const paths = arg('--paths').split(/\s+/).filter(Boolean).sort();
+  const prepared = preparedMode(), requestedPaths = arg('--paths').split(/\s+/).filter(Boolean).sort();
+  const paths = prepared ? prepared.plan.rows.map(row => row.file) : requestedPaths;
+  if (prepared && requestedPaths.length && JSON.stringify(requestedPaths) !== JSON.stringify(paths)) throw Error('prepared Desk promoted path set differs from plan');
   if (!paths.length) throw new Error('--paths must include at least one promoted path');
-  const missing = paths.filter((rel) => !fs.existsSync(path.join(ROOT, rel)));
+  const missing = prepared ? [] : paths.filter((rel) => !fs.existsSync(path.join(ROOT, rel)));
   if (missing.length) throw new Error(`promoted path(s) missing: ${missing.join(', ')}`);
   const generatedAt = arg('--generated-at', new Date().toISOString());
-  const baselineSha = arg('--baseline');
-  const contentLaneHead = arg('--head');
+  const baselineSha = arg('--baseline', prepared?.plan.baseline.sha);
+  const contentLaneHead = arg('--head', prepared?.plan.sourceCommit);
+  if (prepared && (baselineSha !== prepared.plan.baseline.sha || contentLaneHead !== prepared.plan.sourceCommit)) throw Error('prepared Desk source or baseline differs');
   if (!/^[a-f0-9]{7,40}$/i.test(baselineSha) || !/^[a-f0-9]{7,40}$/i.test(contentLaneHead)) throw new Error('baseline and head must be git SHAs');
-  const leaves = paths.map((rel) => ({ path: rel.replace(/\\/g, '/'), sha256: sha256(fs.readFileSync(path.join(ROOT, rel))), bytes: fs.statSync(path.join(ROOT, rel)).size }));
+  const leaves = prepared ? preparedLeaves(prepared) : paths.map((rel) => ({ path: rel.replace(/\\/g, '/'), sha256: sha256(fs.readFileSync(path.join(ROOT, rel))), bytes: fs.statSync(path.join(ROOT, rel)).size }));
   const manifestRoot = sha256(Buffer.from(leaves.map((leaf) => `${leaf.path}\0${leaf.sha256}\0${leaf.bytes}`).join('\n')));
   const pathSetSha256 = sha256(Buffer.from(paths.join('\n')));
   const promotionPath = path.join(ROOT, 'api', 'promotion-receipt.json');
-  const promotionReceiptSha256 = fs.existsSync(promotionPath) ? sha256(fs.readFileSync(promotionPath)) : null;
+  const promotionReceiptSha256 = prepared ? null : fs.existsSync(promotionPath) ? sha256(fs.readFileSync(promotionPath)) : null;
   const discoveryResultPath = arg('--discovery-result');
   const discovery = discoveryResultPath && fs.existsSync(discoveryResultPath) ? JSON.parse(fs.readFileSync(discoveryResultPath, 'utf8')) : null;
   const row = {
@@ -50,12 +67,14 @@ function initial() {
     baselineSha, contentLaneHead, promotedCount: leaves.length, pathSetSha256, manifestRoot,
     workflowUrl: arg('--workflow-url') || null, promotionReceiptSha256,
     discoveryManifestRoot: discovery?.discoverySelected ? discovery.bundle?.manifestRoot || null : null,
-    contentVerdict: 'candidate-exact', edgeVerdict: 'pending-post-deploy-verification', publicSafe: true,
+    ...(prepared ? {preparedArtifact: deskVariantAssociation(prepared.plan)} : {}),
+    contentVerdict: prepared ? 'candidate-prepared-exact' : 'candidate-exact', edgeVerdict: 'pending-post-deploy-verification', publicSafe: true,
   };
   const historySource = arg('--history-source');
   const historyText = historySource && fs.existsSync(historySource) ? fs.readFileSync(historySource, 'utf8') : '';
   const appended = appendRow(historyText, row);
   const receipt = { ...appended.row, leaves };
+  prepared?.revalidate();
   writeArtifacts({
     receipt, rows: appended.rows,
     output: path.resolve(arg('--output', path.join(ROOT, 'api', 'content-deploy-receipt.json'))),
@@ -66,21 +85,43 @@ function initial() {
 }
 
 function finalize() {
+  const prepared = preparedMode();
   const output = path.resolve(arg('--output'));
   const historyOutput = path.resolve(arg('--history-output'));
   const continuityOutput = path.resolve(arg('--continuity-output'));
   const verification = JSON.parse(fs.readFileSync(path.resolve(arg('--verification-result')), 'utf8'));
   const current = JSON.parse(fs.readFileSync(output, 'utf8'));
+  if (prepared) {
+    const association = deskVariantAssociation(prepared.plan), expectedLeaves = preparedLeaves(prepared);
+    if (stable(current.preparedArtifact) !== stable(association) || stable(verification.preparedArtifact) !== stable(association)
+      || current.baselineSha !== prepared.plan.baseline.sha || current.contentLaneHead !== prepared.plan.sourceCommit
+      || stable(current.leaves) !== stable(expectedLeaves) || current.manifestRoot !== leavesRoot(expectedLeaves)) throw Error('prepared Desk receipt association differs');
+    if (verification.contentVerdict !== 'prepared-exact' || verification.summary?.allExact !== true || verification.newsEvidence?.exact !== true
+      || !Array.isArray(verification.pages) || verification.pages.some(row => row.exact !== true)
+      || !Array.isArray(verification.preparedFiles) || verification.preparedFiles.length !== prepared.plan.rows.length) throw Error('prepared Desk verification is not exact');
+    for (const row of prepared.plan.rows) {
+      const observed = verification.preparedFiles.filter(v => v.path === row.file);
+      if (observed.length !== 1 || observed[0].exact !== true || observed[0].sourceSha256 !== row.sourceSha256
+        || observed[0].preparedSha256 !== row.preparedSha256 || observed[0].liveSha256 !== row.preparedSha256 || observed[0].bytes !== row.preparedBytes) throw Error('prepared Desk verified row differs');
+    }
+    for (const row of prepared.plan.rows.filter(row => row.file.endsWith('.html'))) {
+      const pages = verification.pages.filter(page => page.path === row.file);
+      if (pages.length !== 1 || pages[0].exact !== true || pages[0].candidateSha256 !== row.preparedSha256 || pages[0].liveSha256 !== row.preparedSha256) throw Error('prepared Desk verified page differs');
+    }
+    for (const asset of prepared.plan.assets) if (!verification.assets?.some(row => row.path === asset.path && row.sha256 === asset.sha256 && row.bytes === asset.bytes)) throw Error('prepared Desk baseline asset verification missing');
+  } else if (current.preparedArtifact || verification.preparedArtifact) throw Error('prepared Desk finalization requires plan and candidate root');
   const historyText = fs.existsSync(historyOutput) ? fs.readFileSync(historyOutput, 'utf8') : '';
   const appended = appendRow(historyText, {
     schemaVersion: '1.0', type: 'content-release-verification', generatedAt: verification.verifiedAt,
     candidateReceiptId: current.receiptId, baselineSha: current.baselineSha, contentLaneHead: current.contentLaneHead,
     manifestRoot: current.manifestRoot, pathSetSha256: current.pathSetSha256,
+    ...(prepared ? {preparedArtifact: deskVariantAssociation(prepared.plan)} : {}),
     contentVerdict: verification.contentVerdict, edgeVerdict: verification.edgeVerdict,
     verifiedPages: verification.summary.pages, verifiedAssets: verification.summary.assets,
     verificationSha256: sha256(Buffer.from(stable(verification))), workflowUrl: current.workflowUrl, publicSafe: true,
   });
   const receipt = { ...current, ...appended.row, leaves: current.leaves, verification };
+  prepared?.revalidate();
   writeArtifacts({ receipt, rows: appended.rows, output, historyOutput, continuityOutput });
   console.log(`build-content-release-receipt: verified ${receipt.receiptId.slice(0, 12)} · ${verification.summary.pages} pages · ${verification.summary.assets} assets`);
 }
@@ -94,7 +135,8 @@ function selfTest() {
   if (!ok) process.exit(1);
 }
 
-try {
+const isDirect = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirect) try {
   if (argv.includes('--self-test')) selfTest();
   else if (argv.includes('--finalize')) finalize();
   else initial();

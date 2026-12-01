@@ -192,6 +192,7 @@ export function gate(paths, {
   exists = (p) => fs.existsSync(path.join(ROOT, p)),
   read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8'),
   baselineHas = null,
+  assetRefs = (html) => extractAssetRefs(html),
 } = {}) {
   const list = [...new Set((paths || []).map(norm).filter(Boolean))];
   const findings = [];
@@ -211,7 +212,7 @@ export function gate(paths, {
   if (baselineHas && !findings.length) {
     const overlaid = new Set(list);
     for (const p of list.filter((x) => x.endsWith('.html'))) {
-      for (const ref of extractAssetRefs(read(p))) {
+      for (const ref of assetRefs(read(p),p)) {
         referencesChecked += 1;
         if (overlaid.has(ref) || baselineHas(ref)) continue;
         findings.push(`${p} references ${ref}, which is in neither the deployed tree nor this hotfix — it would 404`);
@@ -347,8 +348,34 @@ function selfTest() {
   console.log(`check-content-hotfix-gate --self-test: ${cases.length}/${cases.length} passed`);
 }
 
-function main() {
+export async function prepareDeskVariantArtifact({root=ROOT,role,paths,baselineSha,fetchImpl=fetch}) {
+  const {DESK_BASELINE_ORIGINS,referencedBaselineAssets,prepareDeskVariant,writeDeskVariantArtifact,digest,requireDeskBaselineHistory}=await import('./lib/desk-baseline-variant.mjs');
+  const origin=DESK_BASELINE_ORIGINS[role];if(!origin||!/^[a-f0-9]{40}$/.test(baselineSha||''))throw Error('Desk variant role/baseline required');
+  const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true}).trim(),cache=new Map();
+  const blob=(g,file)=>{if(!/^[a-f0-9]{40}$/.test(g)||file.startsWith('/')||file.includes('\\')||file.split('/').some(p=>!p||p==='.'||p==='..'))throw Error('Unsafe variant Git input');const key=g+':'+file;if(!cache.has(key))cache.set(key,execFileSync('git',['show',key],{cwd:root,windowsHide:true,maxBuffer:16*1024*1024}));return cache.get(key);};
+  let total=0;const read=async(file,max=15*1024*1024)=>{const response=await fetchImpl(origin+'/'+file+'?desk-variant='+sourceCommit,{method:'GET',redirect:'error',signal:AbortSignal.timeout(20000)});if(response.status!==200)throw Error('Desk baseline HTTP '+response.status+': '+file);const reader=response.body.getReader(),chunks=[];let size=0;try{for(;;){const v=await reader.read();if(v.done)break;size+=v.value.length;total+=v.value.length;if(size>max||total>150*1024*1024)throw Error('Desk baseline byte bound');chunks.push(v.value);}}finally{reader.cancel().catch(()=>{});reader.releaseLock();}return Buffer.concat(chunks);};
+  const baselineMarker=await read('api/build-sha.json',200000),baselineManifest=await read('assets/shell-manifest.json',200000),sourceManifest=blob(sourceCommit,'assets/shell-manifest.json');
+  requireDeskBaselineHistory(JSON.parse(baselineMarker),sourceCommit,(from,to)=>{try{execFileSync('git',['merge-base','--is-ancestor',from,to],{cwd:root,windowsHide:true,timeout:15000,stdio:'pipe'});return true;}catch{return false;}});
+  if(JSON.parse(baselineMarker).sha!==baselineSha||!baselineManifest.equals(blob(baselineSha,'assets/shell-manifest.json')))throw Error('Desk observed/Git baseline mismatch');
+  const args={role,sourceCommit,paths,sourceManifest,baselineMarker,baselineManifest,readSource:f=>blob(sourceCommit,f),readBaseline:f=>blob(baselineSha,f)};
+  for(const file of referencedBaselineAssets(args)){const actual=await read(file);if(!actual.equals(blob(baselineSha,file)))throw Error('Desk observed asset/Git mismatch: '+file);}
+  const prepared=prepareDeskVariant(args);if(execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true}).trim()!==sourceCommit)throw Error('Desk source changed while preparing');
+  return writeDeskVariantArtifact({root,prepared,baselineMarker,baselineManifest});
+}
+export async function applyDeskVariantDist({root=ROOT,planFile,dist}) {
+  const {loadDeskVariant,digest}=await import('./lib/desk-baseline-variant.mjs');const plan=JSON.parse(fs.readFileSync(path.resolve(root,planFile))),cacheRoot=path.join(path.dirname(path.resolve(root,planFile)),'files');
+  const artifact=loadDeskVariant({root,planFile,candidateRoot:cacheRoot,role:'production'}),target=fs.realpathSync(path.resolve(dist)),tempRoot=fs.realpathSync(os.tmpdir());
+  if(path.dirname(target)!==tempRoot||!path.basename(target).startsWith('pages-dist'))throw Error('Prepared dist outside existing Pages temporary scope');
+  if(digest(fs.readFileSync(path.join(target,'assets/shell-manifest.json')))!==plan.baseline.shellManifestSha256)throw Error('Prepared dist baseline manifest mismatch');for(const a of plan.assets)if(digest(fs.readFileSync(path.join(target,a.path)))!==a.sha256)throw Error('Prepared dist baseline asset mismatch');
+  for(const row of plan.rows){const to=path.join(target,row.file);fs.mkdirSync(path.dirname(to),{recursive:true});if(fs.realpathSync(path.dirname(to))!==path.dirname(to)||fs.existsSync(to)&&(!fs.lstatSync(to).isFile()||fs.lstatSync(to).isSymbolicLink()||fs.lstatSync(to).nlink!==1))throw Error('Prepared dist target unsafe');fs.writeFileSync(to,artifact.readPrepared(row.file));}
+  return loadDeskVariant({root,planFile,candidateRoot:target,role:'production'}).revalidate();
+}
+
+async function main() {
   if (process.argv.includes('--self-test')) return selfTest();
+  const value=name=>{const at=process.argv.indexOf(name);return at<0?'':process.argv[at+1]||'';};
+  if(process.argv.includes('--apply-desk-variant')){await applyDeskVariantDist({planFile:value('--desk-variant-plan'),dist:value('--dist')});return;}
+  if(process.argv.includes('--stamp-desk-variant')){const {loadDeskVariant,deskVariantStamp}=await import('./lib/desk-baseline-variant.mjs');const ctx=loadDeskVariant({root:ROOT,planFile:value('--desk-variant-plan'),candidateRoot:value('--dist'),role:'production'});const file=path.join(path.resolve(value('--dist')),'api/build-sha.json'),marker=JSON.parse(fs.readFileSync(file));if(marker.sha!==ctx.plan.baseline.sha||marker.contentLaneHead!==ctx.plan.sourceCommit)throw Error('Dist marker variant association mismatch');marker.contentLaneVariant=deskVariantStamp(ctx.plan);fs.writeFileSync(file,JSON.stringify(marker,null,2)+'\n');ctx.revalidate();return;}
   // --paths-file=<file> (one path per line, or space-separated): large releases
   // exceed the Windows ~32K command-line limit as a --paths argument (S368).
   const fileArg = process.argv.find((a) => a.startsWith('--paths-file='));
@@ -367,12 +394,15 @@ function main() {
     );
     baselineHas = (p) => listed.has(p);
   }
-  const result = gate(raw.split(/[\s,]+/), baselineHas ? { baselineHas } : {});
+  const requested=raw.split(/[\s,]+/).filter(Boolean);let artifact=null,options=baselineHas?{baselineHas}:{};
+  if(value('--desk-variant')){if(value('--desk-variant')!=='production'||!baselineArg)throw Error('Explicit production Desk variant requires baseline');artifact=await prepareDeskVariantArtifact({role:'production',paths:requested,baselineSha:baselineArg.slice('--baseline='.length)});const {loadDeskVariant,resolvedLocalAssetRefs}=await import('./lib/desk-baseline-variant.mjs');const ctx=loadDeskVariant({root:ROOT,planFile:artifact.planFile,candidateRoot:artifact.preparedRoot,role:'production'});options={...options,read:p=>ctx.readPrepared(p).toString('utf8'),assetRefs:(html,p)=>resolvedLocalAssetRefs(html,p,ctx.plan.origin)};}
+  const result = gate(requested,options);
   const emit = process.argv.includes('--emit-github-output');
 
   if (emit && process.env.GITHUB_OUTPUT) {
     fs.appendFileSync(process.env.GITHUB_OUTPUT, `allowed=${result.allowed}\n`);
     fs.appendFileSync(process.env.GITHUB_OUTPUT, `paths=${result.paths.join(' ')}\n`);
+    if(artifact)fs.appendFileSync(process.env.GITHUB_OUTPUT,`desk_variant_plan=${artifact.relativePlanFile}\ndesk_variant_root=${artifact.relativePreparedRoot}\n`);
   }
 
   if (!result.allowed) {
@@ -388,4 +418,4 @@ function main() {
 }
 
 const isDirect = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
-if (isDirect) main();
+if (isDirect) main().catch(error=>{console.error(error.message);process.exitCode=1;});
