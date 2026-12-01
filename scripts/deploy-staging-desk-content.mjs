@@ -5,13 +5,16 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {prepareDeskVariantArtifact} from './check-content-hotfix-gate.mjs';
-import {loadDeskVariant,deskVariantAssociation,deskVariantStamp} from './lib/desk-baseline-variant.mjs';
 import { spawnSync } from './lib/safe-spawn.mjs';
 
 import { admitDeployment } from './lib/deploy-argv.mjs';
 let admitted;
 const admit = () => admitDeployment({"name":"deploy-staging-desk-content","boolFlags":["--self-test","--plan","--full","--deploy","--desk-variant"],"valueFlags":["--production-baseline"],"modes":["--self-test","--plan","--deploy"],"usage":"node scripts/deploy-staging-desk-content.mjs [--plan | --deploy] [--full] [--production-baseline <sha>] | --self-test"});
+const isDirect = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+// Admit direct CLI arguments before loading modules that read operational config.
+if (isDirect) admitted = admit();
+const {prepareDeskVariantArtifact} = await import('./check-content-hotfix-gate.mjs');
+const {loadDeskVariant,deskVariantAssociation,deskVariantStamp} = await import('./lib/desk-baseline-variant.mjs');
 const { deskContentPartition, selfTestDeskContentPaths } = await import('./lib/desk-content-paths.mjs');
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -124,7 +127,6 @@ async function deploy(value) {
 }
 
 async function main(){
-admitted=admit();
 try {
   if (process.argv.includes('--self-test')) {
     console.log(`deploy-staging-desk-content --self-test: ${selfTestDeskContentPaths()} path cases, ${selfTestDiffBase()} ancestry cases`);
@@ -140,4 +142,4 @@ try {
 }
 
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
+if(isDirect)await main();
