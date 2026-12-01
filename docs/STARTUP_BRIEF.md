@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-11-30 (last closed Session 417; active/next Session 418) -->
+<!-- generated-at: 2026-12-01 (last closed Session 417; active/next Session 418) -->
 <!-- semantic-freshness: hash=0980f796f200a999 next=418 silSession=417 silScore=835 handoff=- tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 417 · active/next Session 418 · generated 2026-11-30.
+> **Fast-boot brief** — last closed Session 417 · active/next Session 418 · generated 2026-12-01.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,7 +15,7 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 418 · 2026-11-30 · FOUNDER MODE                         ║
+║  Session 418 · 2026-12-01 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -43,7 +43,7 @@
 ║                                                                  ║
 ║    835/1000   ████████████████████░░░░   84%                     ║
 ║    SIL v3.0  ·  Avg3: 904.3  ·  Velocity 0→                      ║
-║    Last active: 8d  ·  Last closeout: 8d  ·  (active = newest…   ║
+║    Last active: 9d  ·  Last closeout: 9d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -63,22 +63,22 @@
 
 ╔══ WHERE WE LEFT OFF  ·  Session 417 ═══════════════════════════╗
 ║  Shipped:  see LATEST_HANDOFF.md                                 ║
-║  Tests:    Source UNVERIFIED: 560/562 steps; partial (changed…   ║
+║  Tests:    Source UNVERIFIED: 141/564 steps; partial (changed…   ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no ledger measurement yet this session — a byte estimate…    ║
+║     no session lock — agent identity unavailable, so there is…   ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⚠  Tests         Source UNVERIFIED: 560/562 steps; partial…     ║
+║  ⚠  Tests         Source UNVERIFIED: 141/564 steps; partial…     ║
 ║  ⛔  Velocity      0   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ⛔  Context age   36d                                            ║
-║  ⛔  IGNIS         44726 FORGE  ·  17d old                        ║
+║  ⛔  Context age   37d                                            ║
+║  ⛔  IGNIS         44726 FORGE  ·  18d old                        ║
 ║  ⛔  Truth         yellow — S417 partial record recovered;…       ║
 ║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
@@ -86,9 +86,9 @@
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  6d old (2026-11-17)                            ║
+║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
-║  ⛔  Doctor        13/17 (76%)  ·  2 failing                      ║
+║  ⛔  Doctor        12/17 (71%)  ·  3 failing                      ║
 ║  ⚠  Codex trust   local hooks/config not trusted                 ║
 ║  ⚠  Canon adopt.  5/56 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
@@ -96,8 +96,8 @@
 
 ╔══ FOUNDER UNLOCKS ═════════════════════════════════════════════╗
 ║  Single founder actions that reopen sprint surface:              ║
-║    99d · Authorize or decline immutable warm-origin migrati      ║
-║    99d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
+║   100d · Authorize or decline immutable warm-origin migrati      ║
+║   100d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ ORCHESTRATOR ════════════════════════════════════════════════╗
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║  100  [VERIFY]       Verify cumulative content deployments reta  ║
-║        Verify cumulative content deployments retain the approve  ║
-║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Complete affected account acceptance and f  ║
-║        Complete affected account acceptance and full release ev  ║
+║   87  [PRODUCT]      Reconcile inherited outcomes; public-safe   ║
+║        Reconcile inherited outcomes; public-safe closeout follo  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Full source check, push, staging and produ  ║
-║        Full source check, push, staging and production readback  ║
+║   86  [VERIFY]       Verify current CI/source for all 12 outcom  ║
+║        Verify current CI/source for all 12 outcomes. is a 417-s  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Remaining public-beta waves: docs/S417_REM  ║
-║        Remaining public-beta waves: docs/S417_REMAINING_PLAN.md  ║
+║   83  [VERIFY]       Verify candidate member/approved-investor   ║
+║        Verify candidate member/approved-investor journeys: refu  ║
+║                                                                  ║
+║   81  [PRODUCT]      Complete affected account acceptance and r  ║
+║        Complete affected account acceptance and release evidenc  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 417 · active/next Session 418 · 2026-11-30*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 417 · active/next Session 418 · 2026-12-01*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*
