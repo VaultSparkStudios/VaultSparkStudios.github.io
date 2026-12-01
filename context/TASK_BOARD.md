@@ -1,10 +1,6 @@
-## S418 latest as-of checkpoint — 2026-12-01T11:38:31.678Z
+## S418 verification checkpoint — 2026-12-01T21:18:50.797Z
 
-The original M4 operation failed its outer verifier and remains unaccepted. A separate current-state qualification passed: The isolated staging backend and Worker credential currency are verified in a later read-only qualification. All thirteen selected function boots, both role-token API checks and the closed gift route passed; source, data volumes and unrelated services were preserved. The new Worker version has the same code and twenty-three binding definitions; its only settings difference is the provider-generated trigger annotation. The earlier outer operation failure is retained. Frontend activation and full release acceptance remain pending. Observed raw HostConfig equality after start was true. This observed equality is distinct from the earlier pre-start default normalization and does not rewrite the failed operation.
-
-The earlier rendered review covered 350 originals (329 public and 21 private comparisons); the mobile owner passed 215 cases. Those proofs retain their historical candidate identities. Current source integration requires a new final source, normal build and fresh required captures. The last recovery proof and intervening M3 rollback-unknown failure remain separate historical records. No Worker code change is inferred from this credential operation.
-
-Native/provider, full exact-source/hosted verification, production and full closeout acceptance remain open. Existing production holds and account-creation restrictions remain in force. The previously verified Desk content publication is distinct from the full application release.
+Backend and Worker credential currency passed the later read-only qualification; the original operation failure stays historical. Candidate 8eb4808be673612a81cd90594b6519913ac28b86 passed its normal build, 350 rendered reviews and 215 mobile cases. Its full-suite attempt stopped at the startup-context limit; lossless completed-row compaction now passes that budget. Final source/hosted checks, frontend activation, native/provider and production acceptance remain pending. Earlier completed rows and the full checkpoint are retained in [the task archive](archive/TASK_BOARD_ARCHIVE.md).
 
 - [ ] Complete final-source build, fresh required rendered evidence, full565 and exact hosted acceptance.
 - [ ] Complete permitted native/provider and production outcomes; preserve existing holds and profile restrictions.
@@ -50,11 +46,6 @@ Staging passed; auth/remaining waves pending. Evidence: docs/S416_VERIFICATION_L
 
 ## S415 selected outcomes
 
-- [x] Startup, native binding and nine-axis audit/plan admitted.
-- [x] Local artifact admission/extraction:7 tests and independent review; live import/baseline review separate.
-- [x] Historical Games references:9 reviewed cells; Windows10/10, original tolerance, no retries/updates; Linux70/70 first attempt at36eb710. Final merged candidate separate.
-- [x] UTC news/shared-output ordering:16 tests pass; original step360 failure preserved.
-- [x] Oracle arrival/scene alignment and Linux70/70 at36eb710 (run43185231081).
 - [ ] Finish merged candidate full source verification and exact required E2E, Lighthouse and accessibility checks.
 - [ ] Affected deployed authentication, current isolated staging parity, authorized production promotion/readback and full closeout.
 
@@ -63,8 +54,6 @@ Waves1–3 locally verified;4 release acceptance in progress;5 full closeout pen
 <!-- S414-recovery-boundary -->
 ## S414 recovered acceptance boundary
 
-- [x] Reconstruct committed intent, inspect full dirty diff, validate changed data/config files and run fresh source/doctor checks.
-- [x] Completed in S415 at36eb710: candidate provenance and reviewed references verified by unchanged native70-case comparison. S414 itself remains a partial recovery.
 - [ ] Reproduce the initial fixture-navigation timeout; complete full source verification.
 - [ ] Integrate current main safely and complete exact candidate required checks.
 - [ ] Verify affected authenticated journeys and current staging parity before authorized production promotion/readback.
@@ -74,16 +63,8 @@ Wave 1 recovery checkpoint complete; prior release and full closeout remain part
 <!-- S413-active-waves -->
 ## S413 selected outcomes and acceptance
 
-- [x] Fresh startup, nine-axis audit and selected source admission.
-- [x] Oracle completion handling and active/closed startup identity repairs, locally verified.
-- [x] Desk image preparation before email and whole-issue art hold, locally verified; actual generation/send not run.
-- [x] Approved PNG artifact review; exactly three reference updates. Unchanged native comparison remains open.
-- [x] Isolated staging prerequisites prepared and locally checked; affected account/security acceptance remains open.
-- [x] Backend compatibility and isolated fixture prerequisites checked; no account-journey, public data-route or production acceptance claimed.
-- [x] Intermediate pre-publication-projection source verification: uninterrupted 552/552 from step 1, native exit 0; docs/S413_SOURCE_CHECKPOINT.json.
 - [ ] Verify the final publication candidate after public-documentation projections and final source freeze; intermediate worktree proof does not cover those changes.
 - [ ] Complete isolated access/security acceptance and affected member/investor journeys before data-route exposure.
-- [x] Apply the approved registration and own-member statistics guards. Isolated synthetic SQL smoke and independent production catalog readback passed.
 - [ ] Exact candidate native visual/required CI, current staging parity and rollback.
 - [ ] Authorized main/production promotion, served readback and full closeout.
 
@@ -105,10 +86,6 @@ The isolated account target/adapter is agent-owned coordination work, not a requ
 <!-- S411-recovery-records -->
 ## S411 recovered outcomes and pending release
 
-- [x] Session ID/time/head rotate or carry over consistently; focused regression passes.
-- [x] Delayed membership bar respects open mobile navigation; local regression recorded.
-- [x] Explicit discussion intent initializes the discussion; local regression recorded.
-- [x] Integrated local source549, scoped visual532 and mobile215 verification.
 - [ ] Exact current hosted checks and current staging verification.
 - [ ] Affected real new-member and approved-investor journeys.
 - [ ] Authorized main publication, production promotion/readback and final closeout.
@@ -122,9 +99,6 @@ Future unselected followups:
 <!-- S410-local-runtime-acceptance -->
 ## S410 selected outcomes and release ownership
 
-- [x] reaction-fixture-order L2 locally verified.
-- [x] browser-fixture-cleanup L2 locally verified.
-- [x] startup-source-evidence L2 locally verified.
 
 Wave1 fresh startup/audit complete. Wave2 three selected L2 repairs locally verified. Wave3 combined-source/current staging/hosted/account acceptance and Wave4 main/production/readback/final closeout follow the live RELEASE_S410 ledger; they are not claimed complete by this writeback. Keep S410 lock/binding on continuation. No new audit or session on automatic continuation.
 
@@ -135,8 +109,6 @@ Future unselected commitments:
 <!-- S410-implementation-verified -->
 ## S409 recovery disposition
 
-- [x] Bounded staging packaging timeout repaired; browser-heavy source batch serialized without dropping files. Dated homepage generators repaired with actual rendered review.
-- [x] Current local mobile215 and reviewed visual406 verified.
 - [ ] Source acceptance: full attempt failed129 (128/549 passed); diagnose duplicate reaction event and Windows cleanup in the fresh audit.
 - [ ] Current staging, exact hosted checks, real member/investor acceptance, main publication, production and readback remain pending.
 
@@ -166,11 +138,6 @@ Verified release: docs/RELEASE_S407.json. Future unselected:
 <!-- S406-explicit-closeout-2026-10-29 -->
 ## S406 explicit closeout
 
-- [x] Context, CDR, memory, dated audit and six-outcome brief reconciled; independent review passed.
-- [x] Prior six product outcomes released; historical acceptance: `docs/RELEASE_S406.json`.
-- [x] Fresh native548/548 and full staging plus exact generated-status reconciliations verified.
-- [x] Full production, complete served parity and publisher restoration verified.
-- [x] Closing records published to main; remote reachability verified in the closeout ledger.
 
 Current acceptance: `docs/CLOSEOUT_S406_2026-10-29.json`. No new product work or score increase. The duplicated completed header is preserved byte-for-byte in [VaultSparkStudios.github.io-TASK_BOARD.2026-10-29T18-53-46-816Z.full.md](archive/task-board/2026-10-29-S406-explicit-closeout-budget/VaultSparkStudios.github.io-TASK_BOARD.2026-10-29T18-53-46-816Z.full.md).
 
@@ -184,7 +151,6 @@ Future unselected SIL commitments:
 <!-- S405-closeout-writeback -->
 ## S405 selected outcome
 
-- [x] [S405] manifest-text-parity L2 implemented and independently reviewed. Deployment acceptance is separate in docs/RELEASE_S405.json.
 - [ ] [SIL][S405] Consider migration of scheduled text probes only after measuring coverage and compatibility for each caller; future, unselected.
 - [ ] [SIL][S405] Consider redirect-target body verification only if a real redirected destination failure is reproduced; future, unselected.
 
@@ -195,8 +161,6 @@ Wave 3 release verification and Wave 4 final publication are tracked in docs/REL
 <!-- S404-closeout-writeback -->
 ## S404 selected outcomes
 
-- [x] [S404] Mobile News kicker/status-ring clearance repaired with56actual geometry cells; current source-bound after pixels and full release tracked in docs/RELEASE_S404.json.
-- [x] [S404] Complete manifest-based native asset comparison implemented and independently reviewed. Full release acceptance: docs/RELEASE_S404.json.
 - [ ] [SIL][S404] Consider response-body streaming only if measured remote readback memory pressure justifies it; future, unselected.
 - [ ] [SIL][S404] Consider native positive-manifest text parity as a separately reviewed default migration; preserve legacy default in this session. Future, unselected.
 
@@ -221,12 +185,9 @@ Wave 2 · Both selected L2 outcomes — locally verified; Reference49/49, Chromi
 Wave 3 · Staging, full suite, push and production readback — authoritative state: docs/RELEASE_S400.json, waves[2].
 Wave 4 · Canonical closeout and final native audit — authoritative state: docs/RELEASE_S400.json, waves[3].
 
-- [x] [S400] Browser-faithful references: docs/AUDIT_2026-10-23-S400.json.
-- [x] [S400] Persona readability: docs/AUDIT_2026-10-23-S400-readability.json.
 
 Release and closeout are complete only when the corresponding ledger waves are complete and releaseAccepted is true; local verification alone does not establish deployment.
 
-- [x] [SIL][S400][S401] Pre-upload archive membership verification implemented in both staging publishers, with streaming gzip integrity and 10 actual-tar regressions. Original S400 omission retained; real deployment acceptance tracked in docs/RELEASE_S401.json.
 - [ ] [SIL][S400] Coordinate an evidence-backed distinction between formatting-only source writes and actual pixel changes in visual freshness; existing mandatory gate remains enforced. Future selection only.
 ## S399
 
@@ -237,18 +198,11 @@ Wave 4 · S399 closeout records, checks, publication and cleanup — done. Relea
 
 - [ ] [SIL][S399] Verify Studio Ops acceptance of the planning-artifact timing classification reproduction; delivered cargo does not prove an applied fix. Future only.
 
-- [x] Both fixes: docs/AUDIT_2026-10-23-S399.md.
-- [x] Full deployment and canonical closeout verified: docs/RELEASE_S399.json.
 ## S398 — SI, offline gate
 
-- [x] [S398] SI, bare-si gate, offline test; docs/RELEASE_S398.json.
-- [x] [SIL][S398] Spark buddy overlap repaired and browser-gated in S399.
 - [ ] [SIL][S398] Staging lineage tolerant of publisher data drift.
 ## S397 — offline reliability
 
-- [x] [S397 #1-2] Origin-confirmed recovery and public precache navigation; docs/AUDIT_2026-10-22-S397.md.
-- [x] [S397 RELEASE] Normal full production63641742e5, exact hosted3/3, staging11/11, whole served tree verified; docs/RELEASE_S397.json.
-- [x] [SIL][S397] Origin-down test, S398.
 
 - [ ] [SIL][S397] Reuse the canonical Pages broker in deploy-currency provider observations; the current Worker-token Pages probe returns403. Future selection only.
 ## S396 — dead internal references fixed and gated
@@ -901,7 +855,6 @@ Both selected local outcomes are accepted. Whole-project and release checks rema
 - [ ] [SIL][S403] Assess the separate shard-ledger byte-offset path before generalizing dated-ledger UTF-8 planning; future, unselected.
 - [ ] [SIL][S403] Verify Studio Ops adoption of the rotated-ledger pattern after Ark delivery; transport alone does not prove adoption. Future, unselected.
 
-- [x] [S405] receipt-only-browser-isolation L2: deterministic CLI negative tests2/2 and normal28-frame capture independently reviewed. Complete release acceptance remains in docs/RELEASE_S405.json.
 
 <!-- S406-og-freshness -->
 ### S406 coverage freshness release prerequisite
@@ -931,11 +884,8 @@ Native invocation 01a1b213-67c9-7af0-9148-611b5d9cbc66, created 1793988988, stil
 
 20 capture-provenance checks and8 Oracle payload checks passed with independent review. Source/release verification remains separate; details and preserved limitations: docs/S412_implementation-verification.json. No new score or production credit.
 
-- [x] S412 immutable-capture-provenance — local code verified.
-- [x] S412 oracle-catalog-context — local payload regression verified.
 - [ ] S412 three Linux reference reviews/comparison after the exact-artifact trust decision.
 - [ ] S412 isolated member/investor acceptance and authorized release promotion.
 
 Waves1–3 verified;4reference/account/release prerequisites unresolved;5full closeout pending.
 
-- [x] S415 second-order: unchanged shell builds preserve exact manifest bytes/mtime; real input and metadata corruption still regenerate (17 focused checks). Full source and release acceptance remain separate.

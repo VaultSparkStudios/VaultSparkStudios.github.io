@@ -1568,3 +1568,108 @@ Remaining release work: fresh mobile/desktop audit, current full-source proof, r
 The native invocation01a1b213-67c9-7af0-9148-611b5d9cbc66 created1793988988 still requires its full new startup/audit/implementation/closeout after S411 recovery. No new session has been bound, no lock cleared and no native completion claimed. SIL939 remains the prior score; this progress checkpoint awards no new score or release credit.
 
 <!-- S411-local-recovery-closeout -->
+
+## S418 lossless completed-row compaction — 2026-12-01T21:18:50.796Z
+
+Only completed rows from sessions through S415 moved; all 195 live open rows remain byte-identical. Source-board SHA-256: aeaa6e13def1d919f9066934e4cbfaa8d849ff380b23bef0270f633bf124aa54.
+
+### Prior checkpoint narrative
+
+The original M4 operation failed its outer verifier and remains unaccepted. A separate current-state qualification passed: The isolated staging backend and Worker credential currency are verified in a later read-only qualification. All thirteen selected function boots, both role-token API checks and the closed gift route passed; source, data volumes and unrelated services were preserved. The new Worker version has the same code and twenty-three binding definitions; its only settings difference is the provider-generated trigger annotation. The earlier outer operation failure is retained. Frontend activation and full release acceptance remain pending. Observed raw HostConfig equality after start was true. This observed equality is distinct from the earlier pre-start default normalization and does not rewrite the failed operation.
+
+The earlier rendered review covered 350 originals (329 public and 21 private comparisons); the mobile owner passed 215 cases. Those proofs retain their historical candidate identities. Current source integration requires a new final source, normal build and fresh required captures. The last recovery proof and intervening M3 rollback-unknown failure remain separate historical records. No Worker code change is inferred from this credential operation.
+
+Native/provider, full exact-source/hosted verification, production and full closeout acceptance remain open. Existing production holds and account-creation restrictions remain in force. The previously verified Desk content publication is distinct from the full application release.
+
+
+
+### Source: S415 selected outcomes
+
+- [x] Startup, native binding and nine-axis audit/plan admitted.
+- [x] Local artifact admission/extraction:7 tests and independent review; live import/baseline review separate.
+- [x] Historical Games references:9 reviewed cells; Windows10/10, original tolerance, no retries/updates; Linux70/70 first attempt at36eb710. Final merged candidate separate.
+- [x] UTC news/shared-output ordering:16 tests pass; original step360 failure preserved.
+- [x] Oracle arrival/scene alignment and Linux70/70 at36eb710 (run43185231081).
+
+### Source: S414 recovered acceptance boundary
+
+- [x] Reconstruct committed intent, inspect full dirty diff, validate changed data/config files and run fresh source/doctor checks.
+- [x] Completed in S415 at36eb710: candidate provenance and reviewed references verified by unchanged native70-case comparison. S414 itself remains a partial recovery.
+
+### Source: S413 selected outcomes and acceptance
+
+- [x] Fresh startup, nine-axis audit and selected source admission.
+- [x] Oracle completion handling and active/closed startup identity repairs, locally verified.
+- [x] Desk image preparation before email and whole-issue art hold, locally verified; actual generation/send not run.
+- [x] Approved PNG artifact review; exactly three reference updates. Unchanged native comparison remains open.
+- [x] Isolated staging prerequisites prepared and locally checked; affected account/security acceptance remains open.
+- [x] Backend compatibility and isolated fixture prerequisites checked; no account-journey, public data-route or production acceptance claimed.
+- [x] Intermediate pre-publication-projection source verification: uninterrupted 552/552 from step 1, native exit 0; docs/S413_SOURCE_CHECKPOINT.json.
+- [x] Apply the approved registration and own-member statistics guards. Isolated synthetic SQL smoke and independent production catalog readback passed.
+
+### Source: S411 recovered outcomes and pending release
+
+- [x] Session ID/time/head rotate or carry over consistently; focused regression passes.
+- [x] Delayed membership bar respects open mobile navigation; local regression recorded.
+- [x] Explicit discussion intent initializes the discussion; local regression recorded.
+- [x] Integrated local source549, scoped visual532 and mobile215 verification.
+
+### Source: S410 selected outcomes and release ownership
+
+- [x] reaction-fixture-order L2 locally verified.
+- [x] browser-fixture-cleanup L2 locally verified.
+- [x] startup-source-evidence L2 locally verified.
+
+### Source: S409 recovery disposition
+
+- [x] Bounded staging packaging timeout repaired; browser-heavy source batch serialized without dropping files. Dated homepage generators repaired with actual rendered review.
+- [x] Current local mobile215 and reviewed visual406 verified.
+
+### Source: S406 explicit closeout
+
+- [x] Context, CDR, memory, dated audit and six-outcome brief reconciled; independent review passed.
+- [x] Prior six product outcomes released; historical acceptance: `docs/RELEASE_S406.json`.
+- [x] Fresh native548/548 and full staging plus exact generated-status reconciliations verified.
+- [x] Full production, complete served parity and publisher restoration verified.
+- [x] Closing records published to main; remote reachability verified in the closeout ledger.
+
+### Source: S405 selected outcome
+
+- [x] [S405] manifest-text-parity L2 implemented and independently reviewed. Deployment acceptance is separate in docs/RELEASE_S405.json.
+
+### Source: S404 selected outcomes
+
+- [x] [S404] Mobile News kicker/status-ring clearance repaired with56actual geometry cells; current source-bound after pixels and full release tracked in docs/RELEASE_S404.json.
+- [x] [S404] Complete manifest-based native asset comparison implemented and independently reviewed. Full release acceptance: docs/RELEASE_S404.json.
+
+### Source: S400 — reference integrity and persona readability
+
+- [x] [S400] Browser-faithful references: docs/AUDIT_2026-10-23-S400.json.
+- [x] [S400] Persona readability: docs/AUDIT_2026-10-23-S400-readability.json.
+- [x] [SIL][S400][S401] Pre-upload archive membership verification implemented in both staging publishers, with streaming gzip integrity and 10 actual-tar regressions. Original S400 omission retained; real deployment acceptance tracked in docs/RELEASE_S401.json.
+
+### Source: S399
+
+- [x] Both fixes: docs/AUDIT_2026-10-23-S399.md.
+- [x] Full deployment and canonical closeout verified: docs/RELEASE_S399.json.
+
+### Source: S398 — SI, offline gate
+
+- [x] [S398] SI, bare-si gate, offline test; docs/RELEASE_S398.json.
+- [x] [SIL][S398] Spark buddy overlap repaired and browser-gated in S399.
+
+### Source: S397 — offline reliability
+
+- [x] [S397 #1-2] Origin-confirmed recovery and public precache navigation; docs/AUDIT_2026-10-22-S397.md.
+- [x] [S397 RELEASE] Normal full production63641742e5, exact hosted3/3, staging11/11, whole served tree verified; docs/RELEASE_S397.json.
+- [x] [SIL][S397] Origin-down test, S398.
+
+### Source: S392 checkpoint + remaining release
+
+- [x] [S405] receipt-only-browser-isolation L2: deterministic CLI negative tests2/2 and normal28-frame capture independently reviewed. Complete release acceptance remains in docs/RELEASE_S405.json.
+
+### Source: S412 — verified code, release pending
+
+- [x] S412 immutable-capture-provenance — local code verified.
+- [x] S412 oracle-catalog-context — local payload regression verified.
+- [x] S415 second-order: unchanged shell builds preserve exact manifest bytes/mtime; real input and metadata corruption still regenerate (17 focused checks). Full source and release acceptance remain separate.

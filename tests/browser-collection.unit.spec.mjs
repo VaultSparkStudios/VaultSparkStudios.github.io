@@ -56,7 +56,8 @@ test('actual project configuration excludes throwing JS and ESM unit fixtures in
     // must not erase measurements created by a previous browser execution.
     const mobileSource = fs.readFileSync(new URL('./mobile-audit.spec.js', import.meta.url), 'utf8')
       .replace("require('@playwright/test')", `require(${JSON.stringify(pw)})`)
-      .replace("require('../scripts/lib/mobile-runtime-contract.cjs')", `require(${JSON.stringify(require.resolve('../scripts/lib/mobile-runtime-contract.cjs'))})`);
+      .replace("require('../scripts/lib/mobile-runtime-contract.cjs')", `require(${JSON.stringify(require.resolve('../scripts/lib/mobile-runtime-contract.cjs'))})`)
+      .replace("require('../scripts/lib/mobile-audit-capture.cjs')", `require(${JSON.stringify(require.resolve('../scripts/lib/mobile-audit-capture.cjs'))})`);
     fs.writeFileSync(path.join(dir, 'tests/mobile-audit.spec.js'), mobileSource);
     const evidence = path.join(dir, 'docs/mobile-audit');
     fs.mkdirSync(evidence, { recursive: true });
