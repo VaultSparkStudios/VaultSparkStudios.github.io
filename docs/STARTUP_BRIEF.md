@@ -43,7 +43,7 @@
 ║                                                                  ║
 ║    835/1000   ████████████████████░░░░   84%                     ║
 ║    SIL v3.0  ·  Avg3: 904.3  ·  Velocity 0→                      ║
-║    Last active: 9d  ·  Last closeout: 9d  ·  (active = newest…   ║
+║    Last active: 1d  ·  Last closeout: 9d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -88,7 +88,7 @@
 ║  ✓  Templates     v3.3 aligned                                   ║
 ║  ✓  Revenue sig.  3d old (2026-11-28)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
-║  ⛔  Doctor        12/17 (71%)  ·  3 failing                      ║
+║  ⛔  Doctor        13/17 (76%)  ·  2 failing                      ║
 ║  ⚠  Codex trust   local hooks/config not trusted                 ║
 ║  ⚠  Canon adopt.  5/56 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
+║   96  [PRODUCT]      Complete backend staging verification and   ║
+║        Complete backend staging verification and final source-b  ║
+║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Reconcile inherited outcomes; public-safe   ║
-║        Reconcile inherited outcomes; public-safe closeout follo  ║
+║   93  [PRODUCT]      Pass the complete current source suite and  ║
+║        Pass the complete current source suite and required cand  ║
 ║                                                                  ║
-║   86  [VERIFY]       Verify current CI/source for all 12 outcom  ║
-║        Verify current CI/source for all 12 outcomes. is a 417-s  ║
+║   80  [VERIFY]       Verify affected authenticated journeys and  ║
+║        Verify affected authenticated journeys and external mark  ║
 ║                                                                  ║
-║   83  [VERIFY]       Verify candidate member/approved-investor   ║
-║        Verify candidate member/approved-investor journeys: refu  ║
-║                                                                  ║
-║   81  [PRODUCT]      Complete affected account acceptance and r  ║
-║        Complete affected account acceptance and release evidenc  ║
+║   77  [VERIFY]       Resolve production scope, verify authorize  ║
+║        Resolve production scope, verify authorized delivery, th  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
