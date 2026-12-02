@@ -906,3 +906,13 @@ Native invocation 01a1b213-67c9-7af0-9148-611b5d9cbc66, created 1793988988, stil
 
 Waves1–3 verified;4reference/account/release prerequisites unresolved;5full closeout pending.
 
+
+
+## S418 resumed release waves — 2026-12-02
+
+- [x] Wave1: fresh original host facts; exact predecessor metadata refresh; no host mutation.
+- [x] Wave2: bounded CSP traversal repair and tested closed-checkout production authorization; provider hold retained.
+- [ ] Wave3: new exact-source build, rendered evidence, full checks and CI.
+- [ ] Wave4: original guarded staging installation, applicable account evidence and permitted production promotion/readback.
+
+Final operational receipts retain their actual candidate identity. No future pass or full completion is claimed here. Kit and unattended Desk dependencies remain open.

@@ -50,6 +50,9 @@ const INLINE_SCRIPT_RE = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
 
 function walk(dir, files = []) {
   for (const entry of readdirSync(dir)) {
+    // Root cache contains non-served local proofs, not website HTML.
+    // Keep identically named directories below public routes in the audit.
+    if (dir === ROOT && entry === '.cache') continue;
     const full = join(dir, entry);
     const rel = relative(ROOT, full).replace(/\\/g, '/');
     const stat = statSync(full);
