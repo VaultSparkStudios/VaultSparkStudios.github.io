@@ -1,7 +1,8 @@
 {
   "date": "2026-12-02",
   "simulated": false,
-  "leadSlug": "openai-expands-chatgpt-dots-to-europe-as-new-capabilities",
+  "leadSlug": "aws-is-making-anthropic-claude-available-on-premises-for",
+  "quietStorySlug": "aws-is-making-anthropic-claude-available-on-premises-for",
   "stories": [
     {
       "slug": "openai-brings-its-dots-personal-agents-to-users-of",
@@ -368,6 +369,162 @@
         "fellBack": false,
         "attempt": 1,
         "at": "2026-12-02T19:45:55.075Z",
+        "route": "claude-max-cli"
+      }
+    },
+    {
+      "slug": "aws-is-making-anthropic-claude-available-on-premises-for",
+      "format": "explainer",
+      "kind": "quiet",
+      "edition": "latenight",
+      "headline": "AWS says Claude can now run in a customer's own data center",
+      "hook": "A first for on-premises Claude, explained without the confetti.",
+      "tldr": "At re:Invent, Amazon Web Services and Anthropic announced that enterprise customers will be able to run Claude in their own data centers for the first time. The offering will come through AWS's AI Factories service and Bedrock, its AI management service. Amazon says Nitro v7 is one reason Anthropic allowed it. The practical change is where the model can run. The facts here do not give price, timing or customer results, so those are what buyers should ask about next.",
+      "facts": [
+        {
+          "text": "Amazon says Nitro v7 is one reason Anthropic allowed Claude to be deployed on-premises for the first time.",
+          "sourceUrl": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+        },
+        {
+          "text": "Amazon Web Services and its close partner Anthropic announced Tuesday at the AWS re:Invent conference that enterprise customers will be able to run Claude in their own data centers for the first time.",
+          "sourceUrl": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+        },
+        {
+          "text": "The new on-premises offering will be available through AWS’s AI Factories service and its AI management service, Bedrock.",
+          "sourceUrl": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "dot",
+          "direction": 0,
+          "horizon": 0,
+          "verdict": "fair",
+          "confidence": 0.75,
+          "position": "The announcement says where Claude will be able to run. The sourced facts give no price, so the cost of that choice cannot yet be judged.",
+          "sources": [
+            "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "horizon": 1,
+          "verdict": "underhyped",
+          "confidence": 0.65,
+          "position": "Running Claude in a customer's own data center is a first, offered through AI Factories and Bedrock. That deserves more attention, though it is announced, not shown in use.",
+          "sources": [
+            "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "dot",
+          "text": "No price in the facts."
+        },
+        {
+          "personaId": "rex",
+          "text": "You are getting a new place to run Claude: your own data center. Announced, with delivery still to be shown."
+        }
+      ],
+      "memeLine": {
+        "text": "The model can move in. The invoice has not been described.",
+        "personaId": "dot"
+      },
+      "body": [
+        {
+          "voice": "dot",
+          "text": "Plainly, then. Amazon Web Services and Anthropic announced something on Tuesday at the AWS re:Invent conference. Enterprise customers will be able to run Claude in their own data centers. The announcement calls this a first. On-premises means the customer's own facility, as opposed to someone else's. The wording is future tense. Treat it that way. An announcement tells you what the companies intend to offer. It does not show you the offer working."
+        },
+        {
+          "voice": "rex",
+          "text": "Here is the route you are looking at. The offering will be available through two things AWS runs: its AI Factories service and Bedrock, its AI management service. If your organization has wanted Claude running inside its own walls, you now have an announced path to ask about. You should ask which of your workloads it covers, what you have to install, and who operates it day to day. You should also ask how the two named services fit together for a customer like you. The facts in front of us do not answer those."
+        },
+        {
+          "voice": "dot",
+          "text": "Why now. Amazon says Nitro v7 is one reason Anthropic allowed Claude to be deployed on-premises. That is Amazon's account. It is one reason, which is not the same as the only reason. The facts here do not explain what Nitro v7 does or list any other reasons. Do not fill the gap with assumptions about security or performance. If that matters to your decision, ask Amazon to explain the link, and ask Anthropic whether it describes it the same way."
+        },
+        {
+          "voice": "rex",
+          "text": "What this could open up is a different conversation inside companies that care where their systems run. You may see teams revisit projects they set aside over location. That is a possibility, not something anyone has demonstrated here. Running a model in your own building also does not tell you, by itself, what data leaves it, how updates arrive, or what support looks like. Get those answers in writing before you plan around them."
+        },
+        {
+          "voice": "dot",
+          "text": "Bottom line for readers. The announced change is location. Price: not in these facts. Availability date: not in these facts. Measured results: not in these facts. Someone will pay for running it. Find out who before signing."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-02--aws-is-making-anthropic-claude-available-on-premises-for.png",
+        "scene": "A company server room at night where a delivery cart rolls a crate labeled Claude through the door, while a clerk at a desk holds a long order form whose price, date and results boxes are all conspicuously blank. The composition shows delivery cart rolls into company server room.",
+        "alt": "A night-time server room with a crate labeled Claude being wheeled past racks, and a clerk holding an order form with empty boxes for price, date and results. The composition shows delivery cart rolls into company server room.",
+        "anchors": [
+          "run Claude in their own data centers",
+          "AI Factories service and its AI",
+          "Nitro v7 is one reason"
+        ],
+        "relationships": [
+          {
+            "id": "crate-enters-server-room",
+            "subject": [
+              "delivery cart"
+            ],
+            "action": [
+              "rolls into"
+            ],
+            "object": [
+              "company server room"
+            ],
+            "evidenceAnchorRefs": [
+              "run Claude in their own data centers"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "6c455d75f25e9285ea3364f6f93bfef3f5570437411e43ccaa5d3a06b82911f1",
+          "reviewed": true,
+          "reviewer": "auto-review:codex (D-S368.10)",
+          "semanticVerified": false,
+          "kind": "source-raster",
+          "entropy": 6.285,
+          "width": 1599,
+          "height": 900,
+          "bytes": 2139379,
+          "reviewedAt": "2026-12-02"
+        },
+        "generatedArt": true,
+        "satire": {
+          "target": "Enterprise technology procurement and its paperwork",
+          "setup": "A crate labeled Claude arrives at the company's own server room before the paperwork is filled in.",
+          "payoff": "The clerk's order form has blank boxes for price, date and results, yet the crate is already at the door.",
+          "institutional": true
+        },
+        "satireCartoon": {
+          "artSource": "data/news-desk/art/2026-12-02--aws-is-making-anthropic-claude-available-on-premises-for--satire.png",
+          "kind": "satire-cartoon",
+          "alt": "AI-generated satirical cartoon in DOT’s deadpan chart gag style. A deadpan cartoon is dominated by a giant, comically flat chart: a crate labeled Claude arrives at the company's own server room before the paperwork is filled in, and the clerk's order form has blank boxes for price, date and results, yet the crate is already at the door.",
+          "caption": "The model can move in. The invoice has not been described.",
+          "persona": "dot",
+          "register": "chart",
+          "caricature": false,
+          "reviewer": "auto-review:codex (D-S368.10)",
+          "reviewedAt": "2026-12-02",
+          "semanticVerified": false,
+          "sha256": "e59afa4f2124f0e4f3fad107152f3e5bdbe51264564d9217d4f479804402c7e4",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 1187088,
+          "entropy": 6.52,
+          "promptSha256": "45113d1d3238008396e6faaa16aa1be2de21742883e42ba1e6a3e512ff247c76"
+        }
+      },
+      "authoredBy": {
+        "model": "claude-sonnet-5-5",
+        "requested": "claude-sonnet-5-5",
+        "fellBack": false,
+        "attempt": 2,
+        "at": "2026-12-02T22:45:47.777Z",
         "route": "claude-max-cli"
       }
     }
