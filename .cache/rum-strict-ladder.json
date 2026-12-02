@@ -1,11 +1,71 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-11-20T05:34:51.448Z",
+  "generatedAt": "2026-12-02T00:04:30.119Z",
   "generatedBy": "scripts/check-rum-strict-ladder.mjs",
   "minSamples": 50,
-  "totalSamples": 0,
+  "totalSamples": 6,
   "sufficientRoutes": 0,
   "siteState": "accumulating",
-  "nextRoute": null,
-  "routes": []
+  "nextRoute": {
+    "route": "/games/gridiron-gm/",
+    "samples": 3,
+    "minSamples": 50,
+    "state": "accumulating",
+    "remaining": 47,
+    "p75": {
+      "lcp": 1796,
+      "cls": 0.0015,
+      "inp": 152,
+      "fcp": 1796,
+      "ttfb": 759
+    },
+    "overBudget": false
+  },
+  "routes": [
+    {
+      "route": "/games/",
+      "samples": 1,
+      "minSamples": 50,
+      "state": "accumulating",
+      "remaining": 49,
+      "p75": {
+        "lcp": 0,
+        "cls": 0,
+        "inp": 0,
+        "fcp": 147,
+        "ttfb": 85
+      },
+      "overBudget": false
+    },
+    {
+      "route": "/games/franchise-architect/",
+      "samples": 2,
+      "minSamples": 50,
+      "state": "accumulating",
+      "remaining": 48,
+      "p75": {
+        "lcp": 520,
+        "cls": 0.0015,
+        "inp": 80,
+        "fcp": 520,
+        "ttfb": 129
+      },
+      "overBudget": false
+    },
+    {
+      "route": "/games/gridiron-gm/",
+      "samples": 3,
+      "minSamples": 50,
+      "state": "accumulating",
+      "remaining": 47,
+      "p75": {
+        "lcp": 1796,
+        "cls": 0.0015,
+        "inp": 152,
+        "fcp": 1796,
+        "ttfb": 759
+      },
+      "overBudget": false
+    }
+  ]
 }

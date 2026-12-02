@@ -5,7 +5,7 @@ export const MEMBERSHIP_RASTER = Object.freeze({
   primary: 'membership-iphone-se-light.png',
   primarySha256: '052a25d5c653294d66a76bd1975cc80272828b1f2c7998211213abcd7351977c',
   alternate: 'membership-iphone-se-light-reviewed-raster.png',
-  alternateSha256: '775ea84d5f011093edb3a2ada44619d2483e2266500b163578b598ce8a21b34a',
+  alternateSha256: '917136633301b8d68cdaf16b6de3ab34961d7bc2983d8765b7a366123271b143',
 });
 
 export function knownMembershipRasterScope(identity, project, platform) {
@@ -13,9 +13,10 @@ export function knownMembershipRasterScope(identity, project, platform) {
     identity.surface === 'membership' && identity.viewport === 'iphone-se' && identity.theme === 'light';
 }
 
-// Two full native rasters were independently inspected: G16 first/retry and
-// G5ee8 first/retry. Copy, wrapping and boxes agree; some glyphs differ by 1px.
-// This records two observed states, not a font-cause claim or wider tolerance.
+// The primary and current alternate were independently inspected at native size.
+// The E4 first/retry alternate bytes agree; visible copy, wrapping and boxes agree
+// with the primary. This updates one exact reference, without a font-cause claim
+// or wider tolerance. The superseded alternate remains in Git history.
 export async function expectReviewedMembershipRaster({ identity, testInfo, match, platform = process.platform }) {
   const primaryOptions = { fullPage: false, maxDiffPixelRatio: 0.015, animations: 'disabled' };
   const snapshotName = identity.surface + '-' + identity.viewport + '-' + identity.theme + '.png';

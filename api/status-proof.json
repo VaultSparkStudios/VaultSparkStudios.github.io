@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-status-proof.mjs",
-  "generatedAt": "2026-12-01T23:04:47.568Z",
+  "generatedAt": "2026-12-02T00:05:11.728Z",
   "publicSafe": true,
   "note": "Unified, self-grading proof manifest. Each proof carries its own source generatedAt + staleness. One fetch verifies the studio's live posture.",
   "summary": {
@@ -12,25 +12,25 @@
     "trustScore": 78,
     "worstStale": {
       "key": "identity-migration-receipt",
-      "ageSeconds": 8458773,
+      "ageSeconds": 8462397,
       "generatedAt": "2026-08-26T01:25:14.581Z"
     },
     "seedRisk": [
       {
         "key": "promotion-receipt",
-        "ageHours": 693,
+        "ageHours": 694,
         "staleAfterH": 336,
         "pctOfWindow": 206
       },
       {
         "key": "identity-migration-receipt",
-        "ageHours": 2350,
+        "ageHours": 2351,
         "staleAfterH": 336,
-        "pctOfWindow": 699
+        "pctOfWindow": 700
       },
       {
         "key": "supabase-control-plane",
-        "ageHours": 201,
+        "ageHours": 202,
         "staleAfterH": 168,
         "pctOfWindow": 120
       }
@@ -41,7 +41,7 @@
       "present": true,
       "source": "/api/uptime.json",
       "generatedAt": "2026-12-01T23:04:42.983Z",
-      "freshnessSeconds": 5,
+      "freshnessSeconds": 3629,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -202,7 +202,7 @@
       "present": true,
       "source": "/api/worker-route-provenance.json",
       "generatedAt": "2026-11-18T08:35:23.346Z",
-      "freshnessSeconds": 1175364,
+      "freshnessSeconds": 1178988,
       "staleAfterH": 6,
       "stale": true,
       "data": {
@@ -337,7 +337,7 @@
       "present": true,
       "source": "/api/deploy-currency.json",
       "generatedAt": "2026-12-01T23:04:45.373Z",
-      "freshnessSeconds": 2,
+      "freshnessSeconds": 3626,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -548,8 +548,8 @@
     "field-win": {
       "present": true,
       "source": "/api/field-win.json",
-      "generatedAt": "2026-12-01T21:36:54.106Z",
-      "freshnessSeconds": 5273,
+      "generatedAt": "2026-12-02T00:04:08.052Z",
+      "freshnessSeconds": 64,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -609,19 +609,19 @@
             "postLcpP75": 1381
           }
         ],
-        "generatedAt": "2026-12-01T21:36:54.106Z"
+        "generatedAt": "2026-12-02T00:04:08.052Z"
       }
     },
     "ai-discovery-health": {
       "present": true,
       "source": "/api/ai-discovery-health.json",
-      "generatedAt": "2026-12-01T21:37:33.726Z",
-      "freshnessSeconds": 5234,
+      "generatedAt": "2026-12-02T00:04:41.784Z",
+      "freshnessSeconds": 30,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-01T21:37:33.726Z",
+        "generatedAt": "2026-12-02T00:04:41.784Z",
         "generatedBy": "scripts/build-ai-discovery-health.mjs",
         "publicSafe": true,
         "status": "healthy",
@@ -650,7 +650,7 @@
       "present": true,
       "source": "/api/ci-status.json",
       "generatedAt": "2026-12-01T22:42:30.618Z",
-      "freshnessSeconds": 1337,
+      "freshnessSeconds": 4961,
       "staleAfterH": 96,
       "stale": false,
       "data": {
@@ -958,7 +958,7 @@
       "present": true,
       "source": "/api/newsroom-run.json",
       "generatedAt": "2026-12-01T22:42:30.618Z",
-      "freshnessSeconds": 1337,
+      "freshnessSeconds": 4961,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1009,7 +1009,7 @@
       "present": true,
       "source": "/api/promotion-receipt.json",
       "generatedAt": "2026-11-03T02:31:55.485Z",
-      "freshnessSeconds": 2493172,
+      "freshnessSeconds": 2496796,
       "staleAfterH": 336,
       "stale": true,
       "data": {
@@ -1127,25 +1127,25 @@
     "site-health": {
       "present": true,
       "source": "/api/site-health.json",
-      "generatedAt": "2026-12-01T21:37:22.905Z",
-      "freshnessSeconds": 5245,
+      "generatedAt": "2026-12-02T00:04:30.004Z",
+      "freshnessSeconds": 42,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-01T21:37:22.905Z",
+        "generatedAt": "2026-12-02T00:04:30.004Z",
         "generatedBy": "scripts/build-site-health.mjs",
         "publicSafe": true,
         "source": "field-rum",
         "windowDays": 7,
-        "totalSamples": 9,
+        "totalSamples": 6,
         "routesObserved": 3,
         "minSamples": 50,
         "fieldReady": false,
         "measured": [],
         "engagement": {
           "observationEnd": "2026-09-10",
-          "ageDays": 82,
+          "ageDays": 83,
           "fresh": false,
           "eventCount": 97,
           "note": "Engagement evidence is stale; conversion decisions must abstain."
@@ -1156,7 +1156,7 @@
       "present": true,
       "source": "/api/staging-health.json",
       "generatedAt": "2026-12-01T23:04:45.318Z",
-      "freshnessSeconds": 2,
+      "freshnessSeconds": 3626,
       "staleAfterH": 168,
       "stale": false,
       "data": {
@@ -1357,7 +1357,7 @@
       "present": true,
       "source": "/api/identity-migration-receipt.json",
       "generatedAt": "2026-08-26T01:25:14.581Z",
-      "freshnessSeconds": 8458773,
+      "freshnessSeconds": 8462397,
       "staleAfterH": 336,
       "stale": true,
       "data": {
@@ -1529,7 +1529,7 @@
       "present": true,
       "source": "/api/supabase-control-plane.json",
       "generatedAt": "2026-11-23T13:47:07.437Z",
-      "freshnessSeconds": 724660,
+      "freshnessSeconds": 728284,
       "staleAfterH": 168,
       "stale": true,
       "data": {
@@ -1602,7 +1602,7 @@
       "present": true,
       "source": "/api/geo-vitals.json",
       "generatedAt": "2026-12-01T23:04:47.414Z",
-      "freshnessSeconds": 0,
+      "freshnessSeconds": 3624,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1756,7 +1756,7 @@
       "present": true,
       "source": "/api/funnel-summary.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7167888,
+      "freshnessSeconds": 7171512,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2153,7 +2153,7 @@
       "present": true,
       "source": "/api/attention-pressure.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7167888,
+      "freshnessSeconds": 7171512,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2184,7 +2184,7 @@
       "present": true,
       "source": "/api/canonical-destination-reachability.json",
       "generatedAt": "2026-12-01T13:13:04.563Z",
-      "freshnessSeconds": 35503,
+      "freshnessSeconds": 39127,
       "staleAfterH": 36,
       "stale": false,
       "data": {
@@ -2571,7 +2571,7 @@
       "present": true,
       "source": "/api/public-status.json",
       "generatedAt": "2026-12-01T00:00:00.000Z",
-      "freshnessSeconds": 83088,
+      "freshnessSeconds": 86712,
       "staleAfterH": 720,
       "stale": false,
       "data": {
@@ -2586,7 +2586,7 @@
           "forge": 17,
           "vaulted": 5,
           "activeThisWeek": 0,
-          "lastArkBroadcastAt": "2026-12-01T21:03:10.000Z",
+          "lastArkBroadcastAt": "2026-12-01T23:09:24.000Z",
           "ignisHeartbeatAt": "2026-11-03T02:44:01.700Z",
           "lastShippedOn": "2026-12-01"
         },
@@ -2633,14 +2633,14 @@
     "security-posture": {
       "present": true,
       "source": "/api/security-posture.json",
-      "generatedAt": "2026-12-01T00:00:00.000Z",
-      "freshnessSeconds": 83088,
+      "generatedAt": "2026-12-02T00:00:00.000Z",
+      "freshnessSeconds": 312,
       "staleAfterH": 720,
       "stale": false,
       "data": {
         "schemaVersion": "1.1",
         "generatedBy": "scripts/build-security-posture.mjs",
-        "generatedAt": "2026-12-01",
+        "generatedAt": "2026-12-02",
         "publicSafe": true,
         "posture": "active",
         "source": "Derived from live repo evidence at build time. Each control links the file or build gate that proves it; an unresolvable control downgrades to unverified rather than being asserted.",
