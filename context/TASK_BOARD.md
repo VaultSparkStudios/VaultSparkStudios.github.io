@@ -927,3 +927,17 @@ Final operational receipts retain their actual candidate identity. No future pas
 - [ ] Verify owner repair of unattended Desk authoring and finish Kit cleanup when private access exists.
 
 These entries report actual E8 results; they do not confer acceptance on a later candidate.
+
+
+## S418 current approval handoff — 2026-12-02
+
+- [x] Explicit archive format repair; strict real-inventory and negative checks.
+- [x] Fresh R36core105 manual review and mobile215, normal E9 push; original failures preserved.
+- [x] Diagnose failed173 in local/hosted qualification; correct canonical public data and verify clean rebuild stability.
+- [x] Prepare and independently review the bounded staging-only existing-account guard and harness;110 offline checks passed.
+- [ ] Resolve scoped auth-flow approval before applying that reviewed proposal.
+- [ ] Qualify the final approved source with fresh captures/full/CI, then verify guarded staging and permitted production readback.
+- [ ] Verify the existing-account journey in the actual admitted browser; no new account or website profile.
+- [ ] Complete Kit cleanup when private access exists and verify the Desk authoring owner repair.
+
+No live/native/provider/production acceptance or full arc closeout is inferred from offline code readiness.

@@ -11,7 +11,7 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 Sparkline (last8):939 ·939 ·939 ·939 ·939 ·939 ·835 ·740 (↓)
 Avgs — 3:838.0 |5:878.4 |10:908.7
 Last session:2026-12-02 |Session 418 |Total:740/1000 |Velocity:1 |Recorded [DEBT] delta:0 (stable)
-  └ E8 source/full/CI verified; installer refused archive metadata; unchanged website verified; native/provider/production remain open.
+  └ E9 qualification failed173 on derived-data drift; scoped data fix clean-build verified; auth guard approval/staging/production remain open.
 <!-- rolling-status-end -->
 
 > Older entries through S401 live verbatim in `context/archive/SIL_S1-S401.md` (exact committed pre-rotation snapshot). Recent complete entries follow.
@@ -2379,3 +2379,8 @@ Score740/1000, original categories and inherited velocity1 are unchanged. Two de
 ## S418 continuation evidence — 2026-12-02
 
 E8 passed normal build,full565 and all four hosted workflows. Installer format refusal was reproduced locally and preservation verified by fresh readback. Score740/1000 and velocity1 remain unchanged. Improvement: test the exact remote extractor against a real long-filename archive before hosted activation; preserve failed operations separately from later qualification. Follow-through remains on TASK_BOARD; no full arc completion.
+
+
+## S418 derived-data correction — 2026-12-02
+
+E9 failed173 locally and in compliance after a missing pre-capture derived-data commit caused timestamp drift. The original observed data was preserved, its canonical outputs committed, and the PI bytes remained stable through repeated generation and a clean build. Future captures require the final approved source. Guard readiness110/110 is offline code evidence only. Score740/1000 and velocity1 remain unchanged. Improvement commitments: commit owning public-data outputs before source freeze; verify clean-rebuild byte stability before taking new screenshots. Both remain acceptance requirements on TASK_BOARD.
