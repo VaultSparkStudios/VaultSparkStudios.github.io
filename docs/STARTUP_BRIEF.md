@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-01 (last closed Session 418; active/next Session 419) -->
+<!-- generated-at: 2026-12-02 (last closed Session 418; active/next Session 419) -->
 <!-- semantic-freshness: hash=d6568e65a5d7736d next=419 silSession=418 silScore=740 handoff=- tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 418 · active/next Session 419 · generated 2026-12-01.
+> **Fast-boot brief** — last closed Session 418 · active/next Session 419 · generated 2026-12-02.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,12 +15,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 419 · 2026-12-01 · FOUNDER MODE                         ║
+║  Session 419 · 2026-12-02 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S418) - WHAT SHIPPED ══════════════════════════╗
-║  S418 E4 full source and main publication verified; primary bro  ║
+║  S418 continuation: E8 source checks passed; qualifying archive  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -69,7 +69,7 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no ledger measurement yet this session — a byte estimate…    ║
+║     no session lock — agent identity unavailable, so there is…   ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -77,27 +77,27 @@
 ║  ⚠  Tests         Source UNVERIFIED: 433/565 steps; partial…     ║
 ║  ⚠  Velocity      1   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ⛔  Context age   37d                                            ║
-║  ✓  IGNIS         44372 FORGE  ·  0d old                         ║
-║  ⛔  Truth         yellow — E4 source/main verified; hosted…      ║
-║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
+║  ⛔  Context age   38d                                            ║
+║  ✓  IGNIS         44792 FORGE  ·  1d old                         ║
+║  ⛔  Truth         yellow — bounded repairs and fresh…            ║
+║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
-║  ✓  Entropy       0.178  (healthy)                               ║
+║  ✓  Entropy       0.175  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  3d old (2026-11-28)                            ║
+║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ✓  Codex trust   trusted project active                         ║
+║  ⚠  Codex trust   local hooks/config not trusted                 ║
 ║  ⚠  Canon adopt.  5/56 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ FOUNDER UNLOCKS ═════════════════════════════════════════════╗
 ║  Single founder actions that reopen sprint surface:              ║
-║   100d · Authorize or decline immutable warm-origin migrati      ║
-║   100d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
+║   101d · Authorize or decline immutable warm-origin migrati      ║
+║   101d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ ORCHESTRATOR ════════════════════════════════════════════════╗
@@ -127,14 +127,14 @@
 ║   90  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
 ║        Kit access, Desk cloud repair and D-S434 production scop  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Complete frozen writebacks before final ca  ║
-║        Complete frozen writebacks before final capture. is open  ║
+║   87  [PRODUCT]      S417 account/current staging/production ac  ║
+║        S417 account/current staging/production acceptance and e  ║
 ║                                                                  ║
-║   86  [VERIFY]       Primary E2E comparison, exact hosted accep  ║
-║        Primary E2E comparison, exact hosted acceptance and curr  ║
+║   84  [PRODUCT]      Exact hosted acceptance/current frontend a  ║
+║        Exact hosted acceptance/current frontend activation: E7   ║
 ║                                                                  ║
-║   84  [PRODUCT]      Distinguish scoped account observations fr  ║
-║        Distinguish scoped account observations from new-profile  ║
+║   84  [INTELLIGENCE]  Finish S415/S416 writeback and closeout,   ║
+║        Finish S415/S416 writeback and closeout, then native-com  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 418 · active/next Session 419 · 2026-12-01*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 418 · active/next Session 419 · 2026-12-02*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*
