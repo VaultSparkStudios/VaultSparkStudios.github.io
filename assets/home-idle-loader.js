@@ -19,7 +19,6 @@
     '/assets/micro-feedback.js',
     '/assets/showcase-spine.js',
     '/assets/recent-ships.js',
-    '/assets/ignis-tour.js',
     '/assets/vault-resonance.js',
     // build-shell-assets rewrites this child to its immutable fingerprint before
     // hashing the parent loader, so both files can ride the content lane together.

@@ -66,3 +66,52 @@ test('actual header predicates retain desktop, mobile, excluded-route and no-str
     assert.deepEqual(results, expected, pathname);
   }
 });
+
+
+// Returning cached clients must not resurrect a retired unsolicited guide.
+test('cached homepage loader cannot resurrect the retired automatic tour', async () => {
+  const {launchBrowser, openFixture, waitFor, ORIGIN} = await import('./fixtures/browser-harness.mjs');
+  const cachedLoader = '/assets/home-idle-loader.shell-0c14ce1f04.js';
+  const retiredChild = '/assets/ignis-tour.js';
+  const browser = await launchBrowser();
+  try {
+  const fixture = await openFixture(browser, {
+    clock: true,
+    pages: {'/': '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cached loader retirement</title><script defer src="'+cachedLoader+'"></script></head><body><main><section class="hero"><h1>Public homepage fixture</h1></section></main></body></html>'},
+    initScripts: [() => {
+      localStorage.removeItem('vs_tour_seen');
+      sessionStorage.removeItem('vs_tour_seen');
+      localStorage.removeItem('vs_prefs');
+      window.__retiredTourChildLoaded = false;
+      document.addEventListener('load', event => {
+        if (event.target instanceof HTMLScriptElement && new URL(event.target.src).pathname === '/assets/ignis-tour.js') window.__retiredTourChildLoaded = true;
+      }, true);
+    }],
+    handlers: [
+      // Isolate unrelated historical children. The cached loader and retired
+      // child themselves are served from the real repository by the harness.
+      {match: (url, request) => request.method() !== 'GET', handle: route => route.abort('blockedbyclient')},
+      {match: url => url.origin === ORIGIN && url.pathname.startsWith('/assets/') && ![cachedLoader, retiredChild].includes(url.pathname), handle: route => route.fulfill({status:200, contentType:'application/javascript', body:'/* unrelated cached-loader child isolated */'})},
+    ],
+  });
+  try {
+    await fixture.goto('/');
+    // A real pointer event wakes the historical loader. Browser-controlled time
+    // drives its timers while the application scripts themselves stay unchanged.
+    await fixture.page.mouse.click(5, 5);
+    await fixture.page.clock.runFor(15000);
+    await waitFor(() => fixture.page.evaluate(() => window.__retiredTourChildLoaded), {message:'actual cached-loader tour child load'});
+    assert(fixture.log.requests.some(request => new URL(request.url).pathname === cachedLoader), 'cached immutable loader was exercised');
+    assert(fixture.log.requests.some(request => new URL(request.url).pathname === retiredChild), 'retired child was actually fetched');
+    await fixture.page.clock.runFor(8001);
+    assert.equal(await fixture.page.locator('.vs-tour-offer,.vs-tour-card').count(), 0, 'retired tour must remain absent, including CSS-hidden offers');
+    assert.deepEqual(fixture.log.errors, []);
+    assert.deepEqual(fixture.log.requests.filter(request => new URL(request.url).origin !== ORIGIN), [], 'no external calls');
+    assert.deepEqual(fixture.log.requests.filter(request => request.method !== 'GET'), [], 'no automatic telemetry or other writes');
+  } finally {
+    await fixture.close();
+  }
+  } finally {
+    await browser.close();
+  }
+});

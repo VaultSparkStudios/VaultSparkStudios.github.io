@@ -20,7 +20,7 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S418) - WHAT SHIPPED ══════════════════════════╗
-║  S418: derived-data rebuild drift corrected; reviewed staging-o  ║
+║  S418 recovery: retire the leftover automatic guide under exist  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -32,7 +32,7 @@
 ║  Custom        → https://vaultsparkstudios.com/studio-pulse/ ✓   ║
 ║  Local dev     → npm run verify:local ⚠                          ║
 ║  Staging       → https://website.staging.vaultsparkstudios.c ✓   ║
-║  Unit tests    → npm run build:check ⛔                           ║
+║  Unit tests    → npm run build:check ⚠                           ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ PROJECT PROFILE ═════════════════════════════════════════════╗
@@ -63,7 +63,7 @@
 
 ╔══ WHERE WE LEFT OFF  ·  Session 418 ═══════════════════════════╗
 ║  Shipped:  see LATEST_HANDOFF.md                                 ║
-║  Tests:    Source RED: 54/565 steps; 1 failed; partial           ║
+║  Tests:    Source UNVERIFIED: 433/565 steps; partial (changed…   ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -74,7 +74,7 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⛔  Tests         Source RED: 54/565 steps; 1 failed; partial    ║
+║  ⚠  Tests         Source UNVERIFIED: 433/565 steps; partial…     ║
 ║  ⚠  Velocity      1   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   38d                                            ║
@@ -124,17 +124,17 @@
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
+║   87  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
 ║        Kit access, Desk cloud repair and D-S434 production scop  ║
 ║                                                                  ║
-║   87  [PRODUCT]      S417 account/current staging/production ac  ║
+║   86  [VERIFY]       Verify fresh rendered evidence for reopene  ║
+║        Verify fresh rendered evidence for reopened outcome9, th  ║
+║                                                                  ║
+║   84  [PRODUCT]      S417 account/current staging/production ac  ║
 ║        S417 account/current staging/production acceptance and e  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Exact hosted acceptance/current frontend a  ║
+║   81  [PRODUCT]      Exact hosted acceptance/current frontend a  ║
 ║        Exact hosted acceptance/current frontend activation: E7   ║
-║                                                                  ║
-║   84  [INTELLIGENCE]  Finish S415/S416 writeback and closeout,   ║
-║        Finish S415/S416 writeback and closeout, then native-com  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

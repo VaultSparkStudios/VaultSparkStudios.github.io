@@ -1,3 +1,10 @@
+## S418 recovery — current source acceptance pending — 2026-12-02
+
+- [x] Preserve all open tasks while repairing startup context and canonical source-byte drift.
+- [x] Identify the leftover automatic guide in actual images; retire its loader and retained cached URL under existing D-S369.1. Focused browser regression passes and rejects the old behavior.
+- [ ] Verify fresh rendered evidence for reopened outcome9, the complete source suite, current CI, staging and permitted production readback.
+- [ ] Complete remaining account/provider outcomes, including the authorized temporary isolated-staging fixtures; retain their separate scope and access gates.
+
 ## S418 E7 final partial disposition — 2026-12-02T04:46:29+00:00
 
 Authoritative selected L2 audit dispositions: shipped 1/5/6/8/9/10/11; blocked 2/3/4/7/12 on their recorded actual dependencies. Original IDs, L2 recipes and acceptance contracts are unchanged. Scoped fulfillment does not complete the full arc. E7 full565/required source CI and105 current manual originals passed;315 E6 views stay historical and separately associated. Hosted activation refused on shared-host peer drift; native/provider/production remain unaccepted. See [audit](../docs/AUDIT_2026-11-22.json) and [brief](../docs/CLOSEOUT_BRIEF_S418_2026-12-01.md).
