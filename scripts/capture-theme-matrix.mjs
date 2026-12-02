@@ -71,6 +71,8 @@ const FOCUS_DISPATCH = argv.includes('--dispatch');
 const FOCUS_CHANGELOG_REACTIONS = argv.includes('--changelog-reactions');
 const FULL_PAGE = argv.includes('--full-page');
 const SCROLL_TILES = argv.includes('--scroll-tiles');
+// Working UI reviews can stay entirely on the preview origin, including telemetry.
+const LOCAL_ONLY = argv.includes('--local-only');
 if (SCROLL_TILES && (FULL_PAGE || OPEN_NAV || FOCUS_CHANGED || FOCUS_SELECTOR || FOCUS_FOOTER || FOCUS_DISPATCH || FOCUS_CHANGELOG_REACTIONS)) {
   throw new Error('--scroll-tiles cannot be combined with full-page, focused or open-navigation states');
 }
@@ -422,6 +424,8 @@ function captureSourceFiles(routes) {
     'vault-member/portal.css',
     'scripts/build-deploy-currency.mjs', 'scripts/check-status-feed-field-contract.mjs',
     'scripts/capture-theme-matrix.mjs', 'scripts/lib/visual-capture-provenance.mjs', 'scripts/check-visual-review-receipt.mjs',
+    ...(routes.includes('/projects/') ? ['assets/projects-card-identities.css', 'scripts/lib/project-card-identities.mjs', 'scripts/build-projects-catalog.mjs'] : []),
+    ...(routes.includes('/games/') ? ['assets/games-card-identities.css', 'scripts/derive-registry-surfaces.mjs'] : []),
     ...routes.map((route) => route === '/' ? 'index.html' : `${route.slice(1)}index.html`),
   ].filter((file) => fs.existsSync(path.join(ROOT, file)));
 }
@@ -433,13 +437,20 @@ async function main() {
   const runDir = createVisualCaptureDirectory(ROOT, OUT_DIR, provenance);
   const server = await serve();
   const browser = await chromium.launch(BROWSER_CHANNEL ? { channel: BROWSER_CHANNEL } : {});
-  const browserRuntime = { channel: BROWSER_CHANNEL || 'playwright-chromium', version: browser.version() };
+  const browserRuntime = { channel: BROWSER_CHANNEL || 'playwright-chromium', version: browser.version(), networkPolicy: LOCAL_ONLY ? 'local-get-only' : 'default' };
+  const blockedRequests = { external: 0, nonGet: 0 };
   const manifest = [];
   const capturePlan = SCROLL_TILES ? { mode: 'scroll-tiles-v1', routes: ROUTES, themes: THEMES, viewports: VIEWPORTS.map(viewport => viewport.name), cases: [] } : null;
   const failures = [];
   for (const viewport of VIEWPORTS) {
     for (const theme of THEMES) {
-      const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
+      const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1, ...(LOCAL_ONLY ? { serviceWorkers: 'block' } : {}) });
+      if (LOCAL_ONLY) await context.route('**/*', route => {
+        const request = route.request();
+        if (request.method() !== 'GET') { blockedRequests.nonGet++; return route.abort('blockedbyclient'); }
+        if (new URL(request.url()).origin !== `http://127.0.0.1:${PORT}`) { blockedRequests.external++; return route.abort('blockedbyclient'); }
+        return route.continue();
+      });
       // Theme is applied by the head boot script from localStorage before paint.
       await context.addInitScript((t) => {
         try {
@@ -704,7 +715,7 @@ async function main() {
   }
   if (SCROLL_TILES) validateScrollTileCoverage(capturePlan, manifest);
   const sealed = sealVisualCapture(ROOT, runDir, provenance, manifest, captureSourceFiles(ROUTES), capturePlan ? { capturePlan } : undefined);
-  fs.writeFileSync(path.join(runDir, 'browser-runtime.json'), JSON.stringify(browserRuntime, null, 2) + '\n', { flag: 'wx' });
+  fs.writeFileSync(path.join(runDir, 'browser-runtime.json'), JSON.stringify({ ...browserRuntime, blockedRequests }, null, 2) + '\n', { flag: 'wx' });
   if (argv.includes('--receipt')) writeCanonReceipt(sealed, runDir);
 }
 

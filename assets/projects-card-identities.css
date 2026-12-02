@@ -1,0 +1,93 @@
+/* The catalog owns live names and status; each identity chamber supplies its own artwork. */
+#projects-grid .project-card {
+  --identity-accent: #ffc657;
+  background: var(--bg-soft, #10141e);
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--text) 13%, transparent);
+  isolation: isolate;
+}
+#projects-grid .project-card[data-project="veilos"] { --identity-accent: #60e4f2; }
+#projects-grid .project-card[data-project="vorn"] { --identity-accent: #ba9cff; }
+#projects-grid .project-card[data-project="promogrind"] { --identity-accent: #ffac64; }
+#projects-grid .project-card[data-project="velaxis"] { --identity-accent: #c3f88d; }
+#projects-grid .project-card[data-project="obelisk"] { --identity-accent: #b5d9db; }
+#projects-grid .project-card[data-project="hashmark"] { --identity-accent: #e6ef88; }
+#projects-grid .project-card[data-project="shadow"] { --identity-accent: #eea9e2; }
+#projects-grid .project-card[data-project="sparkraid"] { --identity-accent: #ff8a6c; }
+#projects-grid .project-card[data-project="seamline"] { --identity-accent: #f7d5a4; }
+#projects-grid .project-card[data-project="concurrent"] { --identity-accent: #91caff; }
+#projects-grid .project-card[data-project="ouren"] { --identity-accent: #9be8ce; }
+#projects-grid .project-card[data-project="syntha"] { --identity-accent: #c7aaff; }
+#projects-grid .project-identity {
+  position: relative;
+  min-height: 222px;
+  padding: 82px 25px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 9px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 88% 15%, color-mix(in srgb, var(--identity-accent) 21%, transparent), transparent 65%), #0b101b;
+  border-bottom: 1px solid color-mix(in srgb, var(--identity-accent) 29%, transparent);
+  color: #f6f8ff;
+}
+#projects-grid .project-identity::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #080d17 1%, rgb(8 13 23 / .87) 29%, transparent 85%);
+  pointer-events: none;
+}
+#projects-grid .project-identity__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--identity-accent);
+  opacity: .92;
+  pointer-events: none;
+}
+#projects-grid .project-identity__category,
+#projects-grid .project-identity__name { position: relative; z-index: 1; }
+#projects-grid .project-identity__category {
+  margin: 0;
+  max-width: 30ch;
+  color: #c8d2e5;
+  font: 650 .66rem/1.5 Inter, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+#projects-grid .project-identity__name {
+  margin: 0;
+  color: #f6f8ff;
+  font: 800 clamp(1.9rem, 3vw, 2.65rem)/1.06 Inter, system-ui, sans-serif;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-shadow: 0 2px 20px #050910;
+}
+#projects-grid .project-identity--veilos .project-identity__name { letter-spacing: .085em; font-weight: 650; }
+#projects-grid .project-identity--obelisk .project-identity__name { font-family: Georgia, serif; font-weight: 500; letter-spacing: .015em; }
+#projects-grid .project-identity--hashmark .project-identity__name { font-style: italic; font-weight: 900; }
+#projects-grid .project-identity--shadow .project-identity__name { letter-spacing: -.07em; font-weight: 900; }
+#projects-grid .project-identity--seamline .project-identity__name { font-family: Georgia, serif; font-weight: 500; }
+#projects-grid .project-identity--concurrent .project-identity__name { font-family: ui-monospace, Consolas, monospace; font-size: clamp(1.65rem, 2.7vw, 2.25rem); letter-spacing: -.07em; }
+#projects-grid .project-identity--ouren .project-identity__name { font-weight: 550; letter-spacing: -.035em; }
+#projects-grid .project-identity--syntha .project-identity__name { font-family: Georgia, serif; font-style: italic; font-weight: 500; }
+#projects-grid .card-content { padding: 22px 25px 25px; gap: 16px; }
+#projects-grid .card-content::before { display: none; }
+#projects-grid .card-content > .status { margin-bottom: 0; }
+#projects-grid .project-card-actions { padding-top: 5px; }
+#projects-grid .project-card:hover,
+#projects-grid .project-card:focus-within { border-color: color-mix(in srgb, var(--identity-accent) 65%, transparent); }
+#projects-grid .project-card-actions a:focus-visible { outline: 3px solid var(--identity-accent); outline-offset: 4px; }
+@media (max-width: 640px) {
+  #projects-grid .project-identity { min-height: 210px; padding: 76px 22px 24px; }
+  #projects-grid .project-identity__name { font-size: clamp(1.9rem, 8.3vw, 2.5rem); }
+  #projects-grid .project-identity--concurrent .project-identity__name { font-size: clamp(1.6rem, 7vw, 2.15rem); }
+  #projects-grid .card-content { padding: 20px 22px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #projects-grid .project-card { transition: none; }
+  #projects-grid .project-card:hover { transform: none; }
+}

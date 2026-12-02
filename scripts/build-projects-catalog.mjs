@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderProjectIdentity } from './lib/project-card-identities.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE = path.join(ROOT, 'projects', 'index.html');
@@ -76,9 +77,8 @@ export function renderCatalog(catalog, { extraPages = [], exists = defaultExists
       ? '<a class="button-secondary button-sm" href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noreferrer"' : '') + '>' + (external ? 'Visit ' + esc(project.name) + ' &rarr;' : 'About ' + esc(project.name)) + '</a>'
       : '<span class="status status-forge">Profile in the forge</span>';
     return '<article class="project-card" data-status="' + esc(status) + '" data-project="' + esc(project.id) + '" aria-label="' + esc(project.name) + ' — ' + esc(STATUS_ARIA[status] || project.status) + '">'
+      + renderProjectIdentity(project)
       + '<div class="card-content"><span class="status status-' + esc(status) + '">' + esc(STATUS_BADGE[status] || project.status) + '</span>'
-      + '<h3>' + esc(project.name) + '</h3>'
-      + (project.category ? '<p class="project-eyebrow">' + esc(project.category) + '</p>' : '')
       + '<p>' + esc(project.note || 'A VaultSpark Studios initiative.') + '</p>'
       + '<div class="project-card-actions">' + action + '</div></div></article>';
   }).join('\n');

@@ -1,3 +1,7 @@
+## Landing-page card identities — 2026-12-02
+
+The founder added a review and upgrade of all twelve `/projects/` and ten `/games/` title cards to the authorized release work. Live catalog names now sit in individual illustrated identity panels; generators preserve the changes through builds. Solara: Sunfall uses its full name, Project ??? retains its sealed alias, and Voidfall follows its declared red palette. Working desktop/mobile review found readable names and distinct artwork in every theme. Final candidate build, rendered receipt, staging and production readback remain pending. Existing unfinished account/provider outcomes remain separate; this checkpoint does not complete the new native arc.
+
 ## S418 recovery continuation — 2026-12-02
 
 The full suite stopped at27 on startup context; the lossless completed-history archive fixed that check. A partial continuation found stale brief freshness at82, repaired through the canonical renderer, then stale visual/mobile ordering at173. These remain partial checks, not a complete green suite. Source checkpoint b5d74960 passed its normal build. R40 produced105 originals; actual desktop review rejected the leftover automatic tour. Existing D-S369.1 calls for one user-opened Spark surface, so the source now retires that loader and retains an inert legacy URL. A cached-loader browser regression passes and its original-behavior control fails as expected. Outcome9 is reopened pending fresh rendered evidence. No new push or deployment is claimed.

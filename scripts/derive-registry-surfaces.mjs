@@ -399,6 +399,24 @@ function gameCta(g, copy, availability) {
   return '<a class="button" href="/membership/">Membership availability</a>';
 }
 
+// Decorative identity scenes; canonical names and statuses remain live HTML.
+const GAME_IDENTITY_ART = {
+  'call-of-doodie': `<path fill="currentColor" fill-opacity=".22" stroke="none" d="m330 30 35 60 65-38-15 70 85 8-63 47 51 55-78-12-10 65-47-53-51 39 8-69-69-15 62-34-30-57 65 21z"/><circle cx="370" cy="133" r="66"/><circle cx="370" cy="133" r="38"/><path d="M370 47v42m0 88v42m-86-86h42m88 0h42M95 67l73 28-26 21 68 27M487 49l-27 33m56 30-44 8"/>`,
+  'franchise-architect': `<path d="m155 245 73-190h220l74 190M187 211h301M202 173h271M217 135h242M231 97h214M272 55l-25 190m87-190v190m62-190 25 190"/><path stroke-width="5" d="M270 197v-40h74v-47h57m-16-14 16 14-16 14M423 210v-45l-38-30m-1 20 1-20 20 1"/><circle cx="270" cy="208" r="9"/><circle cx="423" cy="221" r="9"/>`,
+  vaultfront: `<path fill="currentColor" fill-opacity=".1" d="m100 230 80-115 66 30 62-100 75 84 69-42 95 143z"/><path d="m100 230 80-115 66 30 62-100 75 84 69-42 95 143M125 214h120l49-66h84l43 66h101"/><path stroke-width="7" d="M276 74v40m128-40v40M276 185v38m128-38v38"/><path d="m304 118 36-21 36 21v39l-36 21-36-21zM340 97v81m-36-60 36 21 36-21"/><path fill="currentColor" d="M169 194h18v13h-18zm37 0h18v13h-18zm242 0h18v13h-18zm37 0h18v13h-18z"/>`,
+  solara: `<circle cx="376" cy="118" r="75" stroke-width="2"/><circle cx="376" cy="118" r="56" fill="currentColor" fill-opacity=".7" stroke="none"/><circle cx="401" cy="98" r="54" fill="#100e25" stroke="none"/><ellipse cx="376" cy="122" rx="157" ry="31" transform="rotate(-19 376 122)"/><path d="m115 242 61-66 37 29 60-56 66 93m-106 0 62-37 41 17 45-32 68 52M276 91v-14m-7 7h14M484 168v-14m-7 7h14"/>`,
+  mindframe: `<rect x="242" y="50" width="160" height="160" rx="17"/><rect x="275" y="76" width="160" height="160" rx="17"/><path fill="currentColor" fill-opacity=".15" d="m355 85 65 65-65 65-65-65z"/><path d="m355 109 41 41-41 41-41-41zM242 101h-69v52h-52m314-30h61v54h43M355 109v82m-41-41h82"/><circle cx="121" cy="153" r="8"/><circle cx="539" cy="177" r="8"/><circle cx="173" cy="101" r="5"/>`,
+  'the-exodus': `<path d="M131 143h339l64 24-64 24H131l-36-24zM161 132V84h62v48m24 0V68h62v64m24 0V84h62v48m-234 71v46h62v-46m24 0v62h62v-62m24 0v46h62v-46M101 167H57m75-13H80m52 26H80"/><path stroke-width="5" d="M440 155h35l32 12-32 12h-35"/><circle cx="473" cy="54" r="19"/><path d="M450 34C399 9 279 12 206 36"/>`,
+  voidfall: `<path fill="currentColor" fill-opacity=".19" d="m342 30 109 47-36 40 48 35-56 24 29 63-96-35-49 37 11-68-57-34 60-35z"/><path d="m342 30 109 47-36 40 48 35-56 24 29 63-96-35-49 37 11-68-57-34 60-35zM347 65l-14 56 39 24-25 43m-91-75-67-36m258 131 67 29"/><ellipse cx="355" cy="143" rx="177" ry="52" transform="rotate(-29 355 143)"/><path d="M177 170h6m297-121h7M216 41h5m294 104h5"/>`,
+  'vaultspark-forge': `<path fill="currentColor" fill-opacity=".18" d="M260 135h181l-27 34-58 12v32h33v17H269v-17h33v-32l-44-13-21-33z"/><path d="M260 135h181l-27 34-58 12v32h33v17H269v-17h33v-32l-44-13-21-33zM414 66l42-24 42 24v48l-42 24-42-24zM414 66l42 24 42-24m-42 24v48M165 136l33-19 33 19v38l-33 19-33-19zM165 136l33 19 33-19m-33 19v38M311 89l-8-28m38 28 8-41m24 50 22-23"/>`,
+  'gridiron-gm': `<rect x="191" y="49" width="287" height="182" rx="3"/><path d="M218 49v182m233-182v182M245 72v135m30-135v135m30-135v135m30-135v135m30-135v135m30-135v135m30-135v135M218 93h233M218 185h233" stroke-opacity=".4"/><path stroke-width="4" d="M269 165h67v-48h63m-14-14 14 14-14 14"/><path d="M111 84c34-11 51 6 40 40-34 11-51-6-40-40zm5 6 29 29m-22-25-5 5m14 2-5 5m14 2-5 5"/>`,
+  'project-unknown': `<path fill="currentColor" fill-opacity=".12" d="m340 42 107 61v122l-107 61-107-61V103z"/><path d="m340 42 107 61v122l-107 61-107-61V103zm0 31 80 46v91l-80 46-80-46v-91zM340 73v65m0 49v69m-80-137 58 33m44 24 58 34m-160 0 58-34m44-24 58-33"/><circle cx="340" cy="163" r="26"/><path d="M331 163h18m-9-9v18M144 102l46-26m-46 63 46-26m-46 63 46-26m300-24 46-26m-46 63 46-26m-46 63 46-26"/>`,
+};
+
+function renderGameIdentity(id) {
+  return `<svg class="game-identity-art" viewBox="0 0 600 320" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GAME_IDENTITY_ART[id] || ''}</svg>`;
+}
+
 function renderGameCard(g, availability) {
   const copy = GAME_COPY[g.id] || { genre: 'other', hero: 'vault-sealed card-hero--titled', desc: g.note || '', meta: [] };
   const key = statusKey(g);
@@ -406,9 +424,10 @@ function renderGameCard(g, availability) {
   const meta = copy.meta.map((m) => `<span>${esc(m)}</span>`).join('');
   return `
           <article class="game-card" data-status="${g.status}" data-game="${esc(g.id)}" data-genre="${esc(copy.genre)}" aria-label="${esc(g.name)} — ${CARD_ARIA[key]}">
-            <div class="card-hero ${copy.hero}">${CARD_BADGE[key] ? `
+            <div class="card-hero game-identity ${copy.hero}">
+              ${renderGameIdentity(g.id)}${CARD_BADGE[key] ? `
               <span class="status status-${g.status} card-badge">${CARD_BADGE[key]}</span>` : ''}
-              <h3>${esc(display)}</h3>
+              <h3>${esc(g.id === 'project-unknown' ? 'Project ???' : g.name)}</h3>
             </div>
             <div class="card-content">
               <p>${esc(copy.desc)}</p>
@@ -428,7 +447,8 @@ function renderFeaturedGame(g, availability) {
   return `
         <div class="game-card-featured" role="article" data-status="${g.status}" data-game="${esc(g.id)}" data-genre="${esc(copy.genre)}" aria-label="${esc(g.name)} — ${CARD_ARIA[key]}">
           <div class="game-card-featured-inner">
-            <div class="game-card-hero ${copy.hero}">
+            <div class="game-card-hero game-identity ${copy.hero}">
+              ${renderGameIdentity(g.id)}
               <span class="status status-${g.status}">${CARD_BADGE[key]}</span>
               <h2>${esc(g.name)}</h2>
             </div>

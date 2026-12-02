@@ -1,3 +1,10 @@
+## Landing-page card identities — 2026-12-02
+
+- [x] Review all 12 project and 10 game/world names against the current catalog and detail pages.
+- [x] Add individual artwork and visible live title lockups in the owning generators; retain catalog status and destination links.
+- [ ] Finish the source build and final rendered verification, including Voidfall's declared red identity.
+- [ ] Deploy to staging and production and verify the served cards.
+
 ## S418 recovery — current source acceptance pending — 2026-12-02
 
 - [x] Preserve all open tasks while repairing startup context and canonical source-byte drift.

@@ -1,3 +1,7 @@
+## Landing-page card identities — 2026-12-02
+
+The `/projects/` catalog now has twelve distinct illustrated identities with live product names. The ten `/games/` game and world cards have individual scenes and title treatments, including the full Solara: Sunfall name and the intentionally sealed Project ??? alias. The generators own these changes, and existing status, descriptions and destination links are preserved. Working desktop/mobile image review covered every card in all seven themes; one complete camera run failed its animation-stability check and remains diagnostic evidence. Final source/build verification and served staging/production acceptance are pending.
+
 ## S418 recovery source checkpoint — 2026-12-02
 
 The leftover automatic homepage tour is retired in source under existing D-S369.1; Spark remains user-opened. The retained cached script URL is inert. A real-browser cached-loader regression passes and rejects the original automatic offer. This source correction is not deployed. Reopened visual outcome9, full source/CI, staging, affected account/provider acceptance and production readback remain pending. Temporary isolated-staging website fixtures are authorized; shared identities and production permissions remain preserved.
