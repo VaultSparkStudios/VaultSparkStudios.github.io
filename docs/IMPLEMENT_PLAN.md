@@ -1,7 +1,7 @@
 <!-- source: docs/AUDIT_2026-11-22.json · Session 418 · public technical projection -->
 # S418 technical implementation and acceptance plan
 
-The twelve outcomes retain their original IDs and selected L2 depth. Source/local verification and hosted release acceptance are separate; every item remains pending until its complete acceptance exists. Detailed operator coordination is retained privately.
+The twelve original IDs, selected L2 recipes and acceptance contracts below are preserved. Current authoritative dispositions and dated evidence are in [the selected audit](AUDIT_2026-11-22.json): shipped 1/5/6/8/9/10/11; blocked 2/3/4/7/12 on actual dependencies. Functional E7 passed source/full/CI; shared-host peer drift refused staging before mutation. Fulfilled own L2 work does not imply native/provider/production or full-arc acceptance.
 
 1. **content-baseline-preservation (L2)** — Preserve the served executable baseline when publishing content-only changes, including repeated releases and supported content lanes. Deployment-source attestations must remain distinct from the artifact actually served; stale or conflicting baseline inputs must fail.
 

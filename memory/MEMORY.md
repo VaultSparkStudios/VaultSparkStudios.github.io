@@ -1,4 +1,5 @@
-- [S418 partial closeout](S418.md): E4 source/main verified; hosted visual comparison and current staging activation remain open.
+- [S418 partial closeout](S418.md): E7 full565/CI passed; current105 + retained E6 views; shared-host predecessor refused staging before mutation.
+
 
 - [S411 local recovery](S411-recovery.md): source549/mobile215/scoped visual532 verified; release and the new native full arc remain pending.
 

@@ -17,7 +17,7 @@
     "capitalEfficiency": 90,
     "automationCoverage": 70
   },
-  "finalChecks": "unmeasured at record time; current full and partial diagnostic nonpasses preserved",
+  "finalChecks": "E7 normal/full565/required source CI passed;105 current pixels and315 separately retained E6 views. Staging refused before mutation on shared-host peer drift.",
   "autopilotExecuted": false,
   "nativeAccepted": false,
   "productionAccepted": false,
@@ -34,36 +34,43 @@
   "priorSourceAtRecord": "3a9660c552949e88fb6d239c566e34532c3d0061",
   "sourceStateAtRecord": "Pending normal metadata merge and final-source preparation; not a final candidate proof",
   "latestDocumentationCheckpoint": {
-    "asOf": "2026-12-01T22:51:08.148Z",
-    "disposition": "partial",
-    "functionalCandidate": "1197811b33dd4a72f898679ca0b0c2bb8af60539",
-    "captureSource": "43119a13a13ed3cef1001371626e1e6bdeaa45e6",
+    "asOf": "2026-12-02T04:46:29+00:00",
+    "kind": "partial-documentation-checkpoint",
+    "functionalCandidate": "e6662544f96f662da45516e3fe855bedb963561d",
+    "sourceGeneration": "df4bc9bbe88b2c231ab945b2ccfa074fce4f3151",
     "normalBuildPassed": true,
     "full565Passed": true,
-    "normalMainPushPassed": true,
-    "requiredCompliancePassed": true,
-    "requiredAccessibilityPassed": true,
-    "requiredLighthousePassed": true,
-    "primaryE2EPassed": false,
-    "staticSealed": true,
-    "staticActivated": false,
-    "freshPredecessorCapturePassed": false,
+    "requiredSourceChecksPassed": true,
+    "ownL2CompleteIds": [
+      1,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "blockedIds": [
+      2,
+      3,
+      4,
+      7,
+      12
+    ],
+    "currentManualOriginals": 105,
+    "retainedE6SupplementalOriginals": 315,
+    "retainedViewsRelabeledCurrent": false,
+    "automatedMobileCases": 215,
+    "automatedMobileRasters": 131,
+    "mobileManuallyReviewed": false,
+    "stageActivationAccepted": false,
+    "stageRefusedBeforeMutation": true,
+    "hostedSupplementalSmokesCompleted": false,
     "nativeAccepted": false,
-    "providerFlowAccepted": false,
+    "providerAccepted": false,
     "productionAccepted": false,
-    "originalM4FailurePreserved": true,
-    "documentationCommit": null,
-    "agentWorkRemaining": [
-      "review inventory-only fact refresh, reconcile current stage parity, run new source cycle and obtain fresh original snapshot",
-      "authorized CI image inspection and demonstrated-cause repair if needed",
-      "new candidate cycle for any source/reference correction",
-      "permitted activation and complete served readback"
-    ],
-    "predecessorDriftFields": [
-      "staticInventory.sha256",
-      "staticInventory.rows.length"
-    ],
-    "currentHostDiagnosisComplete": true,
-    "inventoryOnlyFactRefreshApplied": false
+    "autopilotExecuted": false,
+    "nativeGoalComplete": false,
+    "writerRestorationVerified": true
   }
 }

@@ -1648,3 +1648,20 @@ The prior evidence candidate had a successful normal build, 350 reviewed origina
 Current project checks report zero blocking doctor findings; advisories remain. SIL stays 740/1000 with measured inherited velocity 1. The latest project IGNIS observation is 44,372, down 210 from its preceding local measurement. Complete all remaining source-mutating closeout work before the final source commit, then fresh capture/evidence-only successor, genuine full565, required exact-candidate CI and current staging/access checks. Only admitted evidence may follow the capture source. Restore the temporarily paused metadata writers using the private timed-restoration obligation; the Desk schedule was not paused. Later release outcomes belong in private acceptance receipts or a separate, honestly identified documentation closeout.
 
 Preserve the no-new-accounts direction: an existing-account smoke test cannot replace the admitted new-profile pair. Kit access remains unavailable and external marketing cleanup is unverified. The D-S434 checkout/account-age production-scope conflict remains held. No spending, announcement, legal filing or lifecycle change is authorized. Final full-release acceptance remains unmeasured at this checkpoint.
+
+
+## Archived before E7 partial closeout — 2026-12-02T04:46:29+00:00
+
+## Where We Left Off — S418 partial closeout — 2026-12-01T22:51:08.148Z
+
+E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539` passed normal R27 build, genuine full565 source verification and normal main publication. Rendered evidence retains G4 `43119a13a13ed3cef1001371626e1e6bdeaa45e6`:350 reviewed originals (329 public captures and21 private comparisons), with215 passing mobile cases. Three temporarily paused metadata writers were restored and read back active.
+
+Exact-E4 compliance, accessibility and Lighthouse jobs passed. The primary browser suite failed one Membership iPhone SE light screenshot comparison on its first attempt and retry; a separate Games retry was flaky. The CI images have not been downloaded or inspected under the pending artifact approval. No current UI cause or reference update is inferred. A reference-only change would require its own source/evidence/check cycle.
+
+The E4 static package sealed successfully, but the original current-predecessor check failed before host mutation and before a snapshot was issued. Frontend activation has not occurred. A scheduled Desk content staging run changed the predecessor inventory; the original guard correctly refused E4 activation. Read-only diagnosis established predecessor static-inventory/hash drift:11,199 files became11,706. The observed running workloads, data, source graph and Caddy configuration remain unchanged. The original refusal was correct. An inventory-only factual refresh has been prepared through the existing deriver for a later reviewed source cycle; it has not been applied. Earlier readback remains historical.
+
+Remaining agent work: review the prepared inventory-only factual refresh, reconcile actual Pages/staging parity, obtain a fresh original snapshot under the reviewed source, inspect any authorized comparison images, repair only a demonstrated cause, run the new candidate cycle required by source/reference/fact changes, and verify permitted activation and served bytes. Required CI and release acceptance remain incomplete. Pages reported a held promotion; production deploy, purge and native postflight steps were skipped.
+
+No new profiles are authorized. Kit access remains unavailable; the Desk cloud inference route remains a Studio Ops dependency. D-S434 production scope remains held. Keep Brevo until Envolt delivery is verified. No complete arc, native goal or production release is claimed.
+
+Same bound S418; continue remaining agent work. This partial checkpoint does not complete another native invocation or mark a documentation commit deployed. SIL740/1000 and measured velocity1 remain unchanged.

@@ -1,9 +1,14 @@
+## S418 E7 final partial disposition — 2026-12-02T04:46:29+00:00
+
+Authoritative selected L2 audit dispositions: shipped 1/5/6/8/9/10/11; blocked 2/3/4/7/12 on their recorded actual dependencies. Original IDs, L2 recipes and acceptance contracts are unchanged. Scoped fulfillment does not complete the full arc. E7 full565/required source CI and105 current manual originals passed;315 E6 views stay historical and separately associated. Hosted activation refused on shared-host peer drift; native/provider/production remain unaccepted. See [audit](../docs/AUDIT_2026-11-22.json) and [brief](../docs/CLOSEOUT_BRIEF_S418_2026-12-01.md).
+
 ## S418 partial verification checkpoint — 2026-12-01T22:51:08.148Z
 
 E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539` passed normal build,350 original reviews,215 mobile cases,full565 and normal main push. Compliance/accessibility/Lighthouse passed; primary E2E failed the Membership iPhone SE light comparison. Static seal passed; fresh predecessor capture failed before mutation, so activation remains pending. Agent inventory refresh/new source cycle and authorized image review remain next; no full-release acceptance.
 
 - [x] Shared current E4 normal build, rendered/mobile evidence,full565 and normal main publication.
-- [ ] Primary E2E comparison, exact hosted acceptance and current frontend/static activation.
+- [x] Required primary E2E comparison passed for exact E7 on attempt1; historical E4 failure above is preserved.
+- [ ] Exact hosted acceptance/current frontend activation: E7 refused before mutation on concurrent shared-host peer drift; owner coordination remains.
 - [ ] Complete permitted native/provider and production outcomes; preserve existing holds and profile restrictions.
 
 ## S418 Desk content production verification — 2026-12-01
@@ -16,11 +21,12 @@ The December 1 Desk edition and reviewed image updates are live. Content candida
 - [x] Obtain scoped authorization for the reviewed gateway and scanner repairs.
 - [x] Historical scoped gateway/backend13 boundary verification — 29 installation observations and four JWT probes passed; general credential/native/provider readiness remains separate.
 - [x] Current integrated E4 source/build, rendered/mobile and full565 proof (shared above).
-- [ ] Complete primary E2E and exact hosted acceptance.
+- [x] Primary E2E completed for exact E7; historical failures remain recorded.
+- [ ] Exact hosted acceptance: current shared-host predecessor refused E7 activation before mutation.
 - [ ] Existing-account/provider acceptance; no new profiles/accounts.
 - [ ] Kit access, Desk cloud repair and D-S434 production scope remain open.
-- [ ] [SIL] Complete frozen writebacks before final capture.
-- [ ] [SIL] Distinguish scoped account observations from new-profile acceptance.
+- [x] [SIL][S418] Bounded lossless Windows SSH transport verified by the actual G7 read-only probe; earlier command-length refusal preserved.
+- [x] [SIL][S418] Authoritative per-item shipped/blocked dispositions and dated execution evidence reconciled in the reviewed closeout records; no new-profile acceptance inferred.
 
 Twelve outcomes: [IMPLEMENT_PLAN](../docs/IMPLEMENT_PLAN.md). Partial record; no native/arc completion. The Desk keeps Brevo; Envolt remains design-only.
 
@@ -40,7 +46,8 @@ S412–417 remain partial; recovery earns no release credit.
 - [x] Isolated Worker/static staging verified:22 private controls,4,185 files,42 HTTPS/TLS/data/policy checks.
 - [ ] Verify affected signup/sign-in and real member/approved-investor journeys.
 - [x] Current integrated E4 full source and normal main publication verified (shared proof).
-- [ ] Required primary E2E/current staging parity, permitted production and served readback.
+- [x] Required primary E2E passed for exact E7, shared evidence only.
+- [ ] Current staging parity, permitted production and served readback remain blocked by recorded host/identity/provider dependencies.
 - [ ] Finish S415/S416 writeback and closeout, then native-completion audit.
 
 Staging passed; auth/remaining waves pending. Evidence: docs/S416_VERIFICATION_LEDGER.json. History retains its scope.
@@ -51,7 +58,7 @@ Staging passed; auth/remaining waves pending. Evidence: docs/S416_VERIFICATION_L
 ## S415 selected outcomes
 
 - [x] Current E4 full source, Lighthouse and accessibility passed (shared proof).
-- [ ] Complete required primary E2E for the accepted publication candidate.
+- [x] Required primary E2E passed for exact source-qualified E7; no hosted/native/production credit.
 - [ ] Affected deployed authentication, current isolated staging parity, authorized production promotion/readback and full closeout.
 
 Waves1–3 locally verified;4 release acceptance in progress;5 full closeout pending. Evidence: docs/S415_IMPLEMENTATION_CHECKPOINT.json.
@@ -62,7 +69,8 @@ Waves1–3 locally verified;4 release acceptance in progress;5 full closeout pen
 - [x] Current integrated E4 full source verification passed (shared proof).
 - [ ] Reproduce the historical S414 fixture-navigation timeout; current passing tests do not prove that reproduction.
 - [x] Current E4 normal main publication verified (shared proof).
-- [ ] Complete exact candidate required primary E2E and remaining acceptance.
+- [x] Exact E7 required primary E2E passed; historical S414 cause remains unproven.
+- [ ] Remaining authenticated/current-stage/production acceptance retains its original scope.
 - [ ] Verify affected authenticated journeys and current staging parity before authorized production promotion/readback.
 
 Wave 1 recovery checkpoint complete; prior release and full closeout remain partial. New invocation requires its own full startup/audit/implementation/closeout.

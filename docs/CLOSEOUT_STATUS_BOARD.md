@@ -1,68 +1,54 @@
-<!-- generated-by: scripts/render-closeout-board.mjs v1.1 -->
-<!-- generated-at: 2026-12-01 (Session 418 closeout) -->
+# S418 partial closeout status board
 
-# Closeout Status Board — VaultSparkStudios.github.io
+Live facts at write time; documentation push is reported separately after its actual result.
 
 ```
-╔══ SESSION CLOSEOUT · VaultSparkStudios.github.io · S418 ═══════╗
-║  Date: 2026-12-01  ·  SIL: 740/1000  ·  Velocity: 1 stable       ║
-║  Mode: FOUNDER  ·  Agent: codex                                  ║
-║  Autopilot: BYPASSED (S418) — no receipt; run node scripts/clos  ║
-║  Live:  🌐 LIVE  →  https://vaultsparkstudios.com/               ║
-╚════════════════════════════════════════════════════════════════╝
-╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
-║  ✓ test: record final source-bound desktop and mobile evidence   ║
-║  ✓ fix: preserve task history and resolve mobile audit test fix  ║
-║  ✓ test: record final source visual and mobile verification      ║
-║  ✓ fix: refresh bounded staging inventory and activation facts   ║
-║  ✓ chore: refresh vault narrative [skip ci]                      ║
-╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 740/1000 ═══════════════════════════════════════╗
-║    Dev Health         78   ████████░░                            ║
-║    Alignment          88   █████████░                            ║
-║    Momentum           60   ██████░░░░                            ║
-║    Engagement         82   ████████░░                            ║
-║    Process Qual       55   ██████░░░░                            ║
-║    Coherence          75   ████████░░                            ║
-║    Security           82   ████████░░                            ║
-║    Ecosystem          60   ██████░░░░                            ║
-║    Capital            90   █████████░                            ║
-║    Automation         70   ███████░░░                            ║
-╚════════════════════════════════════════════════════════════════╝
-╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
-║  ✓ context/CURRENT_STATE.md                                      ║
-║  ✓ context/TASK_BOARD.md                                         ║
-║  ✓ context/LATEST_HANDOFF.md                                     ║
-║  ✓ logs/WORK_LOG.md                                              ║
-║  ✓ context/DECISIONS.md                                          ║
-║  ✓ context/SELF_IMPROVEMENT_LOOP.md                              ║
-║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
-║  ✓ context/TRUTH_AUDIT.md                                        ║
-║  ✓ context/PROJECT_STATUS.json                                   ║
-║  · Codex agent memory                                            ║
-╚════════════════════════════════════════════════════════════════╝
-╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 29 files  ·  M:28 A:0 D:0 ?:1                          ║
-║  Ahead: 0  ·  Behind: 9                                          ║
-║  Branch: main                                                    ║
-╚════════════════════════════════════════════════════════════════╝
-╔══ DEPLOYMENT ══════════════════════════════════════════════════╗
-║  Staging:  https://website.staging.vaultsparkstudios.com  ·  he  ║
-║  Live:     https://vaultsparkstudios.com/  ·  🌐 LIVE (SPARKED)  ║
-╚════════════════════════════════════════════════════════════════╝
-╔══ POST-SESSION SIGNALS ════════════════════════════════════════╗
-║  Doctor:        14/17                                            ║
-║  Compliance:    —                                                ║
-║  Tests:         ⚠ no test run recorded — run: node scripts/run-  ║
-║  Validation:    unknown                                          ║
-║  IGNIS:         1d ago                                           ║
-║  Truth:         yellow                                           ║
-║  Sanitization:  —                                                ║
-║  shells:        unknown · missing/stale enumeration              ║
-╚════════════════════════════════════════════════════════════════╝
-╔══ NEXT SESSION ════════════════════════════════════════════════╗
-║  (no genius cache — run `node scripts/cache-genius-list.mjs`)    ║
-╚════════════════════════════════════════════════════════════════╝
+╔══ SESSION CLOSEOUT ══════════════════════════════════════════════════╗
+║  S418 · 2026-12-02 · PARTIAL                                          ║
+║  Selected outcomes: 7 shipped; 5 dependency-bound.                    ║
+║  Full arc and native goal remain incomplete.                          ║
+╚═══════════════════════════════════════════════════════════════════════╝
+╔══ WHAT SHIPPED ══════════════════════════════════════════════════════╗
+║  Functional E7 e6662544f96f: R33 build and565/565.                    ║
+║  Required exact-source CI passed on attempt1.                         ║
+║  105 manual originals;315 retained original E6 views.                 ║
+║  Reconciled audit, memory, task and handoff records.                  ║
+╚═══════════════════════════════════════════════════════════════════════╝
+╔══ SCORES ════════════════════════════════════════════════════════════╗
+║  SIL 740/1000 · inherited velocity 1                                  ║
+║  Doctor14/17; zero blocking failures; actual exit0.                   ║
+╚═══════════════════════════════════════════════════════════════════════╝
+╔══ WRITE-BACK STATUS ═════════════════════════════════════════════════╗
+║  Current state, task board, handoff, status and memory updated.       ║
+║  Decision, truth, audit and work records updated.                     ║
+║  CDR reviewed; no new creative direction added.                       ║
+║  Eight scoped intelligence commands exited0.                          ║
+╚═══════════════════════════════════════════════════════════════════════╝
+╔══ GIT STATUS ════════════════════════════════════════════════════════╗
+║  Source E7 previously committed and pushed to main.                   ║
+║  Documentation publication pending at board write time.               ║
+║  Later documentation HEAD is not source-qualified E7.                 ║
+║  Unselected generated changes preserved separately.                   ║
+╚═══════════════════════════════════════════════════════════════════════╝
+╔══ DEPLOYMENT ════════════════════════════════════════════════════════╗
+║  Staging: no E7 candidate materialized or activated.                  ║
+║  Shared-host predecessor drift correctly refused.                     ║
+║  Production: no E7 deployment; D-S434 scope held.                     ║
+║  Live: https://vaultsparkstudios.com/                                 ║
+╚═══════════════════════════════════════════════════════════════════════╝
+╔══ POST-SESSION SIGNALS ══════════════════════════════════════════════╗
+║  Source checks passed; hosted/native/provider acceptance open.        ║
+║  Kit access and unattended Desk cloud authoring remain open.          ║
+║  Retain Brevo; Envolt subscriber readiness unproven.                  ║
+║  Known S418-owned Node work ended; timer stopped.                     ║
+║  Historical shell totals unmeasured; none invented.                   ║
+║  Legacy rotation check1: local manifest absent; not green.            ║
+║  Full autopilot and goal completion not claimed.                      ║
+╚═══════════════════════════════════════════════════════════════════════╝
+╔══ NEXT SESSION ══════════════════════════════════════════════════════╗
+║  Shared-host owners coordinate an acknowledged quiet window.          ║
+║  Refresh original predecessor facts through reviewed process.         ║
+║  Then qualify a new permitted staging attempt.                        ║
+║  No bypass, peer-state edits, new profiles or paid calls.             ║
+╚═══════════════════════════════════════════════════════════════════════╝
 ```
-
-*Generated by `scripts/render-closeout-board.mjs v1.1`*

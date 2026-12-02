@@ -1,3 +1,10 @@
+## S418 E7 current truth checkpoint — 2026-12-02T04:46:29+00:00
+
+Last reviewed: 2026-12-02 (S418 partial closeout)
+Overall status: yellow — E7 source/full/CI verified; shared-host staging refused before mutation; native/provider/production acceptance remains open.
+
+E7 `e6662544f96f662da45516e3fe855bedb963561d` passed normal R33 build, all565 checks and exact-source primary E2E/compliance/local accessibility/local Lighthouse on attempt1. Current manual evidence is105 source-matching originals;315 retained E6 supplemental views keep their E6 identity with unchanged affected input closure. The215 mobile cases and131 rasters are automated, not manually reviewed. E7 staging correctly refused before candidate materialization or activation because concurrent peer workloads and file timestamps changed the shared-host predecessor. Website roots, configuration, inventory, owned services and data remained unchanged. Do not override the predecessor contract or alter peers. Shared-host owner coordination and a reviewed factual refresh are required before a new staging attempt; no installed E7, hosted smoke, native/provider or production acceptance is claimed.
+
 ## S418 partial truth checkpoint — 2026-12-01T22:51:08.148Z
 
 Verified E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539`:normal build,full565,normal main push and compliance/accessibility/Lighthouse. Primary E2E failed the Membership comparison; no image-based cause is inferred. Static seal passed, current predecessor capture refused before mutation, and frontend activation did not occur. Scheduled Desk staging changed inventory; the guarded factual refresh is prepared but unapplied. Original failures and G4 capture identity remain intact. A newer documentation/main tip is not presumed deployed. Agent work, holds and detailed evidence are recorded in the [handoff](LATEST_HANDOFF.md) and [canonical brief](../docs/CLOSEOUT_BRIEF_S418_2026-12-01.md). Full arc/native/production acceptance remains open; SIL740/velocity1 unchanged.

@@ -1457,3 +1457,8 @@ The first read observed 10,187 files in the existing staging predecessor; a fres
 ### S418 partial acceptance and documentation identity — 2026-12-01T22:51:08.148Z
 
 Preserve actual E4 local-source/main acceptance separately from failed primary E2E, the unactivated static package and held production. A future reference change starts a new source cycle; do not relabel current evidence or rewrite historical failures. Agent-owned inventory-fact refresh, new source cycle and image comparison remain visible. No new creative, identity, pricing, launch-date or scope decision is introduced.
+
+
+## D-S418 E7 partial qualification and host preservation — 2026-12-02T04:46:29+00:00
+
+Bounded lossless SSH compression repairs Windows argument transport without changing admitted source or host authority. Exact E7 source/full/CI passed. Shared-host peer drift then refused staging before materialization or activation; preserve the predecessor and peer state rather than override or borrow historical acceptance. Original operation and later metadata correction remain separate. Functional E7 qualification is separate from the later documentation commit. These records do not qualify their eventual documentation HEAD as captured, staged or deployed code. SIL740/1000 and inherited velocity1 stay unchanged. Autopilot and native-goal completion are not claimed.
