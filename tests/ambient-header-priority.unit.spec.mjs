@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 
 const source = fs.readFileSync(new URL('../assets/ambient-loader.js', import.meta.url), 'utf8');
 function actualFunction(name) {
@@ -73,6 +74,10 @@ test('cached homepage loader cannot resurrect the retired automatic tour', async
   const {launchBrowser, openFixture, waitFor, ORIGIN} = await import('./fixtures/browser-harness.mjs');
   const cachedLoader = '/assets/home-idle-loader.shell-0c14ce1f04.js';
   const retiredChild = '/assets/ignis-tour.js';
+  // Exact committed historical bytes, preserved independently of normal builds
+  // pruning superseded shell files. SHA256 also matches the old URL prefix.
+  const cachedLoaderBytes = fs.readFileSync(new URL('./fixtures/home-idle-loader.cached-0c14ce1f04.js', import.meta.url));
+  assert.equal(crypto.createHash('sha256').update(cachedLoaderBytes).digest('hex'), '0c14ce1f04d0926b61523157b83f5706025ee5558942ef0a5a3694ca06829bdf');
   const browser = await launchBrowser();
   try {
   const fixture = await openFixture(browser, {
@@ -88,9 +93,10 @@ test('cached homepage loader cannot resurrect the retired automatic tour', async
       }, true);
     }],
     handlers: [
-      // Isolate unrelated historical children. The cached loader and retired
-      // child themselves are served from the real repository by the harness.
+      // Model the returning browser's immutable cache with the exact old loader;
+      // the retired child still comes from the real current repository.
       {match: (url, request) => request.method() !== 'GET', handle: route => route.abort('blockedbyclient')},
+      {match: (url, request) => request.method() === 'GET' && url.origin === ORIGIN && url.pathname === cachedLoader, handle: route => route.fulfill({status:200, contentType:'application/javascript', body:cachedLoaderBytes})},
       {match: url => url.origin === ORIGIN && url.pathname.startsWith('/assets/') && ![cachedLoader, retiredChild].includes(url.pathname), handle: route => route.fulfill({status:200, contentType:'application/javascript', body:'/* unrelated cached-loader child isolated */'})},
     ],
   });
