@@ -27,6 +27,17 @@ const SESSION_RECORD_PATHS = [
   // it convicted S388's gate as after-implementation over its own startup residue commit.
   /^docs\/COMPLIANCE_HISTORY\.md$/,
   /^docs\/CLOSEOUT_[^/]+\.md$/,
+  // S430 (Envolt 01K762J76B) — skill-brief.mjs renders docs/<KIND>_BRIEF_<session>_<date>.md
+  // (PLAN_BRIEF, AUDIT_BRIEF…) during /audit and /implement planning, before any edit.
+  // Exactly the generated name: real specs (SKILL_BRIEF_SPEC.md, STARTUP_BRIEF_V5.md) still
+  // count as implementation (review r1).
+  /^docs\/[A-Z][A-Z_]*_BRIEF_S?\d+_\d{4}-\d{2}-\d{2}\.md$/,
+  // S430 (Envolt) — written by Studio Ops forecast-ledger.mjs at /start in recipients.
+  /^portfolio\/compiled\/FORECAST_LEDGER\.json$/,
+  // S430 (Obelisk 01K6FRLM7Q) — the named receipts Obelisk's own /start writes under
+  // audits/. Named files only: audits/ also holds real configuration
+  // (action-pin-registry.json, *-allowlist.json) that must keep counting.
+  /^audits\/(?:boot-cost\.jsonl?|receipts\.jsonl|propagation-log\.jsonl|uptime(?:-trajectory)?\.jsonl?|doctor-duration\.json|edge-trajectory\.jsonl?|gate-measurement\.jsonl|roster-freshness\.json)$/,
 ];
 // Review S385 #6 — `portfolio/` and `logs/` are ledgers ONLY in the control plane. This
 // module propagates: Obelisk tracks portfolio/RELYING_PARTIES.json and VEILOS
