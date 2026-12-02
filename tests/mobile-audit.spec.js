@@ -42,6 +42,8 @@ const SOURCE_FILES = [
   'assets/style.css', 'assets/membership-interview.js', 'assets/rank-projector.js', 'assets/page-sigil.js', 'assets/rank-orb.js',
   'assets/vault-genome-strip.js', 'tests/mobile-audit.spec.js', 'scripts/lib/mobile-runtime-contract.cjs', 'scripts/lib/mobile-audit-capture.cjs',
   'scripts/build-shell-assets.mjs', 'studio-hub/src/styles/hub.css',
+  'assets/projects-card-identities.css', 'assets/games-card-identities.css',
+  'scripts/build-projects-catalog.mjs', 'scripts/lib/project-card-identities.mjs', 'scripts/derive-registry-surfaces.mjs',
   ...PAGES.map((page) => page.url === '/' ? 'index.html' : `${page.url.slice(1)}index.html`),
 ].filter((file) => fs.existsSync(path.join(__dirname, '..', file)));
 
