@@ -1,3 +1,7 @@
+## S418 E8 qualification and installer refusal — 2026-12-02
+
+E8 b6494b84 passed the normal build, all565 checks and all four observed hosted workflows, and was pushed normally to main. The Pages job succeeded in held mode and did not deploy. Rendered evidence retains its original capture identity:105 core originals and84 Desk originals were inspected;215 mobile cases passed. The staging installer refused the archive before activation because its long-filename metadata was incompatible with the strict extractor. Fresh readback verified the unchanged website root and all checked preservation fields. The packaging repair and existing-account verification integration are being qualified separately; no staging or production deployment is claimed. All three temporarily paused maintenance workflows were restored and read back active. Kit access remains unavailable. The Desk authoring gateway repair was requested from its owner but is not verified; keep Brevo pending proven Envolt newsletter consent and delivery. CLOSED checkout410 and the neutral18+ screen remain the authorized production scope, with the real-provider hold retained.
+
 ## S418 release continuation checkpoint — 2026-12-02
 
 Last reviewed: 2026-12-02

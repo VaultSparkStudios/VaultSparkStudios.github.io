@@ -10,8 +10,8 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 ## Rolling Status (partial delivery record)
 Sparkline (last8):939 ·939 ·939 ·939 ·939 ·939 ·835 ·740 (↓)
 Avgs — 3:838.0 |5:878.4 |10:908.7
-Last session:2026-12-01 |Session 418 |Total:740/1000 |Velocity:1 |Recorded [DEBT] delta:0 (stable)
-  └ E7 source/full/CI verified; staging refused on shared-host peer drift; native/provider/production remain open.
+Last session:2026-12-02 |Session 418 |Total:740/1000 |Velocity:1 |Recorded [DEBT] delta:0 (stable)
+  └ E8 source/full/CI verified; installer refused archive metadata; unchanged website verified; native/provider/production remain open.
 <!-- rolling-status-end -->
 
 > Older entries through S401 live verbatim in `context/archive/SIL_S1-S401.md` (exact committed pre-rotation snapshot). Recent complete entries follow.
@@ -2374,3 +2374,8 @@ E4 full565 and normal main publication are verified. Primary E2E and current sta
 ## S418 E7 partial closeout addendum — 2026-12-02T04:46:29+00:00
 
 Score740/1000, original categories and inherited velocity1 are unchanged. Two demonstrated commitments are fulfilled in this reviewed writeback: bounded lossless Windows SSH transport with actual read-only probe, and authoritative shipped/blocked audit dispositions with dated evidence. No extra maintenance task is selected. Earlier open commitment wording remains historical. Optional future brainstorm only: the CSP audit walks private proof trees and was slow but passed; no checker or proof directory change is authorized. Functional E7 qualification is separate from the later documentation commit. These records do not qualify their eventual documentation HEAD as captured, staged or deployed code. SIL740/1000 and inherited velocity1 stay unchanged. Autopilot and native-goal completion are not claimed.
+
+
+## S418 continuation evidence — 2026-12-02
+
+E8 passed normal build,full565 and all four hosted workflows. Installer format refusal was reproduced locally and preservation verified by fresh readback. Score740/1000 and velocity1 remain unchanged. Improvement: test the exact remote extractor against a real long-filename archive before hosted activation; preserve failed operations separately from later qualification. Follow-through remains on TASK_BOARD; no full arc completion.

@@ -916,3 +916,14 @@ Waves1–3 verified;4reference/account/release prerequisites unresolved;5full cl
 - [ ] Wave4: original guarded staging installation, applicable account evidence and permitted production promotion/readback.
 
 Final operational receipts retain their actual candidate identity. No future pass or full completion is claimed here. Kit and unattended Desk dependencies remain open.
+
+
+## S418 current continuation — 2026-12-02
+
+- [x] Qualify and push E8: normal build,full565 and all four hosted workflows passed.
+- [x] Diagnose archive refusal and verify unchanged website; restore maintenance workflows.
+- [ ] Qualify the bounded packaging repair and complete guarded staging activation/readback.
+- [ ] Verify the affected existing-account journey without creating a profile, then complete permitted production promotion/readback.
+- [ ] Verify owner repair of unattended Desk authoring and finish Kit cleanup when private access exists.
+
+These entries report actual E8 results; they do not confer acceptance on a later candidate.
