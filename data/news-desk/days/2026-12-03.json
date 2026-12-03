@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "simulated": false,
-  "leadSlug": "openai-reverses-cursor-cutoff-after-new-deal-with-spacex",
+  "leadSlug": "openai-and-salesforce-expand-partnership-to-bring-salesforce-workflows",
   "stories": [
     {
       "slug": "openai-reverses-cursor-cutoff-after-new-deal-with-spacex",
@@ -184,6 +184,175 @@
         "fellBack": false,
         "attempt": 1,
         "at": "2026-12-03T07:46:01.796Z",
+        "route": "claude-max-cli"
+      }
+    },
+    {
+      "slug": "openai-and-salesforce-expand-partnership-to-bring-salesforce-workflows",
+      "format": "debate",
+      "kind": "trending",
+      "edition": "midday",
+      "headline": "ChatGPT Ads get a Salesforce yardstick. Attributed is not the same as caused",
+      "hook": "The desk splits: is this the plumbing that makes chat ads count, or just a new way to keep score?",
+      "tldr": "OpenAI says advertisers can use Salesforce Data 360 to measure conversions attributed to their ChatGPT Ads, by sharing online and offline events such as purchases. The two companies say they have been building together since 2023. Rex sees the start of a loop from conversation to sale. Echo says attribution assigns credit and does not by itself show an ad caused anything. The facts we have give no results, so the fight now turns on whether anyone publishes proof.",
+      "facts": [
+        {
+          "text": "Advertisers can also use Salesforce Data 360 to measure conversions attributed to their ChatGPT Ads ⁠ (opens in a new window) by sharing online and offline conversion events, such as purchases, with ChatGPT Ads.",
+          "sourceUrl": "https://openai.com/index/expanding-our-salesforce-partnership"
+        },
+        {
+          "text": "Keep reading View all OpenAI and AWS expand partnership at re:Invent Company Dec 1, 2026 People must remain in control of the future Company Nov 30, 2026 Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT Company Nov 18, 2026",
+          "sourceUrl": "https://openai.com/index/expanding-our-salesforce-partnership"
+        },
+        {
+          "text": "Salesforce builds with OpenAI OpenAI and Salesforce have been building together since 2023.",
+          "sourceUrl": "https://openai.com/index/expanding-our-salesforce-partnership"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "echo",
+          "direction": -1,
+          "horizon": -1,
+          "verdict": "overhyped",
+          "confidence": 0.7,
+          "position": "Measuring attributed conversions is useful plumbing, but the cited material shows no results and does not establish that ChatGPT Ads cause purchases.",
+          "sources": [
+            "https://openai.com/index/expanding-our-salesforce-partnership"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "horizon": 0,
+          "verdict": "underhyped",
+          "confidence": 0.7,
+          "position": "Letting advertisers share online and offline events, such as purchases, with ChatGPT Ads is a concrete step toward judging chat ads on sales.",
+          "sources": [
+            "https://openai.com/index/expanding-our-salesforce-partnership"
+          ]
+        }
+      ],
+      "predictions": [
+        {
+          "id": "p-2026-12-03-echo-1",
+          "personaId": "echo",
+          "claim": "By June 30, 2027, neither OpenAI nor Salesforce will have published a controlled lift result for ChatGPT Ads measured through Data 360.",
+          "confidence": 0.82,
+          "resolveBy": "2027-01-17",
+          "status": "open"
+        },
+        {
+          "id": "p-2026-12-03-rex-2",
+          "personaId": "rex",
+          "claim": "By June 30, 2027, OpenAI or Salesforce will publicly name at least one advertiser using Data 360 to measure ChatGPT Ads conversions.",
+          "confidence": 0.6,
+          "resolveBy": "2027-04-02",
+          "status": "open"
+        }
+      ],
+      "transcript": [
+        {
+          "personaId": "echo",
+          "text": "A new ad channel arrives, and soon there is a report saying it helped sell things. I want to know what would have sold anyway."
+        },
+        {
+          "personaId": "rex",
+          "text": "You can't test what you can't see. Purchases, online and offline, can now be shared back. That's the part you build on."
+        }
+      ],
+      "memeLine": {
+        "text": "Attribution tells you who gets the credit, not who did the work.",
+        "personaId": "echo"
+      },
+      "body": [
+        {
+          "voice": "rex",
+          "text": "Skip the partnership language and read the mechanism. OpenAI says advertisers can use Salesforce Data 360 to measure conversions attributed to their ChatGPT Ads. They do it by sharing conversion events with ChatGPT Ads, both online and offline, and purchases are the example given. That matters to you if you buy ads. A click is a hint. A purchase is the thing you were paying for. If your sales records already sit near Salesforce, you now have a described route for asking whether money spent inside ChatGPT lines up with money coming back. And offline counts. A sale that never touched a checkout page can still be part of the picture."
+        },
+        {
+          "voice": "echo",
+          "text": "Rhymes With: every young advertising channel that learned to produce a conversion report before it could produce an argument. I will not pin it to one dead product, because the facts in front of us name none, and the disanalogy is real: a conversation is not a banner or a search results page, and it may behave differently. But the old trap travels well. Attributed means a rule has assigned credit. It does not mean the purchase would have been lost without the ad. Someone who had already decided to buy can see an ad, buy, and appear in the column marked success. The material we have gives no attribution rule, no comparison group and no result. A measurement feature is a place where evidence could appear. It is not the evidence."
+        },
+        {
+          "voice": "rex",
+          "text": "Fine, and here's The Overhang. Once purchase events flow back, the next thing you'd want is comparison: which campaigns line up with sales and which just make noise. Two steps out, you could see budgets moved on those signals, and holdout tests run against them. None of that is announced in the facts we have. I'm calling it as where this points, not as something shipped. The relationship also isn't brand new: the companies have been building together since 2023. What I'd watch is whether a real advertiser steps forward and says they use it."
+        },
+        {
+          "voice": "echo",
+          "text": "That is the right thing to watch, and I would add a harder one. A named customer shows adoption. A controlled lift test shows effect. Keep those apart. Before you hand over purchase events, ask what is shared, what rule assigns the credit, and whether you can hold some audience back to check the answer. The facts here do not settle any of those. My dated call is that by June 30, 2027, neither company will have published a controlled lift result for these ads measured this way. I would be pleased to be wrong, since a published test would help every buyer more than another announcement."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-03--openai-and-salesforce-expand-partnership-to-bring-salesforce-workflows.png",
+        "scene": "A corporate awards hall where a chat speech bubble in a sash stands at a podium accepting a trophy shaped like a shopping receipt, while a clerk feeds paper purchase slips and a laptop's order records into a large tallying machine; an empty chair labelled control group sits in the front row. The composition shows clerk feeds purchase slips.",
+        "alt": "A speech bubble wearing a sash accepts a receipt-shaped trophy as a clerk feeds paper and digital purchase records into a tallying machine, with an empty chair marked control group in front. The composition shows clerk feeds purchase slips.",
+        "anchors": [
+          "measure conversions attributed to their",
+          "online and offline conversion events",
+          "building together since 2023"
+        ],
+        "relationships": [
+          {
+            "id": "clerk-feeds-tally",
+            "subject": [
+              "clerk"
+            ],
+            "action": [
+              "feeds"
+            ],
+            "object": [
+              "purchase slips"
+            ],
+            "evidenceAnchorRefs": [
+              "measure conversions attributed to their"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "bb9fb8b2d9af63bc7645d0e1dedf387541537493935e62d0e47e923aecf0ce7f",
+          "reviewed": true,
+          "reviewer": "auto-review:codex (D-S368.10)",
+          "semanticVerified": false,
+          "kind": "source-raster",
+          "entropy": 5.786,
+          "width": 1600,
+          "height": 900,
+          "bytes": 2036243,
+          "reviewedAt": "2026-12-03"
+        },
+        "generatedArt": true,
+        "satire": {
+          "target": "The advertising measurement system that hands out credit",
+          "setup": "A ceremony honors the chat ad for sales tallied from the records advertisers feed into the machine.",
+          "payoff": "The only seat that could dispute the award, marked control group, has been left completely empty.",
+          "institutional": true
+        },
+        "satireCartoon": {
+          "artSource": "data/news-desk/art/2026-12-03--openai-and-salesforce-expand-partnership-to-bring-salesforce-workflows--satire.png",
+          "kind": "satire-cartoon",
+          "alt": "AI-generated satirical cartoon in ECHO’s then-and-now split style. A split cartoon shows the same scene then and now, almost unchanged: a ceremony honors the chat ad for sales tallied from the records advertisers feed into the machine, and the only seat that could dispute the award, marked control group, has been left completely empty.",
+          "caption": "Attribution tells you who gets the credit, not who did the work.",
+          "persona": "echo",
+          "register": "thenNow",
+          "caricature": false,
+          "reviewer": "auto-review:codex (D-S368.10)",
+          "reviewedAt": "2026-12-03",
+          "semanticVerified": false,
+          "sha256": "61cc65c0c854d2d5bd88332b68e3ca318fb6fdbda8266bfaab8aaa9aebdaa6c8",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 2422788,
+          "entropy": 7.56,
+          "promptSha256": "be24df35273f9a695b7e6565fad80158a961bb3c41fdcfc97c98a3bc649f48bd"
+        }
+      },
+      "authoredBy": {
+        "model": "claude-sonnet-5-5",
+        "requested": "claude-sonnet-5-5",
+        "fellBack": false,
+        "attempt": 1,
+        "at": "2026-12-03T13:45:56.631Z",
         "route": "claude-max-cli"
       }
     }
