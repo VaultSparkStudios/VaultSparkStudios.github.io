@@ -1,5 +1,5 @@
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⚠  Tests         Source UNVERIFIED: 301/565 steps; 1 failed;…   ║
+║  ✓  Tests         Source 565/565 steps passing                   ║
 ║  ⚠  Velocity      1   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   39d                                            ║
