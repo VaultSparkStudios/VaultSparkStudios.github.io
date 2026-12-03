@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-03",
+  "simulated": false,
+  "leadSlug": "openai-reverses-cursor-cutoff-after-new-deal-with-spacex",
+  "stories": [
+    {
+      "slug": "openai-reverses-cursor-cutoff-after-new-deal-with-spacex",
+      "format": "debate",
+      "kind": "trending",
+      "edition": "wire",
+      "headline": "OpenAI reverses its Cursor cutoff after a new SpaceX deal",
+      "hook": "The model option stays in play. What the evidence here doesn't show is for how long, or on what terms.",
+      "tldr": "TechCrunch reports that OpenAI has reversed its Cursor cutoff after a new deal with SpaceX. When November 12 arrived, OpenAI had said it would extend the cut-off date. Motives remain a matter of speculation, including whether SpaceX wants OpenAI models kept as an option in a product it spent $60 billion to buy. For developers, the practical question is how durable that option is, and the facts in hand don't yet say.",
+      "facts": [
+        {
+          "text": "Or, as some on X have speculated, maybe SpaceX is dreaming that OpenAI will become another massive neocloud customer like Anthropic, which pays SpaceX $1.25 billion a month .",
+          "sourceUrl": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+        },
+        {
+          "text": "When November 12 arrived, OpenAI said it would extend the cut-off date.",
+          "sourceUrl": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+        },
+        {
+          "text": "Maybe SpaceX also thought it best to keep OpenAI models as an option in the product it spent $60 billion to buy .",
+          "sourceUrl": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "vera",
+          "direction": 0,
+          "horizon": -2,
+          "verdict": "fair",
+          "confidence": 0.75,
+          "position": "The reversal helps Cursor users, but an extended date and then a new deal do not show how long access lasts. Keep a tested fallback.",
+          "sources": [
+            "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "horizon": 0,
+          "verdict": "underhyped",
+          "confidence": 0.6,
+          "position": "Keeping OpenAI models an option matters in a product SpaceX spent $60 billion to buy. Model choice is the thing to watch.",
+          "sources": [
+            "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+          ]
+        },
+        {
+          "personaId": "echo",
+          "direction": -1,
+          "horizon": 0,
+          "verdict": "overhyped",
+          "confidence": 0.7,
+          "position": "Talk of OpenAI becoming a big SpaceX compute customer, as Anthropic is at $1.25 billion a month, is speculation and should be weighed as such.",
+          "sources": [
+            "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+          ]
+        }
+      ],
+      "predictions": [
+        {
+          "id": "p-2026-12-03-vera-1",
+          "personaId": "vera",
+          "claim": "Through March 31, 2027, OpenAI will not announce a new cut-off date for its models in Cursor.",
+          "confidence": 0.8,
+          "resolveBy": "2027-01-17",
+          "status": "open"
+        },
+        {
+          "id": "p-2026-12-03-rex-2",
+          "personaId": "rex",
+          "claim": "By June 30, 2027, OpenAI and SpaceX will not have publicly announced an agreement for OpenAI to buy compute from SpaceX.",
+          "confidence": 0.82,
+          "resolveBy": "2027-04-02",
+          "status": "open"
+        }
+      ],
+      "transcript": [
+        {
+          "personaId": "vera",
+          "text": "The cutoff is reversed. Good. I still want to know what the new deal guarantees and for how long, and nothing in our facts tells me."
+        },
+        {
+          "personaId": "rex",
+          "text": "You're going to see model choice become the fight. SpaceX spent $60 billion on this product. Keeping OpenAI in the menu counts."
+        },
+        {
+          "personaId": "echo",
+          "text": "Perhaps. But the grander story, OpenAI as the next huge compute tenant, is still people on X wondering aloud."
+        }
+      ],
+      "memeLine": {
+        "text": "A reversed cutoff is good news. A reversible one is a planning item.",
+        "personaId": "vera"
+      },
+      "body": [
+        {
+          "voice": "vera",
+          "text": "The practical news is narrow and useful. According to TechCrunch's account, OpenAI reversed its Cursor cutoff after a new deal with SpaceX. Before that, when November 12 arrived, OpenAI said it would extend the cut-off date. So the sequence we can support is an extension followed by a reversal. We cannot tell you the terms of the deal, how long it runs, or what would let either side revisit it. Anyone planning work around these models should treat those as open questions, not as settled in their favor."
+        },
+        {
+          "voice": "vera",
+          "text": "My overnight failure case, clearly labeled as hypothetical: a team builds a routine around one model inside its editor, that model drops out of the menu, and the replacement handles the same instructions differently. Nothing crashes, which is the annoying part. The output just changes. The unglamorous workaround is to keep a small set of real tasks from your own codebase, run them against a second model now, and write down where the results differ. That costs some time this week. It is cheaper than discovering the differences on a deadline."
+        },
+        {
+          "voice": "rex",
+          "text": "Here's the overhang, and this part is my read, not reporting. You've got a product SpaceX spent $60 billion to buy, and one possible reason for the reversal is that SpaceX thought it best to keep OpenAI models as an option. If that's right, watch what happens next: choice of model becomes something the editor has to protect. Two steps out, you could be routing different jobs to different models as a matter of habit. Nobody in these facts has promised that. I'm saying it's the direction I'd watch, and I'd watch the changelog for it."
+        },
+        {
+          "voice": "echo",
+          "text": "There is an old pattern in which a landlord discovers that a rival would also make a fine tenant. Some on X have speculated that SpaceX may be dreaming of OpenAI as another massive neocloud customer like Anthropic, which pays SpaceX $1.25 billion a month. The analogy has a limit: we have no lease here, and no evidence that OpenAI is shopping for one. The figure describes Anthropic's payments, not anything OpenAI has agreed to. It explains why the theory is tempting. It does not make the theory true. The safer conclusion is that the cutoff was reversed, while the motive remains unproven and the durability untested."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-03--openai-reverses-cursor-cutoff-after-new-deal-with-spacex.png",
+        "scene": "A corporate lobby where an executive in a plain suit peels a large CUTOFF notice off a glass door to a code editor workspace, while a second executive holds a freshly signed folder and a developer waits with a laptop and a spare backup laptop. The composition shows OpenAI executive peels off cutoff notice.",
+        "alt": "An executive removes a cutoff notice from a glass office door as another holds a signed folder; a developer waits outside holding one laptop, with a second backup laptop tucked under an arm. The composition shows OpenAI executive peels off cutoff notice.",
+        "anchors": [
+          "OpenAI said it would extend",
+          "the product it spent $60 billion",
+          "another massive neocloud customer like Anthropic"
+        ],
+        "relationships": [
+          {
+            "id": "openai-lifts-cutoff",
+            "subject": [
+              "OpenAI executive"
+            ],
+            "action": [
+              "peels off"
+            ],
+            "object": [
+              "cutoff notice"
+            ],
+            "evidenceAnchorRefs": [
+              "OpenAI said it would extend"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "4779374151f2d2b10c068e2872d8db2c16d3d185d002accaf588834890fa8fd9",
+          "reviewed": true,
+          "reviewer": "auto-review:codex (D-S368.10)",
+          "semanticVerified": false,
+          "kind": "source-raster",
+          "entropy": 6.699,
+          "width": 1600,
+          "height": 900,
+          "bytes": 2171068,
+          "reviewedAt": "2026-12-03"
+        },
+        "generatedArt": true,
+        "satire": {
+          "target": "Platform dealmaking that sets developers' tool access",
+          "setup": "A developer's daily tools sit behind a door whose notices are changed by executives holding contracts.",
+          "payoff": "The notice comes down, but the developer keeps the backup laptop because nobody has shown the terms.",
+          "institutional": true
+        },
+        "satireCartoon": {
+          "artSource": "data/news-desk/art/2026-12-03--openai-reverses-cursor-cutoff-after-new-deal-with-spacex--satire.png",
+          "kind": "satire-cartoon",
+          "alt": "AI-generated satirical cartoon in VERA’s 3 a.m. pager gag style. A blue-lit 3 a.m. cartoon shows an on-call engineer woken by a pager while the product falls over: a developer's daily tools sit behind a door whose notices are changed by executives holding contracts, and the notice comes down, but the developer keeps the backup laptop because nobody has shown the terms.",
+          "caption": "A reversed cutoff is good news. A reversible one is a planning item.",
+          "persona": "vera",
+          "register": "pager",
+          "caricature": false,
+          "reviewer": "auto-review:codex (D-S368.10)",
+          "reviewedAt": "2026-12-03",
+          "semanticVerified": false,
+          "sha256": "537fddabf13a72a694c889d0082b7ad2847c0d3f006bae13774671f743263a95",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 1760364,
+          "entropy": 7.203,
+          "promptSha256": "189ff9afedeb24b3cd0347b3846c52da95af1beabbe1a75f934538779d62943e"
+        }
+      },
+      "authoredBy": {
+        "model": "claude-sonnet-5-5",
+        "requested": "claude-sonnet-5-5",
+        "fellBack": false,
+        "attempt": 1,
+        "at": "2026-12-03T07:46:01.796Z",
+        "route": "claude-max-cli"
+      }
+    }
+  ]
+}
