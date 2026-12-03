@@ -1,64 +1,92 @@
 {
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-03",
   "generatedBy": "scripts/build-feedback-provenance.mjs",
   "source": "api/commit-map.json (theme-classified, public commit subjects only)",
   "kind": "feedback-provenance",
   "note": "Recent forge moves in the areas people flag. A correlation surface, not a per-ticket link.",
-  "themeCount": 2,
+  "themeCount": 4,
   "themes": [
     {
       "key": "conversion",
       "label": "Conversion",
+      "count": 3,
+      "commits": [
+        {
+          "sha": "e83bee4d",
+          "move": "Tended",
+          "tone": "muted",
+          "summary": "Bind mobile verification to the card identity sources",
+          "ts": "2026-12-03T00:56:55.000Z"
+        },
+        {
+          "sha": "34a78cd9",
+          "move": "Tended",
+          "tone": "muted",
+          "summary": "Align public project focus with the card upgrade",
+          "ts": "2026-12-03T00:56:54.000Z"
+        },
+        {
+          "sha": "dc57e09d",
+          "move": "Documented",
+          "tone": "muted",
+          "summary": "record release failure and reviewed auth approval handoff",
+          "ts": "2026-12-03T00:56:46.000Z"
+        }
+      ]
+    },
+    {
+      "key": "worlds",
+      "label": "Worlds",
       "count": 1,
       "commits": [
         {
-          "sha": "5db83f1e",
-          "move": "Fixed",
-          "tone": "fix",
-          "summary": "refresh reviewed Membership raster and current staging inventory",
-          "ts": "2026-12-02T00:07:04.000Z"
+          "sha": "f5d27f94",
+          "move": "Tended",
+          "tone": "muted",
+          "summary": "Make project and game card names distinct and readable",
+          "ts": "2026-12-03T00:56:54.000Z"
+        }
+      ]
+    },
+    {
+      "key": "speed",
+      "label": "Speed",
+      "count": 1,
+      "commits": [
+        {
+          "sha": "6ecbad25",
+          "move": "Hardened",
+          "tone": "forge",
+          "summary": "preserve cached loader regression across normal builds",
+          "ts": "2026-12-03T00:56:49.000Z"
         }
       ]
     },
     {
       "key": "frontdoor",
       "label": "Front door",
-      "count": 5,
+      "count": 3,
       "commits": [
+        {
+          "sha": "62b04b59",
+          "move": "Tended",
+          "tone": "muted",
+          "summary": "Record current catalog card visual and mobile verification",
+          "ts": "2026-12-03T01:45:39.000Z"
+        },
+        {
+          "sha": "98b5790f",
+          "move": "Fixed",
+          "tone": "fix",
+          "summary": "retire leftover automatic homepage guide",
+          "ts": "2026-12-03T00:56:48.000Z"
+        },
         {
           "sha": "b6494b84",
           "move": "Hardened",
           "tone": "forge",
           "summary": "record source-bound R34 visual and mobile evidence",
           "ts": "2026-12-02T07:21:08.000Z"
-        },
-        {
-          "sha": "dc410980",
-          "move": "Hardened",
-          "tone": "forge",
-          "summary": "record current core, cadence and mobile evidence",
-          "ts": "2026-12-02T00:22:03.000Z"
-        },
-        {
-          "sha": "1197811b",
-          "move": "Hardened",
-          "tone": "forge",
-          "summary": "record final source-bound desktop and mobile evidence",
-          "ts": "2026-12-01T21:55:09.000Z"
-        },
-        {
-          "sha": "43119a13",
-          "move": "Fixed",
-          "tone": "fix",
-          "summary": "preserve task history and resolve mobile audit test fixture",
-          "ts": "2026-12-01T21:39:16.000Z"
-        },
-        {
-          "sha": "8eb4808b",
-          "move": "Hardened",
-          "tone": "forge",
-          "summary": "record final source visual and mobile verification",
-          "ts": "2026-12-01T21:03:10.000Z"
         }
       ]
     }
