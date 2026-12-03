@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T01:44:11.798Z",
+  "generatedAt": "2026-12-03T07:38:08.628Z",
   "generatedBy": "scripts/pull-rum-summary.mjs",
   "source": "data\\rum-history.ndjson",
   "windowDays": 7,
@@ -10,7 +10,7 @@
     "cls": 0.1,
     "inp": 200
   },
-  "totalSamples": 6,
+  "totalSamples": 11,
   "sufficientRoutes": 0,
   "cwvPassRate": null,
   "cwvPassRouteCount": 0,
@@ -29,25 +29,25 @@
       }
     },
     "/games/franchise-architect/": {
-      "samples": 2,
+      "samples": 4,
       "sufficient": false,
       "cwvPass": true,
       "p75": {
-        "lcp": 520,
-        "cls": 0.0015,
+        "lcp": 1024,
+        "cls": 0.0053,
         "inp": 80,
-        "fcp": 520,
+        "fcp": 1024,
         "ttfb": 129
       }
     },
     "/games/gridiron-gm/": {
-      "samples": 3,
+      "samples": 6,
       "sufficient": false,
       "cwvPass": true,
       "p75": {
         "lcp": 1796,
         "cls": 0.0015,
-        "inp": 152,
+        "inp": 112,
         "fcp": 1796,
         "ttfb": 759
       }

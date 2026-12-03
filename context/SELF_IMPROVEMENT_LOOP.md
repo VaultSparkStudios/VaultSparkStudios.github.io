@@ -7,11 +7,11 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 ---
 
 <!-- rolling-status-start -->
-## Rolling Status (partial delivery record)
-Sparkline (last8):939 ·939 ·939 ·939 ·939 ·939 ·835 ·740 (↓)
-Avgs — 3:838.0 |5:878.4 |10:908.7
-Last session:2026-12-02 |Session 418 |Total:740/1000 |Velocity:1 |Recorded [DEBT] delta:0 (stable)
-  └ E9 qualification failed173 on derived-data drift; scoped data fix clean-build verified; auth guard approval/staging/production remain open.
+## Rolling Status (founder closeout; partial original arc)
+Sparkline (last8):939 ·939 ·939 ·939 ·939 ·939 ·835 ·802
+Avgs — 3:858.7 |5:890.8 |10:914.9
+Last session:2026-12-03 |Session 418 |Total:802/1000 |Velocity:1 |Recorded [DEBT] delta:0 (stable)
+  └ All22 catalog identities delivered; original account/provider and new native arc remain open.
 <!-- rolling-status-end -->
 
 > Older entries through S401 live verbatim in `context/archive/SIL_S1-S401.md` (exact committed pre-rotation snapshot). Recent complete entries follow.
@@ -2384,3 +2384,40 @@ E8 passed normal build,full565 and all four hosted workflows. Installer format r
 ## S418 derived-data correction — 2026-12-02
 
 E9 failed173 locally and in compliance after a missing pre-capture derived-data commit caused timestamp drift. The original observed data was preserved, its canonical outputs committed, and the PI bytes remained stable through repeated generation and a clean build. Future captures require the final approved source. Guard readiness110/110 is offline code evidence only. Score740/1000 and velocity1 remain unchanged. Improvement commitments: commit owning public-data outputs before source freeze; verify clean-rebuild byte stability before taking new screenshots. Both remain acceptance requirements on TASK_BOARD.
+
+## S418 continuation — catalog card delivery — 2026-12-03
+
+All22 identities shipped through staging and production with308 inspected panels,215 mobile cells and exact-candidate hosted checks. Preserving built output separately exposed81 raw/compiled payload differences; exact committed staging parity resolved them. Immutable bytes and canonical rendering were verified separately under edge HTML injection. Two completed SIL commitments are recorded in TASK_BOARD. This is a partial delivery record; no new full-session score or native arc completion is claimed.
+
+
+## Session 418 — 2026-12-03 — explicit closeout reconciliation
+
+Intent: partial original arc, achieved catalog-card addition. SIL v3 ten-category score: devHealth 88 · creativeAlignment 94 · momentum 66 · engagement 76 · processQuality 62 · crossRepoCoherence 85 · securityPosture 88 · ecosystemIntegration 82 · capitalEfficiency 75 · automationCoverage 86. Total:802/1000 (prior partial740; delta+62). Velocity1; debt unchanged.
+
+Website lens: presentation is evidenced by308 fresh panel reviews and215 mobile cells; content freshness and performance are evidenced by the exact release workflows, not inferred conversion or field-vitals gains. Account/provider acceptance remains partial. Repeated source/capture and raw/compiled reconciliation reduced process efficiency; no unmeasured spend or baseline improvement is invented.
+
+Completed SIL commitments: exact committed payload staging; separate immutable/canonical production verification. Future insight: finalize closeout metadata before the final source freeze so verification does not repeatedly chase bookkeeping. No extra implementation scope is selected.
+
+### 2026-12-03 — Session 418 addendum | Score revised: 740 → 802 | Kind: founder closeout
+
+**Total: 802/1000** | Velocity: 1
+
+| Category | Now |
+|---|---:|
+| Dev Health | 88 |
+| Creative Alignment | 94 |
+| Momentum | 66 |
+| Engagement | 76 |
+| Process Quality | 62 |
+| Cross-Repo Coherence | 85 |
+| Security Posture | 88 |
+| Ecosystem Integration | 82 |
+| Capital Efficiency | 75 |
+| Automation Coverage | 86 |
+
+This canonical revision supersedes the earlier partial S418 score in parser consumers while preserving its historical entry. Original goal acceptance remains partial.
+
+
+### Append-only score reading — 2026-12-03
+
+A focused regression exposed a reader choosing the older partial entry over the later explicit revision for the same session. The reader now selects the later scored entry, with higher-session priority retained. Historical entries and the current ten category values remain unchanged. Further qualification is reported by actual receipts.

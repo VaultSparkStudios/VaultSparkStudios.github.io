@@ -1,9 +1,18 @@
+## S418 founder closeout — 2026-12-03
+
+- [x] Deliver all22 personalized catalog identities; staging, production and exact-candidate CI verified.
+- [x] Reconcile context, creative direction, memory and partial outcome records for explicit closeout, including append-only score revision ordering.
+- [ ] Preserve and resume original account/provider outcomes with a trusted existing staging actor; fixture authorization is already recorded.
+- [ ] Run the new native goal's full arc after recovery; no prior session is borrowed as completion.
+
 ## Landing-page card identities — 2026-12-02
 
 - [x] Review all 12 project and 10 game/world names against the current catalog and detail pages.
 - [x] Add individual artwork and visible live title lockups in the owning generators; retain catalog status and destination links.
-- [ ] Finish the source build and final rendered verification, including Voidfall's declared red identity.
-- [ ] Deploy to staging and production and verify the served cards.
+- [x] Finish the source build and final rendered verification, including Voidfall's declared red identity:308 reviewed panels,215 mobile cases, exact-candidate hosted checks passed.
+- [x] Deploy to staging and production and verify the served cards: candidate62b04b592f, production workflow47017416939, eight public-domain browser cases passed.
+- [x] [SIL][S418] Establish exact committed payload parity before promotion; preserve the compiled proof tree separately.
+- [x] [SIL][S418] Verify immutable production bytes and canonical browser rendering separately when edge browser checks alter HTML.
 
 ## S418 recovery — current source acceptance pending — 2026-12-02
 

@@ -754,3 +754,14 @@ E8 b6494b84 passed the normal build, all565 checks and all four observed hosted 
 ## S418 verified failure and scoped next approval — 2026-12-02
 
 S418 remains open. The archive producer now uses an explicit compatible format with the same pinned runtime and unchanged extractor;12 focused cases and the real4101-file inventory passed. G35/R36 produced105 freshly inspected core originals with zero carry and215 passing mobile cases. E9 was pushed normally, but both full565 and hosted compliance failed at step173 because regenerated public-intelligence data changed after the visual receipt. E2E, accessibility and local Lighthouse passed; Pages remained held. The cause was a missing pre-capture commit of derived public data after the project-status update. The four canonical outputs are corrected; public-intelligence bytes stayed unchanged through two generator runs and the clean R38 build at c813dd6b. That is a scoped stability result, not fresh release acceptance. Old failed operations and receipts remain preserved. No staging or production activation is claimed. All three paused metadata workflows were restored and confirmed active; the owned recovery timer was stopped. The private staging-only existing-user guard and its verification harness passed110 offline cases and independent code-readiness review. They remain unapplied because AGENTS requires escalation before auth/security-flow changes. The founder can sign in when ready; this offer is not approval for the new guard. Kit access is still unavailable and the latest Desk inference probe still returns404 without an applied owner repair. Keep Brevo; Envolt newsletter consent/delivery remains unproved.
+
+## S418 continuation — 2026-12-03 — catalog cards delivered
+
+Upgraded12 project and10 game/world identities with visible names and individual artwork. Candidate62b04b592f passed required CI, exact staging payload verification, production workflow47017416939 and served browser/file readback. Final production deployment20e2455f retains the existing application baseline. Account/provider outcomes and the new native arc remain open.
+
+
+## S418 explicit founder closeout — 2026-12-03
+
+Catalog delivery is verified at62b04b592f (production workflow47017416939). Founder requested complete writeback, memory, CDR, normal main publication and gated deployment. Original account/provider work remains partial; no native arc completion, new identity or expanded production permission is claimed. Closeout score802/1000, velocity1 catalog outcome.
+
+S418 closeout follow-through: a later full run reached302 and exposed same-session score ordering (old740 versus explicit802 revision). A regression reproduced the error; the parser now selects the later scored revision without changing historical entries. Two focused tests and independent review passed. Exact-candidate release acceptance is still separate.

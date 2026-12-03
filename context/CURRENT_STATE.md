@@ -1,6 +1,14 @@
+## S418 founder closeout — 2026-12-03
+
+The project/game card request is achieved: twelve project and ten game/world identities have visible names and individual artwork, verified on staging and production. Release62b04b592f passed308 manually inspected panels,215 mobile cells and all three required hosted workflows. Production workflow47017416939 and Pages deployment20e2455f passed immutable-byte and canonical-browser readback. This is a content release retaining the existing application and Worker baseline.
+
+Closeout reliability now preserves append-only score history while selecting the latest scored revision within each session; the regression tests and independent review passed.
+
+The original arc is partial: account/investor, export/deletion, checkout/report delivery, waitlist/provider and remaining visual-system acceptance retain their original evidence gaps. Temporary isolated-staging website fixtures are authorized, but the trusted existing Obelisk actor mapping is still missing; no fixture or auth guard was applied. The new native goal's fresh arc has not started, so it is not complete. Founder-requested closeout records that disposition and does not relabel it as success.
+
 ## Landing-page card identities — 2026-12-02
 
-The `/projects/` catalog now has twelve distinct illustrated identities with live product names. The ten `/games/` game and world cards have individual scenes and title treatments, including the full Solara: Sunfall name and the intentionally sealed Project ??? alias. The generators own these changes, and existing status, descriptions and destination links are preserved. Working desktop/mobile image review covered every card in all seven themes; one complete camera run failed its animation-stability check and remains diagnostic evidence. Final source/build verification and served staging/production acceptance are pending.
+All twelve `/projects/` and ten `/games/` identities are deployed and verified on staging and production at content candidate `62b04b592f`. Names use live text with individual decorative artwork; Solara: Sunfall has its full name and Project ??? retains its sealed alias. All308 identity-panel originals were reviewed across seven themes and desktop/mobile widths;215 mobile cases and all three exact-candidate hosted workflows passed. Exact committed staging payload and production immutable files passed readback; eight public-domain browser cases verified all names. Production workflow47017416939 completed successfully. This is catalog-content acceptance; unfinished account/provider outcomes and the new native arc remain open.
 
 ## S418 recovery source checkpoint — 2026-12-02
 

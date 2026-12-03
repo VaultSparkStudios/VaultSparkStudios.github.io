@@ -16,6 +16,9 @@ export const SIL_CATEGORY_LABELS = Object.freeze({
 export function parseSilEntries(text) {
   return [...String(text).matchAll(/##[^\n]*?\bSession\s+(\d+)\b[^\n]*\n([\s\S]*?)(?=\n##\s|$)/g)]
     .map((match) => ({ session: Number(match[1]), header: match[0].split('\n')[0], body: match[2] ?? '' }))
+    // Keep append-only revisions newest first within the same session. The
+    // stable session sort still gives higher session numbers precedence.
+    .reverse()
     .sort((a, b) => b.session - a.session);
 }
 

@@ -1,6 +1,24 @@
+## Where We Left Off (Session 418)
+Last updated: 2026-12-03
+Session Intent: Founder-requested closeout, memory/context/CDR reconciliation, normal main publication and gated deployment.
+Disposition: Partial original arc; catalog card request achieved.
+
+Closeout repair: the score reader now honors the latest scored append-only revision for a session; the two focused tests, actual score-integrity check and independent review passed. Exact-candidate release qualification remains separate.
+
+### Shipped
+- All22 personalized project/game identities, with readable names and preserved catalog destinations.
+- Exact committed staging payload parity and separate immutable-byte/canonical-browser production proof.
+
+### Verification
+- Tests:215 mobile cells;308 manually reviewed panel originals; required E2E, accessibility and Lighthouse workflows passed for release62b04b592f.
+- Deploy: staging and production content verified; final Pages20e2455f, workflow47017416939. The current served content deployment receipt and exact-candidate workflow establish closeout publication/deployment acceptance separately; this handoff does not assert a future release.
+- Remaining: original account/provider outcomes and remaining shared visual-system acceptance stay partial; trusted existing staging Obelisk actor identifier requested. No optional auth guard or website fixture was applied.
+- Native goal: its fresh full arc remains unstarted; do not mark complete.
+- Preserved: compiled proof snapshots and original failed captures remain retained; prior catalog-release writer holds were restored; the closeout writer hold has a separate bounded restoration receipt.
+
 ## Landing-page card identities — 2026-12-02
 
-The founder added a review and upgrade of all twelve `/projects/` and ten `/games/` title cards to the authorized release work. Live catalog names now sit in individual illustrated identity panels; generators preserve the changes through builds. Solara: Sunfall uses its full name, Project ??? retains its sealed alias, and Voidfall follows its declared red palette. Working desktop/mobile review found readable names and distinct artwork in every theme. Final candidate build, rendered receipt, staging and production readback remain pending. Existing unfinished account/provider outcomes remain separate; this checkpoint does not complete the new native arc.
+All twelve `/projects/` and ten `/games/` title cards are upgraded, pushed normally and live. Candidate62b04b592f passed the three required hosted workflows, exact committed staging content parity, production workflow47017416939, immutable file readback and eight canonical browser cases. All308 fresh identity-panel originals were reviewed across seven themes and both widths;215 mobile cases passed. Final production Pages deployment20e2455f retains the prior application/Worker baseline. Solara: Sunfall uses its full name, Project ??? retains its sealed alias, and Voidfall uses its declared red palette. Existing account/provider acceptance remains unfinished; the requested staging actor identifier is pending. The optional auth guard remains unapplied. This delivery does not complete the new native arc.
 
 ## S418 recovery continuation — 2026-12-02
 

@@ -1,17 +1,17 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-11-20T06:00:20.087Z",
+  "generatedAt": "2026-12-03T08:18:02.874Z",
   "generatedBy": "scripts/check-rum-export-path.mjs",
   "ok": false,
-  "status": "empty",
-  "totalSamples": 0,
+  "status": "warming",
+  "totalSamples": 11,
   "sufficientRoutes": 0,
   "detectedSources": [
     "data/rum-history.ndjson",
     ".cache/rum-raw"
   ],
   "findings": [
-    "RUM summary has 0 samples"
+    "RUM has 11 sample(s), below sufficient route threshold"
   ],
   "nextAction": "Export recent Worker RUM rows into data/rum-raw.ndjson or data/rum-history.ndjson, then run `npm run rum:summary`."
 }

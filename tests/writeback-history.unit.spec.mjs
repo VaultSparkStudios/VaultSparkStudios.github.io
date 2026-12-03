@@ -5,6 +5,23 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from '../scripts/lib/safe-spawn.mjs';
 import { readCommits, run, WRITE_BACK_ANCHOR } from '../scripts/check-writeback-currency.mjs';
+import { latestSilSnapshot } from '../scripts/lib/sil-source.mjs';
+
+test('append-only SIL revisions supersede earlier scores for the same session', () => {
+  const ledger = [
+    '## Session 418 — partial\nTotal: 740/1000\n| Process Quality | 30 |',
+    '## Session 418 — verified closeout revision\nTotal: 802/1000\n| Process Quality | 62 |',
+    '## Session 419 — unscored continuation\nNo score awarded.',
+    '## Session 417 — historical correction\nTotal: 999/1000',
+  ].join('\n\n');
+  const latest = latestSilSnapshot(ledger);
+  assert.equal(latest.session, 418);
+  assert.equal(latest.total, 802);
+  assert.equal(latest.categories.processQuality, 62);
+  const newer = latestSilSnapshot('## Session 420\nTotal: 900/1000\n\n' + ledger);
+  assert.equal(newer.session, 420);
+  assert.equal(newer.total, 900);
+});
 
 test('real merge closeout remains observable and subsequent abandoned work remains debt', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vss-writeback-history-'));

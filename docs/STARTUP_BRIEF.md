@@ -1,6 +1,6 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
 <!-- generated-at: 2026-12-03 (last closed Session 418; active/next Session 419) -->
-<!-- semantic-freshness: hash=d6568e65a5d7736d next=419 silSession=418 silScore=740 handoff=- tests=- -->
+<!-- semantic-freshness: hash=87b256a3147b9d9a next=419 silSession=418 silScore=802 handoff=418 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
@@ -20,7 +20,7 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S418) - WHAT SHIPPED ══════════════════════════╗
-║  S418 recovery: retire the leftover automatic guide under exist  ║
+║  S418 founder closeout: all22 catalog identities delivered; rem  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -41,55 +41,55 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    740/1000   █████████████████░░░░░░░   74%                     ║
-║    SIL v3.0  ·  Avg3: 838  ·  Velocity 1→                        ║
-║    Last active: 1d  ·  Last closeout: 1d  ·  (active = newest…   ║
+║    802/1000   ███████████████████░░░░░   80%                     ║
+║    SIL v3.0  ·  Avg3: 858.7  ·  Velocity 1→                      ║
+║    Last active: 0d  ·  Last closeout: 0d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
-║    Dev Health        95    ██████████  ▇▇▇▇▇▇▇▇ →                ║
+║    Dev Health        88    █████████░  ▇▇▇▇▇▇▇▇ →                ║
 ║    Alignment         94    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Momentum          92    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Engagement        96    ██████████  ▇▇▇▇▇▇▇▇ →                ║
-║    Process Qual      88    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Coherence         75    ████████░░  ········ →                ║
-║    Security          82    ████████░░  ········ →                ║
-║    Ecosystem         60    ██████░░░░  ········ →                ║
-║    Capital           90    █████████░  ········ →                ║
-║    Automation        70    ███████░░░  ········ →                ║
+║    Momentum          66    ███████░░░  ▇▇▇▇▇▇▇▅ →                ║
+║    Engagement        76    ████████░░  ▇▇▇▇▇▇▇▆ →                ║
+║    Process Qual      62    ██████░░░░  ▇▇▇▇▇▇▇▅ →                ║
+║    Coherence         85    █████████░  ········ →                ║
+║    Security          88    █████████░  ········ →                ║
+║    Ecosystem         82    ████████░░  ········ →                ║
+║    Capital           75    ████████░░  ········ →                ║
+║    Automation        86    █████████░  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ WHERE WE LEFT OFF  ·  Session 418 ═══════════════════════════╗
 ║  Shipped:  see LATEST_HANDOFF.md                                 ║
-║  Tests:    Source UNVERIFIED: 433/565 steps; partial (changed…   ║
+║  Tests:    Source UNVERIFIED: 301/565 steps; 1 failed;…          ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no session lock — agent identity unavailable, so there is…   ║
+║     no ledger measurement yet this session — a byte estimate…    ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⚠  Tests         Source UNVERIFIED: 433/565 steps; partial…     ║
+║  ⚠  Tests         Source UNVERIFIED: 301/565 steps; 1 failed;…   ║
 ║  ⚠  Velocity      1   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   39d                                            ║
-║  ✓  IGNIS         44792 FORGE  ·  2d old                         ║
-║  ⛔  Truth         yellow — bounded repairs and fresh…            ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
+║  ✓  IGNIS         45695 FORGE  ·  0d old                         ║
+║  ⛔  Truth         yellow — catalog content verified; original…   ║
+║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
-║  ✓  Entropy       0.175  (healthy)                               ║
+║  ✓  Entropy       0.172  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
+║  ✓  Revenue sig.  5d old (2026-11-28)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  5/56 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -115,26 +115,26 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  0/1000  (↓740 vs current 740)                       ║
-║  All categories forecast stable or rising.                       ║
+║  Projected:  798/1000  (↓4 vs current 802)                       ║
+║  At-risk:    Momentum Δ-3                                        ║
 ║  Calibration: MAE 264.6 over last 10 forecasts                   ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Finish the source build and final rendered  ║
-║        Finish the source build and final rendered verification,  ║
+║   96  [PRODUCT]      Run the new native goal's full arc after r  ║
+║        Run the new native goal's full arc after recovery; no pr  ║
 ║                                                                  ║
-║   83  [VERIFY]       Deploy to staging and production and verif  ║
-║        Deploy to staging and production and verify the served c  ║
-║                                                                  ║
-║   81  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
+║   84  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
 ║        Kit access, Desk cloud repair and D-S434 production scop  ║
 ║                                                                  ║
-║   80  [VERIFY]       Verify fresh rendered evidence for reopene  ║
+║   83  [VERIFY]       Verify fresh rendered evidence for reopene  ║
 ║        Verify fresh rendered evidence for reopened outcome9, th  ║
 ║                                                                  ║
-║   78  [PRODUCT]      S417 account/current staging/production ac  ║
+║   81  [PRODUCT]      S417 account/current staging/production ac  ║
 ║        S417 account/current staging/production acceptance and e  ║
+║                                                                  ║
+║   78  [PRODUCT]      Exact hosted acceptance/current frontend a  ║
+║        Exact hosted acceptance/current frontend activation: E7   ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

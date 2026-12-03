@@ -1,58 +1,40 @@
 {
   "schemaVersion": "2.0",
-  "generatedAt": "2026-11-09T00:00:00.000Z",
+  "generatedAt": "2026-12-03T00:00:00.000Z",
   "windowDays": 7,
   "minSamples": 50,
-  "evidenceState": "stale",
+  "evidenceState": "thin",
   "currentVerdict": "unavailable",
-  "status": "stale",
+  "status": "thin",
   "ok": null,
   "coverage": {
-    "totalRows": 455,
-    "observedRoutes": 57,
+    "totalRows": 397,
+    "observedRoutes": 5,
     "sufficientRoutes": 0,
-    "latestDay": "2026-11-09",
-    "latestAgeDays": 11,
+    "latestDay": "2026-12-03",
+    "latestAgeDays": 0,
     "freshnessMaxDays": 7,
-    "currentFresh": false
+    "currentFresh": true
   },
   "comparison": {
     "basis": "last-known-observation",
-    "latestStart": "2026-11-03",
-    "latestEndExclusive": "2026-11-10",
-    "previousStart": "2026-10-27"
+    "latestStart": "2026-11-27",
+    "latestEndExclusive": "2026-12-04",
+    "previousStart": "2026-11-20"
   },
   "routes": {
-    "/games/": {
-      "currentSamples": 8,
-      "previousSamples": 10,
+    "/games/franchise-architect/": {
+      "currentSamples": 4,
+      "previousSamples": 3,
       "sufficient": false,
       "current": {
-        "lcpP75": 1716,
-        "clsP75": 0.0768,
+        "lcpP75": 520,
+        "clsP75": 0.0015,
         "inpP75": 0
       },
       "previous": {
-        "lcpP75": 664,
-        "clsP75": 0.1036,
-        "inpP75": 48
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/games/franchise-architect/": {
-      "currentSamples": 20,
-      "previousSamples": 20,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 1012,
-        "clsP75": 0.0013,
-        "inpP75": 40
-      },
-      "previous": {
-        "lcpP75": 1668,
-        "clsP75": 0.0058,
+        "lcpP75": 186,
+        "clsP75": 0,
         "inpP75": 0
       },
       "lcpDeltaPct": null,
@@ -60,206 +42,26 @@
       "status": "insufficient"
     },
     "/games/gridiron-gm/": {
-      "currentSamples": 33,
-      "previousSamples": 38,
+      "currentSamples": 6,
+      "previousSamples": 5,
       "sufficient": false,
       "current": {
-        "lcpP75": 1176,
-        "clsP75": 0.0091,
-        "inpP75": 120
-      },
-      "previous": {
-        "lcpP75": 1424,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/games/solara/": {
-      "currentSamples": 19,
-      "previousSamples": 12,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 1024,
-        "clsP75": 0.005549999999999999,
-        "inpP75": 0
-      },
-      "previous": {
-        "lcpP75": 1860,
-        "clsP75": 0.0179,
-        "inpP75": 112
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/games/vaultfront/": {
-      "currentSamples": 5,
-      "previousSamples": 4,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 2508,
-        "clsP75": 0.0075,
-        "inpP75": 0
-      },
-      "previous": {
-        "lcpP75": 3898,
-        "clsP75": 0.01815,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/play/": {
-      "currentSamples": 1,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 468,
-        "clsP75": 0,
-        "inpP75": 0
-      },
-      "previous": {
-        "lcpP75": 9716,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/studio/": {
-      "currentSamples": 1,
-      "previousSamples": 0,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 337,
+        "lcpP75": 900,
         "clsP75": 0,
         "inpP75": 40
       },
       "previous": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
+        "lcpP75": 451.5,
+        "clsP75": 0,
+        "inpP75": 20
       },
       "lcpDeltaPct": null,
       "clsDelta": null,
       "status": "insufficient"
     },
-    "/": {
-      "currentSamples": 10,
-      "previousSamples": 20,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 1428,
-        "clsP75": 0.0028,
-        "inpP75": 0
-      },
-      "previous": {
-        "lcpP75": 2520,
-        "clsP75": 0.0316,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/how-we-build/": {
+    "/games/": {
       "currentSamples": 1,
       "previousSamples": 0,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 136,
-        "clsP75": 0.0009,
-        "inpP75": 64
-      },
-      "previous": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/news/2026-08-31/inside-metas-push-to-put-robots-to-work-in/": {
-      "currentSamples": 1,
-      "previousSamples": 0,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 1100,
-        "clsP75": 0.0009,
-        "inpP75": 0
-      },
-      "previous": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/news/2026-09-18/anthropic-and-openai-hunt-for-smaller-data-center-deals/": {
-      "currentSamples": 2,
-      "previousSamples": 0,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 4668,
-        "clsP75": 0.0017,
-        "inpP75": 0
-      },
-      "previous": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/projects/promogrind/": {
-      "currentSamples": 1,
-      "previousSamples": 3,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 144,
-        "clsP75": 0.0009,
-        "inpP75": 56
-      },
-      "previous": {
-        "lcpP75": 4562,
-        "clsP75": 0.0082,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/news/2026-09-20/openai-and-anthropic-oversold-ai-security-breaches/": {
-      "currentSamples": 2,
-      "previousSamples": 0,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 364,
-        "clsP75": 0.0017,
-        "inpP75": 0
-      },
-      "previous": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/membership/": {
-      "currentSamples": 1,
-      "previousSamples": 4,
       "sufficient": false,
       "current": {
         "lcpP75": 0,
@@ -267,42 +69,6 @@
         "inpP75": 0
       },
       "previous": {
-        "lcpP75": 7676,
-        "clsP75": 0.8015,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/faq/": {
-      "currentSamples": 1,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 2156,
-        "clsP75": 0.0024,
-        "inpP75": 0
-      },
-      "previous": {
-        "lcpP75": 6724,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/news/2026-09-18/anthropic-and-openai-hunt-for-smaller-data-center-deals": {
-      "currentSamples": 1,
-      "previousSamples": 0,
-      "sufficient": false,
-      "current": {
-        "lcpP75": 1140,
-        "clsP75": 0.0018,
-        "inpP75": 0
-      },
-      "previous": {
         "lcpP75": null,
         "clsP75": null,
         "inpP75": null
@@ -311,43 +77,7 @@
       "clsDelta": null,
       "status": "insufficient"
     },
-    "/games/call-of-doodie/": {
-      "currentSamples": 0,
-      "previousSamples": 4,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 912,
-        "clsP75": 0.0215,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/leaderboards/": {
-      "currentSamples": 0,
-      "previousSamples": 5,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 8942,
-        "clsP75": 0.0054,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/studio-pulse/": {
+    "/news/2026-09-09/muse-metas-new-personal-ai-agent-needs-you-to": {
       "currentSamples": 0,
       "previousSamples": 1,
       "sufficient": false,
@@ -357,7 +87,7 @@
         "inpP75": null
       },
       "previous": {
-        "lcpP75": 470,
+        "lcpP75": 6384,
         "clsP75": 0,
         "inpP75": 0
       },
@@ -365,7 +95,7 @@
       "clsDelta": null,
       "status": "insufficient"
     },
-    "/api/": {
+    "/": {
       "currentSamples": 0,
       "previousSamples": 1,
       "sufficient": false,
@@ -375,674 +105,8 @@
         "inpP75": null
       },
       "previous": {
-        "lcpP75": 444,
-        "clsP75": 0.0073,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/changelog/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 892,
-        "clsP75": 0.0045,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/universe/": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 4172,
-        "clsP75": 0.0051,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/collaborate/": {
-      "currentSamples": 0,
-      "previousSamples": 3,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 5534,
-        "clsP75": 0.0064,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/contact/": {
-      "currentSamples": 0,
-      "previousSamples": 4,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 788,
-        "clsP75": 0.0178,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/projects/": {
-      "currentSamples": 0,
-      "previousSamples": 3,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 6178,
-        "clsP75": 0.00975,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/accessibility/": {
-      "currentSamples": 0,
-      "previousSamples": 3,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 9244,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/ai-vs-si/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 10752,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/community/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 9240,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/dispatch/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 8848,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/evidence/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 6560,
-        "clsP75": 0.0088,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/games/mindframe/": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 5258,
-        "clsP75": 0.0191,
-        "inpP75": 48
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/games/the-exodus/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 6272,
-        "clsP75": 0.0273,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/ignis/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 576,
+        "lcpP75": 656,
         "clsP75": 0,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/invite/": {
-      "currentSamples": 0,
-      "previousSamples": 3,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 8956,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/journal/q1-2026-dispatch/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 3368,
-        "clsP75": 0.0017,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/news/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 15308,
-        "clsP75": 0.0088,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/news/2026-08-24/metaroce-a-new-rdma-transport-built-for-ai-scale/": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 392,
-        "clsP75": 0.0017,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/pathways/": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 7416,
-        "clsP75": 0.0553,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/projects/concurrent/": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 8420,
-        "clsP75": 0.0253,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/projects/obelisk/": {
-      "currentSamples": 0,
-      "previousSamples": 3,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 15088,
-        "clsP75": 0.0239,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/projects/ouren/": {
-      "currentSamples": 0,
-      "previousSamples": 3,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 12716,
-        "clsP75": 0.0281,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/projects/seamline/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 7376,
-        "clsP75": 0.0305,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/projects/shadow/": {
-      "currentSamples": 0,
-      "previousSamples": 3,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 15904,
-        "clsP75": 0.0255,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/projects/sparkraid/": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 9372,
-        "clsP75": 0.0239,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/projects/veilos/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 12460,
-        "clsP75": 0.0106,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/projects/velaxis/": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 11620,
-        "clsP75": 0.0332,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/rights/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 10940,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/search/": {
-      "currentSamples": 0,
-      "previousSamples": 3,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 16068,
-        "clsP75": 0.4476,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/security/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 9612,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/sitemap-page/": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 9440,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/social/": {
-      "currentSamples": 0,
-      "previousSamples": 3,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 16456,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/synthetic-intelligence/": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 14412,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/universe/dreadspike/": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 14508,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/universe/voidfall/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 9344,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/vault/tombstones/": {
-      "currentSamples": 0,
-      "previousSamples": 3,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 13988,
-        "clsP75": 0.0091,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/news/2026-09-29/anthropic-warns-of-existential-ai-risks-to-humanity-in": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 696,
-        "clsP75": 0.0018,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/journal/roadmap-goes-public/": {
-      "currentSamples": 0,
-      "previousSamples": 2,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 1160,
-        "clsP75": 0.0017,
         "inpP75": 0
       },
       "lcpDeltaPct": null,

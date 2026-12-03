@@ -1,3 +1,14 @@
+## S418 closeout truth — 2026-12-03
+
+Last reviewed: 2026-12-03
+Overall status: yellow — catalog content verified; original account/provider and native-arc acceptance remain partial.
+
+Catalog-content acceptance is verified at62b04b592f. The original arc remains partial, and the new native full arc is unstarted. Source checks, rendered review, staging, content deployment, authenticated journeys and provider acceptance are separate claims. Closeout metadata publication is not a new authentication or lifecycle approval.
+
+## Catalog card delivery — 2026-12-03
+
+All22 public catalog identities are verified on staging and production at content candidate62b04b592f; workflow47017416939 and final deployment20e2455f passed. All308 fresh panel originals were inspected,215 mobile cases passed, and the three exact-candidate hosted workflows succeeded. Immutable production bytes and canonical browser names passed separately; canonical HTML includes an observed edge browser-check injection. This scoped delivery does not establish protected account/provider acceptance or completion of the new native arc. Earlier failed proofs below remain historical.
+
 ## S418 approval handoff — 2026-12-02
 
 S418 remains open. The archive producer now uses an explicit compatible format with the same pinned runtime and unchanged extractor;12 focused cases and the real4101-file inventory passed. G35/R36 produced105 freshly inspected core originals with zero carry and215 passing mobile cases. E9 was pushed normally, but both full565 and hosted compliance failed at step173 because regenerated public-intelligence data changed after the visual receipt. E2E, accessibility and local Lighthouse passed; Pages remained held. The cause was a missing pre-capture commit of derived public data after the project-status update. The four canonical outputs are corrected; public-intelligence bytes stayed unchanged through two generator runs and the clean R38 build at c813dd6b. That is a scoped stability result, not fresh release acceptance. Old failed operations and receipts remain preserved. No staging or production activation is claimed. All three paused metadata workflows were restored and confirmed active; the owned recovery timer was stopped. The private staging-only existing-user guard and its verification harness passed110 offline cases and independent code-readiness review. They remain unapplied because AGENTS requires escalation before auth/security-flow changes. The founder can sign in when ready; this offer is not approval for the new guard. Kit access is still unavailable and the latest Desk inference probe still returns404 without an applied owner repair. Keep Brevo; Envolt newsletter consent/delivery remains unproved.
