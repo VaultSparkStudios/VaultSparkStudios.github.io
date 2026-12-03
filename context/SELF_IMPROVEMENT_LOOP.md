@@ -2421,3 +2421,11 @@ This canonical revision supersedes the earlier partial S418 score in parser cons
 ### Append-only score reading — 2026-12-03
 
 A focused regression exposed a reader choosing the older partial entry over the later explicit revision for the same session. The reader now selects the later scored entry, with higher-session priority retained. Historical entries and the current ten category values remain unchanged. Further qualification is reported by actual receipts.
+
+### S418 addendum — final closeout publication, 2026-12-03
+
+The final content candidate `0219b567211d612cb98846392bb34a93ec191832` was normally pushed to main and deployed to staging and production. Production workflow [47081722272](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47081722272) succeeded; final Pages deployment `e803d67b-b284-40b7-b6e3-d566a03aceb2` serves 793 promoted paths. The production Worker remains `1226cfc6-d1af-45b5-bddd-4de97e5f2bf5` with unchanged metadata and bundle hashes. The exact content receipt, continuity head and history agree on `4fa0dd2aa88a33aa9bb58a235c151ca79a4c920bc457ce55ef8ef3e8ae878e19`.
+
+The full suite passed 565/565; exact-candidate E2E, Lighthouse and accessibility workflows passed. Five catalog files match committed bytes at the final immutable origin, and eight canonical browser cases verified 88 name observations across desktop/mobile and dark/light. Earlier seven-theme panel review remains separately attributed. Both agent memories, private creative-direction record and internal Ark handoffs were updated; delivery does not imply recipient application. Generated build outputs were preserved with raw-byte copies and stash `cfd71e3ef2530dadf335230ef235107e7e5af3a0`. All three temporarily paused writers are active again.
+
+This records publication after the main closeout write-back, including the intervening generated-contract reconciliation and visual evidence commits. It does not revise the scored 802/1000 entry or add feature credit. Original protected-account/provider tasks remain partial; the fresh native full arc remains unstarted. No global goal completion is claimed. This addendum is documentation of the verified release, not a new application candidate.
