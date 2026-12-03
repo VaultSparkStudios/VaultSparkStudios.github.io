@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-03T09:50:48.526Z",
+  "generatedAt": "2026-12-03T10:03:11.722Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
-  "browserGatesGreen": false,
-  "verifiedBrowserHeadSha": null,
+  "browserGatesGreen": true,
+  "verifiedBrowserHeadSha": "0219b567211d612cb98846392bb34a93ec191832",
   "hasDeadCron": false,
   "hasScheduledUnknown": true,
   "hasScheduledStale": false,
@@ -15,9 +15,9 @@
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "in_progress",
+  "terminalState": "unknown",
   "knownTerminalBlockers": [],
-  "summary": "Production deployment is stranded for 3 consecutive receipts. CI gates are still running.",
+  "summary": "Production deployment is stranded for 3 consecutive receipts. CI gate status is unknown.",
   "deploymentReconciliation": {
     "state": "stranded",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-03T07:41:52.627Z",
     "currentBehindStreak": 3,
     "newestGradableAt": "2026-12-03T07:41:52.627Z",
-    "newestAgeHours": 2.1,
+    "newestAgeHours": 2.4,
     "maxAgeHours": 48,
     "stale": false,
     "strandedAlert": true
@@ -37,10 +37,10 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-03T09:40:08Z",
+      "status": "success",
+      "rawStatus": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-12-03T10:00:00Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47078286900",
       "headSha": "0219b567211d612cb98846392bb34a93ec191832",
       "event": "push"
@@ -57,10 +57,10 @@
     },
     {
       "name": "Lighthouse CI",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-03T09:49:03Z",
+      "status": "success",
+      "rawStatus": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-12-03T09:59:28Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47078286895",
       "headSha": "0219b567211d612cb98846392bb34a93ec191832",
       "event": "push"
@@ -89,7 +89,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.24,
+      "ageHours": 0.44,
       "staleAfterHours": 48
     },
     {
@@ -102,7 +102,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 0.54,
+      "ageHours": 0.74,
       "staleAfterHours": 48
     },
     {
@@ -115,7 +115,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.76,
+      "ageHours": 2.96,
       "staleAfterHours": 48
     },
     {
@@ -128,7 +128,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 10.18,
+      "ageHours": 10.38,
       "staleAfterHours": 48
     },
     {
@@ -152,7 +152,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.47,
+      "ageHours": 2.68,
       "staleAfterHours": 48
     },
     {
@@ -176,7 +176,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.16,
+      "ageHours": 3.36,
       "staleAfterHours": 48
     },
     {
@@ -195,13 +195,12 @@
       "lastConclusion": "success",
       "lastUpdatedAt": "2026-12-03T06:39:48Z",
       "recentConclusions": [
-        "success",
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.18,
+      "ageHours": 3.39,
       "staleAfterHours": 48
     },
     {
@@ -215,7 +214,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.75,
+      "ageHours": 2.96,
       "staleAfterHours": 48
     },
     {
@@ -239,7 +238,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 5.21,
+      "ageHours": 5.41,
       "staleAfterHours": 48
     },
     {
@@ -252,7 +251,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.56,
+      "ageHours": 2.77,
       "staleAfterHours": 48
     },
     {
@@ -267,7 +266,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 4.56,
+      "ageHours": 4.76,
       "staleAfterHours": 48
     },
     {
