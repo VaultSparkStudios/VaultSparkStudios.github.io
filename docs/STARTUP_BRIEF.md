@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-02 (last closed Session 418; active/next Session 419) -->
+<!-- generated-at: 2026-12-03 (last closed Session 418; active/next Session 419) -->
 <!-- semantic-freshness: hash=d6568e65a5d7736d next=419 silSession=418 silScore=740 handoff=- tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 418 · active/next Session 419 · generated 2026-12-02.
+> **Fast-boot brief** — last closed Session 418 · active/next Session 419 · generated 2026-12-03.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,7 +15,7 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 419 · 2026-12-02 · FOUNDER MODE                         ║
+║  Session 419 · 2026-12-03 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -43,7 +43,7 @@
 ║                                                                  ║
 ║    740/1000   █████████████████░░░░░░░   74%                     ║
 ║    SIL v3.0  ·  Avg3: 838  ·  Velocity 1→                        ║
-║    Last active: 0d  ·  Last closeout: 0d  ·  (active = newest…   ║
+║    Last active: 1d  ·  Last closeout: 1d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -69,7 +69,7 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no ledger measurement yet this session — a byte estimate…    ║
+║     no session lock — agent identity unavailable, so there is…   ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -77,27 +77,27 @@
 ║  ⚠  Tests         Source UNVERIFIED: 433/565 steps; partial…     ║
 ║  ⚠  Velocity      1   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ⛔  Context age   38d                                            ║
-║  ✓  IGNIS         44792 FORGE  ·  1d old                         ║
+║  ⛔  Context age   39d                                            ║
+║  ✓  IGNIS         44792 FORGE  ·  2d old                         ║
 ║  ⛔  Truth         yellow — bounded repairs and fresh…            ║
-║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
+║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.175  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  4d old (2026-11-28)                            ║
+║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ✓  Codex trust   trusted project active                         ║
+║  ⚠  Codex trust   local hooks/config not trusted                 ║
 ║  ⚠  Canon adopt.  5/56 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ FOUNDER UNLOCKS ═════════════════════════════════════════════╗
 ║  Single founder actions that reopen sprint surface:              ║
-║   101d · Authorize or decline immutable warm-origin migrati      ║
-║   101d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
+║   102d · Authorize or decline immutable warm-origin migrati      ║
+║   102d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ ORCHESTRATOR ════════════════════════════════════════════════╗
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [VERIFY]       Post-push CI confirmation                   ║
-║        The current implementation is only complete once the rem  ║
+║   96  [PRODUCT]      Finish the source build and final rendered  ║
+║        Finish the source build and final rendered verification,  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
+║   83  [VERIFY]       Deploy to staging and production and verif  ║
+║        Deploy to staging and production and verify the served c  ║
+║                                                                  ║
+║   81  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
 ║        Kit access, Desk cloud repair and D-S434 production scop  ║
 ║                                                                  ║
-║   86  [VERIFY]       Verify fresh rendered evidence for reopene  ║
+║   80  [VERIFY]       Verify fresh rendered evidence for reopene  ║
 ║        Verify fresh rendered evidence for reopened outcome9, th  ║
 ║                                                                  ║
-║   84  [PRODUCT]      S417 account/current staging/production ac  ║
+║   78  [PRODUCT]      S417 account/current staging/production ac  ║
 ║        S417 account/current staging/production acceptance and e  ║
-║                                                                  ║
-║   81  [PRODUCT]      Exact hosted acceptance/current frontend a  ║
-║        Exact hosted acceptance/current frontend activation: E7   ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 418 · active/next Session 419 · 2026-12-02*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 418 · active/next Session 419 · 2026-12-03*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

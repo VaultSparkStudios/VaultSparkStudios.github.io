@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-03T07:05:15.922Z",
+  "generatedAt": "2026-12-03T07:16:43.684Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -175,10 +175,10 @@
     {
       "id": "proof-freshness",
       "label": "Proof freshness",
-      "value": 83,
+      "value": 78,
       "unitOrDenominator": "percent of proof feeds fresh",
       "period": "current proof snapshot",
-      "computedAt": "2026-12-03T05:17:18.057Z",
+      "computedAt": "2026-12-03T07:16:42.805Z",
       "source": "/api/status-proof.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/status-proof.json",
@@ -187,19 +187,19 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-03T05:17:18.057Z",
+      "observedThrough": "2026-12-03T07:16:42.805Z",
       "freshnessState": "fresh",
       "category": "trust",
       "format": "percent",
-      "interpretation": "15 of 18 proof feeds are within their declared freshness windows; 3 are stale, not silently treated as green."
+      "interpretation": "14 of 18 proof feeds are within their declared freshness windows; 4 are stale, not silently treated as green."
     },
     {
       "id": "performance-samples-7d",
       "label": "Performance samples",
-      "value": 6,
+      "value": 10,
       "unitOrDenominator": "accepted anonymous route-performance observations",
       "period": "7 complete UTC days",
-      "computedAt": "2026-12-03T07:05:15.922Z",
+      "computedAt": "2026-12-03T07:16:43.684Z",
       "source": "/api/analytics-summary.json",
       "sourceType": "vaultspark-rum",
       "sourceDataset": "data/rum-history.ndjson",
@@ -234,10 +234,10 @@
     },
     "proofFreshness": {
       "source": "/api/status-proof.json",
-      "computedAt": "2026-12-03T05:17:18.057Z",
+      "computedAt": "2026-12-03T07:16:42.805Z",
       "values": {
-        "fresh": 15,
-        "stale": 3,
+        "fresh": 14,
+        "stale": 4,
         "total": 18
       }
     },
@@ -349,10 +349,14 @@
       {
         "day": "2026-11-30",
         "samples": 2
+      },
+      {
+        "day": "2026-12-02",
+        "samples": 4
       }
     ],
     "source": "/api/analytics-summary.json",
-    "computedAt": "2026-12-03T07:05:15.922Z",
+    "computedAt": "2026-12-03T07:16:43.684Z",
     "warning": "Performance samples are not an audience trend."
   },
   "reconciliation": {
