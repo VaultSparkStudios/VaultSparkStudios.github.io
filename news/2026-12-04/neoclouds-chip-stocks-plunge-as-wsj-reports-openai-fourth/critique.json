@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T00:00:00.000Z",
+  "generatedBy": "scripts/build-news-critique-packets.mjs",
+  "generatedFrom": "published Desk claim receipts and hash-bound visual review evidence; no runtime model call",
+  "story": {
+    "id": "2026-12-04/neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth",
+    "url": "https://vaultsparkstudios.com/news/2026-12-04/neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth/",
+    "claimsFeed": "https://vaultsparkstudios.com/api/news-desk-claims.ndjson"
+  },
+  "facts": [
+    {
+      "id": "fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-01-b5f67bfe61bf",
+      "hash": "b5f67bfe61bf95850e24a7825cdac30a0928d2eb50ffdd31b3dfdbcbdb30d27b",
+      "text": "The company told investors that it hit roughly $50 billion in annualized revenue at the end of September, lower than the $68 billion previously widely reported.",
+      "sourceUrl": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+      "sourceHost": "cnbc.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-04/neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth/#fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-01-b5f67bfe61bf"
+    },
+    {
+      "id": "fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-02-897d826dcea8",
+      "hash": "897d826dcea84072798e28b3639f51d88cf0e05a688f6fa1aa92561d1e3f10d6",
+      "text": "The total is almost 20% lower than OpenAI's internal target, the WSJ said.",
+      "sourceUrl": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+      "sourceHost": "cnbc.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-04/neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth/#fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-02-897d826dcea8"
+    },
+    {
+      "id": "fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-03-b539be45f219",
+      "hash": "b539be45f21902544f0e0ffa8348014c6a2531c613f77e2be5e621471111bc2e",
+      "text": "Such ads, which launched in February, hit $1 billion in annualized revenue run rate within 200 days and recently reached $3 billion.",
+      "sourceUrl": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+      "sourceHost": "cnbc.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-04/neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth/#fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-03-b539be45f219"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "stance",
+      "id": "dot:fair",
+      "persona": "dot",
+      "text": "Roughly $50 billion, not the $68 billion widely reported. The WSJ says almost 20% under internal target. Plans built on the bigger story need rechecking.",
+      "confidence": 0.72,
+      "verdict": "fair",
+      "direction": 0,
+      "factRefs": [
+        "fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-01-b5f67bfe61bf",
+        "fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-02-897d826dcea8",
+        "fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-03-b539be45f219"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "stance",
+      "id": "rex:underhyped",
+      "persona": "rex",
+      "text": "The miss is real, but ads launched in February went from $1 billion run rate within 200 days to $3 billion recently. That new line deserves more attention.",
+      "confidence": 0.64,
+      "verdict": "underhyped",
+      "direction": 1,
+      "factRefs": [
+        "fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-01-b5f67bfe61bf",
+        "fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-02-897d826dcea8",
+        "fact-2026-12-04-neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth-03-b539be45f219"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "prediction",
+      "id": "p-2026-12-04-dot-1",
+      "persona": "dot",
+      "text": "By June 30, 2027, no OpenAI statement or major-outlet report will show it reached $68 billion in annualized revenue by December 31, 2026.",
+      "confidence": 0.74,
+      "resolveBy": "2027-01-18",
+      "status": "open",
+      "factRefs": [],
+      "evidenceStatus": "unlinked"
+    },
+    {
+      "kind": "prediction",
+      "id": "p-2026-12-04-rex-2",
+      "persona": "rex",
+      "text": "By September 30, 2027, OpenAI or a major outlet will report its ad business at an annualized run rate of at least $6 billion.",
+      "confidence": 0.61,
+      "resolveBy": "2027-04-03",
+      "status": "open",
+      "factRefs": [],
+      "evidenceStatus": "unlinked"
+    }
+  ],
+  "visualEvidence": {
+    "art": "data/news-desk/art/2026-12-04--neoclouds-chip-stocks-plunge-as-wsj-reports-openai-fourth.png",
+    "artSha256": "dc0ac66485abd53700540c9991791f438d108dc4b32ea5537ef2b6ccee4be2a3",
+    "pageSha256": "cf4d1de0f76eee70eb3ae751f930af2470722bcdc410f781f5ea080c0aa2318e",
+    "safeZone": {
+      "xPct": 5,
+      "yPct": 8,
+      "widthPct": 90,
+      "heightPct": 84,
+      "contract": "editorial focal content and legible text stay inside this inset"
+    },
+    "review": {
+      "pixelsReviewed": true,
+      "semanticVerified": false,
+      "reviewer": "auto-review:codex (D-S368.10)"
+    },
+    "sceneFingerprint": "a0819d0429b5ca6fa5beb4ee36f1a43314a690d58028e4b2ee1df047be9ab2ed",
+    "promotionEligible": false
+  },
+  "critiqueProtocol": {
+    "posture": "Treat facts as sourced evidence, stances as arguments, predictions as falsifiable claims, and unlinked claims as unsupported by this packet.",
+    "questions": [
+      "Do the cited facts entail the linked claim, merely support it, or leave a gap?",
+      "Which material counterevidence or alternative explanation is absent?",
+      "Is the stated confidence calibrated to the evidence and uncertainty?",
+      "Does the visual framing clarify the argument or bias interpretation?",
+      "What observation would falsify each prediction by its resolve-by date?"
+    ]
+  }
+}
