@@ -33,7 +33,7 @@ export async function probeExistingWorkersAi({ env = process.env, fetchImpl = fe
     let matched = false;
     try { const value = JSON.parse(result.content); matched = value.ready === true && value.route === 'workers-ai' && Object.keys(value).length === 2; } catch { /* never a pass */ }
     rows.push({ alias, state: result.state, http: result.http ?? null, completionCalls: 1,
-      jsonSchemaMatched: result.ok && matched, usage: result.usage ?? null, providerCodes: result.providerCodes ?? [] });
+      jsonSchemaMatched: result.ok && matched, protocolDiagnostic: result.protocolDiagnostic ?? null, usage: result.usage ?? null, providerCodes: result.providerCodes ?? [] });
   }
   return { ok: rows.some(row => row.jsonSchemaMatched === true), model: WORKERS_AI_MODEL,
     accountSha256: WORKERS_AI_ACCOUNT_SHA256, planBasis: 'founder-confirmed Workers Free; no paid fallback', maxTokensPerCompletion: 64, calls, rows };
