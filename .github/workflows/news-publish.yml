@@ -1,3 +1,4 @@
+# Production-parity authoring cap: 3 x 2048 tokens, no redundant tiny model completion.
 # S419 isolated evaluation: manual only, author contents:read only, all publication/regeneration jobs removed.
 name: Desk Free Model Evaluation — No Publication
 
@@ -68,13 +69,6 @@ jobs:
         # Locked install: package-lock.json is committed and install scripts are
         # disabled, so CI resolves exactly the reviewed dependency tree.
         run: npm ci --ignore-scripts --no-audit --no-fund
-
-      - name: Qualify the fixed experimental Free model contract
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          DESK_WORKERS_AI_TOKEN: ${{ secrets.DESK_WORKERS_AI_TOKEN }}
-          DESK_WORKERS_AI_FREE_CONFIRMED: Workers Free
-        run: node scripts/probe-desk-workers-ai.mjs
 
       - name: Resolve edition slot
         id: slot
@@ -174,7 +168,7 @@ jobs:
           DESK_WORKERS_AI_FREE_CONFIRMED: Workers Free
         run: |
           set +e
-          node scripts/author-news-edition.mjs --workers-ai --date "${{ steps.slot.outputs.date }}" --edition "${{ steps.slot.outputs.edition }}" --attempts 2
+          node scripts/author-news-edition.mjs --workers-ai --date "${{ steps.slot.outputs.date }}" --edition "${{ steps.slot.outputs.edition }}" --attempts 3
           status=$?
           set -e
           echo "status=$status" >> "$GITHUB_OUTPUT"
