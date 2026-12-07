@@ -1,4 +1,5 @@
-name: The Desk — Scheduled Publish
+# S419 isolated evaluation: manual only, author contents:read only, all publication/regeneration jobs removed.
+name: Desk Free Model Evaluation — No Publication
 
 # S319 desk-cadence. THE GAP THIS CLOSES.
 #
@@ -24,13 +25,6 @@ name: The Desk — Scheduled Publish
 # human, and nothing half-authored is ever published.
 
 on:
-  schedule:
-    # The four editions declared in scripts/lib/news-desk.mjs EDITIONS, offset a
-    # few minutes off the hour to dodge top-of-hour runner contention.
-    - cron: "7 6 * * *"   # The Wire      06:00 UTC
-    - cron: "7 12 * * *"  # Midday Desk   12:00 UTC
-    - cron: "7 18 * * *"  # The Close     18:00 UTC
-    - cron: "7 22 * * *"  # Late Night    22:00 UTC
   workflow_dispatch:
     inputs:
       edition:
@@ -48,7 +42,7 @@ on:
 
 concurrency:
   # Two editions writing data/news-desk/days/ at once would race the day artifact.
-  group: news-publish
+  group: S419-desk-free-model-evaluation
   cancel-in-progress: false
 
 jobs:
@@ -79,6 +73,13 @@ jobs:
         # Locked install: package-lock.json is committed and install scripts are
         # disabled, so CI resolves exactly the reviewed dependency tree.
         run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Qualify the fixed experimental Free model contract
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DESK_WORKERS_AI_TOKEN: ${{ secrets.DESK_WORKERS_AI_TOKEN }}
+          DESK_WORKERS_AI_FREE_CONFIRMED: Workers Free
+        run: node scripts/probe-desk-workers-ai.mjs
 
       - name: Resolve edition slot
         id: slot
@@ -178,7 +179,7 @@ jobs:
           DESK_WORKERS_AI_FREE_CONFIRMED: Workers Free
         run: |
           set +e
-          node scripts/author-news-edition.mjs --workers-ai --date "${{ steps.slot.outputs.date }}" --edition "${{ steps.slot.outputs.edition }}" --attempts 3
+          node scripts/author-news-edition.mjs --workers-ai --date "${{ steps.slot.outputs.date }}" --edition "${{ steps.slot.outputs.edition }}" --attempts 2
           status=$?
           set -e
           echo "status=$status" >> "$GITHUB_OUTPUT"
@@ -394,90 +395,3 @@ jobs:
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "A non-zero status is a dropped slot, not an incident — the next scheduled edition retries." >> "$GITHUB_STEP_SUMMARY"
 
-  publish:
-    needs: author
-    if: needs.author.outputs.ready == 'yes'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: read
-    outputs:
-      retry: ${{ steps.publish.outputs.retry }}
-    steps:
-      # Only this job receives repository write credentials. It never fetches
-      # third-party feeds, invokes inference or executes artifact-supplied code.
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "22"
-
-      - name: Download this run's immutable validated artifact
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RUN_ID: ${{ github.run_id }}
-          ARTIFACT_NAME: desk-publication-${{ github.run_id }}-${{ github.run_attempt }}
-        run: gh run download "$RUN_ID" --name "$ARTIFACT_NAME" --dir "$RUNNER_TEMP/desk-publication"
-
-      - name: Verify and stage the exact validated candidate
-        env:
-          EXPECTED_MANIFEST_SHA256: ${{ needs.author.outputs.manifest_sha256 }}
-        run: |
-          node scripts/desk-publication-artifact.mjs --apply --input "$RUNNER_TEMP/desk-publication" --expected-manifest-sha256 "$EXPECTED_MANIFEST_SHA256"
-
-      - name: Publish without changing the validated artifact
-        id: publish
-        env:
-          EDITION: ${{ needs.author.outputs.edition }}
-        run: |
-          case "$EDITION" in wire|midday|close|latenight) ;; *) exit 1 ;; esac
-          base_sha="$(git rev-parse HEAD)"
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit -m "feat(desk): publish the $EDITION edition [skip ci]"
-          candidate_sha="$(git rev-parse HEAD)"
-          # Never rebase/resync into bytes the authoring job never gated. A CAS
-          # race regenerates the entire pipeline at current main in a new run.
-          if ! git push origin HEAD:main; then
-            git fetch --no-tags origin main
-            remote_sha="$(git rev-parse FETCH_HEAD)"
-            # A lost push acknowledgement may follow a successful server write.
-            # Confirm containment instead of republishing that edition.
-            if git merge-base --is-ancestor "$candidate_sha" "$remote_sha"; then
-              echo "Validated candidate $candidate_sha is already on main." >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-            if [[ "$remote_sha" =~ ^[0-9a-f]{40}$ ]] && [ "$remote_sha" != "$base_sha" ]; then
-              echo "retry=yes" >> "$GITHUB_OUTPUT"
-              echo "Validated source $base_sha lost the main race to $remote_sha; artifact unchanged." >> "$GITHUB_STEP_SUMMARY"
-            fi
-            exit 1
-          fi
-          echo "Published the exact validated $EDITION artifact." >> "$GITHUB_STEP_SUMMARY"
-
-  regenerate:
-    needs: [author, publish]
-    if: always() && needs.author.result == 'success' && needs.publish.outputs.retry == 'yes' && needs.author.outputs.retry_attempt != '2'
-    runs-on: ubuntu-latest
-    # Dispatch authority never co-resides with feeds, inference, artifact
-    # application or repository write authority.
-    permissions:
-      actions: write
-    steps:
-      - name: Regenerate the whole pipeline at current main (at most two retries)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          EDITION: ${{ needs.author.outputs.edition }}
-          RETRY_ATTEMPT: ${{ needs.author.outputs.retry_attempt }}
-          PRIOR_RUN_ID: ${{ github.run_id }}
-        run: |
-          case "$EDITION" in wire|midday|close|latenight) ;; *) exit 1 ;; esac
-          case "$RETRY_ATTEMPT" in 0|1) ;; *) exit 1 ;; esac
-          next_attempt=$((RETRY_ATTEMPT + 1))
-          gh workflow run news-publish.yml --ref main -f edition="$EDITION" -f retry_attempt="$next_attempt" -f retry_of_run_id="$PRIOR_RUN_ID"
-          echo "Requested whole-pipeline regeneration $next_attempt/2 on main, after run $PRIOR_RUN_ID." >> "$GITHUB_STEP_SUMMARY"
