@@ -8,7 +8,11 @@
 - [x] Author a fresh December7 edition through the existing subscription; unchanged editor and source standards passed locally.
 - [x] Push c89 source normally and pass exact-source rendered evidence and all three hosted checks, including565/565; Pages remains held.
 - [x] Add reviewed retention of212 prior non-Desk content files;13 focused cases passed.
-- [ ] Resolve bounded scoped-token approval and prove the actual GitHub Free author route; existing credentials returned403.
+- [x] Obtain explicit scoped-token approval and prove dedicated GitHub Workers Free access; hosted tiny JSON probe passed. Actual story remains pending.
+- [x] Repair actual source starvation and657-file typed staging capacity; focused tests, receiver install/self-test/readback passed.
+- [x] Qualify exact3daef source and deploy reviewed Meta/December3–5 stories through native staging/production;657 staged paths and212 retained files verified.
+- [x] Qualify exactff0b source:565 build checks,122 owning tests,773 accepted browser cases, accessibility and local/staging Lighthouse passed.
+- [ ] Qualify copied-outlet format correction under v13;149 drafter and8 source-budget tests plus independent review passed; exact release qualification pending.
 - [ ] Qualify final source, publish a fresh hosted story, verify staging/production and retained content, then run full closeout.
 
 Waves: 1 complete; 2 source fixes complete and local edition accepted; 3 release qualification in progress.

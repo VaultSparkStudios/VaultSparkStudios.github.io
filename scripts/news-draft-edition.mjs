@@ -892,7 +892,10 @@ export function buildDraft(topic, { date, edition, standing, sources, followUp =
   // gets a roast, a thin single-source item gets a quick take — answering every
   // event with the same 110-word argument is what made the desk read like an
   // audit rather than a publication.
-  const fmt = suggestFormat(topic, { edition: ed.id, castSize: provisionalCast.length });
+  // Radar corroboration is a queue signal; only outlets whose facts were
+  // actually copied can support a multi-source format. Keep topic metadata intact.
+  const sourceCount = new Set(facts.map(fact => sourceHost(fact.sourceUrl)).filter(Boolean)).size;
+  const fmt = suggestFormat({ ...topic, sourceCount }, { edition: ed.id, castSize: provisionalCast.length });
   const cast = provisionalCast.slice(0, Math.max(fmt.minStances, Math.min(provisionalCast.length, fmt.id === 'debate' ? 4 : 2)));
 
   return {
@@ -1442,11 +1445,39 @@ async function selfTest() {
     buildDraft({ ...topic, beats: ['spectacle'], sourceCount: 3 }, { date: '2026-08-08', edition: 'wire', standing, sources })
       .story.predictions.length === 0);
   // When a format DOES carry predictions, the first must still be checkable soon.
+  const independentSources = [...sources, { url: 'https://b.test/2', ok: true, facts: [{ text: 'z'.repeat(80) }] }];
   const flagshipDraft = buildDraft({ ...topic, beats: ['safety', 'agents', 'evaluation'], sourceCount: 3, speakers: ['mara', 'vera', 'rex'] },
-    { date: '2026-08-08', edition: 'midday', standing, sources });
+    { date: '2026-08-08', edition: 'midday', standing, sources: independentSources });
   t('a flagship draft carries predictions', flagshipDraft.story.predictions.length > 0);
   t('the drafted near-term call is genuinely near-term',
     daysBetween(flagshipDraft.date, flagshipDraft.story.predictions[0].resolveBy) <= NEAR_TERM_DAYS);
+  const formatTopic = { ...topic, sourceCount: 9, speakers: ['mara', 'vera', 'rex'] };
+  const formatOptions = { date: '2026-08-08', edition: 'midday', standing, sources };
+  const formatBefore = JSON.stringify({ topic: formatTopic, sources });
+  const singleOutletDraft = buildDraft(formatTopic, formatOptions);
+  t('radar corroboration cannot turn one copied outlet into a debate', singleOutletDraft.story.format === 'quick');
+  t('the copied-outlet quick format retains its existing body range and no prediction slots',
+    singleOutletDraft._authoring.constraints.body.startsWith('120–320 ') && singleOutletDraft.story.predictions.length === 0);
+  t('two URLs from one copied outlet still select quick', buildDraft(formatTopic, {
+    ...formatOptions, sources: [...sources, { ...sources[0], url: 'https://a.test/2' }],
+  }).story.format === 'quick');
+  t('www and hostname case aliases do not manufacture independent outlets', buildDraft(formatTopic, {
+    ...formatOptions, sources: [...sources, { ...sources[0], url: 'https://www.A.test/2' }],
+  }).story.format === 'quick');
+  t('two independent copied outlets retain the existing debate format',
+    buildDraft(formatTopic, { ...formatOptions, sources: independentSources }).story.format === 'debate');
+  t('failed and fact-empty sources cannot change format selection', buildDraft(formatTopic, {
+    ...formatOptions, sources: [...sources, { ...sources[0], url: 'https://b.test/2', ok: false }, { url: 'https://c.test/3', ok: true, facts: [] }],
+  }).story.format === 'quick');
+  t('a fact beyond the three-candidate copied cap cannot add a format outlet', buildDraft(formatTopic, {
+    ...formatOptions, sources: [...sources, { url: 'https://b.test/2', ok: true, facts: [{ text: '' }, { text: '' }, { text: '' }, { text: 'z'.repeat(80) }] }],
+  }).story.format === 'quick');
+  t('format derivation preserves original radar metadata, source evidence and copied facts',
+    JSON.stringify({ topic: formatTopic, sources }) === formatBefore && JSON.stringify(singleOutletDraft.story.facts) === JSON.stringify(draftFactCandidates(sources)));
+  t('copied outlet counting preserves spectacle, late-night and wire format precedence',
+    buildDraft({ ...formatTopic, beats: ['spectacle'] }, formatOptions).story.format === 'roast'
+    && buildDraft(formatTopic, { ...formatOptions, edition: 'latenight' }).story.format === 'explainer'
+    && buildDraft(formatTopic, { ...formatOptions, edition: 'wire' }).story.format === 'quick');
   t('a spectacle topic drafts as a roast',
     buildDraft({ ...topic, beats: ['spectacle'], sourceCount: 3 }, { date: '2026-08-08', edition: 'wire', standing, sources }).story.format === 'roast');
   t('the authoring brief licenses humour on light formats',
