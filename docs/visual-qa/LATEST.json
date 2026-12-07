@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "inspectionSchemaVersion": 2,
-  "capturedAt": "2026-12-07T08:33:24.877Z",
+  "capturedAt": "2026-12-07T11:03:50.160Z",
   "captureProvenance": {
     "version": 1,
-    "runId": "2026-12-07T08-32-20-696Z-c94876b62b26e176",
+    "runId": "2026-12-07T11-02-50-632Z-e801884315a7f283",
     "producer": "scripts/capture-theme-matrix.mjs",
-    "startedAt": "2026-12-07T08:32:20.696Z",
+    "startedAt": "2026-12-07T11:02:50.632Z",
     "source": {
       "algorithm": "sha256",
-      "sha256": "ea17d22486b42fabb678b08b06a47c536e0588b808052ea42f217a436122f59e",
+      "sha256": "5c66aaa49759ba11ccb7e556282f27b09451bf58e20b847f0593bf6d3bcbe03c",
       "files": [
         "api/membership-tiers.json",
         "api/public-intelligence.json",
@@ -760,7 +760,7 @@
         },
         {
           "path": "api/public-intelligence.json",
-          "sha256": "0d49f7be6fd66fa2bbd8bfb7b33b22da7f86bcbc52bdd5b876f262968851af60"
+          "sha256": "8c4bdef744491091de5f4f28164854871357baa33490a399c0c14ccd4545d4d7"
         },
         {
           "path": "assets/adaptive-cta.js",
@@ -3723,9 +3723,9 @@
     },
     "candidate": {
       "manifest": "api/candidate-artifact-manifest.json",
-      "manifestSha256": "004ded36ceb1bd17cce59c95fcc66d44c258de51879bf27c052a5af9e64cac81",
-      "candidateSha": "537f5552869453e83f3066b220d47174d7963715",
-      "root": "aae205c0759c0db502ba1f1768055928ac830accedf719878b7b8ca31aacf791"
+      "manifestSha256": "35fec27eb2f94de5c421eed87a23cc30cc4ada01f9ec0b94a2e6da94be88741d",
+      "candidateSha": "1d1ac06649bce9f2a6dfc5bd76515c209d038d69",
+      "root": "4d6826d625e8826df9f4ce814d18e047498fa09f8a555492e947a11241bed27b"
     }
   },
   "generatedBy": "scripts/capture-theme-matrix.mjs --receipt",
@@ -3740,7 +3740,7 @@
   ],
   "source": {
     "algorithm": "sha256",
-    "sha256": "ea17d22486b42fabb678b08b06a47c536e0588b808052ea42f217a436122f59e",
+    "sha256": "5c66aaa49759ba11ccb7e556282f27b09451bf58e20b847f0593bf6d3bcbe03c",
     "files": [
       "api/membership-tiers.json",
       "api/public-intelligence.json",
@@ -4491,7 +4491,7 @@
       },
       {
         "path": "api/public-intelligence.json",
-        "sha256": "0d49f7be6fd66fa2bbd8bfb7b33b22da7f86bcbc52bdd5b876f262968851af60"
+        "sha256": "8c4bdef744491091de5f4f28164854871357baa33490a399c0c14ccd4545d4d7"
       },
       {
         "path": "assets/adaptive-cta.js",
@@ -7454,9 +7454,9 @@
   },
   "candidate": {
     "manifest": "api/candidate-artifact-manifest.json",
-    "manifestSha256": "004ded36ceb1bd17cce59c95fcc66d44c258de51879bf27c052a5af9e64cac81",
-    "candidateSha": "537f5552869453e83f3066b220d47174d7963715",
-    "root": "aae205c0759c0db502ba1f1768055928ac830accedf719878b7b8ca31aacf791"
+    "manifestSha256": "35fec27eb2f94de5c421eed87a23cc30cc4ada01f9ec0b94a2e6da94be88741d",
+    "candidateSha": "1d1ac06649bce9f2a6dfc5bd76515c209d038d69",
+    "root": "4d6826d625e8826df9f4ce814d18e047498fa09f8a555492e947a11241bed27b"
   },
   "matrix": {
     "routes": [
@@ -7501,7 +7501,7 @@
     },
     "reviewer": "S419 root + diagnostic_fix + audit_artifacts",
     "findings": [
-      "Final537f opening42 accepted:22 exactSHA256 matches to previously actually reviewed pixels;20 changed originals newly viewed(root5home,diagnostic_fix6news,audit_artifacts9article). Pending metric separately accepted in S419-PENDING-FINAL.json via14 exactSHA256 matches to actually reviewed settled originals."
+      "26 opening originals match actually reviewed prior PNGs by exact SHA256. All16 changed originals were directly viewed: root3homepage, diagnostic_fix7newsindex, audit_artifacts6article. No blocking contrast, header, clipping or overlap defects. These opening states do not prove a new cloud story. The separate14 settled metric originals match prior actually viewed metrics exactly and retain their new capture-time source/candidate provenance."
     ],
     "fixesApplied": [],
     "blockingDefectsOpen": 0,
@@ -7521,13 +7521,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--dark--desktop.png",
-      "sha256": "29be98dea242ad64bd9fd4895f8fa6ce199e916e625b19e380734e8c42d158e5",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--dark--desktop.png",
+      "sha256": "995d30391e790c230f8d70bcc9a1e145a500235ec453c2856e038c799cfe5ba5",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: direct original image inspection"
       }
     },
     {
@@ -7543,13 +7543,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--dark--desktop.png",
-      "sha256": "dac2372be819a7abbc73f3e9fd6d6cf93826d11bceba51a79a9c037a85d712c7",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--dark--desktop.png",
+      "sha256": "c2fe89143f466384a46668e66fcf02ac7b49022e57e488b13a412e8a725e9adc",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 diagnostic_fix: direct original image inspection"
       }
     },
     {
@@ -7565,13 +7565,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--dark--desktop.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--dark--desktop.png",
       "sha256": "b9e9c8504656366db9188b49328151a0844e2c1d27c138cb126b7ee80da9b68f",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--dark--desktop.png"
       }
     },
     {
@@ -7587,13 +7587,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--light--desktop.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--light--desktop.png",
       "sha256": "57d71f40e2c3a982d4d1db0069fd36ff2f5e1818096d38c2b9c8ec28804c2ab7",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--home--light--desktop.png"
       }
     },
     {
@@ -7609,13 +7609,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--light--desktop.png",
-      "sha256": "87b5e74c833a80e5ea89cb1782b3dd2ec61dfc992ab6ebcd7c6ccb3327f5fc30",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--light--desktop.png",
+      "sha256": "a11620fa1decf7462039832604cce494f0c441e9a0074f195226500a47cd3bd8",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 diagnostic_fix: direct original image inspection"
       }
     },
     {
@@ -7631,13 +7631,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--light--desktop.png",
-      "sha256": "b003866731b54e01ed83aea1441d0f66ca35c6e3ad281eec5d5796bbcda2dd4c",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--light--desktop.png",
+      "sha256": "f52ad02f1ad9cff6cf61e7e86503d46de06430eb1477893858248a8619f99f65",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 audit_artifacts: direct original image inspection"
       }
     },
     {
@@ -7653,13 +7653,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--ambient--desktop.png",
-      "sha256": "3086ea6df780002aeb0aff8f515ed63b18518d88a5f3dab97718210c6728d519",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--ambient--desktop.png",
+      "sha256": "11d1a516e05e4d4ef11e74b2bca0af6fc0317265f98643633b8acdf542c6f098",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: direct original image inspection"
       }
     },
     {
@@ -7675,13 +7675,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--ambient--desktop.png",
-      "sha256": "894f4ce9b634556780a172a6ed67b80c53a5a200aa0b637cbf4a6dd016375f76",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--ambient--desktop.png",
+      "sha256": "c6494e272331df17bfa2366faab6269174f9a5771350f4cac1899612033a2a8b",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 diagnostic_fix: direct original image inspection"
       }
     },
     {
@@ -7697,13 +7697,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--ambient--desktop.png",
-      "sha256": "e270fec398c08f0fa2a03eda3c4d80b48d11947e168d8e07680c79449d47c758",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--ambient--desktop.png",
+      "sha256": "e839548f0ea8ae77b5ddce2bf67b6cf3e7bc17621cc12f8232f78fc5c8e6e853",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 audit_artifacts: direct original image inspection"
       }
     },
     {
@@ -7719,13 +7719,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--warm--desktop.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--warm--desktop.png",
       "sha256": "745b5a55600647f8ebbf84d370a8457b604645bdb9d8020322a1396b2ecce7ff",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--home--warm--desktop.png"
       }
     },
     {
@@ -7741,13 +7741,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--warm--desktop.png",
-      "sha256": "1341097e234a714b5f25afa4ba3f1a7488476375e1174ee32003b3ac89c6a1bb",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--warm--desktop.png",
+      "sha256": "e482208277d0ade755874f6c5db44ca5afd004efaa951ee1864a5ef8faa31c15",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 diagnostic_fix: direct original image inspection"
       }
     },
     {
@@ -7763,13 +7763,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--warm--desktop.png",
-      "sha256": "76a2d05c18f37e9f5588dfa7c77bd65a151533684f9e461a27196cbb4ae5327f",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--warm--desktop.png",
+      "sha256": "7e587040e850c92ad6ee25d70461be09db03a6f11d9f46612bf7ed7c31008411",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 audit_artifacts: direct original image inspection"
       }
     },
     {
@@ -7785,13 +7785,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--cool--desktop.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--cool--desktop.png",
       "sha256": "78a8aa9062642fb77257b3ebbb645f8e395d3f33b024e5b651822b130afad9e0",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--home--cool--desktop.png"
       }
     },
     {
@@ -7807,13 +7807,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--cool--desktop.png",
-      "sha256": "b688bbfea94e6c1d60c6a8463c4cdfe2b1dd961accefe78f70c5c5c75ad70b1a",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--cool--desktop.png",
+      "sha256": "85d638034c5c9b74b1b6284e94312bd92da02309c88da6cd82272906ee2ee352",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 diagnostic_fix: direct original image inspection"
       }
     },
     {
@@ -7829,13 +7829,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--cool--desktop.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--cool--desktop.png",
       "sha256": "5aadfc87007317c380a15d48a287925b6c2eafca7e3cecb70b25668e07faa71a",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--cool--desktop.png"
       }
     },
     {
@@ -7851,13 +7851,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--lava--desktop.png",
-      "sha256": "11c0e61bbb8b27604d5bd5bd865fccf8c71246ddc48cb8cced3fb625ee198cd8",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--lava--desktop.png",
+      "sha256": "c46bebaa3984b0decc278c2c0750bbb04cb287b08cdb8de069254620b77aa4bd",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: direct original image inspection"
       }
     },
     {
@@ -7873,13 +7873,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--lava--desktop.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--lava--desktop.png",
       "sha256": "46228b7e10f0cc907e31aedbdb56f0394e51a06ece02e178b0da9ddcc0c2be7c",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news--lava--desktop.png"
       }
     },
     {
@@ -7895,13 +7895,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--lava--desktop.png",
-      "sha256": "982a85cfcd9d30685b9df5b66c0302248fc81f34a1d24d52abcc7de07eccc4c5",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--lava--desktop.png",
+      "sha256": "a7d629746985c38d0af2328b6d939e4112df9a103af6db144fe73696f0b72d9b",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 audit_artifacts: direct original image inspection"
       }
     },
     {
@@ -7917,13 +7917,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--high-contrast--desktop.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--high-contrast--desktop.png",
       "sha256": "12c447347cb0d354d23f141f0172242f4732720f23199d2f4e495d7da22c25c1",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--home--high-contrast--desktop.png"
       }
     },
     {
@@ -7939,13 +7939,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--high-contrast--desktop.png",
-      "sha256": "5ccc18bf0a12611c57db11bfc950ebdf8b3f8393923a7f65fdf17d9833391d3f",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--high-contrast--desktop.png",
+      "sha256": "e72d1f5c3893506fd1705243d643d8fb4ddd7fad81fc936aa4ed253db623b538",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 diagnostic_fix: direct original image inspection"
       }
     },
     {
@@ -7961,13 +7961,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--high-contrast--desktop.png",
-      "sha256": "ff7dd65bb8ba09917454cc891180ebba3496d883803ff8ad2e93ad2b0ef19891",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--high-contrast--desktop.png",
+      "sha256": "36bc21d32b816f296935a11e73e51c4829bf6d1b416e43932c2a34da5fed9630",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 audit_artifacts: direct original image inspection"
       }
     },
     {
@@ -7983,13 +7983,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--dark--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--dark--mobile.png",
       "sha256": "508dfbedb414e5582b9efef6022592c84e470a09e4704812fe09369687088971",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--home--dark--mobile.png"
       }
     },
     {
@@ -8005,13 +8005,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--dark--mobile.png",
-      "sha256": "9398afe1618216b9d2f3e74cdf155bce31c9ad50d63562000440f1c9aee4bac5",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--dark--mobile.png",
+      "sha256": "21c8a9658b747da18f42abc8f00e06c5954d01176848ac74e76c4f5404da235b",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 diagnostic_fix: direct original image inspection"
       }
     },
     {
@@ -8027,13 +8027,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--dark--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--dark--mobile.png",
       "sha256": "77149f551ab053be4a423717ce685aa50cb46fdffaf1a3f2155d87636c296798",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--dark--mobile.png"
       }
     },
     {
@@ -8049,13 +8049,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--light--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--light--mobile.png",
       "sha256": "731894a47c0053e620fb3dd2f12bf59f6ebaf426c2b165ea583eb6efea4c3982",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--home--light--mobile.png"
       }
     },
     {
@@ -8071,13 +8071,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--light--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--light--mobile.png",
       "sha256": "bc3293d9ddabd327466e5a101025e9c112ba4d22887f469abd00582c41323c1f",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news--light--mobile.png"
       }
     },
     {
@@ -8093,13 +8093,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--light--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--light--mobile.png",
       "sha256": "40546a7f01ddd3100cb0f3a7bbaf0d66887e64fc606f9ed04191b693f5b08b71",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--light--mobile.png"
       }
     },
     {
@@ -8115,13 +8115,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--ambient--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--ambient--mobile.png",
       "sha256": "190baac7751063d296ef04ed87bd6c046025556f11e91e6053e422790f01a4ad",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--home--ambient--mobile.png"
       }
     },
     {
@@ -8137,13 +8137,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--ambient--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--ambient--mobile.png",
       "sha256": "aabaee1f918992c138e251fc007e89f71bcd19e1db0fcd1645be95e901fdc6c8",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news--ambient--mobile.png"
       }
     },
     {
@@ -8159,13 +8159,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--ambient--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--ambient--mobile.png",
       "sha256": "b9cb85325c6ade539d6661928aea0da072b355d20af594df1c5bde3f3a7d1106",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--ambient--mobile.png"
       }
     },
     {
@@ -8181,13 +8181,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--warm--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--warm--mobile.png",
       "sha256": "78bc3273e22d0883404015a21a39dfea83eae40f77c87e5ab83310986025163c",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--home--warm--mobile.png"
       }
     },
     {
@@ -8203,13 +8203,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--warm--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--warm--mobile.png",
       "sha256": "87a451021749738fdd7e31321482f7f7d339530ac86086613b8b6419710bcd85",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news--warm--mobile.png"
       }
     },
     {
@@ -8225,13 +8225,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--warm--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--warm--mobile.png",
       "sha256": "85a347f8470f2f66492be2b39bc4843407b97d140967c40bc645a1afdbbbd535",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--warm--mobile.png"
       }
     },
     {
@@ -8247,13 +8247,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--cool--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--cool--mobile.png",
       "sha256": "94d1bf01ffa7353bcf0a8b92073ae85fe32b3bff15c7861325cdf9296fa19b73",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--home--cool--mobile.png"
       }
     },
     {
@@ -8269,13 +8269,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--cool--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--cool--mobile.png",
       "sha256": "ee25e997fd127d1bca02a15c987cbacd64e9c34035f031257d3f3be706030412",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news--cool--mobile.png"
       }
     },
     {
@@ -8291,13 +8291,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--cool--mobile.png",
-      "sha256": "0f64207d6aebe2c443b35ca9a87b7c55100e5fc5a78e3039ebd53b2c22c9661d",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--cool--mobile.png",
+      "sha256": "b76e4231a4b97459486d82912050bcc40e1d571e1e43bb3a53bc6b2eaa56fa4a",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 audit_artifacts: direct original image inspection"
       }
     },
     {
@@ -8313,13 +8313,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--lava--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--lava--mobile.png",
       "sha256": "ce5395e33d2c4198c51f42a5ceac62232d060b60af475ce7e4f059d1d0ac2257",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--home--lava--mobile.png"
       }
     },
     {
@@ -8335,13 +8335,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--lava--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--lava--mobile.png",
       "sha256": "6ea876e83ff1cb6824dcd6c812f672bced57d2e82acddd211636a0b227823835",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news--lava--mobile.png"
       }
     },
     {
@@ -8357,13 +8357,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--lava--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--lava--mobile.png",
       "sha256": "a2cecbd6f4a1e57cf9d5af650c20f464d2db0ffea210063c3af2e0a44280b37a",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--lava--mobile.png"
       }
     },
     {
@@ -8379,13 +8379,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--home--high-contrast--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--home--high-contrast--mobile.png",
       "sha256": "26a8963d3b39f0f551c12956f1472bd034b3fe57f3cf0e51964a0868e561cd65",
       "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--home--high-contrast--mobile.png"
       }
     },
     {
@@ -8401,13 +8401,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news--high-contrast--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news--high-contrast--mobile.png",
       "sha256": "ab04398c1c627f8b288d8375de596343b0e25745b0d2d2e259bb27111c1f7b44",
       "page": "/news/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news--high-contrast--mobile.png"
       }
     },
     {
@@ -8423,13 +8423,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--high-contrast--mobile.png",
+      "file": "2026-12-07T11-02-50-632Z-e801884315a7f283--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--high-contrast--mobile.png",
       "sha256": "081d71b2822cd71a4c650789df4e6b58e6e51793d6990a5a6b682d2c0f579cc9",
       "page": "/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "S419 root + diagnostic_fix + audit_artifacts"
+        "reviewer": "S419 root: SHA256 pixel identity to actually reviewed 2026-12-07T08-32-20-696Z-c94876b62b26e176--news-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling--high-contrast--mobile.png"
       }
     }
   ]
