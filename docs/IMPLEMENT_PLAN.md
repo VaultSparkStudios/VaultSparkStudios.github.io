@@ -3,7 +3,7 @@
 
 The fresh audit selects three L2 outcomes for the existing supported release. Previous S418 account/provider acceptance remains separately recorded in its original audit; this plan does not relabel historical partial work as completed. No identity, pricing, tier, spending or lifecycle changes are selected.
 
-Execution order: diagnostic correction (3), coherent staging and public delivery (1), local included-subscription scheduled authoring (2; requires awake/online Windows host). Operational diagnosis may proceed in parallel; side-effecting deployment remains sequential and guarded. All outcomes stay pending until acceptance evidence proves them.
+Execution order: diagnostic correction (3), coherent staging and public delivery (1), hosted Workers Free scheduled authoring (2; dedicated scoped credential verified in GitHub). Operational diagnosis may proceed in parallel; side-effecting deployment remains sequential and guarded. All outcomes stay pending until acceptance evidence proves them.
 
 1. **desk-staging-publication-recovery — L2, retention steering v6**
 

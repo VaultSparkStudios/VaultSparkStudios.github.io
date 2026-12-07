@@ -50,3 +50,7 @@ The founder confirmed Workers Free while retaining zero new spending. One bounde
 ## Existing hosted credentials refused
 
 Manual hosted probe47795958533 on bfb0cfd006 tested the two distinct existing GitHub Cloudflare credentials. Both returned403 at the model catalog; the third alias duplicates the worker token. No model completion occurred. Read-only token administration discovery succeeded and exposes Workers AI Read plus token administration. A concrete one-account, read-only,365-day token proposal is pending Founder-Twin approval. No credential has been created or exported; no billing change is selected. This supersedes the earlier expectation that an existing repository token would suffice.
+
+## Approved scoped cloud credential verified
+
+The founder approved the bounded Workers AI Read credential. Exact account scope and365-day expiry were verified before encrypted GitHub installation; no billing changed or broad administrator credential was exported. Cloudflare refused fractional seconds in the initial expiry format; complete inventory reconciliation confirmed no token existed before the corrected request. Hosted probe47804553386 then passed with only the dedicated Desk credential:68tokens and3.95neurons. This proves hosted model access, not full-story editorial acceptance or publication.
