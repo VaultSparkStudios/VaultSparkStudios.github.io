@@ -6,7 +6,10 @@
 - [x] Repair source eligibility and all-time headline alias admission;140 cases and independent review passed.
 - [x] Preserve bounded, redacted private worker failure details;71 owning tests passed.
 - [x] Author a fresh December7 edition through the existing subscription; unchanged editor and source standards passed locally.
-- [ ] Complete exact-source build, rendered evidence and required checks, publish normally, verify staging and production, then run full closeout.
+- [x] Push c89 source normally and pass exact-source rendered evidence and all three hosted checks, including565/565; Pages remains held.
+- [x] Add reviewed retention of212 prior non-Desk content files;13 focused cases passed.
+- [ ] Resolve bounded scoped-token approval and prove the actual GitHub Free author route; existing credentials returned403.
+- [ ] Qualify final source, publish a fresh hosted story, verify staging/production and retained content, then run full closeout.
 
 Waves: 1 complete; 2 source fixes complete and local edition accepted; 3 release qualification in progress.
 

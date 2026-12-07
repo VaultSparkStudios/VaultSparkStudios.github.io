@@ -429,7 +429,7 @@ const CHECKS = [
   {
     // S355: one tiny completion per declared Desk authoring model, no failover.
     id:    'desk-model-servability',
-    label: 'Desk authoring models servable',
+    label: 'Legacy Hetzner models (not scheduled)',
     cmd:   ['scripts/check-desk-model-servability.mjs', '--json'],
     stdoutOnly: true,
     parse: parseDeskModelProbe,

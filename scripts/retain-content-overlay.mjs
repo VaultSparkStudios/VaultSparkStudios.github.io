@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// @ci-publisher-verifier deployment-preservation
 // Replay only receipt-authorized, actually served content, never a prior whole tree.
 import fs from 'node:fs';
 import path from 'node:path';

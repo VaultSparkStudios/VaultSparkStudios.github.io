@@ -9,7 +9,10 @@ export async function probeExistingWorkersAi({ env = process.env, fetchImpl = fe
   const account = env.CLOUDFLARE_ACCOUNT_ID;
   if (!confirmedWorkersAiAccount(account, env.DESK_WORKERS_AI_FREE_CONFIRMED === 'Workers Free')) return { ok: false, state: 'account-or-free-plan-unconfirmed', calls: 0, rows: [] };
   const rows = [], seenTokens = new Map(); let calls = 0;
-  for (const alias of EXISTING_ALIASES) {
+  // A provisioned Desk credential is qualified alone; legacy deployment tokens
+  // are not authoring fallbacks and need no repeat probes.
+  const aliases = env.DESK_WORKERS_AI_TOKEN ? ['DESK_WORKERS_AI_TOKEN'] : EXISTING_ALIASES;
+  for (const alias of aliases) {
     const token = env[alias];
     if (!token) { rows.push({ alias, state: 'credential-missing', completionCalls: 0 }); continue; }
     if (seenTokens.has(token)) { rows.push({ alias, state: 'duplicate-credential-alias', duplicateOf: seenTokens.get(token), completionCalls: 0 }); continue; }

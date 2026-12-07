@@ -46,3 +46,7 @@ Before dispatch, the Desk-only archive was found to start from executable baseli
 ## Hosted Free authoring qualification
 
 The founder confirmed Workers Free while retaining zero new spending. One bounded native JSON request succeeded with the currently catalog/schema-verified Llama3.3 model:69tokens and3.98neurons, no retries or paid fallback. This is endpoint/JSON evidence, not a qualified newsroom edition or GitHub credential proof. Qualify existing repository credentials on the same account before wiring the hosted publisher; do not export the local Studio token. Keep all source/editor/novelty and staging/publication gates. Workers Free enforces the daily10,000-neuron stop; no upgrade was authorized. Sources: [Free allocation](https://developers.cloudflare.com/workers-ai/platform/pricing/), [current model](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/).
+
+## Existing hosted credentials refused
+
+Manual hosted probe47795958533 on bfb0cfd006 tested the two distinct existing GitHub Cloudflare credentials. Both returned403 at the model catalog; the third alias duplicates the worker token. No model completion occurred. Read-only token administration discovery succeeded and exposes Workers AI Read plus token administration. A concrete one-account, read-only,365-day token proposal is pending Founder-Twin approval. No credential has been created or exported; no billing change is selected. This supersedes the earlier expectation that an existing repository token would suffice.

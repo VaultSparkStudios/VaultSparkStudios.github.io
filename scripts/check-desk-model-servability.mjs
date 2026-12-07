@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// @verification-scope doctor — networked advisory probe of the Desk's declared authoring models.
+// @verification-scope doctor — networked advisory probe of legacy Hetzner models.
+// This does not measure the scheduled Workers AI route or prove hosted story acceptance.
 /**
  * check-desk-model-servability.mjs  (S355)
  *

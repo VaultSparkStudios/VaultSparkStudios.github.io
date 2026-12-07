@@ -1,4 +1,4 @@
-name: The Desk — Workers AI Existing Credential Probe
+name: The Desk — Workers AI Credential Probe
 on:
   workflow_dispatch:
 permissions:
@@ -19,11 +19,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
-      - name: Probe existing credentials on the confirmed Free account
+      - name: Qualify the scoped credential on the confirmed Free account
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CF_WORKER_API_TOKEN: ${{ secrets.CF_WORKER_API_TOKEN }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DESK_WORKERS_AI_TOKEN: ${{ secrets.DESK_WORKERS_AI_TOKEN }}
           DESK_WORKERS_AI_FREE_CONFIRMED: Workers Free
         run: node scripts/probe-desk-workers-ai.mjs

@@ -73,7 +73,20 @@ test('manual workflow has read-only permissions and minimal dependency-free chec
   const source = fs.readFileSync(new URL('../.github/workflows/desk-workers-ai-probe.yml', import.meta.url), 'utf8');
   assert.match(source, /workflow_dispatch:/); assert.doesNotMatch(source, /schedule:|pull_request:|push:|npm |wrangler |CLOUDFLARE_STUDIO_TOKEN|contents: write/);
   assert.match(source, /contents: read/); assert.match(source, /fetch-depth: 1/); assert.match(source, /persist-credentials: false/); assert.match(source, /node-version: '24'/);
-  assert.deepEqual([...source.matchAll(/secrets\.([A-Z_]+)/g)].map(m => m[1]).sort(), ['CLOUDFLARE_ACCOUNT_ID', ...probe.EXISTING_ALIASES].sort());
+  assert.deepEqual([...source.matchAll(/secrets\.([A-Z_]+)/g)].map(m => m[1]).sort(), ['CLOUDFLARE_ACCOUNT_ID', 'DESK_WORKERS_AI_TOKEN'].sort());
+});
+
+test('a scoped Desk credential is qualified alone and never falls back to deployment tokens', async () => {
+  for (const status of [200, 403]) {
+    const calls=[];
+    const result=await probe.probeExistingWorkersAi({env:{CLOUDFLARE_ACCOUNT_ID:account,DESK_WORKERS_AI_FREE_CONFIRMED:'Workers Free',DESK_WORKERS_AI_TOKEN:'synthetic-desk',CF_API_TOKEN:'synthetic-deploy'},fetchImpl:async(url,init)=>{
+      calls.push(url);assert.equal(init.headers.Authorization,'Bearer synthetic-desk');
+      if(url.includes('/models/search'))return new Response(JSON.stringify({success:true,result:[{name:transport.WORKERS_AI_MODEL}]}),{status});
+      return reply();
+    }});
+    assert.equal(result.ok,status===200);assert.equal(calls.length,status===200?2:1);
+    assert.deepEqual(result.rows.map(row=>row.alias),['DESK_WORKERS_AI_TOKEN']);
+  }
 });
 test('identical credential aliases share one probe without logging credential values or hashes', async () => {
   const token = 'synthetic-same-key', calls = [];

@@ -154,7 +154,7 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          node scripts/news-draft-edition.mjs --prepare --edition "${{ steps.slot.outputs.edition }}" --date "${{ steps.slot.outputs.date }}"
+          node scripts/news-draft-edition.mjs --prepare --edition "${{ steps.slot.outputs.edition }}" --date "${{ steps.slot.outputs.date }}" --scoped-draft
           status=$?
           set -e
           echo "status=$status" >> "$GITHUB_OUTPUT"
@@ -169,15 +169,16 @@ jobs:
       - name: Author the judgment fields
         id: author
         if: steps.prepare.outputs.ok == 'yes'
-        # Inference is a no-SLA experiment that may vanish without notice; an
-        # unavailable service is a skipped edition, never a red cron.
+        # Explicit hosted Workers Free route, bounded to the existing confirmed
+        # account and token. Quota/provider refusal drops the slot; no fallback.
         continue-on-error: true
         env:
-          HETZNER_INFERENCE_API_KEY: ${{ secrets.HETZNER_INFERENCE_API_KEY }}
-          HETZNER_INFERENCE_BASE_URL: ${{ secrets.HETZNER_INFERENCE_BASE_URL }}
+          DESK_WORKERS_AI_TOKEN: ${{ secrets.DESK_WORKERS_AI_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DESK_WORKERS_AI_FREE_CONFIRMED: Workers Free
         run: |
           set +e
-          node scripts/author-news-edition.mjs --date "${{ steps.slot.outputs.date }}" --attempts 3
+          node scripts/author-news-edition.mjs --workers-ai --date "${{ steps.slot.outputs.date }}" --edition "${{ steps.slot.outputs.edition }}" --attempts 3
           status=$?
           set -e
           echo "status=$status" >> "$GITHUB_OUTPUT"
@@ -197,7 +198,7 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          node scripts/generate-news-art.mjs --date "${{ steps.slot.outputs.date }}"
+          node scripts/generate-news-art.mjs --date "${{ steps.slot.outputs.date }}" --edition "${{ steps.slot.outputs.edition }}"
           status=$?
           set -e
           echo "status=$status" >> "$GITHUB_OUTPUT"
@@ -217,7 +218,7 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          node scripts/news-draft-edition.mjs --promote --date "${{ steps.slot.outputs.date }}"
+          node scripts/news-draft-edition.mjs --promote --date "${{ steps.slot.outputs.date }}" --edition "${{ steps.slot.outputs.edition }}"
           status=$?
           set -e
           echo "status=$status" >> "$GITHUB_OUTPUT"
