@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-07",
+  "simulated": false,
+  "leadSlug": "meta-long-memory-search-modeling-how-meta-is-scaling",
+  "stories": [
+    {
+      "slug": "meta-long-memory-search-modeling-how-meta-is-scaling",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "wire",
+      "headline": "Meta Taught Its Ad Ranker to Remember Further Back. Clicks Rose 1%.",
+      "hook": "Your old scrolling has been promoted from history to infrastructure.",
+      "tldr": "Meta reports that selective long-horizon learning lifted ad click-through rate 1% on Facebook Feed and Reels in production. The company also claims 5-10x better modeling ROI when combined with system improvements. The open question: how much of that return belongs to the memory, and how much to the plumbing?",
+      "facts": [
+        {
+          "text": "In production, selective long-horizon learning delivered a 1% click-through rate lift for ads on Facebook Feed and Reels.",
+          "sourceUrl": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+        },
+        {
+          "text": "Impact and Future Work Meta Long Memory Search Modeling has been deployed into production for major ads ranking models since 2025.",
+          "sourceUrl": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+        },
+        {
+          "text": "Compared with linear history scaling, Meta Long Memory Search Modeling achieves better NE in CTR and CVR models, and combined with system improvements, delivers 5-10x better modeling ROI while adding minimal end-to-end serving overhead.",
+          "sourceUrl": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "mara",
+          "direction": 0,
+          "horizon": -2,
+          "verdict": "fair",
+          "confidence": 0.76,
+          "position": "The 1% click lift is a concrete production result. The 5-10x modeling ROI includes system improvements, so it cannot all be credited to long memory on this evidence.",
+          "sources": [
+            "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "horizon": -1,
+          "verdict": "underhyped",
+          "confidence": 0.72,
+          "position": "This is in production for major ads ranking models, with a reported 1% click lift on Feed and Reels and minimal added serving overhead. Longer history is now a working product lever.",
+          "sources": [
+            "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "mara",
+          "text": "Five to ten times better modeling ROI. Lovely. The sentence also says \"combined with system improvements.\" I'd like to meet them separately."
+        },
+        {
+          "personaId": "rex",
+          "text": "Meet them whenever you want. The thing shipped. Major ads ranking models, since 2025. It's right there in the changelog."
+        }
+      ],
+      "memeLine": {
+        "text": "You forgot why you clicked that. The ad ranker is working on it.",
+        "personaId": "mara"
+      },
+      "body": [
+        {
+          "voice": "mara",
+          "text": "Meta says selective long-horizon learning delivered a 1% click-through rate lift for ads on Facebook Feed and Reels, in production. For readers, the practical meaning is simple: learning from a longer stretch of history can improve how often ads get clicked. Your past has found employment. It did not negotiate a salary."
+        },
+        {
+          "voice": "rex",
+          "text": "And this is no demo in a nice jacket. Meta Long Memory Search Modeling has been deployed for major ads ranking models since 2025. Meta reports better NE in click and conversion models than linear history scaling, with minimal added end-to-end serving overhead. You can use more of the past more cleverly. My bet on what's two steps out: the fight moves from how much history a system holds to how well it picks what matters."
+        },
+        {
+          "voice": "mara",
+          "text": "The receipt, please. The 5-10x better modeling ROI arrives combined with system improvements. If a test removed those improvements and the return fell to that of linear history scaling, the memory-did-it story would be finished. The facts here offer no such split. They also give no size for the conversion-model gain, and modeling ROI should not be read as advertiser ROI. Those are different receipts, and only one is on the table."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-07--meta-long-memory-search-modeling-how-meta-is-scaling.png",
+        "scene": "An office archive where a robot clerk in a Meta ads ranking department pulls one selected folder from a very long filing cabinet of old scrolling history and slides an ad across a counter to a phone user, while an auditor holds a magnifying glass over a receipt stapled to a tangle of pipes. The composition shows robot clerk pulls history folder.",
+        "alt": "Editorial cartoon of a robot clerk picking a single folder from an endless filing cabinet and passing an ad to a phone user, as a calm auditor inspects a long receipt attached to a knot of office plumbing labeled system improvements. The composition shows robot clerk pulls history folder.",
+        "anchors": [
+          "1% click-through rate lift for ads",
+          "deployed into production for major ads",
+          "adding minimal end-to-end serving overhead"
+        ],
+        "relationships": [
+          {
+            "id": "ranker-retrieves-history",
+            "subject": [
+              "robot clerk"
+            ],
+            "action": [
+              "pulls"
+            ],
+            "object": [
+              "history folder"
+            ],
+            "evidenceAnchorRefs": [
+              "1% click-through rate lift for ads"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "9328ab702dcba7d9c98a712621b47615bd859a95374aad90e6fb4860d3c41873",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.141
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The ad-ranking machinery that turns user history into clicks",
+          "setup": "A vast archive department is mobilized to recall everything a person once scrolled past.",
+          "payoff": "The grand institutional memory proudly delivers one more ad, while the auditor asks which pipe earned the return.",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "claude-sonnet-5-5",
+        "requested": "claude-sonnet-5-5",
+        "fellBack": false,
+        "attempt": 1,
+        "at": "2026-12-07T06:23:05.973Z",
+        "route": "claude-max-cli"
+      }
+    }
+  ]
+}

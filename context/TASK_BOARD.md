@@ -1,3 +1,15 @@
+## S419 Desk reliability — active
+
+- [x] Run this invocation's startup and fresh nine-axis audit; preserve its native goal/session binding.
+- [x] Restore the11 missing staging baseline assets and verify all69 committed hashes without changing configuration.
+- [x] Correct unavailable-model reporting; independent23-case model and19-case doctor checks passed.
+- [x] Repair source eligibility and all-time headline alias admission;140 cases and independent review passed.
+- [x] Preserve bounded, redacted private worker failure details;71 owning tests passed.
+- [x] Author a fresh December7 edition through the existing subscription; unchanged editor and source standards passed locally.
+- [ ] Complete exact-source build, rendered evidence and required checks, publish normally, verify staging and production, then run full closeout.
+
+Waves: 1 complete; 2 source fixes complete and local edition accepted; 3 release qualification in progress.
+
 ## S418 founder closeout — 2026-12-03
 
 - [x] Deliver all22 personalized catalog identities; staging, production and exact-candidate CI verified.

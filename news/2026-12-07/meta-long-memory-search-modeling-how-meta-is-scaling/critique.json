@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T00:00:00.000Z",
+  "generatedBy": "scripts/build-news-critique-packets.mjs",
+  "generatedFrom": "published Desk claim receipts and hash-bound visual review evidence; no runtime model call",
+  "story": {
+    "id": "2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling",
+    "url": "https://vaultsparkstudios.com/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/",
+    "claimsFeed": "https://vaultsparkstudios.com/api/news-desk-claims.ndjson"
+  },
+  "facts": [
+    {
+      "id": "fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-01-4802287c5ee6",
+      "hash": "4802287c5ee6951cc02ffe72180a76a395ed93b20e7b72c545ff043bf624ee63",
+      "text": "In production, selective long-horizon learning delivered a 1% click-through rate lift for ads on Facebook Feed and Reels.",
+      "sourceUrl": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "sourceHost": "engineering.fb.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/#fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-01-4802287c5ee6"
+    },
+    {
+      "id": "fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-02-2da1a40bc326",
+      "hash": "2da1a40bc3261ea044496c99c94ee01d71c319b878871aae9869db6328c1be7c",
+      "text": "Impact and Future Work Meta Long Memory Search Modeling has been deployed into production for major ads ranking models since 2025.",
+      "sourceUrl": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "sourceHost": "engineering.fb.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/#fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-02-2da1a40bc326"
+    },
+    {
+      "id": "fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-03-a37e8ecfbbf1",
+      "hash": "a37e8ecfbbf10a01fa0595cc50d937ba80c93c510b02bc13881b37d771550e43",
+      "text": "Compared with linear history scaling, Meta Long Memory Search Modeling achieves better NE in CTR and CVR models, and combined with system improvements, delivers 5-10x better modeling ROI while adding minimal end-to-end serving overhead.",
+      "sourceUrl": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "sourceHost": "engineering.fb.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/#fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-03-a37e8ecfbbf1"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "stance",
+      "id": "mara:fair",
+      "persona": "mara",
+      "text": "The 1% click lift is a concrete production result. The 5-10x modeling ROI includes system improvements, so it cannot all be credited to long memory on this evidence.",
+      "confidence": 0.76,
+      "verdict": "fair",
+      "direction": 0,
+      "factRefs": [
+        "fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-01-4802287c5ee6",
+        "fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-02-2da1a40bc326",
+        "fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-03-a37e8ecfbbf1"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "stance",
+      "id": "rex:underhyped",
+      "persona": "rex",
+      "text": "This is in production for major ads ranking models, with a reported 1% click lift on Feed and Reels and minimal added serving overhead. Longer history is now a working product lever.",
+      "confidence": 0.72,
+      "verdict": "underhyped",
+      "direction": 1,
+      "factRefs": [
+        "fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-01-4802287c5ee6",
+        "fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-02-2da1a40bc326",
+        "fact-2026-12-07-meta-long-memory-search-modeling-how-meta-is-scaling-03-a37e8ecfbbf1"
+      ],
+      "evidenceStatus": "linked"
+    }
+  ],
+  "visualEvidence": {
+    "art": "data/news-desk/art/2026-12-07--meta-long-memory-search-modeling-how-meta-is-scaling.png",
+    "artSha256": "9328ab702dcba7d9c98a712621b47615bd859a95374aad90e6fb4860d3c41873",
+    "pageSha256": "661d0d1ac88a01a1c882c0a198800c64fde4ed4f79db50f49233a764fc7072c5",
+    "safeZone": {
+      "xPct": 5,
+      "yPct": 8,
+      "widthPct": 90,
+      "heightPct": 84,
+      "contract": "editorial focal content and legible text stay inside this inset"
+    },
+    "review": {
+      "pixelsReviewed": false,
+      "semanticVerified": false,
+      "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)"
+    },
+    "sceneFingerprint": "f2911a1ea7ca2239f89b80dec16ad3b1b6a26dd164084bb5cc139571b3136188",
+    "promotionEligible": false
+  },
+  "critiqueProtocol": {
+    "posture": "Treat facts as sourced evidence, stances as arguments, predictions as falsifiable claims, and unlinked claims as unsupported by this packet.",
+    "questions": [
+      "Do the cited facts entail the linked claim, merely support it, or leave a gap?",
+      "Which material counterevidence or alternative explanation is absent?",
+      "Is the stated confidence calibrated to the evidence and uncertainty?",
+      "Does the visual framing clarify the argument or bias interpretation?",
+      "What observation would falsify each prediction by its resolve-by date?"
+    ]
+  }
+}

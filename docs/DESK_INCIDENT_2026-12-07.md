@@ -1,0 +1,26 @@
+# The Desk delivery incident — 2026-12-07
+
+S419 public technical evidence. Investigation and repair are in progress.
+
+- Repository editions exist for December 3, 4 and 5. The December 5 day artifact is non-simulated and contains the Genesis Mission story. Generation and public delivery are separate outcomes.
+- Content-release workflow run 47684343974, December 6, refused during staging planning with: `Desk baseline HTTP 404: assets/ambient-core.shell-bc969274be.js`. No staging installation occurred in that run. The planner requires served baseline assets to match their committed bytes.
+- Scheduled authoring run 47708716923, December 6, reported: `inference http-error: HTTP 404: route not found`. Its final same-day check failed because no December 6 edition existed.
+- A fresh December 7 probe returned `HTTP 404: route not found` for both declared authoring models, with no servable model, while returning `ok:true`. Source currently defines summary success only as no model classified unservable. Route failures are classified unmeasured, which must not be presented as positive availability.
+
+Sources: [content release run](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47684343974), [scheduled authoring run](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47708716923), committed day artifacts, and the local model-servability probe. Full operational logs remain outside public documentation.
+
+Acceptance remains pending: consistent staging assets, staging-first publication and production readback; actual advisory author completion through the owned service; explicit unavailable/unknown probe reporting with regression coverage.
+
+Additional S419 diagnosis: the shared staging cleanup can delete shell assets absent from the new source while retaining the earlier executable manifest. The retained manifest therefore needs to govern which baseline assets survive cleanup. The stored inference base uses `/api/v1`; the current provider quickstart documents `/v1` with consumption-priced token activation. A path migration is not authorized free-service recovery and must not silently introduce spending. Source: [official provider quickstart](https://docs.hetzner.com/ai/inference-api/getting-started/quickstart/).
+
+## Source sufficiency discovered during local author recovery
+
+A real included-Max author run completed three advisory proposals for the prepared Apple agent-store draft. All three were refused: the draft contains one publisher-feed-summary fact, while the unchanged newsroom standard requires at least two sourced facts. The author cannot add facts. Reachable source selection therefore admitted a draft whose evidence could never meet the existing publication bar. In current source, `selectDraftableTopic` returns on `reachable.length`; `buildDraft` copies at most three fact candidates per source, and `blankFields` requires at least two facts.
+
+The bounded repair must count usable distinct sourced facts actually copied under that per-source cap, continue through the ranked queue when a topic is too thin, and preserve the same host for other candidate articles rather than treating fact insufficiency as a host outage. An explicitly requested topic must fail early without silently substituting another. Fact thresholds, source attribution and the author’s fact immutability stay unchanged. Existing four-slot local scheduled execution is reused; a new scheduler or new spending is not required. Acceptance remains pending until source eligibility, an actual authored edition and original staging/publication verification pass.
+
+## All-time headline alias discovered after source eligibility repair
+
+The next actual default selection prepared the December 4 revenue topic with three source-bound facts. Included-Max authoring succeeded on its first attempt with `claude-max-cli` provenance. Promotion correctly refused it as already covered by the October 8 story “OpenAI Revenue Clarification: $50B Annualized”. The shared editorial `similarHeadline` already matches the raw queued title to that older published headline. Preparation checks the recent seven-day novelty window and all-time exact slug, so this older headline alias escaped pre-authoring selection.
+
+The bounded selection repair must reuse that shared editorial comparison across all-time history before authoring. A unique matched prior with an actually readable fresh cited source uses the existing dated follow-up route; no-new-source aliases skip without spending a source attempt; ambiguous matched priors skip without choosing arbitrarily. Existing source sufficiency, author fact immutability, duplicate refusal and dated follow-up verification remain unchanged. A proposal or prepared follow-up is not publication proof.

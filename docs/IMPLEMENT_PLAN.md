@@ -1,54 +1,60 @@
-<!-- source: docs/AUDIT_2026-11-22.json · Session 418 · public technical projection -->
-# S418 technical implementation and acceptance plan
+<!-- source: docs/AUDIT_2026-12-07.json · Session 419 · public technical projection -->
+# S419 Desk reliability implementation plan
 
-The twelve original IDs, selected L2 recipes and acceptance contracts below are preserved. Current authoritative dispositions and dated evidence are in [the selected audit](AUDIT_2026-11-22.json): shipped 1/5/6/8/10/11; pending 9 after current guide-retirement review; blocked 2/3/4/7/12 on actual dependencies. Functional E7 passed source/full/CI; shared-host peer drift refused staging before mutation. Fulfilled own L2 work does not imply native/provider/production or full-arc acceptance.
+The fresh audit selects three L2 outcomes for the existing supported release. Previous S418 account/provider acceptance remains separately recorded in its original audit; this plan does not relabel historical partial work as completed. No identity, pricing, tier, spending or lifecycle changes are selected.
 
-1. **content-baseline-preservation (L2)** — Preserve the served executable baseline when publishing content-only changes, including repeated releases and supported content lanes. Deployment-source attestations must remain distinct from the artifact actually served; stale or conflicting baseline inputs must fail.
+Execution order: diagnostic correction (3), coherent staging and public delivery (1), local included-subscription scheduled authoring (2; requires awake/online Windows host). Operational diagnosis may proceed in parallel; side-effecting deployment remains sequential and guarded. All outcomes stay pending until acceptance evidence proves them.
 
-   Acceptance: Focused regressions cover independent serving and source-attestation evidence, conflicting overlays, stale overrides, hotfixes and successive content releases that retain withheld executable bytes. Existing release holds remain enforced.
+1. **desk-staging-publication-recovery — L2**
 
-2. **signup-and-account-acceptance (L2)** — Preserve shared Obelisk identity ownership and website profile-completion safeguards. Verify the existing member and approved-investor journeys without broadening signup, account or access authority.
+   Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes.
 
-   Acceptance: Missing and underage paths cannot create website profiles. Candidate-based tests must establish permitted profile completion, sign-in, own-member data, existing approved-investor access, refusal boundaries, recovery and logout/revocation. Source tests alone do not establish hosted account acceptance.
+   Info-finding outcome: Readers find and open the latest released Desk stories.
 
-3. **account-export-deletion (L2)** — Export all website-owned personal data and support confirmed, idempotent deletion across owned database, subscription and email records. Preserve shared identity ownership and unrelated users/content.
+   Stage rationale: SPARKED RELEASED with a demonstrated current delivery failure; restore the existing reader journey before adding breadth.
 
-   Acceptance: A permitted disposable account can export its complete owned data and request deletion. Retries and partial database, subscription or email failures remain visible and cannot be reported as completed deletion. Shared data and other users remain preserved.
+   Acceptance: Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact.
 
-4. **checkout-and-content-reporting (L2)** — Show existing renewal terms clearly before checkout without changing prices or membership promises. Provide validated content reporting through existing contact infrastructure with honest delivery/error states.
+   Owner: website release owner.
 
-   Acceptance: Checkout displays current renewal disclosure. Reports validate input and provide useful acknowledgement or failure feedback; actual delivery and required external legal/registration acceptance remain separately evidenced.
+2. **desk-authoring-route-recovery — L2, S419 authoring steering v4**
 
-5. **agent-input-and-publish-boundaries (L2)** — Treat external feed facts as bounded untrusted data and separate read/author authority from publishing. Publish only the exact validated artifact through the existing constrained transfer boundary.
+   Reuse the existing four-slot hidden local scheduled worker and included Max --subscription-cli adapter; do not install another scheduler or export credentials. Correct news-draft-edition selection to require at least two usable distinct sourced facts that buildDraft actually copies, respecting the existing maximum of three candidates per source and original attribution. When an automatically ranked topic is too thin, continue the bounded ranked queue without declaring its entire host unavailable. An explicit --topic request must refuse early if insufficient, with no silent substitution. Keep author proposals fact-immutable and preserve standards, art, immutable GitHub publication, staging-first release and production readback. Retain isolated checkout, empty model tools, no hooks/MCP, nonpersistent Claude session, no paid API/overage, no OS windows or desktop control, bounded concurrency/timeouts and local-only subscription authentication. Preserve bounded, sanitized failing child output and the actual exit/status in the existing private scheduled-worker diagnostic log before refusing a failed edition step; retain current command allowlist, timeouts and fail-closed stop behavior. The logger is diagnostic only and must not invoke new commands, expose credentials or publish raw output. Before spending source/authoring attempts, reuse the existing editorial similarHeadline comparison over the all-time slugHistory. A unique older headline-alias prior enters the existing fresh-readable-source and dated-follow-up validation route; no-new-source matches skip for free, while ambiguous priors skip without choosing an arbitrary match. Keep the same recent novelty, source minimum, fact immutability, editor duplicate and follow-up standards; no broadened model or publisher authority.
 
-   Acceptance: Hostile feed instructions cannot become publishing instructions; authoring authority cannot publish. Exact artifact path, base, hash and regular-file restrictions are enforced, and bounded stale-source retries rerun validation.
+   Info-finding outcome: Readers receive source-sufficient newly authored editions through the existing local scheduled worker when the computer is awake and online.
 
-6. **edge-rate-and-import-integrity (L2)** — Apply shared concurrency-safe request limits to the relevant public AI endpoints while preserving verified-principal classification, privacy, cache behavior and existing cost caps. Pin actual remote imports to reviewed versions.
+   Stage rationale: SPARKED RELEASED with a demonstrated current delivery failure; restore the existing reader journey before adding breadth.
 
-   Acceptance: Concurrent requests and anonymous bypass attempts respect shared limits. Request admission fails closed when required state is unavailable, genuine cache hits preserve independent admission, and reviewed imports pass focused dependency/function checks.
+   Acceptance: Focused offline tests prove selection skips a reachable one-fact topic and proceeds to a sufficient later topic, evaluates only usable distinct facts within the three-per-source cap, preserves attribution and does not blacklist the host merely for a thin article, and refuses an explicit insufficient topic without substituting. Existing fact minimum and author fact immutability remain unchanged. Reuse/read back the existing four-slot local scheduled worker; a real worker-triggered run must prepare a sufficient draft, author a source-checked edition with actual model/route provenance, pass newsroom/art gates, transfer the exact artifact through the trusted GitHub funnel, and reach verified staging and production. Local execution still requires the computer awake and online; missed/offline or exhausted-subscription slots remain nonpassing/deferred. No paid overage, new scheduler, cloud credential export or false always-on cloud claim. Focused logger tests prove a failed required step retains its actual status and bounded sanitized diagnostic output in the private log, does not run later steps, and retains existing successful-step receipts; logging failures cannot turn an edition failure into success. Focused tests cover an older-than-seven-days headline alias with changed slug, zero-attempt skip for same-source aliases, verified readable new-source dated follow-up bound to the original prior slug, ambiguous-prior refusal, and unchanged recent/exact-slug behavior. The actual raw revenue-topic/October-prior pair must be recognized by the existing editorial comparator. Successful authoring alone remains incomplete until original editor, publication, staging and production readback pass.
 
-7. **availability-and-project-waitlists (L2)** — Use the existing public availability authority consistently across current pages and generators. Persist project-specific waitlists with explicit confirmation, bounded abuse controls and truthful receipt states.
+   Owner: website release owner; existing local scheduled worker and subscription identity retained.
 
-   Acceptance: Public counts, lifecycle labels, enrollment posture and access descriptions agree with current authorities. Waitlists retain the selected project and confirmation semantics; duplicate, expired, provider-failed and removal cases remain honest.
+3. **desk-probe-availability-honesty — L2**
 
-8. **canonical-site-information-architecture (L2)** — Consolidate overlapping identity, evidence, newsletter and account entry surfaces through existing content, canonical routes, generators and redirects while preserving meaningful anchors and protected deep links.
+   Retain model-specific classification, but add an explicit aggregate availability verdict for healthy, degraded, unavailable and unknown conditions; ensure zero successful completions cannot print a positive availability claim. Cover live-route 404, missing credentials, timeout, quota, dead primary/live standby and actual completions without triggering model retries for shared errors.
 
-   Acceptance: Navigation, incoming links, query/fragment behavior, discovery, sitemap and crawl agree with the canonical route map. Published article/feed/Brand JSON resources remain available and retired index files do not return as redirect stubs.
+   Info-finding outcome: Operators can distinguish actual authoring availability from unmeasured model status.
 
-9. **shared-visual-system (L2)** — Use the existing theme and shared shell system to provide clear hero, card and action hierarchy on affected pages, with readable desktop and mobile presentation in every supported theme.
+   Stage rationale: SPARKED RELEASED with a demonstrated current delivery failure; restore the existing reader journey before adding breadth.
 
-   Acceptance: Affected routes and states require actual before/after rendered inspection across the supported themes and widths, with source-matching evidence. Accessibility, mobile parity and geometry checks cannot be replaced by source-only assertions.
+   Acceptance: Offline regression tests verify aggregate verdict and CLI/JSON reporting across route failure and partial availability. A fresh live probe states the actual service condition; model-specific retirement detection retains its existing semantics.
 
-10. **trust-beta-devlog-agent-surfaces (L2)** — Provide Trust, Beta, Devlog and Agents surfaces from current security, evidence, release, journal and discovery sources. Expose only declared public read operations through MCP and preserve factual beta/undated-roadmap posture.
+   Owner: website release owner.
 
-   Acceptance: Human and agent routes link and render correctly. MCP rejects mutations and undeclared operations; the public surfaces do not invent deployment, access, launch or readiness claims.
+Wave reconciliation: Wave 1 startup/audit complete after admission; Wave 2 implementation pending; Wave 3 exact checks, staging, production readback and closeout pending. Existing release gates and rollback requirements remain mandatory.
 
-11. **ai-currency-cache-and-scoped-verification (L2)** — Review actual provider defaults against current official evidence while preserving intentional pins and provider constraints. Verify existing cache isolation, corpus invalidation and scoped checks, correcting demonstrated gaps without replacing full release verification.
+## Authoring steering v1
 
-   Acceptance: Model choices and price estimates have applicable official evidence; cache hits/isolation and complete corpus invalidation pass focused checks. Scoped verification measurements are explicitly partial and cannot satisfy required full release acceptance.
+The founder requested a replacement route using CLI/API only and zero new spending. Item2 now selects the included local Max adapter and bounded headless scheduling. Initial audit/gate/admission evidence and the previous item2 recipe are preserved in the audit steering history and private steering snapshot. The initial premiseGate is historical and is not overwritten by this selected-item update. No actual automation, availability or new publication is claimed by this planning update.
 
-12. **recent-goals-full-release-closeout (L2)** — Complete the inherited technical outcomes and the current source/release acceptance process without borrowing historical completion claims. Preserve required CI, staging/account journeys, production verification and rollback requirements.
+## Authoring steering v2 — source sufficiency
 
-   Acceptance: Each inherited outcome retains inspected acceptance evidence. Required current CI, isolated staging/account checks, authorized delivery, served production readback, rollback readiness and final closeout remain pending until their actual evidence exists.
+Actual included-Max authoring completed three proposals that could not repair a one-fact source skeleton. Source eligibility now forms part of item2: preserve the two-fact minimum and facts immutability, skip thin ranked topics without host-wide exclusion, and fail explicit thin topics early. Reuse the already-installed four-slot scheduled worker; no new persistent scheduler changes are selected. Initial and steering-v1 admission remain historical evidence and are preserved. This update claims no completed edition or automated release.
 
-Current scope preserves existing public prices, membership/rank authority, shared identity ownership, release holds and undated roadmap. No implementation-only result declares a lifecycle launch or completed release.
+## Authoring steering v3 — diagnostic preservation
+
+The existing edition worker must retain bounded sanitized failing child output/status in its private log before stopping. This is a diagnostic adjustment within item2, with no broader commands or publication authority. Source sufficiency uses the separate preserved v2 pre-edit admission; original/v1 evidence stays intact.
+
+## Authoring steering v4 — all-time headline aliases
+
+A real sufficient draft was authored by the included Max route, then correctly rejected as an older covered headline. Reuse the existing editorial comparison before authoring: unique verified-new-source aliases use the existing dated follow-up path, same-source aliases skip for free, and ambiguous priors skip without an arbitrary match. No editor threshold, source threshold or model authority is relaxed. Initial and v1–v3 evidence stays preserved; actual release acceptance is still pending.

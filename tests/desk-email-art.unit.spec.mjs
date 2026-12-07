@@ -5,6 +5,7 @@ import { DESK_ART_PRODUCERS, beginArticleArtRender, sealArticleArtRender, articl
 import { renderArticleArt } from '../scripts/lib/desk-article-art.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -319,7 +320,7 @@ test('pending scans pass story scope before native validation, skip other kinds 
 
 // Synthetic runner only: no auth lookup, model, browser or publisher is executed.
 import { subscriptionChat, subscriptionArgs, decodeSubscriptionResult, removeSubscriptionScratch } from '../scripts/lib/desk-subscription-author.mjs';
-import { deskEditionSlot, subscriptionEditionPlan, runRequiredEditionCommands } from '../scripts/desk-art-autopilot.mjs';
+import { deskEditionSlot, subscriptionEditionPlan, runRequiredEditionCommands, sanitizedEditionFailureTail, EDITION_FAILURE_TAIL_LIMIT } from '../scripts/desk-art-autopilot.mjs';
 import { MODELS } from '../scripts/lib/model-router.mjs';
 const proposal = () => ({headline:'Headline',hook:'Hook',tldr:'Summary',memeLine:'Joke',stances:[],predictions:[],transcript:[],body:[],visual:{scene:'Scene',alt:'Alt',anchors:[],relationships:[],satire:{target:'Institution',setup:'Setup',payoff:'Payoff',institutional:true}}});
 const envelope = (extra={}) => ({status:0,stdout:JSON.stringify({is_error:false,permission_denials:[],modelUsage:{[MODELS.sonnet]:{}},structured_output:proposal(),...extra})});
@@ -348,6 +349,39 @@ test('four existing UTC slots and plan use fixed commands; any upstream failure 
  assert.throws(()=>deskEditionSlot(new Date('bad')));assert.throws(()=>subscriptionEditionPlan(DATE,'wire;push'));
  const plan=subscriptionEditionPlan(DATE,'wire');assert.equal(plan[2].includes('--subscription-cli'),true);assert.equal(plan[4][1],'--promote');
  const seen=[];assert.throws(()=>runRequiredEditionCommands(plan,(...args)=>{seen.push(args);return {status:seen.length===3?1:0};}),/refused/);assert.equal(seen.length,3);
+});
+
+test('edition failure preserves exact command, status and useful standards output before stopping',()=>{
+ const commands=subscriptionEditionPlan(DATE,'wire'),seen=[];
+ assert.throws(()=>runRequiredEditionCommands(commands,(...args)=>{seen.push(args);return {status:seen.length===3?3:0,out:seen.length===3?'Standards refused: at least 2 sourced facts required; received 1':'ready'};}),error=>{
+  assert.ok(error.message.includes(JSON.stringify(commands[2])));assert.match(error.message,/exit 3/);assert.match(error.message,/at least 2 sourced facts required; received 1/);return true;
+ });
+ assert.equal(seen.length,3);
+});
+
+test('failure tail strips terminal controls and redacts before bounding, including a split-boundary secret',()=>{
+ const secret='synthetic-private-credential';let observed;
+ const text='old output\n'+secret.slice(0,8)+'\x1b[31m'+secret.slice(8)+'\x1b[0m'+ 'x'.repeat(EDITION_FAILURE_TAIL_LIMIT-8)+'\x00\x07\r\u202e';
+ const tail=sanitizedEditionFailureTail(text,value=>{observed=value;return value.replaceAll(secret,'[redacted]');});
+ assert.ok(observed.includes(secret));assert.equal(/[\x00-\x08\x0b-\x1f\x7f-\x9f\u202e]/u.test(observed),false);
+ assert.ok(tail.length<=EDITION_FAILURE_TAIL_LIMIT);assert.equal(tail.includes('credential'),false);assert.equal(tail.endsWith('x'.repeat(20)),true);
+ assert.equal(sanitizedEditionFailureTail('unsafe',()=>{throw Error('unavailable');}),'(child output withheld: sanitization unavailable)');
+});
+
+test('empty or missing failure output is explicit and unknown child exits never become success',()=>{
+ for(const result of [undefined,{status:null},{status:undefined},{status:NaN},{status:'3'},{status:1,actualStatus:null}]){
+  let calls=0;assert.throws(()=>runRequiredEditionCommands([['scripts/author-news-edition.mjs'],['must-not-run']],()=>{calls++;return result;}),error=>{
+   assert.match(error.message,/exit unknown/);assert.match(error.message,/no child output/);return true;
+  });assert.equal(calls,1);
+ }
+ assert.throws(()=>runRequiredEditionCommands([['scripts/author-news-edition.mjs']],()=>({status:2,out:' \n\t'})),/exit 2[\s\S]*no child output/);
+});
+
+test('successful edition receipts retain their existing hashes and shape',()=>{
+ const commands=[['scripts/news-trend-radar.mjs','--scan'],['scripts/build-news-desk.mjs','--rebuild']],out='unchanged success output';
+ assert.deepEqual(runRequiredEditionCommands(commands,()=>({status:0,actualStatus:0,out})),commands.map(command=>({command,actualExit:0,outputSha256:createHash('sha256').update(out).digest('hex')})));
+ const source=fs.readFileSync(new URL('../scripts/desk-art-autopilot.mjs',import.meta.url),'utf8');
+ assert.match(source,/import \{ redact \} from '\.\/lib\/secrets\.mjs'/);assert.match(source,/log\(`ABORT: \$\{err\.message\}`\)/);
 });
 test('parent publishing follows all independent art/content gates and dry-run precedes every side effect',()=>{
  const src=fs.readFileSync(new URL('../scripts/desk-art-autopilot.mjs',import.meta.url),'utf8');

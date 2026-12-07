@@ -87,6 +87,19 @@ export function parseAssertionSummary(output) {
 
 
 /** Hash a declared check contract; the trusted policy comes from the owner, never the PR. */
+// S436: the source archive upload had a fixed 120 s limit. At 205 MB that needs a steady
+// 1.7 MB/s uplink, and a slower line was refused before any test ran. The limit now grows with
+// the archive: it assumes no better than 256 KiB/s, never drops under two minutes, and stops at
+// thirty. A size that cannot be read gets the ceiling, not the floor.
+export const UPLOAD_FLOOR_MS = 120_000;
+export const UPLOAD_CEILING_MS = 1_800_000;
+export const UPLOAD_MIN_BYTES_PER_SECOND = 256 * 1024;
+export function uploadTimeoutMs(bytes) {
+  if (!Number.isFinite(bytes) || bytes < 0) return UPLOAD_CEILING_MS;
+  const needed = Math.ceil(bytes / UPLOAD_MIN_BYTES_PER_SECOND) * 1000;
+  return Math.min(UPLOAD_CEILING_MS, Math.max(UPLOAD_FLOOR_MS, needed));
+}
+
 export function proofHash(value) {
   return crypto.createHash('sha256').update(typeof value === 'string' ? value : canonical(value)).digest('hex');
 }
