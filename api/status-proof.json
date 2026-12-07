@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-status-proof.mjs",
-  "generatedAt": "2026-12-07T13:11:50.409Z",
+  "generatedAt": "2026-12-07T15:23:33.148Z",
   "publicSafe": true,
   "note": "Unified, self-grading proof manifest. Each proof carries its own source generatedAt + staleness. One fetch verifies the studio's live posture.",
   "summary": {
@@ -12,21 +12,21 @@
     "trustScore": 83,
     "worstStale": {
       "key": "identity-migration-receipt",
-      "ageSeconds": 8941596,
+      "ageSeconds": 8949499,
       "generatedAt": "2026-08-26T01:25:14.581Z"
     },
     "seedRisk": [
       {
         "key": "identity-migration-receipt",
-        "ageHours": 2484,
+        "ageHours": 2486,
         "staleAfterH": 336,
-        "pctOfWindow": 739
+        "pctOfWindow": 740
       },
       {
         "key": "supabase-control-plane",
-        "ageHours": 335,
+        "ageHours": 338,
         "staleAfterH": 168,
-        "pctOfWindow": 200
+        "pctOfWindow": 201
       }
     ]
   },
@@ -35,7 +35,7 @@
       "present": true,
       "source": "/api/uptime.json",
       "generatedAt": "2026-12-07T10:36:22.899Z",
-      "freshnessSeconds": 9328,
+      "freshnessSeconds": 17230,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -196,7 +196,7 @@
       "present": true,
       "source": "/api/worker-route-provenance.json",
       "generatedAt": "2026-12-03T00:09:56.338Z",
-      "freshnessSeconds": 392514,
+      "freshnessSeconds": 400417,
       "staleAfterH": 6,
       "stale": true,
       "data": {
@@ -331,7 +331,7 @@
       "present": true,
       "source": "/api/deploy-currency.json",
       "generatedAt": "2026-12-07T10:36:24.049Z",
-      "freshnessSeconds": 9326,
+      "freshnessSeconds": 17229,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -530,7 +530,7 @@
       "present": true,
       "source": "/api/field-win.json",
       "generatedAt": "2026-12-07T13:11:30.900Z",
-      "freshnessSeconds": 20,
+      "freshnessSeconds": 7922,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -597,7 +597,7 @@
       "present": true,
       "source": "/api/ai-discovery-health.json",
       "generatedAt": "2026-12-07T13:11:48.674Z",
-      "freshnessSeconds": 2,
+      "freshnessSeconds": 7904,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -630,12 +630,12 @@
     "ci-status": {
       "present": true,
       "source": "/api/ci-status.json",
-      "generatedAt": "2026-12-07T10:29:46.497Z",
-      "freshnessSeconds": 9724,
+      "generatedAt": "2026-12-07T15:23:32.811Z",
+      "freshnessSeconds": 0,
       "staleAfterH": 96,
       "stale": false,
       "data": {
-        "generatedAt": "2026-12-07T10:29:46.497Z",
+        "generatedAt": "2026-12-07T15:23:32.811Z",
         "generatedBy": "scripts/build-ci-status-beacon.mjs",
         "allGreen": false,
         "browserGatesGreen": false,
@@ -645,15 +645,15 @@
         "hasScheduledStale": false,
         "scheduledCoverage": {
           "total": 17,
-          "observed": 12,
-          "healthy": 12,
-          "unknown": 5,
+          "observed": 3,
+          "healthy": 3,
+          "unknown": 14,
           "stale": 0,
           "dead": 0
         },
-        "terminalState": "failing",
+        "terminalState": "in_progress",
         "knownTerminalBlockers": [],
-        "summary": "Deployment reconciliation ledger is stale (newest receipt 4 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
+        "summary": "Deployment reconciliation ledger is stale (newest receipt 4 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
         "deploymentReconciliation": {
           "state": "unobserved",
           "threshold": 2,
@@ -665,7 +665,7 @@
           "lastStrandedAt": "2026-12-03T07:41:52.627Z",
           "currentBehindStreak": 3,
           "newestGradableAt": "2026-12-03T07:41:52.627Z",
-          "newestAgeHours": 98.8,
+          "newestAgeHours": 103.7,
           "maxAgeHours": 48,
           "stale": true,
           "strandedAlert": false
@@ -673,12 +673,12 @@
         "workflows": [
           {
             "name": "E2E Test Suite",
-            "status": "failure",
-            "rawStatus": "completed",
-            "conclusion": "failure",
-            "updatedAt": "2026-12-07T10:17:28Z",
-            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47795922089",
-            "headSha": "bfb0cfd00694d1dcc5b0bf77a809ede04d5ade45",
+            "status": "in_progress",
+            "rawStatus": "in_progress",
+            "conclusion": null,
+            "updatedAt": "2026-12-07T15:15:49Z",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47851874357",
+            "headSha": "5c25ba071efba7d08582b17b42f84667abe7b48f",
             "event": "push"
           },
           {
@@ -686,19 +686,19 @@
             "status": "success",
             "rawStatus": "completed",
             "conclusion": "success",
-            "updatedAt": "2026-12-07T10:07:17Z",
-            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47795922099",
-            "headSha": "bfb0cfd00694d1dcc5b0bf77a809ede04d5ade45",
+            "updatedAt": "2026-12-07T15:20:33Z",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47851874423",
+            "headSha": "5c25ba071efba7d08582b17b42f84667abe7b48f",
             "event": "push"
           },
           {
             "name": "Lighthouse CI",
-            "status": "success",
-            "rawStatus": "completed",
-            "conclusion": "success",
-            "updatedAt": "2026-12-07T10:26:45Z",
-            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47795922118",
-            "headSha": "bfb0cfd00694d1dcc5b0bf77a809ede04d5ade45",
+            "status": "in_progress",
+            "rawStatus": "in_progress",
+            "conclusion": null,
+            "updatedAt": "2026-12-07T15:15:48Z",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47851874453",
+            "headSha": "5c25ba071efba7d08582b17b42f84667abe7b48f",
             "event": "push"
           },
           {
@@ -716,7 +716,7 @@
           {
             "name": "Website Membership Deletion Retry",
             "lastConclusion": "skipped",
-            "lastUpdatedAt": "2026-12-07T10:28:29Z",
+            "lastUpdatedAt": "2026-12-07T14:29:16Z",
             "recentConclusions": [
               "skipped",
               "skipped",
@@ -725,33 +725,29 @@
             "dead": false,
             "streak": 0,
             "state": "healthy",
-            "ageHours": 0.02,
+            "ageHours": 0.9,
             "staleAfterHours": 48
           },
           {
             "name": "CI Health Monitor",
-            "lastConclusion": "failure",
-            "lastUpdatedAt": "2026-12-07T09:17:57Z",
-            "recentConclusions": [
-              "failure"
-            ],
+            "lastConclusion": "unknown",
+            "lastUpdatedAt": null,
+            "recentConclusions": [],
             "dead": false,
-            "streak": 1,
-            "state": "healthy",
-            "ageHours": 1.2,
+            "streak": 0,
+            "state": "unknown",
+            "ageHours": null,
             "staleAfterHours": 48
           },
           {
             "name": "Cloudflare Analytics Pull",
-            "lastConclusion": "success",
-            "lastUpdatedAt": "2026-12-07T06:58:57Z",
-            "recentConclusions": [
-              "success"
-            ],
+            "lastConclusion": "unknown",
+            "lastUpdatedAt": null,
+            "recentConclusions": [],
             "dead": false,
             "streak": 0,
-            "state": "healthy",
-            "ageHours": 3.51,
+            "state": "unknown",
+            "ageHours": null,
             "staleAfterHours": 48
           },
           {
@@ -778,15 +774,13 @@
           },
           {
             "name": "Investor KPI Snapshot (daily)",
-            "lastConclusion": "success",
-            "lastUpdatedAt": "2026-12-07T07:17:13Z",
-            "recentConclusions": [
-              "success"
-            ],
+            "lastConclusion": "unknown",
+            "lastUpdatedAt": null,
+            "recentConclusions": [],
             "dead": false,
             "streak": 0,
-            "state": "healthy",
-            "ageHours": 3.21,
+            "state": "unknown",
+            "ageHours": null,
             "staleAfterHours": 48
           },
           {
@@ -802,15 +796,13 @@
           },
           {
             "name": "Generate Leaderboard API",
-            "lastConclusion": "success",
-            "lastUpdatedAt": "2026-12-07T06:44:49Z",
-            "recentConclusions": [
-              "success"
-            ],
+            "lastConclusion": "unknown",
+            "lastUpdatedAt": null,
+            "recentConclusions": [],
             "dead": false,
             "streak": 0,
-            "state": "healthy",
-            "ageHours": 3.75,
+            "state": "unknown",
+            "ageHours": null,
             "staleAfterHours": 48
           },
           {
@@ -826,86 +818,6 @@
           },
           {
             "name": "The Desk — Scheduled Publish",
-            "lastConclusion": "failure",
-            "lastUpdatedAt": "2026-12-07T06:37:36Z",
-            "recentConclusions": [
-              "failure"
-            ],
-            "dead": false,
-            "streak": 1,
-            "state": "healthy",
-            "ageHours": 3.87,
-            "staleAfterHours": 48
-          },
-          {
-            "name": "Cloudflare Pages Deploy",
-            "lastConclusion": "success",
-            "lastUpdatedAt": "2026-12-07T07:01:10Z",
-            "recentConclusions": [
-              "success"
-            ],
-            "dead": false,
-            "streak": 0,
-            "state": "healthy",
-            "ageHours": 3.48,
-            "staleAfterHours": 48
-          },
-          {
-            "name": "Public REST Contract Canary",
-            "lastConclusion": "success",
-            "lastUpdatedAt": "2026-12-07T08:35:21Z",
-            "recentConclusions": [
-              "success"
-            ],
-            "dead": false,
-            "streak": 0,
-            "state": "healthy",
-            "ageHours": 1.91,
-            "staleAfterHours": 48
-          },
-          {
-            "name": "Refresh Live Data",
-            "lastConclusion": "success",
-            "lastUpdatedAt": "2026-12-07T04:34:17Z",
-            "recentConclusions": [
-              "success"
-            ],
-            "dead": false,
-            "streak": 0,
-            "state": "healthy",
-            "ageHours": 5.92,
-            "staleAfterHours": 48
-          },
-          {
-            "name": "RUM Field Pull",
-            "lastConclusion": "success",
-            "lastUpdatedAt": "2026-12-07T06:50:11Z",
-            "recentConclusions": [
-              "success"
-            ],
-            "dead": false,
-            "streak": 0,
-            "state": "healthy",
-            "ageHours": 3.66,
-            "staleAfterHours": 48
-          },
-          {
-            "name": "uptime-probe",
-            "lastConclusion": "cancelled",
-            "lastUpdatedAt": "2026-12-07T10:10:05Z",
-            "recentConclusions": [
-              "cancelled",
-              "success",
-              "success"
-            ],
-            "dead": false,
-            "streak": 0,
-            "state": "healthy",
-            "ageHours": 0.33,
-            "staleAfterHours": 48
-          },
-          {
-            "name": "Generate Vault Narrative",
             "lastConclusion": "unknown",
             "lastUpdatedAt": null,
             "recentConclusions": [],
@@ -916,16 +828,84 @@
             "staleAfterHours": 48
           },
           {
-            "name": "Weekly Maintenance",
+            "name": "Cloudflare Pages Deploy",
             "lastConclusion": "success",
-            "lastUpdatedAt": "2026-12-07T06:14:15Z",
+            "lastUpdatedAt": "2026-12-07T12:49:12Z",
             "recentConclusions": [
               "success"
             ],
             "dead": false,
             "streak": 0,
             "state": "healthy",
-            "ageHours": 4.26,
+            "ageHours": 2.57,
+            "staleAfterHours": 48
+          },
+          {
+            "name": "Public REST Contract Canary",
+            "lastConclusion": "unknown",
+            "lastUpdatedAt": null,
+            "recentConclusions": [],
+            "dead": false,
+            "streak": 0,
+            "state": "unknown",
+            "ageHours": null,
+            "staleAfterHours": 48
+          },
+          {
+            "name": "Refresh Live Data",
+            "lastConclusion": "unknown",
+            "lastUpdatedAt": null,
+            "recentConclusions": [],
+            "dead": false,
+            "streak": 0,
+            "state": "unknown",
+            "ageHours": null,
+            "staleAfterHours": 48
+          },
+          {
+            "name": "RUM Field Pull",
+            "lastConclusion": "unknown",
+            "lastUpdatedAt": null,
+            "recentConclusions": [],
+            "dead": false,
+            "streak": 0,
+            "state": "unknown",
+            "ageHours": null,
+            "staleAfterHours": 48
+          },
+          {
+            "name": "uptime-probe",
+            "lastConclusion": "unknown",
+            "lastUpdatedAt": null,
+            "recentConclusions": [],
+            "dead": false,
+            "streak": 0,
+            "state": "unknown",
+            "ageHours": null,
+            "staleAfterHours": 48
+          },
+          {
+            "name": "Generate Vault Narrative",
+            "lastConclusion": "failure",
+            "lastUpdatedAt": "2026-12-07T13:11:57Z",
+            "recentConclusions": [
+              "failure"
+            ],
+            "dead": false,
+            "streak": 1,
+            "state": "healthy",
+            "ageHours": 2.19,
+            "staleAfterHours": 48
+          },
+          {
+            "name": "Weekly Maintenance",
+            "lastConclusion": "unknown",
+            "lastUpdatedAt": null,
+            "recentConclusions": [],
+            "dead": false,
+            "streak": 0,
+            "state": "unknown",
+            "ageHours": null,
             "staleAfterHours": 48
           }
         ]
@@ -934,16 +914,16 @@
     "newsroom-run": {
       "present": true,
       "source": "/api/newsroom-run.json",
-      "generatedAt": "2026-12-07T10:29:46.497Z",
-      "freshnessSeconds": 9724,
+      "generatedAt": "2026-12-07T15:23:32.811Z",
+      "freshnessSeconds": 0,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
         "generatedBy": "scripts/build-newsroom-run.mjs",
-        "generatedAt": "2026-12-07T10:29:46.497Z",
+        "generatedAt": "2026-12-07T15:23:32.811Z",
         "publicSafe": true,
-        "state": "observed",
+        "state": "abstained",
         "workflow": {
           "name": "The Desk — Scheduled Publish",
           "path": ".github/workflows/news-publish.yml",
@@ -954,18 +934,18 @@
             "22:07"
           ]
         },
-        "lastRunAt": "2026-12-07T06:37:36.000Z",
-        "lastConclusion": "failure",
+        "lastRunAt": null,
+        "lastConclusion": null,
         "lastSuccessfulStage": null,
         "latestEditionDate": "2026-12-07",
-        "nextExpectedRunAt": "2026-12-07T12:07:00.000Z",
+        "nextExpectedRunAt": "2026-12-07T18:07:00.000Z",
         "rebuildEvidence": {
           "feedItems": 216,
           "corpusStories": 216,
           "latestDayStories": 1,
           "feedAndCorpusAgree": true
         },
-        "abstentionReason": null,
+        "abstentionReason": "The committed CI beacon has not observed a completed scheduled newsroom run; no partial stage is inferred.",
         "privacy": {
           "excludes": [
             "reader identifiers",
@@ -976,7 +956,7 @@
           "note": "This receipt reports run-level workflow evidence and public corpus counts only."
         },
         "sourceHashes": {
-          "ciStatusSha256": "83744b920507955d137d3bf5731aef79674944cb02920db21befea35dd068642",
+          "ciStatusSha256": "25ad3de07649af3b11012083bdf180b3a9334ef7495c74db5ed8a7225143f857",
           "newsFeedSha256": "e98107b7ac75e663a7f167b8605b26306b9350fb5379d34633bbd1be02389c30",
           "workflowSha256": "a02e7660c6a288cb48cea744b2c2c9a653300662cf03ce88dc9bd7bd7b30e086"
         }
@@ -986,7 +966,7 @@
       "present": true,
       "source": "/api/promotion-receipt.json",
       "generatedAt": "2026-12-03T07:41:52.627Z",
-      "freshnessSeconds": 365398,
+      "freshnessSeconds": 373301,
       "staleAfterH": 336,
       "stale": false,
       "data": {
@@ -1105,7 +1085,7 @@
       "present": true,
       "source": "/api/site-health.json",
       "generatedAt": "2026-12-07T10:56:57.220Z",
-      "freshnessSeconds": 8093,
+      "freshnessSeconds": 15996,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1133,7 +1113,7 @@
       "present": true,
       "source": "/api/staging-health.json",
       "generatedAt": "2026-12-07T10:36:23.979Z",
-      "freshnessSeconds": 9326,
+      "freshnessSeconds": 17229,
       "staleAfterH": 168,
       "stale": false,
       "data": {
@@ -1337,7 +1317,7 @@
       "present": true,
       "source": "/api/identity-migration-receipt.json",
       "generatedAt": "2026-08-26T01:25:14.581Z",
-      "freshnessSeconds": 8941596,
+      "freshnessSeconds": 8949499,
       "staleAfterH": 336,
       "stale": true,
       "data": {
@@ -1509,7 +1489,7 @@
       "present": true,
       "source": "/api/supabase-control-plane.json",
       "generatedAt": "2026-11-23T13:47:07.437Z",
-      "freshnessSeconds": 1207483,
+      "freshnessSeconds": 1215386,
       "staleAfterH": 168,
       "stale": true,
       "data": {
@@ -1582,7 +1562,7 @@
       "present": true,
       "source": "/api/geo-vitals.json",
       "generatedAt": "2026-12-07T10:36:26.966Z",
-      "freshnessSeconds": 9323,
+      "freshnessSeconds": 17226,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1736,7 +1716,7 @@
       "present": true,
       "source": "/api/funnel-summary.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7650710,
+      "freshnessSeconds": 7658613,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2133,7 +2113,7 @@
       "present": true,
       "source": "/api/attention-pressure.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7650710,
+      "freshnessSeconds": 7658613,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2164,7 +2144,7 @@
       "present": true,
       "source": "/api/canonical-destination-reachability.json",
       "generatedAt": "2026-12-07T13:11:38.097Z",
-      "freshnessSeconds": 12,
+      "freshnessSeconds": 7915,
       "staleAfterH": 36,
       "stale": false,
       "data": {
@@ -2551,7 +2531,7 @@
       "present": true,
       "source": "/api/public-status.json",
       "generatedAt": "2026-12-07T00:00:00.000Z",
-      "freshnessSeconds": 47510,
+      "freshnessSeconds": 55413,
       "staleAfterH": 720,
       "stale": false,
       "data": {
@@ -2614,7 +2594,7 @@
       "present": true,
       "source": "/api/security-posture.json",
       "generatedAt": "2026-12-07T00:00:00.000Z",
-      "freshnessSeconds": 47510,
+      "freshnessSeconds": 55413,
       "staleAfterH": 720,
       "stale": false,
       "data": {
