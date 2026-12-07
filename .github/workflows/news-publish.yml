@@ -50,11 +50,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    outputs:
-      ready: ${{ steps.artifact.outputs.ready }}
-      manifest_sha256: ${{ steps.artifact.outputs.manifest_sha256 }}
-      edition: ${{ steps.slot.outputs.edition }}
-      retry_attempt: ${{ steps.slot.outputs.retry_attempt }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -287,111 +282,15 @@ jobs:
           node scripts/generate-news-pages.mjs --check
           node scripts/build-news-freshness.mjs --check
 
-      - name: Cascade the derived public feeds
+      # This is author/editor evidence, never a publication manifest. The
+      # production-only scheduler/currency cascade is not part of this experiment.
+      - name: Retain the exact gated authoring evidence
         if: steps.promote.outputs.ok == 'yes'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        # A [skip ci] publisher must resync every byte-checked derived artifact in
-        # the SAME commit, or the next --check gate goes red against a feed this
-        # run stranded (the S291 cascade class).
-        run: |
-          # Reactions derive from the committed Desk corpus this run just changed.
-          # Rebuilt WITHOUT --probe: the scheduled rum-pull owns the network probe,
-          # and a publisher must not depend on an upstream read to stay coherent.
-          # Safe without the R2 raw cache: deriveFeed() reads the committed
-          # history ndjson, so an absent cache appends no snapshot and preserves
-          # every previously measured value. Only genuinely new slugs appear as
-          # unavailable, which is what a just-published story actually is.
-          # The homepage Desk block renders these feeds; re-render it in the same
-          # commit or the homepage advertises a stale edition.
-          node scripts/build-home-desk-module.mjs
-          node scripts/build-news-visual-receipts.mjs
-          node scripts/build-news-critique-packets.mjs
-          node scripts/build-candidate-artifact-manifest.mjs
-          node scripts/build-deploy-currency.mjs
-          node scripts/build-release-proof.mjs
-          node scripts/build-newsroom-run.mjs
-          node scripts/build-status-proof.mjs
-          node scripts/build-citation.mjs
-          # S352 cascade-resync: this step always staged sitemap.xml but never
-          # rebuilt it, so every new story reached production absent from the
-          # sitemap until a human session regenerated it (midday 2026-09-12 was
-          # the observed strand). The evidence graph now models sitemap <- news/.
-          node scripts/generate-sitemap.mjs
-          node scripts/generate-sitemap.mjs --check
-          node scripts/build-sitemap-page.mjs
-          node scripts/build-sitemap-page.mjs --check
-          # S324 cascade-resync: this cron commits api/news-desk-stats.json,
-          # api/status-proof.json and api/news-desk.json — sources of the CANON-054
-          # public stats surface and the CANON-048 intent map. Re-derive both here
-          # so a news publish never strands them stale on prod.
-          node scripts/build-intent-map.mjs
-          node scripts/build-stats-surface.mjs
-          node scripts/build-intent-map.mjs --check
-          node scripts/build-stats-surface.mjs --check
-          # S356 cascade-resync: the Pulse timeline merges api/news-desk.json
-          # editions, so every Desk publish staled it until the next refresh cron.
-          # Non-fatal: the GitHub commit source is a live external read, and an
-          # API outage reports that source honestly rather than failing the
-          # edition. --check still gates the committed feed shape when it wrote.
-          node scripts/build-studio-timeline.mjs || echo "::warning::studio-timeline rebuild skipped (GitHub API unavailable); feed left as committed"
-          node scripts/build-studio-timeline.mjs --check
-
-      - name: Enforce published cadence
-        if: always()
-        # A dropped slot is acceptable only while the public feed still meets
-        # its daily promise. This postcondition prevents a no-op publisher from
-        # reporting green for nine days as it did before S325.
-        run: node scripts/build-news-freshness.mjs --check --require-daily
-
-      - name: Enforce a same-day edition (late-night slot)
-        # S356 founder decision: the Desk publishes EVERY day. --require-daily
-        # tolerates a one-day-old edition, so a missed day only went red the next
-        # morning. The late-night slot (~22:07 UTC) is the last chance to publish
-        # today, so here the stricter same-day postcondition runs: no
-        # non-simulated edition dated today (UTC) fails this run today. Read-only;
-        # it never rewrites the public freshness feed.
-        if: always() && steps.slot.outputs.edition == 'latenight'
-        run: node scripts/build-news-freshness.mjs --require-today
-
-      - name: Capture the exact gated publication artifact
-        id: artifact
-        if: steps.promote.outputs.ok == 'yes'
-        env:
-          DESK_ARTIFACT_DIR: ${{ runner.temp }}/desk-publication
-        run: |
-          # Keep the required publication transaction atomic. An optional RUM
-          # history file is staged separately: putting a missing path in this
-          # command makes git add reject EVERY path while `|| true` paints the
-          # edition as "Nothing new to publish."
-          git add index.html data/news-desk/ assets/og/news/ data/lqip-map.json api/news-desk.json api/news-desk-feed.json api/news-desk-claims.ndjson api/news-desk-search.json api/news-desk-search-*.json api/news-desk-stats.json api/news-desk-freshness.json api/news-desk-reactions.json api/news-desk-engagement.json api/news-visual-receipts.json api/news-critique-packets.json api/newsroom-run.json api/candidate-artifact-manifest.json api/deploy-currency.json api/release-proof.json api/status-proof.json api/citation.json api/intent-map.json api/studio-timeline.json data/stats-surface.json stats.json api/ecosystem-stats.json news/ sitemap.xml sitemap-page/index.html assets/shell-manifest.json sw.js
-          if [ -e data/news-desk-engagement-history.ndjson ]; then
-            git add data/news-desk-engagement-history.ndjson
-          fi
-          if git diff --cached --quiet; then
-            echo "Nothing new to publish for the ${{ steps.slot.outputs.edition }} slot"
-          else
-            node scripts/desk-publication-artifact.mjs --capture --output "$DESK_ARTIFACT_DIR"
-          fi
-
-      - name: Upload the validated candidate
-        if: steps.artifact.outputs.ready == 'yes'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: desk-publication-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/desk-publication/
+          name: desk-free-model-evaluation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            data/news-desk/days/${{ steps.slot.outputs.date }}.json
+            data/news-desk/art/${{ steps.slot.outputs.date }}--*.png
           if-no-files-found: error
           retention-days: 2
-
-      - name: Slot summary
-        if: always()
-        run: |
-          echo "### The Desk — ${{ steps.slot.outputs.edition }} slot" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "- prepare: \`${{ steps.prepare.outputs.status || 'skipped' }}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- author:  \`${{ steps.author.outputs.status || 'skipped' }}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- art:     \`${{ steps.art.outputs.status || 'skipped' }}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- promote: \`${{ steps.promote.outputs.status || 'skipped' }}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "A non-zero status is a dropped slot, not an incident — the next scheduled edition retries." >> "$GITHUB_STEP_SUMMARY"
-
