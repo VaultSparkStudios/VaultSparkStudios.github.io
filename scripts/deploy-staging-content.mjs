@@ -55,6 +55,7 @@ const { getSecret, redact } = await import('./lib/secrets.mjs');
 const ROOT = path.resolve(import.meta.dirname, '..');
 const STAGING_URL = 'https://website.staging.vaultsparkstudios.com';
 const STAGING_ORIGIN = 'website-origin.staging.vaultsparkstudios.com';
+const SHELL_MANIFEST = 'assets/shell-manifest.json';
 
 function run(command, args, options = {}) {
   return spawnSync(command, args, {
@@ -125,16 +126,66 @@ function deletedContentPaths(range) {
     run('git', ['diff', '--name-status', '--find-renames=50%', range]),
     'candidate deletion discovery',
   ).stdout;
+  return contentRemovalsFromDiff(output, file => fs.existsSync(path.join(ROOT, file)));
+}
+
+export function contentRemovalsFromDiff(output, exists) {
   const removed = [];
   for (const line of output.split(/\r?\n/)) {
     if (!line.trim()) continue;
     const fields = line.split('\t');
     const status = fields[0];
     const oldPath = status === 'D' ? fields[1] : status.startsWith('R') ? fields[1] : '';
-    if (!oldPath || fs.existsSync(path.join(ROOT, oldPath))) continue;
+    if (!oldPath || exists(oldPath)) continue;
     if (classifyPath(oldPath).ok && /^[A-Za-z0-9._/-]+$/.test(oldPath)) removed.push(oldPath);
   }
   return [...new Set(removed)].sort();
+}
+
+// A content overlay retains the executable baseline and its shell manifest.
+// Deleted/renamed candidate bundles are therefore not necessarily obsolete on
+// the host: the retained manifest can still need them for the next Desk release.
+export function preserveBaselineShell({ manifestBytes, promotable, removals, readBaseline, readCandidate }) {
+  const manifest = JSON.parse(manifestBytes);
+  if (manifest?.schemaVersion !== '1.0' || !manifest.assets || typeof manifest.assets !== 'object'
+      || Array.isArray(manifest.assets) || !Object.keys(manifest.assets).length) throw new Error('invalid retained shell manifest');
+  const protectedPaths = new Set([SHELL_MANIFEST]);
+  const hashes = new Map();
+  for (const row of Object.values(manifest.assets)) {
+    const match = typeof row?.path === 'string' && /^(?:assets|vault-member)\/[A-Za-z0-9._-]+\.shell-([a-f0-9]{10,64})\.(?:js|css)$/.exec(row.path);
+    if (!match || match[1] !== row.hash || protectedPaths.has(row.path)) throw new Error('invalid retained shell asset');
+    protectedPaths.add(row.path);
+    hashes.set(row.path, row.hash);
+  }
+  for (const file of promotable) {
+    if (protectedPaths.has(file)) {
+      const expected = file === SHELL_MANIFEST ? Buffer.from(manifestBytes) : Buffer.from(readBaseline(file));
+      if (hashes.has(file) && !crypto.createHash('sha256').update(expected).digest('hex').startsWith(hashes.get(file))) throw new Error(`retained shell content address mismatch: ${file}`);
+      if (!expected.equals(Buffer.from(readCandidate(file)))) throw new Error(`candidate overwrites retained shell: ${file}`);
+    }
+  }
+  return removals.filter(file => !protectedPaths.has(file));
+}
+
+async function readServedShellManifest() {
+  const response = await fetch(`${STAGING_URL}/${SHELL_MANIFEST}?content-lane-preflight=${Date.now()}`, {
+    redirect: 'error', signal: AbortSignal.timeout(20_000),
+  });
+  if (!response.ok) throw new Error(`served staging shell manifest returned HTTP ${response.status}`);
+  return Buffer.from(await response.arrayBuffer());
+}
+
+function retainedShellPreflight(manifestHash, discover) {
+  // Content producers take rollback first, then the static activation lock.
+  // The Desk receiver/static activator only take static; neither takes rollback
+  // while holding it. Keep both locks through mutation and rollback archival.
+  return [
+    ROLLBACK_PREFLIGHT,
+    'exec 8<>/run/lock/vaultspark-S418-static.lock',
+    'flock -n -x 8 || { echo STAGING_STATIC_ACTIVATION_ACTIVE; exit 1; }',
+    `[ "$ROOT" = "$(${discover})" ] || { echo STAGING_ROOT_CHANGED; exit 1; }`,
+    `[ "$(sha256sum "$ROOT/${SHELL_MANIFEST}" | awk '{print $1}')" = '${manifestHash}' ] || { echo RETAINED_SHELL_MANIFEST_CHANGED; exit 1; }`,
+  ];
 }
 
 async function readServedBaseline() {
@@ -230,6 +281,48 @@ function selfTest() {
     ['scoped release rejects unchanged paths', (() => { try { selectPromotablePaths(['news/index.html'], ['news/personas/rex/index.html']); return false; } catch { return true; } })()],
     ['scoped release rejects sensitive paths', (() => { try { selectPromotablePaths(['news/index.html', 'auth/index.html'], ['auth/index.html']); return false; } catch { return true; } })()],
     ['scoped release rejects empty selection', (() => { try { selectPromotablePaths(['news/index.html'], []); return false; } catch { return true; } })()],
+    ...(() => {
+      const baseline = Buffer.from('retained application bytes');
+      const hash = crypto.createHash('sha256').update(baseline).digest('hex').slice(0, 10);
+      const asset = `assets/app.shell-${hash}.js`;
+      const manifestBytes = Buffer.from(JSON.stringify({ schemaVersion: '1.0', assets: { app: { path: asset, hash } } }));
+      const protect = (options = {}) => preserveBaselineShell({ manifestBytes, promotable: [], removals: [], readBaseline: () => baseline, readCandidate: () => baseline, ...options });
+      const refuses = options => { try { protect(options); return false; } catch { return true; } };
+      return [
+        ['candidate deletion keeps the retained baseline shell', protect({ removals: [asset] }).length === 0],
+        ['candidate rename keeps its retained old path and removes unrelated obsolete content', protect({ removals: contentRemovalsFromDiff(`R100\t${asset}\tassets/new.shell-aaaaaaaaaa.js\nD\tnews/obsolete/index.html\nD\tassets/old.shell-aaaaaaaaaa.js\n`, () => false) }).join(',') === 'assets/old.shell-aaaaaaaaaa.js,news/obsolete/index.html'],
+        ['existing candidate paths are not cleanup targets', contentRemovalsFromDiff(`D\t${asset}\nR100\tnews/old/index.html\tnews/new/index.html\n`, () => true).length === 0],
+        ['sensitive deleted paths remain outside content cleanup', contentRemovalsFromDiff('D\tauth/index.html\nD\t../index.html\nD\tnews/obsolete/index.html\n', () => false).join(',') === 'news/obsolete/index.html'],
+        ['retained manifest is never deleted', protect({ removals: [SHELL_MANIFEST] }).length === 0],
+        ['byte-identical baseline asset overlay is allowed', protect({ promotable: [asset] }).length === 0],
+        ['different bytes cannot overwrite a retained baseline asset', refuses({ promotable: [asset], readCandidate: () => Buffer.from('changed bytes') })],
+        ['different manifest cannot replace the retained manifest', refuses({ promotable: [SHELL_MANIFEST], readCandidate: () => Buffer.from('{}') })],
+        ['missing baseline blob refuses an overlay', refuses({ promotable: [asset], readBaseline: () => { throw Error('missing'); } })],
+        ['corrupt baseline blob refuses even a byte-identical overlay', refuses({ promotable: [asset], readBaseline: () => Buffer.from('corrupt'), readCandidate: () => Buffer.from('corrupt') })],
+        ['unrelated new bundle remains promotable', protect({ promotable: ['assets/new.shell-aaaaaaaaaa.js'], readCandidate: () => { throw Error('unrelated should not be read'); } }).length === 0],
+        ['malformed manifest refuses cleanup', refuses({ manifestBytes: Buffer.from('{}'), removals: ['news/obsolete/index.html'] })],
+        ['manifest filename and hash mismatch refuses cleanup', refuses({ manifestBytes: Buffer.from(JSON.stringify({ schemaVersion: '1.0', assets: { app: { path: asset, hash: 'ffffffffffffff' } } })) })],
+        ['manifest traversal refuses cleanup', refuses({ manifestBytes: Buffer.from(JSON.stringify({ schemaVersion: '1.0', assets: { app: { path: '../' + asset, hash } } })) })],
+        ['duplicate retained asset paths refuse cleanup', refuses({ manifestBytes: Buffer.from(JSON.stringify({ schemaVersion: '1.0', assets: { app: { path: asset, hash }, duplicate: { path: asset, hash } } })) })],
+        ['private portal shell references are retained without making them promotable', (() => {
+          const portal = `vault-member/portal.shell-${hash}.js`;
+          return !classifyPath(portal).ok && protect({ manifestBytes: Buffer.from(JSON.stringify({ schemaVersion: '1.0', assets: { portal: { path: portal, hash } } })), removals: [portal] }).length === 0;
+        })()],
+        ['actual aa506 baseline preserves all 69 references including portal shells', (() => {
+          // Exact Git blob from aa506d16fb1c9d34f008323e6db7e068b66bef22;
+          // checked-in fixture also works in shallow test checkouts.
+          const raw = fs.readFileSync(path.join(ROOT, 'tests/fixtures/staging-baseline-shell-aa506d16.json'));
+          const paths = Object.values(JSON.parse(raw).assets).map(row => row.path);
+          return crypto.createHash('sha256').update(raw).digest('hex') === 'b484179fc92e656252ffa76043ccbbfc05d4b2fee8ace36ddbf3dbd2a4b5f144'
+            && paths.length === 69 && paths.some(file => file.startsWith('vault-member/'))
+            && preserveBaselineShell({ manifestBytes: raw, promotable: [], removals: paths, readBaseline: () => { throw Error('not needed'); }, readCandidate: () => { throw Error('not needed'); } }).length === 0;
+        })()],
+        ['remote preflight locks rollback then static before root and manifest checks', (() => {
+          const commands = retainedShellPreflight('a'.repeat(64), 'printf /opt/studio/staging/website');
+          return commands[0] === ROLLBACK_PREFLIGHT && commands[1].includes('exec 8<>') && commands[2].includes('flock -n -x 8') && commands[3].includes('STAGING_ROOT_CHANGED') && commands[4].includes('RETAINED_SHELL_MANIFEST_CHANGED');
+        })()],
+      ];
+    })(),
     // S328 — edge-injected CSP nonces are transport, not content. These assert in
     // BOTH directions, so the normalisation can neither rot inert nor quietly
     // swallow a real content difference.
@@ -297,7 +390,15 @@ try {
   const promotable = part.promotable
     .filter((entry) => entry !== 'api/build-sha.json')
     .filter((entry) => fs.existsSync(path.join(ROOT, entry)));
-  const removals = requested === null ? deletedContentPaths(range) : [];
+  const baselineManifest = checked(run('git', ['show', `${baseline}:${SHELL_MANIFEST}`], { encoding: null }), 'baseline shell manifest').stdout;
+  if (!(await readServedShellManifest()).equals(baselineManifest)) throw new Error('served staging shell manifest differs from retained baseline');
+  const removals = preserveBaselineShell({
+    manifestBytes: baselineManifest,
+    promotable,
+    removals: requested === null ? deletedContentPaths(range) : [],
+    readBaseline: file => checked(run('git', ['show', `${baseline}:${file}`], { encoding: null }), 'baseline shell asset').stdout,
+    readCandidate: file => fs.readFileSync(path.join(ROOT, file)),
+  });
   if (!promotable.length) throw new Error('no existing promotable files remain after build-receipt exclusion');
 
   // S368: pass the path list through a file. A large release (1,300+ paths) is
@@ -362,7 +463,7 @@ try {
     `CONTENT_COUNT='${promotable.length}'`,
     `DELETE_PATHS='${removals.join(' ')}'`,
     'case "$ROOT" in /srv/*|/var/www/*|/opt/studio/staging/*) ;; *) echo UNSAFE_ROOT; exit 1;; esac',
-    ROLLBACK_PREFLIGHT,
+    ...retainedShellPreflight(crypto.createHash('sha256').update(baselineManifest).digest('hex'), discover),
     'ACTUAL_SHA=$(sha256sum "$ARCHIVE" | awk \'{print $1}\')',
     '[ "$ACTUAL_SHA" = "$EXPECTED_SHA" ] || { echo ARCHIVE_DIGEST_MISMATCH; exit 1; }',
     'STAGE=$(mktemp -d /tmp/vaultspark-content.XXXXXX)',

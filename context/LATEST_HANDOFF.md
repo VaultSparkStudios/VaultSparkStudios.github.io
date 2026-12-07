@@ -1,3 +1,15 @@
+## Active S419 handoff — 2026-12-07
+
+Bound goal: this invocation continues S419; do not start another arc. Fresh audit: docs/AUDIT_2026-12-07.json. Founder authorizes normal main publication and staging/production deployment, requires zero new spending, and excludes desktop control. Prior S418 acceptance remains historical and separate.
+
+Completed operational repair: restored11 missing staging shell files from aa506d16fb1c9d34f008323e6db7e068b66bef22 without changing marker, manifest, existing files or configuration; all69 baseline assets passed actual HTTP/hash readback. Retained-shell cleanup fix and availability diagnostic passed independent review and focused tests. Changes are still uncommitted.
+
+Current work: the existing four-slot subscription worker is already installed. Direct Max authoring produced three proposals but the Apple source draft contains only one fact; unchanged standards require two. Repair selection to continue to a sufficiently sourced topic and retain useful bounded failure diagnostics. Do not add another scheduler or a paid author. Private S419 receipts retain original failures, strict premise/admission and scoped steering evidence. Startup lock predates the initial pull, so premise timing checker is nonpassing for that recorded synchronization deviation; do not rewrite history to hide it.
+
+Remaining: source checks, a fresh sourced edition and art acceptance, normal commit/push, current staging and production readback, full canonical closeout. Release47761544743 failed at the honest freshness gate; it did not deploy. The native goal is not complete.
+
+Waves: 1 startup/fresh audit complete; 2 implementation in progress; 3 release and closeout open.
+
 ## Where We Left Off (Session 418)
 Last updated: 2026-12-03
 Session Intent: Founder-requested closeout, memory/context/CDR reconciliation, normal main publication and gated deployment.

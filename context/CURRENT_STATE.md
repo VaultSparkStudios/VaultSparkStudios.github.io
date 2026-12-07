@@ -1,3 +1,11 @@
+## S419 Desk recovery — in progress, 2026-12-07
+
+The current arc has its own fresh audit and goal binding. Eleven missing staging shell assets were restored from the exact retained baseline; all69 referenced assets passed HTTP/hash readback, with marker and manifest unchanged. The cleanup fix preserves retained manifest assets, including member bundles, under both existing deployment locks. Independent review and45 focused cases passed.
+
+The model probe now distinguishes unavailable authoring from unknown model status. Its23 cases and19 doctor-parser cases passed independent review. These source changes are not yet published.
+
+The December3–5 stories exist in Git but are not yet verified live. The next release failed honestly at the freshness gate. The existing four-slot subscription worker remains the zero-new-spending route. A fresh Max authoring attempt returned proposals but all three were refused because the selected source supplied only one fact while existing standards require two. Source eligibility and useful private failure diagnostics are being repaired; standards remain intact. Desktop control is excluded by founder direction. Full source verification, publication, staging/production acceptance and closeout remain open.
+
 ## S418 founder closeout — 2026-12-03
 
 The project/game card request is achieved: twelve project and ten game/world identities have visible names and individual artwork, verified on staging and production. Release62b04b592f passed308 manually inspected panels,215 mobile cells and all three required hosted workflows. Production workflow47017416939 and Pages deployment20e2455f passed immutable-byte and canonical-browser readback. This is a content release retaining the existing application and Worker baseline.
