@@ -43,7 +43,7 @@
 ║                                                                  ║
 ║    802/1000   ███████████████████░░░░░   80%                     ║
 ║    SIL v3.0  ·  Avg3: 858.7  ·  Velocity 1→                      ║
-║    Last active: 4d  ·  Last closeout: 4d  ·  (active = newest…   ║
+║    Last active: -1d  ·  Last closeout: 4d  ·  (active =…         ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -63,34 +63,34 @@
 
 ╔══ WHERE WE LEFT OFF  ·  Session 418 ═══════════════════════════╗
 ║  Shipped:  see LATEST_HANDOFF.md                                 ║
-║  Tests:    Source UNVERIFIED: 565/565 steps (changed inputs)     ║
+║  Tests:    Source UNVERIFIED: 393/565 steps; partial (changed…   ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no ledger measurement yet this session — a byte estimate…    ║
+║     no session lock — agent identity unavailable, so there is…   ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⚠  Tests         Source UNVERIFIED: 565/565 steps (changed…     ║
+║  ⚠  Tests         Source UNVERIFIED: 393/565 steps; partial…     ║
 ║  ⚠  Velocity      1   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   43d                                            ║
 ║  ✓  IGNIS         45695 FORGE  ·  4d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
+║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.172  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⚠  Revenue sig.  9d old (2026-11-28)                            ║
+║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ✓  Codex trust   trusted project active                         ║
-║  ⚠  Canon adopt.  5/56 pending review                            ║
+║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ⚠  Canon adopt.  6/57 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -121,19 +121,19 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Run the new native goal's full arc after r  ║
+║   93  [PRODUCT]      Run the new native goal's full arc after r  ║
 ║        Run the new native goal's full arc after recovery; no pr  ║
 ║                                                                  ║
-║   96  [VERIFY]       Post-push CI confirmation                   ║
-║        The current implementation is only complete once the rem  ║
+║   86  [VERIFY]       Complete exact-source build, rendered evid  ║
+║        Complete exact-source build, rendered evidence and requi  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
+║   81  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
 ║        Kit access, Desk cloud repair and D-S434 production scop  ║
 ║                                                                  ║
-║   83  [VERIFY]       Verify fresh rendered evidence for reopene  ║
+║   80  [VERIFY]       Verify fresh rendered evidence for reopene  ║
 ║        Verify fresh rendered evidence for reopened outcome9, th  ║
 ║                                                                  ║
-║   81  [PRODUCT]      S417 account/current staging/production ac  ║
+║   78  [PRODUCT]      S417 account/current staging/production ac  ║
 ║        S417 account/current staging/production acceptance and e  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
