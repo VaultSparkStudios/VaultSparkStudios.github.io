@@ -171,42 +171,42 @@
       "effortHours": 3,
       "title": "Restore staging-first delivery of generated Desk stories",
       "why": "Readers cannot find recently generated stories while release planning refuses a missing baseline asset.",
-      "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction. The actual657-path prepared staging package exceeds the schema2 receiver file cap512 while its345084-byte manifest and42698084-byte total fit their existing bounds. Raise only the client and receiver schema2 file cap to1024; preserve manifest524288, raw150MiB, compressed50MiB, legacy300/200000, per-file/header/root/path/symlink/atomic/locking/baseline guards. Qualify the exact measured package and1024/1025 boundary. Install the corresponding receiver through a reviewed one-file compare-and-swap with exact observed preimage, preserved authority/configuration guards, backup, self-test, readback and owned-inode rollback; no rules, SSH, authorization or origin changes.",
-      "acceptance": "Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance. The actual prepared package fits unchanged byte bounds; schema2 files1024 pass and1025 refuse on both sides, with legacy refusal coverage unchanged. The installed receiver matches the reviewed source and all preserved configuration hashes; an actual staging install and production readback must still pass.",
+      "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction. The actual657-path prepared staging package exceeds the schema2 receiver file cap512 while its345084-byte manifest and42698084-byte total fit their existing bounds. Raise only the client and receiver schema2 file cap to1024; preserve manifest524288, raw150MiB, compressed50MiB, legacy300/200000, per-file/header/root/path/symlink/atomic/locking/baseline guards. Qualify the exact measured package and1024/1025 boundary. Install the corresponding receiver through a reviewed one-file compare-and-swap with exact observed preimage, preserved authority/configuration guards, backup, self-test, readback and owned-inode rollback; no rules, SSH, authorization or origin changes. Exact candidate66 passed565 build checks,108 owning tests, accessibility and local/staging Lighthouse, but its initial and one unchanged-source retry failed two unchanged Games light mobile raster comparisons. Reuse the existing reviewed-raster pattern only for Linux Chromium Games light iPhone13 and Pixel5. Keep original primary fixtures and their1.5% native matching unchanged. Permit one independently viewed, SHA256-pinned full-image alternate per exact scene, only after a native screenshot-mismatch error, with zero perceptually different pixels at the existing native threshold0.2. Verify primary and alternate hashes before and after matching; refuse snapshot-update modes, nonmatcher errors, fixture drift and all unlisted scenes. No masks, style injection, layout/text changes, global tolerance increase or repeated blind retries. Raw pixel identity is not claimed: captured background variation has maximum channel delta2 and the existing native comparator reports zero perceptual differences between observed variants.",
+      "acceptance": "Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance. The actual prepared package fits unchanged byte bounds; schema2 files1024 pass and1025 refuse on both sides, with legacy refusal coverage unchanged. The installed receiver matches the reviewed source and all preserved configuration hashes; an actual staging install and production readback must still pass. Independent original-image inspection confirms unchanged copy, wrapping and boxes in the two alternate scenes. Focused guards prove exact scope, unchanged primary behavior, zero perceptual-pixel fallback, snapshot-update refusal, fixture drift refusal and propagation of nonmatcher errors. Actual native comparator accepts observed same-scene retry images at unchanged threshold0.2 and refuses meaningful pixel or dimension changes. New exact-source required hosted workflows must pass before publisher/deployment; original failed attempts remain retained.",
       "premises": [
         {
-          "claim": "Actual staging package contains657files",
+          "claim": "Two exact-source attempts failed the same Pixel5 raster",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".cache/S419/desk-package-bounds-measurement.json",
-          "pattern": "\"files\": 657",
+          "target": ".cache/S419/e2e-66d-attempt2-job146651137359.log",
+          "pattern": "4776 pixels",
           "operator": "eq",
           "expected": true
         },
         {
-          "claim": "Only the old file bound failed",
+          "claim": "The second attempt also failed iPhone13 raster",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".cache/S419/desk-package-bounds-measurement.json",
-          "pattern": "\"fileBoundFailed\": true",
+          "target": ".cache/S419/e2e-66d-attempt2-job146651137359.log",
+          "pattern": "4834 pixels",
           "operator": "eq",
           "expected": true
         },
         {
-          "claim": "Existing manifest bound passed",
+          "claim": "The compared Games source closure is unchanged",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".cache/S419/desk-package-bounds-measurement.json",
-          "pattern": "\"manifestBoundFailed\": false",
+          "target": ".cache/S419/games-raster-comparison.json",
+          "pattern": "\"changedPaths\": []",
           "operator": "eq",
           "expected": true
         },
         {
-          "claim": "Executed receiver source limits schema2 to512",
+          "claim": "Observed low background variation is bounded at channel delta2",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".cache/S419/steering-v9/executed-source/scripts/ci/staging-desk-receiver.py",
-          "pattern": "MAX_VARIANT_FILES = 512",
+          "target": ".cache/S419/games-raster-comparison.json",
+          "pattern": "\"maxChannelDelta\": 2",
           "operator": "eq",
           "expected": true
         }
@@ -226,7 +226,7 @@
         },
         "L2": {
           "effortHours": 3,
-          "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction. The actual657-path prepared staging package exceeds the schema2 receiver file cap512 while its345084-byte manifest and42698084-byte total fit their existing bounds. Raise only the client and receiver schema2 file cap to1024; preserve manifest524288, raw150MiB, compressed50MiB, legacy300/200000, per-file/header/root/path/symlink/atomic/locking/baseline guards. Qualify the exact measured package and1024/1025 boundary. Install the corresponding receiver through a reviewed one-file compare-and-swap with exact observed preimage, preserved authority/configuration guards, backup, self-test, readback and owned-inode rollback; no rules, SSH, authorization or origin changes. Acceptance: Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance. The actual prepared package fits unchanged byte bounds; schema2 files1024 pass and1025 refuse on both sides, with legacy refusal coverage unchanged. The installed receiver matches the reviewed source and all preserved configuration hashes; an actual staging install and production readback must still pass."
+          "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction. The actual657-path prepared staging package exceeds the schema2 receiver file cap512 while its345084-byte manifest and42698084-byte total fit their existing bounds. Raise only the client and receiver schema2 file cap to1024; preserve manifest524288, raw150MiB, compressed50MiB, legacy300/200000, per-file/header/root/path/symlink/atomic/locking/baseline guards. Qualify the exact measured package and1024/1025 boundary. Install the corresponding receiver through a reviewed one-file compare-and-swap with exact observed preimage, preserved authority/configuration guards, backup, self-test, readback and owned-inode rollback; no rules, SSH, authorization or origin changes. Exact candidate66 passed565 build checks,108 owning tests, accessibility and local/staging Lighthouse, but its initial and one unchanged-source retry failed two unchanged Games light mobile raster comparisons. Reuse the existing reviewed-raster pattern only for Linux Chromium Games light iPhone13 and Pixel5. Keep original primary fixtures and their1.5% native matching unchanged. Permit one independently viewed, SHA256-pinned full-image alternate per exact scene, only after a native screenshot-mismatch error, with zero perceptually different pixels at the existing native threshold0.2. Verify primary and alternate hashes before and after matching; refuse snapshot-update modes, nonmatcher errors, fixture drift and all unlisted scenes. No masks, style injection, layout/text changes, global tolerance increase or repeated blind retries. Raw pixel identity is not claimed: captured background variation has maximum channel delta2 and the existing native comparator reports zero perceptual differences between observed variants. Acceptance: Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance. The actual prepared package fits unchanged byte bounds; schema2 files1024 pass and1025 refuse on both sides, with legacy refusal coverage unchanged. The installed receiver matches the reviewed source and all preserved configuration hashes; an actual staging install and production readback must still pass. Independent original-image inspection confirms unchanged copy, wrapping and boxes in the two alternate scenes. Focused guards prove exact scope, unchanged primary behavior, zero perceptual-pixel fallback, snapshot-update refusal, fixture drift refusal and propagation of nonmatcher errors. Actual native comparator accepts observed same-scene retry images at unchanged threshold0.2 and refuses meaningful pixel or dimension changes. New exact-source required hosted workflows must pass before publisher/deployment; original failed attempts remain retained."
         },
         "L3": {
           "effortHours": 5,
@@ -343,6 +343,47 @@
               "adapter": "file-content",
               "target": ".cache/S419/prior-overlay-evidence.json",
               "pattern": "\"different\": true",
+              "operator": "eq",
+              "expected": true
+            }
+          ]
+        },
+        {
+          "steering": "S419-raster-steering-v10",
+          "premises": [
+            {
+              "claim": "Actual staging package contains657files",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/desk-package-bounds-measurement.json",
+              "pattern": "\"files\": 657",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Only the old file bound failed",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/desk-package-bounds-measurement.json",
+              "pattern": "\"fileBoundFailed\": true",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Existing manifest bound passed",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/desk-package-bounds-measurement.json",
+              "pattern": "\"manifestBoundFailed\": false",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Executed receiver source limits schema2 to512",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/steering-v9/executed-source/scripts/ci/staging-desk-receiver.py",
+              "pattern": "MAX_VARIANT_FILES = 512",
               "operator": "eq",
               "expected": true
             }
@@ -3161,6 +3202,267 @@
         "ok": true,
         "receipt": ".cache/S419/steering-v9/admission-check.json",
         "selectedCandidate": ".cache/S419/steering-v9/candidate"
+      }
+    },
+    {
+      "id": "S419-raster-steering-v10",
+      "at": "2026-12-07T13:18:34.549Z",
+      "selectedSlugs": [
+        "desk-staging-publication-recovery"
+      ],
+      "priorItems": [
+        {
+          "id": 1,
+          "slug": "desk-staging-publication-recovery",
+          "axis": "speed-organization-efficiency",
+          "impact": 10,
+          "innovation": 5,
+          "effortHours": 3,
+          "title": "Restore staging-first delivery of generated Desk stories",
+          "why": "Readers cannot find recently generated stories while release planning refuses a missing baseline asset.",
+          "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction. The actual657-path prepared staging package exceeds the schema2 receiver file cap512 while its345084-byte manifest and42698084-byte total fit their existing bounds. Raise only the client and receiver schema2 file cap to1024; preserve manifest524288, raw150MiB, compressed50MiB, legacy300/200000, per-file/header/root/path/symlink/atomic/locking/baseline guards. Qualify the exact measured package and1024/1025 boundary. Install the corresponding receiver through a reviewed one-file compare-and-swap with exact observed preimage, preserved authority/configuration guards, backup, self-test, readback and owned-inode rollback; no rules, SSH, authorization or origin changes.",
+          "acceptance": "Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance. The actual prepared package fits unchanged byte bounds; schema2 files1024 pass and1025 refuse on both sides, with legacy refusal coverage unchanged. The installed receiver matches the reviewed source and all preserved configuration hashes; an actual staging install and production readback must still pass.",
+          "premises": [
+            {
+              "claim": "Actual staging package contains657files",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/desk-package-bounds-measurement.json",
+              "pattern": "\"files\": 657",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Only the old file bound failed",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/desk-package-bounds-measurement.json",
+              "pattern": "\"fileBoundFailed\": true",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Existing manifest bound passed",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/desk-package-bounds-measurement.json",
+              "pattern": "\"manifestBoundFailed\": false",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Executed receiver source limits schema2 to512",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/steering-v9/executed-source/scripts/ci/staging-desk-receiver.py",
+              "pattern": "MAX_VARIANT_FILES = 512",
+              "operator": "eq",
+              "expected": true
+            }
+          ],
+          "tier": "🔥",
+          "priority": 21.53,
+          "status": "pending",
+          "selectedRung": "L2",
+          "readinessArea": "supported-release-reliability",
+          "stageRationale": "SPARKED RELEASED with a demonstrated current delivery failure; restore the existing reader journey before adding breadth.",
+          "infoFindingOutcome": "Readers find and open the latest released Desk stories.",
+          "executionLog": [],
+          "ladder": {
+            "L1": {
+              "effortHours": 0.5,
+              "recipe": "Record the exact failure and reproduce it with the existing diagnostic."
+            },
+            "L2": {
+              "effortHours": 3,
+              "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction. The actual657-path prepared staging package exceeds the schema2 receiver file cap512 while its345084-byte manifest and42698084-byte total fit their existing bounds. Raise only the client and receiver schema2 file cap to1024; preserve manifest524288, raw150MiB, compressed50MiB, legacy300/200000, per-file/header/root/path/symlink/atomic/locking/baseline guards. Qualify the exact measured package and1024/1025 boundary. Install the corresponding receiver through a reviewed one-file compare-and-swap with exact observed preimage, preserved authority/configuration guards, backup, self-test, readback and owned-inode rollback; no rules, SSH, authorization or origin changes. Acceptance: Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance. The actual prepared package fits unchanged byte bounds; schema2 files1024 pass and1025 refuse on both sides, with legacy refusal coverage unchanged. The installed receiver matches the reviewed source and all preserved configuration hashes; an actual staging install and production readback must still pass."
+            },
+            "L3": {
+              "effortHours": 5,
+              "recipe": "Read the actual staging marker and shell manifest; establish the missing asset cause, restore a coherent committed baseline using the existing bounded deployment tools, then publish the validated Desk partition through staging and verify production content and asset bytes. Add wider cross-origin recovery drills only if a concrete defect is demonstrated; preserve existing trust, byte-parity and release boundaries."
+            }
+          },
+          "premiseHistory": [
+            {
+              "steering": "S419-caption-steering-v5",
+              "premises": [
+                {
+                  "claim": "The incident record contains the refused baseline asset path",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "docs/DESK_INCIDENT_2026-12-07.md",
+                  "pattern": "Desk baseline HTTP 404: assets/ambient-core.shell-bc969274be.js",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The staging planner checks observed asset bytes against committed baseline bytes",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/check-content-hotfix-gate.mjs",
+                  "pattern": "Desk observed asset/Git mismatch: ",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The shared staging deployer applies removals to the remote content root",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/deploy-staging-content.mjs",
+                  "pattern": "DELETE_PATHS",
+                  "operator": "eq",
+                  "expected": true
+                }
+              ]
+            },
+            {
+              "steering": "S419-retention-steering-v6",
+              "premises": [
+                {
+                  "claim": "The new story records procedural fallback art",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "data/news-desk/days/2026-12-07.json",
+                  "pattern": "procedural-fallback",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The rendered story discloses pending art",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/index.html",
+                  "pattern": "Illustration pending.",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The same rendered story still calls its panel drawn",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/index.html",
+                  "pattern": "panel drawn",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The generator has the existing fallback predicate",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/generate-news-pages.mjs",
+                  "pattern": "function isFallbackArt(story) {",
+                  "operator": "eq",
+                  "expected": true
+                }
+              ]
+            },
+            {
+              "steering": "S419-actual-pipeline-steering-v9",
+              "premises": [
+                {
+                  "claim": "Desk archive composition begins with the executable baseline Git tree",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": ".github/workflows/pages-deploy.yml",
+                  "pattern": "git archive \"$BASELINE\" | tar -x -C /tmp/pages-dist",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "Desk composition applies only its prepared Desk variant",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": ".github/workflows/pages-deploy.yml",
+                  "pattern": "--apply-desk-variant --desk-variant-plan \"$DESK_VARIANT_PLAN\" --dist /tmp/pages-dist",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The workflow currently has no retained-content replay field",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": ".github/workflows/pages-deploy.yml",
+                  "pattern": "retainedContent",
+                  "operator": "eq",
+                  "expected": false
+                },
+                {
+                  "claim": "The actual served project catalog differs from the executable baseline",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": ".cache/S419/prior-overlay-evidence.json",
+                  "pattern": "\"different\": true",
+                  "operator": "eq",
+                  "expected": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Qualification prerequisite for existing delivery outcome only; two reviewed Games raster states, no product or authorization change.",
+      "chronology": "Two preserved executed failures and independent native image/comparator review preceded this gate and any source edit.",
+      "acceptanceState": "pending",
+      "premiseGate": {
+        "schema": "premise-gate/v1",
+        "at": "2026-12-07T13:18:37.078Z",
+        "head": "66d121592023130510691b7f15344cf5dd42a161",
+        "sidecar": ".cache/S419/steering-v10/candidate/docs/AUDIT_2026-12-07.json",
+        "selectionMode": "explicit",
+        "recordPathPolicy": "project",
+        "strict": true,
+        "exit": 0,
+        "verified": 4,
+        "contradicted": 0,
+        "unverified": 0,
+        "premiseDigest": "3fb193f75bd2b4def9b09c85d227eaee780c3aaa475b2f62520a3cb7402a2e77",
+        "implementationDirty": [
+          "api/ai-discovery-health.json",
+          "api/analytics-summary.json",
+          "api/build-sha.json",
+          "api/candidate-artifact-manifest.json",
+          "api/commit-map.json",
+          "api/ecosystem-velocity.json",
+          "api/feedback-provenance.json",
+          "api/field-win.json",
+          "api/heartbeat.json",
+          "api/ignis-platform-status.json",
+          "api/ignis-roi.json",
+          "api/index.html",
+          "api/inp-soak-verdicts.json",
+          "api/intelligence-budget.json",
+          "api/intent-map.json",
+          "api/nav-sheet-stats.json",
+          "api/nervous-system.json",
+          "api/og-coverage.json",
+          "api/oracle-insights.json",
+          "api/proof-aware-projects.json",
+          "api/public-status.json",
+          "api/rank-climbers.json",
+          "api/release-dependencies.json",
+          "api/release-proof.json",
+          "api/site-health.json",
+          "api/status-proof.json",
+          "api/tt-readiness.json",
+          "api/tt-summary.json",
+          "api/ux-decision-ledger.json",
+          "api/vault-momentum.json",
+          "api/velocity-series.json",
+          "data/ignis-search-index.json",
+          "data/inp-soak-verdicts.json",
+          "data/rum-summary.json",
+          "data/stats-surface.json",
+          "docs/GENIUS_LIST.md",
+          "docs/INTELLIGENCE_BUDGET_LEDGER.md",
+          "docs/performance/visual-qa-retention.json",
+          "feed/forge-ledger.json",
+          "feed/forge-ledger.xml",
+          "stats.json"
+        ]
+      },
+      "admission": {
+        "ok": true,
+        "receipt": ".cache/S419/steering-v10/admission-check.json"
       }
     }
   ]

@@ -15,6 +15,7 @@
 
 import { test, expect, devices } from '@playwright/test';
 import { expectReviewedMembershipRaster } from './helpers/membership-raster.mjs';
+import { knownGamesRasterScope, expectReviewedGamesRaster } from './helpers/games-raster.mjs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import os from 'node:os';
@@ -573,6 +574,10 @@ for (const vp of VIEWPORTS) {
             fullPage: false, maxDiffPixelRatio: PIXEL_RATIO_TOLERANCE, animations: 'disabled',
           }), true, () => captureFailureProbe(page, testInfo, identity, snapshotName, startedAt));
           }
+        } else if (knownGamesRasterScope(identity, testInfo.project, process.platform)) {
+          await expectReviewedGamesRaster({ identity, testInfo,
+            match: (name, options) => expect(page).toHaveScreenshot(name, options),
+          });
         } else {
           await expectReviewedMembershipRaster({ identity, testInfo,
             match: (name, options) => expect(page).toHaveScreenshot(name, options),
