@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T06:49:53.669Z",
+  "generatedAt": "2026-12-07T06:58:47.776Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -74,10 +74,10 @@
     {
       "id": "human-page-loads-30d",
       "label": "Human page loads",
-      "value": 500,
+      "value": 860,
       "unitOrDenominator": "bot-excluded browser page loads",
       "period": "30 complete UTC days",
-      "computedAt": "2026-12-06T06:45:51.725Z",
+      "computedAt": "2026-12-07T06:58:47.720Z",
       "source": "/api/ecosystem-analytics.json",
       "sourceType": "cloudflare-web-analytics",
       "sourceDataset": "rumPageloadEventsAdaptiveGroups",
@@ -85,16 +85,16 @@
       "botPolicy": "excluded",
       "measurement": {
         "kind": "estimate",
-        "sampleInterval": 100,
+        "sampleInterval": 10,
         "confidenceLevel": 0.95,
         "confidence": {
-          "estimate": 500,
-          "lower": 0,
-          "upper": 1361,
-          "sampleSize": 5
+          "estimate": 860,
+          "lower": 131,
+          "upper": 1751,
+          "sampleSize": 86
         }
       },
-      "observedThrough": "2026-12-06",
+      "observedThrough": "2026-12-07",
       "freshnessState": "fresh",
       "category": "audience",
       "format": "integer",
@@ -102,8 +102,8 @@
       "available": true,
       "window": {
         "days": 30,
-        "start": "2026-11-06",
-        "endExclusive": "2026-12-06",
+        "start": "2026-11-07",
+        "endExclusive": "2026-12-07",
         "timezone": "UTC",
         "completeDaysOnly": true
       },
@@ -196,10 +196,10 @@
     {
       "id": "performance-samples-7d",
       "label": "Performance samples",
-      "value": 14,
+      "value": 17,
       "unitOrDenominator": "accepted anonymous route-performance observations",
       "period": "7 complete UTC days",
-      "computedAt": "2026-12-06T06:45:51.771Z",
+      "computedAt": "2026-12-07T06:58:47.776Z",
       "source": "/api/analytics-summary.json",
       "sourceType": "vaultspark-rum",
       "sourceDataset": "data/rum-history.ndjson",
@@ -208,14 +208,14 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-06",
+      "observedThrough": "2026-12-07",
       "freshnessState": "fresh",
       "category": "performance",
       "format": "integer",
       "privacySafe": true,
       "window": {
-        "start": "2026-11-29",
-        "endExclusive": "2026-12-06",
+        "start": "2026-11-30",
+        "endExclusive": "2026-12-07",
         "days": 7,
         "timezone": "UTC"
       },
@@ -254,10 +254,6 @@
   },
   "history": {
     "performanceSamplesDaily": [
-      {
-        "day": "2026-11-06",
-        "samples": 15
-      },
       {
         "day": "2026-11-07",
         "samples": 5
@@ -353,15 +349,19 @@
       {
         "day": "2026-12-05",
         "samples": 2
+      },
+      {
+        "day": "2026-12-06",
+        "samples": 3
       }
     ],
     "source": "/api/analytics-summary.json",
-    "computedAt": "2026-12-06T06:45:51.771Z",
+    "computedAt": "2026-12-07T06:58:47.776Z",
     "warning": "Performance samples are not an audience trend."
   },
   "reconciliation": {
     "source": "/api/ecosystem-analytics.json",
-    "computedAt": "2026-12-06T06:45:51.725Z",
+    "computedAt": "2026-12-07T06:58:47.720Z",
     "dimensions": [
       {
         "id": "human-page-loads",
