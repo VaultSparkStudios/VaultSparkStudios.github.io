@@ -38,3 +38,11 @@ Desktop and mobile opening viewports were reviewed in all seven themes. The mobi
 ## Pending-art metric contradiction
 
 The new story correctly declares a procedural illustration pending, while its story metric calls the editorial caption a panel drawn. Keep the existing caption count and actual-art behavior; change only the pending-story metric wording and verify its rendered state. Aggregate/profile counts remain counts of editorial panel lines and are not changed by this bounded correction.
+
+## Prior content overlay retention
+
+Before dispatch, the Desk-only archive was found to start from executable baseline69b and overlay only Desk rows. Current production retains793 verified prior content leaves from0219, including213 non-Desk paths. The served projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee differs from the69b source, so that composition would roll back the existing catalog. All793 prior receipt leaves match their original0219 Git blobs by size and hash; the projects page also matches actual HTTP bytes. Preserve exact prior non-Desk content with a cumulative receipt chain while retaining69b executables. No production dispatch occurred. Current homepage content outside the Desk block differs from0219 only by the expected launch-age counter. Source: [served release receipt](https://vaultsparkstudios-website.pages.dev/api/content-deploy-receipt.json).
+
+## Hosted Free authoring qualification
+
+The founder confirmed Workers Free while retaining zero new spending. One bounded native JSON request succeeded with the currently catalog/schema-verified Llama3.3 model:69tokens and3.98neurons, no retries or paid fallback. This is endpoint/JSON evidence, not a qualified newsroom edition or GitHub credential proof. Qualify existing repository credentials on the same account before wiring the hosted publisher; do not export the local Studio token. Keep all source/editor/novelty and staging/publication gates. Workers Free enforces the daily10,000-neuron stop; no upgrade was authorized. Sources: [Free allocation](https://developers.cloudflare.com/workers-ai/platform/pricing/), [current model](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/).

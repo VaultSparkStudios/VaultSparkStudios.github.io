@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadDeskVariant, deskVariantAssociation } from './lib/desk-baseline-variant.mjs';
+import { validateRetainedContent, verifyRetainedCandidate, retainedContentAssociation, validateReceiptRetention } from './retain-content-overlay.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha256 = (value) => crypto.createHash('sha256').update(value).digest('hex');
@@ -62,18 +63,30 @@ function initial() {
   const promotionReceiptSha256 = prepared ? null : fs.existsSync(promotionPath) ? sha256(fs.readFileSync(promotionPath)) : null;
   const discoveryResultPath = arg('--discovery-result');
   const discovery = discoveryResultPath && fs.existsSync(discoveryResultPath) ? JSON.parse(fs.readFileSync(discoveryResultPath, 'utf8')) : null;
+  const retainedFile = arg('--retained-content');
+  const retainedContent = retainedFile ? validateRetainedContent(JSON.parse(fs.readFileSync(retainedFile, 'utf8')), baselineSha) : null;
+  if (prepared && !retainedContent) throw Error('prepared Desk release requires retained content evidence');
+  if (retainedContent) {
+    if (retainedContent.rows.some(row => paths.includes(row.path))) throw Error('retained content overlaps current promotion');
+    verifyRetainedCandidate(retainedContent, path.resolve(arg('--retained-root', arg('--candidate-root', ROOT))), {requireEvidence:true});
+  }
   const row = {
     schemaVersion: '1.0', type: 'content-release-candidate', generatedAt,
     baselineSha, contentLaneHead, promotedCount: leaves.length, pathSetSha256, manifestRoot,
     workflowUrl: arg('--workflow-url') || null, promotionReceiptSha256,
     discoveryManifestRoot: discovery?.discoverySelected ? discovery.bundle?.manifestRoot || null : null,
     ...(prepared ? {preparedArtifact: deskVariantAssociation(prepared.plan)} : {}),
+    ...(retainedContent ? retainedContentAssociation(retainedContent) : {}),
     contentVerdict: prepared ? 'candidate-prepared-exact' : 'candidate-exact', edgeVerdict: 'pending-post-deploy-verification', publicSafe: true,
   };
   const historySource = arg('--history-source');
   const historyText = historySource && fs.existsSync(historySource) ? fs.readFileSync(historySource, 'utf8') : '';
+  if (retainedContent) {
+    const historyHead = historyText.split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line)).at(-1)?.receiptId || null;
+    if (historyHead !== retainedContent.priorReceiptId) throw Error('retained content history head differs');
+  }
   const appended = appendRow(historyText, row);
-  const receipt = { ...appended.row, leaves };
+  const receipt = { ...appended.row, leaves, ...(retainedContent ? {retainedContent} : {}) };
   prepared?.revalidate();
   writeArtifacts({
     receipt, rows: appended.rows,
@@ -91,6 +104,17 @@ function finalize() {
   const continuityOutput = path.resolve(arg('--continuity-output'));
   const verification = JSON.parse(fs.readFileSync(path.resolve(arg('--verification-result')), 'utf8'));
   const current = JSON.parse(fs.readFileSync(output, 'utf8'));
+  validateReceiptRetention(current,{required:Boolean(prepared||current.preparedArtifact)});
+  if (current.retainedContent) {
+    validateRetainedContent(current.retainedContent, current.baselineSha);
+    if (Object.entries(retainedContentAssociation(current.retainedContent)).some(([key,value])=>current[key]!==value)) throw Error('retained content candidate association differs');
+    verifyRetainedCandidate(current.retainedContent, path.resolve(arg('--retained-root', arg('--candidate-root', ROOT))), {requireEvidence:true});
+  }
+  const retainedVerificationPath=arg('--retained-verification-result');
+  const retainedVerification=retainedVerificationPath?JSON.parse(fs.readFileSync(path.resolve(retainedVerificationPath),'utf8')):null;
+  if (current.retainedContent && (!retainedVerification || retainedVerification.phase!=='post-deploy-retained-readback' || retainedVerification.exact!==true
+    || retainedVerification.candidateReceiptId!==current.receiptId || retainedVerification.baselineSha!==current.baselineSha || retainedVerification.contentLaneHead!==current.contentLaneHead
+    || Object.entries(retainedContentAssociation(current.retainedContent)).some(([key,value])=>retainedVerification[key]!==value))) throw Error('post-deploy retained content verification missing or differs');
   if (prepared) {
     const association = deskVariantAssociation(prepared.plan), expectedLeaves = preparedLeaves(prepared);
     if (stable(current.preparedArtifact) !== stable(association) || stable(verification.preparedArtifact) !== stable(association)
@@ -116,6 +140,8 @@ function finalize() {
     candidateReceiptId: current.receiptId, baselineSha: current.baselineSha, contentLaneHead: current.contentLaneHead,
     manifestRoot: current.manifestRoot, pathSetSha256: current.pathSetSha256,
     ...(prepared ? {preparedArtifact: deskVariantAssociation(prepared.plan)} : {}),
+    ...(current.retainedContent ? retainedContentAssociation(current.retainedContent) : {}),
+    ...(retainedVerification ? {retainedVerificationPhase:retainedVerification.phase,retainedVerificationSha256:sha256(Buffer.from(stable(retainedVerification)))} : {}),
     contentVerdict: verification.contentVerdict, edgeVerdict: verification.edgeVerdict,
     verifiedPages: verification.summary.pages, verifiedAssets: verification.summary.assets,
     verificationSha256: sha256(Buffer.from(stable(verification))), workflowUrl: current.workflowUrl, publicSafe: true,
