@@ -138,6 +138,13 @@ export function buildPrompt(draft) {
     'ABSOLUTE RULE: you may invent a joke. You may never invent a number, a date, a company,',
     'a quote, or an event. Every factual assertion must be supported by the numbered facts below.',
     'If a fact you want is not in the list, write around it — do not assert it.',
+    'Separate REPORTED EVENTS from YOUR JUDGMENT. Community reactions, spending or cost magnitude,',
+    'company investments, startup activity and new technical standards are not implied by a discovery.',
+    'When those details are absent, say what remains unknown. Do not invent institutions or implementation work.',
+    'A future inference belongs in a clearly conditional scenario or an explicit persona call (for example, "My bet:").',
+    'A persona label, a joke, or "you are going to see" does not turn an unsupported reported event into evidence.',
+    'Keep REX bold and DOT wry; attack the supported claim without manufacturing a crowd, a bill or a market.',
+    'Write distinct, concrete paragraphs. Avoid repeating generic promises that this will change everything.',
     'The page presents every sourced claim in a separate News Brief before your commentary.',
     'Draw your analysis from those facts: name the supported practical consequence for readers,',
     'the relevant numbers or trend, and what the evidence cannot yet establish. Attribute source opinions.',
@@ -390,7 +397,7 @@ export const AUTHOR_MAX_TOKENS = 2048;
 export function workersAiAuthor(options, { env = process.env, fetchImpl = fetch } = {}) {
   return workersAiJson({ account: env.CLOUDFLARE_ACCOUNT_ID, token: env.DESK_WORKERS_AI_TOKEN,
     freeConfirmed: env.DESK_WORKERS_AI_FREE_CONFIRMED === 'Workers Free', messages: options.messages,
-    schema: SUBSCRIPTION_PROPOSAL_SCHEMA, maxTokens: options.maxTokens, temperature: options.temperature, fetchImpl });
+    schema: SUBSCRIPTION_PROPOSAL_SCHEMA, maxTokens: options.maxTokens, temperature: 0.2, fetchImpl });
 }
 
 export function selectedAuthoringRoute(argv) {

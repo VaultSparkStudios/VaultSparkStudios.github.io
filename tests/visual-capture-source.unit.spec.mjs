@@ -744,14 +744,14 @@ test('reviewed Membership default mode still requires exact alternate native pix
 
 async function knownGamesWitness(overrides={}){
   const {GAMES_RASTERS,expectReviewedGamesRaster}=await import('./helpers/games-raster.mjs');
-  const viewport=overrides.viewport||'iphone-13',fixture=GAMES_RASTERS[viewport];
+  const viewport=overrides.viewport||'iphone-13',theme=overrides.theme||'light',fixture=GAMES_RASTERS[`${viewport}/${theme}`];
   const directory=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'vs-games-raster-'));
   for(const name of [fixture.primary,fixture.alternate])fs.copyFileSync(path.resolve('tests/__snapshots__/visual-regression.spec.js-snapshots',name.replace('.png','-chromium-linux.png')),path.join(directory,name));
   const calls=[],attachments=[];
   const testInfo={project:{use:{browserName:overrides.browserName||'chromium'}},config:{updateSnapshots:overrides.updateSnapshots||'none'},snapshotPath:(name,options)=>{assert.equal(options.kind,'screenshot');return path.join(directory,name);},attach:async(name,data)=>attachments.push({name,data:JSON.parse(data.body.toString())})};
   if(overrides.tamper)fs.appendFileSync(path.join(directory,fixture[overrides.tamper]),'drift');
   try{
-    const value=await expectReviewedGamesRaster({identity:{surface:'games',viewport,theme:'light',...overrides.identity},testInfo,platform:overrides.platform||'linux',match:async(name,options)=>{
+    const value=await expectReviewedGamesRaster({identity:{surface:'games',viewport,theme,...overrides.identity},testInfo,platform:overrides.platform||'linux',match:async(name,options)=>{
       calls.push({name,options});
       if(overrides.mutateDuring===calls.length)fs.appendFileSync(path.join(directory,fixture.alternate),'drift');
       if(calls.length===1&&overrides.primaryFails)throw overrides.nonMatcher?Error('page closed'):Object.assign(Error('native screenshot mismatch'),{matcherResult:{name:'toHaveScreenshot'}});
@@ -762,26 +762,26 @@ async function knownGamesWitness(overrides={}){
   finally{assert.equal(fs.realpathSync(directory),directory);assert.equal(fs.lstatSync(directory).isSymbolicLink(),false);assert.match(path.basename(directory),/^vs-games-raster-/);fs.rmSync(directory,{recursive:true,force:true});}
 }
 
-test('both reviewed Games scenes retain original primary tolerance and never try alternate on primary success',async()=>{
-  for(const viewport of ['iphone-13','pixel-5']){
-    const result=await knownGamesWitness({viewport});assert.equal(result.error,undefined);assert.equal(result.value.matched,'primary');
-    assert.deepEqual(result.calls,[{name:`games-${viewport}-light.png`,options:{fullPage:false,maxDiffPixelRatio:0.015,animations:'disabled'}}]);assert.equal(result.attachments.length,0);
+test('all three reviewed Games scenes retain original primary tolerance and never try alternate on primary success',async()=>{
+  for(const [viewport,theme] of [['iphone-13','light'],['pixel-5','light'],['pixel-5','dark']]){
+    const result=await knownGamesWitness({viewport,theme});assert.equal(result.error,undefined);assert.equal(result.value.matched,'primary');
+    assert.deepEqual(result.calls,[{name:`games-${viewport}-${theme}.png`,options:{fullPage:false,maxDiffPixelRatio:0.015,animations:'disabled'}}]);assert.equal(result.attachments.length,0);
   }
 });
 
-test('both Games alternates require native zero perceptual pixels at the unchanged default0.2 threshold',async()=>{
-  for(const viewport of ['iphone-13','pixel-5'])for(const updateSnapshots of ['none','default']){
-    const result=await knownGamesWitness({viewport,updateSnapshots,primaryFails:true});assert.equal(result.error,undefined);assert.equal(result.value.matched,'reviewed-alternate');
-    assert.deepEqual(result.calls[1],{name:`games-${viewport}-light-reviewed-raster.png`,options:{fullPage:false,maxDiffPixels:0,maxDiffPixelRatio:0,threshold:0.2,animations:'disabled'}});
-    assert.equal(result.attachments[0].data.alternateNativeZeroPerceptualPixels,true);assert.equal(result.attachments[0].data.perceptualThreshold,0.2);
+test('all three Games alternates require native zero perceptual pixels at the unchanged default0.2 threshold',async()=>{
+  for(const [viewport,theme] of [['iphone-13','light'],['pixel-5','light'],['pixel-5','dark']])for(const updateSnapshots of ['none','default']){
+    const result=await knownGamesWitness({viewport,theme,updateSnapshots,primaryFails:true});assert.equal(result.error,undefined);assert.equal(result.value.matched,'reviewed-alternate');
+    assert.deepEqual(result.calls[1],{name:`games-${viewport}-${theme}-reviewed-raster.png`,options:{fullPage:false,maxDiffPixels:0,maxDiffPixelRatio:0,threshold:0.2,animations:'disabled'}});
+    assert.equal(result.attachments[0].data.alternateNativeZeroPerceptualPixels,true);assert.equal(result.attachments[0].data.perceptualThreshold,0.2);assert.equal(result.attachments[0].data.scope,`games/${viewport}/${theme}/linux/chromium only`);
   }
 });
 
 test('Games matcher refuses either fixture drift, every update mode and drift during either native match',async()=>{
-  for(const viewport of ['iphone-13','pixel-5']){
-    for(const tamper of ['primary','alternate']){const r=await knownGamesWitness({viewport,tamper,primaryFails:true});assert.match(r.error.message,/fixture drift/);assert.equal(r.calls.length,0);}
-    for(const updateSnapshots of ['all','changed','missing','unknown']){const r=await knownGamesWitness({viewport,updateSnapshots});assert.match(r.error.message,/updateSnapshots none or default/);assert.equal(r.calls.length,0);}
-    for(const mutateDuring of [1,2]){const r=await knownGamesWitness({viewport,mutateDuring,primaryFails:true});assert.match(r.error.message,/fixture drift/);assert.equal(r.attachments.length,0);}
+  for(const [viewport,theme] of [['iphone-13','light'],['pixel-5','light'],['pixel-5','dark']]){
+    for(const tamper of ['primary','alternate']){const r=await knownGamesWitness({viewport,theme,tamper,primaryFails:true});assert.match(r.error.message,/fixture drift/);assert.equal(r.calls.length,0);}
+    for(const updateSnapshots of ['all','changed','missing','unknown']){const r=await knownGamesWitness({viewport,theme,updateSnapshots});assert.match(r.error.message,/updateSnapshots none or default/);assert.equal(r.calls.length,0);}
+    for(const mutateDuring of [1,2]){const r=await knownGamesWitness({viewport,theme,mutateDuring,primaryFails:true});assert.match(r.error.message,/fixture drift/);assert.equal(r.attachments.length,0);}
   }
 });
 
@@ -806,8 +806,16 @@ test('actual native Games comparator tolerates only existing subthreshold noise 
     const noisy=PNG.sync.write(noise);assert.notDeepEqual(noisy,raw);assert.equal(compare(noisy,raw,options),null);
     assert.equal(compare(noisy,raw,{maxDiffPixels:0,maxDiffPixelRatio:0}),null,'0.2 is the installed native default');
     const changed=PNG.sync.read(raw);
-    for(let y=100;y<106;y++)for(let x=10;x<16;x++){const i=(y*changed.width+x)*4;changed.data[i]=0;changed.data[i+1]=0;changed.data[i+2]=0;changed.data[i+3]=255;}
+    for(let y=100;y<106;y++)for(let x=10;x<16;x++){const i=(y*changed.width+x)*4;const contrast=changed.data[i]+changed.data[i+1]+changed.data[i+2]<384?255:0;changed.data[i]=contrast;changed.data[i+1]=contrast;changed.data[i+2]=contrast;changed.data[i+3]=255;}
     assert.match(compare(PNG.sync.write(changed),raw,options).errorMessage,/pixels.*different/);
     const dimension=new PNG({width:changed.width-1,height:changed.height});assert.match(compare(PNG.sync.write(dimension),raw,options).errorMessage,/Expected an image/);
+  }
+});
+
+ test('Games alternate allowlist contains exactly the three independently reviewed scenes',async()=>{
+  const {GAMES_RASTERS,knownGamesRasterScope}=await import('./helpers/games-raster.mjs');
+  assert.deepEqual(Object.keys(GAMES_RASTERS).sort(),['iphone-13/light','pixel-5/dark','pixel-5/light']);
+  for(const viewport of ['iphone-13','pixel-5','iphone-se','desktop-1280'])for(const theme of ['light','dark','warm','cool','ambient','lava','high-contrast']){
+    assert.equal(knownGamesRasterScope({surface:'games',viewport,theme},{use:{browserName:'chromium'}},'linux'),['iphone-13/light','pixel-5/light','pixel-5/dark'].includes(`${viewport}/${theme}`));
   }
 });

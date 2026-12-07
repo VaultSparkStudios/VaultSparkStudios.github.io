@@ -4,8 +4,10 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from '../scripts/lib/safe-spawn.mjs';
-import { selectedAuthoringRoute, selectedAuthoringInference, workersAiAuthor, authorDraft, authoredBy } from '../scripts/author-news-edition.mjs';
+import { selectedAuthoringRoute, selectedAuthoringInference, workersAiAuthor, authorDraft, authoredBy, buildPrompt, evaluate } from '../scripts/author-news-edition.mjs';
 import { WORKERS_AI_ACCOUNT_SHA256, WORKERS_AI_MODEL } from '../scripts/lib/desk-workers-ai.mjs';
+import {reportedClaimFindings} from '../scripts/lib/news-reported-claims.mjs';
+import {runStandards,editorialReview} from '../scripts/lib/news-desk.mjs';
 
 test('explicit Workers AI and Max routes are exclusive and never select implicit fallback', () => {
   const workers = () => 'workers', subscription = () => 'subscription', legacy = () => 'legacy';
@@ -37,7 +39,7 @@ test('native JSON proposal uses original closed schema and preserves provider pr
   const result = await fixture.workersAiAuthor({ messages: [{ role: 'user', content: 'proposal' }], maxTokens: 2048, temperature: 0.7 }, {
     env: { CLOUDFLARE_ACCOUNT_ID: account, DESK_WORKERS_AI_TOKEN: 'synthetic-worker-only', DESK_WORKERS_AI_FREE_CONFIRMED: 'Workers Free' },
     fetchImpl: async (_url, init) => { calls++; const body = JSON.parse(init.body);
-      assert.equal(body.max_tokens, 2048); assert.equal(body.response_format.json_schema.additionalProperties, false);
+      assert.equal(body.max_tokens, 2048); assert.equal(body.temperature,0.2); assert.equal(body.response_format.json_schema.additionalProperties, false);
       assert.ok(body.response_format.json_schema.properties.visual.properties.relationships); assert.equal(body.tools, undefined);
       return new Response(JSON.stringify({ success: true, result: { response: { headline: 'A proposal' } } }));
     },
@@ -64,4 +66,222 @@ test('four existing hosted slots use only dedicated Workers AI token and retain 
   assert.match(author, /--workers-ai/); assert.match(author, /--edition/); assert.doesNotMatch(author, /HETZNER|ANTHROPIC|subscription-cli|CLOUDFLARE_STUDIO_TOKEN/);
   assert.equal((workflow.match(/- cron:/g) || []).length, 4);
   for (const marker of ['--scoped-draft', 'scripts/news-draft-edition.mjs --promote', 'Desk gates — the decision surface', 'scripts/check-news-claim-parity.mjs', 'scripts/build-news-desk.mjs --check']) assert.ok(workflow.includes(marker), marker);
+});
+
+// Exact rejected hosted story from reverted commit1e62afd654; no live provider dependency.
+const rejectedHostedStory={
+  "slug": "openai-and-anthropic-say-they-are-speeding-up-efforts",
+  "format": "debate",
+  "kind": "trending",
+  "edition": "midday",
+  "headline": "Cryptography Under Threat",
+  "hook": "AI models find weaknesses in internet encryption",
+  "tldr": "OpenAI and Anthropic have accelerated efforts to prevent cryptography attacks after their AI models found weaknesses in advanced encryption systems, posing no immediate threat to the public. Researchers are working with the U.S. government to address the issue, but the potential consequences are still unknown. As the situation unfolds, one thing is certain: the security of the internet is at stake, and the outcome will have significant implications for users and organizations alike. The question now is, what's next?",
+  "facts": [
+    {
+      "text": "They reported their findings to the U.S. government and have been working with it since, the companies said.",
+      "sourceUrl": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html"
+    },
+    {
+      "text": "Anthropic announced Monday that its AI models found a way to solve math problems tied to advanced encryption systems .",
+      "sourceUrl": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html"
+    },
+    {
+      "text": "They said their researchers separately found weaknesses in some of the cryptography that protects the internet while testing unreleased AI models, but added that they do not pose an immediate threat to the public.",
+      "sourceUrl": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html"
+    }
+  ],
+  "stances": [
+    {
+      "personaId": "rex",
+      "direction": 2,
+      "horizon": 2,
+      "verdict": "underhyped",
+      "confidence": 0.8,
+      "position": "AI models will revolutionize cryptography",
+      "sources": [
+        "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html"
+      ]
+    },
+    {
+      "personaId": "dot",
+      "direction": 0,
+      "horizon": 0,
+      "verdict": "fair",
+      "confidence": 0.5,
+      "position": "Cryptography weaknesses will incur significant costs",
+      "sources": [
+        "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html"
+      ]
+    }
+  ],
+  "predictions": [
+    {
+      "id": "p-2026-12-07-rex-1",
+      "personaId": "rex",
+      "claim": "OpenAI and Anthropic will develop a new encryption standard within the next 18 months",
+      "confidence": 0.7,
+      "resolveBy": "2027-01-21",
+      "status": "open"
+    },
+    {
+      "id": "p-2026-12-07-dot-2",
+      "personaId": "dot",
+      "claim": "The cost of addressing cryptography weaknesses will exceed $1 billion in the next year",
+      "confidence": 0.4,
+      "resolveBy": "2027-04-06",
+      "status": "open"
+    }
+  ],
+  "transcript": [
+    {
+      "personaId": "rex",
+      "text": "You are going to see a major shift in how we approach cryptography, and it's all because of AI."
+    },
+    {
+      "personaId": "dot",
+      "text": "Someone is going to have to pay for this, and it won't be cheap."
+    }
+  ],
+  "memeLine": {
+    "text": "AI vs Encryption",
+    "personaId": "rex"
+  },
+  "body": [
+    {
+      "voice": "rex",
+      "text": "The recent announcement from OpenAI and Anthropic has sent shockwaves through the tech community. You are going to see a lot of discussion about the potential consequences of AI models finding weaknesses in advanced encryption systems. According to the companies, their researchers found weaknesses in some of the cryptography that protects the internet, but they do not pose an immediate threat to the public. You are going to see a lot of collaboration between the companies and the U.S. government to address the issue. This collaboration will likely involve the sharing of research and resources, and may lead to the development of new encryption standards. You are going to see a lot of innovation in this space, and it's going to change the game. The use of AI models to identify weaknesses in encryption systems is a significant breakthrough, and it's going to have a major impact on the way we approach cryptography."
+    },
+    {
+      "voice": "dot",
+      "text": "The cost of addressing these weaknesses will be significant. The real question is, who will foot the bill? Will it be the companies themselves, or will it be the government? Either way, it's going to be expensive. The cost of developing new encryption standards, implementing them, and educating users about the importance of encryption is going to be high. And that's not even taking into account the potential costs of a security breach. If a breach were to occur, the costs could be catastrophic. You are going to see a lot of companies and organizations taking steps to mitigate these risks, and it's going to be a major challenge."
+    },
+    {
+      "voice": "rex",
+      "text": "As the situation unfolds, you are going to see a lot of companies investing in this space, and it's going to create new opportunities for growth. You are going to see a lot of startups emerging, focused on developing new encryption technologies and services. You are going to see a lot of innovation, and it's going to be exciting. The potential consequences of AI models finding weaknesses in advanced encryption systems are still unknown, but one thing is certain: the security of the internet is at stake, and the outcome will have significant implications for users and organizations alike. You are going to see a lot of discussion about this issue, and it's going to be a major topic of conversation in the tech community."
+    }
+  ],
+  "visual": {
+    "artSource": "data/news-desk/art/2026-12-07--openai-and-anthropic-say-they-are-speeding-up-efforts.png",
+    "scene": "A group of researchers working together to develop new encryption standards, with AI models in the background The composition shows researchers collaborating encryption standards.",
+    "alt": "A collaborative effort to secure the internet The composition shows researchers collaborating encryption standards.",
+    "anchors": [
+      "advanced encryption systems",
+      "cryptography that protects",
+      "unreleased AI models"
+    ],
+    "relationships": [
+      {
+        "id": "cryptography-research",
+        "subject": [
+          "researchers"
+        ],
+        "action": [
+          "collaborating"
+        ],
+        "object": [
+          "encryption standards"
+        ],
+        "evidenceAnchorRefs": [
+          "advanced encryption systems"
+        ]
+      }
+    ],
+    "pixelInspection": {
+      "sha256": "100be55cdfecdc357227ecebff72a0cf151a9ca4ce7b30452011cdb3b580e68d",
+      "semanticVerified": false,
+      "reviewed": false,
+      "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+      "kind": "procedural-fallback",
+      "entropy": 1.134
+    },
+    "generatedArt": false,
+    "satire": {
+      "target": "The National Institute of Standards and Technology",
+      "setup": "Companies rushing to address cryptography weaknesses",
+      "payoff": "Billions of dollars spent on encryption, but still vulnerable to AI attacks",
+      "institutional": true
+    }
+  },
+  "authoredBy": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "fellBack": false,
+    "attempt": 2,
+    "at": "2026-12-07T13:40:05.820Z",
+    "route": "cloudflare-workers-ai-free"
+  }
+};
+
+const claimStory=(text,factTexts=[])=>({authoredBy:{route:'cloudflare-workers-ai-free'},facts:factTexts.map(text=>({text,sourceUrl:'https://example.test/evidence'})),body:[{voice:'rex',text}]});
+const claimCodes=story=>reportedClaimFindings(story).map(finding=>finding.code);
+
+test('exact rejected hosted story blocks actual unsupported reporting, including visual spending, in author and editor paths',async()=>{
+  const findings=runStandards(rejectedHostedStory).filter(finding=>finding.code?.startsWith('unsupported-'));
+  for(const category of ['community-reaction','cost-magnitude','spending-amount','investment-activity','startup-activity','new-standard-development'])assert.ok(findings.some(finding=>finding.code===`unsupported-${category}`),category);
+  assert.ok(findings.some(finding=>finding.field==='visual.satire.payoff'&&finding.code==='unsupported-spending-amount'));
+  assert.ok(findings.some(finding=>finding.field==='visual.scene'));
+  const draft={date:'2026-12-07',edition:'midday',topic:{title:'OpenAI and Anthropic cryptography announcement'},story:structuredClone(rejectedHostedStory),_authoring:{cast:[],constraints:{}}};
+  const before=structuredClone(draft.story.facts);assert.equal(evaluate(draft).ok,false);
+  assert.equal(editorialReview(draft.story).decision,'spike');
+  const freshDraft=structuredClone(draft);freshDraft.story.authoredBy={route:'legacy-hetzner'};
+  const result=await authorDraft(freshDraft,{attempts:1,dryRun:true,infer:async()=>({ok:true,content:JSON.stringify({...rejectedHostedStory,authoredBy:{route:'legacy-hetzner'}}),model:WORKERS_AI_MODEL,authoringRoute:'cloudflare-workers-ai-free'})});
+  assert.equal(result.ok,false);assert.match(result.reason,/unsupported community-reaction/);assert.match(result.reason,/unsupported spending-amount/);
+  assert.deepEqual(draft.story.facts,before);
+  assert.deepEqual(freshDraft.story.authoredBy,{route:'legacy-hetzner'});assert.deepEqual(freshDraft.story.facts,before);
+});
+
+test('matching affirmative same-clause evidence preserves supported claims in each limited family',()=>{
+  for(const text of ['The Orion announcement sent shockwaves through the tech community.','The cost of the Orion migration will be high.','Billions of dollars spent on Orion encryption.','Orion companies are investing in encryption.','Orion startups are emerging after the funding round.','Orion researchers are developing new encryption standards.'])assert.deepEqual(claimCodes(claimStory(text,[text])),[],text);
+  assert.deepEqual(claimCodes(claimStory('The Orion migration will incur significant costs.',['The Orion migration has high costs.'])),[]);
+});
+
+test('negated, speculative, unrelated or separately scattered evidence cannot authorize categorical claims',()=>{
+  const reaction='The Orion announcement sent shockwaves through the tech community.';
+  for(const evidence of ['The Orion announcement did not send shockwaves through the tech community.','The Orion announcement could send shockwaves through the tech community.','There is no evidence the Orion announcement sent shockwaves through the tech community.'])assert.ok(claimCodes(claimStory(reaction,[evidence])).includes('unsupported-community-reaction'));
+  assert.ok(claimCodes(claimStory('The Orion migration costs will be high.',['The Lyra migration costs will be high.'])).includes('unsupported-cost-magnitude'));
+  assert.ok(claimCodes(claimStory('The Orion migration costs will be high.',['The Orion migration is planned.','The Lyra migration costs will be high.'])).includes('unsupported-cost-magnitude'));
+  assert.ok(claimCodes(claimStory('Orion startups emerged after the funding round.',['No Orion startups emerged after the funding round.'])).includes('unsupported-startup-activity'));
+  assert.ok(claimCodes(claimStory('Billions of dollars spent on Orion encryption.',['Millions of dollars spent on Orion encryption.'])).includes('unsupported-spending-amount'));
+  assert.ok(claimCodes(claimStory('Orion researchers are developing new encryption standards.',['Orion researchers said existing encryption standards remain unaffected.'])).includes('unsupported-new-standard-development'));
+});
+
+test('clearly conditional future judgments, explicit unknowns, supported uncertainty and strong persona humor remain allowed',()=>{
+  for(const text of ['My bet: Orion startups will emerge after the funding round.','If adoption grows, Orion companies will be investing in encryption.','The collaboration may lead to the development of new encryption standards.','New encryption standards could be developed if researchers find a workable design.','The report supplies no cost estimate; migration costs remain unknown.','REX: This is bigger than the launch crowd admits. You are going to see the limits of that demo.','DOT has sent an invoice to gravity. Somebody audit the moon.','The costs are not high.'])assert.deepEqual(claimCodes(claimStory(text)),[],text);
+  const prediction=claimStory('A sourced discovery raises a question.');prediction.predictions=[{claim:'Orion startups will emerge in 2027'}];assert.deepEqual(claimCodes(prediction),[]);
+});
+
+test('neighboring qualification or unknown does not excuse an unsupported event or categorical cost',()=>{
+  for(const text of ['The work could help. The Orion announcement sent shockwaves through the tech community.','If adoption grows, costs could increase; the Orion announcement sent shockwaves through the tech community.','Costs remain unknown, but Orion companies are investing in encryption.','My bet: startups may emerge. The Orion migration will incur significant costs.'])assert.ok(claimCodes(claimStory(text)).length,text);
+  assert.ok(claimCodes(claimStory('I predict the Orion announcement sent shockwaves through the tech community.')).includes('unsupported-community-reaction'));
+  assert.ok(claimCodes(claimStory('It will not be cheap.')).includes('unsupported-cost-magnitude'));
+  for(const text of ['The companies did not comment and the costs will be significant.','There is no estimate and the costs will be significant.','The companies did not comment and the costs of the Orion migration will be significant.'])assert.ok(claimCodes(claimStory(text)).includes('unsupported-cost-magnitude'),text);
+  assert.deepEqual(claimCodes(claimStory('The Orion migration costs are high and significant.',['The Orion migration costs are high and significant.'])),[]);
+  assert.deepEqual(claimCodes(claimStory('If the migration stalls, costs could be high and significant.')),[]);
+  assert.deepEqual(claimCodes(claimStory('Orion migration costs and expenses are high.',['Orion migration costs and expenses are high.'])),[]);
+});
+
+test('all proposed prose and visual wording is inspected, while route scope and existing figure checks stay intact',()=>{
+  const base=claimStory('A supported statement.');
+  const cases=[['headline','The announcement sent shockwaves through the tech community.'],['hook','The announcement sent shockwaves through the tech community.'],['tldr','The announcement sent shockwaves through the tech community.'],['memeLine',{text:'Billions of dollars spent on encryption.'}],['stances',[{position:'The migration will incur significant costs.'}]],['transcript',[{text:'It will not be cheap.'}]],['visual',{satire:{payoff:'Billions of dollars spent on encryption.'}}]];
+  for(const [field,value] of cases)assert.ok(reportedClaimFindings({...base,[field]:value}).length,field);
+  for(const route of [undefined,'claude-max-cli','legacy-hetzner']){
+    const story=structuredClone(rejectedHostedStory);story.authoredBy={route};assert.equal(runStandards(story).some(finding=>finding.code?.startsWith('unsupported-')),false);
+  }
+  const figures=claimStory('A sourced statement.');figures.tldr='The lab reported a 42 percent improvement.';assert.ok(runStandards(figures).some(finding=>/appears in no cited fact/.test(finding.detail)));
+});
+
+test('grounding prompt retains humor and explicitly distinguishes reported events from inference',()=>{
+  const prompt=buildPrompt({story:{facts:[],stances:[],predictions:[]},_authoring:{}})[0].content;
+  for(const marker of ['REPORTED EVENTS','YOUR JUDGMENT','Do not invent institutions','My bet:','Keep REX bold and DOT wry'])assert.ok(prompt.includes(marker));
+});
+
+test('historical non-Workers corpus retains the existing standards findings without migration',()=>{
+  const directory=new URL('../data/news-desk/days/',import.meta.url);let checked=0;
+  for(const file of fs.readdirSync(directory).filter(file=>/^\d{4}-\d{2}-\d{2}\.json$/.test(file)))for(const story of JSON.parse(fs.readFileSync(new URL(file,directory))).stories||[]){
+    if(story.authoredBy?.route==='cloudflare-workers-ai-free')continue;
+    const legacy=structuredClone(story);legacy.authoredBy={...legacy.authoredBy,route:'legacy-hetzner'};
+    assert.deepEqual(runStandards(story),runStandards(legacy));checked++;
+  }
+  assert.ok(checked>=200,`measured historical stories: ${checked}`);
 });

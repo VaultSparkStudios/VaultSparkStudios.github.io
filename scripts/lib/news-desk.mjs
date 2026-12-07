@@ -28,6 +28,7 @@
 import crypto from 'node:crypto';
 import { escapeXml, wrapTitle } from './og-template.mjs';
 import { motifKeys, SATIRE_CARTOON_KIND, SATIRE_CARTOON_STYLES, satireCartoonArtSource } from './news-memes.mjs';
+import { reportedClaimFindings } from './news-reported-claims.mjs';
 
 /* ── The cast ──────────────────────────────────────────────────────────── */
 
@@ -1049,6 +1050,9 @@ export function extractFigures(text) {
  */
 export function runStandards(story) {
   const findings = [];
+  // New hosted authoring only. Preserve historical and other-route semantics;
+  // general fact grounding remains mandatory beyond this limited lexical guard.
+  if(story?.authoredBy?.route==='cloudflare-workers-ai-free')findings.push(...reportedClaimFindings(story));
   const facts = story?.facts || [];
   const factText = facts.map((f) => f.text).join(' ');
   const factFigures = extractFigures(`${factText} ${story?.headline || ''}`);
