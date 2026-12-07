@@ -4,7 +4,7 @@
 - [x] Restore coherent staging and publish reviewed Desk content while retaining prior content.
 - [x] Restore zero-new-spend hosted scheduled authoring: actual Velox edition generated and deployed by normal schedule.
 - [x] Correct legacy model-availability reporting and verify exact-source required CI.
-- [ ] Finish canonical closeout publication and record its actual commit/push result.
+- [x] Prepare canonical closeout write-back; actual commit/push/release acceptance is governed by [S419 closing evidence](../docs/visual-qa/S419-CLOSEOUT-RESULT.json), not this preparation checkbox.
 
 Next, separately scoped:
 
@@ -961,3 +961,8 @@ Founder explicitly requested /closeout, all memory/context/CDR/task-board update
 ### S419 frozen-source verification recovery
 
 Closing validation recovery: the full retry passed172 executed steps and stopped at173/565 because active visual/mobile evidence still describes the prior edition and candidate. Those stale receipts are not current acceptance. Refresh actual browser captures and the215-cell mobile audit against a frozen closing source, then rerun qualification. A preparatory local commit freezes the records; it is not a successful closeout, push, deployment or global goal completion. Use the preservation-capable Desk release only; generic hotfix composition is excluded because it would discard newer content. Full application and non-Desk runtime projections remain held for the affected authenticated journeys.
+
+
+### S419 closing acceptance source
+
+Final closing source, required CI, actual main push, staging/production deployment and retained-content readback are governed by [the S419 closing evidence receipt](../docs/visual-qa/S419-CLOSEOUT-RESULT.json). Until that receipt exists and reports the relevant acceptance, no final publication is inferred. This stable evidence reference permits actual deployment results to be recorded after source qualification without changing the reviewed application or pretending future success. The three Desk recovery outcomes remain delivered; the original full application stays partial on its affected authenticated journeys. No separate Obelisk owner signature is a deployment requirement. Non-Desk runtime projections stay with that application hold; the preservation-capable Desk release is the selected release path.
