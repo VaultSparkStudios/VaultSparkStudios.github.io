@@ -2093,3 +2093,20 @@ S414 release verification was interrupted. Committed Games hero changes and inte
 ## S415 — partial evidence stays partial
 
 Authoritative current boundary: docs/S415_VERIFICATION_LEDGER.json. Successful generation does not accept baselines; successful Lighthouse/accessibility do not clear executed E2E failures. Diagnostic424/424 fromstep130 is not553/553 source acceptance. All failed native attempts are preserved separately. Staging preparation, fixture health and verified rollback are not deployed authenticated acceptance. No new score, completed closeout or production shipment is inferred.
+
+
+## S419 — 2026-12-07 — source-of-truth update
+
+Desk authoring is no longer an unverified gateway repair: normal scheduled run47889306354, artifact16091658098, CAS0f18ad611df372b10cb22c22d833616934d411b9 and native release47891086455 establish one real hosted edition. Live article text and prepared Pages bytes match. Original repaired staging and212-file retention proofs remain linked in the private acceptance records. Gemma protocol success is not content acceptance; that replacement is unadopted. Application baseline69b4772b is retained, and original authenticated acceptance remains unproved. No general factual infallibility, future-slot guarantee or global goal completion is asserted.
+
+Independent-review chronology: the scheduled Velox article was authored at18:24UTC and published at18:28UTC. The source/prose/art review recorded during this closeout was retrospective. The original predeployment independent-review criterion is not proved; these records accept the live current state without inventing prior review.
+
+
+### S419 closing validation is not previous-source CI
+
+Founder explicitly requested /closeout, all memory/context/CDR/task-board updates, normal main commit/push and gated staging/production deployment. The prior autopilot stopped before commit: 107/108 executed build steps passed, with api/index.html stale at step108. Its source-derived machine-readable time has been regenerated; displayed date and page layout are unchanged. This failed partial run is retained, and current validation/publication remain pending. Full application promotion still requires the affected positive authenticated journeys; a separate Obelisk owner signature is not required.
+
+
+### S419 frozen-source verification recovery
+
+Closing validation recovery: the full retry passed172 executed steps and stopped at173/565 because active visual/mobile evidence still describes the prior edition and candidate. Those stale receipts are not current acceptance. Refresh actual browser captures and the215-cell mobile audit against a frozen closing source, then rerun qualification. A preparatory local commit freezes the records; it is not a successful closeout, push, deployment or global goal completion. Use the preservation-capable Desk release only; generic hotfix composition is excluded because it would discard newer content. Full application and non-Desk runtime projections remain held for the affected authenticated journeys.

@@ -1485,3 +1485,13 @@ Honor explicit founder closeout with a partial handoff. Catalog-content delivery
 ## D-S418 append-only score revision ordering — 2026-12-03
 
 When a session has several scored ledger entries, use the later entry for that session while retaining higher-session priority. Unscored continuations do not hide the last scored session. This corrects the closeout reader; it does not rewrite historical scores or grant native-goal completion.
+
+
+## S419 — 2026-12-07 — retain the verified Free scheduled route
+
+Use the existing fixed Cloudflare Workers Free authoring route and dedicated scoped credential with no paid fallback. Its real scheduled Velox publication, not a tiny protocol probe, establishes recovery. Do not adopt Gemma: its retained prose failed source-faithfulness review. Preserve experimental work as unadopted evidence and stop broadening this Delivery scope. Keep original authenticated-application verification separate from narrow Desk content deployment.
+
+
+### S419 bounded release decision
+
+Founder explicitly requested /closeout, all memory/context/CDR/task-board updates, normal main commit/push and gated staging/production deployment. The prior autopilot stopped before commit: 107/108 executed build steps passed, with api/index.html stale at step108. Its source-derived machine-readable time has been regenerated; displayed date and page layout are unchanged. This failed partial run is retained, and current validation/publication remain pending. Full application promotion still requires the affected positive authenticated journeys; a separate Obelisk owner signature is not required.

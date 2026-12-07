@@ -1,21 +1,18 @@
-## S419 Desk reliability — active
+## S419 Desk recovery — delivered
 
-- [x] Run this invocation's startup and fresh nine-axis audit; preserve its native goal/session binding.
-- [x] Restore the11 missing staging baseline assets and verify all69 committed hashes without changing configuration.
-- [x] Correct unavailable-model reporting; independent23-case model and19-case doctor checks passed.
-- [x] Repair source eligibility and all-time headline alias admission;140 cases and independent review passed.
-- [x] Preserve bounded, redacted private worker failure details;71 owning tests passed.
-- [x] Author a fresh December7 edition through the existing subscription; unchanged editor and source standards passed locally.
-- [x] Push c89 source normally and pass exact-source rendered evidence and all three hosted checks, including565/565; Pages remains held.
-- [x] Add reviewed retention of212 prior non-Desk content files;13 focused cases passed.
-- [x] Obtain explicit scoped-token approval and prove dedicated GitHub Workers Free access; hosted tiny JSON probe passed. Actual story remains pending.
-- [x] Repair actual source starvation and657-file typed staging capacity; focused tests, receiver install/self-test/readback passed.
-- [x] Qualify exact3daef source and deploy reviewed Meta/December3–5 stories through native staging/production;657 staged paths and212 retained files verified.
-- [x] Qualify exactff0b source:565 build checks,122 owning tests,773 accepted browser cases, accessibility and local/staging Lighthouse passed.
-- [ ] Qualify copied-outlet format correction under v13;149 drafter and8 source-budget tests plus independent review passed; exact release qualification pending.
-- [ ] Qualify final source, publish a fresh hosted story, verify staging/production and retained content, then run full closeout.
+- [x] Fresh startup and audit for this native invocation; S419 binding preserved.
+- [x] Restore coherent staging and publish reviewed Desk content while retaining prior content.
+- [x] Restore zero-new-spend hosted scheduled authoring: actual Velox edition generated and deployed by normal schedule.
+- [x] Correct legacy model-availability reporting and verify exact-source required CI.
+- [ ] Finish canonical closeout publication and record its actual commit/push result.
 
-Waves: 1 complete; 2 source fixes complete and local edition accepted; 3 release qualification in progress.
+Next, separately scoped:
+
+- [ ] Preserve original S418 account/provider acceptance; establish an approved trusted actor/native-session path before full application promotion.
+- [ ] [SIL:1 S419] Evaluate source-faithfulness checks against the archived capability-overclaim fixtures; no new model or paid service is adopted by this task.
+- [ ] [SIL:1 S419] Reuse the isolated artifact-retaining evaluation harness and verify real scheduled runs before starting replacement-model experiments.
+
+Scaffold: three selected Delivery outcomes done; replacement-model experiments not adopted.
 
 ## S418 founder closeout — 2026-12-03
 
@@ -954,3 +951,13 @@ These entries report actual E8 results; they do not confer acceptance on a later
 - [ ] Complete Kit cleanup when private access exists and verify the Desk authoring owner repair.
 
 No live/native/provider/production acceptance or full arc closeout is inferred from offline code readiness.
+
+
+### S419 explicit closeout validation
+
+Founder explicitly requested /closeout, all memory/context/CDR/task-board updates, normal main commit/push and gated staging/production deployment. The prior autopilot stopped before commit: 107/108 executed build steps passed, with api/index.html stale at step108. Its source-derived machine-readable time has been regenerated; displayed date and page layout are unchanged. This failed partial run is retained, and current validation/publication remain pending. Full application promotion still requires the affected positive authenticated journeys; a separate Obelisk owner signature is not required.
+
+
+### S419 frozen-source verification recovery
+
+Closing validation recovery: the full retry passed172 executed steps and stopped at173/565 because active visual/mobile evidence still describes the prior edition and candidate. Those stale receipts are not current acceptance. Refresh actual browser captures and the215-cell mobile audit against a frozen closing source, then rerun qualification. A preparatory local commit freezes the records; it is not a successful closeout, push, deployment or global goal completion. Use the preservation-capable Desk release only; generic hotfix composition is excluded because it would discard newer content. Full application and non-Desk runtime projections remain held for the affected authenticated journeys.

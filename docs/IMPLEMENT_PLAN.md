@@ -1,3 +1,18 @@
+# S419 Desk reliability — delivered
+
+Three selected outcomes are verified: coherent staging/content delivery; normal hosted Workers Free authoring and publication; truthful legacy availability diagnostics.
+
+1. Staging baseline restored and canonical content deployment verified. First qualified release47845273767/production47846533705 preserved212 prior files; normal release47891086455 deployed the fresh scheduled Velox edition.
+
+2. Normal scheduled run47889306354 authored a new source-reviewed article using the existing fixed Llama Workers Free route, produced artifact16091658098, committed0f18ad and deployed through staging-first release47891086455. Both live origins match the actual article. This is actual scheduled recovery, not Gemma protocol-only evidence.
+
+3. Corrected scoped legacy availability reporting; focused23 probe and19 doctor cases and qualified source5c25 required CI passed. Zero completions cannot report healthy; CF publication proof remains separate.
+
+The actual Velox publication is the acceptance event. Replacement-model and semantic-review experiments were not adopted. No billing upgrade, paid fallback, desktop dependency or full application promotion is claimed. Original S418 authenticated account/provider acceptance remains separately open.
+
+<details>
+<summary>Historical qualified-source plan (preserved, not additional current work)</summary>
+
 <!-- source: docs/AUDIT_2026-12-07.json · Session 419 · public technical projection -->
 # S419 Desk reliability implementation plan
 
@@ -58,3 +73,5 @@ The existing edition worker must retain bounded sanitized failing child output/s
 ## Authoring steering v4 — all-time headline aliases
 
 A real sufficient draft was authored by the included Max route, then correctly rejected as an older covered headline. Reuse the existing editorial comparison before authoring: unique verified-new-source aliases use the existing dated follow-up path, same-source aliases skip for free, and ambiguous priors skip without an arbitrary match. No editor threshold, source threshold or model authority is relaxed. Initial and v1–v3 evidence stays preserved; actual release acceptance is still pending.
+
+</details>
