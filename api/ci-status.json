@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-03T10:06:11.854Z",
+  "generatedAt": "2026-12-07T08:46:48.922Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
-  "browserGatesGreen": true,
-  "verifiedBrowserHeadSha": "0219b567211d612cb98846392bb34a93ec191832",
-  "hasDeadCron": false,
+  "browserGatesGreen": false,
+  "verifiedBrowserHeadSha": null,
+  "hasDeadCron": true,
   "hasScheduledUnknown": true,
   "hasScheduledStale": false,
   "scheduledCoverage": {
     "total": 17,
-    "observed": 11,
+    "observed": 12,
     "healthy": 11,
-    "unknown": 6,
+    "unknown": 5,
     "stale": 0,
-    "dead": 0
+    "dead": 1
   },
-  "terminalState": "unknown",
+  "terminalState": "in_progress",
   "knownTerminalBlockers": [],
-  "summary": "Production deployment is stranded for 3 consecutive receipts. CI gate status is unknown.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 4 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
   "deploymentReconciliation": {
-    "state": "stranded",
+    "state": "unobserved",
     "threshold": 2,
-    "alert": true,
+    "alert": false,
     "window": 20,
     "gradable": 20,
     "reconciled": 0,
@@ -29,20 +29,20 @@
     "lastStrandedAt": "2026-12-03T07:41:52.627Z",
     "currentBehindStreak": 3,
     "newestGradableAt": "2026-12-03T07:41:52.627Z",
-    "newestAgeHours": 2.4,
+    "newestAgeHours": 97.1,
     "maxAgeHours": 48,
-    "stale": false,
-    "strandedAlert": true
+    "stale": true,
+    "strandedAlert": false
   },
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "success",
-      "rawStatus": "completed",
-      "conclusion": "success",
-      "updatedAt": "2026-12-03T10:00:00Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47078286900",
-      "headSha": "0219b567211d612cb98846392bb34a93ec191832",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
+      "conclusion": null,
+      "updatedAt": "2026-12-07T08:40:37Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47782557827",
+      "headSha": "c89e4924663ac69050071bab80a7b201dac4598d",
       "event": "push"
     },
     {
@@ -50,19 +50,19 @@
       "status": "success",
       "rawStatus": "completed",
       "conclusion": "success",
-      "updatedAt": "2026-12-03T09:45:20Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47078286906",
-      "headSha": "0219b567211d612cb98846392bb34a93ec191832",
+      "updatedAt": "2026-12-07T08:44:21Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47782557627",
+      "headSha": "c89e4924663ac69050071bab80a7b201dac4598d",
       "event": "push"
     },
     {
       "name": "Lighthouse CI",
-      "status": "success",
-      "rawStatus": "completed",
-      "conclusion": "success",
-      "updatedAt": "2026-12-03T09:59:28Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47078286895",
-      "headSha": "0219b567211d612cb98846392bb34a93ec191832",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
+      "conclusion": null,
+      "updatedAt": "2026-12-07T08:40:37Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47782557688",
+      "headSha": "c89e4924663ac69050071bab80a7b201dac4598d",
       "event": "push"
     },
     {
@@ -80,7 +80,7 @@
     {
       "name": "Website Membership Deletion Retry",
       "lastConclusion": "skipped",
-      "lastUpdatedAt": "2026-12-03T09:36:42Z",
+      "lastUpdatedAt": "2026-12-07T08:32:04Z",
       "recentConclusions": [
         "skipped",
         "skipped",
@@ -89,46 +89,44 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.49,
+      "ageHours": 0.25,
       "staleAfterHours": 48
     },
     {
       "name": "CI Health Monitor",
-      "lastConclusion": "failure",
-      "lastUpdatedAt": "2026-12-03T09:18:40Z",
-      "recentConclusions": [
-        "failure"
-      ],
+      "lastConclusion": "unknown",
+      "lastUpdatedAt": null,
+      "recentConclusions": [],
       "dead": false,
-      "streak": 1,
-      "state": "healthy",
-      "ageHours": 0.79,
+      "streak": 0,
+      "state": "unknown",
+      "ageHours": null,
       "staleAfterHours": 48
     },
     {
       "name": "Cloudflare Analytics Pull",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-03T07:05:26Z",
+      "lastUpdatedAt": "2026-12-07T06:58:57Z",
       "recentConclusions": [
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.01,
+      "ageHours": 1.8,
       "staleAfterHours": 48
     },
     {
       "name": "The Desk Dispatch — Daily Digest",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-02T23:40:15Z",
+      "lastUpdatedAt": "2026-12-06T23:35:00Z",
       "recentConclusions": [
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 10.43,
+      "ageHours": 9.2,
       "staleAfterHours": 48
     },
     {
@@ -145,14 +143,14 @@
     {
       "name": "Investor KPI Snapshot (daily)",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-03T07:22:25Z",
+      "lastUpdatedAt": "2026-12-07T07:17:13Z",
       "recentConclusions": [
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.73,
+      "ageHours": 1.49,
       "staleAfterHours": 48
     },
     {
@@ -169,14 +167,14 @@
     {
       "name": "Generate Leaderboard API",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-03T06:41:28Z",
+      "lastUpdatedAt": "2026-12-07T06:44:49Z",
       "recentConclusions": [
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.41,
+      "ageHours": 2.03,
       "staleAfterHours": 48
     },
     {
@@ -192,21 +190,22 @@
     },
     {
       "name": "The Desk — Scheduled Publish",
-      "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-03T06:39:48Z",
+      "lastConclusion": "failure",
+      "lastUpdatedAt": "2026-12-07T06:37:36Z",
       "recentConclusions": [
-        "success"
+        "failure",
+        "failure"
       ],
-      "dead": false,
-      "streak": 0,
-      "state": "healthy",
-      "ageHours": 3.44,
+      "dead": true,
+      "streak": 2,
+      "state": "dead",
+      "ageHours": 2.15,
       "staleAfterHours": 48
     },
     {
       "name": "Cloudflare Pages Deploy",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-03T07:05:48Z",
+      "lastUpdatedAt": "2026-12-07T07:01:10Z",
       "recentConclusions": [
         "success",
         "success"
@@ -214,50 +213,53 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.01,
+      "ageHours": 1.76,
       "staleAfterHours": 48
     },
     {
       "name": "Public REST Contract Canary",
-      "lastConclusion": "unknown",
-      "lastUpdatedAt": null,
-      "recentConclusions": [],
+      "lastConclusion": "success",
+      "lastUpdatedAt": "2026-12-07T08:35:21Z",
+      "recentConclusions": [
+        "success"
+      ],
       "dead": false,
       "streak": 0,
-      "state": "unknown",
-      "ageHours": null,
+      "state": "healthy",
+      "ageHours": 0.19,
       "staleAfterHours": 48
     },
     {
       "name": "Refresh Live Data",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-03T04:38:18Z",
+      "lastUpdatedAt": "2026-12-07T04:34:17Z",
       "recentConclusions": [
+        "success",
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 5.46,
+      "ageHours": 4.21,
       "staleAfterHours": 48
     },
     {
       "name": "RUM Field Pull",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-03T07:16:56Z",
+      "lastUpdatedAt": "2026-12-07T06:50:11Z",
       "recentConclusions": [
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.82,
+      "ageHours": 1.94,
       "staleAfterHours": 48
     },
     {
       "name": "uptime-probe",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-03T05:17:27Z",
+      "lastUpdatedAt": "2026-12-07T06:28:56Z",
       "recentConclusions": [
         "success",
         "success",
@@ -266,7 +268,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 4.81,
+      "ageHours": 2.3,
       "staleAfterHours": 48
     },
     {
@@ -282,13 +284,15 @@
     },
     {
       "name": "Weekly Maintenance",
-      "lastConclusion": "unknown",
-      "lastUpdatedAt": null,
-      "recentConclusions": [],
+      "lastConclusion": "success",
+      "lastUpdatedAt": "2026-12-07T06:14:15Z",
+      "recentConclusions": [
+        "success"
+      ],
       "dead": false,
       "streak": 0,
-      "state": "unknown",
-      "ageHours": null,
+      "state": "healthy",
+      "ageHours": 2.54,
       "staleAfterHours": 48
     }
   ]
