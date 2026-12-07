@@ -24,3 +24,17 @@ The bounded repair must count usable distinct sourced facts actually copied unde
 The next actual default selection prepared the December 4 revenue topic with three source-bound facts. Included-Max authoring succeeded on its first attempt with `claude-max-cli` provenance. Promotion correctly refused it as already covered by the October 8 story “OpenAI Revenue Clarification: $50B Annualized”. The shared editorial `similarHeadline` already matches the raw queued title to that older published headline. Preparation checks the recent seven-day novelty window and all-time exact slug, so this older headline alias escaped pre-authoring selection.
 
 The bounded selection repair must reuse that shared editorial comparison across all-time history before authoring. A unique matched prior with an actually readable fresh cited source uses the existing dated follow-up route; no-new-source aliases skip without spending a source attempt; ambiguous matched priors skip without choosing arbitrarily. Existing source sufficiency, author fact immutability, duplicate refusal and dated follow-up verification remain unchanged. A proposal or prepared follow-up is not publication proof.
+
+## S419 implementation and local evidence
+
+All 69 assets referenced by the retained staging shell manifest now match their committed hashes; eleven missing files were restored without changing the manifest or executable baseline. The content overlay now protects retained references from cleanup and refuses conflicting overwrites. Regression coverage includes the actual retained manifest.
+
+The source selector now checks usable distinct copied facts before authoring, retains attributed corroboration, and checks all-time headline aliases through the unchanged editorial comparator. Failure logs preserve bounded sanitized diagnostics. The unavailable hosted route reports zero of two models available and exits nonzero; a dependency-free result module keeps isolated doctor diagnostics independent of provider execution.
+
+A new December 7 Meta edition was authored through the existing included-subscription CLI route and passed the unchanged editorial/source checks. Its three facts cite the primary engineering report. This demonstrates authoring, not publication or an unattended scheduled run. Artwork remains explicitly pending. The reused local scheduled worker requires its host awake and online; it is not an always-on cloud replacement. No new API spending was enabled.
+
+Desktop and mobile opening viewports were reviewed in all seven themes. The mobile runtime audit passed 215 of 215 cases. Focused tall-element screenshots introduced header obstructions; separate unchanged normal viewport captures were taken to review the actual lead story, reading link, artwork fallback and source/argument sections. Release and full-suite acceptance remain pending until their actual checks and readbacks finish.
+
+## Pending-art metric contradiction
+
+The new story correctly declares a procedural illustration pending, while its story metric calls the editorial caption a panel drawn. Keep the existing caption count and actual-art behavior; change only the pending-story metric wording and verify its rendered state. Aggregate/profile counts remain counts of editorial panel lines and are not changed by this bounded correction.

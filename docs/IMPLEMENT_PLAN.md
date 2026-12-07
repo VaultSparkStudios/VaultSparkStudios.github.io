@@ -5,15 +5,15 @@ The fresh audit selects three L2 outcomes for the existing supported release. Pr
 
 Execution order: diagnostic correction (3), coherent staging and public delivery (1), local included-subscription scheduled authoring (2; requires awake/online Windows host). Operational diagnosis may proceed in parallel; side-effecting deployment remains sequential and guarded. All outcomes stay pending until acceptance evidence proves them.
 
-1. **desk-staging-publication-recovery — L2**
+1. **desk-staging-publication-recovery — L2, caption steering v5**
 
-   Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes.
+   Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout.
 
    Info-finding outcome: Readers find and open the latest released Desk stories.
 
    Stage rationale: SPARKED RELEASED with a demonstrated current delivery failure; restore the existing reader journey before adding breadth.
 
-   Acceptance: Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact.
+   Acceptance: Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes.
 
    Owner: website release owner.
 

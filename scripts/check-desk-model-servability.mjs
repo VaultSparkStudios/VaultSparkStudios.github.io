@@ -34,31 +34,11 @@
 import process from 'node:process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AUTHORING_MODELS, chatOnce, isEndpointUnavailable } from './lib/desk-inference.mjs';
+import { AUTHORING_MODELS, chatOnce } from './lib/desk-inference.mjs';
+import { classify, authoringAvailability, probeExitCode } from './lib/desk-model-servability-result.mjs';
+export { classify, authoringAvailability, probeExitCode } from './lib/desk-model-servability-result.mjs';
 
 const PROMPT = [{ role: 'user', content: 'Reply with the single word: ready' }];
-
-export function classify(result) {
-  if (result && result.ok) return 'servable';
-  if (isEndpointUnavailable(result)) return 'unservable';
-  const reason = String(result?.reason || '');
-  if (result?.state === 'http-error' && reason.startsWith('HTTP 404') && /model/i.test(reason)) return 'unservable';
-  return 'unmeasured';
-}
-
-export function authoringAvailability(rows) {
-  const answered = rows.filter((row) => row.verdict === 'servable').length;
-  if (answered) return answered === rows.length ? 'available' : 'degraded';
-  // HTTP and quota refusals are observed service failures. Transport errors,
-  // missing credentials and empty responses leave availability unmeasured.
-  return rows.some((row) => row.verdict === 'unservable'
-    || row.state === 'http-error' || row.state === 'rate-limited') ? 'unavailable' : 'unmeasured';
-}
-
-export function probeExitCode(summary) {
-  if (summary.unservable.length) return 1;
-  return summary.servable.length > 0 && summary.unmeasured.length === 0 ? 0 : 2;
-}
 
 export async function probeModels(models, probe) {
   const rows = [];

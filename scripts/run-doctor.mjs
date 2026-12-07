@@ -14,7 +14,7 @@
 
 import { spawnSync } from './lib/safe-spawn.mjs';
 import { parseScheduledProbe } from './lib/scheduled-probe-result.mjs';
-import { authoringAvailability, classify as classifyDeskModel, probeExitCode } from './check-desk-model-servability.mjs';
+import { authoringAvailability, classify as classifyDeskModel, probeExitCode } from './lib/desk-model-servability-result.mjs';
 import { printHelpIfRequested } from './lib/cli-contract.mjs';
 import path from 'path';
 import fs from 'fs';
