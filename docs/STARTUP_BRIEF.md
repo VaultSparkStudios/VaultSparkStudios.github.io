@@ -69,7 +69,7 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no ledger measurement yet this session — a byte estimate…    ║
+║     no session lock — agent identity unavailable, so there is…   ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -80,16 +80,16 @@
 ║  ⛔  Context age   43d                                            ║
 ║  ✓  IGNIS         45695 FORGE  ·  4d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
+║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.172  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⚠  Revenue sig.  9d old (2026-11-28)                            ║
+║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ✓  Codex trust   trusted project active                         ║
+║  ⚠  Codex trust   local hooks/config not trusted                 ║
 ║  ⚠  Canon adopt.  6/57 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -121,11 +121,8 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║  100  [SECURITY]     Resolve bounded scoped-token approval and   ║
-║        Resolve bounded scoped-token approval and prove the actu  ║
-║                                                                  ║
-║   96  [VERIFY]       Post-push CI confirmation                   ║
-║        The current implementation is only complete once the rem  ║
+║   96  [PRODUCT]      Qualify copied-outlet format correction un  ║
+║        Qualify copied-outlet format correction under v13;149 dr  ║
 ║                                                                  ║
 ║   90  [PRODUCT]      Run the new native goal's full arc after r  ║
 ║        Run the new native goal's full arc after recovery; no pr  ║
@@ -135,6 +132,9 @@
 ║                                                                  ║
 ║   78  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
 ║        Kit access, Desk cloud repair and D-S434 production scop  ║
+║                                                                  ║
+║   77  [VERIFY]       Verify fresh rendered evidence for reopene  ║
+║        Verify fresh rendered evidence for reopened outcome9, th  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

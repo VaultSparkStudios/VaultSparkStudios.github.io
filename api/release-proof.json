@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T10:36:24.049Z",
+  "generatedAt": "2026-12-07T15:39:04.373Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
@@ -22,6 +22,7 @@
     "candidateFindings": [
       "staging-build-sha-mismatch",
       "staging-artifact-root-mismatch",
+      "/:localShellParity",
       "/membership/:localShellParity"
     ],
     "candidateBuildSha": "247739a7bdd902c560476a4e1c4857edbc48650c",
@@ -71,14 +72,14 @@
     "sourceContractSha256": "78b400726c9cfcf7163a28792fbcdb507a3d619e5e2672cf3563bc1c901a237e"
   },
   "productionDeploy": {
-    "state": "content-current",
-    "commitsBehind": 1288,
-    "ageHours": 457.8,
-    "observedAt": "2026-12-07T10:36:24.049Z",
+    "state": "stale",
+    "commitsBehind": 1319,
+    "ageHours": 462.7,
+    "observedAt": "2026-12-07T15:39:04.373Z",
     "shellParity": {
-      "state": "matched",
+      "state": "drift",
       "route": "/",
-      "observedAt": "2026-12-07T10:36:24.049Z",
+      "observedAt": "2026-12-07T15:39:04.373Z",
       "expectedFrom": "fa01cc6bd6345d1b88d00566fa8739ab361527a15d86228b50f1908c5cd2944c",
       "supersededBy": null,
       "ageHours": 0,
@@ -106,11 +107,11 @@
       ],
       "actual": [
         "assets/after-paint.shell-0392b76d45.js",
-        "assets/ambient-core.shell-f1b5c6ef6d.js",
+        "assets/ambient-core.shell-bc969274be.js",
         "assets/ambient-feature.shell-dbfd95a4bb.js",
         "assets/hero-choice-tracking.shell-8dd57eb3a3.js",
         "assets/hero-ticker.shell-550971e267.js",
-        "assets/home-idle-loader.shell-9b7ed059c9.js",
+        "assets/home-idle-loader.shell-7b976ad580.js",
         "assets/nav-sheet.shell-c0fddc0c73.js",
         "assets/nav-toggle.shell-8c1f2155b5.js",
         "assets/public-intelligence.shell-c86a6ecc39.js",
@@ -120,12 +121,20 @@
         "assets/sentry-init.shell-64fc9a90a4.js",
         "assets/shell-health.shell-0995bd7945.js",
         "assets/stats-surface.shell-b33242e1cc.js",
-        "assets/style.shell-aa42c09b0c.css",
+        "assets/style.shell-56ae8098ff.css",
         "assets/theme-toggle.shell-c2c9a3a78c.js",
         "assets/vault-door.shell-20bb2584bc.js"
       ],
-      "missing": [],
-      "unexpected": [],
+      "missing": [
+        "assets/ambient-core.shell-f1b5c6ef6d.js",
+        "assets/home-idle-loader.shell-9b7ed059c9.js",
+        "assets/style.shell-aa42c09b0c.css"
+      ],
+      "unexpected": [
+        "assets/ambient-core.shell-bc969274be.js",
+        "assets/home-idle-loader.shell-7b976ad580.js",
+        "assets/style.shell-56ae8098ff.css"
+      ],
       "challengedAt": null,
       "challengeError": null
     }
@@ -185,7 +194,7 @@
     "stagingDeployHistoryBound": true,
     "automaticWorkerRollback": true,
     "productionWorkerRoutesMatched": true,
-    "productionShellParityMatched": true,
+    "productionShellParityMatched": false,
     "shellManifestPresent": true,
     "deployPointerPresent": true,
     "identityMigrationVerified": false,
@@ -198,6 +207,7 @@
     "stagingCandidateShaBound",
     "stagingArtifactManifestBound",
     "stagingDeployAttested",
+    "productionShellParityMatched",
     "identityMigrationVerified",
     "productionPromotionReady",
     "promotion:real-provider-e2e-pending",
