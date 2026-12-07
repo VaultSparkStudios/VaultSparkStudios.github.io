@@ -8,6 +8,7 @@ import { selectedAuthoringRoute, selectedAuthoringInference, workersAiAuthor, au
 import { WORKERS_AI_ACCOUNT_SHA256, WORKERS_AI_MODEL } from '../scripts/lib/desk-workers-ai.mjs';
 import {reportedClaimFindings} from '../scripts/lib/news-reported-claims.mjs';
 import {runStandards,editorialReview} from '../scripts/lib/news-desk.mjs';
+import {predictionDeadlineFindings} from '../scripts/lib/news-prediction-deadlines.mjs';
 
 test('explicit Workers AI and Max routes are exclusive and never select implicit fallback', () => {
   const workers = () => 'workers', subscription = () => 'subscription', legacy = () => 'legacy';
@@ -284,4 +285,218 @@ test('historical non-Workers corpus retains the existing standards findings with
     assert.deepEqual(runStandards(story),runStandards(legacy));checked++;
   }
   assert.ok(checked>=200,`measured historical stories: ${checked}`);
+});
+
+// Exact reverted Apple story from hosted artifact16068752750.
+const predictionGapStory={
+  "slug": "apple-has-discussed-creating-an-8216-app-store-for",
+  "format": "debate",
+  "kind": "trending",
+  "edition": "midday",
+  "headline": "Apple AI Store Rumors",
+  "hook": "Internal discussions on AI agent store",
+  "tldr": "Apple has reportedly discussed creating an App Store for AI agents, with internal discussions held on the matter. The implications of such a move are still unclear, but it could potentially change the way AI agents are distributed and used.",
+  "facts": [
+    {
+      "text": "The report likens this to how an app can automatically install an iMessage extension today: A few weeks ago, I reported that Apple is building its own competitor to Muse, Dots and the other major AI agents.",
+      "sourceUrl": "https://9to5mac.com/2026/12/07/apple-has-discussed-creating-an-app-store-for-ai-agents-per-new-report/"
+    },
+    {
+      "text": "Apple has explored a new App Store strategy in the world of AI, according to a new report.",
+      "sourceUrl": "https://9to5mac.com/2026/12/07/apple-has-discussed-creating-an-app-store-for-ai-agents-per-new-report/"
+    },
+    {
+      "text": "Here’s a big new detail: The company has held internal discussions about building an App Store for AI agents.",
+      "sourceUrl": "https://9to5mac.com/2026/12/07/apple-has-discussed-creating-an-app-store-for-ai-agents-per-new-report/"
+    }
+  ],
+  "stances": [
+    {
+      "personaId": "vera",
+      "direction": 0,
+      "horizon": 1,
+      "verdict": "fair",
+      "confidence": 0.5,
+      "position": "Apple needs to focus on existing products",
+      "sources": [
+        "https://9to5mac.com/2026/12/07/apple-has-discussed-creating-an-app-store-for-ai-agents-per-new-report/"
+      ]
+    },
+    {
+      "personaId": "rex",
+      "direction": 2,
+      "horizon": 2,
+      "verdict": "underhyped",
+      "confidence": 0.8,
+      "position": "AI App Store will revolutionize the industry",
+      "sources": [
+        "https://9to5mac.com/2026/12/07/apple-has-discussed-creating-an-app-store-for-ai-agents-per-new-report/"
+      ]
+    },
+    {
+      "personaId": "juno",
+      "direction": 1,
+      "horizon": 1,
+      "verdict": "fair",
+      "confidence": 0.6,
+      "position": "AI agents will impact daily life",
+      "sources": [
+        "https://9to5mac.com/2026/12/07/apple-has-discussed-creating-an-app-store-for-ai-agents-per-new-report/"
+      ]
+    }
+  ],
+  "predictions": [
+    {
+      "id": "p-2026-12-07-vera-1",
+      "personaId": "vera",
+      "claim": "Apple will announce AI App Store by 2028",
+      "confidence": 0.4,
+      "resolveBy": "2027-01-21",
+      "status": "open"
+    },
+    {
+      "id": "p-2026-12-07-rex-2",
+      "personaId": "rex",
+      "claim": "AI App Store will have 1000 agents by 2029",
+      "confidence": 0.7,
+      "resolveBy": "2027-04-06",
+      "status": "open"
+    }
+  ],
+  "transcript": [
+    {
+      "personaId": "vera",
+      "text": "The report mentions that Apple has discussed creating an App Store for AI agents, but it's unclear what this means for their existing products."
+    },
+    {
+      "personaId": "rex",
+      "text": "This could be a game-changer for the industry, with the potential to make AI agents more accessible to the general public."
+    },
+    {
+      "personaId": "juno",
+      "text": "As AI agents become more prevalent, it's likely that they will have a significant impact on daily life, from virtual assistants to smart home devices."
+    }
+  ],
+  "memeLine": {
+    "text": "AI agents on App Store",
+    "personaId": "vera"
+  },
+  "body": [
+    {
+      "voice": "vera",
+      "text": "According to the report, Apple has held internal discussions about building an App Store for AI agents. This could potentially change the way AI agents are distributed and used, but it's unclear what this means for their existing products. The company has a history of innovating and disrupting markets, but it's also important to consider the potential challenges and limitations of such a move. For example, how will Apple ensure the quality and safety of AI agents available on the App Store? How will developers be incentivized to create AI agents for the platform?"
+    },
+    {
+      "voice": "rex",
+      "text": "The idea of an App Store for AI agents is exciting, with the potential to make AI agents more accessible to the general public. This could be a game-changer for the industry, with new opportunities for developers and users alike. Imagine being able to download and install AI-powered virtual assistants, smart home devices, and other innovative products with just a few clicks. The possibilities are endless, and it's likely that we'll see a surge in innovation and investment in the AI sector as a result."
+    },
+    {
+      "voice": "juno",
+      "text": "As AI agents become more prevalent, it's likely that they will have a significant impact on daily life. From virtual assistants to smart home devices, AI agents will be integrated into various aspects of our lives, making it easier to manage tasks and access information. But what does this mean for the average person? How will AI agents change the way we work, communicate, and interact with each other? These are important questions that need to be considered as we move forward with the development and deployment of AI agents."
+    },
+    {
+      "voice": "vera",
+      "text": "It's also important to consider the potential risks and challenges associated with AI agents. For example, what if an AI agent is used for malicious purposes, such as spreading misinformation or stealing personal data? How will Apple and other companies ensure that AI agents are used responsibly and ethically? These are critical questions that need to be addressed as we move forward with the development and deployment of AI agents."
+    }
+  ],
+  "visual": {
+    "artSource": "data/news-desk/art/2026-12-07--apple-has-discussed-creating-an-8216-app-store-for.png",
+    "scene": "A person interacting with a virtual assistant on their smartphone, with a cityscape in the background The composition shows Apple discussing App Store for AI agents.",
+    "alt": "A person talking to a virtual assistant, with a blurred cityscape behind them The composition shows Apple discussing App Store for AI agents.",
+    "anchors": [
+      "App Store for AI agents",
+      "new App Store strategy",
+      "building an App Store"
+    ],
+    "relationships": [
+      {
+        "id": "apple-ai-store",
+        "subject": [
+          "Apple"
+        ],
+        "action": [
+          "discussing"
+        ],
+        "object": [
+          "App Store for AI agents"
+        ],
+        "evidenceAnchorRefs": [
+          "App Store for AI agents"
+        ]
+      }
+    ],
+    "pixelInspection": {
+      "sha256": "8eccebf686c2d1808bc4d3638251680f2952d60173f1decc38a0b44716eaf177",
+      "semanticVerified": false,
+      "reviewed": false,
+      "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+      "kind": "procedural-fallback",
+      "entropy": 1.138
+    },
+    "generatedArt": false,
+    "satire": {
+      "target": "The tech industry's tendency to overhype new technologies",
+      "setup": "Announcing revolutionary products that don't quite live up to the hype",
+      "payoff": "Leaving consumers disappointed and skeptical of future announcements",
+      "institutional": true
+    }
+  },
+  "authoredBy": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "fellBack": false,
+    "attempt": 3,
+    "at": "2026-12-07T14:26:48.550Z",
+    "route": "cloudflare-workers-ai-free"
+  }
+};
+
+const deadlineStory=(claim,resolveBy='2027-04-06')=>({authoredBy:{route:'cloudflare-workers-ai-free'},predictions:[{id:'fixed-slot',claim,resolveBy}]});
+
+test('actual Apple artifact has exactly two explicit target conflicts in shared author and editor checks',async()=>{
+  const findings=runStandards(predictionGapStory).filter(finding=>finding.severity==='block');
+  assert.equal(findings.length,2);assert.ok(findings.every(finding=>finding.code==='prediction-target-after-ledger'));
+  assert.match(findings[0].detail,/2028.*2027-01-21/);assert.match(findings[1].detail,/2029.*2027-04-06/);
+  const draft={date:'2026-12-07',edition:'midday',story:structuredClone(predictionGapStory),_authoring:{cast:[],constraints:{}}};
+  const before=structuredClone(draft.story);
+  assert.equal(evaluate(draft).blocks.filter(finding=>finding.code==='prediction-target-after-ledger').length,2);
+  assert.equal(editorialReview(draft.story).decision,'spike');
+  const malicious=structuredClone(predictionGapStory);for(const prediction of malicious.predictions)prediction.resolveBy='2099-12-31';
+  const result=await authorDraft(draft,{attempts:1,dryRun:true,infer:async()=>({ok:true,content:JSON.stringify(malicious),authoringRoute:'cloudflare-workers-ai-free',model:WORKERS_AI_MODEL})});
+  assert.equal(result.ok,false);assert.match(result.reason,/2028.*fixed resolveBy 2027-01-21/);assert.match(result.reason,/2029.*fixed resolveBy 2027-04-06/);
+  assert.deepEqual(draft.story.predictions,before.predictions);assert.deepEqual(draft.story.facts,before.facts);
+});
+
+test('prompt exposes each immutable ledger deadline outside the unchanged JSON response shape',()=>{
+  const draft={edition:'midday',story:predictionGapStory,_authoring:{cast:[],constraints:{}}};
+  const messages=buildPrompt(draft),user=messages[1].content;
+  for(const prediction of predictionGapStory.predictions)assert.ok(user.includes(`${prediction.id} · ${prediction.personaId} · resolveBy=${prediction.resolveBy}`));
+  assert.match(messages[0].content,/must be on or before.*fixed resolveBy/);
+  const shape=JSON.parse(user.split('Return exactly this JSON shape (same personaIds, same prediction ids, same order):\n')[1]);
+  for(const prediction of shape.predictions)assert.deepEqual(Object.keys(prediction),['id','claim','confidence']);
+});
+
+test('equal and earlier ISO targets and genuinely earlier years pass without changing fixed dates',()=>{
+  for(const claim of ['The store will launch by 2027-04-06','The store will launch by 2027-04-05','The store will launch by 2026','The store will launch in 2026','The company began planning in 2020 and will launch by 2027-04-06'])assert.deepEqual(predictionDeadlineFindings(deadlineStory(claim)),[],claim);
+  assert.deepEqual(predictionDeadlineFindings(deadlineStory('The store will launch by 2027','2027-12-31')),[]);
+  const story=deadlineStory('The store will launch by 2027-04-06');const before=structuredClone(story);predictionDeadlineFindings(story);assert.deepEqual(story,before);
+});
+
+test('later explicit targets and invalid named calendar dates fail instead of being clamped or guessed',()=>{
+  for(const claim of ['The store will launch by 2027-04-07','The store will launch on 2028-01-01','The store will launch by 2028','The store will launch in 2029','The store will launch by the end of 2028','The store will launch by 2027'])assert.ok(predictionDeadlineFindings(deadlineStory(claim)).some(finding=>finding.code==='prediction-target-after-ledger'),claim);
+  for(const claim of ['The store will launch by 2027-02-30','The store will launch by 2027-13-01','The store will launch by 2027-4-01'])assert.ok(predictionDeadlineFindings(deadlineStory(claim)).some(finding=>finding.code==='prediction-target-date-invalid'),claim);
+  assert.ok(predictionDeadlineFindings(deadlineStory('The store will launch by 2027-01-01','bad-ledger-date')).some(finding=>finding.code==='prediction-ledger-date-invalid'));
+});
+
+test('ordinary quantities are not calendar targets and relative language is explicitly outside this check',()=>{
+  for(const claim of ['The store will have 1000 agents','The store will grow by 1000 agents','The store will add models in 1000 days','The store will have 1000 agents by 2027-04-06','The store will launch within eighteen months'])assert.deepEqual(predictionDeadlineFindings(deadlineStory(claim)),[],claim);
+});
+
+test('date consistency stays CF-only while existing dated-measurable and horizon checks remain active',()=>{
+  for(const route of [undefined,'claude-max-cli','legacy-hetzner']){
+    const story=structuredClone(predictionGapStory);story.authoredBy={route};assert.equal(runStandards(story).some(finding=>finding.code?.startsWith('prediction-target-')),false);
+  }
+  const story=deadlineStory('The store will become popular');assert.ok(runStandards(story).some(finding=>/not falsifiable/.test(finding.detail)));
+  story.date='2026-12-07';story.predictions[0]={id:'fixed-slot',claim:'The store will launch by 2028-12-31',resolveBy:'2028-12-31'};
+  assert.deepEqual(predictionDeadlineFindings(story),[]);assert.ok(runStandards(story).some(finding=>/every prediction resolves/.test(finding.detail)));
 });
