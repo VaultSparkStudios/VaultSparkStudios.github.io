@@ -58,3 +58,7 @@ The founder approved the bounded Workers AI Read credential. Exact account scope
 ## Qualification date repair
 
 Candidate9c5334697e passed E2E and accessibility, but compliance stopped at82 because a generated startup age was negative for a same-day timestamp. The UTC calendar-day resolver now normalizes explicit timezone timestamps before comparing activity and closeout dates; future calendar dates remain unknown and other elapsed clocks are unchanged. Independent13-case tests and all60 startup smoke checks passed. The failed source result is preserved; fresh exact-source qualification is required.
+
+## Actual hosted preparation and staging capacity
+
+Publisher47816911292 made no model call: four thin/unreadable topics exhausted the topic cap before a viable fifth CNBC article. Actual unchanged extraction and history admission found five article facts on that fifth source. Keep all editorial standards and replace the topic-only stop with explicit16-call/60-second resources and bounded lookahead. This is still not a qualified cloud story. Its automatically triggered release47817576049 then stopped before staging installation because657 files exceed the512 schema2 cap. Exact measurement found345084 manifest bytes and42698084 total bytes, both within their existing bounds; raise only the typed file cap to1024, preserving every byte/path/authority guard. No new production or staging installation is claimed.

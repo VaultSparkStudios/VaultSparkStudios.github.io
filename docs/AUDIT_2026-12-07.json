@@ -171,42 +171,42 @@
       "effortHours": 3,
       "title": "Restore staging-first delivery of generated Desk stories",
       "why": "Readers cannot find recently generated stories while release planning refuses a missing baseline asset.",
-      "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction.",
-      "acceptance": "Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance.",
+      "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction. The actual657-path prepared staging package exceeds the schema2 receiver file cap512 while its345084-byte manifest and42698084-byte total fit their existing bounds. Raise only the client and receiver schema2 file cap to1024; preserve manifest524288, raw150MiB, compressed50MiB, legacy300/200000, per-file/header/root/path/symlink/atomic/locking/baseline guards. Qualify the exact measured package and1024/1025 boundary. Install the corresponding receiver through a reviewed one-file compare-and-swap with exact observed preimage, preserved authority/configuration guards, backup, self-test, readback and owned-inode rollback; no rules, SSH, authorization or origin changes.",
+      "acceptance": "Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance. The actual prepared package fits unchanged byte bounds; schema2 files1024 pass and1025 refuse on both sides, with legacy refusal coverage unchanged. The installed receiver matches the reviewed source and all preserved configuration hashes; an actual staging install and production readback must still pass.",
       "premises": [
         {
-          "claim": "Desk archive composition begins with the executable baseline Git tree",
+          "claim": "Actual staging package contains657files",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".github/workflows/pages-deploy.yml",
-          "pattern": "git archive \"$BASELINE\" | tar -x -C /tmp/pages-dist",
+          "target": ".cache/S419/desk-package-bounds-measurement.json",
+          "pattern": "\"files\": 657",
           "operator": "eq",
           "expected": true
         },
         {
-          "claim": "Desk composition applies only its prepared Desk variant",
+          "claim": "Only the old file bound failed",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".github/workflows/pages-deploy.yml",
-          "pattern": "--apply-desk-variant --desk-variant-plan \"$DESK_VARIANT_PLAN\" --dist /tmp/pages-dist",
+          "target": ".cache/S419/desk-package-bounds-measurement.json",
+          "pattern": "\"fileBoundFailed\": true",
           "operator": "eq",
           "expected": true
         },
         {
-          "claim": "The workflow currently has no retained-content replay field",
+          "claim": "Existing manifest bound passed",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".github/workflows/pages-deploy.yml",
-          "pattern": "retainedContent",
+          "target": ".cache/S419/desk-package-bounds-measurement.json",
+          "pattern": "\"manifestBoundFailed\": false",
           "operator": "eq",
-          "expected": false
+          "expected": true
         },
         {
-          "claim": "The actual served project catalog differs from the executable baseline",
+          "claim": "Executed receiver source limits schema2 to512",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".cache/S419/prior-overlay-evidence.json",
-          "pattern": "\"different\": true",
+          "target": ".cache/S419/steering-v9/executed-source/scripts/ci/staging-desk-receiver.py",
+          "pattern": "MAX_VARIANT_FILES = 512",
           "operator": "eq",
           "expected": true
         }
@@ -226,7 +226,7 @@
         },
         "L2": {
           "effortHours": 3,
-          "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction. Acceptance: Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance."
+          "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction. The actual657-path prepared staging package exceeds the schema2 receiver file cap512 while its345084-byte manifest and42698084-byte total fit their existing bounds. Raise only the client and receiver schema2 file cap to1024; preserve manifest524288, raw150MiB, compressed50MiB, legacy300/200000, per-file/header/root/path/symlink/atomic/locking/baseline guards. Qualify the exact measured package and1024/1025 boundary. Install the corresponding receiver through a reviewed one-file compare-and-swap with exact observed preimage, preserved authority/configuration guards, backup, self-test, readback and owned-inode rollback; no rules, SSH, authorization or origin changes. Acceptance: Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance. The actual prepared package fits unchanged byte bounds; schema2 files1024 pass and1025 refuse on both sides, with legacy refusal coverage unchanged. The installed receiver matches the reviewed source and all preserved configuration hashes; an actual staging install and production readback must still pass."
         },
         "L3": {
           "effortHours": 5,
@@ -306,6 +306,47 @@
               "expected": true
             }
           ]
+        },
+        {
+          "steering": "S419-actual-pipeline-steering-v9",
+          "premises": [
+            {
+              "claim": "Desk archive composition begins with the executable baseline Git tree",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".github/workflows/pages-deploy.yml",
+              "pattern": "git archive \"$BASELINE\" | tar -x -C /tmp/pages-dist",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Desk composition applies only its prepared Desk variant",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".github/workflows/pages-deploy.yml",
+              "pattern": "--apply-desk-variant --desk-variant-plan \"$DESK_VARIANT_PLAN\" --dist /tmp/pages-dist",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "The workflow currently has no retained-content replay field",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".github/workflows/pages-deploy.yml",
+              "pattern": "retainedContent",
+              "operator": "eq",
+              "expected": false
+            },
+            {
+              "claim": "The actual served project catalog differs from the executable baseline",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/prior-overlay-evidence.json",
+              "pattern": "\"different\": true",
+              "operator": "eq",
+              "expected": true
+            }
+          ]
         }
       ]
     },
@@ -318,60 +359,51 @@
       "effortHours": 4,
       "title": "Restore hosted zero-spend authoring with source and history eligibility",
       "why": "The owner confirmed Workers Free and a native bounded completion succeeded. Actual GitHub probe47795958533 proved existing repository tokens lack AI permission (403, no completions). Read-only administration discovery exposed an agent-side path for a narrowly scoped token; its creation requires the pending Founder-Twin approval.",
-      "recipe": "Reuse the existing four-times-daily GitHub publisher with an explicit Cloudflare Workers AI Free advisory author route. Pin the confirmed account by fingerprint and the currently catalog/schema-verified @cf/meta/llama-3.3-70b-instruct-fp8-fast model. The manual existing-credential probe has now refused both distinct existing tokens with403 before any completion. After explicit bounded approval, create only one user-owned Workers AI Read token scoped to the confirmed account, with365-day expiration, and encrypt it into this repository as DESK_WORKERS_AI_TOKEN. Never export the broad Studio token, alter existing deployment tokens, change billing or use a paid fallback. Revoke the new token if validation/installation fails; preserve only sanitized identifier/scope/expiry/usage receipts. Qualify this new narrow secret in a manual contents-read-only hosted probe before publisher activation. Each eligible existing alias gets at most one bounded64-token JSON probe on the matching account, with sanitized status/schema/usage receipts only. After an alias passes, wire only that qualified narrow secret into the hosted author. Serialize native object responses into the existing proposal parser; retain bounded requests/tokens/timeouts and unavailable states, no model/provider fallback on quota/auth/transport failure. Keep the existing schedule, source sufficiency, attributed fact immutability, all-time headline alias eligibility, original editorial/novelty standards, immutable artifact publication and staging-first release. Optional included-subscription authoring remains explicit and mutually exclusive; a missing cloud credential must not invoke it or a paid API. Preserve honest procedural-art disclosure through the existing scheduled publication contract; the separate local illustration worker is not required for cloud story generation. Make provider-specific availability/provenance clear, preserving the unavailable legacy provider diagnosis and bounded private failure logging. No auth, pricing, rights, membership or lifecycle change is selected.",
-      "acceptance": "Offline tests verify fixed endpoint/account fingerprint, explicit provider selection and CLI exclusivity, native object/string JSON serialization, model/route provenance, prompt sanitization and response/token/time bounds. Missing/wrong-account credentials, malformed JSON, quota/auth/out-of-capacity and transport failures refuse without paid/model/subscription fallback. The manual hosted probe proves the explicitly approved narrow GitHub secret on the confirmed account; the prior local tiny probe alone is not GitHub or newsroom acceptance. An actual hosted story must pass the unchanged fact/source/editor/novelty gates and trusted publication funnel, followed by staging and production content readback with preserved prior content. Retain earlier source140-case/log71-case/diagnostic coverage and their original receipts. A quality-only draft, skipped existing edition, planned release or tiny JSON probe is not a newly published hosted edition. Usage remains within the provider-enforced Free hard stop; this route requires the account to remain Free.",
+      "recipe": "Reuse the existing four-times-daily GitHub publisher with an explicit Cloudflare Workers AI Free advisory author route. Pin the confirmed account by fingerprint and the currently catalog/schema-verified @cf/meta/llama-3.3-70b-instruct-fp8-fast model. The manual existing-credential probe has now refused both distinct existing tokens with403 before any completion. After explicit bounded approval, create only one user-owned Workers AI Read token scoped to the confirmed account, with365-day expiration, and encrypt it into this repository as DESK_WORKERS_AI_TOKEN. Never export the broad Studio token, alter existing deployment tokens, change billing or use a paid fallback. Revoke the new token if validation/installation fails; preserve only sanitized identifier/scope/expiry/usage receipts. Qualify this new narrow secret in a manual contents-read-only hosted probe before publisher activation. Each eligible existing alias gets at most one bounded64-token JSON probe on the matching account, with sanitized status/schema/usage receipts only. After an alias passes, wire only that qualified narrow secret into the hosted author. Serialize native object responses into the existing proposal parser; retain bounded requests/tokens/timeouts and unavailable states, no model/provider fallback on quota/auth/transport failure. Keep the existing schedule, source sufficiency, attributed fact immutability, all-time headline alias eligibility, original editorial/novelty standards, immutable artifact publication and staging-first release. Optional included-subscription authoring remains explicit and mutually exclusive; a missing cloud credential must not invoke it or a paid API. Preserve honest procedural-art disclosure through the existing scheduled publication contract; the separate local illustration worker is not required for cloud story generation. Make provider-specific availability/provenance clear, preserving the unavailable legacy provider diagnosis and bounded private failure logging. No auth, pricing, rights, membership or lifecycle change is selected. Actual hosted preparation exhausted four topics before a viable fifth CNBC topic with five attributable article facts. Replace the topic-only cutoff with a16-source-call budget, four sources per topic,24-topic lookahead and60-second sourcing deadline including cancellation. Count actual fetch invocations, keep novelty/dead-host skips free of source calls, reject late results and report the exhausted resource. Preserve all source scoring, two-distinct-fact minimum, per-source three-fact copy cap, attribution, ranking, cast, novelty and follow-up rules. This preserves the former maximum16-call/60-second request envelope; do not weaken standards or change OpenAI extraction to force a result.",
+      "acceptance": "Offline tests verify fixed endpoint/account fingerprint, explicit provider selection and CLI exclusivity, native object/string JSON serialization, model/route provenance, prompt sanitization and response/token/time bounds. Missing/wrong-account credentials, malformed JSON, quota/auth/out-of-capacity and transport failures refuse without paid/model/subscription fallback. The manual hosted probe proves the explicitly approved narrow GitHub secret on the confirmed account; the prior local tiny probe alone is not GitHub or newsroom acceptance. An actual hosted story must pass the unchanged fact/source/editor/novelty gates and trusted publication funnel, followed by staging and production content readback with preserved prior content. Retain earlier source140-case/log71-case/diagnostic coverage and their original receipts. A quality-only draft, skipped existing edition, planned release or tiny JSON probe is not a newly published hosted edition. Usage remains within the provider-enforced Free hard stop; this route requires the account to remain Free. Hermetic tests prove four thin topics cannot starve a viable fifth, actual16-call and per-topic4 limits hold, lookahead is bounded, global deadline cancels in-flight work and late results are not selected. The live CNBC evidence remains source-selection proof only; require a real hosted author/editor/artifact/publish outcome and production story with Workers AI provenance.",
       "premises": [
         {
-          "claim": "Founder confirmed Workers Free without new spending",
+          "claim": "Hosted preparation refused insufficient facts without authoring",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".cache/S419/steering-v7/free-plan-authorization.json",
-          "pattern": "\"workersPlan\": \"free\"",
+          "target": ".cache/S419/publisher-47816911292-author.log",
+          "pattern": "no draftable topic yielded 2 distinct sourced facts",
           "operator": "eq",
           "expected": true
         },
         {
-          "claim": "The native bounded completion succeeded",
+          "claim": "Executed source stops after four topics",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".cache/S419/workers-ai-probe/bounded-json-completion.json",
-          "pattern": "\"jsonSchemaMatched\": true",
+          "target": ".cache/S419/steering-v9/executed-source/scripts/news-draft-edition.mjs",
+          "pattern": "MAX_TOPIC_ATTEMPTS = 4",
           "operator": "eq",
           "expected": true
         },
         {
-          "claim": "Actual hosted existing-token probe refused the catalog",
+          "claim": "A live fifth topic has five article facts",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".cache/S419/workers-ai-probe/hosted-existing-credentials.log",
-          "pattern": "\"state\": \"catalog-refused\"",
+          "target": ".cache/S419/cnbc-source-budget-proof.json",
+          "pattern": "\"factCandidates\": 5",
           "operator": "eq",
           "expected": true
         },
         {
-          "claim": "Read-only admin discovery succeeded",
+          "claim": "The fifth topic passes current publication history",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".cache/S419/token-administration.json",
-          "pattern": "\"http\": 200",
+          "target": ".cache/S419/cnbc-source-budget-proof.json",
+          "pattern": "\"historyEligible\": true",
           "operator": "eq",
           "expected": true
         },
         {
-          "claim": "The narrow Workers AI Read group exists",
+          "claim": "The selection proof made no model call",
           "claims": "content",
           "adapter": "file-content",
-          "target": ".cache/S419/token-administration.json",
-          "pattern": "\"name\": \"Workers AI Read\"",
-          "operator": "eq",
-          "expected": true
-        },
-        {
-          "claim": "New credential still requires approval",
-          "claims": "content",
-          "adapter": "file-content",
-          "target": ".cache/S419/desk-ai-credential-plan.json",
-          "pattern": "\"approvalState\": \"pending; Founder-Twin ask/no signal prevents creation\"",
+          "target": ".cache/S419/cnbc-source-budget-proof.json",
+          "pattern": "\"modelCalls\": 0",
           "operator": "eq",
           "expected": true
         }
@@ -391,7 +423,7 @@
         },
         "L2": {
           "effortHours": 4,
-          "recipe": "Reuse the existing four-times-daily GitHub publisher with an explicit Cloudflare Workers AI Free advisory author route. Pin the confirmed account by fingerprint and the currently catalog/schema-verified @cf/meta/llama-3.3-70b-instruct-fp8-fast model. The manual existing-credential probe has now refused both distinct existing tokens with403 before any completion. After explicit bounded approval, create only one user-owned Workers AI Read token scoped to the confirmed account, with365-day expiration, and encrypt it into this repository as DESK_WORKERS_AI_TOKEN. Never export the broad Studio token, alter existing deployment tokens, change billing or use a paid fallback. Revoke the new token if validation/installation fails; preserve only sanitized identifier/scope/expiry/usage receipts. Qualify this new narrow secret in a manual contents-read-only hosted probe before publisher activation. Each eligible existing alias gets at most one bounded64-token JSON probe on the matching account, with sanitized status/schema/usage receipts only. After an alias passes, wire only that qualified narrow secret into the hosted author. Serialize native object responses into the existing proposal parser; retain bounded requests/tokens/timeouts and unavailable states, no model/provider fallback on quota/auth/transport failure. Keep the existing schedule, source sufficiency, attributed fact immutability, all-time headline alias eligibility, original editorial/novelty standards, immutable artifact publication and staging-first release. Optional included-subscription authoring remains explicit and mutually exclusive; a missing cloud credential must not invoke it or a paid API. Preserve honest procedural-art disclosure through the existing scheduled publication contract; the separate local illustration worker is not required for cloud story generation. Make provider-specific availability/provenance clear, preserving the unavailable legacy provider diagnosis and bounded private failure logging. No auth, pricing, rights, membership or lifecycle change is selected. Acceptance: Offline tests verify fixed endpoint/account fingerprint, explicit provider selection and CLI exclusivity, native object/string JSON serialization, model/route provenance, prompt sanitization and response/token/time bounds. Missing/wrong-account credentials, malformed JSON, quota/auth/out-of-capacity and transport failures refuse without paid/model/subscription fallback. The manual hosted probe proves the explicitly approved narrow GitHub secret on the confirmed account; the prior local tiny probe alone is not GitHub or newsroom acceptance. An actual hosted story must pass the unchanged fact/source/editor/novelty gates and trusted publication funnel, followed by staging and production content readback with preserved prior content. Retain earlier source140-case/log71-case/diagnostic coverage and their original receipts. A quality-only draft, skipped existing edition, planned release or tiny JSON probe is not a newly published hosted edition. Usage remains within the provider-enforced Free hard stop; this route requires the account to remain Free."
+          "recipe": "Reuse the existing four-times-daily GitHub publisher with an explicit Cloudflare Workers AI Free advisory author route. Pin the confirmed account by fingerprint and the currently catalog/schema-verified @cf/meta/llama-3.3-70b-instruct-fp8-fast model. The manual existing-credential probe has now refused both distinct existing tokens with403 before any completion. After explicit bounded approval, create only one user-owned Workers AI Read token scoped to the confirmed account, with365-day expiration, and encrypt it into this repository as DESK_WORKERS_AI_TOKEN. Never export the broad Studio token, alter existing deployment tokens, change billing or use a paid fallback. Revoke the new token if validation/installation fails; preserve only sanitized identifier/scope/expiry/usage receipts. Qualify this new narrow secret in a manual contents-read-only hosted probe before publisher activation. Each eligible existing alias gets at most one bounded64-token JSON probe on the matching account, with sanitized status/schema/usage receipts only. After an alias passes, wire only that qualified narrow secret into the hosted author. Serialize native object responses into the existing proposal parser; retain bounded requests/tokens/timeouts and unavailable states, no model/provider fallback on quota/auth/transport failure. Keep the existing schedule, source sufficiency, attributed fact immutability, all-time headline alias eligibility, original editorial/novelty standards, immutable artifact publication and staging-first release. Optional included-subscription authoring remains explicit and mutually exclusive; a missing cloud credential must not invoke it or a paid API. Preserve honest procedural-art disclosure through the existing scheduled publication contract; the separate local illustration worker is not required for cloud story generation. Make provider-specific availability/provenance clear, preserving the unavailable legacy provider diagnosis and bounded private failure logging. No auth, pricing, rights, membership or lifecycle change is selected. Actual hosted preparation exhausted four topics before a viable fifth CNBC topic with five attributable article facts. Replace the topic-only cutoff with a16-source-call budget, four sources per topic,24-topic lookahead and60-second sourcing deadline including cancellation. Count actual fetch invocations, keep novelty/dead-host skips free of source calls, reject late results and report the exhausted resource. Preserve all source scoring, two-distinct-fact minimum, per-source three-fact copy cap, attribution, ranking, cast, novelty and follow-up rules. This preserves the former maximum16-call/60-second request envelope; do not weaken standards or change OpenAI extraction to force a result. Acceptance: Offline tests verify fixed endpoint/account fingerprint, explicit provider selection and CLI exclusivity, native object/string JSON serialization, model/route provenance, prompt sanitization and response/token/time bounds. Missing/wrong-account credentials, malformed JSON, quota/auth/out-of-capacity and transport failures refuse without paid/model/subscription fallback. The manual hosted probe proves the explicitly approved narrow GitHub secret on the confirmed account; the prior local tiny probe alone is not GitHub or newsroom acceptance. An actual hosted story must pass the unchanged fact/source/editor/novelty gates and trusted publication funnel, followed by staging and production content readback with preserved prior content. Retain earlier source140-case/log71-case/diagnostic coverage and their original receipts. A quality-only draft, skipped existing edition, planned release or tiny JSON probe is not a newly published hosted edition. Usage remains within the provider-enforced Free hard stop; this route requires the account to remain Free. Hermetic tests prove four thin topics cannot starve a viable fifth, actual16-call and per-topic4 limits hold, lookahead is bounded, global deadline cancels in-flight work and late results are not selected. The live CNBC evidence remains source-selection proof only; require a real hosted author/editor/artifact/publish outcome and production story with Workers AI provenance."
         },
         "L3": {
           "effortHours": 6,
@@ -596,6 +628,65 @@
               "pattern": "--workers-ai",
               "operator": "eq",
               "expected": false
+            }
+          ]
+        },
+        {
+          "steering": "S419-actual-pipeline-steering-v9",
+          "premises": [
+            {
+              "claim": "Founder confirmed Workers Free without new spending",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/steering-v7/free-plan-authorization.json",
+              "pattern": "\"workersPlan\": \"free\"",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "The native bounded completion succeeded",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/workers-ai-probe/bounded-json-completion.json",
+              "pattern": "\"jsonSchemaMatched\": true",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Actual hosted existing-token probe refused the catalog",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/workers-ai-probe/hosted-existing-credentials.log",
+              "pattern": "\"state\": \"catalog-refused\"",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Read-only admin discovery succeeded",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/token-administration.json",
+              "pattern": "\"http\": 200",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "The narrow Workers AI Read group exists",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/token-administration.json",
+              "pattern": "\"name\": \"Workers AI Read\"",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "New credential still requires approval",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/desk-ai-credential-plan.json",
+              "pattern": "\"approvalState\": \"pending; Founder-Twin ask/no signal prevents creation\"",
+              "operator": "eq",
+              "expected": true
             }
           ]
         }
@@ -2525,6 +2616,551 @@
         "ok": true,
         "receipt": ".cache/S419/steering-v8/admission-check.json",
         "selectedCandidate": ".cache/S419/steering-v8/candidate"
+      }
+    },
+    {
+      "id": "S419-actual-pipeline-steering-v9",
+      "at": "2026-12-07T12:31:45.507Z",
+      "requestedOutcome": "Complete the already-selected delivery and hosted authoring outcomes after actual pipeline refusals",
+      "selectedSlugs": [
+        "desk-staging-publication-recovery",
+        "desk-authoring-route-recovery"
+      ],
+      "beforeSnapshot": ".cache/S419/steering-v9/before",
+      "originalArtifactHashes": [
+        {
+          "path": "docs/AUDIT_2026-12-07.json",
+          "sha256": "382cce4b0f68dd02cd8b6dc8f4c0d7d33f299dbb5838814280f386292f8dbee8"
+        },
+        {
+          "path": "docs/IMPLEMENT_PLAN.md",
+          "sha256": "588fefdda8c94317247d159e2fd075c15dad6f3e4d83a4821eac42371aaa30fd"
+        },
+        {
+          "path": "docs/DESK_INCIDENT_2026-12-07.md",
+          "sha256": "5ca597c266a6dac8e3ec8d64ffd960ebe139396f45184e6981554db626056685"
+        },
+        {
+          "path": ".cache/S419/audit-brief.json",
+          "sha256": "f8963611592a2a6f7ccd489d486037e53a1fe730dfaae49603ebc91e6a1494d0"
+        },
+        {
+          "path": ".cache/S419/plan-brief.json",
+          "sha256": "77c7fece8e6b3bd05c03c53bcb26477182fb4f5936b00d5c54468003e6aa3700"
+        }
+      ],
+      "priorItems": [
+        {
+          "id": 1,
+          "slug": "desk-staging-publication-recovery",
+          "axis": "speed-organization-efficiency",
+          "impact": 10,
+          "innovation": 5,
+          "effortHours": 3,
+          "title": "Restore staging-first delivery of generated Desk stories",
+          "why": "Readers cannot find recently generated stories while release planning refuses a missing baseline asset.",
+          "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction.",
+          "acceptance": "Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance.",
+          "premises": [
+            {
+              "claim": "Desk archive composition begins with the executable baseline Git tree",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".github/workflows/pages-deploy.yml",
+              "pattern": "git archive \"$BASELINE\" | tar -x -C /tmp/pages-dist",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Desk composition applies only its prepared Desk variant",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".github/workflows/pages-deploy.yml",
+              "pattern": "--apply-desk-variant --desk-variant-plan \"$DESK_VARIANT_PLAN\" --dist /tmp/pages-dist",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "The workflow currently has no retained-content replay field",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".github/workflows/pages-deploy.yml",
+              "pattern": "retainedContent",
+              "operator": "eq",
+              "expected": false
+            },
+            {
+              "claim": "The actual served project catalog differs from the executable baseline",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/prior-overlay-evidence.json",
+              "pattern": "\"different\": true",
+              "operator": "eq",
+              "expected": true
+            }
+          ],
+          "tier": "🔥",
+          "priority": 21.53,
+          "status": "pending",
+          "selectedRung": "L2",
+          "readinessArea": "supported-release-reliability",
+          "stageRationale": "SPARKED RELEASED with a demonstrated current delivery failure; restore the existing reader journey before adding breadth.",
+          "infoFindingOutcome": "Readers find and open the latest released Desk stories.",
+          "executionLog": [],
+          "ladder": {
+            "L1": {
+              "effortHours": 0.5,
+              "recipe": "Record the exact failure and reproduce it with the existing diagnostic."
+            },
+            "L2": {
+              "effortHours": 3,
+              "recipe": "Trace shared staging cleanup against the retained executable baseline; preserve every shell asset referenced by the retained baseline manifest before deleting obsolete shell assets. Add focused regressions proving referenced baseline assets survive while unrelated obsolete assets are removed. Restore the actual staging baseline coherently with existing bounded tools, publish the validated Desk partition through staging, and verify production content and asset bytes. Correct the fallback story metric caption through the existing isFallbackArt predicate: a pending illustration may count its editorial panel caption but must not claim a drawn illustration. Preserve numeric counts, schema, actual-art captions, aggregate/profile semantics and layout. Preserve already-deployed non-Desk content paths when composing a Desk-only archive. Keep the executable Git baseline unchanged, restore only receipt-authorized content-pure prior non-Desk paths using their original source and exact byte/hash evidence, then overlay the new Desk artifact. Carry a cumulative retained-content ledger so a subsequent Desk release preserves the same prior paths. Never substitute current HEAD for inherited bytes or use the prior content head as the executable archive baseline. The current homepage outside the Desk block was checked against the served prior source and only its expected launch-age counter differs; a future root-block guard is outside this bounded correction. Acceptance: Existing byte/hash refusal remains active. Cleanup regression proves all retained-manifest shell assets are preserved and unrelated obsolete assets are removed. Staging marker, manifest and every referenced shell asset agree with the declared committed baseline; staging-first Desk release passes, new December stories are discoverable publicly, and served article/image bytes match the released artifact. A focused actual-generator rendering regression proves procedural and legacy fallback captions say illustration pending without panel drawn; actual-art rendering remains unchanged. Inspect the changed pending metric at desktop/mobile widths in all seven themes. Regression coverage constructs two successive Desk-only archives and proves the existing project catalog and other retained non-Desk paths keep their exact bytes, new Desk paths advance, and executable/auth/header/shell-manifest bytes stay at the declared baseline. Missing or inconsistent prior receipt/source/hash/path evidence must refuse before publication; sensitive paths, traversal, symlinks and unbounded inputs cannot become retained overlays. The actual prior receipt has793 verified leaves, including213 non-Desk paths; the current projects page hash05291d8f990069768cf68c3f595fc9c0251b030a30cb42e806b1cd0e7c7250ee must survive composition. Recheck original newsroom/staging/production gates; delivery/plan receipts alone are not deployment acceptance."
+            },
+            "L3": {
+              "effortHours": 5,
+              "recipe": "Read the actual staging marker and shell manifest; establish the missing asset cause, restore a coherent committed baseline using the existing bounded deployment tools, then publish the validated Desk partition through staging and verify production content and asset bytes. Add wider cross-origin recovery drills only if a concrete defect is demonstrated; preserve existing trust, byte-parity and release boundaries."
+            }
+          },
+          "premiseHistory": [
+            {
+              "steering": "S419-caption-steering-v5",
+              "premises": [
+                {
+                  "claim": "The incident record contains the refused baseline asset path",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "docs/DESK_INCIDENT_2026-12-07.md",
+                  "pattern": "Desk baseline HTTP 404: assets/ambient-core.shell-bc969274be.js",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The staging planner checks observed asset bytes against committed baseline bytes",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/check-content-hotfix-gate.mjs",
+                  "pattern": "Desk observed asset/Git mismatch: ",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The shared staging deployer applies removals to the remote content root",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/deploy-staging-content.mjs",
+                  "pattern": "DELETE_PATHS",
+                  "operator": "eq",
+                  "expected": true
+                }
+              ]
+            },
+            {
+              "steering": "S419-retention-steering-v6",
+              "premises": [
+                {
+                  "claim": "The new story records procedural fallback art",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "data/news-desk/days/2026-12-07.json",
+                  "pattern": "procedural-fallback",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The rendered story discloses pending art",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/index.html",
+                  "pattern": "Illustration pending.",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The same rendered story still calls its panel drawn",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "news/2026-12-07/meta-long-memory-search-modeling-how-meta-is-scaling/index.html",
+                  "pattern": "panel drawn",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The generator has the existing fallback predicate",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/generate-news-pages.mjs",
+                  "pattern": "function isFallbackArt(story) {",
+                  "operator": "eq",
+                  "expected": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "slug": "desk-authoring-route-recovery",
+          "axis": "ai-intelligence",
+          "impact": 9,
+          "innovation": 4,
+          "effortHours": 4,
+          "title": "Restore hosted zero-spend authoring with source and history eligibility",
+          "why": "The owner confirmed Workers Free and a native bounded completion succeeded. Actual GitHub probe47795958533 proved existing repository tokens lack AI permission (403, no completions). Read-only administration discovery exposed an agent-side path for a narrowly scoped token; its creation requires the pending Founder-Twin approval.",
+          "recipe": "Reuse the existing four-times-daily GitHub publisher with an explicit Cloudflare Workers AI Free advisory author route. Pin the confirmed account by fingerprint and the currently catalog/schema-verified @cf/meta/llama-3.3-70b-instruct-fp8-fast model. The manual existing-credential probe has now refused both distinct existing tokens with403 before any completion. After explicit bounded approval, create only one user-owned Workers AI Read token scoped to the confirmed account, with365-day expiration, and encrypt it into this repository as DESK_WORKERS_AI_TOKEN. Never export the broad Studio token, alter existing deployment tokens, change billing or use a paid fallback. Revoke the new token if validation/installation fails; preserve only sanitized identifier/scope/expiry/usage receipts. Qualify this new narrow secret in a manual contents-read-only hosted probe before publisher activation. Each eligible existing alias gets at most one bounded64-token JSON probe on the matching account, with sanitized status/schema/usage receipts only. After an alias passes, wire only that qualified narrow secret into the hosted author. Serialize native object responses into the existing proposal parser; retain bounded requests/tokens/timeouts and unavailable states, no model/provider fallback on quota/auth/transport failure. Keep the existing schedule, source sufficiency, attributed fact immutability, all-time headline alias eligibility, original editorial/novelty standards, immutable artifact publication and staging-first release. Optional included-subscription authoring remains explicit and mutually exclusive; a missing cloud credential must not invoke it or a paid API. Preserve honest procedural-art disclosure through the existing scheduled publication contract; the separate local illustration worker is not required for cloud story generation. Make provider-specific availability/provenance clear, preserving the unavailable legacy provider diagnosis and bounded private failure logging. No auth, pricing, rights, membership or lifecycle change is selected.",
+          "acceptance": "Offline tests verify fixed endpoint/account fingerprint, explicit provider selection and CLI exclusivity, native object/string JSON serialization, model/route provenance, prompt sanitization and response/token/time bounds. Missing/wrong-account credentials, malformed JSON, quota/auth/out-of-capacity and transport failures refuse without paid/model/subscription fallback. The manual hosted probe proves the explicitly approved narrow GitHub secret on the confirmed account; the prior local tiny probe alone is not GitHub or newsroom acceptance. An actual hosted story must pass the unchanged fact/source/editor/novelty gates and trusted publication funnel, followed by staging and production content readback with preserved prior content. Retain earlier source140-case/log71-case/diagnostic coverage and their original receipts. A quality-only draft, skipped existing edition, planned release or tiny JSON probe is not a newly published hosted edition. Usage remains within the provider-enforced Free hard stop; this route requires the account to remain Free.",
+          "premises": [
+            {
+              "claim": "Founder confirmed Workers Free without new spending",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/steering-v7/free-plan-authorization.json",
+              "pattern": "\"workersPlan\": \"free\"",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "The native bounded completion succeeded",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/workers-ai-probe/bounded-json-completion.json",
+              "pattern": "\"jsonSchemaMatched\": true",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Actual hosted existing-token probe refused the catalog",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/workers-ai-probe/hosted-existing-credentials.log",
+              "pattern": "\"state\": \"catalog-refused\"",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "Read-only admin discovery succeeded",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/token-administration.json",
+              "pattern": "\"http\": 200",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "The narrow Workers AI Read group exists",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/token-administration.json",
+              "pattern": "\"name\": \"Workers AI Read\"",
+              "operator": "eq",
+              "expected": true
+            },
+            {
+              "claim": "New credential still requires approval",
+              "claims": "content",
+              "adapter": "file-content",
+              "target": ".cache/S419/desk-ai-credential-plan.json",
+              "pattern": "\"approvalState\": \"pending; Founder-Twin ask/no signal prevents creation\"",
+              "operator": "eq",
+              "expected": true
+            }
+          ],
+          "tier": "🔥",
+          "priority": 13.93,
+          "status": "pending",
+          "selectedRung": "L2",
+          "readinessArea": "supported-release-reliability",
+          "stageRationale": "SPARKED RELEASED with a demonstrated current delivery failure; restore the existing reader journey before adding breadth.",
+          "infoFindingOutcome": "Readers receive source-sufficient newly authored editions through the existing local scheduled worker when the computer is awake and online.",
+          "executionLog": [],
+          "ladder": {
+            "L1": {
+              "effortHours": 1,
+              "recipe": "Verify the existing Max-only adapter and produce a scoped orchestration plan with explicit awake/online limits; this diagnostic rung does not complete automation."
+            },
+            "L2": {
+              "effortHours": 4,
+              "recipe": "Reuse the existing four-times-daily GitHub publisher with an explicit Cloudflare Workers AI Free advisory author route. Pin the confirmed account by fingerprint and the currently catalog/schema-verified @cf/meta/llama-3.3-70b-instruct-fp8-fast model. The manual existing-credential probe has now refused both distinct existing tokens with403 before any completion. After explicit bounded approval, create only one user-owned Workers AI Read token scoped to the confirmed account, with365-day expiration, and encrypt it into this repository as DESK_WORKERS_AI_TOKEN. Never export the broad Studio token, alter existing deployment tokens, change billing or use a paid fallback. Revoke the new token if validation/installation fails; preserve only sanitized identifier/scope/expiry/usage receipts. Qualify this new narrow secret in a manual contents-read-only hosted probe before publisher activation. Each eligible existing alias gets at most one bounded64-token JSON probe on the matching account, with sanitized status/schema/usage receipts only. After an alias passes, wire only that qualified narrow secret into the hosted author. Serialize native object responses into the existing proposal parser; retain bounded requests/tokens/timeouts and unavailable states, no model/provider fallback on quota/auth/transport failure. Keep the existing schedule, source sufficiency, attributed fact immutability, all-time headline alias eligibility, original editorial/novelty standards, immutable artifact publication and staging-first release. Optional included-subscription authoring remains explicit and mutually exclusive; a missing cloud credential must not invoke it or a paid API. Preserve honest procedural-art disclosure through the existing scheduled publication contract; the separate local illustration worker is not required for cloud story generation. Make provider-specific availability/provenance clear, preserving the unavailable legacy provider diagnosis and bounded private failure logging. No auth, pricing, rights, membership or lifecycle change is selected. Acceptance: Offline tests verify fixed endpoint/account fingerprint, explicit provider selection and CLI exclusivity, native object/string JSON serialization, model/route provenance, prompt sanitization and response/token/time bounds. Missing/wrong-account credentials, malformed JSON, quota/auth/out-of-capacity and transport failures refuse without paid/model/subscription fallback. The manual hosted probe proves the explicitly approved narrow GitHub secret on the confirmed account; the prior local tiny probe alone is not GitHub or newsroom acceptance. An actual hosted story must pass the unchanged fact/source/editor/novelty gates and trusted publication funnel, followed by staging and production content readback with preserved prior content. Retain earlier source140-case/log71-case/diagnostic coverage and their original receipts. A quality-only draft, skipped existing edition, planned release or tiny JSON probe is not a newly published hosted edition. Usage remains within the provider-enforced Free hard stop; this route requires the account to remain Free."
+            },
+            "L3": {
+              "effortHours": 6,
+              "recipe": "Reuse the existing --subscription-cli Max adapter from a hidden, bounded Windows scheduled pipeline over an isolated fresh public checkout. Keep the model tools empty, hooks and MCP disabled, no persisted Claude session, and no API credentials or publication token in the author child environment. Run the four existing UTC edition slots without opening OS windows; enforce a single run, current slot identity, bounded retries and timeout, retained per-run receipts and safe cleanup. Transfer the immutable gated artifact into the trusted GitHub publication funnel, then retain original staging-first release and public readback. Use existing local subscription authentication only; no OAuth export to cloud, paid API, new billing, desktop control or sibling-tree writes. Add wider failure-recovery drills only for demonstrated slot or transfer defects; do not replace the zero-spending and no-credential-export boundary with paid or cloud execution."
+            }
+          },
+          "premiseHistory": [
+            {
+              "steering": "S419-authoring-steering-v2",
+              "premises": [
+                {
+                  "claim": "The edition author CLI includes the subscription-cli route selector",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/author-news-edition.mjs",
+                  "pattern": "process.argv.includes('--subscription-cli') ? subscriptionChat : chat",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The subscription adapter requests a nonpersistent process",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/lib/desk-subscription-author.mjs",
+                  "pattern": "'--no-session-persistence'",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The subscription adapter limits authentication to Max",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/lib/desk-subscription-author.mjs",
+                  "pattern": "state.subscriptionType !== 'max'",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The subscription adapter runs with hidden windows and no shell",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/lib/desk-subscription-author.mjs",
+                  "pattern": "windowsHide: true, shell: false",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The existing publisher has a separate immutable artifact capture step",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": ".github/workflows/news-publish.yml",
+                  "pattern": "Capture the exact gated publication artifact",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The automatic topic selector currently returns on reachable source count",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/news-draft-edition.mjs",
+                  "pattern": "if (reachable.length) return { topic, sources, attempts, skipped, followUps, followUp: null, exhausted: false };",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The draft builder copies at most three fact candidates per source",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/news-draft-edition.mjs",
+                  "pattern": "sources.flatMap((s) => s.facts.slice(0, 3).map((f) => ({",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The draft completeness checker enforces a minimum of two sourced facts",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/news-draft-edition.mjs",
+                  "pattern": "if ((s.facts || []).length < 2) missing.push('story.facts (need ≥2 sourced facts)');",
+                  "operator": "eq",
+                  "expected": true
+                }
+              ]
+            },
+            {
+              "steering": "S419-authoring-steering-v3",
+              "premises": [
+                {
+                  "claim": "The local Max adapter retains nonpersistent author operation",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/lib/desk-subscription-author.mjs",
+                  "pattern": "'--no-session-persistence'",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The required-edition loop currently refuses a failed step with only its script label",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/desk-art-autopilot.mjs",
+                  "pattern": "throw Error('Desk edition step refused: ' + command[0]);",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The required-edition loop currently hashes successful result output",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/desk-art-autopilot.mjs",
+                  "pattern": "outputSha256:crypto.createHash('sha256').update(result.out||'').digest('hex')",
+                  "operator": "eq",
+                  "expected": true
+                }
+              ]
+            },
+            {
+              "steering": "S419-cloud-author-steering-v7",
+              "premises": [
+                {
+                  "claim": "The selector currently checks all-time history through the exact topic slug",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/news-draft-edition.mjs",
+                  "pattern": "if (!prior && slugHistory?.has?.(topic.slug)) {",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The selector currently compares recent published history before all-time exact slug",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/news-draft-edition.mjs",
+                  "pattern": "const novelty = noveltyVerdict(topic, published);",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The editor exports a shared headline similarity comparator",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/lib/news-desk.mjs",
+                  "pattern": "export function similarHeadline(a, b) {",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The editor uses that shared comparator for published-headline comparison",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/lib/news-desk.mjs",
+                  "pattern": "return similarHeadline(h, story?.headline || '');",
+                  "operator": "eq",
+                  "expected": true
+                }
+              ]
+            },
+            {
+              "steering": "S419-cloud-author-steering-v7",
+              "premises": [
+                {
+                  "claim": "Founder confirmed Workers Free without authorizing new spending",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": ".cache/S419/steering-v7/free-plan-authorization.json",
+                  "pattern": "\"workersPlan\": \"free\"",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The bounded current-model native completion returned200",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": ".cache/S419/workers-ai-probe/bounded-json-completion.json",
+                  "pattern": "\"http\": 200",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The current native completion matched its JSON schema",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": ".cache/S419/workers-ai-probe/bounded-json-completion.json",
+                  "pattern": "\"jsonSchemaMatched\": true",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The existing hosted workflow still supplies legacy inference credentials",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": ".github/workflows/news-publish.yml",
+                  "pattern": "HETZNER_INFERENCE_API_KEY:",
+                  "operator": "eq",
+                  "expected": true
+                },
+                {
+                  "claim": "The author does not yet expose the explicit Workers AI route",
+                  "claims": "content",
+                  "adapter": "file-content",
+                  "target": "scripts/author-news-edition.mjs",
+                  "pattern": "--workers-ai",
+                  "operator": "eq",
+                  "expected": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Existing item1/item2 prerequisites only: bounded source accounting and typed staging file capacity. No new model, scheduler, standards, auth/path policy, billing, or public promise.",
+      "chronology": "Actual hosted refusals and immutable executed-source evidence preceded the fixes. Existing admitted recovery remained active; this supplemental scoped gate is recorded before commit, installed receiver mutation and publication. No earlier gate or failure is rewritten.",
+      "acceptanceState": "pending",
+      "premiseGate": {
+        "schema": "premise-gate/v1",
+        "at": "2026-12-07T12:31:47.828Z",
+        "head": "938cc9ecf6244bdd6ae38eda9ba2d16eace36358",
+        "sidecar": ".cache/S419/steering-v9/candidate/docs/AUDIT_2026-12-07.json",
+        "selectionMode": "explicit",
+        "recordPathPolicy": "project",
+        "strict": true,
+        "exit": 0,
+        "verified": 9,
+        "contradicted": 0,
+        "unverified": 0,
+        "premiseDigest": "57636dc6351e9462395e71c3ec8f89f9d1fd54393461ead2337a652237b4f218",
+        "implementationDirty": [
+          "api/ai-discovery-health.json",
+          "api/analytics-summary.json",
+          "api/build-sha.json",
+          "api/candidate-artifact-manifest.json",
+          "api/commit-map.json",
+          "api/ecosystem-velocity.json",
+          "api/feedback-provenance.json",
+          "api/field-win.json",
+          "api/heartbeat.json",
+          "api/ignis-platform-status.json",
+          "api/ignis-roi.json",
+          "api/index.html",
+          "api/inp-soak-verdicts.json",
+          "api/intelligence-budget.json",
+          "api/intent-map.json",
+          "api/nav-sheet-stats.json",
+          "api/nervous-system.json",
+          "api/og-coverage.json",
+          "api/oracle-insights.json",
+          "api/proof-aware-projects.json",
+          "api/public-status.json",
+          "api/rank-climbers.json",
+          "api/release-dependencies.json",
+          "api/release-proof.json",
+          "api/site-health.json",
+          "api/status-proof.json",
+          "api/tt-readiness.json",
+          "api/tt-summary.json",
+          "api/ux-decision-ledger.json",
+          "api/vault-momentum.json",
+          "api/velocity-series.json",
+          "data/ignis-search-index.json",
+          "data/inp-soak-verdicts.json",
+          "data/rum-summary.json",
+          "data/stats-surface.json",
+          "docs/DESK_INCIDENT_2026-12-07.md",
+          "docs/GENIUS_LIST.md",
+          "docs/INTELLIGENCE_BUDGET_LEDGER.md",
+          "docs/performance/visual-qa-retention.json",
+          "feed/forge-ledger.json",
+          "feed/forge-ledger.xml",
+          "package.json",
+          "scripts/ci/staging-desk-receiver.py",
+          "scripts/deploy-staging-desk-content.mjs",
+          "scripts/news-draft-edition.mjs",
+          "stats.json",
+          "tests/desk-publication-boundary.unit.spec.mjs",
+          "tests/news-source-budget.unit.spec.mjs"
+        ]
+      },
+      "admission": {
+        "ok": true,
+        "receipt": ".cache/S419/steering-v9/admission-check.json",
+        "selectedCandidate": ".cache/S419/steering-v9/candidate"
       }
     }
   ]

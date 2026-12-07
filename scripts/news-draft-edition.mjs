@@ -283,16 +283,16 @@ export function feedSummarySource(url, feedSummary, { topicTokens = null, reason
   };
 }
 
-export async function fetchSource(url, { topicTokens = null, feedSummary = null, fetchImpl = fetch } = {}) {
+export async function fetchSource(url, { topicTokens = null, feedSummary = null, fetchImpl = fetch, signal = null, timeoutMs = 15_000 } = {}) {
   if (isAggregatorLink(url)) {
     return { url, ok: false, reason: 'aggregator-redirect (no article body)', facts: [] };
   }
   const refused = (reason, extra = {}) => feedSummarySource(url, feedSummary, { topicTokens, reason })
     || { url, ok: false, reason, facts: [], ...extra };
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15_000);
+  const timer = setTimeout(() => controller.abort(), Math.min(15_000, Math.max(1, timeoutMs)));
   try {
-    const res = await fetchImpl(url, { headers: { 'user-agent': UA }, signal: controller.signal });
+    const res = await fetchImpl(url, { headers: { 'user-agent': UA }, signal: signal ? AbortSignal.any([controller.signal,signal]) : controller.signal });
     if (!res.ok) return refused(`HTTP ${res.status}`);
     const text = extractArticleText(await res.text());
     const facts = factCandidates(text, { topicTokens });
@@ -322,12 +322,13 @@ export function draftableTopics(topics) {
 }
 
 /**
- * How many ranked topics a single slot may try before giving up. Bounded so a
- * broken network cannot turn one cron slot into an unbounded crawl; 4 is deep
- * enough that a normal queue (7+ draftable topics) survives several dead
- * outlets, and shallow enough to stay inside the slot's runtime.
+ * Bound actual resources, rather than starving a viable fifth single-source
+ * topic behind four thin ones. Same maximum 16 source calls and 60 seconds as
+ * the former four-topic/four-source envelope; ranked lookahead is capped at24.
  */
-export const MAX_TOPIC_ATTEMPTS = 4;
+export const MAX_TOPIC_ATTEMPTS = 24;
+export const MAX_SOURCE_CALLS = 16;
+export const MAX_SOURCING_MS = 60_000;
 const MIN_DRAFT_FACTS = 2;
 const factTextKey = text => text.trim().replace(/\s+/g, ' ').toLowerCase();
 const distinctFactCount = facts => new Set(facts.map(fact => factTextKey(fact.text))).size;
@@ -537,11 +538,17 @@ export async function selectDraftableTopic(topics, {
   fetcher = fetchSource,
   max = MAX_TOPIC_ATTEMPTS,
   maxSources = 4,
+  maxSourceCalls = MAX_SOURCE_CALLS,
+  timeoutMs = MAX_SOURCING_MS,
+  now = Date.now,
   published = [],
   slugHistory = null,
   date = null,
 } = {}) {
   const ranked = draftableTopics(topics);
+  for (const [name,value,cap] of [['max',max,MAX_TOPIC_ATTEMPTS],['maxSources',maxSources,4],['maxSourceCalls',maxSourceCalls,MAX_SOURCE_CALLS],['timeoutMs',timeoutMs,MAX_SOURCING_MS]]) {
+    if (!Number.isInteger(value) || value < 1 || value > cap) throw Error(`invalid sourcing ${name} (must be 1..${cap})`);
+  }
   const attempts = [];
   const skipped = [];
   const followUps = [];
@@ -553,10 +560,19 @@ export async function selectDraftableTopic(topics, {
   // exactly one outlet. Remember the hosts that already refused us and spend the
   // budget on genuinely different ones instead.
   const deadDomains = new Set();
-  let used = 0;
+  let used = 0, sourceCalls = 0, inspected = 0, exhaustion = null;
+  const deadline = now() + timeoutMs, controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const budget = () => ({sourceCalls,sourceCallLimit:maxSourceCalls,inspected,lookaheadLimit:MAX_TOPIC_ATTEMPTS,attemptedTopics:used,topicLimit:max,elapsedMs:Math.max(0,now()-(deadline-timeoutMs)),timeoutMs});
+  const expired = () => controller.signal.aborted || now() >= deadline;
 
+  try {
   for (const topic of ranked) {
-    if (used >= max) break;
+    if (expired()) {controller.abort();exhaustion='time';break;}
+    if (sourceCalls >= maxSourceCalls) {exhaustion='source-calls';break;}
+    if (inspected >= MAX_TOPIC_ATTEMPTS) {exhaustion='lookahead';break;}
+    if (used >= max) {exhaustion='topic-limit';break;}
+    inspected += 1;
 
     // Novelty is checked BEFORE the attempt budget is spent, and costs nothing:
     // deciding we already covered a story needs no network. A topic we have
@@ -647,7 +663,7 @@ export async function selectDraftableTopic(topics, {
       .map((s) => [s.url, { text: s.feedSummary, feedUrl: s.feedUrl }]));
     const urls = topicUrls
       .filter((u) => !isAggregatorLink(u) && !isPaywalledUrl(u))
-      .slice(0, maxSources);
+      .slice(0, Math.min(maxSources,maxSourceCalls-sourceCalls));
     const domains = [...new Set(urls.map(sourceHost).filter(Boolean))];
 
     // Every readable source sits on a host that already refused us this run:
@@ -661,7 +677,19 @@ export async function selectDraftableTopic(topics, {
     // The topic's own words are what separate a fact ABOUT this story from
     // syndicated copy that merely shares the page with it.
     const topicTokens = titleTokens(topic.title || topic.slug);
-    const sources = await Promise.all(urls.map((u) => fetcher(u, { topicTokens, feedSummary: summaries.get(u) || null })));
+    const sources = await Promise.all(urls.map(async (u) => {
+      if (expired()) {controller.abort();return {url:u,ok:false,reason:'sourcing deadline exceeded',facts:[]};}
+      let onAbort;
+      const aborted = new Promise(resolve => {onAbort=()=>resolve({url:u,ok:false,reason:'sourcing deadline exceeded',facts:[]});controller.signal.addEventListener('abort',onAbort,{once:true});});
+      try {
+        return await Promise.race([Promise.resolve().then(()=>{
+          if(expired()){controller.abort();return {url:u,ok:false,reason:'sourcing deadline exceeded',facts:[]};}
+          sourceCalls += 1;
+          return fetcher(u,{topicTokens,feedSummary:summaries.get(u)||null,signal:controller.signal,timeoutMs:Math.max(1,Math.min(15_000,deadline-now()))});
+        }).catch(error=>({url:u,ok:false,reason:String(error?.name||'fetcher error'),facts:[]})),aborted]);
+      } finally {controller.signal.removeEventListener('abort',onAbort);}
+    }));
+    if (expired()) {controller.abort();exhaustion='time';attempts.push({slug:topic.slug,title:topic.title,sources,reason:'sourcing deadline exceeded'});break;}
     const reachable = sources.filter((s) => s.ok);
     const facts = draftFactCandidates(sources);
     const distinctFacts = distinctFactCount(facts);
@@ -692,9 +720,9 @@ export async function selectDraftableTopic(topics, {
         priorHeadline: prior.headline,
         newSources: fresh.map((s) => s.url),
       };
-      return { topic, sources, attempts, skipped, followUps, followUp, exhausted: false };
+      return { topic, sources, attempts, skipped, followUps, followUp, exhausted: false, exhaustion:null, budget:budget() };
     }
-    if (reachable.length) return { topic, sources, attempts, skipped, followUps, followUp: null, exhausted: false };
+    if (reachable.length) return { topic, sources, attempts, skipped, followUps, followUp: null, exhausted: false, exhaustion:null, budget:budget() };
     for (const s of sources) {
       const host = sourceHost(s.url);
       if (host) deadDomains.add(host);
@@ -711,8 +739,11 @@ export async function selectDraftableTopic(topics, {
     skipped,
     followUps,
     followUp: null,
-    exhausted: used >= max && ranked.length > attempts.length + skipped.length,
+    exhausted: exhaustion !== null,
+    exhaustion,
+    budget:budget(),
   };
+  } finally {clearTimeout(timer);controller.abort();}
 }
 
 /**
@@ -1091,7 +1122,7 @@ async function prepare(argv) {
     for (const s of picked.skipped) console.log(`  ↷ skipped ${s.slug} — ${s.reason}`);
     if (!picked.topic) {
       console.error(`✗ no draftable topic yielded ${MIN_DRAFT_FACTS} distinct sourced facts after ${picked.attempts.length} attempt(s) — refusing an unauthorable draft`);
-      if (picked.exhausted) console.error(`  Attempt budget (${MAX_TOPIC_ATTEMPTS}) reached with ${draftable.length} draftable topic(s) queued; the next slot retries.`);
+      if (picked.exhausted) console.error(`  Sourcing ${picked.exhaustion} budget reached: ${picked.budget.sourceCalls}/${picked.budget.sourceCallLimit} source calls, ${picked.budget.inspected}/${picked.budget.lookaheadLimit} topics inspected, ${picked.budget.elapsedMs}/${picked.budget.timeoutMs}ms; the next slot retries.`);
       process.exitCode = 1;
       return;
     }
@@ -1475,13 +1506,13 @@ async function selfTest() {
   t('aggregator-only topics are never attempted by the fallback',
     (await selectDraftableTopic([{ slug: 'agg', sources: [{ url: 'https://news.google.com/rss/articles/X' }] }],
       { fetcher: fakeFetch })).attempts.length === 0);
-  t('the attempt budget is bounded', (await selectDraftableTopic(
-    Array.from({ length: 12 }, (_, i) => ({ slug: `d${i}`, sources: [{ url: `https://dead${i}.test/a` }] })),
+  t('the source-call budget is bounded', (await selectDraftableTopic(
+    Array.from({ length: 24 }, (_, i) => ({ slug: `d${i}`, sources: [{ url: `https://dead${i}.test/a` }] })),
     { fetcher: fakeFetch },
-  )).attempts.length === MAX_TOPIC_ATTEMPTS);
+  )).attempts.length === MAX_SOURCE_CALLS);
   t('exhausting the budget is distinguished from exhausting the queue',
     (await selectDraftableTopic(
-      Array.from({ length: 12 }, (_, i) => ({ slug: `d${i}`, sources: [{ url: `https://dead${i}.test/a` }] })),
+      Array.from({ length: 24 }, (_, i) => ({ slug: `d${i}`, sources: [{ url: `https://dead${i}.test/a` }] })),
       { fetcher: fakeFetch },
     )).exhausted === true
     && (await selectDraftableTopic([twoTopics[0]], { fetcher: fakeFetch })).exhausted === false);
