@@ -6,8 +6,27 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {spawnSync} from '../scripts/lib/safe-spawn.mjs';
 import {closedSessionFromSil,committedSessionFromGit} from '../scripts/lib/session-identity.mjs';
-import {resolveStartupSessions,resolveStartupBriefIdentity} from '../scripts/lib/startup-session-identity.mjs';
+import {resolveStartupSessions,resolveStartupBriefIdentity,startupUtcDay,resolveStartupActivityAges} from '../scripts/lib/startup-session-identity.mjs';
 import {buildBriefSemanticFingerprint,formatBriefSemanticFingerprint} from '../scripts/lib/brief-semantic-fingerprint.mjs';
+
+test('startup active and closeout ages compare UTC calendar days, including same-day full timestamps',()=>{
+  assert.deepEqual(resolveStartupActivityAges({today:'2026-12-07',lastSilDate:'2026-12-06T23:59:59Z',status:{lastUpdated:'2026-12-07T06:28:45.919Z'}}),{daysSinceActive:0,daysSinceClosedOut:1});
+  assert.deepEqual(resolveStartupActivityAges({today:'2026-12-07',lastSilDate:'2026-12-07T23:59:59Z'}),{daysSinceActive:0,daysSinceClosedOut:0});
+  assert.deepEqual(resolveStartupActivityAges({today:'2026-12-07',lastSilDate:'2026-12-03'}),{daysSinceActive:4,daysSinceClosedOut:4});
+});
+
+test('offset ISO timestamps select the freshest UTC day rather than their local date text',()=>{
+  assert.equal(startupUtcDay('2026-12-06T23:30:00-02:00'),'2026-12-07');
+  assert.equal(startupUtcDay('2026-12-07T00:30:00+02:00'),'2026-12-06');
+  assert.deepEqual(resolveStartupActivityAges({today:'2026-12-07',lastSilDate:'2026-12-05',status:{lastUpdated:'2026-12-07T00:30:00+02:00',lastHandoffDate:'2026-12-06T23:30:00-02:00'}}),{daysSinceActive:0,daysSinceClosedOut:2});
+});
+
+test('future-day evidence is unknown rather than clamped to zero; session numbers and invalid calendars are rejected',()=>{
+  assert.deepEqual(resolveStartupActivityAges({today:'2026-12-07',lastSilDate:'2026-12-08',status:{lastUpdated:'2026-12-07T06:28:45Z'}}),{daysSinceActive:'?',daysSinceClosedOut:'?'});
+  for(const value of [219,'219','2026-02-30','2026-12-07garbage','2026-12-07T12:00:00','2026-12-07T24:00:00Z'])assert.equal(startupUtcDay(value),null);
+  assert.deepEqual(resolveStartupActivityAges({today:'2026-12-07',status:{silLastSession:219}}),{daysSinceActive:'?',daysSinceClosedOut:'?'});
+  assert.deepEqual(resolveStartupActivityAges({today:'2026-12-07',status:{silLastSession:'219',lastUpdated:'2026-12-06'}}),{daysSinceActive:1,daysSinceClosedOut:'?'});
+});
 
 test('unfinished sessions do not turn active identity into a completed session', () => {
   assert.deepEqual(resolveStartupSessions({silSession:411,statusSession:412,lockText:'session_id: 413\n'}), {

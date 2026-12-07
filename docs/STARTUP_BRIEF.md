@@ -43,7 +43,7 @@
 ║                                                                  ║
 ║    802/1000   ███████████████████░░░░░   80%                     ║
 ║    SIL v3.0  ·  Avg3: 858.7  ·  Velocity 1→                      ║
-║    Last active: -1d  ·  Last closeout: 4d  ·  (active =…         ║
+║    Last active: 0d  ·  Last closeout: 4d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -69,7 +69,7 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no session lock — agent identity unavailable, so there is…   ║
+║     no ledger measurement yet this session — a byte estimate…    ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -80,16 +80,16 @@
 ║  ⛔  Context age   43d                                            ║
 ║  ✓  IGNIS         45695 FORGE  ·  4d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
+║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.172  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
+║  ⚠  Revenue sig.  9d old (2026-11-28)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  6/57 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   93  [PRODUCT]      Run the new native goal's full arc after r  ║
+║  100  [SECURITY]     Resolve bounded scoped-token approval and   ║
+║        Resolve bounded scoped-token approval and prove the actu  ║
+║                                                                  ║
+║   96  [VERIFY]       Post-push CI confirmation                   ║
+║        The current implementation is only complete once the rem  ║
+║                                                                  ║
+║   90  [PRODUCT]      Run the new native goal's full arc after r  ║
 ║        Run the new native goal's full arc after recovery; no pr  ║
 ║                                                                  ║
-║   86  [VERIFY]       Complete exact-source build, rendered evid  ║
-║        Complete exact-source build, rendered evidence and requi  ║
+║   83  [VERIFY]       Qualify final source, publish a fresh host  ║
+║        Qualify final source, publish a fresh hosted story, veri  ║
 ║                                                                  ║
-║   81  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
+║   78  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
 ║        Kit access, Desk cloud repair and D-S434 production scop  ║
-║                                                                  ║
-║   80  [VERIFY]       Verify fresh rendered evidence for reopene  ║
-║        Verify fresh rendered evidence for reopened outcome9, th  ║
-║                                                                  ║
-║   78  [PRODUCT]      S417 account/current staging/production ac  ║
-║        S417 account/current staging/production acceptance and e  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

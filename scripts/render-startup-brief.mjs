@@ -36,7 +36,7 @@ import { BLOCKED_STATUSES_CORE } from './lib/shared-policies.mjs';
 import { runBriefPreflight } from './lib/brief-preflight.mjs';
 import { writeProjectStatus } from './lib/write-project-status.mjs';
 import { buildBriefSemanticFingerprint, formatBriefSemanticFingerprint } from './lib/brief-semantic-fingerprint.mjs';
-import { resolveStartupSessions } from './lib/startup-session-identity.mjs';
+import { resolveStartupSessions, resolveStartupActivityAges } from './lib/startup-session-identity.mjs';
 import { run as codexTrustedProjectRun } from './check-codex-trusted-project.mjs';
 import { readableDoctorScore } from './lib/doctor-score-coherence.mjs';
 import { isMeasured as isMeasuredCompliance } from './lib/compliance-measurement.mjs';
@@ -525,20 +525,9 @@ const scopeCap       = velocity > 0 ? Math.floor(velocity * 1.5) : null;
 // running /closeout. Now takes the newest signal across all three sources.
 const lastSilDateMatch = lastSessionStr.match(/(\d{4}-\d{2}-\d{2})/);
 const lastSilDate = lastSilDateMatch?.[1] || null;
-// S220 audit #12 — strict date guard: silLastSession is a session NUMBER, not a
-// date; "219" lex-sorts after "2026-07-02" and produced "Last active: 660175d".
-// Only well-formed ISO dates may enter the max.
-const candidateDates = [
-  lastSilDate,
-  status.lastUpdated,
-  status.lastHandoffDate,
-  status.silLastSession,
-].filter(v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v));
-const freshestDate = candidateDates.length > 0
-  ? candidateDates.sort().slice(-1)[0]  // max lex-sorted date
-  : null;
-const daysSinceActive = freshestDate ? daysBetween(freshestDate, today) : '?';
-const daysSinceClosedOut = lastSilDate ? daysBetween(lastSilDate, today) : '?';
+// Normalize eligible evidence to UTC days before comparing. A status timestamp
+// later today is still age 0; future calendar days remain explicitly unknown.
+const {daysSinceActive,daysSinceClosedOut}=resolveStartupActivityAges({lastSilDate,status,today});
 // Keep daysSinceLast alias for any downstream reader, but prefer the new honest value.
 const daysSinceLast = daysSinceActive;
 

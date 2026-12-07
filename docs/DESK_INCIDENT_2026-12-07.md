@@ -54,3 +54,7 @@ Manual hosted probe47795958533 on bfb0cfd006 tested the two distinct existing Gi
 ## Approved scoped cloud credential verified
 
 The founder approved the bounded Workers AI Read credential. Exact account scope and365-day expiry were verified before encrypted GitHub installation; no billing changed or broad administrator credential was exported. Cloudflare refused fractional seconds in the initial expiry format; complete inventory reconciliation confirmed no token existed before the corrected request. Hosted probe47804553386 then passed with only the dedicated Desk credential:68tokens and3.95neurons. This proves hosted model access, not full-story editorial acceptance or publication.
+
+## Qualification date repair
+
+Candidate9c5334697e passed E2E and accessibility, but compliance stopped at82 because a generated startup age was negative for a same-day timestamp. The UTC calendar-day resolver now normalizes explicit timezone timestamps before comparing activity and closeout dates; future calendar dates remain unknown and other elapsed clocks are unchanged. Independent13-case tests and all60 startup smoke checks passed. The failed source result is preserved; fresh exact-source qualification is required.
