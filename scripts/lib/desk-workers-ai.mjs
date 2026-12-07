@@ -10,6 +10,31 @@ export function confirmedWorkersAiAccount(account, freeConfirmed) {
     && createHash('sha256').update(account).digest('hex') === WORKERS_AI_ACCOUNT_SHA256;
 }
 const unavailable = state => ({ ok: false, state, reason: `Workers AI ${state}; no fallback`, advisory: true, authoritative: false });
+
+// Metadata only: never expose completion text, reasoning, IDs or arbitrary keys/labels.
+export function protocolDiagnostic(payload) {
+  const kind=v=>v===null?'null':Array.isArray(v)?'array':typeof v;
+  const allowed=['success','result','errors','messages','id','object','model','choices','usage','output','response'];
+  const keys=v=>v&&typeof v==='object'?allowed.filter(k=>Object.hasOwn(v,k)):[];
+  const result=payload?.result, model=result?.model;
+  const known=new Map([['@cf/google/gemma-4-26b-a4b-it','fixed-model'],['google/gemma-4-26b-a4b-it','without-cf-prefix'],['gemma-4-26b-a4b-it','short-model-name']]);
+  const choices=result?.choices, choice=Array.isArray(choices)?choices[0]:null, message=choice?.message;
+  const enumValue=(v,values)=>values.includes(v)?v:'other';
+  const usage={};for(const key of ['prompt_tokens','completion_tokens','total_tokens','neurons']){const value=result?.usage?.[key];if(typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=Number.MAX_SAFE_INTEGER)usage[key]=value;}
+  return {topType:kind(payload),topKeys:keys(payload),resultType:kind(result),resultKeys:keys(result),
+    modelType:kind(model),modelSha256:typeof model==='string'?createHash('sha256').update(model).digest('hex'):null,modelLabel:known.get(model)||'unrecognized',
+    choicesType:kind(choices),choicesCount:Array.isArray(choices)?Math.min(choices.length,4):null,choicesCountOver4:Array.isArray(choices)&&choices.length>4,
+    firstChoiceType:kind(choice),index:choice?.index===0?'zero':Number.isInteger(choice?.index)?'other-integer':'absent-or-invalid',
+    role:enumValue(message?.role,['assistant','user','system','developer','tool','function']),
+    finishReason:enumValue(choice?.finish_reason,['stop','length','tool_calls','content_filter','function_call']),
+    messageType:kind(message),contentType:kind(message?.content),contentLength:typeof message?.content==='string'?Math.min(message.content.length,131072):null,
+    refusalPresent:message?.refusal!==undefined&&message.refusal!==null&&message.refusal!=='',
+    toolCallsPresent:message?.tool_calls!==undefined&&message.tool_calls!==null,
+    functionCallPresent:message?.function_call!==undefined&&message.function_call!==null,
+    responseType:kind(result?.response),outputType:kind(result?.output),
+    responsePresent:result!=null&&typeof result==='object'&&Object.hasOwn(result,'response'),outputPresent:result!=null&&typeof result==='object'&&Object.hasOwn(result,'output'),usage};
+}
+
 export async function workersAiJson({ account, token, freeConfirmed = false, messages, schema, maxTokens = 64, temperature = 0, fetchImpl = fetch } = {}) {
   if (!confirmedWorkersAiAccount(account, freeConfirmed)) return unavailable('account-or-free-plan-unconfirmed');
   if (typeof token !== 'string' || !token.trim()) return unavailable('credential-missing');
@@ -31,7 +56,7 @@ export async function workersAiJson({ account, token, freeConfirmed = false, mes
     for await (const chunk of response.body) { bytes += chunk.length; if (bytes > WORKERS_AI_RESPONSE_LIMIT) throw Error('response-bound'); chunks.push(chunk); }
     payload = JSON.parse(Buffer.concat(chunks).toString('utf8'));
   } catch { return unavailable(response ? 'invalid-or-oversize-response' : 'transport-error'); }
-  const metadata = { http: response.status, providerCodes: (Array.isArray(payload?.errors) ? payload.errors : []).map(e => e?.code).filter(Number.isInteger).slice(0, 8) };
+  const metadata = { protocolDiagnostic: protocolDiagnostic(payload), http: response.status, providerCodes: (Array.isArray(payload?.errors) ? payload.errors : []).map(e => e?.code).filter(Number.isInteger).slice(0, 8) };
   if (!response.ok || payload?.success !== true) return { ...unavailable(response.status === 429 ? 'quota-or-capacity-denied' : 'provider-refused'), ...metadata };
   // Experimental contract from current model-specific schema; hosted envelope is unproven.
   // Refuse any alternate envelope/model instead of guessing or falling back.
