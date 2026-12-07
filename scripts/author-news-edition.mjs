@@ -383,7 +383,10 @@ export function retryNote({ blanks, blocks }) {
   if (blocks.length) {
     lines.push('The standards desk BLOCKED your last draft:');
     for (const b of blocks) lines.push(`  · ${b.detail}`);
-    lines.push('Remove or rephrase every blocked assertion. Do not soften it — cut it.');
+    lines.push('Correct each reported failure according to its type.');
+    lines.push('If the body is under its stated minimum, expand relevant source-backed explanation or clearly marked analysis until it meets the range. If it is over the maximum, trim it while staying within the range. Meet every reported structure and field bound.');
+    lines.push('Remove unsupported reported assertions, or rephrase them to state clearly that the sources do not establish them. Do not soften an unsupported assertion into an apparent fact.');
+    lines.push('Never invent facts, pad the draft, or change immutable facts, sources, IDs or fixed prediction dates.');
   }
   if (blanks.length) {
     lines.push('These required fields were missing or invalid:');
@@ -622,6 +625,27 @@ function selfTest() {
   add('an invented figure is blocked by standards', !inventedVerdict.ok && inventedVerdict.blocks.length > 0);
   add('a sourced figure is not blocked', evaluate(applied).blocks.length === 0);
   add('a rejection produces corrective instructions', /BLOCKED|missing/i.test(retryNote(inventedVerdict)));
+
+  const shortQuickDraft=structuredClone(baseDraft);
+  shortQuickDraft.story.format='quick';shortQuickDraft._authoring.constraints={body:'120\u2013320 words'};
+  const shortQuickVerdict=evaluate(applyProposal(shortQuickDraft,{...goodProposal,body:[{voice:'rex',text:'source '.repeat(101).trim()}]}));
+  const shortBodyBlock=shortQuickVerdict.blocks.find(b=>/body is 101 words.*under 120/.test(b.detail));
+  const shortNote=retryNote(shortQuickVerdict);
+  add('actual101-word body remains blocked below120 and retry asks for relevant expansion',
+    !shortQuickVerdict.ok&&Boolean(shortBodyBlock)&&shortNote.includes(shortBodyBlock.detail)&&/expand relevant source-backed explanation or clearly marked analysis/.test(shortNote));
+  const longBodyDetail='body is 321 words \u2014 over 320';
+  const longNote=retryNote({blanks:[],blocks:[{detail:longBodyDetail}]});
+  add('overlength retry retains its precise refusal and trims within the existing range',
+    longNote.includes(longBodyDetail)&&/over the maximum, trim it while staying within the range/.test(longNote));
+  const structureDetail='stance rex: position must be 20\u2013220 chars';
+  add('structure retry retains every original detail and asks to meet the bound',
+    retryNote({blanks:[],blocks:[{detail:structureDetail}]}).includes(structureDetail)&&/Meet every reported structure and field bound/.test(shortNote));
+  add('unsupported assertion retry removes or identifies unsupported content without softening it into fact',
+    /Remove unsupported reported assertions/.test(retryNote(inventedVerdict))&&/sources do not establish them/.test(retryNote(inventedVerdict))&&/Do not soften an unsupported assertion/.test(retryNote(inventedVerdict)));
+  const mixedNote=retryNote({blanks:['hook is missing','prediction p-1 claim is missing'],blocks:[{detail:'body is 101 words \u2014 under 120'},...inventedVerdict.blocks,{detail:structureDetail}]});
+  add('mixed refusals retain all block details and missing fields with immutable evidence/date instructions',
+    ['body is 101 words \u2014 under 120',...inventedVerdict.blocks.map(b=>b.detail),structureDetail,'hook is missing','prediction p-1 claim is missing'].every(detail=>mixedNote.includes(detail))&&/Never invent facts, pad the draft, or change immutable facts, sources, IDs or fixed prediction dates/.test(mixedNote));
+
 
   // An incomplete proposal must fail closed, never publish partially.
   add('an incomplete proposal is not publishable', !evaluate(applyProposal(baseDraft, { headline: 'only this' })).ok);
