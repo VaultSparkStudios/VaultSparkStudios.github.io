@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-08T14:11:18.698Z",
+  "generatedAt": "2026-12-08T14:38:22.719Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
@@ -23,7 +23,6 @@
     "candidateFindings": [
       "staging-build-sha-mismatch",
       "staging-artifact-root-mismatch",
-      "staging-artifact-leaf-count-mismatch",
       "/:stagingCanonicalCsp",
       "/:localShellParity",
       "/studio/:stagingCanonicalCsp",
@@ -31,12 +30,12 @@
       "/membership/:stagingCanonicalCsp",
       "/membership/:localShellParity"
     ],
-    "candidateBuildSha": "dc2a37f835bb1b683e1fc82bd8dd1a92f819f83f",
+    "candidateBuildSha": "cc95d1753e4ba3582bdfc6aa5c127db026c1b3d1",
     "deployedBuildSha": "294104b721f66fb8e53b4bcc4c3249ce575d3d1a",
     "candidateShaBound": false,
     "artifactManifest": {
-      "candidateRoot": "843b659fa0dde8cc141908bdd3c0d50c4dd20739c5e31677c74ed93a2a35e085",
-      "candidateLeafCount": 84,
+      "candidateRoot": "c120829f19bf0f9def51188aa90cdcd9c13501cc7f42593cddc7ed8885b0e975",
+      "candidateLeafCount": 87,
       "stagingRoot": "df6f12dd547503b4628aedbadf87f93652122ff5b12e38702b87f2f89f9412b2",
       "stagingLeafCount": 87,
       "matched": false
@@ -79,21 +78,21 @@
   },
   "productionDeploy": {
     "state": "stale",
-    "commitsBehind": 1382,
-    "ageHours": 484.5,
-    "observedAt": "2026-12-08T14:11:18.698Z",
+    "commitsBehind": 1392,
+    "ageHours": 485.9,
+    "observedAt": "2026-12-08T14:38:22.719Z",
     "shellParity": {
-      "state": "superseded",
+      "state": "drift",
       "route": "/",
-      "observedAt": "2026-12-08T14:11:18.698Z",
-      "expectedFrom": "fa01cc6bd6345d1b88d00566fa8739ab361527a15d86228b50f1908c5cd2944c",
-      "supersededBy": "3c4b49d4802ad4b7b00318088db2ffc3042d49952a17dd101617aefa53e36912",
+      "observedAt": "2026-12-08T14:38:22.719Z",
+      "expectedFrom": "336ca146ec80b11ec45d9b291ee611e9f3001321db7b8d7f5cc74a95e899b0d8",
+      "supersededBy": null,
       "ageHours": 0,
       "stale": false,
       "observedOrigin": "https://vaultsparkstudios-website.pages.dev",
       "expected": [
         "assets/after-paint.shell-0392b76d45.js",
-        "assets/ambient-core.shell-f1b5c6ef6d.js",
+        "assets/ambient-core.shell-37cb232f50.js",
         "assets/ambient-feature.shell-dbfd95a4bb.js",
         "assets/hero-choice-tracking.shell-8dd57eb3a3.js",
         "assets/hero-ticker.shell-550971e267.js",
@@ -132,7 +131,7 @@
         "assets/vault-door.shell-20bb2584bc.js"
       ],
       "missing": [
-        "assets/ambient-core.shell-f1b5c6ef6d.js",
+        "assets/ambient-core.shell-37cb232f50.js",
         "assets/home-idle-loader.shell-9b7ed059c9.js",
         "assets/style.shell-aa42c09b0c.css"
       ],
