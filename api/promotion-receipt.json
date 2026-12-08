@@ -4,7 +4,7 @@
   "publicSafe": true,
   "note": "Post-promotion receipt. Observes what production actually serves and reconciles it against the promoted build. Honest-dark: any field we could not observe is null + <thing>Observed:false, never a fabricated pass.",
   "promoted": {
-    "sha": "3471fa8e990e82f0859553b24c54b875cd23c659",
+    "sha": "4503931c23146a259a7443b5d60f6c4ace5f838d",
     "source": "api/build-sha.json"
   },
   "production": {
@@ -16,7 +16,7 @@
     "shellParity": {
       "state": "drift",
       "observedAt": "2026-12-07T23:12:32.498Z",
-      "ageHours": 0.6,
+      "ageHours": 2,
       "stale": false,
       "maxAgeHours": 12,
       "source": "api/deploy-currency.json → shellParity"
@@ -91,18 +91,18 @@
   "reconciled": false,
   "receiptState": "degraded",
   "findings": [
-    "production origin serves 69b4772b — OLDER than promoted 3471fa8e — stranded/stale deploy (shell parity observed as drift)",
+    "production origin serves 69b4772b — OLDER than promoted 4503931c — stranded/stale deploy (shell parity observed as drift)",
     "7 console error(s) on the promoted artifact — 7 from Worker-only route(s) this Pages vantage cannot serve, 0 unexplained"
   ],
-  "generatedAt": "2026-12-07T23:48:09.216Z",
+  "generatedAt": "2026-12-08T01:13:03.374Z",
   "history": {
     "window": 20,
     "gradable": 20,
     "reconciled": 0,
     "reconciledPct": 0,
-    "lastStrandedAt": "2026-12-07T23:48:09.216Z",
-    "currentBehindStreak": 7,
-    "newestGradableAt": "2026-12-07T23:48:09.216Z",
+    "lastStrandedAt": "2026-12-08T01:13:03.374Z",
+    "currentBehindStreak": 9,
+    "newestGradableAt": "2026-12-08T01:13:03.374Z",
     "newestAgeHours": 0,
     "maxAgeHours": 48,
     "stale": false,

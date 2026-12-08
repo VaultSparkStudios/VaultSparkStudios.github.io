@@ -1,25 +1,25 @@
 # Proof Surface Diagnostics
 
-Generated: 2026-12-07T23:40:22.058Z
-Receipt: `214c657fb8e29aa6d08232cc` · coverage 90/109
+Generated: 2026-12-08T02:15:41.569Z
+Receipt: `149bd523a9e063a0118113a8` · coverage 109/109
 
-Latest: **89/90** passed · blocking 89/90 · advisory findings 0/0 · total 139.3s
+Latest: **109/109** passed · blocking 92/92 · advisory findings 0/17 · total 97.5s
 
 ## Slowest Substeps
 
 | Step | Class | Duration | Status | Command |
 |---:|---|---:|---:|---|
-| 78 | blocking | 20.2s | 0 | `node scripts/build-news-visual-receipts.mjs --check` |
-| 88 | blocking | 15.2s | 0 | `node scripts/check-receipt-ordering.mjs` |
-| 90 | blocking | 6.8s | 1 | `node scripts/check-visual-qa-retention.mjs --check` |
-| 37 | blocking | 5.2s | 0 | `node scripts/build-news-desk.mjs --check` |
-| 65 | blocking | 4.7s | 0 | `node scripts/check-content-coherence.mjs` |
-| 35 | blocking | 3.3s | 0 | `node scripts/inject-breadcrumb-jsonld.mjs --check` |
-| 49 | blocking | 3.1s | 0 | `node scripts/clean-stale-shells.mjs --check` |
-| 82 | blocking | 2.8s | 0 | `node scripts/build-route-consolidation.mjs --check` |
-| 87 | blocking | 2.7s | 0 | `node scripts/check-receipt-ordering.mjs --self-test` |
-| 73 | blocking | 2.3s | 0 | `node scripts/check-phantom-carries.mjs` |
+| 22 | blocking | 6.2s | 0 | `node scripts/check-schema-coverage.mjs` |
+| 37 | blocking | 4.9s | 0 | `node scripts/build-news-desk.mjs --check` |
+| 49 | blocking | 4.1s | 0 | `node scripts/clean-stale-shells.mjs --check` |
+| 88 | blocking | 3.8s | 0 | `node scripts/check-receipt-ordering.mjs` |
+| 11 | blocking | 3.5s | 0 | `node scripts/check-og-images.mjs` |
+| 38 | blocking | 3.2s | 0 | `node scripts/generate-news-pages.mjs --check` |
+| 78 | blocking | 2.2s | 0 | `node scripts/build-news-visual-receipts.mjs --check` |
+| 18 | blocking | 2.1s | 0 | `node scripts/check-videogame-schema.mjs` |
+| 65 | blocking | 2.1s | 0 | `node scripts/check-content-coherence.mjs` |
+| 36 | blocking | 1.9s | 0 | `node scripts/build-news-desk.mjs --self-test` |
 
 ## Failures
 
-- Step 90 [blocking]: `node scripts/check-visual-qa-retention.mjs --check` exited 1 — self/contract
+- None.

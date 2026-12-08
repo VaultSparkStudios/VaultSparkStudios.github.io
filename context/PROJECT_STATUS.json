@@ -292,8 +292,8 @@
     "evidence": "docs/RELEASE_S378.json",
     "behaviorChanged": false
   },
-  "currentBuildState": "failed",
-  "currentBuildNote": "Closing source3471 local retry stopped26/27 of565 planned at startup-context budget42235/42000. Duplicate current notes archived losslessly; fresh215mobile and56visual reviews remain actual evidence, not full-suite acceptance.",
+  "currentBuildState": "passed",
+  "currentBuildNote": "Two actual complete565/565 local suites passed, including post-signal reconciliation. Closing main publication and deployment acceptance remain governed by docs/visual-qa/S419-CLOSEOUT-RESULT.json; original authenticated application journeys remain unproved.",
   "lastDeploySession": 419,
   "lastDeployStatus": "Desk content0f18ad deployed through staging and production; application69b4772b and authenticated-application holds retained",
   "silAvg5": 862.8,
@@ -446,11 +446,11 @@
   "testsTotal": 565,
   "testsPassing": 565,
   "testsFailed": 0,
-  "testsLastRun": "2026-12-03",
+  "testsLastRun": "2026-12-08",
   "testsLabel": "measured build:check steps",
   "testsEvidence": "api/build-check-diagnostics.json",
-  "testsPlanFingerprint": "6796df529567d05d4690d9ac",
-  "testsSourceFingerprint": "adeb30dd0cf1ef034b756741",
+  "testsPlanFingerprint": "ae078f8f8dfa6034cfadaa8c",
+  "testsSourceFingerprint": "6643a7afde39af80b39f6b47",
   "deskRecovery": {
     "session": 419,
     "status": "verified",
@@ -503,8 +503,8 @@
   },
   "closeoutExecution": {
     "session": 419,
-    "at": "2026-12-07T23:17:57.705Z",
-    "state": "acceptance governed by linked actual-result receipt",
+    "at": "2026-12-08T02:42:53.945Z",
+    "state": "local measured checks passed; actual final push/release pending",
     "priorExecuted": 108,
     "priorPassed": 107,
     "priorFailed": 1,
@@ -523,7 +523,7 @@
     "releasePath": "Existing Desk staging-first prepared release; no generic hotfix or fullapp promotion",
     "nonDeskProjections": "held with full application",
     "resultReceipt": "docs/visual-qa/S419-CLOSEOUT-RESULT.json",
-    "fullApplication": "partial: affected positive authenticated journeys unproved",
+    "fullApplication": "held: affected authenticated journeys remain unproved",
     "selectedReleasePath": "Existing staging-first Desk prepared-content release; preserve212 retained paths; no new inference",
     "genericHotfix": "excluded: does not preserve current prepared Desk content",
     "contextBudgetRecovery": {
@@ -535,6 +535,23 @@
       "limit": 42000,
       "fix": "Archived duplicate current operational notes verbatim, retained concise authoritative result reference",
       "globalGoalComplete": false
-    }
+    },
+    "localSuites": [
+      {
+        "receiptId": "82836979f8a9a5e02e97c28b",
+        "sourceFingerprint": "6643a7afde39af80b39f6b47",
+        "passed": 565,
+        "planned": 565,
+        "finishedAt": "2026-12-08T01:47:29.036Z"
+      },
+      {
+        "receiptId": "4e3c1e750be4260e24dca309",
+        "sourceFingerprint": "6643a7afde39af80b39f6b47",
+        "passed": 565,
+        "planned": 565,
+        "finishedAt": "2026-12-08T02:37:53.502Z"
+      }
+    ],
+    "pushRecovery": "Normal merge preserves incoming uptime commits and named local observation stash; no force push"
   }
 }
