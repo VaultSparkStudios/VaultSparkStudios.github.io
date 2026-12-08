@@ -69,7 +69,7 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no session lock — agent identity unavailable, so there is…   ║
+║     no ledger measurement yet this session — a byte estimate…    ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -80,16 +80,16 @@
 ║  ⛔  Context age   44d                                            ║
 ║  ✓  IGNIS         45695 FORGE  ·  1d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
+║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.172  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
+║  ⚠  Revenue sig.  10d old (2026-11-28)                           ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
-║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ⛔  Doctor        13/17 (76%)  ·  1 failing                      ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  6/57 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -120,22 +120,8 @@
 ║  Calibration: MAE 264.3 over last 10 forecasts                   ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [VERIFY]       Post-push CI confirmation                   ║
-║        The current implementation is only complete once the rem  ║
-║                                                                  ║
-║   93  [PRODUCT]      Obtain explicit verifier-extension approva  ║
-║        Obtain explicit verifier-extension approval;33 passing o  ║
-║                                                                  ║
-║   90  [PRODUCT]      Prove genuine affected account/private/log  ║
-║        Prove genuine affected account/private/logout journeys;   ║
-║                                                                  ║
-║   87  [PRODUCT]      Complete qualified release, production cod  ║
-║        Complete qualified release, production code deployment/r  ║
-║                                                                  ║
-║   87  [INTELLIGENCE]  Restore Ask only by separate review after  ║
-║        Restore Ask only by separate review after acceptance; ca  ║
-║                                                                  ║
+╔══ GENIUS HIT LIST ═════════════════════════════════════════════╗
+║  Run `node scripts/ops.mjs genius-list` to generate fresh…       ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ```

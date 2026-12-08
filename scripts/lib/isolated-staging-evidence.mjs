@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from './safe-spawn.mjs';
+import {listTree,catFileBatch} from './git-tree-source.mjs';
 import { randomBytes } from 'node:crypto';
 import {buildFromRepo,CORE_PATHS,OBSERVED_PATHS,shellPaths} from '../build-candidate-artifact-manifest.mjs';
 import {productionInputRows,productionInputFingerprint} from './production-input-inventory.mjs';
@@ -96,11 +97,38 @@ export function verifyFrozenSource(root, sourceCommit, options = {}) {
     need(result.status === 0, 'git-source-read'); return result.stdout;
   };
   need(String(run(['rev-parse','HEAD'])).trim() === sourceCommit, 'source-ref-mismatch');
-  const rows=verifierSourceClosure(file=>run(['cat-file','blob',`${sourceCommit}:${file}`]));
+  const rows=readVerifierSourceClosure(root,sourceCommit);
   const unchanged=()=>{for(const row of rows)if(!compiled||row.file!=='api/candidate-artifact-manifest.json')need(row.sha256===sha256(readOwned(root,row.file)),'later-verifier-source');};
   unchanged();
   if(compiled){validateCompiledCandidate(root,sourceCommit);unchanged();}
   return {sourceCommit,sourceTreeSha:String(run(['rev-parse',`${sourceCommit}^{tree}`])).trim(),verifierContractSha256:sha256(canonical(rows))};
+}
+/** Discover raw-G relative imports in bounded OID-correlated batch waves. No working import text is read. */
+export function readVerifierSourceClosure(root,sourceCommit,gitOptions={}) {
+  const tree=listTree(root,sourceCommit,gitOptions);need(tree!==null,'git-source-read');
+  const byPath=new Map(tree.map(row=>[row.path,row])),seen=new Map(),pending=new Set();
+  function schedule(file){
+    need(typeof file==='string'&&!file.includes('\\')&&!path.posix.isAbsolute(file)&&!file.split('/').includes('..'),'verifier-closure-path');
+    if(seen.has(file)||pending.has(file))return;need(seen.size+pending.size<256,'verifier-closure-bound');pending.add(file);
+  }
+  CONTRACT_FILES.forEach(schedule);
+  while(pending.size){
+    const files=[...pending],items=files.map(file=>{
+      const row=byPath.get(file);need(row,'git-source-read');
+      need(row.size===undefined||row.size<=16*1024*1024,'verifier-source-bound');return row;
+    });
+    // Complete and verify each batch protocol before publishing its bodies. The
+    // canonical reader checks requested OID, tree size, framing and missing blobs.
+    for(const [row,raw]of catFileBatch(root,items,{...gitOptions,chunkBytes:16*1024*1024})){
+      need(Buffer.isBuffer(raw)&&raw.length<=16*1024*1024,'verifier-source-bound');
+      pending.delete(row.path);seen.set(row.path,{file:row.path,sha256:sha256(raw)});
+      const importText=raw.toString().replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'');
+      if(/\.(?:mjs|js|cjs)$/.test(row.path))for(const match of importText.matchAll(/(?:from\s*|import\s*\(?\s*|require\s*\(\s*)['"](\.[^'"]+)['"]/g)){
+        schedule(path.posix.normalize(path.posix.join(path.posix.dirname(row.path),match[1])));
+      }
+    }
+  }
+  return [...seen.values()].sort((a,b)=>a.file.localeCompare(b.file,'en'));
 }
 /** Validate only the compiled artifact view; source authority still requires verifyFrozenSource. */
 export function validateCompiledCandidate(root,sourceCommit){
