@@ -10,7 +10,7 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 - Health: **yellow**
 - Current SIL: **799/1000**
 - CI health: **check gh run list**
-- Current focus: S419 portal continuation: qualify rebuilt candidate after scoped staging V3 acceptance
+- Current focus: S419 portal source published; qualify fresh authority receipt and genuine account journeys
 
 ## Strategic Read
 
@@ -22,20 +22,20 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [PRODUCT] Obtain explicit verifier-extension approval; private eight-test propo…
+#### 1. [PRODUCT] Obtain explicit verifier-extension approval;33 passing offline compon…
 Final score: **93**
-Obtain explicit verifier-extension approval; private eight-test proposal remains unapplied/unaccepted.
-Why it matters: Obtain explicit verifier-extension approval; private eight-test propos is open, local, and unblocked — can ship this session.
+Obtain explicit verifier-extension approval;33 passing offline component tests do not complete or adopt the new execution path.
+Why it matters: Obtain explicit verifier-extension approval;33 passing offline compone is open, local, and unblocked — can ship this session.
 
 #### 2. [PRODUCT] Prove genuine affected account/private/logout journeys; local fixture…
 Final score: **90**
 Prove genuine affected account/private/logout journeys; local fixtures and anonymous checks remain partial.
 Why it matters: Prove genuine affected account/private/logout journeys; local fixtures is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Complete qualified push, production code deployment/readback and clos…
+#### 3. [PRODUCT] Complete qualified release, production code deployment/readback and c…
 Final score: **87**
-Complete qualified push, production code deployment/readback and closeout; prior production handler versions6/19/10 remain live.
-Why it matters: Complete qualified push, production code deployment/readback and close is open, local, and unblocked — can ship this session.
+Complete qualified release, production code deployment/readback and closeout; prior production handler versions6/19/10 remain live.
+Why it matters: Complete qualified release, production code deployment/readback and cl is open, local, and unblocked — can ship this session.
 
 #### 4. [INTELLIGENCE] Restore Ask only by separate review after acceptance; cap0 and broad …
 Final score: **87**
@@ -48,7 +48,7 @@ First command: `node scripts/generate-genius-list.mjs`
 
 #### 1. [VERIFY] Qualify current rebuilt source and staging with newer scheduled story…
 Final score: **86**
-Qualify current rebuilt source and staging with newer scheduled story; complete fresh full565 and required CI.
+Qualify current rebuilt source and staging with newer scheduled story; complete fresh full565 and required CI after the receipt refresh.
 Why it matters: Qualify current rebuilt source and staging with newer scheduled story; is a 419-session-old carry-forward; verify or close it so it stops polluting the hit list.
 
 First command: `npm run build:check && node scripts/csp-audit.mjs`
@@ -138,9 +138,9 @@ Why it matters: Requires explicit founder authorization or an approved auth/secu
 
 ## Recommended Build Order
 
-1. Obtain explicit verifier-extension approval; private eight-test propo…
+1. Obtain explicit verifier-extension approval;33 passing offline compon…
 2. Prove genuine affected account/private/logout journeys; local fixture…
-3. Complete qualified push, production code deployment/readback and clos…
+3. Complete qualified release, production code deployment/readback and c…
 4. Restore Ask only by separate review after acceptance; cap0 and broad …
 5. Qualify current rebuilt source and staging with newer scheduled story…
 6. Evaluate source-faithfulness checks against the archived capability-o…

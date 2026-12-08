@@ -6,9 +6,9 @@ Static byte parity (576a65d7…), staging Worker activation (a654fefb…) and re
 
 The existing canonical request-limit migration was applied and independently checked on staging and production, changing only its two database objects. This is not a handler deployment: production Ask/search/Eternal remain versions6/19/10. Ask stays disabled at cap0; no budget restoration or production code promotion is claimed. The broader cost audit remains AUDIT-PENDING.
 
-The normal merged build and26 postbuild checks passed. The earlier full565 failed startup-budget step27; there is no current full565 or required-CI pass. Genuine affected journeys, explicit verifier-extension approval, final qualification, production code promotion/readback and closeout remain pending. The private eight-test verifier proposal is neither applied nor accepted.
+Source35713c967e is pushed to main. Its hosted browser job, accessibility and local/staging Lighthouse passed; the overall E2E workflow failed build-check37 because the authority receipt referenced the previous Eternal source. A fresh canonical read-only provider probe passed all four authority planes and its receipt check; full exact-source CI qualification remains pending. The duplicate local full run was stopped incomplete. Genuine affected journeys, verifier-extension approval, final staging, production code promotion/readback and closeout remain pending. Private verifier components pass33 offline tests but do not provide a complete or accepted execution path.
 
-Native arc/durable session419, operational continuation420 and historical SIL799 remain unchanged. Local checkpoint83775e5b and normal mergecc95d175 preserve incoming scheduled content; current changes are not pushed or fully deployed. Earlier failed evidence and the separate delivered Desk recovery remain preserved.
+Native arc/durable session419, operational continuation420 and historical SIL799 remain unchanged. Normal main publication preserves incoming scheduled content. The successful Pages workflow took its production-hold path and skipped deployment. All six temporary metadata holds have been restored; no owned timer remains. Earlier failed evidence and the separate delivered Desk recovery remain preserved.
 
 ## S418 closeout truth — 2026-12-03
 

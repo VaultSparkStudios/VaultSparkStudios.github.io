@@ -6,10 +6,12 @@
 - [x] Apply and independently check existing request-limit migration on stage and production; two database objects only, zero model calls/new users.
 - [x] Correct exact companion PNG scanner false positives;148 selftests and staged scan passed; preserve original receipt bytes.
 - [x] Preserve scheduled content through local checkpoint/normal merge; normal build plus26 postbuild checks passed.
-- [ ] Qualify current rebuilt source and staging with newer scheduled story; complete fresh full565 and required CI.
-- [ ] Obtain explicit verifier-extension approval; private eight-test proposal remains unapplied/unaccepted.
+- [x] Push source35713c967e normally to main; hosted browser job, accessibility and local/staging Lighthouse passed.
+- [x] Refresh stale authority receipt through actual canonical read-only provider checks; preserve its original bytes.
+- [ ] Qualify current rebuilt source and staging with newer scheduled story; complete fresh full565 and required CI after the receipt refresh.
+- [ ] Obtain explicit verifier-extension approval;33 passing offline component tests do not complete or adopt the new execution path.
 - [ ] Prove genuine affected account/private/logout journeys; local fixtures and anonymous checks remain partial.
-- [ ] Complete qualified push, production code deployment/readback and closeout; prior production handler versions6/19/10 remain live.
+- [ ] Complete qualified release, production code deployment/readback and closeout; prior production handler versions6/19/10 remain live.
 - [ ] Restore Ask only by separate review after acceptance; cap0 and broad cost AUDIT-PENDING remain.
 
 Durable419 / operational420 / historical SIL799 are preserved. No full deployment is claimed.

@@ -122,13 +122,13 @@
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
 ║   93  [PRODUCT]      Obtain explicit verifier-extension approva  ║
-║        Obtain explicit verifier-extension approval; private eig  ║
+║        Obtain explicit verifier-extension approval;33 passing o  ║
 ║                                                                  ║
 ║   90  [PRODUCT]      Prove genuine affected account/private/log  ║
 ║        Prove genuine affected account/private/logout journeys;   ║
 ║                                                                  ║
-║   87  [PRODUCT]      Complete qualified push, production code d  ║
-║        Complete qualified push, production code deployment/read  ║
+║   87  [PRODUCT]      Complete qualified release, production cod  ║
+║        Complete qualified release, production code deployment/r  ║
 ║                                                                  ║
 ║   87  [INTELLIGENCE]  Restore Ask only by separate review after  ║
 ║        Restore Ask only by separate review after acceptance; ca  ║

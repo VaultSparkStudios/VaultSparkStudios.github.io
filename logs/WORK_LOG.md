@@ -831,3 +831,8 @@ This is scoped role-currency/recovery evidence, not full staging or genuine acco
 ### S419 / operational S420 portal checkpoint — December 8, 2026
 
 V3 anonymous staging acceptance passed for three revised handlers with dispatcher/authentication and twelve other handlers preserved. Recorded static/Worker/data scopes remain at installed source294104. The canonical request-limit migration passed staging and production checks for two database objects only; production function code remains6/19/10 and Ask stays disabled at0. No model calls or new users were created. Local checkpoint and normal merge preserve newer scheduled content; normal build and26 postbuild checks passed. Current-source staging/full565/CI, genuine private/logout journeys, explicit verifier-extension approval, production code promotion and closeout remain pending. Historical failures and receipt bytes are preserved; broad cost status remains AUDIT-PENDING.
+
+
+### S419 / operational S420 published portal checkpoint — December 8, 2026
+
+Source35713c967e was pushed normally to main. Hosted browser, accessibility and local/staging Lighthouse jobs passed; overall E2E failed the stale authority receipt source check. The canonical read-only provider probe freshly passed all four authority planes; the original receipt is preserved. The duplicate local full suite was stopped incomplete and is not claimed as acceptance. Pages workflow held production and skipped deployment. All metadata holds are restored. Genuine journeys, evidence-path approval, final exact-source qualification and production code promotion remain pending.
