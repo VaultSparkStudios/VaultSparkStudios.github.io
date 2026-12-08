@@ -10,7 +10,7 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 - Health: **yellow**
 - Current SIL: **799/1000**
 - CI health: **check gh run list**
-- Current focus: S419 portal source published; qualify fresh authority receipt and genuine account journeys
+- Current focus: S419 reviewed portal verification and sign-in speculation repairs; qualify new source and genuine journeys
 
 ## Strategic Read
 
@@ -29,70 +29,72 @@ Why it matters: The current implementation is only complete once the remote brow
 
 First command: `gh run list --limit 10`
 
-#### 2. [PRODUCT] Obtain explicit verifier-extension approval;33 passing offline compon…
+#### 2. [PRODUCT] Complete genuine existing-account private/menu/account-choice/logout …
 Final score: **93**
-Obtain explicit verifier-extension approval;33 passing offline component tests do not complete or adopt the new execution path.
-Why it matters: Obtain explicit verifier-extension approval;33 passing offline compone is open, local, and unblocked — can ship this session.
+Complete genuine existing-account private/menu/account-choice/logout journeys through the visible sign-in entry.
+Why it matters: Complete genuine existing-account private/menu/account-choice/logout j is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Prove genuine affected account/private/logout journeys; local fixture…
+#### 3. [PRODUCT] Complete qualified production code deployment/readback and final clos…
 Final score: **90**
-Prove genuine affected account/private/logout journeys; local fixtures and anonymous checks remain partial.
-Why it matters: Prove genuine affected account/private/logout journeys; local fixtures is open, local, and unblocked — can ship this session.
+Complete qualified production code deployment/readback and final closeout.
+Why it matters: Complete qualified production code deployment/readback and final close is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Complete qualified release, production code deployment/readback and c…
-Final score: **87**
-Complete qualified release, production code deployment/readback and closeout; prior production handler versions6/19/10 remain live.
-Why it matters: Complete qualified release, production code deployment/readback and cl is open, local, and unblocked — can ship this session.
-
-### NEXT
-
-#### 1. [INTELLIGENCE] Restore Ask only by separate review after acceptance; cap0 and broad …
-Final score: **87**
+#### 4. [INTELLIGENCE] Restore Ask only by separate review after acceptance; cap0 and broad …
+Final score: **90**
 Restore Ask only by separate review after acceptance; cap0 and broad cost AUDIT-PENDING remain.
 Why it matters: Restore Ask only by separate review after acceptance; cap0 and broad c keeps the ranked audit current so later sessions don't iterate on stale signal.
 
 First command: `node scripts/generate-genius-list.mjs`
 
-#### 2. [VERIFY] Qualify current rebuilt source and staging with newer scheduled story…
+### NEXT
+
+#### 1. [VERIFY] Publish the new source normally, qualify its required CI, and obtain …
 Final score: **86**
-Qualify current rebuilt source and staging with newer scheduled story; complete fresh full565 and required CI after the receipt refresh.
-Why it matters: Qualify current rebuilt source and staging with newer scheduled story; is a 419-session-old carry-forward; verify or close it so it stops polluting the hit list.
+Publish the new source normally, qualify its required CI, and obtain fresh installation/admission evidence.
+Why it matters: Publish the new source normally, qualify its required CI, and obtain f is a 419-session-old carry-forward; verify or close it so it stops polluting the hit list.
 
 First command: `npm run build:check && node scripts/csp-audit.mjs`
 
-#### 3. [PRODUCT] Evaluate source-faithfulness checks against the archived capability-o…
-Final score: **81**
+#### 2. [PRODUCT] Evaluate source-faithfulness checks against the archived capability-o…
+Final score: **84**
 [SIL:1 S419] Evaluate source-faithfulness checks against the archived capability-overclaim fixtures; no new model or paid service is adopted by this task.
 Why it matters: Evaluate source-faithfulness checks against the archived capability-ov is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Run the new native goal's full arc after recovery; no prior session i…
-Final score: **75**
+#### 3. [PRODUCT] Run the new native goal's full arc after recovery; no prior session i…
+Final score: **78**
 Run the new native goal's full arc after recovery; no prior session is borrowed as completion.
 Why it matters: Run the new native goal's full arc after recovery; no prior session is is open, local, and unblocked — can ship this session.
 
-#### 5. [PRODUCT] Kit access, Desk cloud repair and D-S434 production scope remain open.
-Final score: **63**
+#### 4. [PRODUCT] Kit access, Desk cloud repair and D-S434 production scope remain open.
+Final score: **66**
 Kit access, Desk cloud repair and D-S434 production scope remain open.
 Why it matters: Kit access, Desk cloud repair and D-S434 production scope remain open. is open, local, and unblocked — can ship this session.
 
-### LATER
-
-#### 1. [VERIFY] Verify fresh rendered evidence for reopened outcome9, the complete so…
-Final score: **62**
+#### 5. [VERIFY] Verify fresh rendered evidence for reopened outcome9, the complete so…
+Final score: **65**
 Verify fresh rendered evidence for reopened outcome9, the complete source suite, current CI, staging and permitted production readback.
 Why it matters: Verify fresh rendered evidence for reopened outcome9, the complete sou is a 419-session-old carry-forward; verify or close it so it stops polluting the hit list.
 
 First command: `npm run build:check && node scripts/csp-audit.mjs`
 
-#### 2. [PRODUCT] S417 account/current staging/production acceptance and executable-bas…
-Final score: **60**
+### LATER
+
+#### 1. [PRODUCT] S417 account/current staging/production acceptance and executable-bas…
+Final score: **63**
 S417 account/current staging/production acceptance and executable-baseline reconciliation; retain holds.
 Why it matters: S417 account/current staging/production acceptance and executable-base is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Exact hosted acceptance/current frontend activation: E7 refused befor…
-Final score: **57**
+#### 2. [PRODUCT] Exact hosted acceptance/current frontend activation: E7 refused befor…
+Final score: **60**
 Exact hosted acceptance/current frontend activation: E7 refused before mutation on concurrent shared-host peer drift; owner coordination remains.
 Why it matters: Exact hosted acceptance/current frontend activation: E7 refused before is open, local, and unblocked — can ship this session.
+
+#### 3. [INTELLIGENCE] Finish S415/S416 writeback and closeout, then native-completion audit.
+Final score: **60**
+Finish S415/S416 writeback and closeout, then native-completion audit.
+Why it matters: Finish S415/S416 writeback and closeout, then native-completion audit. keeps the ranked audit current so later sessions don't iterate on stale signal.
+
+First command: `node scripts/generate-genius-list.mjs`
 
 ### DEFERRED / GATED
 
@@ -139,17 +141,17 @@ Why it matters: Requires explicit founder authorization or an approved auth/secu
 ## Recommended Build Order
 
 1. Post-push CI confirmation
-2. Obtain explicit verifier-extension approval;33 passing offline compon…
-3. Prove genuine affected account/private/logout journeys; local fixture…
-4. Complete qualified release, production code deployment/readback and c…
-5. Restore Ask only by separate review after acceptance; cap0 and broad …
-6. Qualify current rebuilt source and staging with newer scheduled story…
-7. Evaluate source-faithfulness checks against the archived capability-o…
-8. Run the new native goal's full arc after recovery; no prior session i…
-9. Kit access, Desk cloud repair and D-S434 production scope remain open.
-10. Verify fresh rendered evidence for reopened outcome9, the complete so…
-11. S417 account/current staging/production acceptance and executable-bas…
-12. Exact hosted acceptance/current frontend activation: E7 refused befor…
+2. Complete genuine existing-account private/menu/account-choice/logout …
+3. Complete qualified production code deployment/readback and final clos…
+4. Restore Ask only by separate review after acceptance; cap0 and broad …
+5. Publish the new source normally, qualify its required CI, and obtain …
+6. Evaluate source-faithfulness checks against the archived capability-o…
+7. Run the new native goal's full arc after recovery; no prior session i…
+8. Kit access, Desk cloud repair and D-S434 production scope remain open.
+9. Verify fresh rendered evidence for reopened outcome9, the complete so…
+10. S417 account/current staging/production acceptance and executable-bas…
+11. Exact hosted acceptance/current frontend activation: E7 refused befor…
+12. Finish S415/S416 writeback and closeout, then native-completion audit.
 
 ## Best Immediate Move
 
