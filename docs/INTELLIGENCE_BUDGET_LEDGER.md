@@ -1,5 +1,5 @@
 <!-- generated-by: scripts/build-intelligence-budget.mjs -->
-<!-- generated-at: 2026-12-07 -->
+<!-- generated-at: 2026-12-08 -->
 
 # Intelligence Budget Ledger
 

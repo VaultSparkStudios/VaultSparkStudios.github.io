@@ -953,16 +953,6 @@ These entries report actual E8 results; they do not confer acceptance on a later
 No live/native/provider/production acceptance or full arc closeout is inferred from offline code readiness.
 
 
-### S419 explicit closeout validation
+### S419 closing acceptance
 
-Founder explicitly requested /closeout, all memory/context/CDR/task-board updates, normal main commit/push and gated staging/production deployment. The prior autopilot stopped before commit: 107/108 executed build steps passed, with api/index.html stale at step108. Its source-derived machine-readable time has been regenerated; displayed date and page layout are unchanged. This failed partial run is retained, and current validation/publication remain pending. Full application promotion still requires the affected positive authenticated journeys; a separate Obelisk owner signature is not required.
-
-
-### S419 frozen-source verification recovery
-
-Closing validation recovery: the full retry passed172 executed steps and stopped at173/565 because active visual/mobile evidence still describes the prior edition and candidate. Those stale receipts are not current acceptance. Refresh actual browser captures and the215-cell mobile audit against a frozen closing source, then rerun qualification. A preparatory local commit freezes the records; it is not a successful closeout, push, deployment or global goal completion. Use the preservation-capable Desk release only; generic hotfix composition is excluded because it would discard newer content. Full application and non-Desk runtime projections remain held for the affected authenticated journeys.
-
-
-### S419 closing acceptance source
-
-Final closing source, required CI, actual main push, staging/production deployment and retained-content readback are governed by [the S419 closing evidence receipt](../docs/visual-qa/S419-CLOSEOUT-RESULT.json). Until that receipt exists and reports the relevant acceptance, no final publication is inferred. This stable evidence reference permits actual deployment results to be recorded after source qualification without changing the reviewed application or pretending future success. The three Desk recovery outcomes remain delivered; the original full application stays partial on its affected authenticated journeys. No separate Obelisk owner signature is a deployment requirement. Non-Desk runtime projections stay with that application hold; the preservation-capable Desk release is the selected release path.
+Actual final source/CI/main-push/staging/production acceptance is governed by [S419 closing evidence](../docs/visual-qa/S419-CLOSEOUT-RESULT.json). An absent or pending receipt does not establish completion. Detailed validation chronology is preserved verbatim in [the task archive](archive/TASK_BOARD_ARCHIVE.md). Full authenticated application acceptance remains separate.

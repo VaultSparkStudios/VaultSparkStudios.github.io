@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-07 (last closed Session 419; active/next Session 420) -->
+<!-- generated-at: 2026-12-08 (last closed Session 419; active/next Session 420) -->
 <!-- semantic-freshness: hash=9af51f73f12e5245 next=420 silSession=419 silScore=799 handoff=419 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 419 · active/next Session 420 · generated 2026-12-07.
+> **Fast-boot brief** — last closed Session 419 · active/next Session 420 · generated 2026-12-08.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,7 +15,7 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 420 · 2026-12-07 · FOUNDER MODE                         ║
+║  Session 420 · 2026-12-08 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -43,7 +43,7 @@
 ║                                                                  ║
 ║    799/1000   ███████████████████░░░░░   80%                     ║
 ║    SIL v3.0  ·  Avg3: 812  ·  Velocity 3→                        ║
-║    Last active: 0d  ·  Last closeout: 0d  ·  (active = newest…   ║
+║    Last active: 0d  ·  Last closeout: 1d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -63,7 +63,7 @@
 
 ╔══ WHERE WE LEFT OFF  ·  Session 419 ═══════════════════════════╗
 ║  Shipped:  see LATEST_HANDOFF.md                                 ║
-║  Tests:    Source UNVERIFIED: 107/565 steps; 1 failed;…          ║
+║  Tests:    Source UNVERIFIED: 26/565 steps; 1 failed; partial…   ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -74,11 +74,11 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⚠  Tests         Source UNVERIFIED: 107/565 steps; 1 failed;…   ║
+║  ⚠  Tests         Source UNVERIFIED: 26/565 steps; 1 failed;…    ║
 ║  ✓  Velocity      3   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ⛔  Context age   43d                                            ║
-║  ✓  IGNIS         45695 FORGE  ·  0d old                         ║
+║  ⛔  Context age   44d                                            ║
+║  ✓  IGNIS         45695 FORGE  ·  1d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
 ║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
@@ -96,8 +96,8 @@
 
 ╔══ FOUNDER UNLOCKS ═════════════════════════════════════════════╗
 ║  Single founder actions that reopen sprint surface:              ║
-║   106d · Authorize or decline immutable warm-origin migrati      ║
-║   106d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
+║   107d · Authorize or decline immutable warm-origin migrati      ║
+║   107d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ ORCHESTRATOR ════════════════════════════════════════════════╗
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Finish canonical closeout publication and   ║
-║        Finish canonical closeout publication and record its act  ║
-║                                                                  ║
-║   93  [PRODUCT]      Evaluate source-faithfulness checks agains  ║
+║   96  [PRODUCT]      Evaluate source-faithfulness checks agains  ║
 ║        Evaluate source-faithfulness checks against the archived  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Run the new native goal's full arc after r  ║
+║   90  [PRODUCT]      Run the new native goal's full arc after r  ║
 ║        Run the new native goal's full arc after recovery; no pr  ║
 ║                                                                  ║
-║   75  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
+║   78  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
 ║        Kit access, Desk cloud repair and D-S434 production scop  ║
 ║                                                                  ║
-║   74  [VERIFY]       Verify fresh rendered evidence for reopene  ║
+║   77  [VERIFY]       Verify fresh rendered evidence for reopene  ║
 ║        Verify fresh rendered evidence for reopened outcome9, th  ║
+║                                                                  ║
+║   75  [PRODUCT]      S417 account/current staging/production ac  ║
+║        S417 account/current staging/production acceptance and e  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 419 · active/next Session 420 · 2026-12-07*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 419 · active/next Session 420 · 2026-12-08*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*
