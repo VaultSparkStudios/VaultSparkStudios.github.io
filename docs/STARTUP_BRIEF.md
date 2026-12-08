@@ -121,6 +121,9 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
+║   96  [VERIFY]       Post-push CI confirmation                   ║
+║        The current implementation is only complete once the rem  ║
+║                                                                  ║
 ║   93  [PRODUCT]      Obtain explicit verifier-extension approva  ║
 ║        Obtain explicit verifier-extension approval;33 passing o  ║
 ║                                                                  ║
@@ -132,9 +135,6 @@
 ║                                                                  ║
 ║   87  [INTELLIGENCE]  Restore Ask only by separate review after  ║
 ║        Restore Ask only by separate review after acceptance; ca  ║
-║                                                                  ║
-║   86  [VERIFY]       Qualify current rebuilt source and staging  ║
-║        Qualify current rebuilt source and staging with newer sc  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
