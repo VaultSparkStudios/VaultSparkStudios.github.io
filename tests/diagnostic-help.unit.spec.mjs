@@ -13,7 +13,7 @@ function fixture(script, run) {
     fs.mkdirSync(path.join(temp, 'scripts/lib'), { recursive: true });
     fs.mkdirSync(path.join(temp, 'context'));
     fs.copyFileSync(path.join(root, `scripts/${script}.mjs`), path.join(temp, `scripts/${script}.mjs`));
-    for (const lib of ['scheduled-probe-result', 'cli-contract', 'build-check-evidence', 'evidence-io']) {
+    for (const lib of ['scheduled-probe-result', 'desk-model-servability-result', 'cli-contract', 'build-check-evidence', 'evidence-io']) {
       fs.copyFileSync(path.join(root, `scripts/lib/${lib}.mjs`), path.join(temp, `scripts/lib/${lib}.mjs`));
     }
     fs.writeFileSync(path.join(temp, 'scripts/lib/safe-spawn.mjs'), 'export function spawnSync(){throw new Error("HELP_SPAWN_TRIPWIRE");}\n');

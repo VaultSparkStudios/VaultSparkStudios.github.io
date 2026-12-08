@@ -1,0 +1,164 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import { retainedRows, verifyRetainedBytes, verifyRetainedCandidate, validateRetainedContent, verifyPriorHistory, retainedContentAssociation, validateReceiptRetention, verifyLiveRetainedContent } from '../scripts/retain-content-overlay.mjs';
+import { appendRow } from '../scripts/build-content-release-receipt.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {parsePagesRedirects} from '../cloudflare/pages-redirects.js';
+import {execFileSync} from '../scripts/lib/safe-spawn.mjs';
+
+const baseline = 'a'.repeat(40), original = 'b'.repeat(40), next = 'c'.repeat(40);
+const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+const leaf = (file, text) => ({ path: file, sha256: hash(text), bytes: Buffer.byteLength(text) });
+const root = leaves => hash(leaves.map(row => `${row.path}\0${row.sha256}\0${row.bytes}`).join('\n'));
+const receipt = (leaves, head = original, retainedContent) => ({type:'content-release-verification', baselineSha:baseline, contentLaneHead:head, contentVerdict:'exact', receiptId:hash(head), promotedCount:leaves.length, manifestRoot:root(leaves), leaves, ...(retainedContent ? {retainedContent} : {})});
+const stamp = head => ({sha:baseline, baselineSha:baseline, contentLaneHead:head});
+
+test('only inherited non-Desk paths survive; a second Desk release preserves original source provenance', () => {
+  const old = leaf('projects/index.html', 'old deployed project'), desk = leaf('news/index.html', 'old Desk');
+  const first = retainedRows(receipt([old, desk]), stamp(original), baseline, ['news/index.html']);
+  assert.deepEqual(first.rows, [{...old, sourceCommit:original}]);
+  const second = retainedRows(receipt([leaf('news/index.html','new Desk')], next, first), stamp(next), baseline, ['news/index.html']);
+  assert.deepEqual(second.rows, first.rows);
+  const third = retainedRows(receipt([leaf('projects/index.html','new project')], next, first), stamp(next), baseline);
+  assert.equal(third.rows[0].sourceCommit, next);
+  assert.equal(third.rows[0].sha256, hash('new project'));
+});
+
+test('missing, stale, malformed, duplicate and unsafe prior evidence fails closed', () => {
+  const good = receipt([leaf('projects/index.html','project')]);
+  for (const bad of [{}, {...good, baselineSha:next}, {...good, manifestRoot:hash('bad')}, {...good, promotedCount:0}, receipt([good.leaves[0],good.leaves[0]]), ...['../projects/index.html','_headers','assets/shell-manifest.json','projects/x:stream.html','projects/x?bad.html','projects/x%2f.html','projects/x\n.html'].map(file=>receipt([leaf(file,'bad')]))]) {
+    assert.throws(() => retainedRows(bad, stamp(original), baseline));
+  }
+  assert.throws(() => retainedRows(good, stamp(next), baseline));
+  assert.throws(() => retainedRows({...good, retainedContent:{}}, stamp(original), baseline));
+});
+
+test('a full baseline deployment has empty retention, while an overlay with missing receipt refuses', () => {
+  const empty=retainedRows(null,{sha:baseline,baselineSha:null,contentLaneHead:null},baseline);
+  assert.equal(empty.rows.length,0); assert.equal(empty.priorReceiptId,null);
+  validateRetainedContent(empty,baseline);
+  assert.throws(()=>retainedRows(null,stamp(original),baseline));
+});
+
+test('workflow-owned provenance is regenerated rather than replayed from source', () => {
+  const ledger=retainedRows(receipt([leaf('api/build-sha.json','old source stamp'),leaf('projects/index.html','project')]),stamp(original),baseline);
+  assert.deepEqual(ledger.rows.map(row=>row.path),['projects/index.html']);
+});
+
+test('source and actual served bytes must both match; baseline executable replacement is rejected', async () => {
+  const bytes = Buffer.from('deployed'), ledger = retainedRows(receipt([leaf('projects/index.html',bytes)]), stamp(original), baseline);
+  const options = {readSource:(commit,file) => {assert.equal(commit,original); assert.equal(file,'projects/index.html'); return bytes;}, readBaseline:() => null, fetchBytes:async () => bytes};
+  assert.equal((await verifyRetainedBytes(ledger,options)).get('projects/index.html').toString(),'deployed');
+  await assert.rejects(verifyRetainedBytes(ledger,{...options,readSource:()=>Buffer.from('wrong')}),/Git bytes differ/);
+  await assert.rejects(verifyRetainedBytes(ledger,{...options,fetchBytes:async()=>Buffer.from('wrong')}),/served bytes differ/);
+  const js = retainedRows(receipt([leaf('assets/test.shell-1234567890.js',bytes)]),stamp(original),baseline);
+  await assert.rejects(verifyRetainedBytes(js,{...options,readSource:()=>bytes,readBaseline:()=>Buffer.from('baseline')}),/baseline executable/);
+});
+
+test('ledger is candidate-ID bound and candidate bytes are rechecked without changing promoted count', () => {
+  const bytes=Buffer.from('project'), ledger=retainedRows(receipt([leaf('projects/index.html',bytes)]),stamp(original),baseline);
+  const row={type:'content-release-candidate',promotedCount:1,...retainedContentAssociation(ledger)};
+  assert.notEqual(appendRow('',row).row.receiptId,appendRow('',{...row,...retainedContentAssociation({...ledger,priorReceiptId:hash('other')})}).row.receiptId);
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'retained-test-'));
+  try {
+    fs.mkdirSync(path.join(dir,'projects')); fs.writeFileSync(path.join(dir,'projects/index.html'),bytes);
+    verifyRetainedCandidate(ledger,dir);
+    fs.writeFileSync(path.join(dir,'projects/index.html'),'wrong');
+    assert.throws(()=>verifyRetainedCandidate(ledger,dir),/candidate bytes differ/);
+    assert.throws(()=>validateRetainedContent({...ledger,baselineSha:next},baseline));
+  } finally {fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test('prior carried ledger cannot be altered or omitted under a stale deployed receipt ID', () => {
+  const ledger=retainedRows(receipt([leaf('projects/index.html','project')]),stamp(original),baseline);
+  const row=appendRow('',{type:'content-release-verification',...retainedContentAssociation(ledger)}).row;
+  const text=JSON.stringify(row);
+  verifyPriorHistory({...row,retainedContent:ledger,leaves:[]},text);
+  assert.throws(()=>verifyPriorHistory(row,text),/hash-bound history/);
+  assert.throws(()=>verifyPriorHistory({...row,retainedContent:{...ledger,rows:[]}},text),/hash-bound history/);
+  assert.throws(()=>verifyPriorHistory(row,JSON.stringify({...row,retainedContent:{...ledger,rows:[]}})),/hash-bound history/);
+});
+
+test('candidate recheck rejects an equal-byte hard link', () => {
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'retained-link-'));
+  const ledger=retainedRows(receipt([leaf('projects/index.html','project')]),stamp(original),baseline);
+  try {
+    fs.mkdirSync(path.join(dir,'projects')); fs.writeFileSync(path.join(dir,'original'),'project');
+    fs.linkSync(path.join(dir,'original'),path.join(dir,'projects/index.html'));
+    assert.throws(()=>verifyRetainedCandidate(ledger,dir),/nonregular path/);
+  } finally {fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test('baseline-shadowed raw files retain original bytes with distinct unchanged-redirect proof', async () => {
+  const bytes=Buffer.from('raw old page'), policy=Buffer.from('/ask-founders/ /faq/#ask 301\n');
+  const make=()=>retainedRows(receipt([leaf('ask-founders/index.html',bytes)]),stamp(original),baseline);
+  const options={readSource:()=>bytes,readBaseline:()=>null,redirectRules:parsePagesRedirects(policy.toString()),baselineRedirectSha256:hash(policy),fetchBytes:async()=>({status:301,location:'/faq/#ask'})};
+  const ledger=make(), verified=await verifyRetainedBytes(ledger,options);
+  assert.deepEqual(verified.get('ask-founders/index.html'),bytes);
+  assert.equal(ledger.rows[0].evidence.class,'baseline-redirect-shadowed');
+  for(const observation of [{status:302,location:'/faq/#ask'},{status:301,location:'/other/'},{status:200,location:null}]) await assert.rejects(verifyRetainedBytes(make(),{...options,fetchBytes:async()=>observation}),/redirect differs/);
+  await assert.rejects(verifyRetainedBytes(make(),{...options,redirectRules:[]}),/served bytes differ/);
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'retained-redirect-'));
+  try {
+    fs.mkdirSync(path.join(dir,'ask-founders'));fs.writeFileSync(path.join(dir,'ask-founders/index.html'),bytes);fs.writeFileSync(path.join(dir,'_redirects'),policy);
+    verifyRetainedCandidate(ledger,dir,{requireEvidence:true});
+    fs.writeFileSync(path.join(dir,'_redirects'),'/ask-founders/ /other/ 301\n');
+    assert.throws(()=>verifyRetainedCandidate(ledger,dir,{requireEvidence:true}),/redirect policy differs/);
+  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test('candidate recheck rejects an equal-byte symlinked parent directory', () => {
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'retained-symlink-'));
+  const ledger=retainedRows(receipt([leaf('projects/index.html','project')]),stamp(original),baseline);
+  try {
+    fs.mkdirSync(path.join(dir,'real')); fs.writeFileSync(path.join(dir,'real/index.html'),'project');
+    fs.symlinkSync(path.join(dir,'real'),path.join(dir,'projects'),'junction');
+    assert.throws(()=>verifyRetainedCandidate(ledger,dir),/nonregular path/);
+  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test('finalization boundary refuses dropped ledger, missing association, tampering and prepared missing retention', () => {
+  const ledger=retainedRows(receipt([leaf('projects/index.html','project')]),stamp(original),baseline);
+  const valid={baselineSha:baseline,retainedContent:ledger,...retainedContentAssociation(ledger)};
+  assert.equal(validateReceiptRetention(valid),ledger);
+  const {retainedContent,...dropped}=valid;
+  assert.throws(()=>validateReceiptRetention(dropped),/must be paired/);
+  assert.throws(()=>validateReceiptRetention({baselineSha:baseline,retainedContent:ledger}),/must be paired/);
+  assert.throws(()=>validateReceiptRetention({...valid,retainedContentCount:999}),/association differs/);
+  assert.throws(()=>validateReceiptRetention({baselineSha:baseline},{required:true}),/must be paired/);
+});
+
+test('post-deploy readback is release-bound, observes fresh live bytes and reports its separate phase', async () => {
+  const bytes=Buffer.from('project'),ledger=retainedRows(receipt([leaf('projects/index.html',bytes)]),stamp(original),baseline);
+  await verifyRetainedBytes(ledger,{readSource:()=>bytes,readBaseline:()=>null,fetchBytes:async()=>bytes});
+  const current={baselineSha:baseline,contentLaneHead:next,receiptId:hash('candidate'),retainedContent:ledger,...retainedContentAssociation(ledger)};
+  const metadata={...stamp(next)}, dir=fs.mkdtempSync(path.join(os.tmpdir(),'retained-live-'));
+  try {
+    fs.mkdirSync(path.join(dir,'projects'));fs.writeFileSync(path.join(dir,'projects/index.html'),bytes);fs.writeFileSync(path.join(dir,'_redirects'),'');
+    const fetchBytes=async file=>file==='api/build-sha.json'?Buffer.from(JSON.stringify(metadata)):file==='api/content-deploy-receipt.json'?Buffer.from(JSON.stringify(current)):bytes;
+    const result=await verifyLiveRetainedContent({receipt:current,candidateRoot:dir,fetchBytes});
+    assert.equal(result.phase,'post-deploy-retained-readback');assert.equal(result.exact,true);assert.equal(result.retainedContentCount,1);
+    await assert.rejects(verifyLiveRetainedContent({receipt:current,candidateRoot:dir,fetchBytes:async file=>file==='projects/index.html'?Buffer.from('wrong'):fetchBytes(file)}),/served bytes differ/);
+    metadata.contentLaneHead=original;
+    await assert.rejects(verifyLiveRetainedContent({receipt:current,candidateRoot:dir,fetchBytes}),/release association differs/);
+  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test('actual finalize CLI rejects dropped or tampered retained ledger before writing verification', () => {
+  const ledger=retainedRows(receipt([leaf('projects/index.html','project')]),stamp(original),baseline);
+  const valid={baselineSha:baseline,preparedArtifact:{},retainedContent:ledger,...retainedContentAssociation(ledger)};
+  const {retainedContent,...dropped}=valid,dir=fs.mkdtempSync(path.join(os.tmpdir(),'retained-finalize-'));
+  try{
+    const output=path.join(dir,'receipt.json'),verification=path.join(dir,'verification.json'),history=path.join(dir,'history.ndjson');
+    fs.writeFileSync(verification,'{}');
+    for(const current of [dropped,{...valid,retainedContentCount:999}]){
+      fs.writeFileSync(output,JSON.stringify(current));
+      assert.throws(()=>execFileSync(process.execPath,['scripts/build-content-release-receipt.mjs','--finalize','--output',output,'--verification-result',verification,'--history-output',history,'--continuity-output',path.join(dir,'continuity.json')],{stdio:['ignore','pipe','pipe']}),error=>/ledger and association must be paired|candidate association differs/.test(error.stderr.toString()));
+      assert.equal(fs.existsSync(history),false);
+      assert.deepEqual(JSON.parse(fs.readFileSync(output,'utf8')),current);
+    }
+  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});

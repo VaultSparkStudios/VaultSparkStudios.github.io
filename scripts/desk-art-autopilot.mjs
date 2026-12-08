@@ -28,6 +28,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from './lib/safe-spawn.mjs';
+import { stripVTControlCharacters } from 'node:util';
+import { redact } from './lib/secrets.mjs';
 import { appendRoutineReceiptAtomic, buildRoutineReceipt, ROUTINE_RECEIPT_LEDGER } from './lib/routine-session-receipt.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -215,7 +217,7 @@ function log(msg) {
 function sh(cmd, args, { cwd = WT, timeout = 30 * 60_000, input } = {}) {
   if (cmd === 'git' && process.platform === 'win32') args = ['-c', 'core.longpaths=true', ...args];
   const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', timeout, input, maxBuffer: 256 << 20, windowsHide: true });
-  return { status: r.status ?? 1, out: `${r.stdout || ''}${r.stderr || ''}` };
+  return { status: r.status ?? 1, actualStatus: r.status, out: `${r.stdout || ''}${r.stderr || ''}` };
 }
 const git = (...a) => sh('git', a);
 const node = (...a) => sh(process.execPath, a);
@@ -446,11 +448,30 @@ export function subscriptionEditionPlan(date, edition) {
     ['scripts/build-news-desk.mjs','--rebuild'],
   ];
 }
+export const EDITION_FAILURE_TAIL_LIMIT = 4096;
+export function sanitizedEditionFailureTail(output, scrub = redact) {
+  try {
+    // Remove terminal controls before redaction so escape sequences cannot split
+    // a known credential. Redact before truncating, including secrets crossing
+    // the tail boundary. This text only enters the existing private error log.
+    const plain = stripVTControlCharacters(String(output ?? '')).replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f\p{Cf}]/gu, '');
+    const safe = scrub(plain);
+    if (typeof safe !== 'string') throw Error('sanitizer unavailable');
+    return safe.trim().slice(-EDITION_FAILURE_TAIL_LIMIT) || '(no child output)';
+  } catch { return '(child output withheld: sanitization unavailable)'; }
+}
+
 export function runRequiredEditionCommands(commands, run) {
   const receipts = [];
   for (const command of commands) {
     const result = run(...command);
-    if (!result || result.status !== 0) throw Error('Desk edition step refused: ' + command[0]);
+    if (!result || result.status !== 0) {
+      const actualStatus = result && Object.hasOwn(result, 'actualStatus') ? result.actualStatus : result?.status;
+      const status = Number.isInteger(actualStatus) && actualStatus >= 0 ? String(actualStatus) : 'unknown';
+      const label = sanitizedEditionFailureTail(JSON.stringify(command));
+      const tail = sanitizedEditionFailureTail(result?.out);
+      throw Error(`Desk edition step refused: ${label} (exit ${status})\nChild output tail:\n${tail}`);
+    }
     receipts.push({command,actualExit:result.status,outputSha256:crypto.createHash('sha256').update(result.out||'').digest('hex')});
   }
   return receipts;

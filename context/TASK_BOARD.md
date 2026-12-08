@@ -1,3 +1,19 @@
+## S419 Desk recovery — delivered
+
+- [x] Fresh startup and audit for this native invocation; S419 binding preserved.
+- [x] Restore coherent staging and publish reviewed Desk content while retaining prior content.
+- [x] Restore zero-new-spend hosted scheduled authoring: actual Velox edition generated and deployed by normal schedule.
+- [x] Correct legacy model-availability reporting and verify exact-source required CI.
+- [x] Prepare canonical closeout write-back; actual commit/push/release acceptance is governed by [S419 closing evidence](../docs/visual-qa/S419-CLOSEOUT-RESULT.json), not this preparation checkbox.
+
+Next, separately scoped:
+
+- [ ] Preserve original S418 account/provider acceptance; establish an approved trusted actor/native-session path before full application promotion.
+- [ ] [SIL:1 S419] Evaluate source-faithfulness checks against the archived capability-overclaim fixtures; no new model or paid service is adopted by this task.
+- [ ] [SIL:1 S419] Reuse the isolated artifact-retaining evaluation harness and verify real scheduled runs before starting replacement-model experiments.
+
+Scaffold: three selected Delivery outcomes done; replacement-model experiments not adopted.
+
 ## S418 founder closeout — 2026-12-03
 
 - [x] Deliver all22 personalized catalog identities; staging, production and exact-candidate CI verified.
@@ -936,3 +952,8 @@ These entries report actual E8 results; they do not confer acceptance on a later
 - [ ] Complete Kit cleanup when private access exists and verify the Desk authoring owner repair.
 
 No live/native/provider/production acceptance or full arc closeout is inferred from offline code readiness.
+
+
+### S419 closing acceptance
+
+Actual final source/CI/main-push/staging/production acceptance is governed by [S419 closing evidence](../docs/visual-qa/S419-CLOSEOUT-RESULT.json). An absent or pending receipt does not establish completion. Detailed validation chronology is preserved verbatim in [the task archive](archive/TASK_BOARD_ARCHIVE.md). Full authenticated application acceptance remains separate.

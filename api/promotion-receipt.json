@@ -4,19 +4,19 @@
   "publicSafe": true,
   "note": "Post-promotion receipt. Observes what production actually serves and reconciles it against the promoted build. Honest-dark: any field we could not observe is null + <thing>Observed:false, never a fabricated pass.",
   "promoted": {
-    "sha": "f01a447c0321cca7ec86a0a439b983e7159a1595",
+    "sha": "4503931c23146a259a7443b5d60f6c4ace5f838d",
     "source": "api/build-sha.json"
   },
   "production": {
     "origin": "https://vaultsparkstudios-website.pages.dev",
     "sha": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
-    "contentLaneHead": "62b04b592f5e682180197ea28da2d5c8c3cf7827",
+    "contentLaneHead": "a6470a46a2e17beabf02587f59cdad81069c7ea1",
     "reachable": true,
     "reconciliation": "behind",
     "shellParity": {
-      "state": "matched",
-      "observedAt": "2026-12-03T05:17:08.511Z",
-      "ageHours": 2.4,
+      "state": "drift",
+      "observedAt": "2026-12-07T23:12:32.498Z",
+      "ageHours": 2,
       "stale": false,
       "maxAgeHours": 12,
       "source": "api/deploy-currency.json → shellParity"
@@ -91,18 +91,18 @@
   "reconciled": false,
   "receiptState": "degraded",
   "findings": [
-    "the repo has advanced past the last promotion: production serves 69b4772b, repo build-sha is f01a447c — a promotion backlog, not a stranded deploy (shell parity is 'matched', not drift)",
+    "production origin serves 69b4772b — OLDER than promoted 4503931c — stranded/stale deploy (shell parity observed as drift)",
     "7 console error(s) on the promoted artifact — 7 from Worker-only route(s) this Pages vantage cannot serve, 0 unexplained"
   ],
-  "generatedAt": "2026-12-03T07:41:52.627Z",
+  "generatedAt": "2026-12-08T01:13:03.374Z",
   "history": {
     "window": 20,
     "gradable": 20,
     "reconciled": 0,
     "reconciledPct": 0,
-    "lastStrandedAt": "2026-12-03T07:41:52.627Z",
-    "currentBehindStreak": 3,
-    "newestGradableAt": "2026-12-03T07:41:52.627Z",
+    "lastStrandedAt": "2026-12-08T01:13:03.374Z",
+    "currentBehindStreak": 9,
+    "newestGradableAt": "2026-12-08T01:13:03.374Z",
     "newestAgeHours": 0,
     "maxAgeHours": 48,
     "stale": false,

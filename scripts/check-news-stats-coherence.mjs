@@ -96,7 +96,7 @@ export function checkStoryPage(html, stats, where) {
   expect(pick('sourced fact', 'sourced facts'), stats.factCount, 'sourced facts');
   expect(pick('publisher', 'publishers'), stats.sourceCount, 'publishers');
   expect(pick('voice writing', 'voices writing'), stats.voiceCount, 'voices');
-  expect(pick('panel drawn', 'panels drawn'), stats.panels, 'panels');
+  expect(pick('panel drawn', 'panels drawn', 'panel caption', 'panel captions'), stats.panels, 'panels');
   expect(pick('call on record', 'calls on record'), stats.predictions.onRecord, 'calls on record');
 
   const label = parseSplitLabel(html);
@@ -199,6 +199,9 @@ function selfTest() {
     <strong class="desk-split-label">One voice on this one</strong>
     <span class="desk-axis-dot"></span>`;
   t('a coherent page passes', checkStoryPage(good, stats, 'x').length === 0);
+  const pendingCaption = good.replace('panel drawn', 'panel caption');
+  t('pending illustration caption copy keeps the same panel-count contract', checkStoryPage(pendingCaption, stats, 'x').length === 0);
+  t('a wrong pending caption count still fails', checkStoryPage(pendingCaption.replace('>1</span><span class="desk-stat-k">panel caption', '>9</span><span class="desk-stat-k">panel caption'), stats, 'x').some((error) => error.includes('panels rendered 9, derived 1')));
 
   // Mutation: a single wrong number must fail, or the gate is decorative.
   const wrongNumber = good.replace('<span class="desk-stat-n">2</span><span class="desk-stat-k">sourced facts</span>',

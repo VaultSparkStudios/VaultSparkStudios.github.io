@@ -54,12 +54,8 @@ export const AUTHORING_MODELS = Object.freeze([DEFAULT_MODEL, 'Qwen3.8-27B']);
  * several. A timeout or transport error is about the network, not the model.
  * Only "this endpoint cannot serve this model right now" earns a failover.
  */
-export function isEndpointUnavailable(result) {
-  if (!result || result.ok) return false;
-  if (result.state !== 'http-error') return false;
-  return /^HTTP (502|503|504)\b/.test(String(result.reason || ''))
-    || /failed to find endpoint candidates/i.test(String(result.reason || ''));
-}
+import { isEndpointUnavailable } from './desk-model-servability-result.mjs';
+export { isEndpointUnavailable } from './desk-model-servability-result.mjs';
 
 /**
  * Reasoning models bill reasoning tokens against max_tokens FIRST. A budget

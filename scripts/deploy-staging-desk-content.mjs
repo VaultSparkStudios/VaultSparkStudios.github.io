@@ -77,7 +77,7 @@ function emitGithub(value) {
   fs.appendFileSync(process.env.GITHUB_OUTPUT, `staging_paths=${value.paths.length}\nstaging_delta=${value.paths.length ? 'yes' : 'no'}\nstaging_head=${value.head}\nstaging_baseline=${value.baseline}\n`);
 }
 
-export function assertDeskVariantPackageBounds({files,manifestBytes,totalBytes}){if(!Number.isSafeInteger(files)||files<1||files>512||!Number.isSafeInteger(manifestBytes)||manifestBytes<1||manifestBytes>524288||!Number.isSafeInteger(totalBytes)||totalBytes<0||totalBytes>150*1024*1024)throw Error('Prepared archive receiver limits');}
+export function assertDeskVariantPackageBounds({files,manifestBytes,totalBytes}){if(!Number.isSafeInteger(files)||files<1||files>1024||!Number.isSafeInteger(manifestBytes)||manifestBytes<1||manifestBytes>524288||!Number.isSafeInteger(totalBytes)||totalBytes<0||totalBytes>150*1024*1024)throw Error('Prepared archive receiver limits');}
 
 export function packageDeskVariantArchive({root=ROOT,artifact}) {
   const ctx=loadDeskVariant({root,planFile:artifact.planFile,candidateRoot:artifact.preparedRoot,role:'staging'}),{plan}=ctx;

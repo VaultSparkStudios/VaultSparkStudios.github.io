@@ -138,6 +138,16 @@ export const DRIFT_META = {
   'recurring-remedy-runners': { driftClass: 'local-broken', blocking: false },
   // S400: a vulnerable PHP runtime is a hard fail; stale/partial receipts only warn.
   'php-exposure':      { driftClass: 'local-broken', blocking: true },
+  // S435: advisory. Non-green means the inventory or the drill is missing or past 35d —
+  // a derived artifact to regenerate. The posture it reports is a known gap, never a block.
+  'pqc-posture':       { driftClass: 'derived-stale', blocking: false },
+  // S436: a backup lane that does not seal while the repo expects it to is this repo's own
+  // lane in the wrong state. Never blocking: the fix is a host deploy, which is founder-approved.
+  'backup-sealing':    { driftClass: 'local-broken', blocking: false },
+  // S438: the newest restore rehearsal of a cloud database has findings, or there is none.
+  // This repo's own lane and tool. Never blocking: an export written by the old exporter
+  // fails schema statements until the corrected one is deployed to the host (founder-run).
+  'restore-rehearsal': { driftClass: 'local-broken', blocking: false },
   manifest:              { driftClass: 'local-broken', blocking: true },
   'supabase-rls-exposure': { driftClass: 'local-broken', blocking: true },
   // S425: a hidden instruction or poisoned agent hook is an active compromise vector — blocking.

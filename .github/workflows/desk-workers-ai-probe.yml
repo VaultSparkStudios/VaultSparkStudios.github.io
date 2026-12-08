@@ -1,0 +1,27 @@
+name: The Desk — Workers AI Credential Probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts/probe-desk-workers-ai.mjs
+            scripts/lib/desk-workers-ai.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Qualify the scoped credential on the confirmed Free account
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DESK_WORKERS_AI_TOKEN: ${{ secrets.DESK_WORKERS_AI_TOKEN }}
+          DESK_WORKERS_AI_FREE_CONFIRMED: Workers Free
+        run: node scripts/probe-desk-workers-ai.mjs

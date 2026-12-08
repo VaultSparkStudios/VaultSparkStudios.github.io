@@ -129,3 +129,36 @@ Original S370 score retained. Private CDR and recipient evidence excluded from p
 - Locate the actual SIL anchor before filtering routine churn; missing history is unmeasured and nonpassing.
 - Generated persona indentation is intentionally normalized; compare only that formatting on exact routes. Never normalize security attributes or substantive content.
 - Partial nav/spine regeneration must be followed by build-shell-assets to restore SRI. Preserve real screenshot review dates and rerun source checks after the final merge.
+
+
+## S419 — 2026-12-07 — verified Desk recovery
+
+The Desk recovery is verified. The normal scheduled run47889306354 authored Meta Contributes Velox through the fixed Cloudflare Workers Free route on attempt3 at18:24:51UTC. Its immutable artifact16091658098 passed source/prose/date/image review. Native staging-first release47891086455 succeeded; production serves the exact article text and its prepared Pages bytes at content head0f18ad611df372b10cb22c22d833616934d411b9. Application baseline69b4772b and the existing Worker remain separate from this content release. No billing upgrade or paid fallback was enabled; routine operation is hosted and does not need a desktop session.
+
+Earlier staging repair restored11 missing assets and verified69 baseline references. The typed receiver capacity now admits the reviewed657-path Desk package while preserving its other bounds and authority. Prior212 non-Desk content files were retained and verified after the first release. Exact source5c25ba071efba7d08582b17b42f84667abe7b48f passed all three required workflows:565 build checks,122 owning tests,149 drafter tests,773 browser cases with56 existing credential skips, accessibility and local/staging Lighthouse. The legacy availability diagnostic now distinguishes unknown, unavailable, degraded and healthy results without calling zero completions healthy.
+
+Replacement-model research is not a shipped feature. Gemma protocol access worked, but its retained article failed factual review and was never promoted. The retry-feedback patch is preserved in a named stash and the isolated evaluation branch; the prospective semantic-review design remains unimplemented. Stop those experiments for this Delivery scope. Known limits remain: single-source reports and pending procedural illustrations are disclosed, AI commentary may be wrong, and one successful scheduled edition does not guarantee every future slot.
+
+The three selected S419 Desk outcomes are achieved. The larger original arc is not complete: original S418 authenticated account/provider journeys remain unproved, and no full application/authentication promotion is claimed. Existing staging-only guard work remains unapplied; the owner/native-session question has no supported desktop-free reply in the refreshed Ark digest. Keep that dependency separate from the delivered Desk repair. All owned temporary workflow holds were restored and read back active; no owned timer remains running.
+
+Evidence: public normal run47889306354, release47891086455 and [Velox article](https://vaultsparkstudios.com/news/2026-12-07/meta-is-contributing-velox-to-the-linux-foundation/); private acceptance records are under ignored .cache/S419. Do not restart a new arc on continuation or borrow old S418 completion. Unadopted retry source is preserved in a named stash and s419/free-model-evaluation; no Gemma or semantic-review promotion occurred.
+
+Independent-review chronology: the scheduled Velox article was authored at18:24UTC and published at18:28UTC. The source/prose/art review recorded during this closeout was retrospective. The original predeployment independent-review criterion is not proved; these records accept the live current state without inventing prior review.
+
+
+### S419 explicit closeout continuation memory
+
+Founder explicitly requested /closeout, all memory/context/CDR/task-board updates, normal main commit/push and gated staging/production deployment. The prior autopilot stopped before commit: 107/108 executed build steps passed, with api/index.html stale at step108. Its source-derived machine-readable time has been regenerated; displayed date and page layout are unchanged. This failed partial run is retained, and current validation/publication remain pending. Full application promotion still requires the affected positive authenticated journeys; a separate Obelisk owner signature is not required.
+
+
+### S419 frozen-source verification recovery
+
+Closing validation recovery: the full retry passed172 executed steps and stopped at173/565 because active visual/mobile evidence still describes the prior edition and candidate. Those stale receipts are not current acceptance. Refresh actual browser captures and the215-cell mobile audit against a frozen closing source, then rerun qualification. A preparatory local commit freezes the records; it is not a successful closeout, push, deployment or global goal completion. Use the preservation-capable Desk release only; generic hotfix composition is excluded because it would discard newer content. Full application and non-Desk runtime projections remain held for the affected authenticated journeys.
+
+
+### S419 closing evidence reference
+
+Final closing source, required CI, actual main push, staging/production deployment and retained-content readback are governed by [the S419 closing evidence receipt](../docs/visual-qa/S419-CLOSEOUT-RESULT.json). Until that receipt exists and reports the relevant acceptance, no final publication is inferred. This stable evidence reference permits actual deployment results to be recorded after source qualification without changing the reviewed application or pretending future success. The three Desk recovery outcomes remain delivered; the original full application stays partial on its affected authenticated journeys. No separate Obelisk owner signature is a deployment requirement. Non-Desk runtime projections stay with that application hold; the preservation-capable Desk release is the selected release path.
+
+
+S419 closing check update: two complete565/565 local suites passed. Final push/release remains governed by the linked closing receipt; full application remains held.

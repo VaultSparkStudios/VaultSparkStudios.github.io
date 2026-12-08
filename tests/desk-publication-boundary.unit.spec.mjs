@@ -310,10 +310,11 @@ test('actual producer, credential-free package and Pages dist owner consume prep
 });
 
 import {assertDeskVariantPackageBounds} from '../scripts/deploy-staging-desk-content.mjs';
-test('schema2 package bounds accept512 files and524288 manifest bytes, refuse the next value without widening total bytes',()=>{
- assertDeskVariantPackageBounds({files:512,manifestBytes:524288,totalBytes:150*1024*1024});
- for(const bounds of [{files:513,manifestBytes:524288,totalBytes:1},{files:512,manifestBytes:524289,totalBytes:1},{files:1,manifestBytes:1,totalBytes:150*1024*1024+1}])assert.throws(()=>assertDeskVariantPackageBounds(bounds),/receiver limits/);
+test('schema2 package bounds accept1024 files and524288 manifest bytes, refuse the next value without widening total bytes',()=>{
+ assertDeskVariantPackageBounds({files:1024,manifestBytes:524288,totalBytes:150*1024*1024});
+ assertDeskVariantPackageBounds({files:657,manifestBytes:345084,totalBytes:42698084});
+ for(const bounds of [{files:1025,manifestBytes:524288,totalBytes:1},{files:1024,manifestBytes:524289,totalBytes:1},{files:1,manifestBytes:1,totalBytes:150*1024*1024+1}])assert.throws(()=>assertDeskVariantPackageBounds(bounds),/receiver limits/);
 });
-test('actual receiver schema2 caps are512 and524288 while legacy300 and200000 stay strict',()=>{
- const root=path.resolve(import.meta.dirname,'..');const result=spawnSync(process.platform==='win32'?'python':'python3',['scripts/ci/staging-desk-receiver.py','--self-test'],{cwd:root,encoding:'utf8',windowsHide:true,timeout:30000});assert.equal(result.status,0,result.stderr);assert.match(result.stdout,/variant512\/524288 and legacy300\/200000/);
+test('actual receiver schema2 caps are1024 and524288 while legacy300 and200000 stay strict',()=>{
+ const root=path.resolve(import.meta.dirname,'..');const result=spawnSync(process.platform==='win32'?'python':'python3',['scripts/ci/staging-desk-receiver.py','--self-test'],{cwd:root,encoding:'utf8',windowsHide:true,timeout:30000});assert.equal(result.status,0,result.stderr);assert.match(result.stdout,/variant1024\/524288 and legacy300\/200000/);
 });

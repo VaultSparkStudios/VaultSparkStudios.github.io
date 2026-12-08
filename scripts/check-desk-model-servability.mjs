@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// @verification-scope doctor — networked advisory probe of the Desk's declared authoring models.
+// @verification-scope doctor — networked advisory probe of legacy Hetzner models.
+// This does not measure the scheduled Workers AI route or prove hosted story acceptance.
 /**
  * check-desk-model-servability.mjs  (S355)
  *
@@ -24,24 +25,21 @@
  *                 429 quota, truncated or empty answer). That is about the
  *                 environment or the account, never evidence about the model.
  *
- * Exit: 1 when any declared model is unservable, else 0. Unmeasured never fails.
+ * Aggregate availability is separate from model diagnosis: a route-level 404
+ * proves authoring unavailable without proving that any model was retired.
+ * Exit: 0 only when all declared models answered; 1 for a known unservable
+ * model; 2 for incomplete measurement. The doctor keeps this probe advisory.
  * Modes: (default) human output · --json · --self-test (offline, no credentials)
  */
 
 import process from 'node:process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AUTHORING_MODELS, chatOnce, isEndpointUnavailable } from './lib/desk-inference.mjs';
+import { AUTHORING_MODELS, chatOnce } from './lib/desk-inference.mjs';
+import { classify, authoringAvailability, probeExitCode } from './lib/desk-model-servability-result.mjs';
+export { classify, authoringAvailability, probeExitCode } from './lib/desk-model-servability-result.mjs';
 
 const PROMPT = [{ role: 'user', content: 'Reply with the single word: ready' }];
-
-export function classify(result) {
-  if (result && result.ok) return 'servable';
-  if (isEndpointUnavailable(result)) return 'unservable';
-  const reason = String(result?.reason || '');
-  if (result?.state === 'http-error' && reason.startsWith('HTTP 404') && /model/i.test(reason)) return 'unservable';
-  return 'unmeasured';
-}
 
 export async function probeModels(models, probe) {
   const rows = [];
@@ -52,7 +50,8 @@ export async function probeModels(models, probe) {
   }
   const unservable = rows.filter((r) => r.verdict === 'unservable');
   return {
-    ok: unservable.length === 0,
+    ok: rows.length > 0 && rows.every((r) => r.verdict === 'servable'),
+    availability: authoringAvailability(rows),
     declared: models.length,
     servable: rows.filter((r) => r.verdict === 'servable').map((r) => r.model),
     unservable: unservable.map((r) => r.model),
@@ -94,9 +93,29 @@ async function selfTest() {
   const dead = await probeModels(['primary', 'standby'], async (m) => (m === 'primary' ? results.retired503 : results.primary));
   cases.push(['a dead primary behind a live standby still fails the probe', !dead.ok && dead.unservable.join() === 'primary' && !dead.primaryServable]);
   const offline = await probeModels(['primary', 'standby'], async () => results.noCreds);
-  cases.push(['no credentials anywhere is unmeasured, never a failure', offline.ok && offline.unmeasured.length === 2]);
+  cases.push(['missing credentials stay unmeasured and cannot pass', !offline.ok && offline.availability === 'unmeasured' && offline.unmeasured.length === 2 && probeExitCode(offline) === 2]);
   const threw = await probeModels(['primary'], async () => { throw new Error('boom'); });
-  cases.push(['a probe that throws is unmeasured, not a crash', threw.ok && threw.rows[0].state === 'probe-threw']);
+  cases.push(['a probe that throws is unmeasured, not a crash or pass', !threw.ok && threw.availability === 'unmeasured' && threw.rows[0].state === 'probe-threw' && probeExitCode(threw) === 2]);
+  cases.push(['a dead primary with a live standby is degraded with its original failure', dead.availability === 'degraded' && probeExitCode(dead) === 1]);
+  let calls = 0;
+  const missingRoute = await probeModels(['primary', 'standby'], async () => { calls += 1; return results.route404; });
+  cases.push(['route 404 means unavailable authoring, never a model retirement or pass', !missingRoute.ok && missingRoute.availability === 'unavailable' && missingRoute.unservable.length === 0 && missingRoute.unmeasured.length === 2 && probeExitCode(missingRoute) === 2]);
+  cases.push(['a shared route failure adds no retry beyond one probe per declared model', calls === 2]);
+  for (const [name, result, availability] of [
+    ['quota', results.quota, 'unavailable'],
+    ['timeout', results.timeout, 'unmeasured'],
+    ['transport', { ok: false, state: 'transport-error', reason: 'connection refused' }, 'unmeasured'],
+    ['empty response', results.empty, 'unmeasured'],
+  ]) {
+    const summary = await probeModels(['primary'], async () => result);
+    cases.push([`${name} preserves its state and never passes without a completion`, !summary.ok && summary.availability === availability && summary.rows[0].state === result.state && summary.unservable.length === 0 && probeExitCode(summary) === 2]);
+  }
+  const successful = await probeModels(['primary', 'standby'], async () => results.primary);
+  cases.push(['successful completions prove available authoring and exit zero', successful.ok && successful.availability === 'available' && successful.servable.length === 2 && probeExitCode(successful) === 0]);
+  const partial = await probeModels(['primary', 'standby'], async (model) => model === 'primary' ? results.primary : results.timeout);
+  cases.push(['a measured primary with an unknown standby remains degraded, not a complete pass', !partial.ok && partial.availability === 'degraded' && probeExitCode(partial) === 2]);
+  const none = await probeModels([], async () => { throw Error('must not run'); });
+  cases.push(['an empty model list is unmeasured, never vacuously available', !none.ok && none.availability === 'unmeasured' && probeExitCode(none) === 2]);
   cases.push(['the declared list is the one chat() fails over through', Array.isArray(AUTHORING_MODELS) && AUTHORING_MODELS.length >= 2]);
 
   const failed = cases.filter(([, ok]) => !ok);
@@ -109,15 +128,16 @@ async function main() {
   const summary = await probeModels([...AUTHORING_MODELS], liveProbe);
   if (process.argv.includes('--json')) {
     console.log(JSON.stringify({ generatedAt: new Date().toISOString(), ...summary }));
-    return summary.ok ? 0 : 1;
+    return probeExitCode(summary);
   }
   for (const row of summary.rows) {
     console.log(`  ${row.verdict.padEnd(10)} ${row.model}${row.reason ? ` — ${row.state}: ${row.reason}` : ''}`);
   }
   if (!summary.ok) {
-    console.error(`check-desk-model-servability ⛔ ${summary.unservable.length}/${summary.declared} declared model(s) unservable: ${summary.unservable.join(', ')}`);
-    if (!summary.primaryServable) console.error('  the primary is not answering; editions are being authored by the standby (or not at all).');
-    return 1;
+    console.error(`check-desk-model-servability ⚠ authoring ${summary.availability} · ${summary.servable.length}/${summary.declared} declared model(s) servable`);
+    if (summary.unservable.length) console.error(`  unservable: ${summary.unservable.join(', ')}`);
+    if (summary.unmeasured.length) console.error(`  model status unmeasured: ${summary.unmeasured.join(', ')}`);
+    return probeExitCode(summary);
   }
   const scope = summary.unmeasured.length ? ` · ${summary.unmeasured.length} unmeasured` : '';
   console.log(`check-desk-model-servability ✓ ${summary.servable.length}/${summary.declared} declared model(s) servable${scope}`);

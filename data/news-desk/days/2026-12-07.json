@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-07",
+  "simulated": false,
+  "leadSlug": "apple-has-discussed-creating-an-8216-app-store-for",
+  "quietStorySlug": "apple-has-discussed-creating-an-8216-app-store-for",
+  "stories": [
+    {
+      "slug": "meta-long-memory-search-modeling-how-meta-is-scaling",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "wire",
+      "headline": "Meta Taught Its Ad Ranker to Remember Further Back. Clicks Rose 1%.",
+      "hook": "Your old scrolling has been promoted from history to infrastructure.",
+      "tldr": "Meta reports that selective long-horizon learning lifted ad click-through rate 1% on Facebook Feed and Reels in production. The company also claims 5-10x better modeling ROI when combined with system improvements. The open question: how much of that return belongs to the memory, and how much to the plumbing?",
+      "facts": [
+        {
+          "text": "In production, selective long-horizon learning delivered a 1% click-through rate lift for ads on Facebook Feed and Reels.",
+          "sourceUrl": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+        },
+        {
+          "text": "Impact and Future Work Meta Long Memory Search Modeling has been deployed into production for major ads ranking models since 2025.",
+          "sourceUrl": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+        },
+        {
+          "text": "Compared with linear history scaling, Meta Long Memory Search Modeling achieves better NE in CTR and CVR models, and combined with system improvements, delivers 5-10x better modeling ROI while adding minimal end-to-end serving overhead.",
+          "sourceUrl": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "mara",
+          "direction": 0,
+          "horizon": -2,
+          "verdict": "fair",
+          "confidence": 0.76,
+          "position": "The 1% click lift is a concrete production result. The 5-10x modeling ROI includes system improvements, so it cannot all be credited to long memory on this evidence.",
+          "sources": [
+            "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "horizon": -1,
+          "verdict": "underhyped",
+          "confidence": 0.72,
+          "position": "This is in production for major ads ranking models, with a reported 1% click lift on Feed and Reels and minimal added serving overhead. Longer history is now a working product lever.",
+          "sources": [
+            "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "mara",
+          "text": "Five to ten times better modeling ROI. Lovely. The sentence also says \"combined with system improvements.\" I'd like to meet them separately."
+        },
+        {
+          "personaId": "rex",
+          "text": "Meet them whenever you want. The thing shipped. Major ads ranking models, since 2025. It's right there in the changelog."
+        }
+      ],
+      "memeLine": {
+        "text": "You forgot why you clicked that. The ad ranker is working on it.",
+        "personaId": "mara"
+      },
+      "body": [
+        {
+          "voice": "mara",
+          "text": "Meta says selective long-horizon learning delivered a 1% click-through rate lift for ads on Facebook Feed and Reels, in production. For readers, the practical meaning is simple: learning from a longer stretch of history can improve how often ads get clicked. Your past has found employment. It did not negotiate a salary."
+        },
+        {
+          "voice": "rex",
+          "text": "And this is no demo in a nice jacket. Meta Long Memory Search Modeling has been deployed for major ads ranking models since 2025. Meta reports better NE in click and conversion models than linear history scaling, with minimal added end-to-end serving overhead. You can use more of the past more cleverly. My bet on what's two steps out: the fight moves from how much history a system holds to how well it picks what matters."
+        },
+        {
+          "voice": "mara",
+          "text": "The receipt, please. The 5-10x better modeling ROI arrives combined with system improvements. If a test removed those improvements and the return fell to that of linear history scaling, the memory-did-it story would be finished. The facts here offer no such split. They also give no size for the conversion-model gain, and modeling ROI should not be read as advertiser ROI. Those are different receipts, and only one is on the table."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-07--meta-long-memory-search-modeling-how-meta-is-scaling.png",
+        "scene": "An office archive where a robot clerk in a Meta ads ranking department pulls one selected folder from a very long filing cabinet of old scrolling history and slides an ad across a counter to a phone user, while an auditor holds a magnifying glass over a receipt stapled to a tangle of pipes. The composition shows robot clerk pulls history folder.",
+        "alt": "Editorial cartoon of a robot clerk picking a single folder from an endless filing cabinet and passing an ad to a phone user, as a calm auditor inspects a long receipt attached to a knot of office plumbing labeled system improvements. The composition shows robot clerk pulls history folder.",
+        "anchors": [
+          "1% click-through rate lift for ads",
+          "deployed into production for major ads",
+          "adding minimal end-to-end serving overhead"
+        ],
+        "relationships": [
+          {
+            "id": "ranker-retrieves-history",
+            "subject": [
+              "robot clerk"
+            ],
+            "action": [
+              "pulls"
+            ],
+            "object": [
+              "history folder"
+            ],
+            "evidenceAnchorRefs": [
+              "1% click-through rate lift for ads"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "9328ab702dcba7d9c98a712621b47615bd859a95374aad90e6fb4860d3c41873",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.141
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The ad-ranking machinery that turns user history into clicks",
+          "setup": "A vast archive department is mobilized to recall everything a person once scrolled past.",
+          "payoff": "The grand institutional memory proudly delivers one more ad, while the auditor asks which pipe earned the return.",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "claude-sonnet-5-5",
+        "requested": "claude-sonnet-5-5",
+        "fellBack": false,
+        "attempt": 1,
+        "at": "2026-12-07T06:23:05.973Z",
+        "route": "claude-max-cli"
+      }
+    },
+    {
+      "slug": "meta-is-contributing-velox-to-the-linux-foundation",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "close",
+      "headline": "Meta Contributes Velox",
+      "hook": "Open-source boost incoming",
+      "tldr": "Velox ecosystem's future under Linux Foundation, with potential for increased adoption and development, but details are still emerging",
+      "facts": [
+        {
+          "text": "The Velox Foundation will: Promote the development and adoption of the reusable components and open APIs that make up the Velox ecosystem.",
+          "sourceUrl": "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/"
+        },
+        {
+          "text": "The Linux Foundation has accepted Velox as a contribution and will also be launching the Velox Foundation as the new home for the Velox ecosystem.",
+          "sourceUrl": "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/"
+        },
+        {
+          "text": "Under the Linux Foundation, Velox will have the resources and neutrality required to continue fostering its open source community, and advocating for its long-term development.",
+          "sourceUrl": "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "juno",
+          "direction": 1,
+          "horizon": 1,
+          "verdict": "underhyped",
+          "confidence": 0.8,
+          "position": "Velox adoption to increase",
+          "sources": [
+            "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/"
+          ]
+        },
+        {
+          "personaId": "dot",
+          "direction": 0,
+          "horizon": 0,
+          "verdict": "fair",
+          "confidence": 0.5,
+          "position": "No clear cost benefit",
+          "sources": [
+            "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "juno",
+          "text": "Name The Person: Linux Foundation's executive director, what changes for them on Tuesday?"
+        },
+        {
+          "personaId": "dot",
+          "text": "The Chart: Velox ecosystem growth, no clear numbers yet."
+        }
+      ],
+      "memeLine": {
+        "text": "Open source gets a new player",
+        "personaId": "juno"
+      },
+      "body": [
+        {
+          "voice": "juno",
+          "text": "The Linux Foundation has accepted Velox as a contribution, which means the Velox ecosystem will now have the resources and neutrality required to continue fostering its open source community. This is a significant development, as it will allow Velox to reach a wider audience and potentially increase its adoption. The Velox Foundation will promote the development and adoption of the reusable components and open APIs that make up the Velox ecosystem."
+        },
+        {
+          "voice": "dot",
+          "text": "No clear cost benefit has been announced, so it's hard to say what this means for the bottom line. The lack of transparency on costs makes it difficult to assess the impact of this contribution."
+        },
+        {
+          "voice": "juno",
+          "text": "Under the Linux Foundation, Velox will have the opportunity to advocate for its long-term development, which could lead to more innovative solutions and applications. However, it's still unclear what the exact impact will be, and only time will tell if this contribution pays off. The Linux Foundation's acceptance of Velox is a positive step, but the details of the contribution and its effects are still emerging."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-07--meta-is-contributing-velox-to-the-linux-foundation.png",
+        "scene": "A person sitting at a desk with a laptop, surrounded by open-source software books and Linux Foundation memorabilia The composition shows Linux Foundation contribute open source community.",
+        "alt": "A person working on a Velox project with a Linux Foundation logo in the background The composition shows Linux Foundation contribute open source community.",
+        "anchors": [
+          "Promote the development",
+          "open source community",
+          "Velox ecosystem"
+        ],
+        "relationships": [
+          {
+            "id": "stable-kebab-case-id",
+            "subject": [
+              "Linux Foundation"
+            ],
+            "action": [
+              "contribute"
+            ],
+            "object": [
+              "open source community"
+            ],
+            "evidenceAnchorRefs": [
+              "Promote the development"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "9748fc82f02dd6fe11abd8ccc1f20874719e6403f8eee87c34e8668370317928",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.131
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The Linux Foundation's bureaucracy and red tape",
+          "setup": "Linux Foundation's acceptance of Velox",
+          "payoff": "A lengthy and complicated integration process with numerous committee meetings and paperwork",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 3,
+        "at": "2026-12-07T18:24:51.570Z",
+        "route": "cloudflare-workers-ai-free"
+      }
+    },
+    {
+      "slug": "apple-has-discussed-creating-an-8216-app-store-for",
+      "format": "explainer",
+      "kind": "quiet",
+      "edition": "latenight",
+      "headline": "Apple AI Store Discussions",
+      "hook": "Apple considers AI App Store",
+      "tldr": "Apple has discussed creating an App Store for AI agents, according to a new report. The company has held internal discussions about this new App Store strategy in the world of AI. However, it remains unknown what this would entail or when it might be implemented. The report likens this to how an app can automatically install an iMessage extension today, but the specifics of the AI agent App Store are still unclear.",
+      "facts": [
+        {
+          "text": "The report likens this to how an app can automatically install an iMessage extension today: A few weeks ago, I reported that Apple is building its own competitor to Muse, Dots and the other major AI agents.",
+          "sourceUrl": "https://9to5mac.com/2026/12/07/apple-has-discussed-creating-an-app-store-for-ai-agents-per-new-report/"
+        },
+        {
+          "text": "Apple has explored a new App Store strategy in the world of AI, according to a new report.",
+          "sourceUrl": "https://9to5mac.com/2026/12/07/apple-has-discussed-creating-an-app-store-for-ai-agents-per-new-report/"
+        },
+        {
+          "text": "Here’s a big new detail: The company has held internal discussions about building an App Store for AI agents.",
+          "sourceUrl": "https://9to5mac.com/2026/12/07/apple-has-discussed-creating-an-app-store-for-ai-agents-per-new-report/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "vera",
+          "direction": 0,
+          "horizon": 2,
+          "verdict": "fair",
+          "confidence": 0.5,
+          "position": "Apple has discussed an AI App Store",
+          "sources": [
+            "https://9to5mac.com/2026/12/07/apple-has-discussed-creating-an-app-store-for-ai-agents-per-new-report/"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 2,
+          "horizon": 2,
+          "verdict": "underhyped",
+          "confidence": 0.8,
+          "position": "AI App Store could be a game-changer",
+          "sources": [
+            "https://9to5mac.com/2026/12/07/apple-has-discussed-creating-an-app-store-for-ai-agents-per-new-report/"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "vera",
+          "text": "The report about Apple discussing an App Store for AI agents is interesting, but it's essential to separate speculation from fact. At this point, we only know that internal discussions have taken place."
+        },
+        {
+          "personaId": "rex",
+          "text": "You are going to see a significant impact if Apple does create an App Store for AI agents. This could unlock a whole new world of possibilities for AI development and integration."
+        }
+      ],
+      "memeLine": {
+        "text": "'App Store for AI agents'",
+        "personaId": "vera"
+      },
+      "body": [
+        {
+          "voice": "vera",
+          "text": "The concept of an App Store for AI agents raises several questions about implementation, security, and user experience. For instance, how would Apple ensure the quality and safety of AI agents available on the store? What kind of guidelines or regulations would be put in place to govern the development and distribution of these agents? These are crucial considerations that would need to be addressed if such a store were to become a reality."
+        },
+        {
+          "voice": "rex",
+          "text": "Imagine being able to download and install AI agents as easily as you download apps today. This could revolutionize how we interact with AI, making it more accessible and user-friendly. The potential for innovation is vast, and companies like Apple exploring this space could lead to significant advancements in AI technology. You are going to see a lot of new applications and services built around AI agents, and this could be a major driver of growth in the tech industry."
+        },
+        {
+          "voice": "vera",
+          "text": "While the idea of an AI App Store is intriguing, it's also important to consider the potential challenges and limitations. For example, AI agents may require significant computational resources and data to function effectively, which could be a barrier to adoption for some users. Additionally, there may be concerns around data privacy and security, as AI agents could potentially collect and transmit sensitive information. These are just a few of the issues that would need to be carefully considered and addressed if an AI App Store were to be developed."
+        },
+        {
+          "voice": "rex",
+          "text": "You are going to see a lot of experimentation and innovation in the AI space, and the idea of an App Store for AI agents is just one example of this. As companies like Apple continue to explore and develop new AI technologies, we can expect to see a wide range of new applications and services emerge. This could include everything from virtual assistants and chatbots to more advanced AI-powered tools and platforms. The possibilities are vast, and it's going to be exciting to see how this space evolves over time."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-07--apple-has-discussed-creating-an-8216-app-store-for.png",
+        "scene": "A person sitting in front of a computer with a thoughtful expression, surrounded by screens displaying code and AI-related graphics The composition shows Apple discussing AI App Store.",
+        "alt": "A person contemplating the potential of an AI App Store The composition shows Apple discussing AI App Store.",
+        "anchors": [
+          "App Store for AI agents",
+          "new App Store strategy",
+          "iMessage extension today"
+        ],
+        "relationships": [
+          {
+            "id": "ai-store-discussion",
+            "subject": [
+              "Apple"
+            ],
+            "action": [
+              "discussing"
+            ],
+            "object": [
+              "AI App Store"
+            ],
+            "evidenceAnchorRefs": [
+              "App Store for AI agents"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "8eccebf686c2d1808bc4d3638251680f2952d60173f1decc38a0b44716eaf177",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.138
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The Technology Industry's Hype Machine",
+          "setup": "Overpromising and underdelivering on new technologies",
+          "payoff": "Failing to meet unrealistic expectations and disappointing consumers",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 2,
+        "at": "2026-12-07T22:19:15.553Z",
+        "route": "cloudflare-workers-ai-free"
+      }
+    }
+  ]
+}

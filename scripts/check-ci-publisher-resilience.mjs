@@ -59,6 +59,13 @@ const NETWORK_CALL = [
 // from being misclassified as a Node publisher dependency.
 const NETWORK_FREE_MARKER = /@ci-publisher-network-free\b/;
 
+// These reviewed deployment verifiers write proof artifacts, but must stop a
+// release on ANY unverified network read (including transient provider failures).
+// The marker records intent; explicit registration prevents an arbitrary data
+// publisher from opting itself out with a comment. Neither invocation is tolerant.
+const REVIEWED_DEPLOYMENT_VERIFIERS = new Set(['retain-content-overlay.mjs']);
+const DEPLOYMENT_VERIFIER_MARKER = /^\/\/ @ci-publisher-verifier deployment-preservation\s*$/m;
+
 // ── S341: the publisher's OTHER half ────────────────────────────────────────
 // Everything above measures the GENERATE half of a publisher: whether the node
 // script survives a transient upstream 5xx. A publisher is two transactions,
@@ -121,15 +128,20 @@ function parseWorkflowInvocations(src) {
   return invocations;
 }
 
-function scriptFlags(scriptName) {
-  const p = join(ROOT, 'scripts', scriptName);
-  if (!existsSync(p)) return { exists: false };
-  const code = readFileSync(p, 'utf8');
+export function classifyScriptSource(scriptName, code) {
   const isNetwork = !NETWORK_FREE_MARKER.test(code) && NETWORK_CALL.some((re) => re.test(code));
   const isPublisher = PUBLISHER_WRITE.test(code) && PUBLISHER_PATHS.test(code);
   const hasDegrade = DEGRADE_MARKER.some((re) => re.test(code));
-  return { exists: true, isNetwork, isPublisher, hasDegrade };
+  const isVerifier = REVIEWED_DEPLOYMENT_VERIFIERS.has(scriptName) && DEPLOYMENT_VERIFIER_MARKER.test(code);
+  return { exists: true, isNetwork, isPublisher, hasDegrade, isVerifier };
 }
+
+function scriptFlags(scriptName) {
+  const p = join(ROOT, 'scripts', scriptName);
+  return existsSync(p) ? classifyScriptSource(scriptName, readFileSync(p, 'utf8')) : { exists: false };
+}
+
+export const requiresTransientDegrade = (inv, flags) => Boolean(inv.liveInvocation && !inv.tolerant && flags.exists && flags.isNetwork && flags.isPublisher && !flags.isVerifier && !flags.hasDegrade);
 
 function deskArtworkGuardFinding(src) {
   const rebuild = src.indexOf('node scripts/build-news-desk.mjs --rebuild');
@@ -213,11 +225,8 @@ function audit(workflowFiles = listWorkflowFiles()) {
     const src = readFileSync(join(WF_DIR, wf), 'utf8');
     if (!UNATTENDED_TRIGGER.test(src)) continue;
     for (const inv of parseWorkflowInvocations(src)) {
-      if (!inv.liveInvocation || inv.tolerant) continue;
       const f = scriptFlags(inv.script);
-      if (!f.exists || !f.isNetwork || !f.isPublisher) continue;
-      if (f.hasDegrade) continue;
-      findings.push({ workflow: wf, script: inv.script });
+      if (requiresTransientDegrade(inv, f)) findings.push({ workflow: wf, script: inv.script });
     }
   }
   if (workflowFiles.includes('news-publish.yml')) {
@@ -259,6 +268,20 @@ function selfTest() {
   assert(PUBLISHER_WRITE.test('fs.writeFileSync(OUT, x)') && PUBLISHER_PATHS.test(`const OUT = 'api/ci-status.json'`), 'api/ writer is a publisher');
   assert(DEGRADE_MARKER.some((r) => r.test('export function isTransientGhError(err){}')), 'isTransientGhError is a degrade marker');
   assert(DEGRADE_MARKER.some((r) => r.test('const r = ghSafe(...)')), '*Safe wrapper is a degrade marker');
+
+  const proofSource = '// @ci-publisher-verifier deployment-preservation\nconst OUT = "api/proof.json"; await fetch(url); fs.writeFileSync(OUT, proof);';
+  const proofFlags = classifyScriptSource('retain-content-overlay.mjs', proofSource);
+  const ordinaryFlags = classifyScriptSource('ordinary-publisher.mjs', proofSource);
+  assert(proofFlags.isNetwork && proofFlags.isPublisher && !proofFlags.hasDegrade && proofFlags.isVerifier, 'registered proof verifier remains networked and non-degrading');
+  assert(!ordinaryFlags.isVerifier && requiresTransientDegrade(invH, ordinaryFlags), 'an ordinary publisher cannot self-exempt with verifier marker');
+  assert(requiresTransientDegrade(invH, classifyScriptSource('retain-content-overlay.mjs', proofSource.replace('// @ci-publisher-verifier deployment-preservation\n', ''))), 'registered script without reviewed verifier marker is still flagged');
+  assert(requiresTransientDegrade(invH, classifyScriptSource('retain-content-overlay.mjs', proofSource.replace('deployment-preservation', 'other-scope'))), 'unknown verifier scope does not exempt a publisher');
+  for (const args of ['--baseline BASE --dist /tmp/pages-dist --paths news/index.html', '--verify-live-retained --dist /tmp/pages-dist --output proof.json']) {
+    const inv = parseWorkflowInvocations(wfHard.replace('foo.mjs', `retain-content-overlay.mjs ${args}`))[0];
+    assert(inv.liveInvocation && !inv.tolerant && !requiresTransientDegrade(inv, proofFlags), 'deployment preparation/readback verifier is excluded without making invocation tolerant');
+  }
+  const retention = scriptFlags('retain-content-overlay.mjs');
+  assert(retention.exists && retention.isNetwork && retention.isPublisher && retention.isVerifier && !retention.hasDegrade, 'real preservation verifier is registered, networked and fail-closed');
 
   // Live surface MUST be clean — the two S285 fixes carry their markers, the
   // tolerant/verifier scripts are correctly excluded.

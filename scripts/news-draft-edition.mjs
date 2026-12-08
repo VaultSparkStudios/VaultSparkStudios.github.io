@@ -42,7 +42,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   PERSONAS, personaById, castForStory, personaForm, editionById, EDITIONS, validateDay,
-  reviewDay, runStandards, DESK_ROLES, checkHorizonSpread, daysBetween, NEAR_TERM_DAYS,
+  reviewDay, similarHeadline, runStandards, DESK_ROLES, checkHorizonSpread, daysBetween, NEAR_TERM_DAYS,
   suggestFormat, formatById, NOVELTY_WINDOW_DAYS, FOLLOW_UP_SLUG_RE, followUpSlug, followUpVerdict,
   followUpBase,
 } from './lib/news-desk.mjs';
@@ -283,16 +283,16 @@ export function feedSummarySource(url, feedSummary, { topicTokens = null, reason
   };
 }
 
-export async function fetchSource(url, { topicTokens = null, feedSummary = null, fetchImpl = fetch } = {}) {
+export async function fetchSource(url, { topicTokens = null, feedSummary = null, fetchImpl = fetch, signal = null, timeoutMs = 15_000 } = {}) {
   if (isAggregatorLink(url)) {
     return { url, ok: false, reason: 'aggregator-redirect (no article body)', facts: [] };
   }
   const refused = (reason, extra = {}) => feedSummarySource(url, feedSummary, { topicTokens, reason })
     || { url, ok: false, reason, facts: [], ...extra };
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15_000);
+  const timer = setTimeout(() => controller.abort(), Math.min(15_000, Math.max(1, timeoutMs)));
   try {
-    const res = await fetchImpl(url, { headers: { 'user-agent': UA }, signal: controller.signal });
+    const res = await fetchImpl(url, { headers: { 'user-agent': UA }, signal: signal ? AbortSignal.any([controller.signal,signal]) : controller.signal });
     if (!res.ok) return refused(`HTTP ${res.status}`);
     const text = extractArticleText(await res.text());
     const facts = factCandidates(text, { topicTokens });
@@ -322,12 +322,34 @@ export function draftableTopics(topics) {
 }
 
 /**
- * How many ranked topics a single slot may try before giving up. Bounded so a
- * broken network cannot turn one cron slot into an unbounded crawl; 4 is deep
- * enough that a normal queue (7+ draftable topics) survives several dead
- * outlets, and shallow enough to stay inside the slot's runtime.
+ * Bound actual resources, rather than starving a viable fifth single-source
+ * topic behind four thin ones. Same maximum 16 source calls and 60 seconds as
+ * the former four-topic/four-source envelope; ranked lookahead is capped at24.
  */
-export const MAX_TOPIC_ATTEMPTS = 4;
+export const MAX_TOPIC_ATTEMPTS = 24;
+export const MAX_SOURCE_CALLS = 16;
+export const MAX_SOURCING_MS = 60_000;
+const MIN_DRAFT_FACTS = 2;
+const factTextKey = text => text.trim().replace(/\s+/g, ' ').toLowerCase();
+const distinctFactCount = facts => new Set(facts.map(fact => factTextKey(fact.text))).size;
+
+/** Exactly the immutable evidence copied into a draft, capped at three per source. */
+export function draftFactCandidates(sources) {
+  const facts = [], seen = new Set();
+  for (const source of sources || []) {
+    if (source?.ok !== true || !/^https?:\/\//.test(source.url || '') || !Array.isArray(source.facts)) continue;
+    for (const fact of source.facts.slice(0, 3)) {
+      if (typeof fact?.text !== 'string' || !fact.text.trim()) continue;
+      // Preserve corroborating attribution from another source. Repeating the
+      // same quote at another URL still counts as only one distinct statement.
+      const key = JSON.stringify([source.url, factTextKey(fact.text)]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      facts.push({ text: fact.text, sourceUrl: source.url, ...(fact.sourceKind ? { sourceKind: fact.sourceKind } : {}) });
+    }
+  }
+  return facts;
+}
 
 /**
  * How far back the desk remembers what it already covered. S356: founder
@@ -516,11 +538,17 @@ export async function selectDraftableTopic(topics, {
   fetcher = fetchSource,
   max = MAX_TOPIC_ATTEMPTS,
   maxSources = 4,
+  maxSourceCalls = MAX_SOURCE_CALLS,
+  timeoutMs = MAX_SOURCING_MS,
+  now = Date.now,
   published = [],
   slugHistory = null,
   date = null,
 } = {}) {
   const ranked = draftableTopics(topics);
+  for (const [name,value,cap] of [['max',max,MAX_TOPIC_ATTEMPTS],['maxSources',maxSources,4],['maxSourceCalls',maxSourceCalls,MAX_SOURCE_CALLS],['timeoutMs',timeoutMs,MAX_SOURCING_MS]]) {
+    if (!Number.isInteger(value) || value < 1 || value > cap) throw Error(`invalid sourcing ${name} (must be 1..${cap})`);
+  }
   const attempts = [];
   const skipped = [];
   const followUps = [];
@@ -532,10 +560,19 @@ export async function selectDraftableTopic(topics, {
   // exactly one outlet. Remember the hosts that already refused us and spend the
   // budget on genuinely different ones instead.
   const deadDomains = new Set();
-  let used = 0;
+  let used = 0, sourceCalls = 0, inspected = 0, exhaustion = null;
+  const deadline = now() + timeoutMs, controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const budget = () => ({sourceCalls,sourceCallLimit:maxSourceCalls,inspected,lookaheadLimit:MAX_TOPIC_ATTEMPTS,attemptedTopics:used,topicLimit:max,elapsedMs:Math.max(0,now()-(deadline-timeoutMs)),timeoutMs});
+  const expired = () => controller.signal.aborted || now() >= deadline;
 
+  try {
   for (const topic of ranked) {
-    if (used >= max) break;
+    if (expired()) {controller.abort();exhaustion='time';break;}
+    if (sourceCalls >= maxSourceCalls) {exhaustion='source-calls';break;}
+    if (inspected >= MAX_TOPIC_ATTEMPTS) {exhaustion='lookahead';break;}
+    if (used >= max) {exhaustion='topic-limit';break;}
+    inspected += 1;
 
     // Novelty is checked BEFORE the attempt budget is spent, and costs nothing:
     // deciding we already covered a story needs no network. A topic we have
@@ -560,6 +597,29 @@ export async function selectDraftableTopic(topics, {
         continue;
       }
       prior = { slug: topic.slug, date: history.date, headline: history.headline || null, sourceUrls: history.sourceUrls };
+    }
+    if (!prior) {
+      // Promote checks all published headlines, not just the novelty window.
+      // Recognize a re-slugged old story before spending a source/model slot,
+      // using the editor's exact similarity rule rather than a new threshold.
+      const aliases = [];
+      slugHistory?.forEach?.((history, slug) => {
+        if (similarHeadline(topic.title || '', history.headline || '')) aliases.push({ ...history, slug });
+      });
+      if (aliases.length > 1) {
+        skipped.push({ slug: topic.slug, title: topic.title,
+          reason: `headline matches multiple published stories (${aliases.map(alias => alias.slug).sort().join(', ')}) — refusing an ambiguous follow-up` });
+        continue;
+      }
+      if (aliases.length === 1) {
+        const history = aliases[0];
+        if (!topicUrls.some(url => !history.sourceUrls.has(url))) {
+          skipped.push({ slug: topic.slug, title: topic.title,
+            reason: `headline already published as "${history.slug}" (${history.date}) and no source has been added since` });
+          continue;
+        }
+        prior = { slug: history.slug, date: history.date, headline: history.headline, sourceUrls: history.sourceUrls };
+      }
     }
     if (prior) {
       // S357: a follow-up already published TODAY is a prior too.
@@ -603,7 +663,7 @@ export async function selectDraftableTopic(topics, {
       .map((s) => [s.url, { text: s.feedSummary, feedUrl: s.feedUrl }]));
     const urls = topicUrls
       .filter((u) => !isAggregatorLink(u) && !isPaywalledUrl(u))
-      .slice(0, maxSources);
+      .slice(0, Math.min(maxSources,maxSourceCalls-sourceCalls));
     const domains = [...new Set(urls.map(sourceHost).filter(Boolean))];
 
     // Every readable source sits on a host that already refused us this run:
@@ -617,12 +677,34 @@ export async function selectDraftableTopic(topics, {
     // The topic's own words are what separate a fact ABOUT this story from
     // syndicated copy that merely shares the page with it.
     const topicTokens = titleTokens(topic.title || topic.slug);
-    const sources = await Promise.all(urls.map((u) => fetcher(u, { topicTokens, feedSummary: summaries.get(u) || null })));
+    const sources = await Promise.all(urls.map(async (u) => {
+      if (expired()) {controller.abort();return {url:u,ok:false,reason:'sourcing deadline exceeded',facts:[]};}
+      let onAbort;
+      const aborted = new Promise(resolve => {onAbort=()=>resolve({url:u,ok:false,reason:'sourcing deadline exceeded',facts:[]});controller.signal.addEventListener('abort',onAbort,{once:true});});
+      try {
+        return await Promise.race([Promise.resolve().then(()=>{
+          if(expired()){controller.abort();return {url:u,ok:false,reason:'sourcing deadline exceeded',facts:[]};}
+          sourceCalls += 1;
+          return fetcher(u,{topicTokens,feedSummary:summaries.get(u)||null,signal:controller.signal,timeoutMs:Math.max(1,Math.min(15_000,deadline-now()))});
+        }).catch(error=>({url:u,ok:false,reason:String(error?.name||'fetcher error'),facts:[]})),aborted]);
+      } finally {controller.signal.removeEventListener('abort',onAbort);}
+    }));
+    if (expired()) {controller.abort();exhaustion='time';attempts.push({slug:topic.slug,title:topic.title,sources,reason:'sourcing deadline exceeded'});break;}
     const reachable = sources.filter((s) => s.ok);
+    const facts = draftFactCandidates(sources);
+    const distinctFacts = distinctFactCount(facts);
+    if (reachable.length && distinctFacts < MIN_DRAFT_FACTS) {
+      attempts.push({ slug: topic.slug, title: topic.title, sources,
+        reason: `insufficient sourced facts (${distinctFacts}/${MIN_DRAFT_FACTS} distinct statements required)` });
+      // A thin article is not a dead outlet. Another topic on this host can
+      // still provide enough evidence, so keep walking the ranked queue.
+      continue;
+    }
     if (reachable.length && prior) {
       // A follow-up is only genuine if a source the earlier story never cited is
       // actually READABLE — otherwise every fact would restate the old piece.
-      const fresh = reachable.filter((s) => !prior.sourceUrls.has(s.url));
+      const copiedUrls = new Set(facts.map((fact) => fact.sourceUrl));
+      const fresh = reachable.filter((s) => !prior.sourceUrls.has(s.url) && copiedUrls.has(s.url));
       if (!fresh.length) {
         attempts.push({
           slug: topic.slug,
@@ -638,9 +720,9 @@ export async function selectDraftableTopic(topics, {
         priorHeadline: prior.headline,
         newSources: fresh.map((s) => s.url),
       };
-      return { topic, sources, attempts, skipped, followUps, followUp, exhausted: false };
+      return { topic, sources, attempts, skipped, followUps, followUp, exhausted: false, exhaustion:null, budget:budget() };
     }
-    if (reachable.length) return { topic, sources, attempts, skipped, followUps, followUp: null, exhausted: false };
+    if (reachable.length) return { topic, sources, attempts, skipped, followUps, followUp: null, exhausted: false, exhaustion:null, budget:budget() };
     for (const s of sources) {
       const host = sourceHost(s.url);
       if (host) deadDomains.add(host);
@@ -657,8 +739,11 @@ export async function selectDraftableTopic(topics, {
     skipped,
     followUps,
     followUp: null,
-    exhausted: used >= max && ranked.length > attempts.length + skipped.length,
+    exhausted: exhaustion !== null,
+    exhaustion,
+    budget:budget(),
   };
+  } finally {clearTimeout(timer);controller.abort();}
 }
 
 /**
@@ -796,6 +881,9 @@ export function defaultResolveBy(date, index = 0) {
  * what remains rather than guessing from a partially-shaped object.
  */
 export function buildDraft(topic, { date, edition, standing, sources, followUp = null }) {
+  const facts = draftFactCandidates(sources);
+  const distinctFacts = distinctFactCount(facts);
+  if (distinctFacts < MIN_DRAFT_FACTS) throw Error(`insufficient sourced facts (${distinctFacts}/${MIN_DRAFT_FACTS} distinct statements required)`);
   const ed = editionById(edition) || EDITIONS[1];
   // A follow-up publishes under its dated update slug; the topic keeps its own.
   const slug = followUp?.slug || topic.slug;
@@ -804,7 +892,10 @@ export function buildDraft(topic, { date, edition, standing, sources, followUp =
   // gets a roast, a thin single-source item gets a quick take — answering every
   // event with the same 110-word argument is what made the desk read like an
   // audit rather than a publication.
-  const fmt = suggestFormat(topic, { edition: ed.id, castSize: provisionalCast.length });
+  // Radar corroboration is a queue signal; only outlets whose facts were
+  // actually copied can support a multi-source format. Keep topic metadata intact.
+  const sourceCount = new Set(facts.map(fact => sourceHost(fact.sourceUrl)).filter(Boolean)).size;
+  const fmt = suggestFormat({ ...topic, sourceCount }, { edition: ed.id, castSize: provisionalCast.length });
   const cast = provisionalCast.slice(0, Math.max(fmt.minStances, Math.min(provisionalCast.length, fmt.id === 'debate' ? 4 : 2)));
 
   return {
@@ -827,12 +918,10 @@ export function buildDraft(topic, { date, edition, standing, sources, followUp =
       tldr: '',
       // `sourceKind: "feed-summary"` travels with a fact quoted from the
       // publisher's own feed summary so the page can label it as such.
-      facts: sources.flatMap((s) => s.facts.slice(0, 3).map((f) => ({
-        text: f.text, sourceUrl: s.url, ...(f.sourceKind ? { sourceKind: f.sourceKind } : {}),
-      }))),
+      facts,
       stances: cast.map((p) => ({
         personaId: p.id, direction: null, horizon: null, verdict: '', confidence: null,
-        position: '', sources: sources.filter((s) => s.ok).map((s) => s.url).slice(0, 2),
+        position: '', sources: [...new Set(facts.map((fact) => fact.sourceUrl))].slice(0, 2),
       })),
       // Only formats that actually make a claim about the future carry these.
       predictions: fmt.minPredictions === 0 ? [] : cast.slice(0, 2).map((p, i) => ({
@@ -991,6 +1080,13 @@ async function prepare(argv) {
       process.exitCode = 1;
       return;
     }
+    const facts = draftFactCandidates(sources);
+    const distinctFacts = distinctFactCount(facts);
+    if (distinctFacts < MIN_DRAFT_FACTS) {
+      console.error(`✗ ${wanted} has insufficient sourced facts (${distinctFacts}/${MIN_DRAFT_FACTS} distinct statements required) — refusing the requested topic without substituting another`);
+      process.exitCode = 1;
+      return;
+    }
   } else {
     if (!draftable.length) {
       console.error(`✗ none of the ${queue.topics.length} queued topics is draftable — every source is an aggregator redirect with no article body.`);
@@ -1023,13 +1119,13 @@ async function prepare(argv) {
     // Say what was tried and why it lost — a dropped slot must be diagnosable
     // from the run log alone, without re-running the fetches by hand.
     for (const a of picked.attempts) {
-      console.log(`  ↷ skipped ${a.slug} — no readable source:`);
+      console.log(`  ↷ skipped ${a.slug} — ${a.reason || 'no readable source'}:`);
       for (const s of a.sources) console.log(`      ${s.url} — ${s.reason}`);
     }
     for (const s of picked.skipped) console.log(`  ↷ skipped ${s.slug} — ${s.reason}`);
     if (!picked.topic) {
-      console.error(`✗ no draftable topic yielded a readable source after ${picked.attempts.length} attempt(s) — refusing to draft from nothing`);
-      if (picked.exhausted) console.error(`  Attempt budget (${MAX_TOPIC_ATTEMPTS}) reached with ${draftable.length} draftable topic(s) queued; the next slot retries.`);
+      console.error(`✗ no draftable topic yielded ${MIN_DRAFT_FACTS} distinct sourced facts after ${picked.attempts.length} attempt(s) — refusing an unauthorable draft`);
+      if (picked.exhausted) console.error(`  Sourcing ${picked.exhaustion} budget reached: ${picked.budget.sourceCalls}/${picked.budget.sourceCallLimit} source calls, ${picked.budget.inspected}/${picked.budget.lookaheadLimit} topics inspected, ${picked.budget.elapsedMs}/${picked.budget.timeoutMs}ms; the next slot retries.`);
       process.exitCode = 1;
       return;
     }
@@ -1222,7 +1318,10 @@ async function selfTest() {
   const refusedFree = await selectDraftableTopic(
     [{ slug: 'atari-to-eve', title: 'From Atari to EVE: DeepMind Game Research', sources: [{ url: 'https://deepmind.example/post' }] },
      { slug: 'fresh-one', title: 'Something Genuinely Different Happened', sources: [{ url: 'https://y.example/a' }] }],
-    { published: pub, fetcher: async (url) => ({ url, ok: true, chars: 2000, facts: [{ text: 'f', score: 1 }] }) }
+    { published: pub, fetcher: async (url) => ({ url, ok: true, chars: 2000, facts: [
+      { text: 'The laboratory published its evaluation methodology alongside the new model checkpoint.', score: 1 },
+      { text: 'The accompanying release notes describe the supported research workflows and known limitations.', score: 1 },
+    ] }) }
   );
   t('a covered topic is skipped for free and the next one is drafted', refusedFree.topic?.slug === 'fresh-one' && refusedFree.attempts.length === 0);
 
@@ -1346,11 +1445,39 @@ async function selfTest() {
     buildDraft({ ...topic, beats: ['spectacle'], sourceCount: 3 }, { date: '2026-08-08', edition: 'wire', standing, sources })
       .story.predictions.length === 0);
   // When a format DOES carry predictions, the first must still be checkable soon.
+  const independentSources = [...sources, { url: 'https://b.test/2', ok: true, facts: [{ text: 'z'.repeat(80) }] }];
   const flagshipDraft = buildDraft({ ...topic, beats: ['safety', 'agents', 'evaluation'], sourceCount: 3, speakers: ['mara', 'vera', 'rex'] },
-    { date: '2026-08-08', edition: 'midday', standing, sources });
+    { date: '2026-08-08', edition: 'midday', standing, sources: independentSources });
   t('a flagship draft carries predictions', flagshipDraft.story.predictions.length > 0);
   t('the drafted near-term call is genuinely near-term',
     daysBetween(flagshipDraft.date, flagshipDraft.story.predictions[0].resolveBy) <= NEAR_TERM_DAYS);
+  const formatTopic = { ...topic, sourceCount: 9, speakers: ['mara', 'vera', 'rex'] };
+  const formatOptions = { date: '2026-08-08', edition: 'midday', standing, sources };
+  const formatBefore = JSON.stringify({ topic: formatTopic, sources });
+  const singleOutletDraft = buildDraft(formatTopic, formatOptions);
+  t('radar corroboration cannot turn one copied outlet into a debate', singleOutletDraft.story.format === 'quick');
+  t('the copied-outlet quick format retains its existing body range and no prediction slots',
+    singleOutletDraft._authoring.constraints.body.startsWith('120–320 ') && singleOutletDraft.story.predictions.length === 0);
+  t('two URLs from one copied outlet still select quick', buildDraft(formatTopic, {
+    ...formatOptions, sources: [...sources, { ...sources[0], url: 'https://a.test/2' }],
+  }).story.format === 'quick');
+  t('www and hostname case aliases do not manufacture independent outlets', buildDraft(formatTopic, {
+    ...formatOptions, sources: [...sources, { ...sources[0], url: 'https://www.A.test/2' }],
+  }).story.format === 'quick');
+  t('two independent copied outlets retain the existing debate format',
+    buildDraft(formatTopic, { ...formatOptions, sources: independentSources }).story.format === 'debate');
+  t('failed and fact-empty sources cannot change format selection', buildDraft(formatTopic, {
+    ...formatOptions, sources: [...sources, { ...sources[0], url: 'https://b.test/2', ok: false }, { url: 'https://c.test/3', ok: true, facts: [] }],
+  }).story.format === 'quick');
+  t('a fact beyond the three-candidate copied cap cannot add a format outlet', buildDraft(formatTopic, {
+    ...formatOptions, sources: [...sources, { url: 'https://b.test/2', ok: true, facts: [{ text: '' }, { text: '' }, { text: '' }, { text: 'z'.repeat(80) }] }],
+  }).story.format === 'quick');
+  t('format derivation preserves original radar metadata, source evidence and copied facts',
+    JSON.stringify({ topic: formatTopic, sources }) === formatBefore && JSON.stringify(singleOutletDraft.story.facts) === JSON.stringify(draftFactCandidates(sources)));
+  t('copied outlet counting preserves spectacle, late-night and wire format precedence',
+    buildDraft({ ...formatTopic, beats: ['spectacle'] }, formatOptions).story.format === 'roast'
+    && buildDraft(formatTopic, { ...formatOptions, edition: 'latenight' }).story.format === 'explainer'
+    && buildDraft(formatTopic, { ...formatOptions, edition: 'wire' }).story.format === 'quick');
   t('a spectacle topic drafts as a roast',
     buildDraft({ ...topic, beats: ['spectacle'], sourceCount: 3 }, { date: '2026-08-08', edition: 'wire', standing, sources }).story.format === 'roast');
   t('the authoring brief licenses humour on light formats',
@@ -1384,8 +1511,12 @@ async function selfTest() {
   // while six readable topics waited in the same queue.
   const deadUrl = 'https://paywalled.test/story';
   const liveUrl = 'https://openai.com/index/live';
+  const eligibleFacts = [
+    { text: 'The laboratory announced that researchers can evaluate the published model checkpoint.', score: 5 },
+    { text: 'The accompanying report documents the evaluation methods and their stated limitations.', score: 5 },
+  ];
   const fakeFetch = async (url) => (url === liveUrl
-    ? { url, ok: true, chars: 2000, facts: [{ text: 'A fact.', score: 5 }] }
+    ? { url, ok: true, chars: 2000, facts: eligibleFacts }
     : { url, ok: false, reason: 'HTTP 401', facts: [] });
   const twoTopics = [
     { slug: 'dead', title: 'Dead', sources: [{ url: deadUrl }] },
@@ -1406,13 +1537,13 @@ async function selfTest() {
   t('aggregator-only topics are never attempted by the fallback',
     (await selectDraftableTopic([{ slug: 'agg', sources: [{ url: 'https://news.google.com/rss/articles/X' }] }],
       { fetcher: fakeFetch })).attempts.length === 0);
-  t('the attempt budget is bounded', (await selectDraftableTopic(
-    Array.from({ length: 12 }, (_, i) => ({ slug: `d${i}`, sources: [{ url: `https://dead${i}.test/a` }] })),
+  t('the source-call budget is bounded', (await selectDraftableTopic(
+    Array.from({ length: 24 }, (_, i) => ({ slug: `d${i}`, sources: [{ url: `https://dead${i}.test/a` }] })),
     { fetcher: fakeFetch },
-  )).attempts.length === MAX_TOPIC_ATTEMPTS);
+  )).attempts.length === MAX_SOURCE_CALLS);
   t('exhausting the budget is distinguished from exhausting the queue',
     (await selectDraftableTopic(
-      Array.from({ length: 12 }, (_, i) => ({ slug: `d${i}`, sources: [{ url: `https://dead${i}.test/a` }] })),
+      Array.from({ length: 24 }, (_, i) => ({ slug: `d${i}`, sources: [{ url: `https://dead${i}.test/a` }] })),
       { fetcher: fakeFetch },
     )).exhausted === true
     && (await selectDraftableTopic([twoTopics[0]], { fetcher: fakeFetch })).exhausted === false);
@@ -1433,6 +1564,51 @@ async function selfTest() {
   t('a host is only presumed dead after it actually refused us',
     hostAware.attempts[0].slug === 'blocked0');
 
+  const thinUrl = 'https://same-outlet.test/thin';
+  const richUrl = 'https://same-outlet.test/rich';
+  const sourceFor = (url, facts, ok = true) => ({ url, ok, chars: 2000, facts });
+  const thinThenRich = await selectDraftableTopic([
+    { slug: 'thin', title: 'Thin article', sources: [{ url: thinUrl }] },
+    { slug: 'rich', title: 'Rich article', sources: [{ url: richUrl }] },
+  ], { fetcher: async (url) => sourceFor(url, url === thinUrl ? eligibleFacts.slice(0, 1) : eligibleFacts) });
+  t('a reachable one-fact topic falls through to a sufficiently sourced topic on the same host',
+    thinThenRich.topic?.slug === 'rich' && thinThenRich.attempts.length === 1
+    && /insufficient sourced facts \(1\/2/.test(thinThenRich.attempts[0].reason) && thinThenRich.skipped.length === 0);
+  const selectedDraft = buildDraft(thinThenRich.topic, { date: '2026-08-08', edition: 'midday', standing, sources: thinThenRich.sources });
+  t('selection counts exactly the facts copied into the chosen draft',
+    selectedDraft.story.facts.length === 2 && JSON.stringify(selectedDraft.story.facts) === JSON.stringify(draftFactCandidates(thinThenRich.sources)));
+  const allThin = await selectDraftableTopic([
+    { slug: 'thin-one', sources: [{ url: thinUrl }] },
+    { slug: 'thin-two', sources: [{ url: richUrl }] },
+  ], { fetcher: async (url) => sourceFor(url, eligibleFacts.slice(0, 1)) });
+  t('an all-thin queue supplies no topic to authoring and does not blacklist its reachable host',
+    allThin.topic === null && allThin.sources.length === 0 && allThin.attempts.length === 2 && allThin.skipped.length === 0);
+  const duplicateText = eligibleFacts[0].text;
+  const duplicates = [
+    sourceFor(thinUrl, [{ text: duplicateText }, { text: ' ' }, { text: null }, eligibleFacts[1]]),
+    sourceFor(richUrl, [{ text: '  ' + duplicateText.toUpperCase().replaceAll(' ', '  ') + '  ' }]),
+    sourceFor('https://failed.test/article', eligibleFacts, false),
+    sourceFor('', eligibleFacts),
+  ];
+  t('blank, duplicate, failed-source and unsourced facts cannot inflate eligibility', distinctFactCount(draftFactCandidates(duplicates)) === 1);
+  t('a fourth fact outside the three-per-source copied cap cannot inflate eligibility',
+    draftFactCandidates([sourceFor(thinUrl, [eligibleFacts[0], eligibleFacts[0], eligibleFacts[0], eligibleFacts[1]])]).length === 1);
+  t('an explicitly selected thin topic refuses before a draft can be assembled', (() => {
+    try { buildDraft(topic, { date: '2026-08-08', edition: 'midday', standing, sources: [sourceFor(thinUrl, eligibleFacts.slice(0, 1))] }); return false; }
+    catch (error) { return /insufficient sourced facts \(1\/2/.test(error.message); }
+  })());
+  const deduplicatedDraft = buildDraft(topic, { date: '2026-08-08', edition: 'midday', standing,
+    sources: [sourceFor(thinUrl, eligibleFacts), sourceFor(richUrl, eligibleFacts)] });
+  t('corroborating sources retain both attributed evidence and stance citations',
+    deduplicatedDraft.story.facts.length === 4 && distinctFactCount(deduplicatedDraft.story.facts) === 2
+    && deduplicatedDraft.story.stances.every((stance) => stance.sources.join() === [thinUrl, richUrl].join()));
+  const repeatedQuoteOnly = await selectDraftableTopic([
+    { slug: 'repeat', sources: [{ url: thinUrl }, { url: richUrl }] },
+  ], { fetcher: async (url) => sourceFor(url, eligibleFacts.slice(0, 1)) });
+  t('the same statement corroborated at two URLs cannot masquerade as two distinct facts',
+    repeatedQuoteOnly.topic === null && repeatedQuoteOnly.attempts.length === 1
+    && /insufficient sourced facts \(1\/2/.test(repeatedQuoteOnly.attempts[0].reason));
+
   /* S356 D — novelty window 7, follow-ups under a dated update slug. */
   t('the novelty window is the shared 7-day constant', NOVELTY_WINDOW_DAYS === 7);
   t('an 8-day-old story is outside the novelty window',
@@ -1440,7 +1616,10 @@ async function selfTest() {
   t('a 6-day-old story is inside the novelty window',
     recentlyPublished(['2026-08-17.json'], () => days['2026-08-21.json'], '2026-08-23').length === 1);
 
-  const fuFetch = async (url) => ({ url, ok: true, chars: 2000, facts: [{ text: 'A fact.', score: 5 }] });
+  const fuFetch = async (url) => ({ url, ok: true, chars: 2000, facts: [
+    { text: `The published reporting at ${url} describes the laboratory's model evaluation.`, score: 5 },
+    { text: `The source material at ${url} identifies the evaluation's stated scope and limitations.`, score: 5 },
+  ] });
   const fuTopic = { slug: 'atari-to-eve', title: 'From Atari to EVE: DeepMind Game Research', sources: [{ url: 'https://deepmind.example/post' }, { url: 'https://regulator.example/filing' }] };
   const fuPicked = await selectDraftableTopic([fuTopic], { published: pub, fetcher: fuFetch, date: '2026-08-23' });
   t('a follow-up with a new readable source is drafted under a dated update slug',
@@ -1459,6 +1638,48 @@ async function selfTest() {
     (await selectDraftableTopic([{ ...fuTopic, title: 'Totally reworded thing' }], { slugHistory: history, fetcher: fuFetch, date: '2026-08-23' }))
       .followUp?.slug === 'atari-to-eve-update-2026-08-23');
   t('a follow-up of a follow-up keeps the original base slug', followUpSlug('x-update-2026-08-01', '2026-08-09') === 'x-update-2026-08-09');
+
+  // Different source slugs do not erase headlines covered before the novelty window.
+  const oldRevenueUrl = 'https://reporting.example/revenue-october';
+  const newRevenueUrl = 'https://reporting.example/revenue-december';
+  const oldRevenue = { slug: 'openai-revenue-clarification-50b-annualized',
+    headline: 'OpenAI Revenue Clarification: $50B Annualized',
+    facts: [{ text: eligibleFacts[0].text, sourceUrl: oldRevenueUrl }] };
+  const oldRevenueHistory = indexPublishedStories([{ date: '2026-10-08', day: { stories: [oldRevenue] } }]);
+  const revenueAlias = { slug: 'openai-new-revenue-source-slug', title: 'OpenAI clarifies annualized revenue figures',
+    beats: ['consumer'], sources: [{ url: newRevenueUrl }] };
+  let aliasFetches = 0;
+  const aliasFetcher = async url => { aliasFetches += 1; return sourceFor(url, eligibleFacts); };
+  const aliasFollowUp = await selectDraftableTopic([revenueAlias],
+    { slugHistory: oldRevenueHistory, fetcher: aliasFetcher, date: '2026-12-07' });
+  t('an old headline alias with a genuinely readable new source becomes a dated prior-bound follow-up',
+    similarHeadline(revenueAlias.title, oldRevenue.headline) && aliasFetches === 1
+    && aliasFollowUp.followUp?.slug === oldRevenue.slug + '-update-2026-12-07'
+    && aliasFollowUp.followUp.priorSlug === oldRevenue.slug && aliasFollowUp.followUp.priorDate === '2026-10-08'
+    && aliasFollowUp.followUp.newSources.join() === newRevenueUrl);
+  const aliasDraft = buildDraft(revenueAlias, { date: '2026-12-07', edition: 'wire', standing,
+    sources: aliasFollowUp.sources, followUp: aliasFollowUp.followUp });
+  t('an alias follow-up keeps the queued identity separate and binds published provenance to the actual prior',
+    aliasDraft.topic.slug === revenueAlias.slug && aliasDraft.story.followUpOf.slug === oldRevenue.slug
+    && aliasDraft.story.slug === aliasFollowUp.followUp.slug);
+  aliasFetches = 0;
+  const aliasSameSources = await selectDraftableTopic([{ ...revenueAlias, sources: [{ url: oldRevenueUrl }] }],
+    { slugHistory: oldRevenueHistory, fetcher: aliasFetcher, date: '2026-12-07' });
+  t('an old headline alias with no new source is skipped before spending fetch or authoring budget',
+    aliasSameSources.topic === null && aliasFetches === 0 && aliasSameSources.attempts.length === 0
+    && aliasSameSources.skipped.some(entry => /headline already published/.test(entry.reason)));
+  const ambiguousHistory = indexPublishedStories([{ date: '2026-10-08', day: { stories: [oldRevenue,
+    { ...oldRevenue, slug: 'another-published-revenue-report' }] } }]);
+  aliasFetches = 0;
+  const ambiguousAlias = await selectDraftableTopic([revenueAlias],
+    { slugHistory: ambiguousHistory, fetcher: aliasFetcher, date: '2026-12-07' });
+  t('ambiguous all-time headline aliases skip without choosing a prior or spending source budget',
+    ambiguousAlias.topic === null && ambiguousAlias.followUp === null && aliasFetches === 0
+    && ambiguousAlias.attempts.length === 0 && ambiguousAlias.skipped.some(entry => /multiple published stories/.test(entry.reason)));
+  const unreadableAlias = await selectDraftableTopic([{ ...revenueAlias, sources: [{ url: oldRevenueUrl }, { url: newRevenueUrl }] }],
+    { slugHistory: oldRevenueHistory, fetcher: async url => sourceFor(url, url === oldRevenueUrl ? eligibleFacts : [], url === oldRevenueUrl), date: '2026-12-07' });
+  t('an alias offering a new URL still refuses unless that new source actually supplies copied evidence',
+    unreadableAlias.topic === null && unreadableAlias.followUp === null && unreadableAlias.attempts.length === 1);
 
   const fuDraft = buildDraft(topic, {
     date: '2026-08-08', edition: 'midday', standing, sources,

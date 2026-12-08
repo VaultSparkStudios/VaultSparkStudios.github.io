@@ -1,6 +1,6 @@
 # Compliance History
 
-Generated: 2026-12-03
+Generated: 2026-12-08
 
 Tracks Studio OS compliance validation pass rate so drift is visible before it becomes a hard blocker.
 
@@ -18,6 +18,8 @@ Latest: **31/38** passed · **82%** · trend → · ▄▄▄▄▄▄▄▄
 
 | Date | Passed | Failed | Skipped | Issues | Score |
 |---|---:|---:|---:|---:|---:|
+| 2026-12-08 | 31 | 7 | 0 | 12 | 82% |
+| 2026-12-07 | 31 | 7 | 0 | 12 | 82% |
 | 2026-12-03 | 31 | 7 | 0 | 12 | 82% |
 | 2026-12-02 | 31 | 7 | 0 | 12 | 82% |
 | 2026-12-01 | 31 | 7 | 0 | 12 | 82% |
@@ -36,5 +38,3 @@ Latest: **31/38** passed · **82%** · trend → · ▄▄▄▄▄▄▄▄
 | 2026-10-31 | 31 | 7 | 0 | 12 | 82% |
 | 2026-10-30 | 31 | 7 | 0 | 12 | 82% |
 | 2026-10-29 | 31 | 7 | 0 | 12 | 82% |
-| 2026-10-28 | 31 | 7 | 0 | 12 | 82% |
-| 2026-10-27 | 31 | 7 | 0 | 12 | 82% |

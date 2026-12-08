@@ -1,0 +1,41 @@
+import { createHash } from 'node:crypto';
+
+export const WORKERS_AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+export const WORKERS_AI_ACCOUNT_SHA256 = 'f122c227a8be3c39a9d4a4a89b1cd10a048f9264d4e57e2e6301d73b8d06ea19';
+export const WORKERS_AI_MAX_TOKENS = 2048;
+export const WORKERS_AI_RESPONSE_LIMIT = 131072;
+export function confirmedWorkersAiAccount(account, freeConfirmed) {
+  return freeConfirmed === true && typeof account === 'string' && /^[a-f0-9]{32}$/.test(account)
+    && createHash('sha256').update(account).digest('hex') === WORKERS_AI_ACCOUNT_SHA256;
+}
+const unavailable = state => ({ ok: false, state, reason: `Workers AI ${state}; no fallback`, advisory: true, authoritative: false });
+export async function workersAiJson({ account, token, freeConfirmed = false, messages, schema, maxTokens = 64, temperature = 0, fetchImpl = fetch } = {}) {
+  if (!confirmedWorkersAiAccount(account, freeConfirmed)) return unavailable('account-or-free-plan-unconfirmed');
+  if (typeof token !== 'string' || !token.trim()) return unavailable('credential-missing');
+  if (!Number.isInteger(maxTokens) || maxTokens < 1 || maxTokens > WORKERS_AI_MAX_TOKENS
+      || !Array.isArray(messages) || !messages.length || !schema || typeof schema !== 'object') return unavailable('invalid-request');
+  const body = JSON.stringify({ messages, response_format: { type: 'json_schema', json_schema: schema }, max_tokens: maxTokens, temperature, stream: false });
+  if (Buffer.byteLength(body) > 131072) return unavailable('request-too-large');
+  let response, payload;
+  try {
+    response = await fetchImpl(`https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${WORKERS_AI_MODEL}`, {
+      method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body, redirect: 'error', signal: AbortSignal.timeout(45000),
+    });
+    const chunks = []; let bytes = 0;
+    for await (const chunk of response.body) { bytes += chunk.length; if (bytes > WORKERS_AI_RESPONSE_LIMIT) throw Error('response-bound'); chunks.push(chunk); }
+    payload = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  } catch { return unavailable(response ? 'invalid-or-oversize-response' : 'transport-error'); }
+  const metadata = { http: response.status, providerCodes: (Array.isArray(payload?.errors) ? payload.errors : []).map(e => e?.code).filter(Number.isInteger).slice(0, 8) };
+  if (!response.ok || payload?.success !== true) return { ...unavailable(response.status === 429 ? 'quota-or-capacity-denied' : 'provider-refused'), ...metadata };
+  const output = payload?.result?.response;
+  let object;
+  try { object = typeof output === 'string' ? JSON.parse(output) : output; } catch { return { ...unavailable('invalid-json-output'), ...metadata }; }
+  if (!object || typeof object !== 'object' || Array.isArray(object)) return { ...unavailable('invalid-json-output'), ...metadata };
+  const usage = {};
+  for (const key of ['prompt_tokens', 'completion_tokens', 'total_tokens', 'neurons']) {
+    const value = payload?.result?.usage?.[key]; if (typeof value === 'number' && Number.isFinite(value) && value >= 0) usage[key] = value;
+  }
+  return { ok: true, state: 'ok', content: JSON.stringify(object), model: WORKERS_AI_MODEL,
+    authoringRoute: 'cloudflare-workers-ai-free', advisory: true, authoritative: false, usage, ...metadata };
+}

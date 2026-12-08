@@ -13,8 +13,8 @@
  * publication several times a day with no review step. This is the missing half.
  *
  * THE SAFETY MODEL — the model authors VOICE, never FACT
- * `hetzner.inference` is documented "advisory/bulk work only, never a decision
- * surface". That constraint is honoured literally rather than waived:
+ * Every authoring route is advisory: hosted Workers AI Free, explicit local
+ * subscription, or legacy Hetzner. That constraint is honoured literally:
  *
  *   · Sources are never touched. The model cannot add, edit or invent a source;
  *     it only receives the facts the deterministic drafter already ingested.
@@ -33,7 +33,9 @@
  * Modes:
  *   --date YYYY-MM-DD   author every incomplete draft for that date
  *   --attempts N        regeneration attempts per draft (default 3)
- *   --dry-run           author and validate, but never write the draft back
+ *   --workers-ai        confirmed-account Workers Free route; no fallback
+ *   --subscription-cli  explicit local Max route, exclusive with --workers-ai
+ *   --dry-run           plan only, without inference, credentials or writes
  *   --self-test
  */
 
@@ -46,7 +48,8 @@ import {
   validateStoryVisual, repairVisualAnchors, normalizeVisualText, visualAnchorCorpus,
 } from './lib/news-desk.mjs';
 import { chat, extractJson, selfTestDeskInference } from './lib/desk-inference.mjs';
-import { subscriptionChat, selectEditionDraftFiles } from './lib/desk-subscription-author.mjs';
+import { subscriptionChat, selectEditionDraftFiles, SUBSCRIPTION_PROPOSAL_SCHEMA } from './lib/desk-subscription-author.mjs';
+import { workersAiJson, WORKERS_AI_MODEL } from './lib/desk-workers-ai.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DRAFT_DIR = path.join(ROOT, '.cache', 'news-drafts');
@@ -135,6 +138,17 @@ export function buildPrompt(draft) {
     'ABSOLUTE RULE: you may invent a joke. You may never invent a number, a date, a company,',
     'a quote, or an event. Every factual assertion must be supported by the numbered facts below.',
     'If a fact you want is not in the list, write around it — do not assert it.',
+    'Separate REPORTED EVENTS from YOUR JUDGMENT. Community reactions, spending or cost magnitude,',
+    'company investments, startup activity and new technical standards are not implied by a discovery.',
+    'When those details are absent, say what remains unknown. Do not invent institutions or implementation work.',
+    'A future inference belongs in a clearly conditional scenario or an explicit persona call (for example, "My bet:").',
+    'A persona label, a joke, or "you are going to see" does not turn an unsupported reported event into evidence.',
+    'Keep REX bold and DOT wry; attack the supported claim without manufacturing a crowd, a bill or a market.',
+    'Write distinct, concrete paragraphs. Avoid repeating generic promises that this will change everything.',
+    'PREDICTIONS: each slot has a fixed ledger resolveBy date listed below. Never extend or rewrite it.',
+    'Any explicit target date in the claim must be on or before that slot\'s fixed resolveBy date.',
+    'Prefer "by YYYY-MM-DD" using that exact date or an earlier one. A year-only target includes the end of that year.',
+    'The deadlines are read-only context, not additional fields to return. Keep the original prediction ids and response shape.',
     'The page presents every sourced claim in a separate News Brief before your commentary.',
     'Draw your analysis from those facts: name the supported practical consequence for readers,',
     'the relevant numbers or trend, and what the evidence cannot yet establish. Attribute source opinions.',
@@ -170,6 +184,9 @@ export function buildPrompt(draft) {
     ...Object.entries(a.constraints || {}).map(([k, v]) => `  ${k}: ${v}`),
     '',
     `RULE: ${a.rule || ''}`,
+    '',
+    'FIXED PREDICTION DEADLINES (read-only, not response fields):',
+    ...(s.predictions||[]).map(p=>`  ${p.id} · ${p.personaId||'assigned persona'} · resolveBy=${p.resolveBy}`),
     '',
     'THE STANDARDS DESK WILL MECHANICALLY BLOCK:',
     ...(a.standardsWillBlock || []).map((r) => `  · ${r}`),
@@ -383,6 +400,27 @@ export function retryNote({ blanks, blocks }) {
 // generous reasoning allowance above desk-inference's 256-token floor.
 export const AUTHOR_MAX_TOKENS = 2048;
 
+/** Hosted Workers Free route only; it never discovers or falls back to another key/provider. */
+export function workersAiAuthor(options, { env = process.env, fetchImpl = fetch } = {}) {
+  return workersAiJson({ account: env.CLOUDFLARE_ACCOUNT_ID, token: env.DESK_WORKERS_AI_TOKEN,
+    freeConfirmed: env.DESK_WORKERS_AI_FREE_CONFIRMED === 'Workers Free', messages: options.messages,
+    schema: SUBSCRIPTION_PROPOSAL_SCHEMA, maxTokens: options.maxTokens, temperature: 0.2, fetchImpl });
+}
+
+export function selectedAuthoringRoute(argv) {
+  const choices = ['--workers-ai', '--subscription-cli'];
+  for (const choice of choices) {
+    if (argv.filter(value => value === choice).length > 1 || argv.some(value => value.startsWith(choice + '='))) throw Error('Invalid authoring route flag');
+  }
+  if (choices.every(choice => argv.includes(choice))) throw Error('--workers-ai and --subscription-cli are mutually exclusive');
+  return argv.includes('--workers-ai') ? 'cloudflare-workers-ai-free' : argv.includes('--subscription-cli') ? 'claude-max-cli' : 'legacy-hetzner';
+}
+
+export function selectedAuthoringInference(argv, { workers = workersAiAuthor, subscription = subscriptionChat, legacy = chat } = {}) {
+  const route = selectedAuthoringRoute(argv);
+  return route === 'cloudflare-workers-ai-free' ? workers : route === 'claude-max-cli' ? subscription : legacy;
+}
+
 /**
  * The authoring receipt that travels with a published story.
  *
@@ -460,12 +498,15 @@ const draftPathFor = (draft) => path.join(DRAFT_DIR, `${draft.date}--${draft.sto
 
 async function main() {
   const date = argValue('--date');
+  const route = selectedAuthoringRoute(process.argv.slice(2));
   const attempts = Math.max(1, Number(argValue('--attempts', '3')) || 3);
+  if (route === 'cloudflare-workers-ai-free' && (!Number.isInteger(attempts) || attempts > 3)) throw Error('Workers AI authoring permits at most 3 attempts');
   const dryRun = process.argv.includes('--dry-run');
-  const infer = process.argv.includes('--subscription-cli') ? subscriptionChat : chat;
+  const infer = selectedAuthoringInference(process.argv.slice(2));
   const edition = argValue('--edition');
   // Preview is never an inference request, auth check or draft write.
   if (dryRun) { console.log('author-news-edition --dry-run: plan only; no processes, model calls or writes'); return; }
+  console.log(`author-news-edition: route ${route}${route === 'cloudflare-workers-ai-free' ? ` · model ${WORKERS_AI_MODEL}` : ''}`);
 
   const scopedFiles = edition ? selectEditionDraftFiles(DRAFT_DIR,date,edition) : null;
   if (!fs.existsSync(DRAFT_DIR)) {
@@ -488,7 +529,8 @@ async function main() {
     if (result.ok) {
       authored += 1;
       console.log(`✓ ${file} — authored on attempt ${result.attempt} by ${result.model || 'unknown'}${result.fellBackFrom ? ` (standby; ${result.fellBackFrom} unavailable)` : ''}`);
-    } else if (['credential-missing', 'timeout', 'transport-error', 'rate-limited', 'http-error', 'bad-response', 'empty-response', 'truncated'].includes(result.state)) {
+    } else if (['credential-missing', 'timeout', 'transport-error', 'rate-limited', 'http-error', 'bad-response', 'empty-response', 'truncated',
+      'account-or-free-plan-unconfirmed', 'quota-or-capacity-denied', 'provider-refused', 'invalid-or-oversize-response', 'invalid-json-output', 'request-too-large', 'invalid-request'].includes(result.state)) {
       unavailable += 1;
       console.error(`⚠ ${file} — inference ${result.state}: ${result.reason}`);
     } else {

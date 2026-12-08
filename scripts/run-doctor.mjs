@@ -14,6 +14,7 @@
 
 import { spawnSync } from './lib/safe-spawn.mjs';
 import { parseScheduledProbe } from './lib/scheduled-probe-result.mjs';
+import { authoringAvailability, classify as classifyDeskModel, probeExitCode } from './lib/desk-model-servability-result.mjs';
 import { printHelpIfRequested } from './lib/cli-contract.mjs';
 import path from 'path';
 import fs from 'fs';
@@ -114,6 +115,31 @@ export function parseEntropyProbe(out) {
   }
 }
 
+export function parseDeskModelProbe(out, code, execution = {}) {
+  if (execution.error || execution.signal) return unavailableResult('model servability not observed (probe timed out or failed to run)');
+  try {
+    const d = JSON.parse(String(out).trim());
+    if (!Array.isArray(d.servable) || !Array.isArray(d.unservable) || !Array.isArray(d.unmeasured)
+      || !Array.isArray(d.rows) || !Number.isInteger(d.declared) || d.declared <= 0
+      || d.rows.length !== d.declared
+      || d.servable.length + d.unservable.length + d.unmeasured.length !== d.declared
+      || d.ok !== (d.servable.length === d.declared)
+      || d.availability !== authoringAvailability(d.rows) || code !== probeExitCode(d)) throw new Error('invalid');
+    if (new Set(d.rows.map((row) => row?.model)).size !== d.declared
+      || d.rows.some((row) => !row || typeof row.model !== 'string' || !row.model
+        || typeof row.state !== 'string' || !['servable', 'unservable', 'unmeasured'].includes(row.verdict)
+        || classifyDeskModel({ ok: row.state === 'ok', state: row.state, reason: row.reason }) !== row.verdict)) throw new Error('invalid');
+    for (const verdict of ['servable', 'unservable', 'unmeasured']) {
+      const models = d.rows.filter((row) => row.verdict === verdict).map((row) => row.model);
+      if (JSON.stringify(d[verdict]) !== JSON.stringify(models)) throw new Error('invalid');
+    }
+    const detail = `authoring ${d.availability}; ${d.servable.length}/${d.declared} servable`;
+    if (d.unservable.length) return { pass: false, detail: `${detail}; unservable: ${d.unservable.join(', ')}` };
+    if (d.unmeasured.length) return unavailableResult(`${detail}; model status unmeasured: ${d.unmeasured.join(', ')}`);
+    return { pass: true, detail };
+  } catch { return unavailableResult('model servability output invalid; not evaluated'); }
+}
+
 function runSelfTest() {
   const feedbackUnavailable = parseFeedbackProbe('not-json');
   const entropyUnavailable = parseEntropyProbe('');
@@ -125,6 +151,37 @@ function runSelfTest() {
     ['entropy high remains measured', parseEntropyProbe('{"entropyScore":0.7}').pass === false],
     ['entropy unavailable is warning, never blocking green', !entropyUnavailable.pass && entropyUnavailable.warn === true],
   ];
+  const deskSummary = (verdicts, states) => {
+    const rows = verdicts.map((verdict, i) => ({ model: `model-${i}`, verdict, state: states?.[i] || (verdict === 'servable' ? 'ok' : 'timeout'),
+      reason: verdict === 'unservable' ? 'HTTP 503: ServiceUnavailable' : null }));
+    return { declared: rows.length, ok: rows.every((r) => r.verdict === 'servable'), availability: authoringAvailability(rows), rows,
+      ...Object.fromEntries(['servable', 'unservable', 'unmeasured'].map((verdict) => [verdict, rows.filter((r) => r.verdict === verdict).map((r) => r.model)])) };
+  };
+  for (const [name, summary, expectedPass, expectedWarn, availability] of [
+    ['all completions', deskSummary(['servable', 'servable']), true, false, 'available'],
+    ['generic route 404', deskSummary(['unmeasured', 'unmeasured'], ['http-error', 'http-error']), false, true, 'unavailable'],
+    ['missing credentials', deskSummary(['unmeasured'], ['credential-missing']), false, true, 'unmeasured'],
+    ['timeout', deskSummary(['unmeasured']), false, true, 'unmeasured'],
+    ['quota', deskSummary(['unmeasured'], ['rate-limited']), false, true, 'unavailable'],
+    ['known retirement with a live standby', deskSummary(['unservable', 'servable'], ['http-error', 'ok']), false, false, 'degraded'],
+    ['one completion with an unknown standby', deskSummary(['servable', 'unmeasured']), false, true, 'degraded'],
+  ]) {
+    const result = parseDeskModelProbe(JSON.stringify(summary), probeExitCode(summary));
+    cases.push([`Desk ${name}: measured availability survives doctor parsing`, result.pass === expectedPass && Boolean(result.warn) === expectedWarn && result.detail.includes(`authoring ${availability}`)]);
+  }
+  const zero = deskSummary(['unmeasured'], ['http-error']);
+  const falseGreen = parseDeskModelProbe(JSON.stringify({ ...zero, ok: true }), 0);
+  cases.push(['Desk old zero-completion green is refused', !falseGreen.pass && falseGreen.warn && falseGreen.detail.includes('invalid')]);
+  const inconsistentCode = parseDeskModelProbe(JSON.stringify(zero), 0);
+  cases.push(['Desk inconsistent exit status is refused', !inconsistentCode.pass && inconsistentCode.warn && inconsistentCode.detail.includes('invalid')]);
+  const answered = deskSummary(['servable']);
+  const falseRows = parseDeskModelProbe(JSON.stringify({ ...answered, rows: zero.rows, availability: zero.availability }), 0);
+  cases.push(['Desk row and count disagreement is refused', !falseRows.pass && falseRows.warn && falseRows.detail.includes('invalid')]);
+  for (const state of ['http-error', 'timeout', 'credential-missing']) {
+    const inconsistentRows = { ...answered, rows: answered.rows.map((row) => ({ ...row, state })) };
+    const result = parseDeskModelProbe(JSON.stringify(inconsistentRows), 0);
+    cases.push([`Desk ${state} cannot masquerade as a servable model`, !result.pass && result.warn && result.detail.includes('invalid')]);
+  }
   let failed = 0;
   for (const [name, ok] of cases) {
     console.log(`  ${ok ? 'ok' : 'fail'} ${name}`);
@@ -372,19 +429,10 @@ const CHECKS = [
   {
     // S355: one tiny completion per declared Desk authoring model, no failover.
     id:    'desk-model-servability',
-    label: 'Desk authoring models servable',
+    label: 'Legacy Hetzner models (not scheduled)',
     cmd:   ['scripts/check-desk-model-servability.mjs', '--json'],
     stdoutOnly: true,
-    parse: (out, code, execution = {}) => {
-      if (execution.error || execution.signal) return { pass: false, warn: true, detail: 'model servability not observed (probe timed out or failed to run)' };
-      try {
-        const d = JSON.parse(String(out).trim());
-        if (!Array.isArray(d.servable) || !Array.isArray(d.unservable) || !Array.isArray(d.unmeasured) || d.ok !== (d.unservable.length === 0) || code !== (d.ok ? 0 : 1)) throw new Error('invalid');
-        if (d.unservable.length) return { pass: false, detail: `unservable: ${d.unservable.join(', ')}${d.primaryServable ? '' : ' (primary down; standby authoring)'}` };
-        if (d.unmeasured.length) return { pass: false, warn: true, detail: `${d.servable.length}/${d.declared} servable; unmeasured: ${d.unmeasured.join(', ')}` };
-        return { pass: true, detail: `${d.servable.length}/${d.declared} declared models servable` };
-      } catch { return { pass: false, warn: true, detail: 'model servability output invalid; not evaluated' }; }
-    },
+    parse: parseDeskModelProbe,
   },
   {
     // S300. CANON-036 says "production must not silently lag main". The matrix

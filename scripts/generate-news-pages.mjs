@@ -909,6 +909,9 @@ function deskStatsPanel() {
 
 function pulseBar(story, day, heat, stats) {
   const s = stats || deriveStoryStats(story, day, { ledger });
+  // The panel count records a written meme line. A procedural stand-in does
+  // not turn that caption into a drawn illustration.
+  const pendingPanel = s.panels > 0 && isFallbackArt(story);
   const srcDetail = s.sources.length === 1 ? s.sources[0] : s.sources.length ? `${s.sources.slice(0, 2).join(', ')}${s.sources.length > 2 ? '…' : ''}` : 'none cited';
   const fmt = STORY_FORMATS.find((f) => f.id === s.format);
   return `<section class="desk-stats" aria-label="What is in this story">
@@ -917,7 +920,7 @@ function pulseBar(story, day, heat, stats) {
       ${statChip(s.factCount, s.factCount === 1 ? 'sourced fact' : 'sourced facts', 'every one linked')}
       ${statChip(s.sourceCount, s.sourceCount === 1 ? 'publisher' : 'publishers', srcDetail)}
       ${statChip(s.voiceCount, s.voiceCount === 1 ? 'voice writing' : 'voices writing', s.voices.map((v) => personaById(v)?.name || v).join(' · '))}
-      ${statChip(s.panels, s.panels === 1 ? 'panel drawn' : 'panels drawn', s.panelBy ? `by ${personaById(s.panelBy)?.name || s.panelBy}` : 'none')}
+      ${pendingPanel ? statChip(s.panels, s.panels === 1 ? 'panel caption' : 'panel captions', 'illustration pending') : statChip(s.panels, s.panels === 1 ? 'panel drawn' : 'panels drawn', s.panelBy ? `by ${personaById(s.panelBy)?.name || s.panelBy}` : 'none')}
       ${statChip(s.predictions.onRecord, s.predictions.onRecord === 1 ? 'call on record' : 'calls on record', s.predictions.onRecord ? `${s.predictions.open} still open` : 'this format makes none')}
       ${fmt ? statChip(fmt.name, 'format', fmt.brief.split('.')[0]) : ''}
       ${s.edition ? statChip(EDITIONS.find((e) => e.id === s.edition)?.name || s.edition, 'edition', s.isLead ? 'lead story' : 'inside') : ''}

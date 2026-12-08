@@ -477,8 +477,13 @@ jobs:
           node scripts/prune-served-surface.mjs --dist /tmp/pages-dist
           count=0
           PATH_SET_SHA=$(printf '%s\n' $LANE_PATHS | sort | sha256sum | awk '{print $1}')
+          # Preserve deployed content overlays from their original Git sources,
+          # with live receipt/hash/byte proof, before applying this release's paths.
           VARIANT_ARGS=()
+          RETENTION_ARGS=()
           if [ -n "$DESK_VARIANT_PLAN" ]; then
+            node scripts/retain-content-overlay.mjs --baseline "$BASELINE" --dist /tmp/pages-dist --paths "$LANE_PATHS" --output /tmp/retained-content.json --history-output /tmp/content-deploy-history.ndjson
+            RETENTION_ARGS=(--retained-content /tmp/retained-content.json --retained-root /tmp/pages-dist)
             node scripts/check-content-hotfix-gate.mjs --apply-desk-variant --desk-variant-plan "$DESK_VARIANT_PLAN" --dist /tmp/pages-dist
             VARIANT_ARGS=(--desk-variant-plan "$DESK_VARIANT_PLAN" --candidate-root /tmp/pages-dist)
             for p in $LANE_PATHS; do count=$((count+1)); done
@@ -502,8 +507,11 @@ jobs:
             "$DAY" "$BASELINE" "$BASELINE" "$NOW" "$CANDIDATE_SHA" "$count paths" "$PATH_SET_SHA" "$GITHUB_RUN_ID" > /tmp/pages-dist/api/build-sha.json
           if [ -n "$DESK_VARIANT_PLAN" ]; then node scripts/check-content-hotfix-gate.mjs --stamp-desk-variant --desk-variant-plan "$DESK_VARIANT_PLAN" --dist /tmp/pages-dist; fi
           mkdir -p /tmp/pages-dist/data
-          curl -fsS https://vaultsparkstudios-website.pages.dev/data/content-deploy-history.ndjson -o /tmp/content-deploy-history.ndjson || : > /tmp/content-deploy-history.ndjson
+          if [ -z "$DESK_VARIANT_PLAN" ]; then
+            curl -fsS https://vaultsparkstudios-website.pages.dev/data/content-deploy-history.ndjson -o /tmp/content-deploy-history.ndjson || : > /tmp/content-deploy-history.ndjson
+          fi
           node scripts/build-content-release-receipt.mjs "${VARIANT_ARGS[@]}" \
+            "${RETENTION_ARGS[@]}" \
             --paths "$LANE_PATHS" \
             --baseline "$BASELINE" \
             --head "$CANDIDATE_SHA" \
@@ -641,7 +649,14 @@ jobs:
         run: |
           VARIANT_ARGS=()
           if [ -n "$DESK_VARIANT_PLAN" ]; then VARIANT_ARGS=(--desk-variant-plan "$DESK_VARIANT_PLAN" --candidate-root /tmp/pages-dist); fi
+          RETAINED_VERIFY_ARGS=()
+          if [ -n "$DESK_VARIANT_PLAN" ]; then
+            node scripts/retain-content-overlay.mjs --verify-live-retained --dist /tmp/pages-dist --output .cache/live-retained-content-result.json
+            RETAINED_VERIFY_ARGS=(--retained-verification-result .cache/live-retained-content-result.json)
+          fi
           node scripts/build-content-release-receipt.mjs "${VARIANT_ARGS[@]}" --finalize \
+            "${RETAINED_VERIFY_ARGS[@]}" \
+            --retained-root /tmp/pages-dist \
             --verification-result .cache/live-news-release-result.json \
             --output /tmp/pages-dist/api/content-deploy-receipt.json \
             --history-output /tmp/pages-dist/data/content-deploy-history.ndjson \

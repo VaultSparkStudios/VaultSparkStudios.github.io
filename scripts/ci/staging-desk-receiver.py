@@ -29,7 +29,7 @@ MAX_ARCHIVE_BYTES = 50 * 1024 * 1024
 MAX_FILE_BYTES = 15 * 1024 * 1024
 MAX_TOTAL_BYTES = 150 * 1024 * 1024
 MAX_FILES = 300
-MAX_VARIANT_FILES = 512
+MAX_VARIANT_FILES = 1024
 MAX_MANIFEST_BYTES = 200_000
 MAX_VARIANT_MANIFEST_BYTES = 524_288
 SHA = re.compile(r'^[0-9a-f]{40}$')
@@ -487,8 +487,8 @@ def self_test():
         root.joinpath(asset_path).write_bytes(asset)
         stamp['preparedSetSha256'] = 'f' * 64
         assert refused(lambda: validate_variant(root, manifest, received))
-    require_member_bound({'schemaVersion': 2}, 511, MAX_FILE_BYTES)
-    assert refused(lambda: require_member_bound({'schemaVersion': 2}, 512, 1))
+    require_member_bound({'schemaVersion': 2}, 1023, MAX_FILE_BYTES)
+    assert refused(lambda: require_member_bound({'schemaVersion': 2}, 1024, 1))
     require_member_bound({'schemaVersion': 1}, 299, MAX_FILE_BYTES)
     assert refused(lambda: require_member_bound({'schemaVersion': 1}, 300, 1))
     assert refused(lambda: require_member_bound(None, 300, 1))
@@ -497,7 +497,7 @@ def self_test():
     require_manifest_bound({'schemaVersion': 1}, 200_000)
     assert refused(lambda: require_manifest_bound({'schemaVersion': 1}, 200_001))
     assert refused(lambda: require_member_bound({'schemaVersion': 2}, 0, MAX_FILE_BYTES + 1))
-    print('staging schema-specific bounds: variant512/524288 and legacy300/200000 pass/refuse checks passed')
+    print('staging schema-specific bounds: variant1024/524288 and legacy300/200000 pass/refuse checks passed')
     print('staging typed variant: prepared positive + raw marker/shell/asset/stamp refusals passed')
     print('staging root resolver: focused positive/refusal checks passed; no host operation')
 
