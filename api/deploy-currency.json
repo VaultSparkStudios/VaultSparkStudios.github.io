@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-deploy-currency.mjs",
-  "generatedAt": "2026-12-08T14:38:22.719Z",
+  "generatedAt": "2026-12-08T20:38:21.383Z",
   "publicSafe": true,
   "privacy": {
     "responseBodiesRecorded": false,
@@ -14,18 +14,18 @@
     ]
   },
   "state": "stale",
-  "observedAt": "2026-12-08T14:38:22.719Z",
+  "observedAt": "2026-12-08T20:38:21.383Z",
   "observedOrigin": "multi-vantage-quorum",
   "deployedSha": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
   "deployedShaShort": "69b4772b1e4d",
-  "repoTipShaShort": "16a2ec4041d0",
-  "commitsBehind": 1392,
+  "repoTipShaShort": "1caf10397f80",
+  "commitsBehind": 1416,
   "deployedCommitAt": "2026-11-18T08:40:25.000Z",
-  "ageHours": 485.9,
-  "undeployedContentCommits": 4,
+  "ageHours": 491.8,
+  "undeployedContentCommits": 7,
   "oldestUndeployedContentAt": "2026-12-08T12:34:53Z",
-  "contentLagHours": 2.1,
-  "ageDays": 20.2,
+  "contentLagHours": 8.1,
+  "ageDays": 20.5,
   "thresholds": {
     "warnHours": 12,
     "blockHours": 48,
@@ -44,8 +44,8 @@
   "quorum": {
     "state": "overlay-agreed",
     "required": 2,
-    "agreementCount": 3,
-    "observedAt": "2026-12-08T14:38:22.719Z",
+    "agreementCount": 2,
+    "observedAt": "2026-12-08T20:38:21.384Z",
     "agreedShaShort": "69b4772b1e4d",
     "agreedSha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
     "contentLaneHeadShort": "887869605f1f",
@@ -57,7 +57,7 @@
         "id": "routed-apex",
         "evidenceClass": "routed-http",
         "state": "challenged",
-        "observedAt": "2026-12-08T14:38:22.719Z",
+        "observedAt": "2026-12-08T20:38:21.384Z",
         "shaShort": null,
         "sha256": null,
         "httpStatus": 403,
@@ -71,7 +71,7 @@
         "id": "provider-origin",
         "evidenceClass": "provider-origin-http",
         "state": "observed",
-        "observedAt": "2026-12-08T14:38:22.743Z",
+        "observedAt": "2026-12-08T20:38:21.408Z",
         "shaShort": "69b4772b1e4d",
         "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
         "httpStatus": 200,
@@ -85,7 +85,7 @@
         "id": "cloudflare-pages-api",
         "evidenceClass": "provider-metadata",
         "state": "observed",
-        "observedAt": "2026-12-08T14:38:22.744Z",
+        "observedAt": "2026-12-08T20:38:21.409Z",
         "shaShort": "887869605f1f",
         "sha256": "c6181848461adad05cfa1e1674a0ee0681c69453e28c7048fc9d66da00d54518",
         "httpStatus": 200,
@@ -98,13 +98,13 @@
       {
         "id": "github-deploy-step",
         "evidenceClass": "workflow-attestation",
-        "state": "observed",
-        "observedAt": "2026-12-08T14:38:22.745Z",
-        "shaShort": "887869605f1f",
-        "sha256": "c6181848461adad05cfa1e1674a0ee0681c69453e28c7048fc9d66da00d54518",
+        "state": "unobserved",
+        "observedAt": "2026-12-08T20:38:21.411Z",
+        "shaShort": null,
+        "sha256": null,
         "httpStatus": 200,
-        "reason": null,
-        "evidenceIdSha256": "39203d67eb1ac02a3ef3d82b9ca62e988ad8114b95b93fba77616bae31a948fb",
+        "reason": "no-successful-deploy-step",
+        "evidenceIdSha256": null,
         "contentLaneHeadShort": null,
         "contentLaneHeadSha256": null,
         "contentLanePathSetSha256": null
@@ -112,13 +112,13 @@
     ],
     "disagreements": [
       {
-        "shaShort": "887869605f1f",
-        "sha256": "c6181848461adad05cfa1e1674a0ee0681c69453e28c7048fc9d66da00d54518",
-        "count": 2
-      },
-      {
         "shaShort": "69b4772b1e4d",
         "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
+        "count": 1
+      },
+      {
+        "shaShort": "887869605f1f",
+        "sha256": "c6181848461adad05cfa1e1674a0ee0681c69453e28c7048fc9d66da00d54518",
         "count": 1
       }
     ]
@@ -126,7 +126,7 @@
   "shellParity": {
     "state": "drift",
     "route": "/",
-    "observedAt": "2026-12-08T14:38:22.719Z",
+    "observedAt": "2026-12-08T20:38:21.383Z",
     "expectedFrom": "336ca146ec80b11ec45d9b291ee611e9f3001321db7b8d7f5cc74a95e899b0d8",
     "supersededBy": null,
     "ageHours": 0,
