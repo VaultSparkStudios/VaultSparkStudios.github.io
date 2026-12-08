@@ -6,11 +6,11 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 
 ## Score Summary
 
-- Overall opportunity pressure: **74/100**
+- Overall opportunity pressure: **76/100**
 - Health: **yellow**
 - Current SIL: **799/1000**
 - CI health: **check gh run list**
-- Current focus: Desk scheduled authoring and staging-first publication restored; original account/provider scope remains separate
+- Current focus: S419 portal continuation: qualify staged account repairs and three inference guards
 
 ## Strategic Read
 
@@ -22,77 +22,75 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [PRODUCT] Evaluate source-faithfulness checks against the archived capability-o…
+#### 1. [PRODUCT] Qualify active-context repair, regenerate canonical brief, then rerun…
 Final score: **96**
+Qualify active-context repair, regenerate canonical brief, then rerun full565: latest attempt passed1–26 and failed startup-budget step27 (42,376 >42,000); no full pass.
+Why it matters: Qualify active-context repair, regenerate canonical brief, then rerun  is open, local, and unblocked — can ship this session.
+
+#### 2. [PRODUCT] Obtain the pending staging-verifier extension approval and independen…
+Final score: **93**
+Obtain the pending staging-verifier extension approval and independently accept the three installed staging handlers; installation/source readback passed.
+Why it matters: Obtain the pending staging-verifier extension approval and independent is open, local, and unblocked — can ship this session.
+
+#### 3. [PRODUCT] Prove genuine affected account/private/logout journeys; fixtures and …
+Final score: **90**
+Prove genuine affected account/private/logout journeys; fixtures and denial/catalog checks remain partial.
+Why it matters: Prove genuine affected account/private/logout journeys; fixtures and d is open, local, and unblocked — can ship this session.
+
+#### 4. [PRODUCT] Complete qualified commit/push, production deployment/readback and cl…
+Final score: **87**
+Complete qualified commit/push, production deployment/readback and closeout. Production is not promoted.
+Why it matters: Complete qualified commit/push, production deployment/readback and clo is open, local, and unblocked — can ship this session.
+
+### NEXT
+
+#### 1. [INTELLIGENCE] Restore Ask only by separate review after corrected deployment/accept…
+Final score: **87**
+Restore Ask only by separate review after corrected deployment/acceptance; broader cost audit stays AUDIT-PENDING.
+Why it matters: Restore Ask only by separate review after corrected deployment/accepta keeps the ranked audit current so later sessions don't iterate on stale signal.
+
+First command: `node scripts/generate-genius-list.mjs`
+
+#### 2. [PRODUCT] Evaluate source-faithfulness checks against the archived capability-o…
+Final score: **81**
 [SIL:1 S419] Evaluate source-faithfulness checks against the archived capability-overclaim fixtures; no new model or paid service is adopted by this task.
 Why it matters: Evaluate source-faithfulness checks against the archived capability-ov is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Run the new native goal's full arc after recovery; no prior session i…
-Final score: **90**
+#### 3. [PRODUCT] Run the new native goal's full arc after recovery; no prior session i…
+Final score: **75**
 Run the new native goal's full arc after recovery; no prior session is borrowed as completion.
 Why it matters: Run the new native goal's full arc after recovery; no prior session is is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Kit access, Desk cloud repair and D-S434 production scope remain open.
-Final score: **78**
+#### 4. [PRODUCT] Kit access, Desk cloud repair and D-S434 production scope remain open.
+Final score: **63**
 Kit access, Desk cloud repair and D-S434 production scope remain open.
 Why it matters: Kit access, Desk cloud repair and D-S434 production scope remain open. is open, local, and unblocked — can ship this session.
 
-#### 4. [VERIFY] Verify fresh rendered evidence for reopened outcome9, the complete so…
-Final score: **77**
+#### 5. [VERIFY] Verify fresh rendered evidence for reopened outcome9, the complete so…
+Final score: **62**
 Verify fresh rendered evidence for reopened outcome9, the complete source suite, current CI, staging and permitted production readback.
 Why it matters: Verify fresh rendered evidence for reopened outcome9, the complete sou is a 419-session-old carry-forward; verify or close it so it stops polluting the hit list.
 
 First command: `npm run build:check && node scripts/csp-audit.mjs`
 
-### NEXT
+### LATER
 
 #### 1. [PRODUCT] S417 account/current staging/production acceptance and executable-bas…
-Final score: **75**
+Final score: **60**
 S417 account/current staging/production acceptance and executable-baseline reconciliation; retain holds.
 Why it matters: S417 account/current staging/production acceptance and executable-base is open, local, and unblocked — can ship this session.
 
 #### 2. [PRODUCT] Exact hosted acceptance/current frontend activation: E7 refused befor…
-Final score: **72**
+Final score: **57**
 Exact hosted acceptance/current frontend activation: E7 refused before mutation on concurrent shared-host peer drift; owner coordination remains.
 Why it matters: Exact hosted acceptance/current frontend activation: E7 refused before is open, local, and unblocked — can ship this session.
 
 #### 3. [INTELLIGENCE] Finish S415/S416 writeback and closeout, then native-completion audit.
-Final score: **72**
+Final score: **57**
 Finish S415/S416 writeback and closeout, then native-completion audit.
 Why it matters: Finish S415/S416 writeback and closeout, then native-completion audit. keeps the ranked audit current so later sessions don't iterate on stale signal.
 
 First command: `node scripts/generate-genius-list.mjs`
-
-#### 4. [VERIFY] Reuse the isolated artifact-retaining evaluation harness and verify r…
-Final score: **71**
-[SIL:1 S419] Reuse the isolated artifact-retaining evaluation harness and verify real scheduled runs before starting replacement-model experiments.
-Why it matters: Reuse the isolated artifact-retaining evaluation harness and verify re is a 419-session-old carry-forward; verify or close it so it stops polluting the hit list.
-
-First command: `npm run build:check`
-
-#### 5. [PRODUCT] Exact hosted acceptance: current shared-host predecessor refused E7 a…
-Final score: **69**
-Exact hosted acceptance: current shared-host predecessor refused E7 activation before mutation.
-Why it matters: Exact hosted acceptance: current shared-host predecessor refused E7 ac is open, local, and unblocked — can ship this session.
-
-### LATER
-
-#### 1. [PRODUCT] Affected deployed authentication, current isolated staging parity, au…
-Final score: **66**
-Affected deployed authentication, current isolated staging parity, authorized production promotion/readback and full closeout.
-Why it matters: Affected deployed authentication, current isolated staging parity, aut is open, local, and unblocked — can ship this session.
-
-#### 2. [VERIFY] Verify affected signup/sign-in and real member/approved-investor jour…
-Final score: **62**
-Verify affected signup/sign-in and real member/approved-investor journeys.
-Why it matters: Verify affected signup/sign-in and real member/approved-investor journ is a 419-session-old carry-forward; verify or close it so it stops polluting the hit list.
-
-First command: `npm run build:check`
-
-#### 3. [PRODUCT] Remaining authenticated/current-stage/production acceptance retains i…
-Final score: **60**
-Remaining authenticated/current-stage/production acceptance retains its original scope.
-Why it matters: Remaining authenticated/current-stage/production acceptance retains it is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -138,18 +136,18 @@ Why it matters: Requires explicit founder authorization or an approved auth/secu
 
 ## Recommended Build Order
 
-1. Evaluate source-faithfulness checks against the archived capability-o…
-2. Run the new native goal's full arc after recovery; no prior session i…
-3. Kit access, Desk cloud repair and D-S434 production scope remain open.
-4. Verify fresh rendered evidence for reopened outcome9, the complete so…
-5. S417 account/current staging/production acceptance and executable-bas…
-6. Exact hosted acceptance/current frontend activation: E7 refused befor…
-7. Finish S415/S416 writeback and closeout, then native-completion audit.
-8. Reuse the isolated artifact-retaining evaluation harness and verify r…
-9. Exact hosted acceptance: current shared-host predecessor refused E7 a…
-10. Affected deployed authentication, current isolated staging parity, au…
-11. Verify affected signup/sign-in and real member/approved-investor jour…
-12. Remaining authenticated/current-stage/production acceptance retains i…
+1. Qualify active-context repair, regenerate canonical brief, then rerun…
+2. Obtain the pending staging-verifier extension approval and independen…
+3. Prove genuine affected account/private/logout journeys; fixtures and …
+4. Complete qualified commit/push, production deployment/readback and cl…
+5. Restore Ask only by separate review after corrected deployment/accept…
+6. Evaluate source-faithfulness checks against the archived capability-o…
+7. Run the new native goal's full arc after recovery; no prior session i…
+8. Kit access, Desk cloud repair and D-S434 production scope remain open.
+9. Verify fresh rendered evidence for reopened outcome9, the complete so…
+10. S417 account/current staging/production acceptance and executable-bas…
+11. Exact hosted acceptance/current frontend activation: E7 refused befor…
+12. Finish S415/S416 writeback and closeout, then native-completion audit.
 
 ## Best Immediate Move
 

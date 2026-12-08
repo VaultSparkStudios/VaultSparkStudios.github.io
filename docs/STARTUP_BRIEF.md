@@ -20,7 +20,7 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S419) - WHAT SHIPPED ══════════════════════════╗
-║  S419: three Desk recovery outcomes delivered, including a real  ║
+║  S419 continuation: portal repairs and scoped visual review com  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -63,33 +63,33 @@
 
 ╔══ WHERE WE LEFT OFF  ·  Session 419 ═══════════════════════════╗
 ║  Shipped:  see LATEST_HANDOFF.md                                 ║
-║  Tests:    Source UNVERIFIED: 565/565 steps (changed inputs)     ║
+║  Tests:    Source UNVERIFIED: 26/565 steps; 1 failed; partial…   ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no session lock — agent identity unavailable, so there is…   ║
+║     no ledger measurement yet this session — a byte estimate…    ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⚠  Tests         Source UNVERIFIED: 565/565 steps (changed…     ║
+║  ⚠  Tests         Source UNVERIFIED: 26/565 steps; 1 failed;…    ║
 ║  ✓  Velocity      3   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   44d                                            ║
 ║  ✓  IGNIS         45695 FORGE  ·  1d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
+║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.172  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
+║  ⚠  Revenue sig.  10d old (2026-11-28)                           ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
-║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ⛔  Doctor        13/17 (76%)  ·  1 failing                      ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  6/57 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Evaluate source-faithfulness checks agains  ║
-║        Evaluate source-faithfulness checks against the archived  ║
+║   96  [PRODUCT]      Qualify active-context repair, regenerate   ║
+║        Qualify active-context repair, regenerate canonical brie  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Run the new native goal's full arc after r  ║
-║        Run the new native goal's full arc after recovery; no pr  ║
+║   93  [PRODUCT]      Obtain the pending staging-verifier extens  ║
+║        Obtain the pending staging-verifier extension approval a  ║
 ║                                                                  ║
-║   78  [PRODUCT]      Kit access, Desk cloud repair and D-S434 p  ║
-║        Kit access, Desk cloud repair and D-S434 production scop  ║
+║   90  [PRODUCT]      Prove genuine affected account/private/log  ║
+║        Prove genuine affected account/private/logout journeys;   ║
 ║                                                                  ║
-║   77  [VERIFY]       Verify fresh rendered evidence for reopene  ║
-║        Verify fresh rendered evidence for reopened outcome9, th  ║
+║   87  [PRODUCT]      Complete qualified commit/push, production  ║
+║        Complete qualified commit/push, production deployment/re  ║
 ║                                                                  ║
-║   75  [PRODUCT]      S417 account/current staging/production ac  ║
-║        S417 account/current staging/production acceptance and e  ║
+║   87  [INTELLIGENCE]  Restore Ask only by separate review after  ║
+║        Restore Ask only by separate review after corrected depl  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

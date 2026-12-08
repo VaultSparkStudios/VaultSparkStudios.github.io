@@ -1,10 +1,8 @@
 /**
- * membership-interview — 3-turn AI tier-recommendation flow on /membership/.
+ * membership-interview — local three-question plan guide on /membership/.
  *
- * Calls supabase ask-ignis with `mode: "interview"`. Anonymous-friendly: the
- * interview bypasses the Sparked-only gate (capped under onboarding-interview
- * budget instead). On Anthropic outage / cap-breach, gracefully redirects to
- * the static fallback (/membership/).
+ * Uses the canonical public tier catalog. No model call, bearer token or
+ * paid inference is needed for anonymous visitors or Free members.
  *
  * Mount target: <div id="mem-interview-mount" data-fallback="/membership/">.
  *
@@ -16,10 +14,8 @@
 (function () {
   'use strict';
 
-  var FN_URL = 'https://fjnpzjjyhnpmunfoycrp.supabase.co/functions/v1/ask-ignis';
-  var SUPABASE_ANON = 'sb_publishable_thM93D_GVKW5qzAiZpNl1w_AVGILCij';
   var MAX_TURNS = 3;
-  var TIMEOUT_MS = 12000;
+  var tierCatalog;
 
   var STYLE = [
     '.mem-interview-card{background:rgba(13,16,28,0.85);border:1px solid rgba(212,175,55,0.25);border-radius:18px;padding:1.4rem 1.5rem;color:var(--text);}',
@@ -57,47 +53,30 @@
     return String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
 
-  // Compatibility bearer is requested from the verified edge session only
-  // when this feature needs it, and remains memory-only.
-  async function getAuthBearer() {
-    try {
-      var session = window.VSSignedInState && window.VSSignedInState.getDataSession
-        ? await window.VSSignedInState.getDataSession() : null;
-      return session && session.access_token ? session.access_token : null;
-    } catch (_) { return null; }
-  }
-
   async function callInterview(history, turn) {
-    var lastUser = history.length ? history[history.length - 1].content : 'Starting the interview.';
-    var token = (await getAuthBearer()) || SUPABASE_ANON;
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
+    var questions = [
+      { reply: 'What brings you to the Vault?', suggestions: ['Games and progress', 'Studio updates', 'Ask IGNIS'] },
+      { reply: 'How much Ask IGNIS access would you use? Games and member progression are free.', suggestions: ['No AI access needed', 'Up to 40 questions a month', 'More than 40 questions a month'] },
+      { reply: 'Which monthly budget are you comfortable with?', suggestions: ['Keep it Free', 'Up to $4.99 a month', 'Up to $29.99 a month'] },
+    ];
+    if (turn < MAX_TURNS) return questions[turn];
     try {
-      var res = await fetch(FN_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: SUPABASE_ANON,
-          Authorization: 'Bearer ' + token,
-        },
-        signal: ctrl.signal,
-        body: JSON.stringify({
-          message: lastUser,
-          mode: 'interview',
-          interviewTurn: turn,
-          history: history.slice(-6),
-        }),
-      });
-      var json = await res.json();
-      if (!res.ok) {
-        return { error: json.error || 'IGNIS unavailable.', code: json.code };
+      if (!tierCatalog) {
+        var res = await fetch('/api/membership-tiers.json', { credentials: 'omit' });
+        if (!res.ok) throw new Error('catalog_unavailable');
+        var catalog = await res.json();
+        if (!Array.isArray(catalog.tiers)) throw new Error('catalog_invalid');
+        tierCatalog = catalog.tiers;
       }
-      return { reply: json.reply, suggestions: json.suggestions || [] };
-    } catch (err) {
-      return { error: err && err.message === 'AbortError' ? 'IGNIS timed out.' : 'Network hiccup.' };
-    } finally {
-      clearTimeout(timer);
-    }
+      var answers = history.filter(function (item) { return item.role === 'user'; }).map(function (item) { return item.content; });
+      var budget = answers[2] === questions[2].suggestions[2] ? 29.99 : answers[2] === questions[2].suggestions[1] ? 4.99 : 0;
+      var wantsAI = answers[1] === questions[1].suggestions[1] || answers[1] === questions[1].suggestions[2];
+      var followsStudio = answers[0] === questions[0].suggestions[1];
+      var code = wantsAI && budget >= 29.99 && answers[1] === questions[1].suggestions[2] ? 'vault_sparked_pro' : (wantsAI || followsStudio) && budget >= 4.99 ? 'vault_sparked' : 'free';
+      var selected = tierCatalog.find(function (tier) { return tier.planCode === code; });
+      if (!selected || !selected.price || !selected.cta) throw new Error('catalog_invalid');
+      return { reply: 'Suggested fit: ' + selected.name + ' (' + selected.price.display + '). ' + selected.summary + (code === 'free' ? ' Free enrollment is currently by invitation.' : ' Check current checkout availability before choosing a paid plan.'), tier: { name: selected.name, href: selected.cta.url } };
+    } catch (_) { return { error: 'The plan catalog is unavailable. Compare the membership tiers below.' }; }
   }
 
   // Detect the recommended tier from the final reply. Loose match — Claude was
@@ -106,7 +85,7 @@
     var r = (reply || '').toLowerCase();
     if (r.indexOf('eternal') !== -1) return { name: 'Eternal', href: '/membership/#tiers' };
     if (r.indexOf('sparked') !== -1) return { name: 'Sparked', href: '/membership/#tiers' };
-    if (r.indexOf('free') !== -1) return { name: 'Free', href: '/vault-member/#register' };
+    if (r.indexOf('free') !== -1) return { name: 'Free', href: '/invite/' };
     return null;
   }
 
@@ -150,26 +129,23 @@
       }).join('');
       card.innerHTML = [
         renderProgress(card, turn),
-        '<div class="mem-interview-eyebrow">Onboarding · turn ', (turn + 1), ' of ', MAX_TURNS, '</div>',
+        '<div class="mem-interview-eyebrow">Plan guide · question ', (turn + 1), ' of ', MAX_TURNS, '</div>',
         '<p class="mem-interview-prompt">', escape(reply), '</p>',
         opts ? '<div class="mem-interview-options">' + opts + '</div>' : '',
-        '<input class="mem-interview-input" type="text" maxlength="160" placeholder="Or type your own answer…" aria-label="Your answer" />',
         '<a class="mem-interview-skip" href="', escape(fallbackHref), '">Skip and see all tiers</a>',
       ].join('');
-      var input = card.querySelector('.mem-interview-input');
-      input.focus();
-      card.addEventListener('click', function onClick(e) {
+      var firstOption = card.querySelector('.mem-interview-option');
+      if (firstOption) firstOption.focus();
+      card.onclick = function onClick(e) {
         var btn = e.target && e.target.closest && e.target.closest('.mem-interview-option');
         if (btn) submit(btn.dataset.option || btn.textContent);
-      });
-      input.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && input.value.trim()) submit(input.value.trim());
-      });
+      };
     }
 
-    function renderFinal(reply) {
-      var tier = detectTier(reply);
+    function renderFinal(reply, selectedTier) {
+      var tier = selectedTier || detectTier(reply);
       saveIntent(tier, history, reply);
+      card.onclick = null;
       var ctaHtml = tier
         ? '<a class="mem-interview-final-cta" href="' + escape(tier.href) + '" data-track-event="interview_recommendation_click" data-track-label="' + escape(tier.name) + '">Open ' + escape(tier.name) + ' →</a>'
         : '<a class="mem-interview-final-cta" href="' + escape(fallbackHref) + '">See all tiers →</a>';
@@ -178,7 +154,7 @@
         '<div class="mem-interview-eyebrow">Recommendation</div>',
         '<p class="mem-interview-prompt">', escape(reply), '</p>',
         ctaHtml,
-        '<p class="mem-interview-fine">This is one read. Trust your own. <a href="', escape(fallbackHref), '" style="color:var(--text-muted,#889);">Compare every tier →</a></p>',
+        '<p class="mem-interview-fine">Compare all benefits before deciding. <a href="', escape(fallbackHref), '" style="color:var(--text-muted,#889);">See every tier →</a></p>',
       ].join('');
     }
 
@@ -197,16 +173,16 @@
     async function submit(answer) {
       history.push({ role: 'user', content: String(answer).slice(0, 200) });
       setLoading();
-      var result = await callInterview(history, turn);
+      var result = await callInterview(history, turn + 1);
       if (result.error) return renderError(result.error);
       history.push({ role: 'assistant', content: result.reply });
       turn += 1;
-      if (turn >= MAX_TURNS) renderFinal(result.reply);
+      if (turn >= MAX_TURNS) renderFinal(result.reply, result.tier);
       else renderQuestion(result.reply, result.suggestions);
     }
 
     // Kick off turn 1 by asking IGNIS the opening question.
-    setLoading('IGNIS is preparing the interview…');
+    setLoading('Opening your plan guide…');
     callInterview([], 0).then(function (result) {
       if (result.error) return renderError(result.error);
       history.push({ role: 'assistant', content: result.reply });
@@ -217,9 +193,9 @@
   function renderEntry(mount, fallbackHref) {
     mount.innerHTML = [
       '<div class="mem-interview-card" role="region" aria-label="Membership interview">',
-        '<div class="mem-interview-eyebrow">Try the Vault Oracle</div>',
-        '<p class="mem-interview-prompt">Answer 3 quick questions and IGNIS will recommend the right tier for you. Takes about 30 seconds.</p>',
-        '<button type="button" class="mem-interview-cta" data-action="start" data-track-event="interview_start_click">Start the interview →</button>',
+        '<div class="mem-interview-eyebrow">Find your membership</div>',
+        '<p class="mem-interview-prompt">Answer 3 quick questions to find a plan for how you play and follow the studio. Takes about 30 seconds.</p>',
+        '<button type="button" class="mem-interview-cta" data-action="start" data-track-event="interview_start_click">Start the plan guide →</button>',
         '<a class="mem-interview-skip" href="', escape(fallbackHref), '">Or browse all tiers →</a>',
       '</div>',
     ].join('');

@@ -67,6 +67,13 @@
         if (!window.VSIdentity || !window.VSSupabase) throw new Error('client_missing');
         var session = await window.VSIdentity.getSession();
         if (!session) return;
+        var createIdentity = document.getElementById('investorCreateIdentity');
+        if (createIdentity) createIdentity.hidden = true;
+        var continueLink = document.getElementById('investorObeliskSignIn');
+        if (continueLink) {
+          continueLink.textContent = 'Continue to Investor Relations';
+          continueLink.href = next;
+        }
         var response = await window.VSSupabase.rpc('get_my_investor_profile');
         if (response.error || !response.data) throw new Error('profile_unavailable');
         if (!response.data.error) {

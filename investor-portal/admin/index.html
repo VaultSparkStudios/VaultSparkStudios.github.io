@@ -141,7 +141,7 @@
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 <script src="/assets/theme-toggle.shell-c2c9a3a78c.js" defer></script>
-<script src="/assets/investor-experience.shell-a2811f3789.js" defer></script>
+<script src="/assets/investor-experience.shell-61fea51bf7.js" defer></script>
 </head>
 <body class="investor-portal dark-mode" data-theme="dark">
 <a class="skip-link" href="#investor-main">Skip to investor workspace</a>
@@ -174,7 +174,7 @@
 
       <div class="inv-header">
         <span class="inv-eyebrow">Investor Relations · Private workspace</span><h1>Investor Admin</h1>
-        <p>Manage investors, publish updates, and upload documents.</p>
+        <p>Manage investor access, updates, and messages.</p>
       </div>
 
       <!-- Tabs -->
@@ -261,12 +261,9 @@
 
           <div class="inv-divider"></div>
 
-          <p style="font-size:0.82rem; color:var(--dim);">
-            <strong style="color:var(--muted);">Document uploads</strong> require the
-            <code style="background:rgba(255,255,255,0.06); padding:0.15rem 0.4rem;
-                         border-radius:4px; font-size:0.8rem;">upload-investor-doc</code>
-            Edge Function. Deploy it to Supabase then use the
-            <a href="#" style="color:#1FA2FF;">upload form</a> (coming once edge function is deployed).
+          <p style="font-size:0.82rem; color:var(--muted);">
+            <strong>Document uploads are currently unavailable.</strong>
+            <a href="/investor-portal/documents/" style="color:var(--text);text-decoration:underline;">View existing investor documents</a>.
           </p>
         </div>
       </div>
@@ -430,5 +427,8 @@
 <script src="/assets/ignis-lens.shell-d369cfd082.js" defer></script>
 <script src="/assets/schema-injector.shell-33115efcde.js" defer></script>
 <script src="/assets/nav-sheet.shell-c0fddc0c73.js" defer></script>
+<!-- Shared signed-in header; Obelisk remains the identity authority. -->
+<script src="/assets/signed-in-state.shell-48078db84d.js" defer></script>
+<script src="/assets/account-chip-loader.shell-05345bd593.js" defer></script>
 </body>
 </html>

@@ -680,7 +680,7 @@
   'use strict';
 
   var loaded = false;
-  var SRC = '/assets/account-chip.js';
+  var SRC = '/assets/account-chip.shell-c101ceb9d1.js';
 
   function hasAuthoritativeSession() {
     return !!(window.VSSignedInState && typeof window.VSSignedInState.getSession === 'function' && window.VSSignedInState.getSession());

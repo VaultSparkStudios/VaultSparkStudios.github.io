@@ -1,3 +1,17 @@
+## Account and portal continuation — current checkpoint
+
+- [x] Implement account/portal repairs, catalog guide, excerpt search and fail-closed membership guards locally; 70 Eternal/rate-limit tests passed.
+- [x] Complete 560 scoped visual captures and 126 separately scoped merged-build header/menu views.
+- [x] Verify static byte parity (576a65d7…), current staging Worker (a654fefb…) and data-role recovery (6fb5e038…); retain failed history and scoped entitlement catalog/denial checks.
+- [x] Keep separately verified Ask IGNIS containment disabled at cap0; preserve every other budget row.
+- [ ] Qualify active-context repair, regenerate canonical brief, then rerun full565: latest attempt passed1–26 and failed startup-budget step27 (42,376 >42,000); no full pass.
+- [ ] Obtain the pending staging-verifier extension approval and independently accept the three installed staging handlers; installation/source readback passed.
+- [ ] Prove genuine affected account/private/logout journeys; fixtures and denial/catalog checks remain partial.
+- [ ] Complete qualified commit/push, production deployment/readback and closeout. Production is not promoted.
+- [ ] Restore Ask only by separate review after corrected deployment/acceptance; broader cost audit stays AUDIT-PENDING.
+
+The original native arc remains bound to S419; S420 is its operational continuation. Durable session419 and historical SIL799 are unchanged. Current website/function changes are not production-promoted; final commit/push, exact checks, genuine journeys and closeout remain pending. The earlier Desk content release is separate.
+
 ## S419 Desk recovery — delivered
 
 - [x] Fresh startup and audit for this native invocation; S419 binding preserved.
@@ -23,12 +37,7 @@ Scaffold: three selected Delivery outcomes done; replacement-model experiments n
 
 ## Landing-page card identities — 2026-12-02
 
-- [x] Review all 12 project and 10 game/world names against the current catalog and detail pages.
-- [x] Add individual artwork and visible live title lockups in the owning generators; retain catalog status and destination links.
-- [x] Finish the source build and final rendered verification, including Voidfall's declared red identity:308 reviewed panels,215 mobile cases, exact-candidate hosted checks passed.
-- [x] Deploy to staging and production and verify the served cards: candidate62b04b592f, production workflow47017416939, eight public-domain browser cases passed.
-- [x] [SIL][S418] Establish exact committed payload parity before promotion; preserve the compiled proof tree separately.
-- [x] [SIL][S418] Verify immutable production bytes and canonical browser rendering separately when edge browser checks alter HTML.
+Historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
 
 ## S418 recovery — current source acceptance pending — 2026-12-02
 
@@ -39,7 +48,7 @@ Scaffold: three selected Delivery outcomes done; replacement-model experiments n
 
 ## S418 E7 final partial disposition — 2026-12-02T04:46:29+00:00
 
-Authoritative selected L2 audit dispositions: shipped 1/5/6/8/9/10/11; blocked 2/3/4/7/12 on their recorded actual dependencies. Original IDs, L2 recipes and acceptance contracts are unchanged. Scoped fulfillment does not complete the full arc. E7 full565/required source CI and105 current manual originals passed;315 E6 views stay historical and separately associated. Hosted activation refused on shared-host peer drift; native/provider/production remain unaccepted. See [audit](../docs/AUDIT_2026-11-22.json) and [brief](../docs/CLOSEOUT_BRIEF_S418_2026-12-01.md).
+Historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
 
 ## S418 partial verification checkpoint — 2026-12-01T22:51:08.148Z
 
@@ -52,7 +61,7 @@ E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539` passed normal build,350 original r
 
 ## S418 Desk content production verification — 2026-12-01
 
-The December 1 Desk edition and reviewed image updates are live. Content candidate 7b2370af626cfb594f81c2f9e758846bda31f6c9 passed its staging-first release; the story and Desk index returned HTTP 200, the index linked the new story, and all three served images matched the reviewed bytes. The guarded publishing repair passed 67 owning tests and actual review of 84 captures. This is Desk content acceptance; the broader S418 source/backend/native/provider release remains open, and the separate cloud inference repair is still an owner dependency.
+Historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
 
 ## S418 partial delivery — 2026-12-01
 
@@ -472,18 +481,7 @@ Completed single-line rows are preserved verbatim in [TASK_BOARD_ARCHIVE.md](arc
 - [ ] **[SIL][S363][PROTOCOL/P1]** Refuse an inbound propagation that removes an exported symbol this repo's own code imports. S363 merged back eight such symbols (D-S363.4), and S316 had already restored one of them and shipped cargo upstream so the next drain would carry it — it did not. Upstream cargo alone does not hold, so the recipient needs its own check: diff exported symbols pre/post drain and fail the drain, not the next build. Seven of the eight failed loudly as named imports; the eighth degraded silently and was caught only by a contract test, so detection is currently partly luck.
 - [ ] **[SIL][S363][PROTOCOL/P2]** Reconcile the four propagated checkers that encode studio-ops' own layout (D-S363.5, D-S363.7, D-S363.8, D-S363.9): `check-windows-hide` scan roots, the wipe guard's status-row format and archive naming, and `arc-profile.mjs` resolving `PROJECT_REGISTRY` to a path that exists only inside studio-ops. Each produced a false failure or a false inference that no local change could fix. Ark cargo `01K30UDB1264A040FE519B8D8B` carries the upstream ask; this item tracks whether the next drain actually lands it.
 
-- [x] **[S363][SIL/P3] Compact the agent memory index by hand (21.3KB, target <17.1KB).** — **DONE S372:** 23.3KB → 12.1KB by moving the Gates/CI section verbatim into a topic sub-index (no labels shortened, zero links lost). An automated label-truncation pass was tried and reverted: shortening to a character budget inverted meanings ("Green run can deploy nothing" → "Green run can deploy"). Needs a deliberate pass that merges genuine near-duplicates (the two "receipts after final …" entries, the two skip-ci entries) and writes shorter labels that still carry the claim. A wrong recall hook is worse than a large index.
-- [x] **[S363][SAFETY/P0] The newsletter send gate keys on the mode, not the event — SHIPPED.** A manual `workflow_dispatch` with `mode=send` skipped the hold entirely and would have mailed every opted-in member with `NEWSLETTER_ARMED` unset; the hold branch was also unreachable by any manual run. Now held whenever the effective mode is `send` and the variable is not `true` (D-S363.1). Nothing armed, nothing sent.
-- [x] **[S363][OBS/P1] The staleness probe can say "repaired, awaiting its next run" — SHIPPED.** Reads the workflow source's commit time, so a streak whose every run predates the fix is `repaired-untested` with streak, commit and expiry named. Self-expires after one cadence; untouched workflows stay broken; a post-fix failure makes the streak real again; silence still reported. 9 self-test guards (D-S363.2).
-- [x] **[S363][TRUTH/P1] Supabase control-plane `overall` aggregates all four planes — SHIPPED.** The public receipt read `blocked` while carrying three `ready` authorities and `readyPlanes: 3/4` beside it. Now `ready`/`partial`/`blocked` over all four, with live authorities named on the CLI. Promotion gate keys on `ready`, so nothing loosened (D-S363.3).
-- [x] **[S363][TRUTH/P1] The startup brief resolves revenue freshness through the shared resolver — SHIPPED.** It parsed a studio-ops-only path, so it always printed `not found` while the doctor read it fine. `smoke-startup-scripts` 60/60 (D-S363.6).
-- [x] **[S363][PROTOCOL/P0] Eight local-ahead guards restored after the `/start` propagation drain — SHIPPED.** `lib/secrets.mjs` (suggestCapabilities + known/suggestions/probe-health fields), `check-secrets.mjs` (caller-error render, exit 3), `lib/sil-categories.mjs` (pure 23-line deletion of the SIL invariant helpers), `lib/task-board.mjs` + the brief's inventory row, `lib/project-status-contract.mjs` (deprecated-alias guard), `probe-capability.mjs` (entire self-test). Merged beside the propagated improvements, never reverted; lane fix shipped upstream as Ark `pattern-share` `01K3052GLJ1D81D97FA5043903` (D-S363.4).
-- [x] **[S363][OBS/P1] A `git pull` could make the write-back probe cry wolf — SHIPPED.** 57 commits authored by `github-actions[bot]` counted as session debt and the lock written afterwards tripped the cut-off heuristic. Authorship is now the filter, and the file gained a real `--self-test` (8/8) — it had none, so `build:check` was running the live git probe while reporting itself as a logic test.
-- [x] **[S363][GATES/P2] Six gates no runner invoked, and two rotted allowlists — SHIPPED.** `check-protocol-skill-parity` and `check-scheduled-write-admission` wired into `build:check`; four lifecycle-owned gates declared their real lane with `@verification-scope`. Redundant allowlist entries removed from `check-orphan-libs` and `check-orphan-scripts` (D-S363.5).
-- [x] **[S363][GATES/P2] Seven superseded orphan libs removed — SHIPPED.** Six byte-identical to their studio-ops canonical copies (S220 precedent), plus `startup-evidence.mjs` whose property the propagated renderer now carries more strongly; its vacuous `--self-test` step removed from the manifest in the same edit.
-- [x] **[S363][WINDOWS/P1] Five spawn sites brought back under the window-storm guard — SHIPPED.** Four dynamic `node:child_process` imports routed through `lib/safe-spawn.mjs`, and the `cmd.exe` spawn in `run-local-browser-verify` states `windowsHide: true` at the call site. The propagated gate's scan roots are now repo-aware: owned roots still hard-fail if they vanish, portable ones are reported by name when a project does not carry them.
-- [x] **[S363][CONTENT/P2] The copy gate stopped reporting correct English as a defect — SHIPPED.** It split the sentence at the period inside `(R-Mo.)` and flagged the continuation as a lowercase start. Fixed structurally — a sentence does not end inside a parenthesis and resume lowercase — with the accepted blind spot stated in the tests rather than hidden. 45/45.
-- [x] **[S363][OBS/P2] The closeout board's git window gained a sentinel — SHIPPED.** A fixed `git log -n 30` would report "nothing shipped" for a session buried under beacon churn. Now scans `max + 1` and states `complete` / `scan-ceiling-reached` / `history-exhausted`.
+Completed historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-additional-completed-checkpoint-rotation--december-8-2026).
 
 - [x] **[S356][DESK/P1] The Desk publishes real illustrations again — SHIPPED.** The publisher never had an image model — art 08-07..08-23 was hand-made, so 25 stories shipped the procedural card. A local Codex worker (ChatGPT plan, no API key) generates it; ingest takes only reviewed images; 25 backfilled (D-S356.1).
 - [x] **[S356][DESK/P1] Article + index redesigned for readers — SHIPPED.** Headline/byline/illustration/short-version first, readable persona blocks, receipts folded per fact, image-led index, "Illustration pending" when art is a placeholder.
@@ -540,13 +538,13 @@ Completed single-line rows are preserved verbatim in [TASK_BOARD_ARCHIVE.md](arc
 
 - [ ] **[S344][INFRA/P1] Re-evaluate the data plane for the shared box once `STUDIO_PG_ADMIN_URL` is vaulted.** CANON-038 makes self-hosted Postgres first choice and cloud-managed the justified exception; D-S344.2 records the justification. The shared cluster's admin DSN is **ABSENT**, which CANON-038 itself names as its remaining founder-aware step, so there is currently nothing to migrate to. When it exists: this is an **escalation, not a task** — it moves live member accounts and the sign-in path onto a single box, `AGENTS.md` requires escalation before changing auth flows, and the cost saving is ~zero because the Supabase free tier is already cost-neutral (CANON-029). The static site is deliberately excluded: a free global CDN is not beaten by one box.
 
-- [x] **[S343][VOICE/P1] The homepage hero is publishing CI jargon to strangers.** S347: Conduit public eligibility, operational-copy rejection and grammatical public action sentences implemented; 19/19 focused tests. Generated/served after-state verification pending.
+Completed historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-additional-completed-checkpoint-rotation--december-8-2026).
 
 - [ ] **[S343][QA/P0] The Phase 0 gate is a HUMAN walkthrough and has not been run.** The plan's own gate is a real signup in a clean browser profile with the subscribe box left checked, landing on the dashboard. The fix is verified by build:check 388/388, mobile 215/215, worker 57/57, and by reading the SERVED bundle — but not by a person actually creating an account. ~3 minutes; do it before any onboarding push.
 
 - [ ] **[S342][AUTH/P0] Complete the Obelisk provider journey — it is the LAST step, and the command is `--watch`.** `node scripts/verify-provider-journey.mjs --watch`, then in YOUR OWN browser (native Windows Hello works): sign in at `/login` → land on `/vault-member/` → **SIGN OUT there** (the logout leg is the revocation evidence). 12-hour window, live `callback:✓ compat:✓ logout:✓`. Self-check: `/api/auth/me` returning `identity: {...}` means the callback landed. Do NOT use `--live` unless the passkey is in Windows Hello — it opens a fresh automated profile that cannot reach a Chrome-held credential (two 10-min runs expired writing nothing). Everything upstream is verified live: registration `active` with both callbacks, authorize with correct PKCE, revocation endpoint live, `recordJourney` wired at all three Worker legs. Clears `real-provider-e2e-pending` and unholds `auth/**`, `surface:identity`, `worker:identity`. **Re-probed S372 (2026-10-10):** `--watch --since=168` observed no callback, compat or logout leg in the last 7 days, so the hold condition is still unmet. The upstream dependency `obelisk-staging-registration` now reads `completed` and live-verified (4/4 checks, probed 2026-10-05), so the founder passkey sign-in and sign-out is the only remaining step. The S372 full promotion (run 38017202206) shipped under the SCOPED path with this hold in place; byte parity showed every `auth/**` page already identical to main.
 
-- [x] **[S342][BUILD/P1] `check-publish-cascade-coverage` did not know that news art feeds the LQIP map.** **DONE S342.** Added an `lqip-map` node to `config/evidence-graph.json` with the publisher-committed image roots as sources (`assets/og/news/`, `data/news-desk/art/`, `assets/og/`, `assets/covers/`). **The first attempt was decorative** — the gate filters `node.publishCascade === true` and the node lacked the flag, so the negative control stayed green and would have shipped a fix that fixed nothing. With the flag set, reverting the news-publish repair makes the gate name the violation and exit 1; restoring it clears. Proven both directions. The new edge immediately found a SECOND publisher with the same gap — `refresh-live-data.yml` does a bare `git add data/`, sweeping in `data/news-desk/art/` without re-deriving the map — now fixed too. 21/21 self-test.
+Completed historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-additional-completed-checkpoint-rotation--december-8-2026).
 
 - [x] **[S342][OBS/P2] The registration probe's 14-day clock had no re-probe cadence.** **DONE S342.** `weekly-maintenance.yml` now runs `build-release-dependencies --probe`, re-derives `api/release-dependencies.json` from the observation, `--check`s it and stages both — weekly is well inside the 14 days. `continue-on-error: true`: an unreachable provider leaves the probe `unreachable`, which settles nothing, which is the honest outcome. The clock was deliberately NOT widened.
 

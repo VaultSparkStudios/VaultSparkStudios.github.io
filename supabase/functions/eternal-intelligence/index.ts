@@ -19,6 +19,7 @@ type AccessState = {
   rateUserId: string | null;
   planKey: string;
   isPro: boolean;
+  lookupUnavailable?: boolean;
 };
 
 type RevealEntry = {
@@ -80,7 +81,7 @@ async function getAccessState(
     return { authenticated: false, userId: null, rateUserId: null, planKey: 'free', isPro: false };
   }
 
-  const [{ data: member }, { data: subscription }] = await Promise.all([
+  const results = await Promise.all([
     supabase
       .from('vault_members')
       .select('plan_key, is_sparked')
@@ -91,11 +92,21 @@ async function getAccessState(
       .select('plan, status, current_period_end')
       .eq('user_id', user.id)
       .maybeSingle(),
-  ]);
+  ]).catch(() => null);
+
+  if (!results || results.some((result) => result.error)) {
+    return {
+      authenticated: true, userId: user.id, rateUserId: nonAnonymousAiRateUserId(user),
+      planKey: 'free', isPro: false, lookupUnavailable: true,
+    };
+  }
+  const [{ data: member }, { data: subscription }] = results;
 
   const subscriptionPlan = getActivePlanKey(subscription);
   const memberPlan = normalizePlanKey(member?.plan_key ?? 'free');
-  const planKey = subscriptionPlan !== 'free' ? subscriptionPlan : memberPlan;
+  // Existing subscriptions are authoritative, including expiration/cancellation.
+  // Legacy member grants apply only when no subscription row exists.
+  const planKey = subscription ? subscriptionPlan : memberPlan;
 
   return {
     authenticated: true,
@@ -335,6 +346,12 @@ serve(async (req) => {
   const supabase = createClient(supabaseUrl, serviceRoleKey);
   const authClient = createClient(supabaseUrl, supabaseAnon);
   const access = await getAccessState(supabase, authClient, req.headers.get('Authorization'));
+  if (access.lookupUnavailable) {
+    return new Response(JSON.stringify({
+      error: 'Membership verification is temporarily unavailable. Please try again.',
+      code: 'membership_unavailable',
+    }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
+  }
   if (!access.authenticated) {
     return new Response(JSON.stringify({
       error: 'Sign in to read Eternal Dispatch.',

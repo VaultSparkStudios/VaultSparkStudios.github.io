@@ -1691,3 +1691,150 @@ Final publication addendum (2026-12-03): the later measured closeout supersedes 
 ### S419 chronology clarification — 2026-12-07
 
 Independent-review chronology: the scheduled Velox article was authored at18:24UTC and published at18:28UTC. The source/prose/art review recorded during this closeout was retrospective. The original predeployment independent-review criterion is not proved; these records accept the live current state without inventing prior review.
+
+
+## S420 active-context checkpoint superseded — December 8, 2026
+
+Exact prior active text retained during startup-budget concision; later checkpoints above remain authoritative.
+
+### context/CURRENT_STATE.md
+
+## Account and portal continuation — containment verified, release unfinished — December 8, 2026
+
+The account/member/investor repairs are implemented locally: immediate neutral account labels, verified entitlement enrichment, stale-response protection, keyboard/mobile menus and existing Obelisk account destinations. The local plan guide uses the canonical catalog; public search assembles cited published excerpts. The scoped website function audit found two model-call sites, Ask IGNIS and Eternal Dispatch. Both local handlers now treat existing expired/canceled subscriptions as authoritative and refuse membership lookup failures before generation. The Eternal correction passed 49 actual-handler tests plus 21 existing rate-limit tests, with no provider calls. All three revised handlers—Ask IGNIS, public search and Eternal Dispatch—still await live deployment.
+
+Rendered evidence covers 560 scoped local captures across seven themes at desktop 1366px/mobile 390px, plus 126 later merged-build route-header/menu captures. Each set retains its own source and image provenance. Header/menu captures do not certify entire route bodies; populated Eternal review covers its benefits panel. Fixtures do not establish genuine authentication, private-data access or full application acceptance.
+
+Initial containment disabled the two public guidance/search budgets at zero and left Ask IGNIS untouched. A later review of the downloaded live Ask IGNIS version found that stale paid-member data could admit an expired/canceled subscriber to a configured provider-request path. No charges were inferred. On December 8, the root agent separately disabled only the Ask IGNIS budget at zero; one changed row and disabled readback were verified, with every other budget row preserved and no model calls. This temporarily affects legitimate paid Ask IGNIS too. The old authenticated cap-read failure behavior can fail open, so database budget containment is not an outage-safe generation guarantee. The earlier two-row history remains unchanged. Eternal’s downloaded code had the same entitlement defect, but its required inference configuration names were absent from the observed metadata; configured live Eternal generation was not established.
+
+The merged local build passed before the later Eternal source correction. The subsequent full 565-step verification was intentionally stopped before that source change and is not a completed pass; earlier failures and partial results remain retained. Staging configuration/data association was verified separately. The narrow staging data-role recovery and runtime cutover subsequently passed: four existing consumers use renewed role credentials, only the two existing gateway credential slots changed, and source, images, mounts and network settings were preserved. Read-only checks returned anonymous REST 401 with permission denial and service-role REST 200 with an empty result. Both earlier failed attempts remain preserved. This verifies role currency and the scoped recovery, not full staging acceptance. Worker/static deployment, the three revised handlers and genuine affected account/private/logout acceptance remain pending. Current website changes remain uncommitted, unpushed and unpromoted. Final source/CI checks, three-function deployment, production readback and closeout remain pending. The broader cost audit remains AUDIT-PENDING; the earlier Desk content release stays separate.
+
+The original native arc remains associated with S419; S420 is the operational continuation. No new arc, native completion or borrowed prior release acceptance is implied.
+
+
+
+### context/TASK_BOARD.md
+
+## Account and portal continuation — current checkpoint
+
+- [x] Implement shared account controls, verified tier labels, stale-response protection and existing Obelisk destinations locally.
+- [x] Replace public guidance/search generation locally with canonical catalog logic and cited published excerpts.
+- [x] Audit the two website function model-call sites; repair Ask IGNIS and Eternal expired/canceled subscription authority and lookup-failure handling locally.
+- [x] Pass 49 Eternal actual-handler tests and 21 existing rate-limit tests without provider calls.
+- [x] Preserve initial two-row public budget containment, then separately disable only live Ask IGNIS at zero with one-row readback and all other budget rows preserved.
+- [x] Complete 560 scoped visual captures plus 126 later merged-build header/menu captures; retain each evidence scope and identity.
+- [x] Verify staging configuration/data association separately from release; renew only the existing seven-day gateway role-credential pair.
+- [x] Complete narrow staging data-role recovery and runtime cutover; four existing consumers and the two existing gateway credential slots pass role-currency read checks, with source/runtime structure preserved and earlier failures retained.
+- [ ] Complete current Worker/static release and exact served checks; scoped role recovery is not full staging acceptance.
+- [ ] Complete the changed source’s full 565-step verification and required exact-candidate checks; the prior run was intentionally stopped before the Eternal edit.
+- [ ] Complete actual static staging and served candidate/data-routing verification.
+- [ ] Complete genuine affected account/private/logout acceptance; fixtures, callbacks and credential renewal are partial evidence only.
+- [ ] Commit/push the qualified website changes, deploy the three reviewed handlers and website within existing authorization, and verify production.
+- [ ] Restore the temporary Ask IGNIS budget only through a separately reviewed exact-preimage decision after corrected deployment and acceptance.
+- [ ] Finish the broader Free-tier cost audit; AUDIT-PENDING remains.
+- [ ] Reconcile final context/memory/CDR/closeout from actual results and rerun impacted contracts.
+
+The original native arc remains associated with S419; S420 is the operational continuation. No new arc, native completion or borrowed prior release acceptance is implied.
+
+
+
+### context/LATEST_HANDOFF.md
+
+## Active account/portal continuation — December 8, 2026
+
+The original native arc remains associated with S419; S420 is the operational continuation. No new arc, native completion or borrowed prior release acceptance is implied.
+
+The account/member/investor repairs are implemented locally: immediate neutral account labels, verified entitlement enrichment, stale-response protection, keyboard/mobile menus and existing Obelisk account destinations. The local plan guide uses the canonical catalog; public search assembles cited published excerpts. The scoped website function audit found two model-call sites, Ask IGNIS and Eternal Dispatch. Both local handlers now treat existing expired/canceled subscriptions as authoritative and refuse membership lookup failures before generation. The Eternal correction passed 49 actual-handler tests plus 21 existing rate-limit tests, with no provider calls. All three revised handlers—Ask IGNIS, public search and Eternal Dispatch—still await live deployment.
+
+Rendered evidence covers 560 scoped local captures across seven themes at desktop 1366px/mobile 390px, plus 126 later merged-build route-header/menu captures. Each set retains its own source and image provenance. Header/menu captures do not certify entire route bodies; populated Eternal review covers its benefits panel. Fixtures do not establish genuine authentication, private-data access or full application acceptance.
+
+Initial containment disabled the two public guidance/search budgets at zero and left Ask IGNIS untouched. A later review of the downloaded live Ask IGNIS version found that stale paid-member data could admit an expired/canceled subscriber to a configured provider-request path. No charges were inferred. On December 8, the root agent separately disabled only the Ask IGNIS budget at zero; one changed row and disabled readback were verified, with every other budget row preserved and no model calls. This temporarily affects legitimate paid Ask IGNIS too. The old authenticated cap-read failure behavior can fail open, so database budget containment is not an outage-safe generation guarantee. The earlier two-row history remains unchanged. Eternal’s downloaded code had the same entitlement defect, but its required inference configuration names were absent from the observed metadata; configured live Eternal generation was not established.
+
+The merged local build passed before the later Eternal source correction. The subsequent full 565-step verification was intentionally stopped before that source change and is not a completed pass; earlier failures and partial results remain retained. Staging configuration/data association was verified separately. The narrow staging data-role recovery and runtime cutover subsequently passed: four existing consumers use renewed role credentials, only the two existing gateway credential slots changed, and source, images, mounts and network settings were preserved. Read-only checks returned anonymous REST 401 with permission denial and service-role REST 200 with an empty result. Both earlier failed attempts remain preserved. This verifies role currency and the scoped recovery, not full staging acceptance. Worker/static deployment, the three revised handlers and genuine affected account/private/logout acceptance remain pending. Current website changes remain uncommitted, unpushed and unpromoted. Final source/CI checks, three-function deployment, production readback and closeout remain pending. The broader cost audit remains AUDIT-PENDING; the earlier Desk content release stays separate.
+
+Next owner: the root agent. Preserve the verified staging data-role recovery, rerun the changed source’s required checks, prove actual staged routing and affected genuine account journeys, then qualify the new three-function release and production readback. Keep temporary Ask IGNIS containment until the corrected deployment and acceptance justify a separate restoration decision. Do not treat callback/compatibility receipts, role renewal or local fixtures as completed private/logout acceptance. Public scope is recorded in the [portal review](../docs/PORTAL_REVIEW_2026-12-08.md).
+
+
+
+### context/TRUTH_AUDIT.md
+
+## Account and portal truth checkpoint — December 8, 2026
+
+Overall status: yellow — local source repairs, scoped pixels and budget containment verified; current full-source and release acceptance unfinished.
+
+The account/member/investor repairs are implemented locally: immediate neutral account labels, verified entitlement enrichment, stale-response protection, keyboard/mobile menus and existing Obelisk account destinations. The local plan guide uses the canonical catalog; public search assembles cited published excerpts. The scoped website function audit found two model-call sites, Ask IGNIS and Eternal Dispatch. Both local handlers now treat existing expired/canceled subscriptions as authoritative and refuse membership lookup failures before generation. The Eternal correction passed 49 actual-handler tests plus 21 existing rate-limit tests, with no provider calls. All three revised handlers—Ask IGNIS, public search and Eternal Dispatch—still await live deployment.
+
+Initial containment disabled the two public guidance/search budgets at zero and left Ask IGNIS untouched. A later review of the downloaded live Ask IGNIS version found that stale paid-member data could admit an expired/canceled subscriber to a configured provider-request path. No charges were inferred. On December 8, the root agent separately disabled only the Ask IGNIS budget at zero; one changed row and disabled readback were verified, with every other budget row preserved and no model calls. This temporarily affects legitimate paid Ask IGNIS too. The old authenticated cap-read failure behavior can fail open, so database budget containment is not an outage-safe generation guarantee. The earlier two-row history remains unchanged. Eternal’s downloaded code had the same entitlement defect, but its required inference configuration names were absent from the observed metadata; configured live Eternal generation was not established.
+
+The merged local build passed before the later Eternal source correction. The subsequent full 565-step verification was intentionally stopped before that source change and is not a completed pass; earlier failures and partial results remain retained. Staging configuration/data association was verified separately. The narrow staging data-role recovery and runtime cutover subsequently passed: four existing consumers use renewed role credentials, only the two existing gateway credential slots changed, and source, images, mounts and network settings were preserved. Read-only checks returned anonymous REST 401 with permission denial and service-role REST 200 with an empty result. Both earlier failed attempts remain preserved. This verifies role currency and the scoped recovery, not full staging acceptance. Worker/static deployment, the three revised handlers and genuine affected account/private/logout acceptance remain pending. Current website changes remain uncommitted, unpushed and unpromoted. Final source/CI checks, three-function deployment, production readback and closeout remain pending. The broader cost audit remains AUDIT-PENDING; the earlier Desk content release stays separate.
+
+Rendered evidence covers 560 scoped local captures across seven themes at desktop 1366px/mobile 390px, plus 126 later merged-build route-header/menu captures. Each set retains its own source and image provenance. Header/menu captures do not certify entire route bodies; populated Eternal review covers its benefits panel. Fixtures do not establish genuine authentication, private-data access or full application acceptance.
+
+The original native arc remains associated with S419; S420 is the operational continuation. No new arc, native completion or borrowed prior release acceptance is implied.
+
+No completed current-source 565 pass, completed Worker/static release, genuine private/logout success, revised-function deployment or production promotion is claimed. The narrow data-role recovery is accepted separately; preserve prior failed and partial observations.
+
+
+
+### docs/PORTAL_REVIEW_2026-12-08.md
+
+Status: local implementation and scoped visual review complete. Staging data-role recovery is verified; current full-source checks, Worker/static and handler deployment, authenticated acceptance and production promotion remain unfinished. Website changes are uncommitted, unpushed and unpromoted.
+
+### docs/PORTAL_REVIEW_2026-12-08.md
+
+The reviews bind capture-time sources, candidate manifests and individual image hashes. Unchanged images inherit acceptance only after both originals match exactly; changed images receive direct pixel review. A further 126 merged-build route-header/menu captures retain their own scope and provenance. Earlier failed or incomplete reviews remain historical evidence. The merged local build passed before the later Eternal source correction. The subsequent full 565-step verification was intentionally stopped before that change; partial checks are not a completed pass. The Eternal correction's 70 focused tests do not replace final full-source qualification.
+
+### docs/PORTAL_REVIEW_2026-12-08.md
+
+Isolated staging configuration reconciliation verified the active staging Worker version beginning `1007f40f`, its complete resource and bindings, and its association with the staging data origin. This is configuration-only evidence. The subsequent narrow staging data-role recovery and runtime cutover passed: the existing consumers use renewed credentials, read-only role checks passed, and application source and runtime structure were preserved. Earlier guarded failures remain historical. This establishes scoped role currency and recovery, not full staging acceptance. Current Worker/static deployment, the three revised handlers, genuine account/private/logout journeys and production promotion remain pending; the reviewed portal is not yet claimed as served.
+
+## S420 startup-budget history rotation — December 8, 2026
+
+Exact superseded taskboard checkpoints preserved without altering their evidence or disposition.
+
+## Landing-page card identities — 2026-12-02
+
+- [x] Review all 12 project and 10 game/world names against the current catalog and detail pages.
+- [x] Add individual artwork and visible live title lockups in the owning generators; retain catalog status and destination links.
+- [x] Finish the source build and final rendered verification, including Voidfall's declared red identity:308 reviewed panels,215 mobile cases, exact-candidate hosted checks passed.
+- [x] Deploy to staging and production and verify the served cards: candidate62b04b592f, production workflow47017416939, eight public-domain browser cases passed.
+- [x] [SIL][S418] Establish exact committed payload parity before promotion; preserve the compiled proof tree separately.
+- [x] [SIL][S418] Verify immutable production bytes and canonical browser rendering separately when edge browser checks alter HTML.
+
+
+## S418 E7 final partial disposition — 2026-12-02T04:46:29+00:00
+
+Authoritative selected L2 audit dispositions: shipped 1/5/6/8/9/10/11; blocked 2/3/4/7/12 on their recorded actual dependencies. Original IDs, L2 recipes and acceptance contracts are unchanged. Scoped fulfillment does not complete the full arc. E7 full565/required source CI and105 current manual originals passed;315 E6 views stay historical and separately associated. Hosted activation refused on shared-host peer drift; native/provider/production remain unaccepted. See [audit](../docs/AUDIT_2026-11-22.json) and [brief](../docs/CLOSEOUT_BRIEF_S418_2026-12-01.md).
+
+
+## S418 Desk content production verification — 2026-12-01
+
+The December 1 Desk edition and reviewed image updates are live. Content candidate 7b2370af626cfb594f81c2f9e758846bda31f6c9 passed its staging-first release; the story and Desk index returned HTTP 200, the index linked the new story, and all three served images matched the reviewed bytes. The guarded publishing repair passed 67 owning tests and actual review of 84 captures. This is Desk content acceptance; the broader S418 source/backend/native/provider release remains open, and the separate cloud inference repair is still an owner dependency.
+
+
+## S420 additional completed checkpoint rotation — December 8, 2026
+
+Exact completed taskboard text retained for startup headroom; no open checkbox moved.
+
+### From ## Now (next session ready)
+
+- [x] **[S363][SIL/P3] Compact the agent memory index by hand (21.3KB, target <17.1KB).** — **DONE S372:** 23.3KB → 12.1KB by moving the Gates/CI section verbatim into a topic sub-index (no labels shortened, zero links lost). An automated label-truncation pass was tried and reverted: shortening to a character budget inverted meanings ("Green run can deploy nothing" → "Green run can deploy"). Needs a deliberate pass that merges genuine near-duplicates (the two "receipts after final …" entries, the two skip-ci entries) and writes shorter labels that still carry the claim. A wrong recall hook is worse than a large index.
+- [x] **[S363][SAFETY/P0] The newsletter send gate keys on the mode, not the event — SHIPPED.** A manual `workflow_dispatch` with `mode=send` skipped the hold entirely and would have mailed every opted-in member with `NEWSLETTER_ARMED` unset; the hold branch was also unreachable by any manual run. Now held whenever the effective mode is `send` and the variable is not `true` (D-S363.1). Nothing armed, nothing sent.
+- [x] **[S363][OBS/P1] The staleness probe can say "repaired, awaiting its next run" — SHIPPED.** Reads the workflow source's commit time, so a streak whose every run predates the fix is `repaired-untested` with streak, commit and expiry named. Self-expires after one cadence; untouched workflows stay broken; a post-fix failure makes the streak real again; silence still reported. 9 self-test guards (D-S363.2).
+- [x] **[S363][TRUTH/P1] Supabase control-plane `overall` aggregates all four planes — SHIPPED.** The public receipt read `blocked` while carrying three `ready` authorities and `readyPlanes: 3/4` beside it. Now `ready`/`partial`/`blocked` over all four, with live authorities named on the CLI. Promotion gate keys on `ready`, so nothing loosened (D-S363.3).
+- [x] **[S363][TRUTH/P1] The startup brief resolves revenue freshness through the shared resolver — SHIPPED.** It parsed a studio-ops-only path, so it always printed `not found` while the doctor read it fine. `smoke-startup-scripts` 60/60 (D-S363.6).
+- [x] **[S363][PROTOCOL/P0] Eight local-ahead guards restored after the `/start` propagation drain — SHIPPED.** `lib/secrets.mjs` (suggestCapabilities + known/suggestions/probe-health fields), `check-secrets.mjs` (caller-error render, exit 3), `lib/sil-categories.mjs` (pure 23-line deletion of the SIL invariant helpers), `lib/task-board.mjs` + the brief's inventory row, `lib/project-status-contract.mjs` (deprecated-alias guard), `probe-capability.mjs` (entire self-test). Merged beside the propagated improvements, never reverted; lane fix shipped upstream as Ark `pattern-share` `01K3052GLJ1D81D97FA5043903` (D-S363.4).
+- [x] **[S363][OBS/P1] A `git pull` could make the write-back probe cry wolf — SHIPPED.** 57 commits authored by `github-actions[bot]` counted as session debt and the lock written afterwards tripped the cut-off heuristic. Authorship is now the filter, and the file gained a real `--self-test` (8/8) — it had none, so `build:check` was running the live git probe while reporting itself as a logic test.
+- [x] **[S363][GATES/P2] Six gates no runner invoked, and two rotted allowlists — SHIPPED.** `check-protocol-skill-parity` and `check-scheduled-write-admission` wired into `build:check`; four lifecycle-owned gates declared their real lane with `@verification-scope`. Redundant allowlist entries removed from `check-orphan-libs` and `check-orphan-scripts` (D-S363.5).
+- [x] **[S363][GATES/P2] Seven superseded orphan libs removed — SHIPPED.** Six byte-identical to their studio-ops canonical copies (S220 precedent), plus `startup-evidence.mjs` whose property the propagated renderer now carries more strongly; its vacuous `--self-test` step removed from the manifest in the same edit.
+- [x] **[S363][WINDOWS/P1] Five spawn sites brought back under the window-storm guard — SHIPPED.** Four dynamic `node:child_process` imports routed through `lib/safe-spawn.mjs`, and the `cmd.exe` spawn in `run-local-browser-verify` states `windowsHide: true` at the call site. The propagated gate's scan roots are now repo-aware: owned roots still hard-fail if they vanish, portable ones are reported by name when a project does not carry them.
+- [x] **[S363][CONTENT/P2] The copy gate stopped reporting correct English as a defect — SHIPPED.** It split the sentence at the period inside `(R-Mo.)` and flagged the continuation as a lowercase start. Fixed structurally — a sentence does not end inside a parenthesis and resume lowercase — with the accepted blind spot stated in the tests rather than hidden. 45/45.
+- [x] **[S363][OBS/P2] The closeout board's git window gained a sentinel — SHIPPED.** A fixed `git log -n 30` would report "nothing shipped" for a session buried under beacon churn. Now scans `max + 1` and states `complete` / `scan-ceiling-reached` / `history-exhausted`.
+
+### From ## Now (next session ready)
+
+- [x] **[S343][VOICE/P1] The homepage hero is publishing CI jargon to strangers.** S347: Conduit public eligibility, operational-copy rejection and grammatical public action sentences implemented; 19/19 focused tests. Generated/served after-state verification pending.
+
+### From ## Now (next session ready)
+
+- [x] **[S342][BUILD/P1] `check-publish-cascade-coverage` did not know that news art feeds the LQIP map.** **DONE S342.** Added an `lqip-map` node to `config/evidence-graph.json` with the publisher-committed image roots as sources (`assets/og/news/`, `data/news-desk/art/`, `assets/og/`, `assets/covers/`). **The first attempt was decorative** — the gate filters `node.publishCascade === true` and the node lacked the flag, so the negative control stayed green and would have shipped a fix that fixed nothing. With the flag set, reverting the news-publish repair makes the gate name the violation and exit 1; restoring it clears. Proven both directions. The new edge immediately found a SECOND publisher with the same gap — `refresh-live-data.yml` does a bare `git add data/`, sweeping in `data/news-desk/art/` without re-deriving the map — now fixed too. 21/21 self-test.

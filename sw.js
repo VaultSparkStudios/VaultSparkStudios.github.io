@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-60f348591246bd38';
+const CACHE_NAME = 'vaultspark-shell-f4aca9c98a800340';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -20,6 +20,9 @@ const MAX_PAGE_ENTRIES = 60;
 const PAGE_CACHE = CACHE_NAME + '-pages';
 const PAGE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 const FINGERPRINTED_SHELL_ASSETS = [
+  '/assets/account-chip.shell-c101ceb9d1.js',
+  '/assets/account-chip-loader.shell-05345bd593.js',
+  '/assets/signed-in-state.shell-48078db84d.js',
   '/assets/studio-pages.shell-69dd71f595.css',
   '/assets/report-content.shell-b74c6d5d2a.js',
   '/assets/notify-me.shell-d3784116f2.js',
@@ -39,27 +42,27 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/nav-sheet.shell-c0fddc0c73.js',
   '/assets/supabase-client.shell-bd7ccf3b3d.js',
   '/vault-member/portal-logic.shell-7928261818.js',
-  '/vault-member/portal-dashboard.shell-e8e413b2f1.js',
-  '/vault-member/portal.shell-9a5f756886.css',
+  '/vault-member/portal-dashboard.shell-7a74cbd1c6.js',
+  '/vault-member/portal.shell-b9b2dcf6c5.css',
   '/assets/investor-theme.shell-34033980bc.css',
-  '/assets/investor-experience.shell-a2811f3789.js',
+  '/assets/investor-experience.shell-61fea51bf7.js',
   '/assets/member-access.shell-0565eda203.css',
   '/assets/account-entry.shell-c3ddf1fcd0.js',
   '/vault-member/portal-settings.shell-ea189f913d.js',
-  '/vault-member/portal-auth.shell-567e4d4bd8.js',
+  '/vault-member/portal-auth.shell-382986c46a.js',
   '/assets/obelisk-seal-entry.shell-281c25ac75.js',
   '/assets/investor-auth.shell-19fe6f9313.js',
   '/assets/investor-ui.shell-bd0d41782d.js',
   '/assets/contact-page.shell-1ffbd979e9.js',
-  '/assets/membership-interview.shell-166b7790cf.js',
-  '/assets/membership-idle-loader.shell-202362ca41.js',
+  '/assets/membership-interview.shell-0c74e0133f.js',
+  '/assets/membership-idle-loader.shell-3872837998.js',
   '/assets/ignis-platform.shell-ea89bed65c.js',
   '/assets/sentry-init.shell-64fc9a90a4.js',
   '/assets/vault-pulse.shell-baa35696d2.js',
   '/assets/recent-ships.shell-001af71d31.js',
   '/assets/members-directory.shell-2c3992e2b6.js',
   '/assets/home-idle-loader.shell-9b7ed059c9.js',
-  '/assets/ambient-core.shell-f1b5c6ef6d.js',
+  '/assets/ambient-core.shell-37cb232f50.js',
   '/assets/ambient-feature.shell-dbfd95a4bb.js',
   '/assets/proof-verify.shell-4b68e2855f.js',
   '/assets/desk-reactions.shell-523b04a01e.js',
@@ -98,6 +101,9 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/universe-map.shell-d55870922b.js',
 ];
 const NON_CACHEABLE_SHELL_SOURCES = [
+  '/assets/account-chip.js',
+  '/assets/account-chip-loader.js',
+  '/assets/signed-in-state.js',
   '/assets/studio-pages.css',
   '/assets/report-content.js',
   '/assets/notify-me.js',
@@ -179,7 +185,7 @@ const STATIC_ASSETS = [
   '/',
   '/assets/style.shell-aa42c09b0c.css',
   '/assets/shell-health.shell-0995bd7945.js',
-  '/assets/ambient-core.shell-f1b5c6ef6d.js',
+  '/assets/ambient-core.shell-37cb232f50.js',
   '/assets/ambient-feature.shell-dbfd95a4bb.js',
   '/assets/kit.js',
   '/assets/icon-32.png',
@@ -277,7 +283,7 @@ const STATIC_ASSETS = [
   // S113 (P7 + P3) — sitewide ambient additions
   '/assets/breadcrumb-render.js',
   '/assets/rate-page.shell-f047c9d940.js',
-  '/assets/account-chip.js',
+  '/assets/account-chip.shell-c101ceb9d1.js',
   '/assets/studio-living.js',
   '/faq/',
 ];

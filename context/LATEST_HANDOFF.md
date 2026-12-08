@@ -1,3 +1,17 @@
+## Account and portal continuation — scoped staging verified, release pending — December 8, 2026
+
+Account/member/investor repairs, neutral verified tier labels, stale-response guards and the local canonical plan guide are implemented. Public search returns cited published excerpts. Ask IGNIS and Eternal now fail closed on uncertain membership and honor expired/canceled subscriptions. Eternal passed 49 actual-handler plus 21 rate-limit cases with no provider calls. All three revised handlers are installed on isolated staging with source/readback checks passed; independent functional acceptance and production deployment remain pending.
+
+Visual evidence covers 560 scoped local captures across seven themes and desktop/mobile widths, plus 126 separately bound merged-build header/menu views. Fixtures and scoped pixels do not establish genuine authentication, private access or logout.
+
+Scoped staging checks passed: immutable static installation/byte parity (receipt SHA256 576a65d7…), current Worker activation/readback (a654fefb…), and data-role currency/recovery (6fb5e038…). Read-only entitlement catalog and denial checks establish policy/negative-control scope; genuine account/private/logout acceptance remains pending. Earlier failed attempts retain their history. These separate results do not establish full release acceptance.
+
+The latest full 565-step attempt passed commands 1–26 and failed step 27: startup context estimated 42,376 tokens exceeded 42,000. It is not a full pass; earlier intentionally stopped runs remain partial. The active-context repair must pass its own checks before another full run. The staging verifier extension remains approval-PENDING. The separate three-handler staging install/source readback passed; functional and genuine private acceptance remain pending. No production promotion is claimed.
+
+Ask IGNIS remains temporarily disabled at cap0, separately verified after the earlier two-public-budget containment; other budget rows were preserved. The old live budget-read failure can fail open, so this is not an outage-safe kill switch. Eternal inference configuration was absent from observed production metadata. No charges were inferred; the broader cost audit remains AUDIT-PENDING. Restore Ask only by a separate reviewed decision after repaired deployment and acceptance.
+
+The original native arc remains bound to S419; S420 is its operational continuation. Durable session419 and historical SIL799 are unchanged. Current website/function changes are not production-promoted; final commit/push, exact checks, genuine journeys and closeout remain pending. The earlier Desk content release is separate.
+
 ## Where We Left Off (Session 419)
 
 Last updated: 2026-12-07

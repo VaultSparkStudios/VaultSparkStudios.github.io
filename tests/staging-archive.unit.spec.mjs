@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import { spawnSync } from '../scripts/lib/safe-spawn.mjs';
 import { assertArchivePath, assertArchiveSources, compareArchiveInventory, verifyStagingArchive } from '../scripts/lib/staging-archive.mjs';
 import { createStagingDeployReceipt, validateStagingDeployReceipt } from '../scripts/lib/staging-deploy-receipt.mjs';
@@ -64,12 +65,40 @@ test('actual directory recursion and archive hardlinks cannot masquerade as regu
   await assert.rejects(()=>verifyStagingArchive(root,'candidate.tgz',['a.txt','alias.txt']),/nonregular/);
 }));
 test('both publisher transactions verify inventory before scp',()=>{
-  for(const file of ['deploy-staging.mjs','deploy-staging-content.mjs']){
+  for(const [file,root,files,archive] of [
+    ['deploy-staging.mjs','packageRoot','manifest','packageArchive'],
+    ['deploy-staging-content.mjs','ROOT','promotable','archiveRel'],
+  ]){
     const text=fs.readFileSync(new URL(`../scripts/${file}`,import.meta.url),'utf8');
     const check=text.indexOf('const archiveInventory = await verifyStagingArchive('),upload=text.indexOf("checked(run('scp',",check);
-    assert.ok(check>0&&upload>check);assert.match(text,/assertArchiveSources\(ROOT, (?:manifest|promotable)\)/);
+    const admission=text.indexOf(`assertArchiveSources(${root}, ${files});`);
+    assert.ok(admission>0&&check>admission&&upload>check);
+    assert.ok(text.includes(`verifyStagingArchive(${root}, ${archive}, ${files})`));
+    if(file==='deploy-staging.mjs'){
+      assert.ok(text.includes('const packageRoot = prepared?.tree || ROOT;'));
+      assert.match(text,/run\('tar',[^\n]+\{ cwd: packageRoot,/);
+    }
   }
 });
+test('full publisher admits the materialized package root and refuses junction substitutions',()=>fixture(async root=>{
+  const text=fs.readFileSync(new URL('../scripts/deploy-staging.mjs',import.meta.url),'utf8');
+  const statement=text.match(/^\s*assertArchiveSources\([^;\n]+\);/m)?.[0];
+  assert.ok(statement,'publisher must perform source admission');
+  const sourceRoot=path.join(root,'source'),packageRoot=path.join(root,'prepared');
+  fs.mkdirSync(sourceRoot);fs.mkdirSync(packageRoot);fs.mkdirSync(path.join(packageRoot,'nested'));
+  fs.writeFileSync(path.join(packageRoot,'nested','file.txt'),'materialized package only');
+  const admit=(prepared=packageRoot)=>vm.runInNewContext(statement,{assertArchiveSources,ROOT:sourceRoot,packageRoot:prepared,manifest:['nested/file.txt']});
+  assert.doesNotThrow(()=>admit(),'package-only files must be admitted even when absent from ROOT');
+  fs.mkdirSync(path.join(sourceRoot,'nested'));fs.writeFileSync(path.join(sourceRoot,'nested','file.txt'),'safe decoy source');
+  fs.unlinkSync(path.join(packageRoot,'nested','file.txt'));fs.rmdirSync(path.join(packageRoot,'nested'));
+  fs.symlinkSync(path.join(sourceRoot,'nested'),path.join(packageRoot,'nested'),process.platform==='win32'?'junction':'dir');
+  assert.throws(()=>admit(),/real directory parents/,'safe ROOT must not conceal a junction inside the prepared package');
+  fs.unlinkSync(path.join(packageRoot,'nested'));fs.mkdirSync(path.join(packageRoot,'nested'));
+  fs.writeFileSync(path.join(packageRoot,'nested','file.txt'),'restored regular package');
+  const alias=path.join(root,'prepared-alias');
+  fs.symlinkSync(packageRoot,alias,process.platform==='win32'?'junction':'dir');
+  assert.throws(()=>admit(alias),/Unsafe archive root/,'the prepared root itself must not be a junction');
+}));
 test('new inventory is retained and manifest-bound while historical receipts remain readable',()=>{
   const inventory=compareArchiveInventory(['a.txt'],'a.txt\n','-rw-r--r-- fixture\n');
   const input={generatedAt:new Date().toISOString(),commitSha:'a'.repeat(40),sourceFingerprint:'b'.repeat(24),candidateRoot:'c'.repeat(64),candidateLeafCount:1,archiveSha256:'d'.repeat(64),archiveBytes:1,deployId:'20261024000000',manifestFileCount:1,remoteFileCount:1,remoteRoot:'/opt/studio/staging/website',parity:{candidateBuildSha:'a'.repeat(40),artifactManifest:{candidateRoot:'c'.repeat(64)}}};

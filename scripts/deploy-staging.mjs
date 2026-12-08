@@ -11,6 +11,8 @@
  * Usage:
  *   node scripts/deploy-staging.mjs --self-test
  *   node scripts/deploy-staging.mjs --probe
+ *   node scripts/deploy-staging.mjs --immutable
+ *   node scripts/deploy-staging.mjs --immutable --isolated-data
  *   node scripts/deploy-staging.mjs
  */
 import crypto from 'node:crypto';
@@ -25,20 +27,22 @@ import { createStagingDeployReceipt, runStagingDeployReceiptSelfTest, validateSt
 import { ROLLBACK_PREFLIGHT, ROLLBACK_ARCHIVE } from './archive-staging-rollbacks.mjs';
 import { assertArchiveSources, verifyStagingArchive } from './lib/staging-archive.mjs';
 import { isServed } from './lib/served-surface.mjs';
+import { prepareIsolatedData } from './lib/staging-isolated-data.mjs';
 
 import { admitDeployment } from './lib/deploy-argv.mjs';
-const admitted = admitDeployment({"name":"deploy-staging","boolFlags":["--self-test","--probe"],"modes":["--self-test","--probe"],"usage":"node scripts/deploy-staging.mjs [--probe | --self-test]"});
+const admitted = admitDeployment({"name":"deploy-staging","boolFlags":["--self-test","--probe","--immutable","--isolated-data"],"modes":["--self-test","--probe","--immutable"],"usage":"node scripts/deploy-staging.mjs [--probe | --self-test | --immutable [--isolated-data]]"});
 const { getSecret, redact } = await import('./lib/secrets.mjs');
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const args = new Set(process.argv.slice(2));
 const SELF_TEST = args.has('--self-test');
 const PROBE = args.has('--probe');
+const IMMUTABLE = args.has('--immutable');
+const ISOLATED_DATA = args.has('--isolated-data');
+if (ISOLATED_DATA && !IMMUTABLE) throw new Error('--isolated-data requires --immutable');
 const ZOMBIE = 'scripts/fetch-studio-feed.mjs';
 const RECEIPT_REL = 'api/staging-deploy-receipt.json';
-const RECEIPT_OUT = path.join(ROOT, RECEIPT_REL);
 const HISTORY_REL = 'data/staging-deploy-history.ndjson';
-const HISTORY_OUT = path.join(ROOT, HISTORY_REL);
 const STAGING_ORIGIN = 'website-origin.staging.vaultsparkstudios.com';
 const SENSITIVE = /(^|\/)(?:\.env(?:\..*)?|secrets?)(?:\/|$)|\.(?:pem|key|p12|pfx)$/i;
 const SERVED_MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'served-surface.json'), 'utf8'));
@@ -67,6 +71,12 @@ export function safeRemoteRoot(root) {
     && /^(?:\/(?:srv|var\/www)\/[A-Za-z0-9._/-]+|\/opt\/studio\/staging\/[A-Za-z0-9._/-]+)$/.test(normalized)
     && !normalized.includes('..')
     && normalized.split('/').filter(Boolean).length >= 3;
+}
+
+export function immutableRoot(lock, inventorySha256) {
+  const matches = [...String(lock).matchAll(/^session_id:\s*([1-9]\d*)\s*$/gm)];
+  if (matches.length !== 1 || !Number.isSafeInteger(Number(matches[0][1])) || !/^[a-f0-9]{64}$/.test(inventorySha256)) throw new Error('immutable staging requires a numeric session lock and exact inventory SHA-256');
+  return `/opt/studio/staging/website-variant-S${matches[0][1]}-${inventorySha256.slice(0, 24)}`;
 }
 
 export function parseDeployAcknowledgement(output) {
@@ -124,6 +134,8 @@ if (SELF_TEST) {
     ['rejects zombie helper', !manifest.includes(ZOMBIE)],
     ['accepts bounded web roots', safeRemoteRoot('/var/www/website/staging') && safeRemoteRoot('/srv/www/vaultspark') && safeRemoteRoot('/opt/studio/staging/website')],
     ['rejects dangerous roots', !safeRemoteRoot('/') && !safeRemoteRoot('/var/www') && !safeRemoteRoot('/srv/site/../other')],
+    ['immutable root binds current session and inventory', immutableRoot('session_id: 420\n', 'a'.repeat(64)) === '/opt/studio/staging/website-variant-S420-' + 'a'.repeat(24)],
+    ['immutable root refuses missing/ambiguous session', ['', 'session_id: 420\nsession_id: 421', 'session_id: ../../420'].every(lock => { try { immutableRoot(lock, 'a'.repeat(64)); return false; } catch { return true; } })],
     ['rejects aliases that bypass exact rollback guards', ['/opt/studio/staging/website/', '/opt/studio/staging/./website', '/opt/studio/staging//website', ' /opt/studio/staging/website'].every(root => !safeRemoteRoot(root))],
     ['ack parser accepts bounded noise and CRLF', (() => { const parsed = parseDeployAcknowledgement('notice\r\nSTAGING_DEPLOYED 20260728000000 42\r\n'); return parsed.deployId === '20260728000000' && parsed.remoteFileCount === 42; })()],
     ['ack parser rejects duplicate acknowledgements', (() => { try { parseDeployAcknowledgement('STAGING_DEPLOYED 20260728000000 42\nSTAGING_DEPLOYED 20260728000001 43\n'); return false; } catch { return true; } })()],
@@ -136,7 +148,7 @@ if (SELF_TEST) {
   process.exit(failed.length ? 1 : 0);
 }
 
-if (!PROBE) {
+if (!PROBE && !ISOLATED_DATA) {
   checked(
     run(process.execPath, [path.join(ROOT, 'scripts', 'check-obelisk-redirect-readiness.mjs'), '--require-ready'], { timeout: 60_000 }),
     'Obelisk staging redirect readiness',
@@ -149,6 +161,14 @@ if (!PROBE) {
 
 let key;
 let host;
+let immutableTransaction = null;
+let immutableRequest = null;
+function immutableHost(request) {
+  const helper = fs.readFileSync(path.join(ROOT, 'scripts/lib/staging-immutable.py'), 'utf8');
+  const encoded = Buffer.from(JSON.stringify(request)).toString('base64');
+  const result = checked(run('ssh', [...sshBase, `python3 - '${encoded}'`], { input: helper, timeout: 600_000 }), `immutable staging ${request.mode}`);
+  return JSON.parse(result.stdout.trim());
+}
 try {
   key = getSecret('HETZNER_SSH_KEY_PATH', 'hetzner.ssh');
   host = getSecret('HETZNER_HOST', 'hetzner.ssh');
@@ -170,21 +190,36 @@ const discover = [
 
 try {
   const probe = checked(run('ssh', [...sshBase, discover], { timeout: 60_000 }), 'staging layout probe');
-  const [vhost, remoteRoot] = String(probe.stdout || '').trim().split(/\r?\n/);
+  const [vhost, previousRoot] = String(probe.stdout || '').trim().split(/\r?\n/);
+  let remoteRoot = previousRoot;
   if (!safeRemoteRoot(remoteRoot)) throw new Error(`unsafe remote root refused: ${redact(remoteRoot || '(empty)')}`);
   console.log(`deploy-staging: vhost ${vhost} · root ${remoteRoot}`);
   if (PROBE) process.exit(0);
+  if (!IMMUTABLE && /^\/opt\/studio\/staging\/website-variant-/.test(remoteRoot)) throw new Error('preserved staging variant requires --immutable; in-place deployment refused');
+  let vhostSha256;
+  if (IMMUTABLE) {
+    if (vhost !== '/etc/caddy/conf.d/website-origin-staging.caddy' || !/^\/opt\/studio\/staging\/(?:website|website-variant-S\d+-[a-f0-9]{24})$/.test(previousRoot)) throw new Error('immutable staging requires the existing dedicated website vhost/root');
+    vhostSha256 = checked(run('ssh', [...sshBase, `sha256sum '${vhost}'`]), 'vhost preimage hash').stdout.trim().split(/\s+/)[0];
+    if (!/^[a-f0-9]{64}$/.test(vhostSha256)) throw new Error('invalid vhost preimage hash');
+  }
 
-  const listed = checked(run('git', ['ls-files', '-co', '--exclude-standard', '-z']), 'git manifest').stdout;
-  const manifest = safeManifest(String(listed).split('\0'))
+  const prepared = ISOLATED_DATA ? await prepareIsolatedData({ root: ROOT, getSecret }) : null;
+  const packageRoot = prepared?.tree || ROOT;
+  if (prepared) {
+    console.log(`deploy-staging: private isolated static preparation ${path.relative(ROOT, prepared.reportPath)} · source ${prepared.report.sourceInventorySha256} · runtime isolation requires independent verification`);
+    checked(run(process.execPath, [path.join(packageRoot, 'scripts/check-obelisk-redirect-readiness.mjs'), '--require-ready'], { cwd: packageRoot, timeout: 60_000 }), 'Obelisk staging redirect readiness');
+    checked(run(process.execPath, [path.join(packageRoot, 'scripts/prune-served-surface.mjs'), '--check'], { cwd: packageRoot }), 'public served-surface reachability');
+  }
+  const listed = prepared ? null : checked(run('git', ['ls-files', '-co', '--exclude-standard', '-z']), 'git manifest').stdout;
+  const manifest = safeManifest(prepared?.files || String(listed).split('\0'))
     // `git ls-files` retains tracked paths deleted in the working tree. Their
     // absence is release state, not an archive error; remote rsync --delete
     // applies it while retaining the old files in the rollback directory.
-    .filter((file) => fs.existsSync(path.join(ROOT, file)));
+    .filter((file) => fs.existsSync(path.join(packageRoot, file)));
   for (const required of ['index.html', 'oracle/index.html', 'api/ecosystem-state.json', 'favicon.ico']) {
     if (!manifest.includes(required)) throw new Error(`release manifest missing ${required}`);
   }
-  assertArchiveSources(ROOT, manifest);
+  assertArchiveSources(packageRoot, manifest);
 
   const stamp = new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14);
   // S304: the archive and list paths are REPO-RELATIVE, never absolute
@@ -206,8 +241,12 @@ try {
   // The release archive is roughly 4 GB with existing assets and QA evidence.
   // Windows tar was still making progress at the former 15-minute limit. Keep
   // packaging bounded at 30 minutes, separate from upload/remote-command limits.
-  checked(run('tar', ['-czf', archiveRel, '--null', '-T', listRel], { timeout: 1_800_000 }), 'release archive');
-  const archiveInventory = await verifyStagingArchive(ROOT, archiveRel, manifest);
+  const packageArchive = path.relative(packageRoot, archivePath).replaceAll('\\', '/');
+  const packageList = path.relative(packageRoot, listPath).replaceAll('\\', '/');
+  checked(run('tar', ['-czf', packageArchive, '--null', '-T', packageList], { cwd: packageRoot, timeout: 1_800_000 }), 'release archive');
+  const archiveInventory = await verifyStagingArchive(packageRoot, packageArchive, manifest);
+  prepared?.assertSourceUnchanged();
+  if (IMMUTABLE) remoteRoot = immutableRoot(fs.readFileSync(path.join(ROOT, 'context/.session-lock'), 'utf8'), archiveInventory.inventorySha256);
   console.log(`deploy-staging: verified exact archive inventory · ${archiveInventory.fileCount} regular files · ${archiveInventory.inventorySha256}`);
   const archiveBytes = fs.statSync(archivePath).size;
   const archiveSha256 = await fileSha256(archivePath);
@@ -215,6 +254,7 @@ try {
   // S411: the verified 4 GiB archive was still transferring at five minutes.
   // Bound transfer separately from remote commands, without accepting a partial upload.
   checked(run('scp', ['-i', key, '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=accept-new', archiveRel, `${sshTarget}:${remoteArchive}`], { timeout: 1_200_000 }), 'staging upload');
+  prepared?.assertSourceUnchanged();
 
   const deploy = [
     'set -eu',
@@ -245,16 +285,27 @@ try {
     `REMOTE_FILE_COUNT=$(find "$ROOT" -path "$ROOT/.rollback" -prune -o -path "$ROOT/${RECEIPT_REL}" -prune -o -type f -print | wc -l | tr -d ' ')`,
     'printf "STAGING_DEPLOYED %s %s\\n" "$STAMP" "$REMOTE_FILE_COUNT"',
   ].join('; ');
-  const deployed = checked(run('ssh', [...sshBase, deploy], { timeout: 300_000 }), 'atomic staging deploy');
+  let deployed;
+  if (IMMUTABLE) {
+    immutableRequest = { mode: 'activate', oldRoot: previousRoot, newRoot: remoteRoot, stamp, archive: remoteArchive, archiveSha256, vhostSha256, count: manifest.length };
+    // Remember the transaction before invocation: uncertain SSH completion must
+    // still attempt a compare-and-swap rollback using the persisted host state.
+    immutableTransaction = immutableRequest;
+    const activated = immutableHost(immutableRequest);
+    if (activated.oldRootPreserved !== true || activated.count !== manifest.length) throw new Error('immutable activation acknowledgement differs');
+    deployed = { stdout: `STAGING_DEPLOYED ${stamp} ${activated.count}\n` };
+  } else {
+    deployed = checked(run('ssh', [...sshBase, deploy], { timeout: 300_000 }), 'atomic staging deploy');
+  }
   const acknowledgement = parseDeployAcknowledgement(deployed.stdout);
   if (acknowledgement.deployId !== stamp) throw new Error(`remote acknowledgement deploy id ${acknowledgement.deployId} does not match ${stamp}`);
   const remoteFileCount = acknowledgement.remoteFileCount;
   if (remoteFileCount !== manifest.length) throw new Error(`remote file count ${remoteFileCount} does not match bounded manifest ${manifest.length}`);
 
-  checked(run(process.execPath, [path.join(ROOT, 'scripts', 'check-staging-parity.mjs')], { timeout: 120_000 }), 'post-deploy staging parity');
-  const parity = JSON.parse(fs.readFileSync(path.join(ROOT, 'api', 'staging-health.json'), 'utf8'));
-  const build = JSON.parse(fs.readFileSync(path.join(ROOT, 'api', 'build-sha.json'), 'utf8'));
-  const candidate = JSON.parse(fs.readFileSync(path.join(ROOT, 'api', 'candidate-artifact-manifest.json'), 'utf8'));
+  checked(run(process.execPath, [path.join(packageRoot, 'scripts', 'check-staging-parity.mjs')], { cwd: packageRoot, timeout: 120_000 }), 'post-deploy staging parity');
+  const parity = JSON.parse(fs.readFileSync(path.join(packageRoot, 'api', 'staging-health.json'), 'utf8'));
+  const build = JSON.parse(fs.readFileSync(path.join(packageRoot, 'api', 'build-sha.json'), 'utf8'));
+  const candidate = JSON.parse(fs.readFileSync(path.join(packageRoot, 'api', 'candidate-artifact-manifest.json'), 'utf8'));
   const receiptInput = {
     generatedAt: new Date().toISOString(),
     commitSha: build.sha,
@@ -309,17 +360,28 @@ try {
   const finalReceipt = createStagingDeployReceipt({ ...receiptInput, remoteVerified: true });
   installAndReadReceipt(finalReceipt, 'verified');
   validateStagingDeployReceipt(finalReceipt, { requireVerifiedRemote: true });
-  const existingHistory = fs.existsSync(HISTORY_OUT) ? parseStagingDeployHistory(fs.readFileSync(HISTORY_OUT, 'utf8')) : [];
+  const historyOut = path.join(packageRoot, HISTORY_REL), receiptOut = path.join(packageRoot, RECEIPT_REL);
+  const existingHistory = fs.existsSync(historyOut) ? parseStagingDeployHistory(fs.readFileSync(historyOut, 'utf8')) : [];
   const nextHistory = appendStagingDeployHistory(existingHistory, finalReceipt);
   const historyText = renderStagingDeployHistory(nextHistory);
   installAndReadPublicFile(HISTORY_REL, historyText, 'history');
-  writeTextAtomic(HISTORY_OUT, historyText);
-  writeJsonAtomic(RECEIPT_OUT, finalReceipt);
-  console.log(`deploy-staging: deployed ${manifest.length} file(s) · ${(archiveBytes / 1_048_576).toFixed(1)} MiB archive · rollback ${remoteRoot}/.rollback/${stamp} · receipt ${finalReceipt.receiptId}`);
   if (finalReceipt.state !== 'verified') throw new Error(`post-deploy parity degraded — ${finalReceipt.parity.findings.join(', ')}`);
+  if (IMMUTABLE) {
+    const finished = immutableHost({ ...immutableRequest, mode: 'finish' });
+    if (finished.oldRootPreserved !== true) throw new Error('old staging root preservation unverified');
+  }
+  prepared?.assertSourceUnchanged();
+  writeTextAtomic(historyOut, historyText);
+  writeJsonAtomic(receiptOut, finalReceipt);
+  console.log(`deploy-staging: deployed ${manifest.length} file(s) · ${(archiveBytes / 1_048_576).toFixed(1)} MiB archive · rollback ${remoteRoot}/.rollback/${stamp} · receipt ${finalReceipt.receiptId}`);
   fs.rmSync(listPath, { force: true });
   fs.rmSync(archivePath, { force: true });
+  immutableTransaction = null;
 } catch (error) {
+  if (immutableTransaction) {
+    try { immutableHost({ ...immutableTransaction, mode: 'rollback' }); }
+    catch (rollbackError) { console.error(`immutable rollback requires inspection: ${redact(String(rollbackError?.message || rollbackError))}`); }
+  }
   console.error(`deploy-staging: ${redact(String(error?.message || error))}`);
   process.exit(1);
 }

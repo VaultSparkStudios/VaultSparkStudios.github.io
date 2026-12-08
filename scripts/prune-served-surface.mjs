@@ -76,7 +76,8 @@ export function isServed(rel, manifest = SERVED_MANIFEST) {
 }
 
 /** Site-relative paths advertised by the discovery surfaces, as page routes. */
-export function advertisedRoutes({ sitemap = '', agents = '', llms = '' }) {
+export function advertisedRoutes({ sitemap = '', agents = '', llms = '', siteOrigin = 'https://vaultsparkstudios.com' }) {
+  const ownOrigin = new URL(siteOrigin).origin;
   const routes = new Set();
   const push = (u) => {
     try {
@@ -84,7 +85,7 @@ export function advertisedRoutes({ sitemap = '', agents = '', llms = '' }) {
       // off-site endpoint (e.g. a Supabase function) is not served from here (S368).
       if (u.startsWith('http')) {
         const parsed = new URL(u);
-        if (!/(^|\.)vaultsparkstudios\.com$/i.test(parsed.hostname)) return;
+        if (parsed.origin !== ownOrigin) return;
       }
       const p = u.startsWith('http') ? new URL(u).pathname : u;
       if (p && p.startsWith('/')) routes.add(p);
@@ -190,6 +191,8 @@ function selfTest() {
     ['agents.json urls are extracted', advertisedRoutes({ agents: '{"url":"https://vaultsparkstudios.com/api/a.json"}' }).includes('/api/a.json')],
     ['llms.txt urls are extracted', advertisedRoutes({ llms: 'see https://vaultsparkstudios.com/ranks/ for more' }).includes('/ranks/')],
     ['off-site advertised endpoints are not site routes', !advertisedRoutes({ agents: '{"url":"https://abc.supabase.co/functions/v1/x"}' }).includes('/functions/v1/x')],
+    ['owned sibling data services are not frontend routes', !advertisedRoutes({ agents: '{"url":"https://website-data.staging.vaultsparkstudios.com/functions/v1/semantic-search"}' }).includes('/functions/v1/semantic-search')],
+    ['explicit staging origin preserves its own frontend routes', advertisedRoutes({ siteOrigin: 'https://website.staging.vaultsparkstudios.com', sitemap: '<loc>https://website.staging.vaultsparkstudios.com/vault-member/</loc>' }).includes('/vault-member/')],
     ['non-urls are ignored', advertisedRoutes({ agents: '{"name":"not a url"}' }).length === 0],
   ];
   const failed = cases.filter(([, ok]) => !ok);

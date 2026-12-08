@@ -406,7 +406,7 @@
       if (!isAdmin) {
         document.body.innerHTML = `
           <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;
-                      font-family:Inter,sans-serif;color:#b5bfd8;text-align:center;">
+                      font-family:Inter,sans-serif;color:var(--text);text-align:center;">
             <div>
               <p style="font-size:1.1rem;margin-bottom:1rem;">Access denied.</p>
               <a href="/investor-portal/" style="color:#1FA2FF;">Return to portal</a>

@@ -258,6 +258,7 @@ type MembershipAccess = {
   isSparked: boolean;
   isPro: boolean;
   monthlyLimit: number | null;
+  lookupUnavailable?: boolean;
 };
 
 function currentMonthBucket(date = new Date()): string {
@@ -323,7 +324,7 @@ async function resolveMembershipAccess(
     };
   }
 
-  const [{ data: member }, { data: subscription }] = await Promise.all([
+  const [{ data: member, error: memberError }, { data: subscription, error: subscriptionError }] = await Promise.all([
     supabase
       .from('vault_members')
       .select('plan_key, is_sparked')
@@ -336,11 +337,18 @@ async function resolveMembershipAccess(
       .maybeSingle(),
   ]);
 
+  if (memberError || subscriptionError) {
+    return { authenticated: true, userId: user.id, rateUserId: nonAnonymousAiRateUserId(user),
+      planKey: 'free', isSparked: false, isPro: false, monthlyLimit: 0, lookupUnavailable: true };
+  }
+
   const subscriptionPlan = getActivePlanKey(subscription);
   const memberPlan = normalizePlanKey(member?.plan_key ?? 'free');
-  const planKey = subscriptionPlan !== 'free' ? subscriptionPlan : memberPlan;
+  // An existing subscription is authoritative, including expiration/cancellation.
+  // Legacy member grants apply only when there is no subscription row.
+  const planKey = subscription ? subscriptionPlan : memberPlan;
   const isPro = isVaultSparkedProPlan(planKey);
-  const isSparked = isVaultSparkedPlan(planKey) || !!member?.is_sparked || isPro;
+  const isSparked = isVaultSparkedPlan(planKey) || (!subscription && !!member?.is_sparked) || isPro;
 
   return {
     authenticated: true,
@@ -418,9 +426,6 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: cors });
 
-  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
-  if (!apiKey) return new Response(JSON.stringify({ error: 'IGNIS unavailable' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
-
   // Supabase client for semantic cache (uses auto-injected env vars)
   const supabaseUrl  = Deno.env.get('SUPABASE_URL') ?? '';
   const supabaseKey  = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
@@ -428,6 +433,9 @@ Deno.serve(async (req) => {
   const supabase     = createClient(supabaseUrl, supabaseKey);
   const authClient   = createClient(supabaseUrl, supabaseAnon);
   const membership = await resolveMembershipAccess(supabase, authClient, req.headers.get('Authorization'));
+  if (membership.lookupUnavailable) return new Response(JSON.stringify({
+    error: 'Membership verification is temporarily unavailable. Please try again.', code: 'membership_unavailable',
+  }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
   const rateRefusal = await enforceAiRequestLimit({
     req, endpoint: 'ask-ignis', supabase,
     verifiedUserId: membership.rateUserId, serverKey: supabaseKey,
@@ -439,7 +447,7 @@ Deno.serve(async (req) => {
     : 0;
   const access = buildAccessPayload(membership, usageBefore);
 
-  // Body parse must precede mode-aware gates (interview bypasses Sparked check).
+  // Parse the mode before applying the paid inference boundary.
   let body: {
     message?: string;
     context?: string;
@@ -465,20 +473,18 @@ Deno.serve(async (req) => {
     }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
   }
 
-  // Interview mode (P4) bypasses the Sparked-only gate — the whole point of the
-  // onboarding interview is to help anonymous users decide. Metered + capped
-  // separately under 'onboarding-interview' so the public Ask IGNIS budget is
-  // unaffected by tire-kickers.
+  // Every inference mode requires paid membership. The public plan guide runs
+  // locally; old clients cannot turn interview mode into studio-funded Free AI.
   const meterFunctionName = interviewMode ? 'onboarding-interview' : 'ask-ignis';
 
-  if (!interviewMode) {
-    if (!membership.authenticated || !membership.isSparked) {
+  if (!membership.authenticated || !membership.isSparked) {
       return new Response(JSON.stringify({
         error: 'Ask IGNIS is unlocked for VaultSparked members. Sign in, or upgrade to open the oracle.',
         code: 'membership_required',
         access,
       }), { status: 403, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
+  }
+  if (!interviewMode) {
     if (!membership.isPro && membership.monthlyLimit != null && usageBefore >= membership.monthlyLimit) {
       return new Response(JSON.stringify({
         error: 'Your Ask IGNIS monthly quota is spent. Eternal unlocks unlimited access.',
@@ -490,8 +496,7 @@ Deno.serve(async (req) => {
 
   // ── P0 Token Governance: kill switch + pre-flight cap check ──────────────
   if (isPaused()) return capExceededResponse(cors, 'paused');
-  // S368: anonymous callers (interview without a member session) fail CLOSED
-  // when the meter is unreadable; signed-in members keep the fail-open contract.
+  // Meter policy remains separate from the paid membership boundary above.
   if (await isCapBreached(supabase, meterFunctionName, { failClosed: !membership.authenticated })) {
     return capExceededResponse(cors, 'capped');
   }
@@ -511,6 +516,10 @@ Deno.serve(async (req) => {
       status: 200, headers: { ...cors, 'Content-Type': 'application/json' },
     });
   }
+
+  // Access denials and no-inference probes do not need provider credentials.
+  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
+  if (!apiKey) return new Response(JSON.stringify({ error: 'IGNIS unavailable' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
 
   const message = (body.message || '').trim();
   const messageMax = interviewMode ? INTERVIEW_MESSAGE_MAX : 800;

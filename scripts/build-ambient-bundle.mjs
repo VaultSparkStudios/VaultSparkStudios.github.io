@@ -120,6 +120,7 @@ const BUNDLES = [
  * new URL, on a path the lane promotes.
  */
 const CONTENT_ADDRESSED_PREDICATE_SRCS = [
+  'assets/account-chip.js',
   'assets/spark-compass.js',
   'assets/constellation-tracker.js',
   'assets/journey-conductor.js',

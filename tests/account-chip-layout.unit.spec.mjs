@@ -6,7 +6,6 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { ROOT, ORIGIN, launchBrowser, openFixture, beaconStub } from './fixtures/browser-harness.mjs';
 
-const accountModule = fs.readFileSync(path.join(ROOT, 'assets/account-chip.js'));
 const identity = { sub: 'unit:header-member', supabaseUserId: '11111111-1111-4111-8111-111111111111', name: 'Header Member', email: 'header@example.test' };
 let browser;
 before(async () => { browser = await launchBrowser(); });
@@ -30,10 +29,9 @@ for (const width of [360, 390, 430, 640, 768, 1024, 1366]) {
       contextOptions: { viewport: { width, height: width === 1366 ? 900 : 844 }, hasTouch: width === 768 || width === 1024 },
       initScripts: [beaconStub, () => { localStorage.setItem('vs_theme', 'dark'); localStorage.setItem('vs_cookie_consent', 'declined'); }],
       handlers: [{
-        match: (u, req) => u.origin === ORIGIN && req.method() === 'GET' && !u.search && ['/api/auth/me', '/api/auth/progression', '/api/public-intelligence.json', '/assets/account-chip.js'].includes(u.pathname),
+        match: (u, req) => u.origin === ORIGIN && req.method() === 'GET' && !u.search && ['/api/auth/me', '/api/auth/progression', '/api/public-intelligence.json'].includes(u.pathname),
         handle: async route => {
           const u = new URL(route.request().url());
-          if (u.pathname === '/assets/account-chip.js') return route.fulfill({ status: 200, contentType: 'application/javascript', body: accountModule });
           const payload = u.pathname === '/api/auth/me' ? { ok: true, identity } : u.pathname === '/api/auth/progression' ? { ok: true, identity, progression: { id: identity.supabaseUserId, points: 0 } } : JSON.parse(fs.readFileSync(path.join(ROOT, 'api/public-intelligence.json')));
           return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(payload) });
         },
@@ -42,7 +40,9 @@ for (const width of [360, 390, 430, 640, 768, 1024, 1366]) {
     try {
       await f.goto('/universe/voidfall/');
       const chip = f.page.locator('.vs-account-chip');
+      const control = f.page.locator('.vs-account-control');
       await chip.waitFor();
+      assert.ok(f.log.requests.some(r => /\/assets\/account-chip\.shell-[a-f0-9]{10}\.js$/.test(new URL(r.url).pathname)), 'account UI loads through a versioned URL');
       await f.page.locator('[data-lore-gate]').first().scrollIntoViewIfNeeded();
       await f.page.locator('.vs-rank-orb').waitFor({ state: 'visible' });
       await f.page.evaluate(() => document.fonts.ready);
@@ -51,8 +51,8 @@ for (const width of [360, 390, 430, 640, 768, 1024, 1366]) {
       }
       assert.equal(await whollyReachable(chip), true, 'account button wholly contained and hit-reachable');
       if (width <= 1024) assert.equal(await whollyReachable(f.page.locator('.hamburger')), true, 'public navigation also remains unobscured on touch-tablet widths');
-      assert.match(await chip.getAttribute('aria-label'), /Header Member \(Vault Member\)/);
-      assert.equal(await chip.locator('.vs-account-chip__tier').textContent(), 'MEMBER', 'presentation keeps actual free-member classification');
+      assert.match(await chip.getAttribute('aria-label'), /Header Member \(VaultSpark account\)/);
+      assert.equal(await chip.locator('.vs-account-chip__tier').textContent(), 'ACCOUNT', 'identity-only projection does not invent a membership tier');
       if (width <= 640) {
         assert.equal(await whollyReachable(f.page.locator('.hamburger')), true, 'public navigation survives rank-orb insertion');
         const rect = await chip.boundingBox();
@@ -70,7 +70,7 @@ for (const width of [360, 390, 430, 640, 768, 1024, 1366]) {
       await chip.focus(); await f.page.keyboard.press('Enter');
       assert.equal(await chip.getAttribute('aria-expanded'), 'true');
       {
-        const heights = await chip.locator('[role="menuitem"]').evaluateAll(nodes => nodes.map(n => ({ height: n.getBoundingClientRect().height, minimum: parseFloat(getComputedStyle(n).minHeight) })));
+        const heights = await control.locator('[role="menuitem"]').evaluateAll(nodes => nodes.map(n => ({ height: n.getBoundingClientRect().height, minimum: parseFloat(getComputedStyle(n).minHeight) })));
         assert.ok(heights.length >= 8 && heights.every(h => h.minimum >= 44 && h.height >= 44 - 0.0001), 'every account-menu action has a44px target');
       }
       await f.page.keyboard.press('Tab');
@@ -80,14 +80,14 @@ for (const width of [360, 390, 430, 640, 768, 1024, 1366]) {
       if (width === 390 || width === 1366) {
         await f.page.setViewportSize({ width: width === 390 ? 640 : 1366, height: 360 });
         await chip.click();
-        const menu = chip.locator('.vs-account-menu');
+        const menu = control.locator('.vs-account-menu');
         await menu.hover();
         await f.page.mouse.wheel(0, 1000);
-        const signout = chip.locator('[data-vs-signout]');
+        const signout = control.locator('[data-vs-signout]');
         await f.page.waitForFunction(() => { const n = document.querySelector('[data-vs-signout]'), r = n.getBoundingClientRect(), h = document.elementFromPoint(r.x+r.width/2,r.y+r.height/2); return r.y >= 0 && r.bottom <= innerHeight && r.right <= innerWidth && !!h && (h === n || n.contains(h)); });
         assert.equal(await whollyReachable(signout), true, 'short-landscape Sign out reachable after real menu wheel, without clicking it');
         await chip.focus();
-        const count = await chip.locator('[role="menuitem"]').count();
+        const count = await control.locator('[role="menuitem"]').count();
         for (let i = 0; i < count; i++) await f.page.keyboard.press('Tab');
         assert.equal(await f.page.evaluate(() => document.activeElement.hasAttribute('data-vs-signout')), true, 'keyboard can reach the last account action');
         await f.page.keyboard.press('Escape');
