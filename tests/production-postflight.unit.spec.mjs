@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {POSTFLIGHT_PATHS,AUTH_INPUT_ROOTS,PREFLIGHT_CHECKS,deriveAuthInputClosure,authInputCutClassification,postflightOutputRoot,postflightHash,validateProductionDeployment,validateProductionPreflight,assertMetadataOnlyDelta,servedInventory,applyMetadataOverlay,readProductionWorker,readProductionInventory,assertProductionWorkerUpload,readProductionPages,authReadbackBudget,pauseAuthReadbackBudget,resumeAuthReadbackBudget} from '../scripts/lib/production-postflight.mjs';
+import {fileURLToPath} from 'node:url';
+import {POSTFLIGHT_PATHS,AUTH_INPUT_ROOTS,PREFLIGHT_CHECKS,deriveAuthInputClosure,productionAuthInputReport,authInputCutClassification,postflightOutputRoot,postflightHash,validateProductionDeployment,validateProductionPreflight,assertMetadataOnlyDelta,servedInventory,applyMetadataOverlay,readProductionWorker,readProductionInventory,assertProductionWorkerUpload,readProductionPages,authReadbackBudget,pauseAuthReadbackBudget,resumeAuthReadbackBudget} from '../scripts/lib/production-postflight.mjs';
 import {assertProductionPostflightResult,runProductionPostflight,deriveProductionJourney,deriveJourney,expectedInvestorAllow} from '../scripts/verify-provider-journey.mjs';
 import {WEBSITE_SUPABASE_URL} from '../scripts/lib/website-supabase-probe-credential.mjs';
 import {deriveProductionIdentityReceipt} from '../scripts/build-identity-migration-receipt.mjs';
@@ -68,7 +69,7 @@ test('fixed provider readback refuses split deployment before content/key scope 
  const calls=[];await assert.rejects(()=>readProductionWorker(deployment,{getSecret:async()=> 'offline-fixture',fetchImpl:async(u,opts)=>{calls.push([u,opts.method]);return new Response(JSON.stringify({success:true,result:{deployments:[{versions:[{version_id:V,percentage:50},{version_id:'22222222-2222-4222-8222-222222222222',percentage:50}]}]}}));}}));
  assert.equal(calls.length,1);assert.match(calls[0][0],/^https:\/\/api.cloudflare.com\/client\/v4\/accounts\/2d737158a4dde61a7a476a9fda51af2f\/workers\/scripts\/vaultspark-security-headers-production\/deployments$/);assert.equal(calls[0][1],'GET');
 });
-test('actual multipart module hashes ignore changing transport boundaries and bind source bytes',async()=>{
+test('immutable version modules preserve canonical bundle identity and bind source bytes',async()=>{
  const resource={bindings:[{name:'OWN',type:'secret_text'}],script:{etag:H},script_runtime:{compatibility_date:'2026-01-01'}},body='export default {fetch(){return new Response("owned")}};',modules=[row('worker.js',body)];
  const settings={bindings:[{name:'OWN',type:'secret_text'}]},expected={...deployment,workerMetadataSha256:postflightHash(JSON.stringify({settings,versionResources:resource})),workerBundleSha256:postflightHash(JSON.stringify(modules))};
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'vs-upload-'));fs.writeFileSync(path.join(dir,'worker.js'),body);
@@ -76,12 +77,49 @@ test('actual multipart module hashes ignore changing transport boundaries and bi
  if(u.endsWith('/deployments'))return Response.json({success:true,result:{deployments:[{versions:[{version_id:V,percentage:100}]}]}});
  if(u.endsWith('/versions/'+V))return Response.json({success:true,result:{id:V,resources:resource}});
  if(u.endsWith('/settings'))return Response.json({success:true,result:settings});
- assert.ok(u.endsWith('/content/v2?version='+V));const form=new FormData();form.set('worker.js',new Blob([changed?body+'//changed':body],{type:'application/javascript+module'}),'worker.js');const r=new Response(form);if(entry)r.headers.set('cf-entrypoint','worker.js');return r;
+ assert.equal(u,`https://api.cloudflare.com/client/v4/accounts/2d737158a4dde61a7a476a9fda51af2f/workers/workers/vaultspark-security-headers-production/versions/${V}?include=modules,sourcemaps`);return Response.json({success:true,result:{id:V,main_module:entry?'worker.js':'absent.js',modules:[{name:'worker.js',content_base64:Buffer.from(changed?body+'//changed':body).toString('base64')}]}});
  };
  try{const a=await readProductionWorker(expected,{fetchImpl:getFetch(),getSecret:async()=> 'fixture',bundleDirectory:dir}),b=await readProductionWorker(expected,{fetchImpl:getFetch(),getSecret:async()=> 'fixture',bundleDirectory:dir});assert.deepEqual(a,b);
  await assert.rejects(()=>readProductionWorker(expected,{fetchImpl:getFetch(true),getSecret:async()=> 'fixture',bundleDirectory:dir}));await assert.rejects(()=>readProductionWorker(expected,{fetchImpl:getFetch(false,false),getSecret:async()=> 'fixture'}));
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+test('immutable readback refuses wrong identity, mutable-only responses, malformed modules and map changes',async()=>{
+ const resource={bindings:[{name:'OWN',type:'secret_text'}]},settings={bindings:[{name:'OWN',type:'secret_text'}]},body='export default {};',map='{"version":3,"sources":[]}';
+ const module=(name,text)=>({name,content_base64:Buffer.from(text).toString('base64')});
+ const baseline={id:V,main_module:'worker.js',modules:[module('worker.js',body),module('worker.js.map',map)]};
+ const rows=[row('worker.js',body),row('worker.js.map',map)];
+ const expected={...deployment,workerMetadataSha256:postflightHash(JSON.stringify({settings,versionResources:resource})),workerBundleSha256:postflightHash(JSON.stringify(rows))};
+ const read=async(result,options={})=>{let deploymentReads=0;const calls=[];const value=await readProductionWorker(expected,{getSecret:async()=> 'fixture',fetchImpl:async(u,opts)=>{
+  calls.push(u);assert.equal(opts.method,'GET');assert.ok(!u.includes('/content/v2'));
+  if(u.endsWith('/deployments')){deploymentReads++;return Response.json({success:true,result:{deployments:[{versions:[{version_id:V,percentage:100}]}]}});}
+  if(u.endsWith('/versions/'+V))return Response.json({success:true,result:{id:V,resources:resource}});
+  if(u.endsWith('/settings'))return Response.json({success:true,result:settings});
+  assert.ok(u.endsWith('/versions/'+V+'?include=modules,sourcemaps'));return options.raw?new Response(options.raw):Response.json({success:true,result});
+ }});assert.equal(deploymentReads,2);return {value,calls};};
+ assert.equal((await read(baseline)).value.workerBundleSha256,expected.workerBundleSha256);
+ const cases=[
+  {...baseline,id:'22222222-2222-4222-8222-222222222222'},
+  {...baseline,modules:undefined},
+  {...baseline,modules:[]},
+  {...baseline,main_module:'absent.js'},
+  {...baseline,modules:[module('worker.js',body),module('worker.js',body)]},
+  {...baseline,modules:[module('worker.js',body),module('WORKER.JS',body)]},
+  {...baseline,modules:[module('../worker.js',body)]},
+  {...baseline,modules:[module('a//worker.js',body)]},
+  {...baseline,modules:[{name:'worker.js',content_base64:'YQ'}]},
+  {...baseline,modules:[{name:'worker.js',content_base64:'YQ==\n'}]},
+  {...baseline,modules:[{name:'worker.js',content_base64:'!!!!'}]},
+  {...baseline,modules:[{name:'worker.js',content_base64:''}]},
+  {...baseline,modules:[module('worker.js',body+'//latest')]},
+  {...baseline,modules:[module('worker.js',body)]},
+  {...baseline,modules:[module('worker.js',body),module('worker.js.map',map+' ')]},
+  {...baseline,modules:Array.from({length:129},(_,i)=>module('module'+i+'.js',body))},
+  {...baseline,modules:[module('worker.js','x'.repeat(4*1024*1024)),module('worker.js.map','x')]},
+ ];
+ for(const value of cases)await assert.rejects(()=>read(value));
+ await assert.rejects(()=>read(null,{raw:'export default {fetch(){return new Response("latest")}}'}));
+});
+
 test('finite remote closure enforces counts, per-file/total caps, deadline and exact bytes',async()=>{
  const rows=[row('auth/callback.html','callback'),row('assets/identity.js','owned')];let active=0,max=0;
  const r=await readProductionInventory(rows,{fetchImpl:async u=>{active++;max=Math.max(max,active);await new Promise(resolve=>setTimeout(resolve,2));active--;return new Response(u.endsWith('callback.html')?'callback':'owned');}});assert.equal(r.fullInventoryBytesObserved,false);assert.equal(r.fullRemoteAuthClosureObserved,true);assert.ok(max<=8);
@@ -97,6 +135,33 @@ test('reviewed auth closure includes real transitive code but cuts cache/manifes
  const rows=deriveAuthInputClosure(files),selected=new Set(rows.map(x=>x.file));for(const f of ['assets/auth-main.js','assets/auth-child.js','assets/auth.css','assets/auth-child.css','sw.js','assets/shell-manifest.json'])assert.ok(selected.has(f));assert.equal(selected.has('assets/cosmetic.js'),false);assert.equal(authInputCutClassification(files,rows).filter(x=>x.path==='assets/cosmetic.js').length,2);
  const missing=new Map(files);missing.delete('auth/callback.html');assert.throws(()=>deriveAuthInputClosure(missing));const missingImport=new Map(files);missingImport.delete('assets/auth-child.js');assert.throws(()=>deriveAuthInputClosure(missingImport));
 });
+function accountLoaderFixture(){
+ const files=new Map(AUTH_INPUT_ROOTS.map(f=>[f,Buffer.from(f.endsWith('.json')?'{}':'')]));
+ files.set('investor-portal/admin/index.html',Buffer.from('<script src="/assets/account-chip-loader.shell-aaaaaaaaaa.js"></script><script src="/assets/supabase-client.shell-bbbbbbbbbb.js"></script>'));
+ files.set('assets/account-chip-loader.shell-aaaaaaaaaa.js',Buffer.from("var SRC = '/assets/account-chip.shell-cccccccccc.js'; var s = document.createElement('script'); s.src = SRC; s.setAttribute('data-vs-account-chip', '1'); document.head.appendChild(s);"));
+ files.set('assets/account-chip.shell-cccccccccc.js',Buffer.from("import './chip-child.js';"));files.set('assets/chip-child.js',Buffer.from('window.chipChild=true;'));
+ files.set('assets/supabase-client.shell-bbbbbbbbbb.js',Buffer.from("import './supabase-child.js';"));files.set('assets/supabase-child.js',Buffer.from('window.sdkChild=true;'));
+ return files;
+}
+test('literal account loader follows hashed renderer and complete hashed Supabase child closure',()=>{
+ const files=accountLoaderFixture(),selected=new Set(deriveAuthInputClosure(files).map(r=>r.file));
+ for(const file of ['investor-portal/admin/index.html','assets/account-chip-loader.shell-aaaaaaaaaa.js','assets/account-chip.shell-cccccccccc.js','assets/chip-child.js','assets/supabase-client.shell-bbbbbbbbbb.js','assets/supabase-child.js'])assert.ok(selected.has(file),file);
+ for(const file of ['assets/account-chip.shell-cccccccccc.js','assets/chip-child.js','assets/supabase-client.shell-bbbbbbbbbb.js','assets/supabase-child.js']){const missing=new Map(files);missing.delete(file);assert.throws(()=>deriveAuthInputClosure(missing),/auth-dependency-path/);}
+ const raw=accountLoaderFixture();raw.set('investor-portal/admin/index.html',Buffer.from('<script src="/assets/account-chip-loader.js"></script>'));raw.set('assets/account-chip-loader.js',Buffer.from("var SRC = '/assets/account-chip.js'; var s = document.createElement('script'); s.src = SRC;"));raw.set('assets/account-chip.js',Buffer.from('window.rawChip=true;'));assert.ok(deriveAuthInputClosure(raw).some(r=>r.file==='assets/account-chip.js'));
+});
+test('literal account loader refuses arbitrary or unresolved targets and additional dynamic edges',()=>{
+ const f='assets/account-chip-loader.shell-aaaaaaaaaa.js',base=accountLoaderFixture().get(f).toString();
+ const mutations=[s=>s.replace("'/assets/account-chip.shell-cccccccccc.js'",'window.untrusted'),s=>s.replace("'/assets/account-chip.shell-cccccccccc.js'","'/assets/account-chip.shell-cccccccccc.js'+suffix"),s=>s.replace('s.src = SRC;','SRC += suffix; s.src = SRC;'),s=>s.replace('s.src = SRC;','s.src = choose(SRC);'),s=>s.replace('s.src = SRC;','s.src = unknown;'),s=>s.replace('s.src = SRC;',"s.src = SRC; s.setAttribute('src', unknown);"),s=>s.replace('s.src = SRC;',"s.src = SRC; s[prop] = unknown;"),s=>s.replace('s.src = SRC;','s.src = SRC; other.src = unknown;'),s=>s+"document.createElement('script');",s=>s.replace('/assets/account-chip.shell-cccccccccc.js','/assets/another.js'),s=>s.replace('/assets/account-chip.shell-cccccccccc.js','/assets/../private.js')];
+ mutations.push(s=>s.replace("var SRC = '/assets/account-chip.shell-cccccccccc.js';",'var decoy = "var SRC = /assets/account-chip.shell-cccccccccc.js;";'),s=>s.replace("var SRC = '/assets/account-chip.shell-cccccccccc.js';",'/* var SRC = /assets/account-chip.shell-cccccccccc.js; */'),s=>s+"eval(window.untrusted);",s=>s.replace("'/assets/account-chip.shell-cccccccccc.js'",'`/assets/account-chip.${hash}.js`'));
+ for(const mutate of mutations){const files=accountLoaderFixture();files.set(f,Buffer.from(mutate(base)));assert.throws(()=>deriveAuthInputClosure(files),/account-chip-loader|auth-dependency-path/);}
+ const unknown=accountLoaderFixture();unknown.set('investor-portal/admin/index.html',Buffer.from('<script src="/assets/arbitrary-loader.js"></script>'));unknown.set('assets/arbitrary-loader.js',Buffer.from(base));assert.throws(()=>deriveAuthInputClosure(unknown),/unreviewed-dynamic-auth-loader/);
+ const child=accountLoaderFixture();child.set('assets/chip-child.js',Buffer.from('import(window.untrusted);'));assert.throws(()=>deriveAuthInputClosure(child),/unresolved-auth-dynamic-import/);
+});
+test('actual b0fb raw Git auth report includes admin, source-owned hashed chip renderer and hashed Supabase client',async()=>{
+ const G='b0fb31c53e1abdce056977e871a07763efd18243',report=await productionAuthInputReport(fileURLToPath(new URL('..',import.meta.url)),G),rows=new Map(report.rows.map(r=>[r.file,r]));
+ assert.equal(report.sourceCommit,G);assert.ok(rows.has('investor-portal/admin/index.html'));assert.equal(rows.get('assets/account-chip-loader.shell-05345bd593.js')?.sha256,'05345bd5937f630f225eb599c7c6dd1872879f30ae30145710eb4bba17284487');assert.equal(rows.get('assets/account-chip.shell-c101ceb9d1.js')?.sha256,'c101ceb9d115aab4ed27009f8ee518bd97b3cf4288faf9e260bd90e12204c0d8');assert.equal(rows.get('assets/supabase-client.shell-bd7ccf3b3d.js')?.sha256,'bd7ccf3b3d02bdb1c3edf4b1ce6d854d4739cfbf4e7eb93ef7f00a22ae6171e1');
+});
+
 test('Pages association requires exact own project production deployment source and URL',async()=>{
  const d={id:V,url:deployment.pagesDeploymentUrl,environment:'production',deployment_trigger:{metadata:{branch:'main',commit_hash:G}},latest_stage:{status:'success'}};
  const fetchImpl=async()=>Response.json({success:true,result:{name:'vaultsparkstudios-website',production_branch:'main',canonical_deployment:d}});

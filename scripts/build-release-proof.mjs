@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createStagingDeployReceipt, validateStagingDeployReceipt } from './lib/staging-deploy-receipt.mjs';
 import { historyRowFor, parseStagingDeployHistory, validateStagingDeployHistory } from './lib/staging-deploy-history.mjs';
 import { writeReleaseDependencies } from './build-release-dependencies.mjs';
+import {validateCurrentAccountVerification} from './build-identity-migration-receipt.mjs';
 import { runtimeContextArgs, loadRuntimeContext, runtimeArtifactPath, variantReadiness, evaluateVariantRoutes, stageNativeAuthorization } from './lib/isolated-staging-evidence.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -248,6 +249,26 @@ export function projectRolloutAuthorization(value){
   return structuredClone(value);
 }
 
+export function deriveCurrentProductionPostflightProof({preflightProof,identityReceipt,promotionReceipt,journeySha256,authorization}){
+ const a=projectRolloutAuthorization(authorization),p=promotionReceipt?.productionPostflight,v=identityReceipt?.currentAccountVerification;
+ if(p?.scope!=='s419-current-production-postflight-v1'||promotionReceipt.reconciled!==true||p.sourceCommit!==a.sourceCommit||p.sourceTreeSha!==a.sourceTreeSha
+  ||p.installationPayloadSha256!==a.installationPayloadSha256||p.fullRemoteAuthClosureObserved!==true||p.fullInventoryBytesObserved!==false
+  ||p.customOriginRoutesHeadersShellVerified!==true||p.workerAssociationVerified!==true||p.backendSourceVerified!==true)throw Error('current production readback proof refused');
+ validateCurrentAccountVerification(v,p);
+ if(v.sourceCommit!==a.sourceCommit||v.sourceTreeSha!==a.sourceTreeSha||v.installationPayloadSha256!==a.installationPayloadSha256||v.journeySha256!==journeySha256)throw Error('current production account association refused');
+ const allowed=new Set(['identityMigrationVerified','productionPromotionReady','productionShellParityMatched','identity:real-provider-e2e-pending','promotion:real-provider-e2e-pending']);
+ const remaining=(preflightProof.blockers||[]).filter(x=>!allowed.has(x));
+ const proof=structuredClone(preflightProof);
+ proof.generatedAt=v.verifiedAt;proof.currentAccountVerification=structuredClone(v);
+ proof.productionPostflight={scope:'s419-current-production-postflight-v1',sourceCommit:a.sourceCommit,journeySha256,observedAt:v.verifiedAt,
+  verificationScope:'existing-account-member-investor',investorAccessKind:v.investorAccessKind,approvedInvestorVerified:v.approvedInvestorVerified,affectedJourneysVerified:true,productionIdentityVerified:true,productionReadbackVerified:true,
+  sharedIdentitySignupClaimed:false,newWebsiteProfileClaimed:false,legacyMigrationStatePreserved:true,sourcePolicyHoldPreserved:preflightProof.promotion?.hold!==false,
+  historicalPreflight:structuredClone(a),originalPreflightGeneratedAt:preflightProof.generatedAt,remainingBlockers:remaining,
+  productionNativePending:false,metadataPublicationPending:true,fullReleaseAccepted:false};
+ // The original migration/check fields remain intact. This separately admitted
+ // routine release proves the affected existing-account paths, not past signup.
+ return proof;
+}
 export function deriveProductionPostflightProof({preflightProof,identityReceipt,promotionReceipt,journeySha256,authorization}){
   const a=projectRolloutAuthorization(authorization);
   if(identityReceipt?.environment!=='production'||identityReceipt.state!=='verified'||identityReceipt.productionEligible!==true||identityReceipt.blockers?.length

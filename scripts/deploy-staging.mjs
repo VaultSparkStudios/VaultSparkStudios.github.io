@@ -28,9 +28,10 @@ import { ROLLBACK_PREFLIGHT, ROLLBACK_ARCHIVE } from './archive-staging-rollback
 import { assertArchiveSources, verifyStagingArchive } from './lib/staging-archive.mjs';
 import { isServed } from './lib/served-surface.mjs';
 import { prepareIsolatedData } from './lib/staging-isolated-data.mjs';
+import {finishLocalStagingArchive} from './lib/staging-archive-retention.mjs';
 
 import { admitDeployment } from './lib/deploy-argv.mjs';
-const admitted = admitDeployment({"name":"deploy-staging","boolFlags":["--self-test","--probe","--immutable","--isolated-data"],"modes":["--self-test","--probe","--immutable"],"usage":"node scripts/deploy-staging.mjs [--probe | --self-test | --immutable [--isolated-data]]"});
+const admitted = admitDeployment({"name":"deploy-staging","boolFlags":["--self-test","--probe","--immutable","--isolated-data","--retain-archive"],"modes":["--self-test","--probe","--immutable"],"usage":"node scripts/deploy-staging.mjs [--probe | --self-test | --immutable [--isolated-data [--retain-archive]]]"});
 const { getSecret, redact } = await import('./lib/secrets.mjs');
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -39,7 +40,9 @@ const SELF_TEST = args.has('--self-test');
 const PROBE = args.has('--probe');
 const IMMUTABLE = args.has('--immutable');
 const ISOLATED_DATA = args.has('--isolated-data');
+const RETAIN_ARCHIVE = args.has('--retain-archive');
 if (ISOLATED_DATA && !IMMUTABLE) throw new Error('--isolated-data requires --immutable');
+if (RETAIN_ARCHIVE && (!IMMUTABLE || !ISOLATED_DATA)) throw new Error('--retain-archive requires --immutable --isolated-data');
 const ZOMBIE = 'scripts/fetch-studio-feed.mjs';
 const RECEIPT_REL = 'api/staging-deploy-receipt.json';
 const HISTORY_REL = 'data/staging-deploy-history.ndjson';
@@ -374,8 +377,8 @@ try {
   writeTextAtomic(historyOut, historyText);
   writeJsonAtomic(receiptOut, finalReceipt);
   console.log(`deploy-staging: deployed ${manifest.length} file(s) · ${(archiveBytes / 1_048_576).toFixed(1)} MiB archive · rollback ${remoteRoot}/.rollback/${stamp} · receipt ${finalReceipt.receiptId}`);
-  fs.rmSync(listPath, { force: true });
-  fs.rmSync(archivePath, { force: true });
+  const localArchive=finishLocalStagingArchive({root:ROOT,listPath,archivePath,retain:RETAIN_ARCHIVE});
+  if(localArchive.retained)console.log(`deploy-staging: retained verified local archive ${localArchive.archivePath}`);
   immutableTransaction = null;
 } catch (error) {
   if (immutableTransaction) {
