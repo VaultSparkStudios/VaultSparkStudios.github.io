@@ -77,6 +77,14 @@ async function observePositiveSurface(runtime,observer,page,audience,production,
  }else await page.locator('#updatesList .inv-update-expand-btn').first().waitFor({state:'visible',timeout:20000});
  return {...await observer.assertUi(),...await observer.readPositiveUpdate()};
 }
+async function clickOrdinarySignin(page,audience,site){
+ need(audience==='member'||audience==='investor','ordinary-signin-audience');
+ const entry=page.locator(audience==='member'?'#obelisk-sign-in':'#investorObeliskSignIn');
+ await entry.waitFor({state:'visible',timeout:20000});
+ const entryUrl=new URL(await entry.getAttribute('href'),site.stage);
+ need(entryUrl.origin===site.stage&&entryUrl.pathname==='/login'&&entryUrl.searchParams.get('intent')==='signin'&&(entryUrl.searchParams.get('return')||'').startsWith(audience==='member'?'/vault-member/':'/investor-portal/'),'ordinary-signin-entry');
+ await entry.click();
+}
 async function runCase(runtime,installer,audience,pair,directory,channel,phase='stage'){
  const production=phase==='production';need(production||phase==='stage','fixed-phase');const site=production?PRODUCTION_TARGET:TARGET;
  const attach=production?attachProductionObserver:attachSelectedObserver,check=production?checkProductionControlsAndProbe:checkControlsAndProbe,choose=production?observeProductionAccountChoice:observeAccountChoice,signout=production?productionDropdownLogout:dropdownLogout,enter=production?continueOrdinaryProductionSignin:continueOrdinaryProviderSignin;
@@ -89,10 +97,7 @@ async function runCase(runtime,installer,audience,pair,directory,channel,phase='
   live=await launchCurrentBrowser(ROOT,runtime.browserRuntime,channel);const page=await live.context.newPage();page.setDefaultTimeout(20000);
   observer=attach(page,plan(audience,'signin'),pair);
   await page.goto(site.stage+plan(audience,'signin').entry,{waitUntil:'domcontentloaded',timeout:30000});
-  const entry=page.locator('a[href^="/login?intent=signin"]').first();
-  const entryUrl=new URL(await entry.getAttribute('href'),site.stage);
-  need(entryUrl.origin===site.stage&&entryUrl.pathname==='/login'&&entryUrl.searchParams.get('intent')==='signin'&&(entryUrl.searchParams.get('return')||'').startsWith(audience==='member'?'/vault-member/':'/investor-portal/'),'ordinary-signin-entry');
-  await entry.click();
+  await clickOrdinarySignin(page,audience,site);
   await observer.drain();need(observer.project().holdReasons.length===0,'provider-authorization-held');
   // A real provider-owned sign-in must complete this normal PKCE/callback flow.
   // Fresh headless context deliberately has no imported session or credentials.

@@ -54,7 +54,8 @@ export async function continueOrdinaryTotp(page){
  const method=page.locator('[data-action="goto-totp"]');
  if(await method.count()){
   const details=page.locator('details.obx-more-methods');if(await details.count()&&await details.getAttribute('open')===null)await details.locator('summary').click();
-  if(await method.isVisible())await method.click();
+  await method.waitFor({state:'visible',timeout:15000});
+  await Promise.all([page.waitForURL(u=>u.origin==='https://obeliskgate.com'&&(u.pathname==='/auth/totp-signin'||u.pathname==='/auth'&&u.searchParams.get('screen')==='totp-signin'),{waitUntil:'domcontentloaded',timeout:30000}),method.click()]);
  }
  await page.locator('[data-user]').waitFor({state:'visible',timeout:15000});
  await page.locator('[data-totp]').waitFor({state:'visible',timeout:15000});
@@ -100,8 +101,15 @@ export async function continueOrdinaryEmail(page){
  }finally{if(input)input.email='';if(delivered)delivered.emailLink='';}
 }
 async function continueProviderSigninAt(page,rp){
+ // A click can finish before its cross-origin document commits. Wait for the
+ // real provider document and its rendered screen before inspecting controls.
+ await page.waitForFunction(async expectedRp=>location.origin==='https://obeliskgate.com'||location.origin===expectedRp&&!!(await window.VSSupabase?.auth?.getSession())?.data?.session?.user?.id,rp,{timeout:30000});
+ await page.waitForLoadState('domcontentloaded',{timeout:30000});
  if(new URL(page.url()).origin===rp)return {inputSubmitted:false};
+ await page.waitForFunction(()=>!!document.querySelector('[data-user], [data-action="goto-totp"], form[action*="/auth/authorize/complete"]'),null,{timeout:30000});
  await followProviderAccountSwitch(page);providerReturnBinding(page.url());
+ await page.waitForLoadState('domcontentloaded',{timeout:30000});
+ await page.locator('[data-user], [data-action="goto-totp"]').first().waitFor({state:'attached',timeout:15000});
  const methods=page.locator('details.obx-more-methods');if(await methods.count()&&await methods.getAttribute('open')===null)await methods.locator('summary').click();
  // Founder selected existing authenticator for this execution scope. Email
  // support is not selected and no message is sent by either native factory.

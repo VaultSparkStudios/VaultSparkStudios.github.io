@@ -46,6 +46,11 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   const dataPaths=['/auth/v1/logout','/rest/v1/vault_members','/rest/v1/rpc/get_my_investor_profile','/rest/v1/investor_updates',...(production?['/rest/v1/rpc/is_vault_admin','/rest/v1/rpc/admin_get_all_investors']:[])];
   if(!(stage?authPaths:dataPaths).includes(u.pathname))return;need(++seen<=160,'response-count-bound');
   if(stage&&['/login','/login/'].includes(u.pathname)&&r.status()===302){
+   need(typeof req.isNavigationRequest==='function','login-navigation-classification-required');const navigation=req.isNavigationRequest();need(typeof navigation==='boolean','login-navigation-classification-required');
+   // A speculative prefetch can receive a flow cookie, but is never login authority.
+   // Source speculation exclusions prevent that browser-side side effect as well.
+   if(!navigation)return;
+   need(req.method()==='GET'&&typeof req.resourceType==='function'&&req.resourceType()==='document','login-document-navigation-required');
    need(!flow&&!callback&&r.frame()===page.mainFrame(),'single-same-page-login-required');need(u.searchParams.get('intent')===selected.intent,'selected-intent-mismatch');
    const a=new URL(await r.headerValue('location')),cookies=flags(await r.headersArray(),TARGET.flowCookie);need(a.origin===TARGET.issuer&&a.searchParams.get('client_id')===TARGET.client&&a.searchParams.get('redirect_uri')===TARGET.callback&&a.searchParams.get('response_type')==='code'&&a.searchParams.get('scope')==='openid email profile offline_access'&&a.searchParams.get('login_hint')===selected.intent&&a.searchParams.get('code_challenge_method')==='S256'&&a.searchParams.get('code_challenge')?.length===43&&a.searchParams.get('nonce')?.length===43&&a.searchParams.get('state')?.length===43,'native-authorize-contract');
    need(cookies.value&&cookies.secure&&cookies.httpOnly&&cookies.sameSite,'flow-cookie-attributes');let context;try{context=JSON.parse(Buffer.from(cookies.value.split('.')[0],'base64url'));}catch{throw Error('signed-context-shape');}

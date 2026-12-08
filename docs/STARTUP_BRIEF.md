@@ -120,8 +120,22 @@
 ║  Calibration: MAE 264.3 over last 10 forecasts                   ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ GENIUS HIT LIST ═════════════════════════════════════════════╗
-║  Run `node scripts/ops.mjs genius-list` to generate fresh…       ║
+╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
+║   96  [VERIFY]       Post-push CI confirmation                   ║
+║        The current implementation is only complete once the rem  ║
+║                                                                  ║
+║   93  [PRODUCT]      Complete genuine existing-account private/  ║
+║        Complete genuine existing-account private/menu/account-c  ║
+║                                                                  ║
+║   90  [PRODUCT]      Complete qualified production code deploym  ║
+║        Complete qualified production code deployment/readback a  ║
+║                                                                  ║
+║   90  [INTELLIGENCE]  Restore Ask only by separate review after  ║
+║        Restore Ask only by separate review after acceptance; ca  ║
+║                                                                  ║
+║   86  [VERIFY]       Publish the new source normally, qualify i  ║
+║        Publish the new source normally, qualify its required CI  ║
+║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ```

@@ -239,21 +239,95 @@
       {
         "where": {
           "and": [
-            { "href_matches": "/*" },
-            { "not": { "href_matches": "/vault-member/*" } },
-            { "not": { "href_matches": "/investor-portal/*" } },
-            { "not": { "href_matches": "/admin/*" } },
-            { "not": { "href_matches": "/api/*" } },
-            { "not": { "href_matches": "/*/admin/*" } },
-            { "not": { "selector_matches": "[data-no-prerender]" } },
-            { "not": { "selector_matches": ".no-prerender" } }
+            {
+              "href_matches": "/*"
+            },
+            {
+              "not": {
+                "href_matches": [
+                  "/login",
+                  "/login/*",
+                  "/auth",
+                  "/auth/*",
+                  "/api",
+                  "/api/*",
+                  "/sign-out",
+                  "/sign-out/*",
+                  "/signout",
+                  "/signout/*",
+                  "/logout",
+                  "/logout/*",
+                  "/vault-member",
+                  "/vault-member/*",
+                  "/investor-portal",
+                  "/investor-portal/*",
+                  "/admin",
+                  "/admin/*",
+                  "/*/admin/*"
+                ]
+              }
+            },
+            {
+              "not": {
+                "selector_matches": "[data-no-prerender]"
+              }
+            },
+            {
+              "not": {
+                "selector_matches": ".no-prerender"
+              }
+            }
           ]
         },
         "eagerness": "moderate"
       }
     ],
     "prefetch": [
-      { "where": { "href_matches": "/*" }, "eagerness": "conservative" }
+      {
+        "where": {
+          "and": [
+            {
+              "href_matches": "/*"
+            },
+            {
+              "not": {
+                "href_matches": [
+                  "/login",
+                  "/login/*",
+                  "/auth",
+                  "/auth/*",
+                  "/api",
+                  "/api/*",
+                  "/sign-out",
+                  "/sign-out/*",
+                  "/signout",
+                  "/signout/*",
+                  "/logout",
+                  "/logout/*",
+                  "/vault-member",
+                  "/vault-member/*",
+                  "/investor-portal",
+                  "/investor-portal/*",
+                  "/admin",
+                  "/admin/*",
+                  "/*/admin/*"
+                ]
+              }
+            },
+            {
+              "not": {
+                "selector_matches": "[data-no-prerender]"
+              }
+            },
+            {
+              "not": {
+                "selector_matches": ".no-prerender"
+              }
+            }
+          ]
+        },
+        "eagerness": "conservative"
+      }
     ]
   }
   </script>
@@ -634,7 +708,7 @@
 <script src="/assets/vault-cta.js" defer></script>
 <script src="/assets/schema-injector.shell-33115efcde.js" defer></script>
   <!-- vs-ambient:start -->
-<script src="/assets/ambient-core.shell-37cb232f50.js" defer integrity="sha384-ax1Ji3HCwVq9WNvLPlpZGKkkD56PIfEEP+1rj0cMO0HLW8/WcJ8tBAGH1xpFQxVH" crossorigin="anonymous"></script>
+<script src="/assets/ambient-core.shell-c98bd9ed3b.js" defer integrity="sha384-R3uL/E8D4BO0A/K+p5YgnLz+Nyuj7y/wDc79aOiU0pDfg/o5HTHDGTYFl1vIxnKk" crossorigin="anonymous"></script>
 <script src="/assets/ambient-feature.shell-dbfd95a4bb.js" defer></script>
 <!-- vs-ambient:end -->
 <script src="/assets/nav-sheet.shell-c0fddc0c73.js" defer></script>

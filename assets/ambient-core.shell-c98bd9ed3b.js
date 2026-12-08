@@ -1941,11 +1941,12 @@
 
   // Shared NOT-clause — never speculate auth/admin/api/portal/marked surfaces.
   const denyList = [
-    { not: { href_matches: '/vault-member/*' } },
-    { not: { href_matches: '/investor-portal/*' } },
-    { not: { href_matches: '/admin/*' } },
-    { not: { href_matches: '/api/*' } },
-    { not: { href_matches: '/*/admin/*' } },
+    { not: { href_matches: [
+      '/login','/login/*','/auth','/auth/*','/api','/api/*',
+      '/sign-out','/sign-out/*','/signout','/signout/*','/logout','/logout/*',
+      '/vault-member','/vault-member/*','/investor-portal','/investor-portal/*',
+      '/admin','/admin/*','/*/admin/*'
+    ] } },
     { not: { selector_matches: '[data-no-prerender]' } },
     { not: { selector_matches: '.no-prerender' } }
   ];
@@ -1958,7 +1959,7 @@
       eagerness: 'moderate'
     }];
     rules.prefetch = [{
-      where: { href_matches: '/*' },
+      where: { and: [{ href_matches: '/*' }].concat(denyList) },
       eagerness: 'conservative'
     }];
   } else if (tier === 'moderate') {
@@ -1967,7 +1968,7 @@
       eagerness: 'conservative'
     }];
     rules.prefetch = [{
-      where: { href_matches: '/*' },
+      where: { and: [{ href_matches: '/*' }].concat(denyList) },
       eagerness: 'conservative'
     }];
   } else {

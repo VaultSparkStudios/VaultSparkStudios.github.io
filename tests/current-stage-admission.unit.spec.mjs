@@ -6,8 +6,15 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {validatePublisherPolicy} from '../scripts/lib/isolated-staging-contract.mjs';
 import {validateCurrentAdmissionShape,validateCurrentProtectedDescriptorShape,verifyCurrentProducerSource} from '../scripts/lib/current-stage-admission.mjs';
+import {validateCurrentPreservationProjection,CURRENT_PRESERVATION_FLAGS,CURRENT_PRESERVATION_SCOPE} from '../scripts/lib/current-stage-admission.mjs';
+import {validatePreservationProjection} from '../scripts/lib/isolated-staging-contract.mjs';
 import {CONTRACT_FILES,readVerifierSourceClosure,verifierSourceClosure} from '../scripts/lib/isolated-staging-evidence.mjs';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+test('current website-owned preservation is explicit and cannot masquerade as historical global guards',()=>{
+ const h='a'.repeat(64),p={scope:CURRENT_PRESERVATION_SCOPE,baselineReceiptSha256:h,preservationSourceSha256:h,guardResults:Object.fromEntries(CURRENT_PRESERVATION_FLAGS.map(k=>[k,true])),historicalGlobalConfigurationUnchanged:false,historicalEvidenceBytesPreserved:true,nativeAcceptance:false,publicAuthAcceptance:false,globalWorkloadPreservationClaimed:false,workloadObservations:{beforeAllSha256:h,afterAllSha256:'b'.repeat(64),beforeForeignSha256:h,afterForeignSha256:'b'.repeat(64)}};
+ assert.equal(validateCurrentPreservationProjection(p),p);assert.throws(()=>validatePreservationProjection(p));
+ for(const mutate of [x=>x.globalWorkloadPreservationClaimed=true,x=>x.guardResults.websiteDependencyWorkloadsPreserved=false,x=>x.guardResults.unrelatedWorkloadsUnchanged=true,x=>delete x.workloadObservations.afterForeignSha256,x=>x.scope='historical']){const x=structuredClone(p);mutate(x);assert.throws(()=>validateCurrentPreservationProjection(x));}
+});
 test('historical policy remains valid and unresolved new admission cannot become its fallback',()=>{
  const old=JSON.parse(fs.readFileSync(new URL('../config/isolated-staging-admission.json',import.meta.url)));
  delete old.currentStage;assert.equal(validatePublisherPolicy(old),old);

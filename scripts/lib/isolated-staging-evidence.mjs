@@ -13,7 +13,7 @@ import { receiptIdFor } from './build-check-evidence.mjs';
 import { validateStagingDeployReceipt } from './staging-deploy-receipt.mjs';
 import { parseStagingDeployHistory, historyRowFor, renderStagingDeployHistory } from './staging-deploy-history.mjs';
 import { buildContinuitySummary } from './staging-deploy-continuity.mjs';
-import {CURRENT_NATIVE_SCOPE,CURRENT_PROTECTED_SCOPE,CURRENT_RUNTIME_PREFIX,validateCurrentAdmissionShape,validateCurrentProtectedDescriptorShape,verifyCurrentProducerSource} from './current-stage-admission.mjs';
+import {CURRENT_NATIVE_SCOPE,CURRENT_PROTECTED_SCOPE,CURRENT_RUNTIME_PREFIX,validateCurrentPreservationProjection,validateCurrentAdmissionShape,validateCurrentProtectedDescriptorShape,verifyCurrentProducerSource} from './current-stage-admission.mjs';
 import { REPOSITORY, STAGING_ORIGIN, sha256, requireFact as need, exactKeys, hashFields, isHash,
   positiveInteger, parseBoundedJson, validatePublisherPolicy, publisherCommitment, validatePreservationProjection, validateStageNative, validateNativeSuccessorRecord, nativeDescriptorFor, NATIVE_S418_PREFIX, validateProtectedSuccessorShape } from './isolated-staging-contract.mjs';
 
@@ -309,7 +309,7 @@ function validateStageObservationFacts(v, request, installation, now, minimumSec
   need(v.opaquePreservation.relationCount === 21 && isHash(v.opaquePreservation.beforeProjectionSha256)
     && v.opaquePreservation.beforeProjectionSha256 === v.opaquePreservation.afterProjectionSha256, 'opaque-21-preservation');
   }
-  validatePreservationProjection(v.preservationProjection);
+  if(installation.stageNative?.scope===CURRENT_NATIVE_SCOPE)validateCurrentPreservationProjection(v.preservationProjection);else validatePreservationProjection(v.preservationProjection);
   return v;
 }
 export function validateObservation(v,request,installation,now,minimumSeconds=0){

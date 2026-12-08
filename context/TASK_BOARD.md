@@ -1,18 +1,14 @@
-## Account and portal continuation — staging scopes verified, release pending — December 8, 2026
+## Account and portal continuation — source repairs reviewed, release pending — December 8, 2026
 
-- [x] Implement portal/account repairs and canonical guide; preserve scoped local visual evidence.
-- [x] Verify recorded static576/Worker a654/data6fb staging scopes at source294104; retain earlier failures.
-- [x] Independently verify V3 three-handler anonymous staging behavior; dispatcher/auth and twelve other handlers preserved.
-- [x] Apply and independently check existing request-limit migration on stage and production; two database objects only, zero model calls/new users.
-- [x] Correct exact companion PNG scanner false positives;148 selftests and staged scan passed; preserve original receipt bytes.
-- [x] Preserve scheduled content through local checkpoint/normal merge; normal build plus26 postbuild checks passed.
-- [x] Push source35713c967e normally to main; hosted browser job, accessibility and local/staging Lighthouse passed.
-- [x] Refresh stale authority receipt through actual canonical read-only provider checks; preserve its original bytes.
-- [ ] Qualify current rebuilt source and staging with newer scheduled story; complete fresh full565 and required CI after the receipt refresh.
-- [x] Founder approved the bounded current verification path; original historical authority records remain intact.
-- [ ] Finish and review current headless verification/install integration; offline tests are not genuine account acceptance.
-- [ ] Prove genuine affected account/private/logout journeys; local fixtures and anonymous checks remain partial.
-- [ ] Complete qualified release, production code deployment/readback and closeout; prior production handler versions6/19/10 remain live.
+- [x] Implement and review the current source-owned installation and existing-account verification path; preserve historical authority records.
+- [x] Push sourceff74f7957d normally; install its static staging website and preserve the wrapper refusal without claiming acceptance.
+- [x] Repair the generator-export import check; full module scan and focused parser tests pass.
+- [x] Exclude account/private routes from static and adaptive speculation and distinguish actual login navigation from preloads; browser and regression checks pass.
+- [x] Rebuild served assets and inspect final desktop/mobile member/investor entry pages in all seven themes; preserve before/after provenance.
+- [x] Review website dependency preservation with explicit limits on unrelated shared-host claims; focused regressions and independent review pass.
+- [ ] Publish the new source normally, qualify its required CI, and obtain fresh installation/admission evidence.
+- [ ] Complete genuine existing-account private/menu/account-choice/logout journeys through the visible sign-in entry.
+- [ ] Complete qualified production code deployment/readback and final closeout.
 - [ ] Restore Ask only by separate review after acceptance; cap0 and broad cost AUDIT-PENDING remain.
 
 Durable419 / operational420 / historical SIL799 are preserved. No full deployment is claimed.

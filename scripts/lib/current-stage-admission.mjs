@@ -8,10 +8,20 @@ export const CURRENT_ADMISSION_SCOPE='s419-current-stage-admission-v1';
 export const CURRENT_NATIVE_SCOPE='s419-current-existing-actor-pair-v1';
 export const CURRENT_PROTECTED_SCOPE='s419-current-protected-observer-v1';
 export const CURRENT_RUNTIME_PREFIX='.cache/S419/current-stage-runtime/';
+export const CURRENT_PRESERVATION_SCOPE='s419-website-owned-preservation-v1';
+export const CURRENT_PRESERVATION_FLAGS=Object.freeze(['currentRootReviewedSourceGraphPreserved','reviewedHistoricalTransitionVerified','currentReviewedCandidatePreserved','websiteDependencyWorkloadsPreserved','currentOwnedFixtureDataPolicyBinaryPreserved','currentRootReviewedSnapshotPreserved','fourOwnedFixturesUnchanged','observedAuthIdentityAndApplicationStatePreserved','rlsAclRolesPoliciesCatalogUnchanged','gatewayConfigurationMetadataUnchanged','exactNewStaticInventoryVerified']);
 const hash=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const need=(v,c)=>{if(!v)throw Error('current-stage-admission:'+c);};
 const keys=(v,k,c)=>need(v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join('|')===[...k].sort().join('|'),c);
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+/** Separate current projection. Never asserts preservation of unrelated host projects. */
+export function validateCurrentPreservationProjection(p){
+ keys(p,['scope','baselineReceiptSha256','preservationSourceSha256','guardResults','historicalGlobalConfigurationUnchanged','historicalEvidenceBytesPreserved','nativeAcceptance','publicAuthAcceptance','globalWorkloadPreservationClaimed','workloadObservations'],'website-preservation-fields');
+ need(p.scope===CURRENT_PRESERVATION_SCOPE&&hash(p.baselineReceiptSha256)&&hash(p.preservationSourceSha256),'website-preservation-scope');
+ keys(p.guardResults,CURRENT_PRESERVATION_FLAGS,'website-preservation-guards');for(const k of CURRENT_PRESERVATION_FLAGS)need(p.guardResults[k]===true,'website-guard-'+k);
+ need(p.globalWorkloadPreservationClaimed===false&&p.historicalGlobalConfigurationUnchanged===false&&p.historicalEvidenceBytesPreserved===true&&p.nativeAcceptance===false&&p.publicAuthAcceptance===false,'website-preservation-nonclaims');
+ keys(p.workloadObservations,['beforeAllSha256','afterAllSha256','beforeForeignSha256','afterForeignSha256'],'website-foreign-observations');need(Object.values(p.workloadObservations).every(hash),'website-observation-hashes');return p;
+}
 export function validateCurrentProtectedDescriptorShape(d){
  keys(d,['file','sha256','dependencyRows','scope','protocol','actualRelationCount','actualRelationManifestSha256','backendSourceClosureSha256','workerVersionId','workerResourcesSha256'],'protected-fields');
  need(d.file==='scripts/lib/current-stage-install-observer.mjs'&&d.scope===CURRENT_PROTECTED_SCOPE&&d.protocol==='isolated-staging-current-protected-observer-v1','protected-fixed-producer');

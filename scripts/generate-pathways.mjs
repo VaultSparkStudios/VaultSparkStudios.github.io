@@ -11,6 +11,7 @@
  *   node scripts/generate-pathways.mjs --apply  # writes files
  *   node scripts/generate-pathways.mjs --check  # exits 1 if any file is stale
  */
+import { renderSpeculationBlock } from './lib/speculation-rules.mjs';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { join, dirname } from 'path';
@@ -91,9 +92,7 @@ const AMBIENT_START = sample.indexOf('<!-- vs-ambient:start -->');
 const AMBIENT_END = sample.indexOf('<!-- vs-ambient:end -->') + '<!-- vs-ambient:end -->'.length;
 const ambientBlock = sample.slice(AMBIENT_START, AMBIENT_END);
 
-const SPEC_START = sample.indexOf('<!-- vs-speculation:start -->');
-const SPEC_END = sample.indexOf('<!-- vs-speculation:end -->') + '<!-- vs-speculation:end -->'.length;
-const speculationBlock = sample.slice(SPEC_START, SPEC_END);
+const speculationBlock = renderSpeculationBlock();
 
 function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

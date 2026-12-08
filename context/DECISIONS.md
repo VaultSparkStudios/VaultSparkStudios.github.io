@@ -1521,3 +1521,9 @@ The initial public guidance/search budget containment left Ask IGNIS unchanged; 
 The staging EdgeRuntime userStaticFs does not expose host bind mounts. Only staged semantic search therefore embeds the exact bytes of three existing published corpus files; dispatcher, authentication and twelve other handlers remain unchanged, with no added external retrieval. This is a staging runtime compatibility correction, not a new content or model source.
 
 The existing canonical request-limit SQL was applied on staging and production, retaining service-only RPC access and private row-level security. Its two database objects and checks are distinct from handler code promotion. No identity permissions, evidence-admission policy or producer approval changed. The proposed current-actor verifier extension remains approval-pending; genuine account/private/logout and final production code acceptance remain pending.
+
+## D-S420.5 — Approved current verification and deliberate sign-in navigation — 2026-12-08
+
+The founder subsequently approved a separate, source-pinned current verification path. Keep the historical path and its evidence intact. Current staging preservation covers the website's actual dependencies and retains observations of unrelated workloads without claiming to preserve every shared-server project. Source review and offline checks do not replace fresh installation or genuine account acceptance.
+
+Exclude identity and private-account routes from document prefetch and prerender. Only a real main-frame document navigation starts the observed sign-in flow; speculative responses do not establish authentication authority. Provider origin, request binding, same-actor correlation and normal logout checks remain required. Wait for rendered provider controls before selecting the existing authenticator method. This changes neither membership pricing nor identity ownership, and authorizes no model inference or new spending.
