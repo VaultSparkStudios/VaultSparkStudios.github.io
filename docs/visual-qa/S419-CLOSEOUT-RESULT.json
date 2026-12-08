@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "session": 419,
+  "assembledAt": "2026-12-08T04:02:45.086Z",
+  "publicSafe": true,
+  "scope": "Canonical closeout publication and bounded staging-first Desk re-release",
+  "sourceCommit": "a883c007d804614e2c23f33db8752ae409a1824a",
+  "reviewedClosingSource": "2211e543f07a2c0487074fa1105f19f901c47ca2",
+  "selectedDeskRecoveryOutcomes": "delivered",
+  "globalGoalComplete": false,
+  "fullApplicationPromoted": false,
+  "localVerification": {
+    "suites": [
+      {
+        "receiptId": "82836979f8a9a5e02e97c28b",
+        "passed": 565,
+        "planned": 565,
+        "sourceFingerprint": "6643a7afde39af80b39f6b47",
+        "finishedAt": "2026-12-08T01:47:29.036Z"
+      },
+      {
+        "receiptId": "4e3c1e750be4260e24dca309",
+        "passed": 565,
+        "planned": 565,
+        "sourceFingerprint": "6643a7afde39af80b39f6b47",
+        "finishedAt": "2026-12-08T02:37:53.502Z"
+      }
+    ],
+    "scope": "Two actual complete local suites; final deployed source separately qualifies through exact-source hosted CI"
+  },
+  "requiredCi": {
+    "sourceCommit": "a883c007d804614e2c23f33db8752ae409a1824a",
+    "lane": "hosted-exact-sha",
+    "checks": [
+      {
+        "workflow": ".github/workflows/e2e.yml",
+        "state": "passed",
+        "runId": 47977675929
+      },
+      {
+        "workflow": ".github/workflows/lighthouse.yml",
+        "state": "passed",
+        "runId": 47977675964
+      },
+      {
+        "workflow": ".github/workflows/accessibility.yml",
+        "state": "passed",
+        "runId": 47977675953
+      }
+    ],
+    "checkedAt": "2026-12-08T03:38:18.461Z"
+  },
+  "release": {
+    "parentRunId": 47980391385,
+    "productionRunId": 47980932636,
+    "parentConclusion": "success",
+    "productionConclusion": "success",
+    "productionMutationObserved": true,
+    "stagingEveryCandidatePathVerified": true,
+    "stamps": [
+      {
+        "role": "staging",
+        "origin": "https://website-origin.staging.vaultsparkstudios.com",
+        "applicationBaseline": "aa506d16fb1c9d34f008323e6db7e068b66bef22",
+        "contentHead": "a883c007d804614e2c23f33db8752ae409a1824a",
+        "preparedAssociationSha256": "803a7b3bb1ff6ccfdf8c1055790ee6453ab51a2cb2d489d2477195fee839faf9",
+        "builtAt": "2026-12-08T03:42:15.665410+00:00",
+        "workflowRunId": null
+      },
+      {
+        "role": "production",
+        "origin": "https://vaultsparkstudios-website.pages.dev",
+        "applicationBaseline": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
+        "contentHead": "a883c007d804614e2c23f33db8752ae409a1824a",
+        "preparedAssociationSha256": "a7669a981102db288c3762813540745b7efe0c8114ada95512250efe31143ec7",
+        "builtAt": "2026-12-08T03:49:32.000Z",
+        "workflowRunId": "47980932636"
+      },
+      {
+        "role": "canonical",
+        "origin": "https://vaultsparkstudios.com",
+        "applicationBaseline": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
+        "contentHead": "a883c007d804614e2c23f33db8752ae409a1824a",
+        "preparedAssociationSha256": "a7669a981102db288c3762813540745b7efe0c8114ada95512250efe31143ec7",
+        "builtAt": "2026-12-08T03:49:32.000Z",
+        "workflowRunId": "47980932636"
+      }
+    ],
+    "receiptUrl": "https://vaultsparkstudios-website.pages.dev/api/content-deploy-receipt.json",
+    "receiptId": "aa75ca550aa5cfeb15a3d3455afd53dd5bbf9975a2a951d5b0b8a6e9f726820a",
+    "contentVerdict": "prepared-exact",
+    "rawSourceEqual": false,
+    "promotedPreparedPaths": 669,
+    "verifiedPages": 270,
+    "verifiedAssets": 2401,
+    "allPreparedExact": true,
+    "pathSetSha256": "713dac5ae6536905fd1a74f26e583754515dbd4b3eb8af0c88e8bf71bfef255f",
+    "manifestRoot": "85cab79350496e5c3c5493324e72678a7ec7af3c93357b320f846a29aa681a12",
+    "retainedPaths": 212,
+    "retainedVerificationPhase": "post-deploy-retained-readback",
+    "retainedVerificationSha256": "1ecf063d5cf25c51abb85920344de8f3ee33a8690db2025b6b73455b4e0963d3",
+    "edgeVerdict": "documented-fast-challenge",
+    "previousContentHead": "a6470a46a2e17beabf02587f59cdad81069c7ea1",
+    "previousProductionRunId": 47934481246
+  },
+  "visualReview": {
+    "closingSourceOriginals": 56,
+    "closingSourceReview": "direct manual across seven themes and two viewports",
+    "productionOriginals": 14,
+    "productionReview": "direct manual signed-out Apple opening viewports across seven themes",
+    "productionManifestSha256": "ff84b4ddd0f38b5361e5788ba8229a95f427c595e9c70907f63386d7edcc3abd",
+    "productionReviewSha256": "b7970ebb019df9100cf23b148fbb59d827f6ea837fa893cb634a394c481bda66",
+    "productionMarkerUnchangedDuringCapture": true,
+    "mobileAudit": {
+      "completedProbes": 215,
+      "captureFiles": 133,
+      "review": "automated-only",
+      "metadataRebind": "bound source and screenshot hashes unchanged"
+    }
+  },
+  "worker": {
+    "observedAt": "2026-12-08T03:58:43.066Z",
+    "activeVersion": "1226cfc6-d1af-45b5-bddd-4de97e5f2bf5",
+    "percentage": 100,
+    "matchesPrior": true,
+    "bundleBytes": "unmeasured"
+  },
+  "authoring": {
+    "route": "Hosted Workers Free authoring restored",
+    "normalScheduledRunsObserved": [
+      47889306354,
+      47931835560
+    ],
+    "newPaidServicesEnabled": false,
+    "paidFallbackEnabled": false,
+    "desktopSessionRequiredForRoutineAuthoring": false,
+    "futureSlotsGuaranteed": false,
+    "originalPredeploymentIndependentReviewProved": false,
+    "closingReReleaseReviewCompletedBeforePromotion": true
+  },
+  "workflowHygiene": {
+    "metadataWritersRestoredAt": "2026-12-08T03:38:56.291Z",
+    "restoredCount": 6,
+    "readback": "all active"
+  },
+  "remaining": {
+    "fullApplication": "Affected positive authenticated account/provider journeys remain unproved",
+    "releasePolicy": "docs/RELEASE_PROMOTION_PROTOCOL.md",
+    "separateObeliskOwnerSignatureRequired": false
+  },
+  "limitations": [
+    "Prepared Desk content retains the existing application and shell baselines; this is not a full application promotion.",
+    "Original publication independent reviews were retrospective; this receipt does not re-date them.",
+    "Production visual review covers signed-out opening viewports only, without numerical contrast or authenticated-journey claims.",
+    "Worker bundle bytes remain unmeasured."
+  ],
+  "recordPublication": {
+    "mainPushPreviouslyVerifiedAt": "a883c007d804614e2c23f33db8752ae409a1824a",
+    "result": "This evidence document is published separately after the verified deployment; its commit history identifies that documentation publication."
+  }
+}
