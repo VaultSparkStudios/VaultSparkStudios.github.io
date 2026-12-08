@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-status-proof.mjs",
-  "generatedAt": "2026-12-08T12:41:16.256Z",
+  "generatedAt": "2026-12-08T13:17:37.471Z",
   "publicSafe": true,
   "note": "Unified, self-grading proof manifest. Each proof carries its own source generatedAt + staleness. One fetch verifies the studio's live posture.",
   "summary": {
@@ -12,19 +12,19 @@
     "trustScore": 83,
     "worstStale": {
       "key": "identity-migration-receipt",
-      "ageSeconds": 9026162,
+      "ageSeconds": 9028343,
       "generatedAt": "2026-08-26T01:25:14.581Z"
     },
     "seedRisk": [
       {
         "key": "identity-migration-receipt",
-        "ageHours": 2507,
+        "ageHours": 2508,
         "staleAfterH": 336,
         "pctOfWindow": 746
       },
       {
         "key": "supabase-control-plane",
-        "ageHours": 359,
+        "ageHours": 360,
         "staleAfterH": 168,
         "pctOfWindow": 214
       }
@@ -35,7 +35,7 @@
       "present": true,
       "source": "/api/uptime.json",
       "generatedAt": "2026-12-08T12:41:13.078Z",
-      "freshnessSeconds": 3,
+      "freshnessSeconds": 2184,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -196,7 +196,7 @@
       "present": true,
       "source": "/api/worker-route-provenance.json",
       "generatedAt": "2026-12-03T00:09:56.338Z",
-      "freshnessSeconds": 477080,
+      "freshnessSeconds": 479261,
       "staleAfterH": 6,
       "stale": true,
       "data": {
@@ -331,7 +331,7 @@
       "present": true,
       "source": "/api/deploy-currency.json",
       "generatedAt": "2026-12-08T12:41:13.893Z",
-      "freshnessSeconds": 2,
+      "freshnessSeconds": 2184,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -460,11 +460,11 @@
           ]
         },
         "shellParity": {
-          "state": "drift",
+          "state": "superseded",
           "route": "/",
           "observedAt": "2026-12-08T12:41:13.893Z",
           "expectedFrom": "fa01cc6bd6345d1b88d00566fa8739ab361527a15d86228b50f1908c5cd2944c",
-          "supersededBy": null,
+          "supersededBy": "3c4b49d4802ad4b7b00318088db2ffc3042d49952a17dd101617aefa53e36912",
           "ageHours": 0,
           "stale": false,
           "observedOrigin": "https://vaultsparkstudios-website.pages.dev",
@@ -537,8 +537,8 @@
     "field-win": {
       "present": true,
       "source": "/api/field-win.json",
-      "generatedAt": "2026-12-08T12:36:40.630Z",
-      "freshnessSeconds": 276,
+      "generatedAt": "2026-12-08T13:17:14.301Z",
+      "freshnessSeconds": 23,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -598,19 +598,19 @@
             "postLcpP75": 1384
           }
         ],
-        "generatedAt": "2026-12-08T12:36:40.630Z"
+        "generatedAt": "2026-12-08T13:17:14.301Z"
       }
     },
     "ai-discovery-health": {
       "present": true,
       "source": "/api/ai-discovery-health.json",
-      "generatedAt": "2026-12-08T12:37:12.379Z",
-      "freshnessSeconds": 244,
+      "generatedAt": "2026-12-08T13:17:32.121Z",
+      "freshnessSeconds": 5,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-08T12:37:12.379Z",
+        "generatedAt": "2026-12-08T13:17:32.121Z",
         "generatedBy": "scripts/build-ai-discovery-health.mjs",
         "publicSafe": true,
         "status": "healthy",
@@ -639,7 +639,7 @@
       "present": true,
       "source": "/api/ci-status.json",
       "generatedAt": "2026-12-07T15:39:24.196Z",
-      "freshnessSeconds": 75712,
+      "freshnessSeconds": 77893,
       "staleAfterH": 96,
       "stale": false,
       "data": {
@@ -923,7 +923,7 @@
       "present": true,
       "source": "/api/newsroom-run.json",
       "generatedAt": "2026-12-07T15:39:24.196Z",
-      "freshnessSeconds": 75712,
+      "freshnessSeconds": 77893,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -974,7 +974,7 @@
       "present": true,
       "source": "/api/promotion-receipt.json",
       "generatedAt": "2026-12-08T01:13:03.374Z",
-      "freshnessSeconds": 41293,
+      "freshnessSeconds": 43474,
       "staleAfterH": 336,
       "stale": false,
       "data": {
@@ -1092,18 +1092,18 @@
     "site-health": {
       "present": true,
       "source": "/api/site-health.json",
-      "generatedAt": "2026-12-08T02:45:01.401Z",
-      "freshnessSeconds": 35775,
+      "generatedAt": "2026-12-08T13:08:05.554Z",
+      "freshnessSeconds": 572,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-08T02:45:01.401Z",
+        "generatedAt": "2026-12-08T13:08:05.554Z",
         "generatedBy": "scripts/build-site-health.mjs",
         "publicSafe": true,
         "source": "field-rum",
         "windowDays": 7,
-        "totalSamples": 16,
+        "totalSamples": 17,
         "routesObserved": 3,
         "minSamples": 50,
         "fieldReady": false,
@@ -1121,7 +1121,7 @@
       "present": true,
       "source": "/api/staging-health.json",
       "generatedAt": "2026-12-08T12:41:13.707Z",
-      "freshnessSeconds": 3,
+      "freshnessSeconds": 2184,
       "staleAfterH": 168,
       "stale": false,
       "data": {
@@ -1340,7 +1340,7 @@
       "present": true,
       "source": "/api/identity-migration-receipt.json",
       "generatedAt": "2026-08-26T01:25:14.581Z",
-      "freshnessSeconds": 9026162,
+      "freshnessSeconds": 9028343,
       "staleAfterH": 336,
       "stale": true,
       "data": {
@@ -1470,7 +1470,7 @@
                 }
               ]
             },
-            "sha256": "c76692045e7bbd0a7323a35417908360cc6b7b363cb08b9c856709303ed86f31"
+            "sha256": "54e128fedb44ae68e84ed9fd59cca471b98df51473ad6a2aecdd5eb8789cab85"
           }
         },
         "providerJourney": {
@@ -1512,7 +1512,7 @@
       "present": true,
       "source": "/api/supabase-control-plane.json",
       "generatedAt": "2026-11-23T13:47:07.437Z",
-      "freshnessSeconds": 1292049,
+      "freshnessSeconds": 1294230,
       "staleAfterH": 168,
       "stale": true,
       "data": {
@@ -1585,7 +1585,7 @@
       "present": true,
       "source": "/api/geo-vitals.json",
       "generatedAt": "2026-12-08T12:41:16.098Z",
-      "freshnessSeconds": 0,
+      "freshnessSeconds": 2181,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1739,7 +1739,7 @@
       "present": true,
       "source": "/api/funnel-summary.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7735276,
+      "freshnessSeconds": 7737457,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2136,7 +2136,7 @@
       "present": true,
       "source": "/api/attention-pressure.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7735276,
+      "freshnessSeconds": 7737457,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2167,7 +2167,7 @@
       "present": true,
       "source": "/api/canonical-destination-reachability.json",
       "generatedAt": "2026-12-08T12:37:12.131Z",
-      "freshnessSeconds": 244,
+      "freshnessSeconds": 2425,
       "staleAfterH": 36,
       "stale": false,
       "data": {
@@ -2554,7 +2554,7 @@
       "present": true,
       "source": "/api/public-status.json",
       "generatedAt": "2026-12-08T00:00:00.000Z",
-      "freshnessSeconds": 45676,
+      "freshnessSeconds": 47857,
       "staleAfterH": 720,
       "stale": false,
       "data": {
@@ -2569,7 +2569,7 @@
           "forge": 17,
           "vaulted": 5,
           "activeThisWeek": 1,
-          "lastArkBroadcastAt": "2026-12-08T03:04:26.000Z",
+          "lastArkBroadcastAt": "2026-12-08T13:04:16.000Z",
           "ignisHeartbeatAt": "2026-12-08T02:40:49.672Z",
           "lastShippedOn": "2026-12-08"
         },
@@ -2617,7 +2617,7 @@
       "present": true,
       "source": "/api/security-posture.json",
       "generatedAt": "2026-12-08T00:00:00.000Z",
-      "freshnessSeconds": 45676,
+      "freshnessSeconds": 47857,
       "staleAfterH": 720,
       "stale": false,
       "data": {

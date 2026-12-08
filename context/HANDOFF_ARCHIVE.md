@@ -1838,3 +1838,113 @@ Exact completed taskboard text retained for startup headroom; no open checkbox m
 ### From ## Now (next session ready)
 
 - [x] **[S342][BUILD/P1] `check-publish-cascade-coverage` did not know that news art feeds the LQIP map.** **DONE S342.** Added an `lqip-map` node to `config/evidence-graph.json` with the publisher-committed image roots as sources (`assets/og/news/`, `data/news-desk/art/`, `assets/og/`, `assets/covers/`). **The first attempt was decorative** — the gate filters `node.publishCascade === true` and the node lacked the flag, so the negative control stayed green and would have shipped a fix that fixed nothing. With the flag set, reverting the news-publish repair makes the gate name the violation and exit 1; restoring it clears. Proven both directions. The new edge immediately found a SECOND publisher with the same gap — `refresh-live-data.yml` does a bare `git add data/`, sweeping in `data/news-desk/art/` without re-deriving the map — now fixed too. 21/21 self-test.
+
+## S420 superseded portal narrative checkpoint — December 8, 2026
+
+Exact prior narrative text retained; current task rows updated in place, no open task moved.
+
+### context/CURRENT_STATE.md
+
+## Account and portal continuation — scoped staging verified, release pending — December 8, 2026
+
+Account/member/investor repairs, neutral verified tier labels, stale-response guards and the local canonical plan guide are implemented. Public search returns cited published excerpts. Ask IGNIS and Eternal now fail closed on uncertain membership and honor expired/canceled subscriptions. Eternal passed 49 actual-handler plus 21 rate-limit cases with no provider calls. All three revised handlers are installed on isolated staging with source/readback checks passed; independent functional acceptance and production deployment remain pending.
+
+Visual evidence covers 560 scoped local captures across seven themes and desktop/mobile widths, plus 126 separately bound merged-build header/menu views. Fixtures and scoped pixels do not establish genuine authentication, private access or logout.
+
+Scoped staging checks passed: immutable static installation/byte parity (receipt SHA256 576a65d7…), current Worker activation/readback (a654fefb…), and data-role currency/recovery (6fb5e038…). Read-only entitlement catalog and denial checks establish policy/negative-control scope; genuine account/private/logout acceptance remains pending. Earlier failed attempts retain their history. These separate results do not establish full release acceptance.
+
+The latest full 565-step attempt passed commands 1–26 and failed step 27: startup context estimated 42,376 tokens exceeded 42,000. It is not a full pass; earlier intentionally stopped runs remain partial. The active-context repair must pass its own checks before another full run. The staging verifier extension remains approval-PENDING. The separate three-handler staging install/source readback passed; functional and genuine private acceptance remain pending. No production promotion is claimed.
+
+Ask IGNIS remains temporarily disabled at cap0, separately verified after the earlier two-public-budget containment; other budget rows were preserved. The old live budget-read failure can fail open, so this is not an outage-safe kill switch. Eternal inference configuration was absent from observed production metadata. No charges were inferred; the broader cost audit remains AUDIT-PENDING. Restore Ask only by a separate reviewed decision after repaired deployment and acceptance.
+
+The original native arc remains bound to S419; S420 is its operational continuation. Durable session419 and historical SIL799 are unchanged. Current website/function changes are not production-promoted; final commit/push, exact checks, genuine journeys and closeout remain pending. The earlier Desk content release is separate.
+
+
+### context/LATEST_HANDOFF.md
+
+## Account and portal continuation — scoped staging verified, release pending — December 8, 2026
+
+Account/member/investor repairs, neutral verified tier labels, stale-response guards and the local canonical plan guide are implemented. Public search returns cited published excerpts. Ask IGNIS and Eternal now fail closed on uncertain membership and honor expired/canceled subscriptions. Eternal passed 49 actual-handler plus 21 rate-limit cases with no provider calls. All three revised handlers are installed on isolated staging with source/readback checks passed; independent functional acceptance and production deployment remain pending.
+
+Visual evidence covers 560 scoped local captures across seven themes and desktop/mobile widths, plus 126 separately bound merged-build header/menu views. Fixtures and scoped pixels do not establish genuine authentication, private access or logout.
+
+Scoped staging checks passed: immutable static installation/byte parity (receipt SHA256 576a65d7…), current Worker activation/readback (a654fefb…), and data-role currency/recovery (6fb5e038…). Read-only entitlement catalog and denial checks establish policy/negative-control scope; genuine account/private/logout acceptance remains pending. Earlier failed attempts retain their history. These separate results do not establish full release acceptance.
+
+The latest full 565-step attempt passed commands 1–26 and failed step 27: startup context estimated 42,376 tokens exceeded 42,000. It is not a full pass; earlier intentionally stopped runs remain partial. The active-context repair must pass its own checks before another full run. The staging verifier extension remains approval-PENDING. The separate three-handler staging install/source readback passed; functional and genuine private acceptance remain pending. No production promotion is claimed.
+
+Ask IGNIS remains temporarily disabled at cap0, separately verified after the earlier two-public-budget containment; other budget rows were preserved. The old live budget-read failure can fail open, so this is not an outage-safe kill switch. Eternal inference configuration was absent from observed production metadata. No charges were inferred; the broader cost audit remains AUDIT-PENDING. Restore Ask only by a separate reviewed decision after repaired deployment and acceptance.
+
+The original native arc remains bound to S419; S420 is its operational continuation. Durable session419 and historical SIL799 are unchanged. Current website/function changes are not production-promoted; final commit/push, exact checks, genuine journeys and closeout remain pending. The earlier Desk content release is separate.
+
+
+### context/TRUTH_AUDIT.md
+
+## Account and portal continuation — scoped staging verified, release pending — December 8, 2026
+
+Account/member/investor repairs, neutral verified tier labels, stale-response guards and the local canonical plan guide are implemented. Public search returns cited published excerpts. Ask IGNIS and Eternal now fail closed on uncertain membership and honor expired/canceled subscriptions. Eternal passed 49 actual-handler plus 21 rate-limit cases with no provider calls. All three revised handlers are installed on isolated staging with source/readback checks passed; independent functional acceptance and production deployment remain pending.
+
+Visual evidence covers 560 scoped local captures across seven themes and desktop/mobile widths, plus 126 separately bound merged-build header/menu views. Fixtures and scoped pixels do not establish genuine authentication, private access or logout.
+
+Scoped staging checks passed: immutable static installation/byte parity (receipt SHA256 576a65d7…), current Worker activation/readback (a654fefb…), and data-role currency/recovery (6fb5e038…). Read-only entitlement catalog and denial checks establish policy/negative-control scope; genuine account/private/logout acceptance remains pending. Earlier failed attempts retain their history. These separate results do not establish full release acceptance.
+
+The latest full 565-step attempt passed commands 1–26 and failed step 27: startup context estimated 42,376 tokens exceeded 42,000. It is not a full pass; earlier intentionally stopped runs remain partial. The active-context repair must pass its own checks before another full run. The staging verifier extension remains approval-PENDING. The separate three-handler staging install/source readback passed; functional and genuine private acceptance remain pending. No production promotion is claimed.
+
+Ask IGNIS remains temporarily disabled at cap0, separately verified after the earlier two-public-budget containment; other budget rows were preserved. The old live budget-read failure can fail open, so this is not an outage-safe kill switch. Eternal inference configuration was absent from observed production metadata. No charges were inferred; the broader cost audit remains AUDIT-PENDING. Restore Ask only by a separate reviewed decision after repaired deployment and acceptance.
+
+The original native arc remains bound to S419; S420 is its operational continuation. Durable session419 and historical SIL799 are unchanged. Current website/function changes are not production-promoted; final commit/push, exact checks, genuine journeys and closeout remain pending. The earlier Desk content release is separate.
+
+
+### docs/PORTAL_REVIEW_2026-12-08.md (prior checkpoint)
+
+# Account and portal review — December 8, 2026
+
+Status: local implementation and scoped visual review complete. Static staging byte parity (576a65d7…), current staging Worker (a654fefb…) and data-role recovery (6fb5e038…) passed separately. The latest full565 passed commands1–26 and failed startup-budget step27; no full pass. The staging-verifier extension awaits approval. Three handlers are installed on staging with source/readback checks passed; independent functional, genuine account/private/logout acceptance and production promotion remain pending. Ask IGNIS stays disabled at cap0.
+
+## Account model
+
+The website owns navigation and the visible account menu. Obelisk remains the identity authority. The menu delegates account management and another-account sign-in to existing Obelisk routes. It does not create a remembered account switcher or a universal game-profile system. Game characters and saves belong to the game that supports them; this change introduces no shared progression, purchase transfer or membership entitlement.
+
+The design follows the recognizable account-menu pattern: identity, account destinations, account management, another-account action and sign-out. GitHub documents switching between separate accounts; Microsoft's account manager groups identity, management, switching and sign-out. These references inform presentation, not new studio policy: [GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/switching-between-accounts), [Microsoft](https://techcommunity.microsoft.com/blog/microsoft365insiderblog/easy-account-switching-with-account-manager/4209197).
+
+## Findings and repairs
+
+| Finding | Local repair | Verification scope |
+|---|---|---|
+| Member header omitted shared signed-in scripts | Load the shared state and account control on member and investor page types | Actual HTML/browser fixtures; genuine account journey still pending |
+| Invalid nested interactive controls and viewport overflow | Separate account button/menu; bounded placement, keyboard navigation and mobile targets | Desktop/mobile rendered menus and owning tests |
+| Membership queries could delay identity or retain stale paid labels | Immediate neutral account state, verified tier enrichment and stale-response guards | Query failures, pending reads and identity changes |
+| Week-long raw-script cache could retain the broken header | Content-addressed account scripts and nested loader references | Existing shell pipeline and browser URL assertion |
+| Public plan guide could invoke a paid model | Three-question guide using the canonical tier catalog | Browser choices and request inspection; no inference |
+| Public search used model generation | Cited excerpts from the existing published corpus | Actual handler retrieval, cache, empty and rate-limit cases |
+| Unpaid or uncertain membership could reach inference | Paid-only inference; expired/canceled subscription authoritative; lookup failure returns unavailable; absent model configuration returns unavailable | Hermetic actual handler cases; zero provider calls |
+| Eternal Dispatch could retain a stale paid member grant after subscription expiry/cancellation | Existing subscription state is authoritative; returned or thrown membership lookup failures return unavailable before generation | 49 actual-handler cases plus 21 existing rate-limit cases passed; no provider calls |
+| Member body contained weak light-theme contrast, stale loading status and awkward word breaks | Theme text, visible heatmap cells, archive error status and natural settings wrapping | Final source-bound local captures across seven themes and desktop/mobile widths |
+| Admin page promised uploads and offered a dead upload link | Clear upload-unavailable status and a link to existing documents; header describes available actions | Admin opening, four panels and denied state across seven themes and both widths |
+
+Prices, membership quotas and paid checkout availability remain as recorded in the canonical catalog. Initial containment disabled the two public guidance/search inference budgets at zero and left Ask IGNIS unchanged. A later review of downloaded live Ask IGNIS code found that an expired/canceled subscriber with stale paid-member data could still reach its configured provider-request path. An ordinary Free chat request was denied; that denial did not cover stale eligibility. No charges were inferred.
+
+Ask IGNIS was then separately disabled at zero: one changed budget row and disabled readback were verified, with every other budget row preserved and no model calls. Legitimate paid Ask IGNIS is temporarily unavailable too. The old authenticated budget-read failure behavior can fail open, so this containment is not an outage-safe generation guarantee. The corrected source still needs deployment and acceptance before any separately reviewed budget restoration.
+
+The scoped website function audit found two model-call sites: Ask IGNIS and Eternal Dispatch. The downloaded Eternal code had a similar entitlement defect, but its required inference configuration names were absent from the observed metadata; configured live Eternal generation was not established. Shared pre-generated content and cache reads do not themselves request new per-user inference. The revised Ask IGNIS, public search and Eternal handlers are installed on isolated staging with source/readback checks passed; functional acceptance and production deployment remain pending. This scoped review does not complete the broader cost audit; its status remains AUDIT-PENDING.
+
+## Completed evidence and remaining checks
+
+The final scoped visual review covers 560 local captures at desktop 1366px and mobile 390px across dark, light, ambient, warm, cool, lava and high-contrast themes:
+
+| Reviewed surface | Captures | Scope |
+|---|---:|---|
+| Account menus across nine routes | 126 | Menu, account control and adjacent header |
+| Free, VaultSparked and Eternal account states | 42 | Account controls and tier presentation |
+| Local membership guide | 98 | Choices, recommendations and calls to action |
+| Paid member states | 42 | Sparked body, Eternal error state and populated Eternal benefits panel |
+| Member publication modal | 14 | Complete notice, action and footer |
+| Free member opening and ten tabs | 154 | Dashboard body and empty/error states |
+| Investor administration | 84 | Opening, four panels and ordinary denied state |
+
+The reviews bind capture-time sources, candidate manifests and individual image hashes. Unchanged pixels inherit acceptance only after both originals match; changed images receive direct review. The 126 later route-header/menu captures retain their own scope. Earlier failed reviews and stopped full-check attempts remain historical. The latest full565 passed commands1–26 and failed startup-budget step27; focused handler tests do not replace final qualification.
+
+Scoped staging checks passed: immutable static installation/byte parity (receipt SHA256 576a65d7…), current Worker activation/readback (a654fefb…), and data-role currency/recovery (6fb5e038…). Read-only entitlement catalog and denial checks establish policy/negative-control scope; genuine account/private/logout acceptance remains pending. Earlier failed attempts retain their history. These separate results do not establish full release acceptance. The staging-verifier extension is approval-PENDING. The separate three-handler staging installation/source readback passed; independent functional acceptance remains pending before production qualification.
+
+Local fixture identities and empty/error private-data states establish presentation and handler behavior only. They do not prove Obelisk authentication, investor approval, private-data access, account switching or logout. Account-menu captures do not certify entire route bodies; populated Eternal acceptance is scoped to the benefits panel. No numerical contrast certification or full application acceptance is claimed.
+
+Release still requires the actual staged candidate and data routing to pass verification, affected genuine authenticated journeys, rollback readiness and production readback. The live budget containment above is distinct from deploying the revised functions. The earlier Desk content release remains separate.

@@ -6,11 +6,11 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 
 ## Score Summary
 
-- Overall opportunity pressure: **76/100**
+- Overall opportunity pressure: **75/100**
 - Health: **yellow**
 - Current SIL: **799/1000**
 - CI health: **check gh run list**
-- Current focus: S419 portal continuation: qualify staged account repairs and three inference guards
+- Current focus: S419 portal continuation: qualify rebuilt candidate after scoped staging V3 acceptance
 
 ## Strategic Read
 
@@ -22,34 +22,36 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [PRODUCT] Qualify active-context repair, regenerate canonical brief, then rerun…
-Final score: **96**
-Qualify active-context repair, regenerate canonical brief, then rerun full565: latest attempt passed1–26 and failed startup-budget step27 (42,376 >42,000); no full pass.
-Why it matters: Qualify active-context repair, regenerate canonical brief, then rerun  is open, local, and unblocked — can ship this session.
-
-#### 2. [PRODUCT] Obtain the pending staging-verifier extension approval and independen…
+#### 1. [PRODUCT] Obtain explicit verifier-extension approval; private eight-test propo…
 Final score: **93**
-Obtain the pending staging-verifier extension approval and independently accept the three installed staging handlers; installation/source readback passed.
-Why it matters: Obtain the pending staging-verifier extension approval and independent is open, local, and unblocked — can ship this session.
+Obtain explicit verifier-extension approval; private eight-test proposal remains unapplied/unaccepted.
+Why it matters: Obtain explicit verifier-extension approval; private eight-test propos is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Prove genuine affected account/private/logout journeys; fixtures and …
+#### 2. [PRODUCT] Prove genuine affected account/private/logout journeys; local fixture…
 Final score: **90**
-Prove genuine affected account/private/logout journeys; fixtures and denial/catalog checks remain partial.
-Why it matters: Prove genuine affected account/private/logout journeys; fixtures and d is open, local, and unblocked — can ship this session.
+Prove genuine affected account/private/logout journeys; local fixtures and anonymous checks remain partial.
+Why it matters: Prove genuine affected account/private/logout journeys; local fixtures is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Complete qualified commit/push, production deployment/readback and cl…
+#### 3. [PRODUCT] Complete qualified push, production code deployment/readback and clos…
 Final score: **87**
-Complete qualified commit/push, production deployment/readback and closeout. Production is not promoted.
-Why it matters: Complete qualified commit/push, production deployment/readback and clo is open, local, and unblocked — can ship this session.
+Complete qualified push, production code deployment/readback and closeout; prior production handler versions6/19/10 remain live.
+Why it matters: Complete qualified push, production code deployment/readback and close is open, local, and unblocked — can ship this session.
+
+#### 4. [INTELLIGENCE] Restore Ask only by separate review after acceptance; cap0 and broad …
+Final score: **87**
+Restore Ask only by separate review after acceptance; cap0 and broad cost AUDIT-PENDING remain.
+Why it matters: Restore Ask only by separate review after acceptance; cap0 and broad c keeps the ranked audit current so later sessions don't iterate on stale signal.
+
+First command: `node scripts/generate-genius-list.mjs`
 
 ### NEXT
 
-#### 1. [INTELLIGENCE] Restore Ask only by separate review after corrected deployment/accept…
-Final score: **87**
-Restore Ask only by separate review after corrected deployment/acceptance; broader cost audit stays AUDIT-PENDING.
-Why it matters: Restore Ask only by separate review after corrected deployment/accepta keeps the ranked audit current so later sessions don't iterate on stale signal.
+#### 1. [VERIFY] Qualify current rebuilt source and staging with newer scheduled story…
+Final score: **86**
+Qualify current rebuilt source and staging with newer scheduled story; complete fresh full565 and required CI.
+Why it matters: Qualify current rebuilt source and staging with newer scheduled story; is a 419-session-old carry-forward; verify or close it so it stops polluting the hit list.
 
-First command: `node scripts/generate-genius-list.mjs`
+First command: `npm run build:check && node scripts/csp-audit.mjs`
 
 #### 2. [PRODUCT] Evaluate source-faithfulness checks against the archived capability-o…
 Final score: **81**
@@ -136,11 +138,11 @@ Why it matters: Requires explicit founder authorization or an approved auth/secu
 
 ## Recommended Build Order
 
-1. Qualify active-context repair, regenerate canonical brief, then rerun…
-2. Obtain the pending staging-verifier extension approval and independen…
-3. Prove genuine affected account/private/logout journeys; fixtures and …
-4. Complete qualified commit/push, production deployment/readback and cl…
-5. Restore Ask only by separate review after corrected deployment/accept…
+1. Obtain explicit verifier-extension approval; private eight-test propo…
+2. Prove genuine affected account/private/logout journeys; local fixture…
+3. Complete qualified push, production code deployment/readback and clos…
+4. Restore Ask only by separate review after acceptance; cap0 and broad …
+5. Qualify current rebuilt source and staging with newer scheduled story…
 6. Evaluate source-faithfulness checks against the archived capability-o…
 7. Run the new native goal's full arc after recovery; no prior session i…
 8. Kit access, Desk cloud repair and D-S434 production scope remain open.

@@ -20,7 +20,7 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S419) - WHAT SHIPPED ══════════════════════════╗
-║  S419 continuation: portal repairs and scoped visual review com  ║
+║  S419 continuation: scoped staging static/Worker/data and V3 an  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -31,7 +31,7 @@
 ║  Custom        → https://vaultsparkstudios.com/?nav=sheet ⚠      ║
 ║  Custom        → https://vaultsparkstudios.com/studio-pulse/ ✓   ║
 ║  Local dev     → npm run verify:local ⚠                          ║
-║  Staging       → https://website.staging.vaultsparkstudios.c ✓   ║
+║  Staging       → https://website.staging.vaultsparkstudios.c ⚠   ║
 ║  Unit tests    → npm run build:check ⚠                           ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Qualify active-context repair, regenerate   ║
-║        Qualify active-context repair, regenerate canonical brie  ║
-║                                                                  ║
-║   93  [PRODUCT]      Obtain the pending staging-verifier extens  ║
-║        Obtain the pending staging-verifier extension approval a  ║
+║   93  [PRODUCT]      Obtain explicit verifier-extension approva  ║
+║        Obtain explicit verifier-extension approval; private eig  ║
 ║                                                                  ║
 ║   90  [PRODUCT]      Prove genuine affected account/private/log  ║
 ║        Prove genuine affected account/private/logout journeys;   ║
 ║                                                                  ║
-║   87  [PRODUCT]      Complete qualified commit/push, production  ║
-║        Complete qualified commit/push, production deployment/re  ║
+║   87  [PRODUCT]      Complete qualified push, production code d  ║
+║        Complete qualified push, production code deployment/read  ║
 ║                                                                  ║
 ║   87  [INTELLIGENCE]  Restore Ask only by separate review after  ║
-║        Restore Ask only by separate review after corrected depl  ║
+║        Restore Ask only by separate review after acceptance; ca  ║
+║                                                                  ║
+║   86  [VERIFY]       Qualify current rebuilt source and staging  ║
+║        Qualify current rebuilt source and staging with newer sc  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

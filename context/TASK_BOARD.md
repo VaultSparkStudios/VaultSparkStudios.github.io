@@ -1,16 +1,18 @@
-## Account and portal continuation — current checkpoint
+## Account and portal continuation — staging scopes verified, release pending — December 8, 2026
 
-- [x] Implement account/portal repairs, catalog guide, excerpt search and fail-closed membership guards locally; 70 Eternal/rate-limit tests passed.
-- [x] Complete 560 scoped visual captures and 126 separately scoped merged-build header/menu views.
-- [x] Verify static byte parity (576a65d7…), current staging Worker (a654fefb…) and data-role recovery (6fb5e038…); retain failed history and scoped entitlement catalog/denial checks.
-- [x] Keep separately verified Ask IGNIS containment disabled at cap0; preserve every other budget row.
-- [ ] Qualify active-context repair, regenerate canonical brief, then rerun full565: latest attempt passed1–26 and failed startup-budget step27 (42,376 >42,000); no full pass.
-- [ ] Obtain the pending staging-verifier extension approval and independently accept the three installed staging handlers; installation/source readback passed.
-- [ ] Prove genuine affected account/private/logout journeys; fixtures and denial/catalog checks remain partial.
-- [ ] Complete qualified commit/push, production deployment/readback and closeout. Production is not promoted.
-- [ ] Restore Ask only by separate review after corrected deployment/acceptance; broader cost audit stays AUDIT-PENDING.
+- [x] Implement portal/account repairs and canonical guide; preserve scoped local visual evidence.
+- [x] Verify recorded static576/Worker a654/data6fb staging scopes at source294104; retain earlier failures.
+- [x] Independently verify V3 three-handler anonymous staging behavior; dispatcher/auth and twelve other handlers preserved.
+- [x] Apply and independently check existing request-limit migration on stage and production; two database objects only, zero model calls/new users.
+- [x] Correct exact companion PNG scanner false positives;148 selftests and staged scan passed; preserve original receipt bytes.
+- [x] Preserve scheduled content through local checkpoint/normal merge; normal build plus26 postbuild checks passed.
+- [ ] Qualify current rebuilt source and staging with newer scheduled story; complete fresh full565 and required CI.
+- [ ] Obtain explicit verifier-extension approval; private eight-test proposal remains unapplied/unaccepted.
+- [ ] Prove genuine affected account/private/logout journeys; local fixtures and anonymous checks remain partial.
+- [ ] Complete qualified push, production code deployment/readback and closeout; prior production handler versions6/19/10 remain live.
+- [ ] Restore Ask only by separate review after acceptance; cap0 and broad cost AUDIT-PENDING remain.
 
-The original native arc remains bound to S419; S420 is its operational continuation. Durable session419 and historical SIL799 are unchanged. Current website/function changes are not production-promoted; final commit/push, exact checks, genuine journeys and closeout remain pending. The earlier Desk content release is separate.
+Durable419 / operational420 / historical SIL799 are preserved. No full deployment is claimed.
 
 ## S419 Desk recovery — delivered
 

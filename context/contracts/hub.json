@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-08T12:08:25.083Z",
+  "generatedAt": "2026-12-08T13:17:10.883Z",
   "consumer": "studio-hub",
   "listingMetadata": {
     "hubDescription": "Studio OS migration applied. VaultSparked Discord role live.",
@@ -24,21 +24,23 @@
   "pulse": {
     "currentSession": 419,
     "lastUpdated": "2026-12-08",
-    "currentFocus": "Qualify and release the repaired account/member/investor portals and unpaid-inference guard",
-    "nextMilestone": "Complete current full checks, verified static staging and genuine affected account journeys, then deploy and verify production",
+    "currentFocus": "S419 portal continuation: qualify rebuilt candidate after scoped staging V3 acceptance",
+    "nextMilestone": "Obtain verifier-extension approval; prove genuine private/logout journeys and exact-source full checks before production code promotion",
     "blockers": [
-      "Current full build-check, static staging and affected genuine private/logout acceptance remain unfinished; no production promotion of the new portal/function source is verified."
+      "Current merged build plus26 postbuild checks passed; fresh full565/required CI and current-source staging qualification remain pending.",
+      "Genuine account/private/logout acceptance and explicit verifier-extension approval remain pending; the private proposal is not applied or accepted.",
+      "Production request-limit migration changed two database objects only; production handler code remains6/19/10 and Ask stays paused at0."
     ],
     "queues": {
       "now": [
         "[SIL][S363][GATES/P2] Make `build:check` idempotent over `ignis/output/ecosystem-state.json` — DONE S365. The standalone runner now sanitizes the gitignored Oracle export before freezing and fingerprinting the tree, so a prior generator cannot strand step 81 on a rerun. This repaired a real closeout gate failure.",
         "[SIL][S363][PROTOCOL/P1] Refuse an inbound propagation that removes an exported symbol this repo's own code imports. S363 merged back eight such symbols (D-S363.4), and S316 had already restored one of them and shipped cargo upstream so the next drain would carry it — it did not. Upstream cargo alone does not hold, so the recipient needs its own check: diff exported symbols pre/post drain and fail the drain, not the next build. Seven of the eight failed loudly as named imports; the eighth degraded silently and was caught only by a contract test, so detection is currently partly luck.",
         "[SIL][S363][PROTOCOL/P2] Reconcile the four propagated checkers that encode studio-ops' own layout (D-S363.5, D-S363.7, D-S363.8, D-S363.9): `check-windows-hide` scan roots, the wipe guard's status-row format and archive naming, and `arc-profile.mjs` resolving `PROJECT_REGISTRY` to a path that exists only inside studio-ops. Each produced a false failure or a false inference that no local change could fix. Ark cargo `01K30UDB1264A040FE519B8D8B` carries the upstream ask; this item tracks whether the next drain actually lands it.",
-        "[S363][SIL/P3] Compact the agent memory index by hand (21.3KB, target <17.1KB). — DONE S372: 23.3KB → 12.1KB by moving the Gates/CI section verbatim into a topic sub-index (no labels shortened, zero links lost). An automated label-truncation pass was tried and reverted: shortening to a character budget inverted meanings (\"Green run can deploy nothing\" → \"Green run can deploy\"). Needs a deliberate pass that merges genuine near-duplicates (the two \"receipts after final …\" entries, the two skip-ci entries) and writes shorter labels that still carry the claim. A wrong recall hook is worse than a large index.",
-        "[S363][SAFETY/P0] The newsletter send gate keys on the mode, not the event — SHIPPED. A manual `workflow_dispatch` with `mode=send` skipped the hold entirely and would have mailed every opted-in member with `NEWSLETTER_ARMED` unset; the hold branch was also unreachable by any manual run. Now held whenever the effective mode is `send` and the variable is not `true` (D-S363.1). Nothing armed, nothing sent.",
-        "[S363][OBS/P1] The staleness probe can say \"repaired, awaiting its next run\" — SHIPPED. Reads the workflow source's commit time, so a streak whose every run predates the fix is `repaired-untested` with streak, commit and expiry named. Self-expires after one cadence; untouched workflows stay broken; a post-fix failure makes the streak real again; silence still reported. 9 self-test guards (D-S363.2).",
-        "[S363][TRUTH/P1] Supabase control-plane `overall` aggregates all four planes — SHIPPED. The public receipt read `blocked` while carrying three `ready` authorities and `readyPlanes: 3/4` beside it. Now `ready`/`partial`/`blocked` over all four, with live authorities named on the CLI. Promotion gate keys on `ready`, so nothing loosened (D-S363.3).",
-        "[S363][TRUTH/P1] The startup brief resolves revenue freshness through the shared resolver — SHIPPED. It parsed a studio-ops-only path, so it always printed `not found` while the doctor read it fine. `smoke-startup-scripts` 60/60 (D-S363.6)."
+        "[S356][DESK/P1] The Desk publishes real illustrations again — SHIPPED. The publisher never had an image model — art 08-07..08-23 was hand-made, so 25 stories shipped the procedural card. A local Codex worker (ChatGPT plan, no API key) generates it; ingest takes only reviewed images; 25 backfilled (D-S356.1).",
+        "[S356][DESK/P1] Article + index redesigned for readers — SHIPPED. Headline/byline/illustration/short-version first, readable persona blocks, receipts folded per fact, image-led index, \"Illustration pending\" when art is a placeholder.",
+        "[S356][DESK/P1] Reactions toggle and diversify — SHIPPED. One pick per bar, tap again to remove, 8 panel emoji, and the floating widget no longer covers the bars.",
+        "[S356][DESK/P1] Community comments on every article — BUILT (deploy pending). Anyone may post, automatic filter, members badged and featured; report + auto-hold; moderation CLI; migration + probe ready (D-S356.2).",
+        "[S356][DESK/P1] Desk reaches readers everywhere — SHIPPED. Flagship homepage module above the fold and a site-wide header strip that only claims \"Live\" when the measured cadence is daily."
       ],
       "next": [
         "[S348][SIL][NEWS/AI/P1] Claim-evidence relationship map + agent critique packet — DONE. Every Desk story now links to a deterministic `critique.json` argument map joining stable fact receipts, stances, predictions, and hash-bound visual evidence. Unsupported claims stay explicitly `unlinked`; orphan cross-references fail closed; no runtime model call is made."

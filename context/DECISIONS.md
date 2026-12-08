@@ -1514,3 +1514,10 @@ Use the canonical local catalog for the plan guide and cited published excerpts 
 ## D-S420.3 — Separate live inference containment from local entitlement repair — 2026-12-08
 
 The initial public guidance/search budget containment left Ask IGNIS unchanged; preserve that history. Downloaded live Ask IGNIS code later showed a stale-member entitlement path after subscription expiry/cancellation, with provider configuration present and an enabled budget. Temporarily disable only its budget at zero under the founder’s zero-Free-inference-cost direction, preserving the exact previous state and every other budget row. One-row readback is verified; no model call or incurred charge is inferred. Legitimate paid Ask IGNIS is temporarily unavailable too. The live authenticated cap-read failure behavior remains a limitation until corrected source deployment. Keep containment and source repair distinct; restoration requires a separate decision after the corrected three-function release and acceptance. This scoped website review does not complete the broader cost audit or authorize new inference spend.
+
+
+## D-S420.4 — Stage corpus compatibility and request-limit migration — 2026-12-08
+
+The staging EdgeRuntime userStaticFs does not expose host bind mounts. Only staged semantic search therefore embeds the exact bytes of three existing published corpus files; dispatcher, authentication and twelve other handlers remain unchanged, with no added external retrieval. This is a staging runtime compatibility correction, not a new content or model source.
+
+The existing canonical request-limit SQL was applied on staging and production, retaining service-only RPC access and private row-level security. Its two database objects and checks are distinct from handler code promotion. No identity permissions, evidence-admission policy or producer approval changed. The proposed current-actor verifier extension remains approval-pending; genuine account/private/logout and final production code acceptance remain pending.
