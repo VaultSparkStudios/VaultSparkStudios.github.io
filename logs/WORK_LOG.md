@@ -836,3 +836,8 @@ V3 anonymous staging acceptance passed for three revised handlers with dispatche
 ### S419 / operational S420 published portal checkpoint — December 8, 2026
 
 Source35713c967e was pushed normally to main. Hosted browser, accessibility and local/staging Lighthouse jobs passed; overall E2E failed the stale authority receipt source check. The canonical read-only provider probe freshly passed all four authority planes; the original receipt is preserved. The duplicate local full suite was stopped incomplete and is not claimed as acceptance. Pages workflow held production and skipped deployment. All metadata holds are restored. Genuine journeys, evidence-path approval, final exact-source qualification and production code promotion remain pending.
+
+
+### S419 / operational S420 genuine sign-in repair checkpoint — December 8, 2026
+
+The founder’s real staging passkey return still failed with flow_expired. Durable auth-state repair is in progress using the existing binding with no new spending. Service-worker authentication bypass and retained-cache cleanup passed eleven handler checks and an actual controlled headless-browser check; public offline navigation remained available. Prior CI source/receipt-ordering refusal is preserved. Staging auth activation, genuine account acceptance, final exact-source qualification and production promotion remain pending.

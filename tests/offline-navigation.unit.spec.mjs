@@ -20,9 +20,11 @@ function worker({ online } = {}) {
     };
   }
   const context = {
-    self: { location: { origin }, addEventListener(name, callback) { handlers[name] = callback; } },
+    self: { location: { origin }, clients: { claim() {} }, addEventListener(name, callback) { handlers[name] = callback; } },
     caches: {
       async open(name) { return store(name); },
+      async keys() { return [...stores.keys()]; },
+      async delete(name) { return stores.delete(name); },
       // A cross-cache lookup would let stale/unrelated caches satisfy navigation.
       match() { throw new Error('Navigation must use the current named cache'); },
     },
@@ -34,6 +36,11 @@ function worker({ online } = {}) {
   store(config.CACHE_NAME).put('/offline.html', new Response('offline fallback'));
   return {
     config, lookups, deleted, store,
+    async activate() {
+      let completion;
+      handlers.activate({ waitUntil(promise) { completion = promise; } });
+      await completion;
+    },
     seed(name, path, body, age = 0) {
       return store(name).put(path, new Response(body, { headers: { 'x-cached-at': String(Date.now() - age) } }));
     },
@@ -113,4 +120,37 @@ test('HTTP errors retain their network response and foreign navigation is not in
   assert.equal(await w.navigate('/games/'), 'not found');
   assert.equal(await w.store(w.config.PAGE_CACHE).match('/games/'), undefined);
   assert.equal(await w.navigate('https://other.example/games/'), undefined);
+});
+
+test('authentication requests stay network owned even when cached and offline', async () => {
+  const w = worker();
+  for (const path of ['/login', '/login/?next=%2Fvault-member%2F', '/auth/callback?code=fixture&state=fixture',
+    '/sign-in', '/sign-out/', '/logout', '/api/auth/session', '/api/auth/logout']) {
+    await w.seed(w.config.PAGE_CACHE, path, 'stale authentication response');
+    assert.equal(await w.navigate(path), undefined, path);
+    assert.equal(await w.navigate(path, { method: 'POST' }), undefined, path);
+  }
+  assert.deepEqual(w.lookups, []);
+  assert.equal(await w.navigate('/authorship/'), 'offline fallback');
+});
+
+test('authentication requests are not intercepted or cached when online', async () => {
+  const w = worker({ online: new Response('identity response') });
+  assert.equal(await w.navigate('/auth/callback?code=fixture&state=fixture'), undefined);
+  assert.equal(await w.store(w.config.PAGE_CACHE).match('/auth/callback?code=fixture&state=fixture'), undefined);
+});
+
+test('activation removes prior identity responses from retained caches while preserving public entries', async () => {
+  const w = worker();
+  for (const name of [w.config.CACHE_NAME, w.config.PAGE_CACHE, w.config.CACHE_NAME + '-api']) {
+    await w.seed(name, '/auth/callback?code=fixture&state=fixture', 'stale identity');
+    await w.seed(name, '/login', 'stale login');
+    await w.seed(name, '/games/', 'public entry');
+  }
+  await w.activate();
+  for (const name of [w.config.CACHE_NAME, w.config.PAGE_CACHE, w.config.CACHE_NAME + '-api']) {
+    assert.equal(await w.store(name).match('/auth/callback?code=fixture&state=fixture'), undefined);
+    assert.equal(await w.store(name).match('/login'), undefined);
+    assert.equal(await (await w.store(name).match('/games/')).text(), 'public entry');
+  }
 });

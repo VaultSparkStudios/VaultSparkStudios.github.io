@@ -47,3 +47,8 @@ This is a generated static site with serverless capabilities (Supabase edge func
 - Cloudflare Worker: `vaultspark-security-headers-production`
 - Sentry DSN (browser-safe, public): in `assets/sentry.js`
 - SW cache name pattern: `vaultspark-YYYYMMDD-{short-hash}`
+
+
+### Account-flow consistency lesson — S419 continuation
+
+Authentication flow/session authority needs atomic one-use claims and immediately visible revocation. Shared eventually consistent telemetry KV cannot establish those properties. Keep callback completeness checks before consumption and browser authentication routes outside offline caches. A successful anonymous or mocked-handler check remains separate from a genuine existing-account return.

@@ -1,3 +1,13 @@
+## Account sign-in repair — December 8, 2026
+
+- [x] Record the founder’s failed real passkey return without treating earlier prefetch tests as authentication acceptance.
+- [x] Diagnose one-use flow storage and incomplete-callback handling; implement the existing-binding durable repair in source.
+- [x] Keep identity routes out of service-worker caches; actual-handler and controlled headless-browser checks pass.
+- [ ] Finish independent auth source review and immutable staging Worker qualification/activation.
+- [ ] Verify a genuine existing-account return, account menu, private access, account choice and logout.
+- [ ] Converge canonical public bytes, refresh exact backend corpus if changed, capture current visual evidence and pass required exact-source CI.
+- [ ] Complete native staging acceptance, qualified production deployment/readback and requested final closeout.
+
 ## Account and portal continuation — source repairs reviewed, release pending — December 8, 2026
 
 - [x] Implement and review the current source-owned installation and existing-account verification path; preserve historical authority records.

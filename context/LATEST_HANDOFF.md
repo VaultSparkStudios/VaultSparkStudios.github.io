@@ -1,3 +1,13 @@
+## Account sign-in repair — acceptance pending — December 8, 2026
+
+The founder’s latest genuine Windows-passkey staging test still returned `flow_expired` and the guest sign-in surface. Earlier speculative-request exclusions were insufficient to establish a working account journey. No successful genuine account menu, private access or logout acceptance is claimed.
+
+Source review and actual-handler diagnostics found that KV could miss a newly written sign-in record, incomplete callbacks consumed valid records, and read/delete did not provide atomic single use. The current repair uses the existing SQLite Durable Object binding for ten-minute atomic flow claims and versioned website sessions. Nonce, PKCE, signed browser context and provider code checks remain required. Legacy website sessions require one fresh Obelisk sign-in rather than importing potentially stale revoked KV records. No new resource, paid service or spending is introduced. This source repair is not yet deployed.
+
+The service worker now leaves authentication routes to the browser/network and purges previously cached identity responses during activation. Eleven actual-handler checks and a fresh controlled headless-browser check passed; public offline pages still work. This does not prove the founder’s authenticated journey.
+
+Current staging static source5433b758 is installed with independent byte readback, while the outer installation acceptance remains absent. The existing staging Worker still has the prior auth storage. Sourcecbcdfd passed hosted browser, accessibility and Lighthouse checks, but compliance rejected regenerated source bytes after visual review. Final canonical generation must converge before new source-bound review and release. Production website and handler promotion, genuine-account acceptance and final closeout remain pending. Historical evidence, zero-spend containment and the bound durable419 continuation are preserved.
+
 ## Account and portal continuation — source repairs reviewed, release pending — December 8, 2026
 
 The approved current verification path is implemented and reviewed. Sourceff74f7957d was pushed normally and its static website was installed on staging. The installation wrapper did not produce an accepted installation receipt, so this is not final staging acceptance or a production release.

@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { PublicFormRateLimiter } from '../cloudflare/public-form-rate-limit.mjs';
+import { authSessionCreate } from '../cloudflare/auth-state-store.mjs';
+import authWorker from '../cloudflare/security-headers-worker.js';
 import {
   safeReturnPath,
   verifyObeliskIdToken,
@@ -44,8 +47,22 @@ test('S305: journey receipts are bounded and identifier-free even under hostile 
   assert.equal(journeyReceipt('logout', { reason: 'not_implemented', attempted: false }).reason, 'not_implemented');
 });
 
+function durableFixture() {
+  const objects = new Map(), calls = [];
+  return { objects, calls, idFromName: name => name, get(name) {
+    if (!objects.has(name)) {
+      const values = new Map(); let queue = Promise.resolve();
+      const storage = { get: async key => structuredClone(values.get(key)), put: async (key, value) => values.set(key, structuredClone(value)),
+        delete: async key => values.delete(key), setAlarm: async value => { storage.alarmAt = value; },
+        transaction(fn) { const next = queue.then(() => fn(storage)); queue = next.catch(() => {}); return next; } };
+      objects.set(name, { values, storage, object: new PublicFormRateLimiter({ storage }) });
+    }
+    return { fetch: async (url, init) => { calls.push({ name, ...JSON.parse(init.body) }); return objects.get(name).object.fetch(new Request(url, init)); } };
+  } };
+}
+function onlyFlow(kv) { return [...kv.durable.objects].find(([name]) => name.startsWith('auth-flow:'))[1].values.get('auth-state'); }
 class FakeKv {
-  constructor() { this.values = new Map(); }
+  constructor() { this.values = new Map(); this.durable = durableFixture(); }
   async get(key) { return this.values.get(key) || null; }
   async put(key, value) { this.values.set(key, value); }
   async delete(key) { this.values.delete(key); }
@@ -108,7 +125,7 @@ test('signed session values reject tampering', async () => {
 test('corrupt flow state fails closed before token exchange', async () => {
   const kv = new FakeKv();
   const env = {
-    RATE_LIMIT: kv,
+    RATE_LIMIT: kv, FORM_RATE_LIMIT: kv.durable,
     CSRF_SIGNING_KEY: 'corrupt-flow-signing-key-with-sufficient-entropy',
     OBELISK_ISSUER: 'https://identity.test',
   };
@@ -128,7 +145,7 @@ test('corrupt flow state fails closed before token exchange', async () => {
   );
   const authorization = new URL(start.headers.get('location'));
   const state = authorization.searchParams.get('state');
-  await kv.put(`auth:flow:${state}`, '{not-json');
+  onlyFlow(kv).record = null;
   const flowCookie = cookieValue(start.headers, 'vs_obelisk_flow');
   const callback = await handleObeliskAuthRequest(new Request(
     `https://vaultsparkstudios.com/auth/callback?code=one-time-code&state=${encodeURIComponent(state)}`,
@@ -391,7 +408,7 @@ test('authorization-code + PKCE callback creates a live edge session without exp
   const issuer = 'https://roundtrip-identity.test';
   const kv = new FakeKv();
   const env = {
-    RATE_LIMIT: kv,
+    RATE_LIMIT: kv, FORM_RATE_LIMIT: kv.durable,
     CSRF_SIGNING_KEY: 'roundtrip-signing-key-with-sufficient-entropy',
     SUPABASE_SERVICE_ROLE_KEY: 'service-role',
     OBELISK_ISSUER: issuer,
@@ -405,7 +422,10 @@ test('authorization-code + PKCE callback creates a live edge session without exp
       return response({ issuer, authorization_endpoint: `${issuer}/authorize`, token_endpoint: `${issuer}/token`, jwks_uri: `${issuer}/jwks` });
     }
     if (url === `${issuer}/jwks`) return response({ keys: [fixture.jwk] });
-    if (url === `${issuer}/token`) return response({ id_token: fixture.token, access_token: 'obelisk-access', refresh_token: 'obelisk-refresh', expires_in: 3600 });
+    if (url === `${issuer}/token`) {
+      assert.equal(new URLSearchParams(init.body).get('code_verifier'), flow.verifier, 'exact stored PKCE verifier used once');
+      return response({ id_token: fixture.token, access_token: 'obelisk-access', refresh_token: 'obelisk-refresh', expires_in: 3600 });
+    }
     if (url.includes('/auth/v1/admin/users?page=') && (init.method || 'GET') === 'GET') {
       return response({ users: [{
         id: supabaseUserId,
@@ -437,7 +457,7 @@ test('authorization-code + PKCE callback creates a live edge session without exp
   assert.equal(authorization.searchParams.get('code_challenge_method'), 'S256');
   assert.match(authorization.searchParams.get('code_challenge'), /^[A-Za-z0-9_-]{43}$/);
   const state = authorization.searchParams.get('state');
-  const flow = JSON.parse(await kv.get(`auth:flow:${state}`));
+  const flow = onlyFlow(kv).record;
   fixture = await identityFixture({ issuer, nonce: flow.nonce });
   const flowCookie = cookieValue(start.headers, 'vs_obelisk_flow');
 
@@ -462,6 +482,12 @@ test('authorization-code + PKCE callback creates a live edge session without exp
   assert.equal(body.supabase.access_token, 'supabase-access');
   assert.equal(JSON.stringify(body).includes('obelisk-access'), false);
   assert.equal(JSON.stringify(body).includes('obelisk-refresh'), false);
+  const logout = await handleObeliskAuthRequest(new Request('https://vaultsparkstudios.com/api/auth/logout', {
+    method: 'POST', headers: { Cookie: `vs_portal_session=${sessionCookie}`, Origin: 'https://vaultsparkstudios.com' },
+  }), env, null, { fetchImpl });
+  assert.equal((await logout.json()).storeCleared, true);
+  assert.equal((await handleObeliskAuthRequest(sessionRequest, env, null, { fetchImpl })).status, 401, 'replayed signed cookie cannot restore a revoked durable session');
+  assert.equal([...kv.values.keys()].some(key => /^auth:(flow|session):/.test(key)), false);
 });
 
 // --- S302: provider-side logout ---------------------------------------------
@@ -831,8 +857,9 @@ test('S319: a broken provider discovery yields an honest 503, never a Worker cra
   // SPA catch-all shadowed the discovery path), so authorization_endpoint was
   // undefined, getDiscovery threw, nothing caught it, and Cloudflare returned
   // error 1101 — HTTP 500 on /login in BOTH production and staging.
-  const puts = [];
+  const puts = [], durable = durableFixture();
   const env = {
+    FORM_RATE_LIMIT: durable,
     RATE_LIMIT: { put: async (k, v) => { puts.push([k, v]); }, get: async () => null, delete: async () => {} },
     OBELISK_SESSION_SIGNING_KEY: 'x'.repeat(48),
     OBELISK_CLIENT_ID: 'client',
@@ -855,8 +882,9 @@ test('S319: a broken provider discovery yields an honest 503, never a Worker cra
 
 test('S319: a healthy provider still starts the flow and persists exactly one record', async () => {
   // The other direction: the guard must not have turned every login into a 503.
-  const puts = [];
+  const puts = [], durable = durableFixture();
   const env = {
+    FORM_RATE_LIMIT: durable,
     RATE_LIMIT: { put: async (k, v) => { puts.push([k, v]); }, get: async () => null, delete: async () => {} },
     OBELISK_SESSION_SIGNING_KEY: 'x'.repeat(48),
     OBELISK_CLIENT_ID: 'client',
@@ -875,16 +903,17 @@ test('S319: a healthy provider still starts the flow and persists exactly one re
 
   assert.equal(response.status, 302, 'a healthy provider redirects to authorize');
   assert.ok((response.headers.get('location') || '').startsWith('https://obeliskgate.com/authorize?'), 'redirects to the provider authorize endpoint');
-  assert.equal(puts.length, 1, 'exactly one flow record is persisted');
-  assert.match(puts[0][0], /^auth:flow:/);
+  assert.equal(puts.length, 0, 'no new auth state is written to legacy KV');
+  assert.equal(durable.calls.filter(x => x.operation === 'create').length, 1, 'exactly one durable flow is persisted');
 });
 
-test('S319: an exhausted KV quota yields 503, never a Worker crash (the live 500)', async () => {
+test('a durable store outage fails closed even when legacy KV is configured', async () => {
   // Measured in production 2026-08-18: /login returned HTTP 500 body "error code:
   // 1101" because free-tier KV writes were exhausted by the /v/rum beacon writing
   // a rate-limit counter on every request to the same namespace. The rejection
   // escaped startLogin and the runtime returned 1101.
   const env = {
+    FORM_RATE_LIMIT: { idFromName: x => x, get: () => ({ fetch: async () => { throw Error('durable unavailable'); } }) },
     RATE_LIMIT: {
       put: async () => { throw new Error('KV PUT failed: 10048 free usage limit reached'); },
       get: async () => null,
@@ -913,7 +942,7 @@ test('S319: an exhausted KV quota yields 503, never a Worker crash (the live 500
   assert.equal(response.headers.get('location'), null, 'a login without flow state must not proceed to the provider');
 });
 
-test('S321: the CALLBACK leg degrades to a named 503 when the KV write fails, instead of crashing', async () => {
+test('callback durable claim outage yields a named 503 without any KV authority', async () => {
   // S319 fixed this crash class in startLogin and stopped there. `.delete()` is a
   // KV *write*, and finishLogin issued one before any try block — so the same
   // free-tier quota exhaustion that took /login down rejected on /auth/callback,
@@ -922,7 +951,7 @@ test('S321: the CALLBACK leg degrades to a named 503 when the KV write fails, in
   // ceremony by the time they reach it.
   const kv = new FakeKv();
   const env = {
-    RATE_LIMIT: kv,
+    RATE_LIMIT: kv, FORM_RATE_LIMIT: kv.durable,
     OBELISK_SESSION_SIGNING_KEY: 'x'.repeat(48),
     OBELISK_CLIENT_ID: 'client',
   };
@@ -942,7 +971,7 @@ test('S321: the CALLBACK leg degrades to a named 503 when the KV write fails, in
   assert.ok(state && flowCookie, 'precondition: a flow record and signed cookie exist');
 
   // Exhaust the quota only now, so the failure is isolated to the callback leg.
-  kv.delete = async () => { throw new Error('KV DELETE failed: 10048 free usage limit reached'); };
+  const ordinaryGet = kv.durable.get; kv.durable.get = name => { const stub = ordinaryGet(name); return { fetch: (url, init) => { if (JSON.parse(init.body).operation === 'claim') throw Error('durable claim unavailable'); return stub.fetch(url, init); } }; };
 
   const callback = await handleObeliskAuthRequest(new Request(
     `https://vaultsparkstudios.com/auth/callback?code=one-time-code&state=${encodeURIComponent(state)}`,
@@ -961,16 +990,14 @@ test('S321: logout still ends the browser session when the store delete fails, a
   // clean logout (CANON-031).
   const kv = new FakeKv();
   const env = {
-    RATE_LIMIT: kv,
+    RATE_LIMIT: kv, FORM_RATE_LIMIT: kv.durable,
     OBELISK_SESSION_SIGNING_KEY: 'x'.repeat(48),
     OBELISK_CLIENT_ID: 'client',
   };
-  const sessionId = 'a'.repeat(48);
-  await kv.put(`auth:session:${sessionId}`, JSON.stringify({
-    version: 1, obelisk: { sub: 'obl_x' }, supabase: { user: { id: 'uuid' } }, link: { userId: 'uuid' },
-  }));
-  const signed = await __test.signedValue(sessionId, env);
-  kv.delete = async () => { throw new Error('KV DELETE failed: 10048 free usage limit reached'); };
+  const sessionId = 'a'.repeat(43);
+  await authSessionCreate(env, sessionId, { version: 1, createdAt: Date.now(), lastSeenAt: Date.now(), obelisk: { sub: 'obl_x', idTokenExpiresAt: Date.now()+3600000 }, supabase: { access_token: 'fixture', user: { id: 'uuid' } }, link: { userId: 'uuid' } });
+  const signed = await __test.signedValue('v3.' + sessionId, env);
+  const ordinaryGet = kv.durable.get; kv.durable.get = name => { const stub = ordinaryGet(name); return { fetch: (url, init) => { if (JSON.parse(init.body).operation === 'revoke') throw Error('durable revoke unavailable'); return stub.fetch(url, init); } }; };
 
   const response = await handleObeliskAuthRequest(new Request('https://vaultsparkstudios.com/api/auth/logout', {
     method: 'POST',
@@ -1037,11 +1064,11 @@ test('S367: a near-expiry compatibility token is renewed from the edge, and a re
 
 
 async function progressionFixture({tokenSubject='own-user',anonymous=false}={}) {
- const kv=new FakeKv(),env={RATE_LIMIT:kv,OBELISK_SESSION_SIGNING_KEY:'progression-only-signing-fixture-key',SUPABASE_URL:'https://isolated-data.test',SUPABASE_ANON_KEY:'configured-public-key',SUPABASE_SERVICE_ROLE_KEY:'never-profile-fixture-key'};
- const sid='p'.repeat(48),exp=Math.floor(Date.now()/1000)+3600;
+ const kv=new FakeKv(),env={RATE_LIMIT:kv,FORM_RATE_LIMIT:kv.durable,OBELISK_SESSION_SIGNING_KEY:'progression-only-signing-fixture-key',SUPABASE_URL:'https://isolated-data.test',SUPABASE_ANON_KEY:'configured-public-key',SUPABASE_SERVICE_ROLE_KEY:'never-profile-fixture-key'};
+ const sid='p'.repeat(43),exp=Math.floor(Date.now()/1000)+3600;
  const token=b64url('{}')+'.'+b64url(JSON.stringify({sub:tokenSubject,exp}))+'.fixture';
- if(!anonymous)await kv.put('auth:session:'+sid,JSON.stringify({obelisk:{sub:'own-obelisk',idTokenExpiresAt:Date.now()+3600000},supabase:{user:{id:'own-user'},access_token:token,expires_at:exp},link:{userId:'own-user'}}));
- const cookie=await __test.signedValue(sid,env),calls=[];
+ if(!anonymous)await authSessionCreate(env,sid,{version:1,createdAt:Date.now(),lastSeenAt:Date.now(),obelisk:{sub:'own-obelisk',idTokenExpiresAt:Date.now()+3600000},supabase:{user:{id:'own-user'},access_token:token,expires_at:exp},link:{userId:'own-user'}});
+ const cookie=await __test.signedValue('v3.'+sid,env),calls=[];
  async function invoke(rows=[],{status=200,path='/api/auth/progression',method='GET',throws=false}={}) {
   return handleObeliskAuthRequest(new Request('https://website-stage.test'+path,{method,headers:{Cookie:'vs_portal_session='+cookie}}),env,null,{fetchImpl:async(url,options)=>{calls.push({url:String(url),options});if(throws)throw Error('private provider detail');return Response.json(rows,{status});}});
  }
@@ -1089,4 +1116,116 @@ test('progression facade: foreign subject/row and malformed values reject',async
 });
 test('progression facade: sign-out and same-subject sign-in race invalidates pending reply',async()=>{
  for(const resign of [false,true]){let done;const f=await progressionStateFixture(()=>new Promise(r=>{done=r;}));const pending=f.state.readOwnProgression();await new Promise(r=>setImmediate(r));f.change({type:'SIGNED_OUT'});if(resign)f.change({type:'SIGNED_IN',session:{provider:'obelisk',userId:'own-user',identityId:'own-obelisk'}});done(Response.json(progressionPayload()));await assert.rejects(pending,/changed/);}
+});
+
+
+async function durableFlowFixture(label = 'flow') {
+ const kv = new FakeKv(), authKvCalls = [];
+ for (const method of ['get', 'put', 'delete']) { const prior = kv[method].bind(kv); kv[method] = async (key, ...args) => {
+  if (/^auth:(flow|session):/.test(key)) { authKvCalls.push({method}); throw Error('stale auth KV must never be consulted'); }
+  return prior(key, ...args);
+ }; }
+ const issuer='https://durable-'+label+'.test',env={RATE_LIMIT:kv,FORM_RATE_LIMIT:kv.durable,OBELISK_ISSUER:issuer,OBELISK_SESSION_SIGNING_KEY:'durable-hermetic-fixture-key-no-live-authority'}, calls=[];
+ const fetchImpl=async(input,init={})=>{calls.push(String(input));if(String(input).endsWith('/.well-known/openid-configuration'))return Response.json({issuer,authorization_endpoint:issuer+'/authorize',token_endpoint:issuer+'/token',jwks_uri:issuer+'/jwks'});return Response.json({error:'invalid_grant'},{status:400});};
+ const start=await handleObeliskAuthRequest(new Request('https://rp.test/login?return=/vault-member/'),env,null,{fetchImpl});assert.equal(start.status,302);
+ const state=new URL(start.headers.get('location')).searchParams.get('state'), cookie=cookieValue(start.headers,'vs_obelisk_flow');
+ const request=(query='',headers={})=>new Request('https://rp.test/auth/callback?state='+state+query,{headers:{Cookie:'vs_obelisk_flow='+cookie,...headers}});
+ return {kv,env,fetchImpl,calls,authKvCalls,state,cookie,request};
+}
+
+test('durable auth ignores stale KV, incomplete callbacks preserve flow and browser cookie',async()=>{
+ const f=await durableFlowFixture('incomplete'),incomplete=await handleObeliskAuthRequest(f.request(),f.env,null,{fetchImpl:f.fetchImpl});
+ assert.equal(new URL(incomplete.headers.get('location'),'https://rp.test').searchParams.get('auth_error'),'code_missing');
+ assert.equal(incomplete.headers.get('set-cookie'),null,'no clear of the still-valid browser context');
+ assert.equal(onlyFlow(f.kv).state,'active');
+ const terminal=await handleObeliskAuthRequest(f.request('&error=access_denied'),f.env,null,{fetchImpl:f.fetchImpl});
+ assert.equal(new URL(terminal.headers.get('location'),'https://rp.test').searchParams.get('auth_error'),'provider_denied');
+ assert.equal(onlyFlow(f.kv).state,'consumed');assert.deepEqual(f.authKvCalls,[]);
+});
+
+test('HEAD and explicit prefetch/prerender never create or consume flow state',async()=>{
+ const f=await durableFlowFixture('speculation'),before=f.kv.durable.calls.length;
+ for(const path of ['/login','/auth/callback'])for(const headers of [{Purpose:'prefetch'},{'Sec-Purpose':'prefetch;prerender'}]){
+  const r=await handleObeliskAuthRequest(new Request('https://rp.test'+path,{headers}),f.env,null,{fetchImpl:f.fetchImpl});assert.equal(r.status,204);
+ }
+ for(const path of ['/login','/auth/callback'])assert.equal((await handleObeliskAuthRequest(new Request('https://rp.test'+path,{method:'HEAD'}),f.env,null,{fetchImpl:f.fetchImpl})).status,405);
+ assert.equal(f.kv.durable.calls.length,before);assert.equal(onlyFlow(f.kv).state,'active');
+});
+
+test('concurrent terminal callbacks have one atomic winner and only one token exchange',async()=>{
+ const f=await durableFlowFixture('concurrent');
+ const replies=await Promise.all([1,2].map(()=>handleObeliskAuthRequest(f.request('&code=hermetic-code'),f.env,null,{fetchImpl:f.fetchImpl})));
+ const errors=replies.map(r=>new URL(r.headers.get('location'),'https://rp.test').searchParams.get('auth_error')).sort();
+ assert.deepEqual(errors,['bridge_failed','flow_expired']);assert.equal(f.calls.filter(x=>x.endsWith('/token')).length,1);assert.deepEqual(f.authKvCalls,[]);
+});
+
+test('expired, malformed nonce/PKCE and context mismatch fail before token exchange',async()=>{
+ for(const kind of ['expired','nonce','pkce','malformed','context']){
+  const f=await durableFlowFixture('invalid-'+kind),row=onlyFlow(f.kv);
+  if(kind==='expired')row.expiresAt=Date.now()-1;
+  else if(kind==='nonce')row.record.nonce='invalid';
+  else if(kind==='pkce')row.record.verifier='invalid';
+  else if(kind==='malformed')row.record=null;
+  else row.record.returnTo='/investor-portal/';
+  const r=await handleObeliskAuthRequest(f.request('&code=hermetic-code'),f.env,null,{fetchImpl:f.fetchImpl});
+  assert.equal(new URL(r.headers.get('location'),'https://rp.test').searchParams.get('auth_error'),kind==='context'?'state_invalid':'flow_expired');assert.equal(f.calls.filter(x=>x.endsWith('/token')).length,0);
+ }
+});
+
+test('mismatched state or tampered cookie cannot claim a genuine flow',async()=>{
+ const f=await durableFlowFixture('state');
+ for(const r of [new Request('https://rp.test/auth/callback?state='+ 'x'.repeat(43)+'&code=fixture',{headers:{Cookie:'vs_obelisk_flow='+f.cookie}}),new Request(f.request('&code=fixture').url,{headers:{Cookie:'vs_obelisk_flow='+f.cookie+'tampered'}})]){
+  const reply=await handleObeliskAuthRequest(r,f.env,null,{fetchImpl:f.fetchImpl});assert.equal(new URL(reply.headers.get('location'),'https://rp.test').searchParams.get('auth_error'),'state_invalid');
+ }
+ assert.equal(onlyFlow(f.kv).state,'active');
+});
+
+test('no durable binding or durable read failure fails closed with no auth KV fallback',async()=>{
+ const f=await durableFlowFixture('unavailable');delete f.env.FORM_RATE_LIMIT;
+ const login=await handleObeliskAuthRequest(new Request('https://rp.test/login'),f.env,null,{fetchImpl:f.fetchImpl});assert.equal(login.status,503);
+ const callback=await handleObeliskAuthRequest(f.request('&code=fixture'),f.env,null,{fetchImpl:f.fetchImpl});assert.equal(callback.status,503);assert.equal((await callback.json()).code,'auth_store_unavailable');assert.deepEqual(f.authKvCalls,[]);
+});
+
+test('legacy KV sessions require re-login; signed v3 cookie cannot fall back to stale KV',async()=>{
+ const f=await durableFlowFixture('legacy'),sid='z'.repeat(43);await f.kv.values.set('auth:session:'+sid,JSON.stringify({version:1}));
+ for(const plain of [sid,'v3.'+sid]){
+  const cookie=await __test.signedValue(plain,f.env),r=await handleObeliskAuthRequest(new Request('https://rp.test/api/auth/session',{headers:{Cookie:'vs_portal_session='+cookie}}),f.env,null,{fetchImpl:f.fetchImpl});assert.equal(r.status,401);
+ }
+ assert.deepEqual(f.authKvCalls,[]);
+});
+
+test('durable session outage is an honest JSON/private-route 503, not guest fallback or Worker1101',async()=>{
+ const env={PORTAL_GATE_ENABLED:'1',OBELISK_SESSION_SIGNING_KEY:'hermetic-outage-key-no-live-authority',FORM_RATE_LIMIT:{idFromName:x=>x,get:()=>({fetch:async()=>{throw Error('private unavailable detail');}})},RATE_LIMIT:{get:async()=>{throw Error('legacy auth read must not run');}}};
+ const signed=await __test.signedValue('v3.'+'o'.repeat(43),env),headers={Cookie:'vs_portal_session='+signed};
+ for(const path of ['/api/auth/me','/api/auth/session']){
+  const r=await handleObeliskAuthRequest(new Request('https://rp.test'+path,{headers}),env,null);assert.equal(r.status,503);assert.equal((await r.json()).code,'auth_store_unavailable');
+ }
+ const gated=await authWorker.fetch(new Request('https://vaultsparkstudios.com/investor-portal/',{headers:{...headers,'User-Agent':'Mozilla/5.0 Chrome/140.0.0.0 Safari/537.36'}}),env,{waitUntil(){}});
+ assert.equal(gated.status,503);const body=await gated.text();assert.match(body,/edge_handler_unavailable/);assert.doesNotMatch(body,/private unavailable|legacy auth|1101/);
+});
+
+test('concurrent expired-session loser cannot refresh/revoke before the winning refresh commits',async()=>{
+ const issuer='https://refresh-owner.test',fixture=await identityFixture({issuer}),kv=new FakeKv();
+ const env={FORM_RATE_LIMIT:kv.durable,RATE_LIMIT:kv,OBELISK_ISSUER:issuer,OBELISK_SESSION_SIGNING_KEY:'hermetic-refresh-ownership-signing-key'};
+ const sid='l'.repeat(43),now=Date.now(),exp=Math.floor(now/1000)+3600;
+ await authSessionCreate(env,sid,{version:1,createdAt:now,lastSeenAt:now,obelisk:{sub:fixture.claims.sub,idTokenExpiresAt:now-1,refreshToken:'unit-provider-refresh'},supabase:{access_token:'unit-compatibility-token',expires_at:exp,user:{id:'unit-refresh-user'}},link:{userId:'unit-refresh-user'}});
+ const signed=await __test.signedValue('v3.'+sid,env),request=()=>new Request('https://vaultsparkstudios.com/api/auth/session',{headers:{Cookie:'vs_portal_session='+signed}});
+ let release,entered;const held=new Promise(resolve=>{release=resolve;}),inside=new Promise(resolve=>{entered=resolve;});let refreshCalls=0;
+ const fetchImpl=async(input)=>{const url=String(input);
+  if(url.endsWith('/.well-known/openid-configuration'))return Response.json({issuer,authorization_endpoint:issuer+'/authorize',token_endpoint:issuer+'/token',jwks_uri:issuer+'/jwks'});
+  if(url.endsWith('/jwks'))return Response.json({keys:[fixture.jwk]});
+  if(url.endsWith('/token')){refreshCalls++;if(refreshCalls>1)return Response.json({error:'invalid_grant'},{status:400});entered();await held;return Response.json({id_token:fixture.token,access_token:'new-provider-access',refresh_token:'new-provider-refresh'});}
+  throw Error('unexpected hermetic refresh path');
+ };
+ const winning=handleObeliskAuthRequest(request(),env,null,{fetchImpl});await inside;
+ try{const loser=await handleObeliskAuthRequest(request(),env,null,{fetchImpl});assert.equal(loser.status,503,'loser is unavailable, never authorized with expired token');assert.equal(refreshCalls,1,'second request never reuses provider refresh token');const row=[...kv.durable.objects.values()][0].values.get('auth-state');assert.equal(row.state,'active');assert.equal(row.revision,1,'winner has not committed yet');}finally{release();}
+ const winner=await winning;assert.equal(winner.status,200);assert.equal((await winner.json()).identity.sub,fixture.claims.sub);
+ assert.equal((await handleObeliskAuthRequest(request(),env,null,{fetchImpl})).status,200);assert.equal(refreshCalls,1,'new revision reused without another provider refresh');
+});
+
+test('ambiguous provider refresh failure returns no bearer and does not revoke shared session',async()=>{
+ const f=await durableFlowFixture('refresh-failed'),sid='b'.repeat(43),now=Date.now();
+ await authSessionCreate(f.env,sid,{version:1,createdAt:now,lastSeenAt:now,obelisk:{sub:'unit-sub',idTokenExpiresAt:now-1,refreshToken:'unit-refresh'},supabase:{access_token:'expired-unit',expires_at:1,user:{id:'unit-user'}},link:{userId:'unit-user'}});
+ const signed=await __test.signedValue('v3.'+sid,f.env),r=await handleObeliskAuthRequest(new Request('https://rp.test/api/auth/session',{headers:{Cookie:'vs_portal_session='+signed}}),f.env,null,{fetchImpl:f.fetchImpl});assert.equal(r.status,401);assert.equal((await r.json()).supabase,undefined);
+ const row=[...f.kv.durable.objects].find(([name])=>name.startsWith('auth-session:'))[1].values.get('auth-state');assert.equal(row.state,'active');assert.equal(row.refreshLease,undefined);assert.equal(row.revision,1);
 });

@@ -1527,3 +1527,8 @@ The existing canonical request-limit SQL was applied on staging and production, 
 The founder subsequently approved a separate, source-pinned current verification path. Keep the historical path and its evidence intact. Current staging preservation covers the website's actual dependencies and retains observations of unrelated workloads without claiming to preserve every shared-server project. Source review and offline checks do not replace fresh installation or genuine account acceptance.
 
 Exclude identity and private-account routes from document prefetch and prerender. Only a real main-frame document navigation starts the observed sign-in flow; speculative responses do not establish authentication authority. Provider origin, request binding, same-actor correlation and normal logout checks remain required. Wait for rendered provider controls before selecting the existing authenticator method. This changes neither membership pricing nor identity ownership, and authorizes no model inference or new spending.
+
+
+### S419 continuation — durable website auth state — 2026-12-08
+
+Under the founder’s approved sign-in repair scope, reuse the existing SQLite Durable Object binding for atomic one-use flow state and immediate website session reads/revocation. Do not import legacy KV sessions: stale revoked values cannot safely become new session authority. Existing website sessions therefore require one fresh Obelisk sign-in. Keep Obelisk identity/passkeys, signed context, nonce and PKCE checks unchanged, and introduce no new resources or spending. Authentication routes remain network owned in the service worker. This is a source decision; staging and production acceptance are still pending.

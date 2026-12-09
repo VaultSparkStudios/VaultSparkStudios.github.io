@@ -2472,3 +2472,8 @@ Closing validation recovery: the full retry passed172 executed steps and stopped
 ### S419 final evidence and process limit
 
 Final closing source, required CI, actual main push, staging/production deployment and retained-content readback are governed by [the S419 closing evidence receipt](../docs/visual-qa/S419-CLOSEOUT-RESULT.json). Until that receipt exists and reports the relevant acceptance, no final publication is inferred. This stable evidence reference permits actual deployment results to be recorded after source qualification without changing the reviewed application or pretending future success. The three Desk recovery outcomes remain delivered; the original full application stays partial on its affected authenticated journeys. No separate Obelisk owner signature is a deployment requirement. Non-Desk runtime projections stay with that application hold; the preservation-capable Desk release is the selected release path.
+
+
+### S419 continuation — authentication evidence discipline
+
+Preserve historical score799; this unfinished repair does not rescore the session. The founder’s real failed return supersedes assumptions from prefetch and anonymous success. Confirmed corrective work: atomic flow claims, callback completeness before consumption, immediate session revocation and auth cache bypass. Independent review and real account acceptance remain required. Queued follow-through stays in TASK_BOARD; no unrelated implementation is added.

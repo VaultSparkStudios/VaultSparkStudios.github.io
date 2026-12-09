@@ -1,3 +1,7 @@
+## Genuine account return remains unverified — December 8, 2026
+
+The founder’s latest real staging Windows-passkey journey returned `flow_expired`. Reaching Obelisk, passing anonymous checks or excluding prefetch requests does not prove a website session. Confirmed source defects concern KV flow visibility, premature callback consumption and non-atomic claim; their durable repair is in progress and not deployed. The separate service-worker identity bypass passed eleven actual-handler tests and a real controlled headless-browser offline/online check. Production account/handler promotion and final closeout remain pending. No new account, desktop control, model call or spending was used.
+
 ## Account and portal continuation — source repairs reviewed, release pending — December 8, 2026
 
 The approved current verification path is implemented and reviewed. Sourceff74f7957d was pushed normally and its static website was installed on staging. The installation wrapper did not produce an accepted installation receipt, so this is not final staging acceptance or a production release.
