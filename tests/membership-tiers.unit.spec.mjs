@@ -160,7 +160,6 @@ test('account chip: exact plan-key tiers, promogrind_pro is not Eternal, expired
   assert.equal(ctx.tierLabel({ plan_key: 'vault_sparked_pro' }, null), 'ETERNAL');
   assert.equal(ctx.tierLabel({ is_sparked: true }, null), 'SPARKED');
   assert.equal(ctx.tierLabel({}, null), 'MEMBER');
-  assert.match(src, /tier === 'ETERNAL' \? ''/, 'Eternal members get no "Upgrade membership" link');
 });
 
 

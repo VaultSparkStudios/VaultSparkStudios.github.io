@@ -17,6 +17,13 @@ for(const state of ['free','sparked','eternal','expired','canceled','subscriptio
   assert.equal(await f.page.locator('.nav-signin').isVisible(),false);assert.equal(await f.page.locator('[data-vs-join]').isVisible(),false);
   if(state==='pending')assert.match(await f.page.locator('.vs-account-chip').getAttribute('aria-label'),/Identity Name/);
   await f.page.locator('.vs-account-chip').click();assert.equal(await f.page.getByRole('menuitem',{name:'Sign out',exact:true}).isVisible(),true);
+  if(state==='eternal'){
+    const menu=f.page.locator('.vs-account-menu');
+    const plans=menu.getByRole('menuitem',{name:'Membership plans',exact:true});
+    assert.equal(await plans.isVisible(),true,'Eternal members retain neutral plan information');
+    assert.equal(await plans.getAttribute('href'),'/membership/#checkout-availability');
+    assert.equal(await menu.getByRole('menuitem',{name:/upgrade/i}).count(),0,'Eternal members receive no Upgrade CTA');
+  }
   assert.deepEqual(f.log.errors,[]);
  }finally{await f.close();await browser.close();}
 });

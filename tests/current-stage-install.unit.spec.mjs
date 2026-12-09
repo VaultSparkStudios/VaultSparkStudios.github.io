@@ -1,5 +1,8 @@
 import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';import{spawnSync}from'node:child_process';
 import vm from'node:vm';
+import{promisify as installTestPromisify}from'node:util';
+import{execFile as installTestExecFileCallback}from'../scripts/lib/safe-spawn.mjs';
+const installTestExecFile=installTestPromisify(installTestExecFileCallback);
 import{digest,canonical,need}from'../scripts/lib/current-stage-install-contract.mjs';
 import{workloadObservations}from'../scripts/lib/current-stage-install-readback.mjs';
 import{CURRENT_PRESERVATION_SCOPE,validateCurrentPreservationProjection}from'../scripts/lib/current-stage-admission.mjs';
@@ -97,3 +100,34 @@ function backendFixture(){const operation='b'.repeat(64),container={id:'owned',n
 test('fresh backend association requires exact actual gateway/config/mounts/network and canonical role tuple',()=>{const x=backendFixture();assert.equal(assertBackendAssociation(x.host,x.result,x.plan,x.independent),true);for(const mutate of[v=>v.host.gateway.sha256='drift',v=>v.host.backend.container.configSha256='drift',v=>v.host.backend.container.mounts[0].RW=true,v=>v.host.backend.container.networks=['foreign'],v=>v.host.backend.networkId='foreign',v=>v.host.backend.roleSlots[0].sha256='foreign',v=>v.host.workloads.all.push({...structuredClone(v.host.workloads.all[0]),id:'foreign'})]){const v=structuredClone(x);mutate(v);assert.throws(()=>assertBackendAssociation(v.host,v.result,v.plan,v.independent));}});
 function predecessorFixture(){const root='/opt/studio/staging/website-variant-S420-'+'a'.repeat(24),native=createStagingDeployReceipt({generatedAt:'2026-07-28T00:00:00.000Z',commitSha:'a'.repeat(40),sourceFingerprint:'b'.repeat(24),candidateRoot:'c'.repeat(64),candidateLeafCount:24,archiveSha256:'d'.repeat(64),archiveBytes:1024,deployId:'20260728000000',manifestFileCount:42,remoteFileCount:42,remoteRoot:root,parity:{generatedAt:'2026-07-28T00:00:01.000Z',candidateReady:true,candidateFindings:[],candidateBuildSha:'a'.repeat(40),stagingBuildSha:'a'.repeat(40),artifactManifest:{candidateRoot:'c'.repeat(64),stagingRoot:'c'.repeat(64),matched:true}},remoteVerified:true}),bytes=Buffer.from(JSON.stringify(native)),nativeRef={file:'.cache/public-native.json',sha256:hash(bytes),bytes:bytes.length},sealRef={file:'.cache/current-seal.json',sha256:'e'.repeat(64),bytes:1},postRef={file:'.cache/current-post.json',sha256:'f'.repeat(64),bytes:1},preRef={file:'.cache/preimage.json',sha256:'d'.repeat(64),bytes:1},preimage={capturedAt:'2026-12-08T13:00:00.000Z',host:{origin:{root},staticInventory:{sha256:H,rows:[{file:'api/staging-deploy-receipt.json',sha256:nativeRef.sha256,bytes:nativeRef.bytes}]}}},result={preimage:preRef,physicalPredecessor:{seal:sealRef,nativeReceipt:nativeRef,post:postRef},installation:{receipt:{predecessor:{sealSha256:sealRef.sha256,installReceiptSha256:nativeRef.sha256,postReceiptSha256:postRef.sha256,receiptId:null},lineage:{independentReviewSha256:H}}}},seal={schemaVersion:1,session:419,scope:'s419-current-observed-predecessor-seal-v1',createdAt:'2026-12-08T13:00:01.000Z',createdNowNotHistoricalSeal:true,previousHistoricalSealIdentityClaimed:false,physicalRoot:root,observedPredecessorSourceCommit:native.source.commitSha,inventorySha256:H,inventory:preimage.host.staticInventory,observedReadback:preRef,nativeReceipt:nativeRef,independentReview:{sha256:H}},post={schemaVersion:1,scope:'s419-current-observed-predecessor-post-v1',observedAt:'2026-12-08T13:00:02.000Z',readOnly:true,historicalSourceRestamped:false,physicalRoot:root,seal:sealRef,nativeReceipt:nativeRef,actualReadback:{...structuredClone(preimage),capturedAt:'2026-12-08T13:00:02.000Z'}},association={logicalLedgerHeadIsPhysicalPredecessorClaimed:false,logicalLedgerHeadReceiptId:null,physicalPredecessor:{root,seal:sealRef,nativeReceipt:nativeRef,post:postRef}};return{result,preimage,seal,post,native,association};}
 test('new typed predecessor seal/post bind actual native raw receipt and distinguish logical ledger head',()=>{const x=predecessorFixture();assert.equal(assertPhysicalPredecessorArtifacts(x.result,x.preimage,x.seal,x.post,x.native,x.association),true);for(const mutate of[v=>v.result.installation.receipt.predecessor.installReceiptSha256=v.result.preimage.sha256,v=>v.result.installation.receipt.predecessor.postReceiptSha256=v.result.preimage.sha256,v=>v.seal.previousHistoricalSealIdentityClaimed=true,v=>v.association.logicalLedgerHeadIsPhysicalPredecessorClaimed=true,v=>v.preimage.host.staticInventory.rows[0].sha256='foreign',v=>v.post.actualReadback.host.origin.root='/foreign']){const v=structuredClone(x);mutate(v);assert.throws(()=>assertPhysicalPredecessorArtifacts(v.result,v.preimage,v.seal,v.post,v.native,v.association));}});
+
+// The actual fixed native runner is evaluated with an intercepted execution boundary;
+// children below are inert local Node programs, never the deployment script.
+function nativeTransportFixture(program,override={}){
+ const source=fs.readFileSync(new URL('../scripts/lib/current-stage-install-producer.mjs',import.meta.url),'utf8');
+ const start=source.indexOf('async function nativeInstallTransport(){'),end=source.indexOf('function safeFailureCauseCode(',start);
+ assert.ok(start>=0&&end>start);let calls=0;
+ const runner=vm.runInNewContext('('+source.slice(start,end).trim()+')',{ROOT,path,process,execFileAsync:async(file,args,options)=>{
+  calls++;assert.equal(file,process.execPath);assert.deepEqual(Array.from(args),[path.join(ROOT,'scripts/deploy-staging.mjs'),'--immutable','--isolated-data','--retain-archive']);
+  assert.deepEqual(JSON.parse(JSON.stringify(options)),{cwd:ROOT,windowsHide:true,encoding:'utf8',timeout:1800000,maxBuffer:4194304});
+  return installTestExecFile(process.execPath,['-e',program],{...options,...override});
+ }});
+ return{runner,calls:()=>calls};
+}
+test('native install runner keeps event loop alive and preserves output with one fixed invocation',async()=>{
+ const x=nativeTransportFixture('setTimeout(()=>{process.stdout.write("out");process.stderr.write("err")},150)');let ticks=0;const timer=setInterval(()=>ticks++,5);
+ try{const r=await x.runner();assert.equal(r.status,0);assert.equal(r.signal,null);assert.equal(r.stdout,'out');assert.equal(r.stderr,'err');assert.ok(ticks>=3,'parent timers run while child remains active');assert.equal(x.calls(),1);}finally{clearInterval(timer);}
+});
+test('native install runner preserves nonzero exit status and captured output without retry',async()=>{
+ const x=nativeTransportFixture('process.stdout.write("out");process.stderr.write("err");process.exit(7)');const r=await x.runner();assert.equal(r.status,7);assert.equal(r.signal,null);assert.equal(r.stdout,'out');assert.equal(r.stderr,'err');assert.equal(x.calls(),1);
+});
+test('native install runner refuses timed-out children without retry',async()=>{
+ const x=nativeTransportFixture('setTimeout(()=>{},10000)',{timeout:100});const r=await x.runner();assert.equal(r.status,null);assert.ok(r.error);assert.ok(r.signal);assert.equal(x.calls(),1);
+});
+test('native install runner refuses output exceeding the existing capture bound without retry',async()=>{
+ const x=nativeTransportFixture('process.stdout.write("x".repeat(4194305))');const r=await x.runner();assert.equal(r.status,null);assert.equal(r.error.code,'ERR_CHILD_PROCESS_STDIO_MAXBUFFER');assert.ok(Buffer.byteLength(r.stdout)<=4194304);assert.equal(x.calls(),1);
+});
+test('failure telemetry exposes only allowlisted cause codes, never arbitrary values',()=>{
+ const source=fs.readFileSync(new URL('../scripts/lib/current-stage-install-producer.mjs',import.meta.url),'utf8'),start=source.indexOf('function safeFailureCauseCode('),end=source.indexOf('function sameFrozen(',start);
+ const safe=vm.runInNewContext('('+source.slice(start,end).trim()+')');assert.equal(safe({cause:{code:'ECONNRESET'}}),'ECONNRESET');assert.equal(safe({code:'ENOENT'}),'ENOENT');assert.equal(safe({cause:{code:'private-value'},code:'private-value'}),null);assert.equal(safe({message:'private-value'}),null);
+});
