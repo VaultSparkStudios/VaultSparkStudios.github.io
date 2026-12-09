@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-status-proof.mjs",
-  "generatedAt": "2026-12-09T02:09:22.554Z",
+  "generatedAt": "2026-12-09T02:40:42.366Z",
   "publicSafe": true,
   "note": "Unified, self-grading proof manifest. Each proof carries its own source generatedAt + staleness. One fetch verifies the studio's live posture.",
   "summary": {
@@ -12,7 +12,7 @@
     "trustScore": 89,
     "worstStale": {
       "key": "identity-migration-receipt",
-      "ageSeconds": 9074648,
+      "ageSeconds": 9076528,
       "generatedAt": "2026-08-26T01:25:14.581Z"
     },
     "seedRisk": [
@@ -29,7 +29,7 @@
       "present": true,
       "source": "/api/uptime.json",
       "generatedAt": "2026-12-09T02:05:49.252Z",
-      "freshnessSeconds": 213,
+      "freshnessSeconds": 2093,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -190,7 +190,7 @@
       "present": true,
       "source": "/api/worker-route-provenance.json",
       "generatedAt": "2026-12-03T00:09:56.338Z",
-      "freshnessSeconds": 525566,
+      "freshnessSeconds": 527446,
       "staleAfterH": 6,
       "stale": true,
       "data": {
@@ -325,7 +325,7 @@
       "present": true,
       "source": "/api/deploy-currency.json",
       "generatedAt": "2026-12-09T02:05:50.893Z",
-      "freshnessSeconds": 212,
+      "freshnessSeconds": 2091,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -532,7 +532,7 @@
       "present": true,
       "source": "/api/field-win.json",
       "generatedAt": "2026-12-09T00:50:33.305Z",
-      "freshnessSeconds": 4729,
+      "freshnessSeconds": 6609,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -599,7 +599,7 @@
       "present": true,
       "source": "/api/ai-discovery-health.json",
       "generatedAt": "2026-12-08T23:22:25.203Z",
-      "freshnessSeconds": 10017,
+      "freshnessSeconds": 11897,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -632,12 +632,12 @@
     "ci-status": {
       "present": true,
       "source": "/api/ci-status.json",
-      "generatedAt": "2026-12-09T02:09:22.261Z",
-      "freshnessSeconds": 0,
+      "generatedAt": "2026-12-09T02:40:41.801Z",
+      "freshnessSeconds": 1,
       "staleAfterH": 96,
       "stale": false,
       "data": {
-        "generatedAt": "2026-12-09T02:09:22.261Z",
+        "generatedAt": "2026-12-09T02:40:41.801Z",
         "generatedBy": "scripts/build-ci-status-beacon.mjs",
         "allGreen": false,
         "browserGatesGreen": false,
@@ -653,9 +653,9 @@
           "stale": 0,
           "dead": 0
         },
-        "terminalState": "failing",
+        "terminalState": "in_progress",
         "knownTerminalBlockers": [],
-        "summary": "Production deployment is stranded for 9 consecutive receipts. One or more CI gates have unexpected failures. Studio is investigating.",
+        "summary": "Production deployment is stranded for 9 consecutive receipts. CI gates are still running.",
         "deploymentReconciliation": {
           "state": "stranded",
           "threshold": 2,
@@ -667,7 +667,7 @@
           "lastStrandedAt": "2026-12-08T01:13:03.374Z",
           "currentBehindStreak": 9,
           "newestGradableAt": "2026-12-08T01:13:03.374Z",
-          "newestAgeHours": 24.9,
+          "newestAgeHours": 25.5,
           "maxAgeHours": 48,
           "stale": false,
           "strandedAlert": true
@@ -675,12 +675,12 @@
         "workflows": [
           {
             "name": "E2E Test Suite",
-            "status": "failure",
-            "rawStatus": "completed",
-            "conclusion": "failure",
-            "updatedAt": "2026-12-09T02:06:20Z",
-            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48207754683",
-            "headSha": "404fcdc9dafe76ac1bf635f7fdb57d212f5b6651",
+            "status": "in_progress",
+            "rawStatus": "in_progress",
+            "conclusion": null,
+            "updatedAt": "2026-12-09T02:31:33Z",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48213782539",
+            "headSha": "5433b758e5834ca4ca15fcd7c2d2b27c3b252052",
             "event": "push"
           },
           {
@@ -688,19 +688,19 @@
             "status": "success",
             "rawStatus": "completed",
             "conclusion": "success",
-            "updatedAt": "2026-12-09T01:51:40Z",
-            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48207754535",
-            "headSha": "404fcdc9dafe76ac1bf635f7fdb57d212f5b6651",
+            "updatedAt": "2026-12-09T02:37:49Z",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48213782546",
+            "headSha": "5433b758e5834ca4ca15fcd7c2d2b27c3b252052",
             "event": "push"
           },
           {
             "name": "Lighthouse CI",
-            "status": "failure",
-            "rawStatus": "completed",
-            "conclusion": "failure",
-            "updatedAt": "2026-12-09T01:56:06Z",
-            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48207754502",
-            "headSha": "404fcdc9dafe76ac1bf635f7fdb57d212f5b6651",
+            "status": "in_progress",
+            "rawStatus": "in_progress",
+            "conclusion": null,
+            "updatedAt": "2026-12-09T02:31:33Z",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48213782478",
+            "headSha": "5433b758e5834ca4ca15fcd7c2d2b27c3b252052",
             "event": "push"
           },
           {
@@ -718,7 +718,7 @@
           {
             "name": "Website Membership Deletion Retry",
             "lastConclusion": "skipped",
-            "lastUpdatedAt": "2026-12-09T01:26:45Z",
+            "lastUpdatedAt": "2026-12-09T02:31:34Z",
             "recentConclusions": [
               "skipped",
               "skipped",
@@ -727,7 +727,7 @@
             "dead": false,
             "streak": 0,
             "state": "healthy",
-            "ageHours": 0.71,
+            "ageHours": 0.15,
             "staleAfterHours": 48
           },
           {
@@ -762,7 +762,7 @@
             "dead": false,
             "streak": 0,
             "state": "healthy",
-            "ageHours": 2.56,
+            "ageHours": 3.08,
             "staleAfterHours": 48
           },
           {
@@ -830,7 +830,7 @@
             "dead": false,
             "streak": 0,
             "state": "healthy",
-            "ageHours": 3.85,
+            "ageHours": 4.37,
             "staleAfterHours": 48
           },
           {
@@ -843,7 +843,7 @@
             "dead": false,
             "streak": 0,
             "state": "healthy",
-            "ageHours": 1.15,
+            "ageHours": 1.67,
             "staleAfterHours": 48
           },
           {
@@ -867,7 +867,7 @@
             "dead": false,
             "streak": 0,
             "state": "healthy",
-            "ageHours": 1.36,
+            "ageHours": 1.88,
             "staleAfterHours": 48
           },
           {
@@ -883,17 +883,17 @@
           },
           {
             "name": "uptime-probe",
-            "lastConclusion": "success",
-            "lastUpdatedAt": "2026-12-09T02:06:02Z",
+            "lastConclusion": "cancelled",
+            "lastUpdatedAt": "2026-12-09T02:38:44Z",
             "recentConclusions": [
-              "success",
+              "cancelled",
               "success",
               "success"
             ],
             "dead": false,
             "streak": 0,
             "state": "healthy",
-            "ageHours": 0.06,
+            "ageHours": 0.03,
             "staleAfterHours": 48
           },
           {
@@ -924,14 +924,14 @@
     "newsroom-run": {
       "present": true,
       "source": "/api/newsroom-run.json",
-      "generatedAt": "2026-12-09T02:09:22.261Z",
-      "freshnessSeconds": 0,
+      "generatedAt": "2026-12-09T02:40:41.801Z",
+      "freshnessSeconds": 1,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
         "generatedBy": "scripts/build-newsroom-run.mjs",
-        "generatedAt": "2026-12-09T02:09:22.261Z",
+        "generatedAt": "2026-12-09T02:40:41.801Z",
         "publicSafe": true,
         "state": "observed",
         "workflow": {
@@ -966,7 +966,7 @@
           "note": "This receipt reports run-level workflow evidence and public corpus counts only."
         },
         "sourceHashes": {
-          "ciStatusSha256": "ef39f617b783e80891ddb5e5366281e4bcb0b7d78db7fdd3b26b998c93460b95",
+          "ciStatusSha256": "7e5f810acec0a27e17609433244105a3b7da4ca282168d6d37250a2dc660a409",
           "newsFeedSha256": "2feea7bcb4d7c553e4bd99cf87d9dd8fd6ed61aa33d2d92c39601864fb32c369",
           "workflowSha256": "a02e7660c6a288cb48cea744b2c2c9a653300662cf03ce88dc9bd7bd7b30e086"
         }
@@ -976,7 +976,7 @@
       "present": true,
       "source": "/api/promotion-receipt.json",
       "generatedAt": "2026-12-08T01:13:03.374Z",
-      "freshnessSeconds": 89779,
+      "freshnessSeconds": 91659,
       "staleAfterH": 336,
       "stale": false,
       "data": {
@@ -1095,7 +1095,7 @@
       "present": true,
       "source": "/api/site-health.json",
       "generatedAt": "2026-12-08T13:08:05.554Z",
-      "freshnessSeconds": 46877,
+      "freshnessSeconds": 48757,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1123,7 +1123,7 @@
       "present": true,
       "source": "/api/staging-health.json",
       "generatedAt": "2026-12-09T02:05:50.839Z",
-      "freshnessSeconds": 212,
+      "freshnessSeconds": 2092,
       "staleAfterH": 168,
       "stale": false,
       "data": {
@@ -1341,7 +1341,7 @@
       "present": true,
       "source": "/api/identity-migration-receipt.json",
       "generatedAt": "2026-08-26T01:25:14.581Z",
-      "freshnessSeconds": 9074648,
+      "freshnessSeconds": 9076528,
       "staleAfterH": 336,
       "stale": true,
       "data": {
@@ -1513,7 +1513,7 @@
       "present": true,
       "source": "/api/supabase-control-plane.json",
       "generatedAt": "2026-12-08T14:39:34.976Z",
-      "freshnessSeconds": 41388,
+      "freshnessSeconds": 43267,
       "staleAfterH": 168,
       "stale": false,
       "data": {
@@ -1586,7 +1586,7 @@
       "present": true,
       "source": "/api/geo-vitals.json",
       "generatedAt": "2026-12-09T02:05:53.334Z",
-      "freshnessSeconds": 209,
+      "freshnessSeconds": 2089,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1740,7 +1740,7 @@
       "present": true,
       "source": "/api/funnel-summary.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7783763,
+      "freshnessSeconds": 7785642,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2137,7 +2137,7 @@
       "present": true,
       "source": "/api/attention-pressure.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7783763,
+      "freshnessSeconds": 7785642,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2168,7 +2168,7 @@
       "present": true,
       "source": "/api/canonical-destination-reachability.json",
       "generatedAt": "2026-12-08T23:22:18.457Z",
-      "freshnessSeconds": 10024,
+      "freshnessSeconds": 11904,
       "staleAfterH": 36,
       "stale": false,
       "data": {
@@ -2555,7 +2555,7 @@
       "present": true,
       "source": "/api/public-status.json",
       "generatedAt": "2026-12-08T00:00:00.000Z",
-      "freshnessSeconds": 94163,
+      "freshnessSeconds": 96042,
       "staleAfterH": 720,
       "stale": false,
       "data": {
@@ -2618,7 +2618,7 @@
       "present": true,
       "source": "/api/security-posture.json",
       "generatedAt": "2026-12-09T00:00:00.000Z",
-      "freshnessSeconds": 7763,
+      "freshnessSeconds": 9642,
       "staleAfterH": 720,
       "stale": false,
       "data": {
