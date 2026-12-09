@@ -4,7 +4,7 @@
   "source": "api/commit-map.json (theme-classified, public commit subjects only)",
   "kind": "feedback-provenance",
   "note": "Recent forge moves in the areas people flag. A correlation surface, not a per-ticket link.",
-  "themeCount": 2,
+  "themeCount": 3,
   "themes": [
     {
       "key": "conversion",
@@ -49,9 +49,23 @@
       ]
     },
     {
+      "key": "speed",
+      "label": "Speed",
+      "count": 1,
+      "commits": [
+        {
+          "sha": "1dd416d7",
+          "move": "Built",
+          "tone": "forge",
+          "summary": "refresh compiled Vault portal and canonical release inputs",
+          "ts": "2026-12-09T05:38:02.000Z"
+        }
+      ]
+    },
+    {
       "key": "frontdoor",
       "label": "Front door",
-      "count": 3,
+      "count": 2,
       "commits": [
         {
           "sha": "d78bf2c8",
@@ -66,13 +80,6 @@
           "tone": "fix",
           "summary": "contracts preserve installer liveness and rendered menu coverage",
           "ts": "2026-12-09T03:13:27.000Z"
-        },
-        {
-          "sha": "83775e5b",
-          "move": "Fixed",
-          "tone": "fix",
-          "summary": "restore signed-in navigation and cost-free guidance",
-          "ts": "2026-12-08T13:00:55.000Z"
         }
       ]
     }
