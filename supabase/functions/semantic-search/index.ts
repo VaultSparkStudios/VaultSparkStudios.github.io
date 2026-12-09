@@ -1,100 +1,36 @@
 /**
- * semantic-search — "Ask the Vault": one grounded, cited answer for humans and agents.
- *
- * Request:  POST { query: string }            (legacy `sources` is accepted and ignored)
- * Response: {
- *   answer: string,                     // prose with [n] markers, '' when noAnswer
- *   citations: [{ n, title, url }],     // n matches the [n] markers, in order
- *   noAnswer: boolean,                  // true → no grounded answer; see suggestions
- *   suggestions: [{ title, url }],      // closest pages + safe defaults (noAnswer only)
- *   model: string | null,               // null when no model was called
- *   cached: boolean,
- *   corpusVersion: string,
- *   // Back-compat for assets/command-palette.js (Cmd+Enter synthesis):
- *   synthesis: string,                  // answer without [n] markers
- *   sources: [{ title, href, snippet }],
- * }
- *
- * Pipeline:
- *   1. Corpus — public-intelligence.json + /.well-known/llms-full.txt + the Desk
- *      JSON Feed, fetched with a 10-minute in-isolate cache and stale fallback,
- *      turned into ~80 citation-indexed passages by _shared/vaultGrounding.ts.
- *   2. Retrieval — BM25-lite picks the top 8 passages. If the best passage is
- *      below MIN_ANSWER_SCORE or covers too little of the question, return an
- *      honest no-answer with suggested links WITHOUT calling the model.
- *   3. Cache — 24h semantic_search_cache keyed on sha256(query | 'ask-vault' |
- *      corpus version). A changed feed changes the version, so stale answers
- *      are never served past a deploy.
- *   4. Cap — fail CLOSED (public, unauthenticated surface), checked after the
- *      cache so cached answers keep flowing once the cap trips.
- *   5. Model — static instructions (system) → grounding block (cache breakpoint)
- *      → question. The model may cite only the passages it was given; citations
- *      outside the range are dropped and an uncited reply becomes a no-answer.
- *
- * ── Measurement plan (cost per answer, before vs after) ──────────────────────
- * Every request writes one privacy-safe row to public.ask_vault_usage (migration
- * supabase-s368-ask-vault-usage.sql): outcome, model, input/output/cache tokens,
- * passages_sent, grounding_chars, corpus size + version, top score, coverage and
- * the USD estimate from _shared/modelPricing.ts. The same row is logged as one
- * `[ask-vault]` JSON line in the function logs. Spend still meters through
- * increment_ignis_meter under 'semantic-search', so the $2.50/day cap is
- * unchanged.
- *   Baseline (before): ignis_daily_meter rows for function_name='semantic-search'
- *     — usd / call_count for the 14 days before the deploy (the old path sent up
- *     to 6 term-overlap chunks with no citation contract; no per-call log exists,
- *     so the daily aggregate is the only baseline).
- *   After: ask_vault_usage_daily.usd_per_request and usd_per_paid_answer, plus
- *     the share of zero_token_no_answers + cache_hits (requests that cost $0).
- *   Read both after 14 days of traffic; the change is worth keeping if
- *     usd_per_request falls and model_no_answers stays under ~15% of answers
- *     (a higher share means the lexical gate is letting weak matches through).
- *   Prompt caching: watch cache_read_tokens. The grounding block carries the
- *     breakpoint; it only pays off when the same passage set repeats inside five
- *     minutes. If cache_create_tokens > 0 while cache_read_tokens stays ~0 for
- *     two weeks, set ASK_VAULT_PROMPT_CACHE=0 to drop the 25% write premium.
+ * Public Ask the Vault: cited excerpts from the studio's published corpus.
+ * BM25 retrieval, corpus-versioned caching and request limits remain in place.
+ * Cache misses use source excerpts; this endpoint never calls a paid model.
+ * Paid conversational Ask IGNIS retains its separate membership/quota checks.
+ * Existing cached answers may identify their historical model; cache reads
+ * and every newly produced answer use zero inference tokens.
  */
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2';
 import { enforceAiRequestLimit, verifiedAiUser } from '../_shared/aiRequestLimit.ts';
-import {
-  capExceededResponse,
-  isCapBreached,
-  isPaused,
-  meterCall,
-} from '../_shared/tokenMeter.ts';
 import { buildSearchCacheKey } from '../_shared/ignisCache.ts';
-import { HAIKU_MODEL, SONNET_MODEL, estimateUsd, modelRequestExtras } from '../_shared/modelPricing.ts';
 import {
-  ASK_VAULT_SYSTEM,
   DEFAULT_K,
-  MIN_ANSWER_SCORE,
   type AskVaultOutcome,
   type Citation,
   type CorpusIndex,
   type Passage,
   type Retrieval,
-  buildGroundingBlock,
   buildIndex,
   buildPassages,
-  buildQuestionBlock,
-  citationsFor,
   corpusVersion,
-  parseCitations,
   selectPassages,
   stripCitationMarkers,
   suggestionsFor,
   usageRow,
 } from '../_shared/vaultGrounding.ts';
 
-const ANTHROPIC_API = 'https://api.anthropic.com/v1/messages';
-const ANTHROPIC_VERSION = '2023-06-01';
-const DEFAULT_MODEL = SONNET_MODEL;
 const MAX_QUERY_LEN = 200;
 const MAX_OUTPUT_TOKENS = 400;
 const SEARCH_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const CORPUS_TTL_MS = 10 * 60 * 1000;
 const FEED_TIMEOUT_MS = 5000;
-const MODEL_TIMEOUT_MS = 25000;
 const CACHE_NAMESPACE = ['ask-vault-v1'];
 
 // supabase-js@2 from esm.sh ships generics that resolve to `never` without a
@@ -126,6 +62,11 @@ async function fetchText(url: string): Promise<string | null> {
   }
 }
 
+async function readLocalCorpusText(file: string): Promise<string | null> {
+  // Only fixed published files are read from the deployment's read-only mount.
+  try { return await Deno.readTextFile(`/public-corpus/${file}`); } catch { return null; }
+}
+
 function parseJson(text: string | null): unknown {
   if (!text) return null;
   try { return JSON.parse(text); } catch { return null; }
@@ -136,11 +77,12 @@ async function loadCorpus(): Promise<Corpus | null> {
   if (corpusInflight) return corpusInflight;
   const origin = (Deno.env.get('PUBLIC_SITE_ORIGIN') || 'https://vaultsparkstudios.com').replace(/\/$/, '');
   const intelUrl = Deno.env.get('PUBLIC_INTEL_URL') || `${origin}/api/public-intelligence.json`;
+  const localCorpus = Deno.env.get('SEMANTIC_SEARCH_CORPUS_SOURCE') === 'local';
   corpusInflight = (async () => {
     const [intelText, llmsFull, deskText] = await Promise.all([
-      fetchText(intelUrl),
-      fetchText(`${origin}/.well-known/llms-full.txt`),
-      fetchText(`${origin}/api/news-desk-feed.json`),
+      localCorpus ? readLocalCorpusText('api/public-intelligence.json') : fetchText(intelUrl),
+      localCorpus ? readLocalCorpusText('.well-known/llms-full.txt') : fetchText(`${origin}/.well-known/llms-full.txt`),
+      localCorpus ? readLocalCorpusText('api/news-desk-feed.json') : fetchText(`${origin}/api/news-desk-feed.json`),
     ]);
     const passages = buildPassages({ intel: parseJson(intelText), llmsFull, desk: parseJson(deskText) });
     // A partial fetch must not replace a fuller corpus we already hold.
@@ -188,7 +130,7 @@ async function setCachedSearch(
       created_at: new Date().toISOString(),
       expires_at: new Date(Date.now() + SEARCH_CACHE_TTL_MS).toISOString(),
     }, { onConflict: 'cache_key' });
-  } catch { /* non-fatal: the next identical query just pays again */ }
+  } catch { /* non-fatal: the next identical query retrieves from the corpus again */ }
 }
 
 // ── Measurement ──────────────────────────────────────────────────────────────
@@ -243,11 +185,6 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: cors });
 
-  if (isPaused()) return capExceededResponse(cors, 'paused');
-
-  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
-  if (!apiKey) return json({ error: 'Ask the Vault is unavailable right now.' }, 503);
-
   const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
   const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
   const supabase: Db = createClient(supabaseUrl, supabaseKey);
@@ -277,7 +214,7 @@ Deno.serve(async (req) => {
     return json(toWire(noAnswerPayload(retrieval, corpus.version, null), false));
   }
 
-  // ── S368 response cache: one paid answer per (query, corpus version) ──
+  // Existing corpus-versioned answers remain safe to read without inference.
   const cacheKey = supabaseUrl ? await buildSearchCacheKey(query, CACHE_NAMESPACE, corpus.version) : '';
   if (cacheKey) {
     const hit = await getCachedSearch(supabase, cacheKey);
@@ -287,95 +224,22 @@ Deno.serve(async (req) => {
     }
   }
 
-  // Public, unauthenticated surface: fail CLOSED if the meter is unreadable.
-  if (await isCapBreached(supabase, 'semantic-search', { failClosed: true })) {
-    await recordUsage(meterDb, usageRow({ outcome: 'capped', ...base }));
-    return capExceededResponse(cors, 'capped');
-  }
-
-  const sent = retrieval.passages;
-  const grounding = buildGroundingBlock(sent);
-  // Short, fully-covered questions with a strong match go to Haiku; the rest to Sonnet.
-  const model = (query.length < 40 && retrieval.coverage >= 0.999 && retrieval.topScore >= MIN_ANSWER_SCORE * 2.5)
-    ? HAIKU_MODEL
-    : DEFAULT_MODEL;
-  const promptCache = Deno.env.get('ASK_VAULT_PROMPT_CACHE') !== '0';
-
-  let claudeRes: Response;
-  try {
-    claudeRes = await fetch(ANTHROPIC_API, {
-      method: 'POST',
-      signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
-      headers: {
-        'x-api-key': apiKey,
-        'anthropic-version': ANTHROPIC_VERSION,
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({
-        model,
-        max_tokens: MAX_OUTPUT_TOKENS,
-        system: ASK_VAULT_SYSTEM,
-        messages: [{
-          role: 'user',
-          content: [
-            // Static-first order: instructions → passages (breakpoint) → question.
-            promptCache
-              ? { type: 'text', text: grounding, cache_control: { type: 'ephemeral' } }
-              : { type: 'text', text: grounding },
-            { type: 'text', text: buildQuestionBlock(query) },
-          ],
-        }],
-        ...modelRequestExtras(model),
-      }),
-    });
-  } catch (err) {
-    console.error('[ask-vault] anthropic fetch failed', err instanceof Error ? err.name : 'error');
-    await recordUsage(meterDb, usageRow({ outcome: 'upstream_error', model, passagesSent: sent.length, groundingChars: grounding.length, ...base }));
-    return json({ ...toWire(noAnswerPayload(retrieval, corpus.version, null), false), error: 'Ask the Vault is unavailable right now.' }, 502);
-  }
-
-  if (!claudeRes.ok) {
-    const errText = await claudeRes.text().catch(() => '');
-    console.error(`[ask-vault] anthropic ${claudeRes.status}: ${errText.slice(0, 200)}`);
-    await recordUsage(meterDb, usageRow({ outcome: 'upstream_error', model, passagesSent: sent.length, groundingChars: grounding.length, ...base }));
-    // Generic body: never echo the upstream error. The closest pages still help.
-    return json({ ...toWire(noAnswerPayload(retrieval, corpus.version, null), false), error: 'Ask the Vault is unavailable right now.' }, 502);
-  }
-
-  const out = await claudeRes.json();
-  const usedModel: string = out.model || model;
-  await meterCall(supabase, 'semantic-search', out.usage, usedModel);
-
-  const rawText = out.stop_reason === 'refusal'
-    ? ''
-    : (Array.isArray(out.content) ? out.content : [])
-      .filter((c: { type?: string }) => c?.type === 'text')
-      .map((c: { text?: string }) => c.text || '')
-      .join('');
-  const parsed = parseCitations(rawText, sent.length);
-
-  const payload: AskPayload = parsed.noAnswer
-    ? noAnswerPayload(retrieval, corpus.version, usedModel)
-    : {
-      answer: parsed.answer,
-      citations: citationsFor(parsed, sent),
-      noAnswer: false,
-      suggestions: [],
-      model: usedModel,
-      corpusVersion: corpus.version,
-    };
-
-  const outcome: AskVaultOutcome = parsed.noAnswer ? 'model_no_answer' : 'answer';
-  await recordUsage(meterDb, usageRow({
-    outcome,
-    model: usedModel,
-    usage: out.usage,
-    passagesSent: sent.length,
-    groundingChars: grounding.length,
-    usdEstimate: estimateUsd(usedModel, out.usage),
-    ...base,
-  }));
+  // Source excerpts keep public/Free search independent of inference budgets.
+  const excerpts = retrieval.passages.slice(0, 3);
+  const payload: AskPayload = {
+    answer: excerpts.map((passage, index) => {
+      const text = passage.text.length > 420
+        ? passage.text.slice(0, 420).replace(/\s+\S*$/, '') + '…'
+        : passage.text;
+      return 'From ' + passage.title + ': ' + text + ' [' + (index + 1) + ']';
+    }).join('\n\n'),
+    citations: excerpts.map((passage, index) => ({ n: index + 1, title: passage.title, url: passage.url })),
+    noAnswer: false,
+    suggestions: [],
+    model: null,
+    corpusVersion: corpus.version,
+  };
+  await recordUsage(meterDb, usageRow({ outcome: 'answer', model: null, passagesSent: 0, groundingChars: 0, usdEstimate: 0, ...base }));
   if (cacheKey) await setCachedSearch(supabase, cacheKey, payload);
-
   return json(toWire(payload, false));
 });

@@ -1703,7 +1703,9 @@
       }
     }
 
+    let portalIgnisQuotaVersion = 0;
     async function loadIgnisQuotaMeter(planKey) {
+      const version = ++portalIgnisQuotaVersion;
       const wrap  = document.getElementById('ignis-quota-meter');
       const value = document.getElementById('ignisQuotaValue');
       const bar   = document.getElementById('ignisQuotaBar');
@@ -1722,12 +1724,14 @@
       if (tier === 'free') {
         value.textContent = '—';
         setBar(0);
+        bar.setAttribute('aria-valuetext', 'Ask IGNIS is not included in Free membership');
         hint.innerHTML = 'Ask IGNIS opens with VaultSparked. <a href="/membership/#checkout-availability" style="color:var(--gold);font-weight:700;">Paid checkout unavailable</a>';
         return;
       }
 
       try {
         const { data: { session } } = await VSSupabase.auth.getSession();
+        if (version !== portalIgnisQuotaVersion) return;
         if (!session) { dark('Sign in again to see your IGNIS usage.'); return; }
 
         const now = new Date();
@@ -1740,6 +1744,7 @@
             .maybeSingle(),
           tier === 'vault_sparked' ? probeIgnisAccess(session) : Promise.resolve(null),
         ]);
+        if (version !== portalIgnisQuotaVersion) return;
         if (usage.error) throw usage.error;
 
         // No row yet means the function has never upserted for this month: 0 used is the truth.
@@ -1762,17 +1767,20 @@
         setBar(pct);
         bar.setAttribute('aria-valuetext', used + ' of ' + limit + ' questions used');
         if (remaining === 0) {
-          hint.innerHTML = 'Quota spent — resets on the 1st (UTC). <a href="/membership/#checkout-availability" style="color:#c084fc;font-weight:700;">Paid checkout unavailable</a>';
+          hint.innerHTML = 'Quota spent — resets on the 1st (UTC). <a href="/membership/#checkout-availability" style="color:var(--text);font-weight:700;text-decoration:underline;">Paid checkout unavailable</a>';
         } else {
           hint.textContent = remaining + ' left this month · resets on the 1st (UTC).';
         }
       } catch (err) {
+        if (version !== portalIgnisQuotaVersion) return;
         console.warn('[ignis-quota]', err);
         dark('Usage unavailable right now.');
       }
     }
 
+    let portalBenefitsVersion = 0;
     async function loadEternalIntelligencePanel(planKey) {
+      const version = ++portalBenefitsVersion;
       const el = document.getElementById('eternal-intelligence-content');
       if (!el) return;
 
@@ -1782,8 +1790,8 @@
       if (!isSparked) {
         // Free tier: ONE locked card, one link (S335 — no stacked paywalls).
         el.innerHTML = '<div style="padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);">'
-          + '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;">Locked Surface</div>'
-          + '<div style="font-size:0.92rem;color:var(--text);margin-bottom:0.45rem;">Ask IGNIS, the Sparked archive and beta keys, and the Eternal Dispatch briefing unlock with VaultSparked and VaultSparked Eternal.</div>'
+          + '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;">Your Free membership</div>'
+          + '<div style="font-size:0.92rem;color:var(--text);margin-bottom:0.45rem;">Games, your profile, ranks and challenges are free. VaultSparked adds 40 Ask IGNIS questions a month, archive access and beta keys. Eternal adds the Eternal Dispatch and no monthly question cap. Paid checkout is currently unavailable.</div>'
           + '<a href="/membership/#checkout-availability" style="display:inline-flex;align-items:center;gap:0.35rem;color:var(--gold);font-weight:700;text-decoration:none;">Checkout availability</a>'
           + '</div>';
         return;
@@ -1793,9 +1801,9 @@
         // Sparked (not Eternal): a digest the member can actually use — the three
         // newest Desk headlines — plus ONE upsell line. Replaces the second locked card.
         el.innerHTML = '<div style="padding:1rem 1.1rem;border-radius:14px;background:rgba(192,132,252,0.06);border:1px solid rgba(192,132,252,0.18);">'
-          + '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#c084fc;margin-bottom:0.5rem;">Your Sparked digest</div>'
+          + '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--text);margin-bottom:0.5rem;">Your Sparked digest</div>'
           + '<div id="sparked-digest-list" style="display:flex;flex-direction:column;gap:0.45rem;font-size:0.88rem;color:var(--dim);">Loading the Desk…</div>'
-          + '<div style="font-size:0.8rem;color:var(--muted);margin-top:0.7rem;">VaultSparked Eternal adds unlimited IGNIS and the Eternal Dispatch briefing → <a href="/membership/#checkout-availability" style="color:#c084fc;font-weight:700;">Checkout unavailable</a></div>'
+          + '<div style="font-size:0.8rem;color:var(--muted);margin-top:0.7rem;">VaultSparked Eternal adds unlimited IGNIS and the Eternal Dispatch briefing → <a href="/membership/#checkout-availability" style="color:var(--text);font-weight:700;text-decoration:underline;">Checkout unavailable</a></div>'
           + '</div>';
         loadSparkedDigest();
         return;
@@ -1805,6 +1813,7 @@
 
       try {
         const { data: { session } } = await VSSupabase.auth.getSession();
+        if (version !== portalBenefitsVersion) return;
         if (!session) {
           el.innerHTML = '<div style="color:var(--dim);font-size:0.85rem;">Session expired. Sign in again to read Eternal Dispatch.</div>';
           return;
@@ -1822,6 +1831,7 @@
           body: JSON.stringify({ probe: true }),
         });
         const probeBody = await probeRes.json().catch(function () { return null; });
+        if (version !== portalBenefitsVersion) return;
         if (!probeRes.ok || !probeBody) {
           throw new Error((probeBody && probeBody.error) || 'Eternal Dispatch is unavailable right now.');
         }
@@ -1829,8 +1839,7 @@
         var preview = probeBody.preview || {};
         el.innerHTML = '<div style="display:grid;gap:0.55rem;">'
           + '<div style="font-size:0.82rem;color:var(--muted);">Eternal access confirmed. Queue status: '
-          + (preview.revealCount || 0) + ' reveal window' + ((preview.revealCount || 0) === 1 ? '' : 's')
-          + ' · ' + (preview.creditCount || 0) + ' credit' + ((preview.creditCount || 0) === 1 ? '' : 's') + '.</div>'
+          + (preview.revealCount || 0) + ' upcoming reveal' + ((preview.revealCount || 0) === 1 ? '' : 's') + '.</div>'
           + '<div style="color:var(--dim);font-size:0.85rem;">Loading Eternal Dispatch…</div>'
           + '</div>';
 
@@ -1841,6 +1850,7 @@
           },
         });
         const body = await res.json().catch(function () { return null; });
+        if (version !== portalBenefitsVersion) return;
         if (!res.ok || !body) {
           throw new Error((body && body.error) || 'Eternal Dispatch is unavailable right now.');
         }
@@ -1851,7 +1861,7 @@
 
         const sectionHtml = sections.map(function (section) {
           return '<div style="padding:0.85rem 0.95rem;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">'
-            + '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#c084fc;margin-bottom:0.38rem;">' + escHtml(section.heading || 'Dispatch') + '</div>'
+            + '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--text);margin-bottom:0.38rem;">' + escHtml(section.heading || 'Dispatch') + '</div>'
             + '<div style="font-size:0.86rem;line-height:1.65;color:var(--muted);">' + escHtml(section.body || 'No signal yet.') + '</div>'
             + '</div>';
         }).join('');
@@ -1865,20 +1875,20 @@
                 + '<div style="font-size:0.86rem;font-weight:700;color:var(--text);">' + escHtml(reveal.title || 'Sealed Signal') + '</div>'
                 + '<div style="font-size:0.79rem;line-height:1.6;color:var(--muted);margin-top:0.2rem;">' + escHtml(reveal.description || 'No signal on that reveal yet.') + '</div>'
                 + '</div>'
-                + '<div style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#7EC9FF;white-space:nowrap;">Reveals ' + escHtml(revealDate) + '</div>'
+                + '<div style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--text);white-space:nowrap;">Reveals ' + escHtml(revealDate) + '</div>'
                 + '</div>'
                 + '</a>';
             }).join('')
           : '<div style="padding:0.85rem 0.95rem;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);font-size:0.82rem;color:var(--muted);">No sealed projects are inside the 48-hour reveal window yet.</div>';
 
         el.innerHTML = '<div style="display:grid;gap:0.95rem;">'
-          + '<div style="padding:1rem 1.05rem;border-radius:16px;background:linear-gradient(145deg,rgba(55,24,89,0.35),rgba(14,18,32,0.92));border:1px solid rgba(192,132,252,0.18);">'
-          + '<div style="font-size:0.7rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#c084fc;margin-bottom:0.38rem;">' + escHtml(dispatch.title || 'Eternal Dispatch') + '</div>'
+          + '<div style="padding:1rem 1.05rem;border-radius:16px;background:rgba(139,92,246,0.08);border:1px solid rgba(192,132,252,0.18);">'
+          + '<div style="font-size:0.7rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--text);margin-bottom:0.38rem;">' + escHtml(dispatch.title || 'Eternal Dispatch') + '</div>'
           + '<div style="font-size:0.92rem;color:var(--text);line-height:1.65;">' + escHtml(dispatch.dek || 'Private studio briefing.') + '</div>'
           + '</div>'
           + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;">' + sectionHtml + '</div>'
           + '<div>'
-          + '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#7EC9FF;margin-bottom:0.45rem;">48-Hour Reveal Window</div>'
+          + '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--text);margin-bottom:0.45rem;">48-Hour Reveal Window</div>'
           + '<div style="display:grid;gap:0.65rem;">' + revealHtml + '</div>'
           + '</div>'
           // S368: no "Eternal Credits Queue" — game/studio credits are listed under
@@ -1886,8 +1896,9 @@
           // present a queue for a perk the membership page says is not offered.
           + '</div>';
       } catch (err) {
+        if (version !== portalBenefitsVersion) return;
         el.innerHTML = '<div style="padding:0.9rem 1rem;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);font-size:0.82rem;color:var(--muted);">'
-          + escHtml((err && err.message) || 'Eternal Dispatch is unavailable right now.')
+          + 'Your Eternal Dispatch could not be loaded. Please try again later. Your membership has not changed.'
           + '</div>';
       }
     }

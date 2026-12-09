@@ -10,6 +10,9 @@ const root = process.cwd();
 const checkMode = process.argv.includes('--check');
 
 const SHELL_ASSETS = [
+  { key: 'accountChip', source: 'assets/account-chip.js', stem: 'account-chip.shell', attribute: 'src' },
+  { key: 'accountChipLoader', source: 'assets/account-chip-loader.js', stem: 'account-chip-loader.shell', attribute: 'src' },
+  { key: 'signedInState', source: 'assets/signed-in-state.js', stem: 'signed-in-state.shell', attribute: 'src' },
   { key: 'studioPagesStyle', source: 'assets/studio-pages.css', stem: 'studio-pages.shell', attribute: 'href' },
   { key: 'contentReport', source: 'assets/report-content.js', stem: 'report-content.shell', attribute: 'src' },
   { key: 'projectWaitlist', source: 'assets/notify-me.js', stem: 'notify-me.shell', attribute: 'src' },
@@ -161,6 +164,7 @@ const SHELL_ASSETS = [
 // The child is rewritten to its fingerprint before the parent is hashed, so a
 // child change rotates the parent too and both ride the content lane together.
 const NESTED_SHELL_REFERENCES = {
+  accountChipLoader: ['accountChip'],
   homeIdleLoader: ['vaultPulse', 'trustDepth', 'recentShips'],
   membershipIdleLoader: ['membershipInterview'],
 };

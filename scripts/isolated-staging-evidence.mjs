@@ -7,12 +7,13 @@ import { REPOSITORY, sha256, requireFact as need, isHash, validatePublisherPolic
 import { canonical, readOwned, verifyFrozenSource, restoreStagedBuildView, githubApi, validateDeployment, validateInstallation, validateRequest,
   makeRequest, publishMetadata, findObservation, findRequest, admitRuntime, invokeProtectedObserver, observationFromProtected, invokeInstallProjection, invokeNativeInstallProjection, invokeNativeInstallProjectionS418, validateObserverDescriptor, validateSelectedProtectedBroker, loadRuntimeContext, loadHistoricalStageContext, makeWorkerUploadRequest, makeProductionPostflightRequest, checkProductionWorkerUpload, admitProductionPhaseRequest, invokeProductionPostflight, admitProductionPostflightObservation, makeStagingRequest, nativeObservationFromProtected, makeProductionFinalizationObservation } from './lib/isolated-staging-evidence.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+import {invokeNativeInstallProjectionCurrent} from './lib/isolated-staging-evidence.mjs';
 const args=process.argv.slice(2);
 if (!args.length || (args.length===1 && args[0]==='--help')) {
   console.log('isolated-staging-evidence: inert. Explicit --project-install / --publish-install / --request / --receive / --observe; unresolved publisher/observer refuses.');
 } else {
   try {
-    need(['--restore-staged-build-view','--project-install','--publish-install','--request','--receive','--observe','--find-request','--publish-install-native','--publish-install-native-s418','--publish-worker-upload','--check-worker-upload','--request-production-postflight','--receive-production-postflight','--observe-production-postflight','--publish-finalization'].includes(args[0]),'broker-mode');
+    need(['--restore-staged-build-view','--project-install','--publish-install','--request','--receive','--observe','--find-request','--publish-install-native','--publish-install-native-s418','--publish-install-native-current','--publish-worker-upload','--check-worker-upload','--request-production-postflight','--receive-production-postflight','--observe-production-postflight','--publish-finalization'].includes(args[0]),'broker-mode');
     const flags={};
     for (const arg of args.slice(1)) {
       const match=arg.match(/^--([a-z][a-z0-9-]*)=([^\r\n]+)$/); need(match && !flags[match[1]],'broker-argument'); flags[match[1]]=match[2];
@@ -29,12 +30,13 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
       '--publish-install':['source-commit','runtime-bindings','runtime-bindings-sha256'],
       '--publish-install-native':['source-commit','runtime-bindings','runtime-bindings-sha256','native-runtime','native-runtime-sha256','channel','actor-ready'],
       '--publish-install-native-s418':['source-commit','runtime-bindings','runtime-bindings-sha256','native-runtime','native-runtime-sha256','channel','actor-ready'],
+      '--publish-install-native-current':['source-commit','runtime-bindings','runtime-bindings-sha256','channel','actor-ready'],
       '--find-request':['source-commit','workflow-run-id','workflow-run-attempt','workflow-path','installation-deployment-id','installation-payload-sha256',...(flags.phase?['phase']:[])],
       '--publish-worker-upload':['source-commit','isolated-staging-context','isolated-staging-context-sha256'],
       '--check-worker-upload':['source-commit','installation-deployment-id','installation-payload-sha256','worker-upload-deployment-id','worker-upload-payload-sha256'],
       '--request-production-postflight':['source-commit','installation-deployment-id','installation-payload-sha256','worker-upload-deployment-id','worker-upload-payload-sha256','isolated-staging-context','isolated-staging-context-sha256'],
       '--receive-production-postflight':['source-commit','installation-deployment-id','installation-payload-sha256','request-deployment-id','request-payload-sha256','output'],
-      '--observe-production-postflight':['source-commit','installation-deployment-id','installation-payload-sha256','request-deployment-id','request-payload-sha256',...(Object.hasOwn(flags,'channel')?['channel']:[])],
+      '--observe-production-postflight':['source-commit','installation-deployment-id','installation-payload-sha256','request-deployment-id','request-payload-sha256',...(Object.hasOwn(flags,'channel')?['channel']:[]),...(Object.hasOwn(flags,'actor-ready')?['actor-ready']:[])],
       '--publish-finalization':['source-commit','isolated-staging-context','isolated-staging-context-sha256'],
     };
     need(Object.keys(flags).sort().join('\0')===[...perMode[args[0]]].sort().join('\0'),'mode-argument-set');
@@ -44,7 +46,7 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
       if(name==='workflow-run-id'||name==='workflow-run-attempt')need(/^[1-9][0-9]*$/.test(value)&&Number.isSafeInteger(Number(value)),'argument-run-id');
     }
     if(flags.output)need(/^\.cache\/[A-Za-z0-9_/-]+[.]json$/.test(flags.output)&&!flags.output.includes('..'),'runtime-output');
-    const compiledModes=['--restore-staged-build-view','--request','--receive','--publish-worker-upload','--check-worker-upload','--request-production-postflight','--receive-production-postflight','--observe-production-postflight','--publish-finalization'];
+    const compiledModes=['--restore-staged-build-view','--request','--receive','--publish-worker-upload','--check-worker-upload','--request-production-postflight','--receive-production-postflight','--observe-production-postflight','--publish-finalization','--publish-install-native-current'];
     const frozen=verifyFrozenSource(ROOT,flags['source-commit'],compiledModes.includes(args[0])?{candidateArtifact:'compiled-build'}:{});
     const policy=validatePublisherPolicy(JSON.parse(readOwned(ROOT,'config/isolated-staging-admission.json')));
     async function localGithub(action, callback) {
@@ -94,10 +96,12 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
       const selector={workflowRunId:Number(flags['workflow-run-id']),workflowRunAttempt:Number(flags['workflow-run-attempt']),
         workflowPath:flags['workflow-path'],installationDeploymentId:Number(flags['installation-deployment-id']),installationPayloadSha256:flags['installation-payload-sha256'],...(flags.phase?{phase:flags.phase}:{})};
       console.log(JSON.stringify(await localGithub('isolated-staging-request-discovery',api=>findRequest(api,policy,frozen,selector))));
-    } else if(['--project-install','--publish-install','--publish-install-native','--publish-install-native-s418'].includes(args[0])) {
+    } else if(['--project-install','--publish-install','--publish-install-native','--publish-install-native-s418','--publish-install-native-current'].includes(args[0])) {
       need(Object.keys(flags).every(k=>['source-commit','runtime-bindings','runtime-bindings-sha256','output','native-runtime','native-runtime-sha256','channel','actor-ready'].includes(k)),'install-project-arguments');
       const bindings=parseBoundedJson(readOwned(ROOT,flags['runtime-bindings'],65536),flags['runtime-bindings-sha256']);
-      const envelope=args[0]==='--publish-install-native-s418'
+      const envelope=args[0]==='--publish-install-native-current'
+        ?await invokeNativeInstallProjectionCurrent(ROOT,policy,frozen,bindings,flags.channel,flags['actor-ready'])
+        :args[0]==='--publish-install-native-s418'
         ?await invokeNativeInstallProjectionS418(ROOT,policy,frozen,bindings,{file:flags['native-runtime'],sha256:flags['native-runtime-sha256']},flags.channel,flags['actor-ready'])
         :args[0]==='--publish-install-native'
         ?await invokeNativeInstallProjection(ROOT,policy,frozen,bindings,{file:flags['native-runtime'],sha256:flags['native-runtime-sha256']},flags.channel,flags['actor-ready'])
@@ -133,14 +137,14 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
         if(args[0]==='--observe-production-postflight'){
           need(request.schemaVersion===2&&request.phase==='production-postflight'&&(!Object.hasOwn(flags,'channel')||['chrome','msedge','chromium'].includes(flags.channel)),'observer-fixed-production-phase');
           const context=await admitProductionPhaseRequest({api,policy,frozen,installationId,installationHash,requestId,requestHash,baseHistoryText,runId:request.workflowRunId,runAttempt:request.workflowRunAttempt});
-          console.log(JSON.stringify(await publishMetadata(api,policy,frozen,await invokeProductionPostflight(ROOT,policy,context,flags.channel??null))));return;
+          console.log(JSON.stringify(await publishMetadata(api,policy,frozen,await invokeProductionPostflight(ROOT,policy,context,flags.channel??null,flags['actor-ready']))));return;
         }
         need(request.schemaVersion===1||request.schemaVersion===2&&request.phase==='staging-preflight','observer-fixed-stage-phase');
         const run=await api('GET',`/actions/runs/${request.workflowRunId}`);
         need(run.head_sha===frozen.sourceCommit && run.id===request.workflowRunId && run.run_attempt===request.workflowRunAttempt
           && run.path===request.workflowPath && policy.workflowPaths.includes(run.path) && run.event==='workflow_dispatch','observer-workflow-run');
         const bindings=parseBoundedJson(readOwned(ROOT,flags['runtime-bindings'],65536),flags['runtime-bindings-sha256']);
-        const raw=invokeProtectedObserver(ROOT,policy,frozen,request,installation,bindings);
+        const raw=await invokeProtectedObserver(ROOT,policy,frozen,request,installation,bindings);
         const observation=installation.schemaVersion===2?await nativeObservationFromProtected(ROOT,api,raw,request,requestId,requestHash,installation,policy):observationFromProtected(raw,request,requestId,requestHash,installation,policy.protectedObserver);
         console.log(JSON.stringify(await publishMetadata(api,policy,frozen,observation)));
       } else {

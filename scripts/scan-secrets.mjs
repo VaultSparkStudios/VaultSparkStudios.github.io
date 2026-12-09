@@ -134,8 +134,8 @@ function isKnownPublicToken(line, matched, pat, relPath) {
   // capture filename in the capture tool's fixed format and the match lies
   // inside that filename. Anything else on any other line still reaches the
   // scanner.
-  // The archived copy of a superseded receipt has the same format.
-  if (pat.type === 'cf-maybe' && /^docs\/visual-qa\/(?:LATEST|history--LATEST--[0-9a-f]{8,64})\.json$/.test(relPath.replace(/\\/g, '/'))) {
+  // The archived copy and exact S420 account-routes companion use this format.
+  if (pat.type === 'cf-maybe' && /^docs\/visual-qa\/(?:LATEST|S420-ACCOUNT-ROUTES|history--LATEST--[0-9a-f]{8,64})\.json$/.test(relPath.replace(/\\/g, '/'))) {
     const capture = line.match(/^\s*"file":\s*"(20\d{2}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-[0-9a-f]{16}--[a-z0-9-]+\.png)",?\s*$/);
     if (capture && capture[1].includes(matched)) return true;
   }
@@ -628,6 +628,17 @@ if (args.includes('--self-test')) {
   for (const wrong of ['docs/visual-qa/OTHER-R18.json', 'docs/visual-qa/history--OTHER-R18--' + 'a'.repeat(64) + '.json', 'docs/visual-qa/S434-MEMBER-STATES-R0.json', 'docs/visual-qa/S434-MEMBER-STATES-R018.json', 'docs/visual-qa/S434-MEMBER-STATES-R18-extra.json', 'api/S434-MEMBER-STATES-R18.json']) {
     tests.push(['unreviewed named receipt path still scans: ' + wrong, scanContent(wrong, namedLine).some(f => f.type === 'cf-maybe')]);
   }
+  // Exact S420 companion: public PNG filename classification only.
+  const accountReceipt = 'docs/visual-qa/S420-ACCOUNT-ROUTES.json';
+  const accountLine = '      "file": "2026-12-08T08-57-56-508Z-6304adc2779add88--investor-portal-dark-1366.png",';
+  const accountToken = accountLine.match(heuristic.regex)?.[0];
+  tests.push(['account companion dated filename clean', scanContent(accountReceipt, accountLine).length === 0]);
+  tests.push(['account companion other field still scans', scanContent(accountReceipt, accountLine.replace('"file"', '"token"')).some(f=>f.type==='cf-maybe')]);
+  tests.push(['account companion mixed fields still scan', scanContent(accountReceipt, accountLine+' "token": "'+fakeGithub+'"').some(f=>f.type==='cf-maybe')]);
+  tests.push(['account companion high-confidence secret still scans', scanContent(accountReceipt, '"token": "'+fakeGithub+'"').some(f=>f.type==='github')]);
+  tests.push(['account companion high-confidence type never exempt', !isKnownPublicToken(accountLine, accountToken, {type:'github'}, accountReceipt)]);
+  tests.push(['account companion filename traversal still scans', scanContent(accountReceipt, accountLine.replace('"2026-', '"../2026-')).some(f=>f.type==='cf-maybe')]);
+  for(const wrong of ['api/S420-ACCOUNT-ROUTES.json','docs/visual-qa/OTHER.json','docs/visual-qa/S420-ACCOUNT-ROUTES-extra.json','docs/visual-qa/../visual-qa/S420-ACCOUNT-ROUTES.json','docs/visual-qa/history--S420-ACCOUNT-ROUTES--'+'a'.repeat(64)+'.json']) tests.push(['account companion other path still scans '+wrong, scanContent(wrong,accountLine).some(f=>f.type==='cf-maybe')]);
   for (const [name, ok] of tests) process.stdout.write(`${ok ? '✓' : '✗'} ${name}\n`);
   process.exit(tests.every(([, ok]) => ok) ? 0 : 1);
 } else {

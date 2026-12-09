@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assertCanonicalSpeculationBlock } from './lib/speculation-rules.mjs';
 import { ORG_REF } from './lib/org-entity.mjs';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
@@ -27,6 +28,7 @@ function parseSchemaBlocks(html) {
 }
 
 function insertSchemaAfterBreadcrumb(html, newBlock) {
+  if (html.includes('<!-- vs-speculation:start -->')) assertCanonicalSpeculationBlock(html);
   // Keep durable schema outside the replaceable speculation-rules marker.
   // The old “last </script>” insertion landed inside that marker once
   // speculation rules became the final head script; propagate-nav then

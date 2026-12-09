@@ -6,6 +6,7 @@ import path from 'node:path';
 import {promotionMode} from '../check-production-promotion-gate.mjs';
 import {resolveScope} from '../check-promotion-scope.mjs';
 import {spawnSync} from '../lib/safe-spawn.mjs';
+import {listTree,catFileBatch} from '../lib/git-tree-source.mjs';
 import {PREFLIGHT_CHECKS,validateProductionMetadataFinalization} from '../lib/production-postflight.mjs';
 import {shellPaths} from '../lib/shell-parity.mjs';
 import {createStagingDeployReceipt,validateStagingDeployReceipt} from '../lib/staging-deploy-receipt.mjs';
@@ -251,8 +252,17 @@ await test('raw G closure binds direct and transitive executed helper bytes',()=
  const source=fs.readFileSync(new URL('../lib/isolated-staging-evidence.mjs',import.meta.url),'utf8');
  const start=source.indexOf('export function verifyFrozenSource'),end=source.indexOf('/** Relative imports',start);
  const local=new Map(blobs);
+ const objectRows=[...blobs].map(([file,raw])=>({file,raw,oid:sha256(raw)}));
+ const runGit=(_root,args,options)=>{
+  if(args[0]==='ls-tree')return{status:0,stdout:objectRows.map(r=>'100644 blob '+r.oid+' '+r.raw.length+'\t'+r.file+'\0').join('')};
+  assert.deepEqual(args,['cat-file','--batch']);
+  const oids=options.input.trimEnd().split('\n');assert(oids.every(oid=>/^[a-f0-9]{64}$/.test(oid)));
+  return{status:0,stdout:Buffer.concat(oids.map(oid=>{const r=objectRows.find(r=>r.oid===oid);assert(r,'only actual committed fixture OIDs');return Buffer.concat([Buffer.from(oid+' blob '+r.raw.length+'\n'),r.raw,Buffer.from('\n')]);}))};
+ };
  const context={isHash:(v,n)=>new RegExp(`^[a-f0-9]{${n}}$`).test(v),need:(v,c)=>{if(!v)throw Error(c);},sha256,canonical,
-  exactKeys,verifierSourceClosure,readOwned:(_root,file)=>local.get(file),process,
+  exactKeys,verifierSourceClosure,CONTRACT_FILES,path,Buffer,
+  listTree:(root,rev)=>listTree(root,rev,{runGit}),catFileBatch:(root,items,options)=>catFileBatch(root,items,{...options,runGit}),
+  readOwned:(_root,file)=>local.get(file),process,
   spawnSync:(cmd,args)=>{assert.equal(cmd,'git');return{status:0,stdout:args[0]==='rev-parse'?Buffer.from(args[1]==='HEAD'?G+'\n':tree+'\n'):blobs.get(args[2].slice(41))};}};
  vm.createContext(context);vm.runInContext(source.slice(start,end).replaceAll('export function ','function '),context);
  assert.equal(context.verifyFrozenSource('/offline',G).sourceTreeSha,tree);

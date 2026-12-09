@@ -6,6 +6,7 @@
  * Usage: node scripts/propagate-nav.mjs [--dry-run]
  */
 
+import { renderSpeculationBlock } from './lib/speculation-rules.mjs';
 import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
 import { join, relative, dirname } from 'path';
 
@@ -611,35 +612,10 @@ for (const { full, rel } of files) {
   }
 
   // S126: Speculation Rules — prerender same-origin nav-target pages on hover.
-  // type="speculationrules" is data-not-code; modern CSP exempts it from script-src.
+  // Inline speculation JSON remains subject to the page CSP.
   // Refreshable via marker comments (re-runs replace the block in place).
   if (html.includes('</head>')) {
-    const speculationBlock = `<!-- vs-speculation:start -->
-  <script type="speculationrules">
-  {
-    "prerender": [
-      {
-        "where": {
-          "and": [
-            { "href_matches": "/*" },
-            { "not": { "href_matches": "/vault-member/*" } },
-            { "not": { "href_matches": "/investor-portal/*" } },
-            { "not": { "href_matches": "/admin/*" } },
-            { "not": { "href_matches": "/api/*" } },
-            { "not": { "href_matches": "/*/admin/*" } },
-            { "not": { "selector_matches": "[data-no-prerender]" } },
-            { "not": { "selector_matches": ".no-prerender" } }
-          ]
-        },
-        "eagerness": "moderate"
-      }
-    ],
-    "prefetch": [
-      { "where": { "href_matches": "/*" }, "eagerness": "conservative" }
-    ]
-  }
-  </script>
-  <!-- vs-speculation:end -->`;
+    const speculationBlock = renderSpeculationBlock();
     const specRegex = /<!-- vs-speculation:start -->[\s\S]*?<!-- vs-speculation:end -->/;
     if (specRegex.test(html)) {
       html = html.replace(specRegex, speculationBlock);

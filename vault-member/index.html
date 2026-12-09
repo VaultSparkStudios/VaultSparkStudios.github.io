@@ -35,7 +35,7 @@
   <script defer src="/assets/theme-toggle.shell-c2c9a3a78c.js"></script>
   <script src="../assets/turnstile.shell-73dd11ddde.js" defer></script>
 
-  <link rel="stylesheet" href="/vault-member/portal.shell-9a5f756886.css" />
+  <link rel="stylesheet" href="/vault-member/portal.shell-b9b2dcf6c5.css" />
   <link rel="stylesheet" href="/vault-member/account-data.shell-e6330c4a18.css" />
 
   <!-- All portal styles moved to portal.css -->
@@ -55,21 +55,95 @@
       {
         "where": {
           "and": [
-            { "href_matches": "/*" },
-            { "not": { "href_matches": "/vault-member/*" } },
-            { "not": { "href_matches": "/investor-portal/*" } },
-            { "not": { "href_matches": "/admin/*" } },
-            { "not": { "href_matches": "/api/*" } },
-            { "not": { "href_matches": "/*/admin/*" } },
-            { "not": { "selector_matches": "[data-no-prerender]" } },
-            { "not": { "selector_matches": ".no-prerender" } }
+            {
+              "href_matches": "/*"
+            },
+            {
+              "not": {
+                "href_matches": [
+                  "/login",
+                  "/login/*",
+                  "/auth",
+                  "/auth/*",
+                  "/api",
+                  "/api/*",
+                  "/sign-out",
+                  "/sign-out/*",
+                  "/signout",
+                  "/signout/*",
+                  "/logout",
+                  "/logout/*",
+                  "/vault-member",
+                  "/vault-member/*",
+                  "/investor-portal",
+                  "/investor-portal/*",
+                  "/admin",
+                  "/admin/*",
+                  "/*/admin/*"
+                ]
+              }
+            },
+            {
+              "not": {
+                "selector_matches": "[data-no-prerender]"
+              }
+            },
+            {
+              "not": {
+                "selector_matches": ".no-prerender"
+              }
+            }
           ]
         },
         "eagerness": "moderate"
       }
     ],
     "prefetch": [
-      { "where": { "href_matches": "/*" }, "eagerness": "conservative" }
+      {
+        "where": {
+          "and": [
+            {
+              "href_matches": "/*"
+            },
+            {
+              "not": {
+                "href_matches": [
+                  "/login",
+                  "/login/*",
+                  "/auth",
+                  "/auth/*",
+                  "/api",
+                  "/api/*",
+                  "/sign-out",
+                  "/sign-out/*",
+                  "/signout",
+                  "/signout/*",
+                  "/logout",
+                  "/logout/*",
+                  "/vault-member",
+                  "/vault-member/*",
+                  "/investor-portal",
+                  "/investor-portal/*",
+                  "/admin",
+                  "/admin/*",
+                  "/*/admin/*"
+                ]
+              }
+            },
+            {
+              "not": {
+                "selector_matches": "[data-no-prerender]"
+              }
+            },
+            {
+              "not": {
+                "selector_matches": ".no-prerender"
+              }
+            }
+          ]
+        },
+        "eagerness": "conservative"
+      }
     ]
   }
   </script>
@@ -496,7 +570,7 @@
             </section>
 
             <div class="dash-panel dashboard-full" id="eternal-intelligence-panel">
-              <h3>Eternal Intelligence</h3>
+              <h3>Membership benefits</h3>
               <div id="eternal-intelligence-content">
                 <div style="color:var(--dim);font-size:0.85rem;">Loading…</div>
               </div>
@@ -1395,9 +1469,9 @@
   <script src="portal-core.js" defer></script>
   <script src="age-screen.js" defer></script>
   <script src="/vault-member/account-data.shell-054011fd5a.js" defer></script>
-  <script src="/vault-member/portal-auth.shell-567e4d4bd8.js" defer></script>
+  <script src="/vault-member/portal-auth.shell-382986c46a.js" defer></script>
   <script src="portal-loop.js" defer></script>
-  <script src="/vault-member/portal-dashboard.shell-e8e413b2f1.js" defer></script>
+  <script src="/vault-member/portal-dashboard.shell-7a74cbd1c6.js" defer></script>
   <script src="portal-features.js" defer></script>
   <script src="portal-challenges.js" defer></script>
   <script src="/vault-member/portal-settings.shell-ea189f913d.js" defer></script>
@@ -1434,5 +1508,8 @@
 <script src="/assets/schema-injector.shell-33115efcde.js" defer></script>
 <script src="/assets/nav-sheet.shell-c0fddc0c73.js" defer></script>
 <script src="/assets/obelisk-seal-entry.shell-281c25ac75.js" defer></script>
+<!-- Shared signed-in header; Obelisk remains the identity authority. -->
+<script src="/assets/signed-in-state.shell-48078db84d.js" defer></script>
+<script src="/assets/account-chip-loader.shell-05345bd593.js" defer></script>
 </body>
 </html>

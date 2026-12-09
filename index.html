@@ -1407,21 +1407,95 @@
       {
         "where": {
           "and": [
-            { "href_matches": "/*" },
-            { "not": { "href_matches": "/vault-member/*" } },
-            { "not": { "href_matches": "/investor-portal/*" } },
-            { "not": { "href_matches": "/admin/*" } },
-            { "not": { "href_matches": "/api/*" } },
-            { "not": { "href_matches": "/*/admin/*" } },
-            { "not": { "selector_matches": "[data-no-prerender]" } },
-            { "not": { "selector_matches": ".no-prerender" } }
+            {
+              "href_matches": "/*"
+            },
+            {
+              "not": {
+                "href_matches": [
+                  "/login",
+                  "/login/*",
+                  "/auth",
+                  "/auth/*",
+                  "/api",
+                  "/api/*",
+                  "/sign-out",
+                  "/sign-out/*",
+                  "/signout",
+                  "/signout/*",
+                  "/logout",
+                  "/logout/*",
+                  "/vault-member",
+                  "/vault-member/*",
+                  "/investor-portal",
+                  "/investor-portal/*",
+                  "/admin",
+                  "/admin/*",
+                  "/*/admin/*"
+                ]
+              }
+            },
+            {
+              "not": {
+                "selector_matches": "[data-no-prerender]"
+              }
+            },
+            {
+              "not": {
+                "selector_matches": ".no-prerender"
+              }
+            }
           ]
         },
         "eagerness": "moderate"
       }
     ],
     "prefetch": [
-      { "where": { "href_matches": "/*" }, "eagerness": "conservative" }
+      {
+        "where": {
+          "and": [
+            {
+              "href_matches": "/*"
+            },
+            {
+              "not": {
+                "href_matches": [
+                  "/login",
+                  "/login/*",
+                  "/auth",
+                  "/auth/*",
+                  "/api",
+                  "/api/*",
+                  "/sign-out",
+                  "/sign-out/*",
+                  "/signout",
+                  "/signout/*",
+                  "/logout",
+                  "/logout/*",
+                  "/vault-member",
+                  "/vault-member/*",
+                  "/investor-portal",
+                  "/investor-portal/*",
+                  "/admin",
+                  "/admin/*",
+                  "/*/admin/*"
+                ]
+              }
+            },
+            {
+              "not": {
+                "selector_matches": "[data-no-prerender]"
+              }
+            },
+            {
+              "not": {
+                "selector_matches": ".no-prerender"
+              }
+            }
+          ]
+        },
+        "eagerness": "conservative"
+      }
     ]
   }
   </script>
@@ -1650,23 +1724,28 @@
           <div><p class="eyebrow">The Desk · AI news station</p><h2 id="desk-showcase-title" class="desk-showcase__title">AI news, argued by the desk.</h2></div>
           <a class="button-secondary button-sm" href="/news/" data-track-event="home_desk_deep_click">Read The Desk →</a>
         </div>
-        <p class="desk-showcase__cadence"><span class="desk-showcase__dot" data-cadence="daily" aria-hidden="true"></span><b>Daily cadence</b> · Latest edition 2026-12-07 — yesterday.</p>
+        <p class="desk-showcase__cadence"><span class="desk-showcase__dot" data-cadence="daily" aria-hidden="true"></span><b>Daily cadence</b> · Latest edition 2026-12-08 — yesterday.</p>
         <div class="desk-grid">
-          <a class="desk-lead" href="/news/2026-12-07/apple-has-discussed-creating-an-8216-app-store-for/" data-track-event="home_desk_lead_click">
+          <a class="desk-lead" href="/news/2026-12-08/microsoft-president-says-ai-is-apos-slipping-beyond-our/" data-track-event="home_desk_lead_click">
             <picture class="desk-lead__art">
-              <source srcset="/assets/og/news/2026-12-07--apple-has-discussed-creating-an-8216-app-store-for--meme.avif" type="image/avif">
-              <source srcset="/assets/og/news/2026-12-07--apple-has-discussed-creating-an-8216-app-store-for--meme.webp" type="image/webp">
-              <img src="/assets/og/news/2026-12-07--apple-has-discussed-creating-an-8216-app-store-for--meme.png" width="1200" height="630" alt="VERA’s editorial panel for “Apple AI Store Discussions”: “&#39;App Store for AI agents&#39;”" loading="lazy" decoding="async">
+              <source srcset="/assets/og/news/2026-12-08--microsoft-president-says-ai-is-apos-slipping-beyond-our--meme.avif" type="image/avif">
+              <source srcset="/assets/og/news/2026-12-08--microsoft-president-says-ai-is-apos-slipping-beyond-our--meme.webp" type="image/webp">
+              <img src="/assets/og/news/2026-12-08--microsoft-president-says-ai-is-apos-slipping-beyond-our--meme.png" width="1200" height="630" alt="MARA’s editorial panel for “: Microsoft President Sounds Alarm”: “: AI: because who needs human control anyway?”" loading="lazy" decoding="async">
             </picture>
             <div class="desk-lead__body">
-              <p class="desk-lead__kicker">Lead story · <time class="desk-time" datetime="2026-12-07T22:19:15Z" data-time-source="authored" title="Publish time: when the scheduled desk filed the story; it goes live seconds later.">Mon, Dec 7, 2026 · 5:19 PM ET</time> · VERA’s take · 3 stories</p>
-              <h3 class="desk-lead__headline">Apple AI Store Discussions</h3>
-              <p class="desk-lead__hook">Apple considers AI App Store</p>
+              <p class="desk-lead__kicker">Lead story · <time class="desk-time" datetime="2026-12-08T18:23:51Z" data-time-source="authored" title="Publish time: when the scheduled desk filed the story; it goes live seconds later.">Tue, Dec 8, 2026 · 1:23 PM ET</time> · MARA’s take · 3 stories</p>
+              <h3 class="desk-lead__headline">: Microsoft President Sounds Alarm</h3>
+              <p class="desk-lead__hook">: AI Safety Regulation</p>
               <span class="desk-lead__read">Read the story →</span>
             </div>
           </a>
           <div class="desk-column">
             <p class="desk-column__label">Also on The Desk</p>
+            <a class="desk-mini" href="/news/2026-12-07/apple-has-discussed-creating-an-8216-app-store-for/">
+              <span class="desk-mini__meta"><time class="desk-time" datetime="2026-12-07T22:19:15Z" data-time-source="authored" title="Publish time: when the scheduled desk filed the story; it goes live seconds later.">Mon, Dec 7, 2026 · 5:19 PM ET</time> · VERA’s take</span>
+              <span class="desk-mini__headline">Apple AI Store Discussions</span>
+              <span class="desk-mini__hook">Apple considers AI App Store</span>
+            </a>
             <a class="desk-mini" href="/news/2026-12-05/8216-what-matters-is-doing-it-8217-us-department/">
               <span class="desk-mini__meta"><time class="desk-time" datetime="2026-12-05T13:46:01Z" data-time-source="authored" title="Publish time: when the scheduled desk filed the story; it goes live seconds later.">Sat, Dec 5, 2026 · 8:46 AM ET</time> · MARA’s take</span>
               <span class="desk-mini__headline">Genesis Mission, Year One: $2.5 Billion Committed, Quantum Clock Set to 2028</span>
@@ -1681,11 +1760,6 @@
               <span class="desk-mini__meta"><time class="desk-time" datetime="2026-12-03T19:45:40Z" data-time-source="authored" title="Publish time: when the scheduled desk filed the story; it goes live seconds later.">Thu, Dec 3, 2026 · 2:45 PM ET</time> · VERA’s take</span>
               <span class="desk-mini__headline">A slide said 1 MB minimum. The CIO had already checked. Enter the dot.</span>
               <span class="desk-mini__hook">The knowledge was in Slack. The slide did not get the memo.</span>
-            </a>
-            <a class="desk-mini" href="/news/2026-12-02/aws-is-making-anthropic-claude-available-on-premises-for/">
-              <span class="desk-mini__meta"><time class="desk-time" datetime="2026-12-02T22:45:47Z" data-time-source="authored" title="Publish time: when the scheduled desk filed the story; it goes live seconds later.">Wed, Dec 2, 2026 · 5:45 PM ET</time> · DOT’s take</span>
-              <span class="desk-mini__headline">AWS says Claude can now run in a customer&#39;s own data center</span>
-              <span class="desk-mini__hook">A first for on-premises Claude, explained without the confetti.</span>
             </a>
           </div>
         </div>
@@ -2719,7 +2793,7 @@
   <script src="/assets/home-idle-loader.shell-9b7ed059c9.js" defer></script>
 <script src="/assets/schema-injector.shell-33115efcde.js" defer></script>
   <!-- vs-ambient:start -->
-<script src="/assets/ambient-core.shell-f1b5c6ef6d.js" defer integrity="sha384-hsh2koGK2cAdx6hRV0eDMLJYQyAUQIq/zLkXQ/3Xso1R16JR06bY8NmHZKhtCdyy" crossorigin="anonymous"></script>
+<script src="/assets/ambient-core.shell-c98bd9ed3b.js" defer integrity="sha384-R3uL/E8D4BO0A/K+p5YgnLz+Nyuj7y/wDc79aOiU0pDfg/o5HTHDGTYFl1vIxnKk" crossorigin="anonymous"></script>
 <script src="/assets/ambient-feature.shell-dbfd95a4bb.js" defer></script>
 <!-- vs-ambient:end -->
 <script src="/assets/nav-sheet.shell-c0fddc0c73.js" defer></script>

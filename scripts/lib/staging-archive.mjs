@@ -106,11 +106,22 @@ export function unpackOriginalPublicArchive(raw,expectedSha256,expectedBytes){
  return files;
 }
 
+/** Owner selection is additive; a current build cannot borrow the historical session label. */
+export function admitOriginalSnapshotOwner(snapshot,{receipt,readLocal}){
+ const historical=snapshot.schemaVersion===1&&snapshot.session===418&&snapshot.scope==='s418-current-materializer-snapshot-v1';
+ if(historical)return snapshot;
+ const file='scripts/lib/current-stage-install-producer.mjs';
+ originalNeed(snapshot.schemaVersion===1&&snapshot.session===419&&snapshot.scope==='s419-current-materializer-snapshot-v1'
+  &&snapshot.generatedBy===file&&/^[a-f0-9]{64}$/.test(snapshot.producerSourceSha256||'')
+  &&snapshot.producerSourceSha256===receipt?.lineage?.transformContractSha256,'snapshot-owner');
+ originalNeed(typeof readLocal==='function'&&originalHash(readLocal(file))===snapshot.producerSourceSha256,'current-snapshot-producer-source');
+ return snapshot;
+}
 /** Pure complete reconstruction: all byte authority is existing signed lineage/production facts. */
 export function admitOriginalPublicArchive(files,{frozen,receipt,policy,currentInputs,readLocal,rawSourceRows}){
  originalNeed(files instanceof Map&&files.has(ORIGINAL_SOURCE_MEMBER),'source-metadata');
  const snapshotRaw=files.get(ORIGINAL_SOURCE_MEMBER);originalNeed(snapshotRaw.length<=16777216&&originalHash(snapshotRaw)===receipt.lineage.sourceSnapshotSha256,'signed-source-snapshot');
- const snapshot=JSON.parse(snapshotRaw);originalNeed(snapshot.schemaVersion===1&&snapshot.session===418&&snapshot.scope==='s418-current-materializer-snapshot-v1','snapshot-owner');for(const k of ['sourceCommit','sourceTreeSha','verifierContractSha256'])originalNeed(snapshot[k]===frozen[k],'snapshot-source');
+ const snapshot=JSON.parse(snapshotRaw);admitOriginalSnapshotOwner(snapshot,{receipt,readLocal});for(const k of ['sourceCommit','sourceTreeSha','verifierContractSha256'])originalNeed(snapshot[k]===frozen[k],'snapshot-source');
  originalNeed(Array.isArray(snapshot.rows)&&snapshot.rows.length>0&&snapshot.rows.length<=32768,'snapshot-rows');const expected=new Map();let prior='';
  for(const r of snapshot.rows){assertArchivePath(r.file);originalNeed(r.file>prior&&Number.isSafeInteger(r.bytes)&&r.bytes>=0&&/^[a-f0-9]{64}$/.test(r.sha256),'exact-sorted-row');prior=r.file;expected.set(r.file,r);}
  const declared=snapshot.productionManifest;originalNeed(declared&&Array.isArray(declared.leaves),'snapshot-production-manifest');

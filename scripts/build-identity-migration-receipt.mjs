@@ -129,6 +129,28 @@ export function validateReceipt(receipt) {
   return errors;
 }
 
+/** Current affected-account proof is distinct from the historical migration ceremony. */
+export function validateCurrentAccountVerification(v,association){
+ const expected=['schemaVersion','scope','environment','sourceCommit','sourceTreeSha','runId','runAttempt','installationPayloadSha256','verifiedAt','journeySha256','workerVersionId','backendSourceClosureSha256','producerDescriptorSha256','sameSubjectVerified','memberPrivateUiVerified','investorAccessKind','investorPrivateUiVerified','approvedInvestorVerified','sdkBackendIdentityVerified','accountControlsVerified','accountChoiceVerified','ordinaryLogoutVerified','fullAuthInputClosureObserved','newSharedIdentityCreated','sharedIdentitySignupClaimed','newWebsiteProfileClaimed'];
+ const refuse=()=>{throw Error('current production account verification refused');};
+ if(!v||Object.keys(v).sort().join('|')!==expected.sort().join('|')||v.schemaVersion!==1||v.scope!=='s419-current-production-account-verification-v1'||v.environment!=='production')refuse();
+ for(const k of ['sourceCommit','sourceTreeSha','runId','runAttempt','installationPayloadSha256','workerVersionId','backendSourceClosureSha256','producerDescriptorSha256'])if(v[k]!==association?.[k])refuse();
+ for(const k of ['sourceCommit','sourceTreeSha'])if(!/^[a-f0-9]{40}$/.test(v[k]))refuse();
+ for(const k of ['installationPayloadSha256','journeySha256','backendSourceClosureSha256','producerDescriptorSha256'])if(!/^[a-f0-9]{64}$/.test(v[k]))refuse();
+ if(!/^[a-f0-9-]{36}$/.test(v.workerVersionId)||![v.runId,v.runAttempt].every(n=>Number.isSafeInteger(n)&&n>0)||!Number.isFinite(Date.parse(v.verifiedAt))||new Date(v.verifiedAt).toISOString()!==v.verifiedAt||Date.parse(v.verifiedAt)>Date.now())refuse();
+ for(const k of ['sameSubjectVerified','memberPrivateUiVerified','investorPrivateUiVerified','sdkBackendIdentityVerified','accountControlsVerified','accountChoiceVerified','ordinaryLogoutVerified','fullAuthInputClosureObserved'])if(v[k]!==true)refuse();
+ if(!['admin','approved-investor'].includes(v.investorAccessKind)||v.approvedInvestorVerified!==(v.investorAccessKind==='approved-investor'))refuse();
+ for(const k of ['newSharedIdentityCreated','sharedIdentitySignupClaimed','newWebsiteProfileClaimed'])if(v[k]!==false)refuse();
+ return v;
+}
+export function deriveCurrentProductionIdentityReceipt({originalReceipt,verification,association}){
+ if(validateReceipt(originalReceipt).length)throw Error('original identity receipt invalid');
+ validateCurrentAccountVerification(verification,association);
+ const receipt=structuredClone(originalReceipt);receipt.currentAccountVerification=structuredClone(verification);
+ // Preserve legacy state/eligibility/blockers/providerJourney rather than upgrade
+ // unobserved signup or migration facts from a current existing-account test.
+ if(validateReceipt(receipt).length)throw Error('current identity projection refused');return receipt;
+}
 /** Pure production projection; callers must supply independently observed deployment facts. */
 export function deriveProductionIdentityReceipt({evidence,controlPlane,wranglerSource,authSource,hashes,journey,association}) {
   if (association?.environment!=='production'||!/^([a-f0-9]{40})$/.test(association.sourceCommit||'')

@@ -3805,5 +3805,1066 @@
     "nativeDeltaContractSha256": "1f3ea66382f5931e5ab46513644db0e3d9f007822b1131d6a00d6a9aa599c49c",
     "actualRelationManifestSha256": "af8b650791c9ac59984f911f89259d69c8fee01cb7c7cffdfd0503f4c395dfba",
     "actualRelationCount": 82
+  },
+  "currentStage": {
+    "schemaVersion": 1,
+    "scope": "s419-current-stage-admission-v1",
+    "nativeProducer": {
+      "schemaVersion": 1,
+      "scope": "s419-current-existing-actor-pair-v1",
+      "file": "scripts/lib/current-stage-native-factory.mjs",
+      "sha256": "977b26efdc3d76b9aff498efeee36cb8b1152ed53c5afd2c8fa4ecb63b4b6d55",
+      "exportName": "executeCurrentStageNativePair",
+      "assertExportName": "consumeCurrentStageNativePair",
+      "dependencyRows": [
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/agent-identity.mjs",
+          "sha256": "4d7ed128b4c590029fbc443488b151b296e75db2dd389f19c0998c437e6d241e"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/bounded-fetch.mjs",
+          "sha256": "402227b6eaa4146d14fe91bd767e4018ba64a59c6e1e5e302e07e7d1a424a1bc"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/capability-probe-specs.mjs",
+          "sha256": "113c0b42f9c845f3be51b9e9a67b230ab659a1d785cf79c214b5d7135ce49060"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/cf-deploy.mjs",
+          "sha256": "81e6fc02f03ac03f6a9d43104afadbacf8b31b4634bfe2d83d70711e8c5c3f66"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/fast-node.mjs",
+          "sha256": "e7a6fe7b99ee810ed89ec9dc220fdad036d24bfb944f4cee4ccd90413e2d739d"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/git-window-guard.mjs",
+          "sha256": "b226f223f10c7782f30a90c6d3f050c0d8c2bed3c7f1c789098f84a99d32d8c8"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/hetzner-ssh.mjs",
+          "sha256": "218737acc964d310908e3ead2dbe7aefd5b0f1c638c082979a493c28357604f2"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/model-quality-gate.mjs",
+          "sha256": "ba96c43c1be85fccb326ab08c3bd8e5bd3c6fc6f6592ac694a704f467391951f"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/model-router.mjs",
+          "sha256": "9d3bfbdbd30ed8b1076bdb67c37bb7d90dac4956d73b16b4e78a0ea948488747"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/obelisk-broker.mjs",
+          "sha256": "5172dd3b7bf930336f4f0c5dce7fc9be69744113e09212a71adb222e07d0ffb3"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/openai-model-catalog.mjs",
+          "sha256": "14751f9588a7eecfd9f46482951e5f0e6067bbdf9cb51f6fbc55d82a1f796a36"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/release-proof.mjs",
+          "sha256": "6ae72e78d28412104f936f05c75fedbc802d14976b46814cfc7d284c8a8a5151"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/safe-spawn.mjs",
+          "sha256": "57b466cf2a5f8f61d1a150447b6ed2b5b6bb60367ee2ee63029d885bc63ffb4f"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/secrets.mjs",
+          "sha256": "41a39eebd5afc1c5c5abdb275ebfd10de0365df1eb3d3a7a190763cf389a93d9"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/turn-classifier.mjs",
+          "sha256": "d9d0011f99abe5b142e49de87cb59065137a3eefee063d394a9e83321e3fe27e"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/vault-client.mjs",
+          "sha256": "ba4d1b2368a3ba0e0dfb2547b56e6b3eb59cda888461b7502c6fe673761824d5"
+        },
+        {
+          "file": ".cache/S419/current-stage-install/current-host-readback.py",
+          "sha256": "1955628ddc8400a5e0f796e4541299e4ea1f0fc732b4fc49b2af836a0b1f60f0"
+        },
+        {
+          "file": ".cache/S419/production-three-functions/eszip-source-proof.mjs",
+          "sha256": "2274bc974facd21d6fea5e7278459e554b3ad93fe407acdfc8b67b8daee4fc47"
+        },
+        {
+          "file": "cloudflare/worker-lib.mjs",
+          "sha256": "673188123d19a88b0ef99bd918f896f39dfa62c026767987e3478cc7997f0431"
+        },
+        {
+          "file": "scripts/archive-staging-rollbacks.mjs",
+          "sha256": "4eabad7a83cc8b23bd8835e658705ea900d59d838c2a24e38b28f2db67e1ac04"
+        },
+        {
+          "file": "scripts/build-candidate-artifact-manifest.mjs",
+          "sha256": "806eb3d4e4e0e0534327f8a56d016fa6574d204902121e7257bd03f4e5b39771"
+        },
+        {
+          "file": "scripts/build-identity-migration-receipt.mjs",
+          "sha256": "d84d569ecd34a6daaa7a2126edaac46923499b92800be5e2afccf85509d873de"
+        },
+        {
+          "file": "scripts/build-release-dependencies.mjs",
+          "sha256": "0794643f68e95a7e15dd49aa484130939769035bf6effe811c38e6a6cd1cc316"
+        },
+        {
+          "file": "scripts/build-release-proof.mjs",
+          "sha256": "443f52af79e4601988973bdd6479f08dd9ae1efe4161709cd7f84b61c211ea3a"
+        },
+        {
+          "file": "scripts/check-production-promotion-gate.mjs",
+          "sha256": "01562396b0e3204390475951b28abb1017ed389f999695f6693e3e888e32d315"
+        },
+        {
+          "file": "scripts/check-promotion-scope.mjs",
+          "sha256": "ff6aaed267e328f59860e039549dde25cb82d95f973ec0e4a19e1973049bda10"
+        },
+        {
+          "file": "scripts/deploy-staging.mjs",
+          "sha256": "c92a6bf1e153d1191059af8f0ed59742390117c1e3fc030d118b784b2a1991b8"
+        },
+        {
+          "file": "scripts/generate-build-sha.mjs",
+          "sha256": "395c9651693dafe41277bbcee7f0234a6dc828c2f990ded244745aa20e46d011"
+        },
+        {
+          "file": "scripts/lib/argv-guard.mjs",
+          "sha256": "0600c15692710021afc2a8b2f3c991afb36643f814db1f365946c1a3190739ae"
+        },
+        {
+          "file": "scripts/lib/build-check-evidence.mjs",
+          "sha256": "c783a48e10c0c7fc3fb7c14d0ec8bc2a330344c234c5e92dda65541caf876234"
+        },
+        {
+          "file": "scripts/lib/current-stage-admission.mjs",
+          "sha256": "bd15abb2d97006d030abf9d9381fdab1337336b398ba799461dab0a8b8bcd30f"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-contract.mjs",
+          "sha256": "99fd94915570f00d3ddafc8c0cdb6a4df602bd9cb65c62754c456c08bc4d0df8"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-http.mjs",
+          "sha256": "1b3f6e80bbb8672f4f6328b626bf9f2f06fceba030a76db8011ac342c54b11e9"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-observer.mjs",
+          "sha256": "4bb5c7d21c97c009911c75d15e0ba92e84045d3eb91cec7dd80be124771b22d9"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-producer.mjs",
+          "sha256": "addb147e1fcc9590bb71ace5f15b67d11bb98a8896170d9cc6465dffcef9f582"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-production.mjs",
+          "sha256": "096e33a97e954d5356fbd8698da5b340b58cb0f320e6423603851cd85ee2f868"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-readback.mjs",
+          "sha256": "4a548e5da646999546ca96cb252be228ee76f8c1de915a9dd0eab89ed6816a75"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-runtime.mjs",
+          "sha256": "bfef8375e55033ad1ccdf20482dfa076532d8e78b7226d027a2567dc94f808d6"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-browser-runtime.mjs",
+          "sha256": "0d13347cb447d30e959ed48cdee1e9b0f7a56dd56ddea2f2785a851878dca739"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-callback-boundaries.mjs",
+          "sha256": "1fb862424b10059cdf2dfc955ece4ab69d92abd26cdfb3d0f74c8697df4a0138"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-contract.mjs",
+          "sha256": "6140626be1ab78aef045a8c196c01db1d376dbf23916d5e2d3ee91dcc992d21d"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-controls.mjs",
+          "sha256": "aa014e3d95dc76f5cebe3b956df44c015581d2c0dd143f1fc510c27a8743569f"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-entry.mjs",
+          "sha256": "32fcf18e87bafe5a9721dfd6a0a9ab4578039eec72ace0f727a630e2855442c7"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-factory.mjs",
+          "sha256": "977b26efdc3d76b9aff498efeee36cb8b1152ed53c5afd2c8fa4ecb63b4b6d55"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-launcher.mjs",
+          "sha256": "c8f870f2cbd5a27d6374f5d53276ae10909fea1c39b0b7305d2b990368ecf680"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-manual.mjs",
+          "sha256": "b4145cc62cc9470c7e74484625288fbf2f94ce0eb17ff35dd396c33b67df4813"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-observer.mjs",
+          "sha256": "aa453848095f17c2ad6dd1270e00bdf0a887250318e385150a60e47c2f38130a"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-production.mjs",
+          "sha256": "19fb94ee81b543a92ea9d7eb0388b41bd8edceea7488e8437dfdd501b98bcf02"
+        },
+        {
+          "file": "scripts/lib/deploy-argv.mjs",
+          "sha256": "0a2504254f67e1b294be7783b1726ca3fed88eb69c5f72dada862c4d88e40fcf"
+        },
+        {
+          "file": "scripts/lib/evidence-io.mjs",
+          "sha256": "05be502b2e8e18f9f71a9c239318aad4943a20078ba21fd3ed20fe8dd6cc4f96"
+        },
+        {
+          "file": "scripts/lib/fast-node.mjs",
+          "sha256": "e7a6fe7b99ee810ed89ec9dc220fdad036d24bfb944f4cee4ccd90413e2d739d"
+        },
+        {
+          "file": "scripts/lib/git-tree-source.mjs",
+          "sha256": "9e46be0a502f56f139f92b16c8bb343fb1c2f1079a06ef2353ff687d3fa161a1"
+        },
+        {
+          "file": "scripts/lib/git-window-guard.mjs",
+          "sha256": "c23b0169d1f8587683099fc010d3d2b8738983fdd701323fea5f7f7dd55aea9a"
+        },
+        {
+          "file": "scripts/lib/isolated-staging-contract.mjs",
+          "sha256": "0798c3d4d80ec045ce39338c6a15069ccea88483c15c9631356baa62125f5703"
+        },
+        {
+          "file": "scripts/lib/isolated-staging-evidence.mjs",
+          "sha256": "5bdbdf50255ea34d17d56b6ee91b32890d34684b1c2d2e63ecdcaa9e3e0ff056"
+        },
+        {
+          "file": "scripts/lib/model-quality-gate.mjs",
+          "sha256": "ba96c43c1be85fccb326ab08c3bd8e5bd3c6fc6f6592ac694a704f467391951f"
+        },
+        {
+          "file": "scripts/lib/model-router.mjs",
+          "sha256": "6ec3a138a6cd381c04b93d96f8d8f60d4686999877cde5fb5171fd3b4567bbba"
+        },
+        {
+          "file": "scripts/lib/openai-model-catalog.mjs",
+          "sha256": "14751f9588a7eecfd9f46482951e5f0e6067bbdf9cb51f6fbc55d82a1f796a36"
+        },
+        {
+          "file": "scripts/lib/production-input-inventory.mjs",
+          "sha256": "a3c25d72e9df1f24056220227d203ada5c83606dac06f48b98c99fd0e379d329"
+        },
+        {
+          "file": "scripts/lib/production-postflight.mjs",
+          "sha256": "feb28b06a7477a1b456aa0e93fe3f782b8d3862263228e16ad34735f2cd507ac"
+        },
+        {
+          "file": "scripts/lib/release-proof.mjs",
+          "sha256": "6ae72e78d28412104f936f05c75fedbc802d14976b46814cfc7d284c8a8a5151"
+        },
+        {
+          "file": "scripts/lib/safe-spawn.mjs",
+          "sha256": "6930ef62551a558d9f29c8cdb086cec3608f2ecad858404fdf663fe2eb020910"
+        },
+        {
+          "file": "scripts/lib/secrets.mjs",
+          "sha256": "63678cc4364542ce16c178630dd5a51c106e8c49380ed02b0912541a85858f1e"
+        },
+        {
+          "file": "scripts/lib/served-surface.mjs",
+          "sha256": "b90402cd8eb8119ec7252a1d7de09cd882bd25b5e6a99cf0a0d8744eb25a9c20"
+        },
+        {
+          "file": "scripts/lib/shell-parity.mjs",
+          "sha256": "0459a6591ce5ea4765cb20080b5bb4800ba00695a424f306f4db680a7fc0e446"
+        },
+        {
+          "file": "scripts/lib/staging-archive-retention.mjs",
+          "sha256": "98e2e3781e9a9852841efd9b623bc9e212706195c628c3abfdf6c7da1e4d0b94"
+        },
+        {
+          "file": "scripts/lib/staging-archive.mjs",
+          "sha256": "abd9909fb1a589ecbb4c5d84558b294e682a1b4593da4811c49654e35c592778"
+        },
+        {
+          "file": "scripts/lib/staging-deploy-continuity.mjs",
+          "sha256": "41150a977aa590edd16ab6854505a23ddb602cb093c850d91c650061666183b3"
+        },
+        {
+          "file": "scripts/lib/staging-deploy-history.mjs",
+          "sha256": "8aee4d4f998486a4c44f3958bd9aecbcf6458cb25dc57768d885e7f57cb367b2"
+        },
+        {
+          "file": "scripts/lib/staging-deploy-receipt.mjs",
+          "sha256": "14c464a4f11ec5018f03de06ab2c52c8d828e3b1228e11dfe17d6c0a7eabb2e3"
+        },
+        {
+          "file": "scripts/lib/staging-isolated-data.mjs",
+          "sha256": "398a4d41e6ce0ea303e3403b502ebccf426123aecb5ed6b4e6b79150be7b1c56"
+        },
+        {
+          "file": "scripts/lib/turn-classifier.mjs",
+          "sha256": "d9d0011f99abe5b142e49de87cb59065137a3eefee063d394a9e83321e3fe27e"
+        },
+        {
+          "file": "scripts/lib/vault-client.mjs",
+          "sha256": "ba4d1b2368a3ba0e0dfb2547b56e6b3eb59cda888461b7502c6fe673761824d5"
+        },
+        {
+          "file": "scripts/package-compiled-production.mjs",
+          "sha256": "5d9ffc5ffb8fb119a6e648d90f8c03a3e48b2f24147408347de5e01d876b0247"
+        },
+        {
+          "file": "scripts/run-release-ceremony.mjs",
+          "sha256": "3a48f6fc9d53b081bd71848b6b0ec245ee4ede2a16304f666bbc9428d2f5ec2c"
+        },
+        {
+          "file": "supabase/functions/_shared/aiRequestLimit.ts",
+          "sha256": "a0d8c60a6811499f2b8cef2377fd8ddf6a6b576a25c48a73f2c1c1f72132b226"
+        },
+        {
+          "file": "supabase/functions/_shared/ignisCache.ts",
+          "sha256": "d244b81f966b20d90388976983122e57d531d36db4e5747222a8396baa5fd953"
+        },
+        {
+          "file": "supabase/functions/_shared/membershipAccess.ts",
+          "sha256": "0dca6e2df809366b8b08f77053de59c69a2fc3b2e52608e181d07eb65c4d402a"
+        },
+        {
+          "file": "supabase/functions/_shared/modelPricing.ts",
+          "sha256": "b004431b55d6ac0445fe8e8da01b7678785170d157306e7e30cc4798c817aaf6"
+        },
+        {
+          "file": "supabase/functions/_shared/tokenMeter.ts",
+          "sha256": "1699386da33c3f58c1559892588b281d3e1f174423979df5e85c6c8aecdbe4b5"
+        },
+        {
+          "file": "supabase/functions/_shared/vaultGrounding.ts",
+          "sha256": "58b6638ca6c81ea0259221679017d63d267bcd06738106512dcc648fa23624df"
+        },
+        {
+          "file": "supabase/functions/ask-ignis/index.ts",
+          "sha256": "619f2341681bfdfac6687ee3adbe876aaa92ba80130cc6bf3b5c76551e026638"
+        },
+        {
+          "file": "supabase/functions/eternal-intelligence/index.ts",
+          "sha256": "54e128fedb44ae68e84ed9fd59cca471b98df51473ad6a2aecdd5eb8789cab85"
+        },
+        {
+          "file": "supabase/functions/semantic-search/index.ts",
+          "sha256": "16b5fa6e3daf139d8dcdcbc19d4d22c540169a8e629e87a78b174ca70372a6d0"
+        },
+        {
+          "file": "supabase/migrations/20261123041000_website_ai_request_limits.sql",
+          "sha256": "1d8018278d3262160fcf4461aa071f42fb4d9ceeb9c74071a80717b63bb0201c"
+        }
+      ],
+      "workerVersionId": "06a99f10-708b-4bb5-9fc2-0fa091d68517",
+      "workerResourcesSha256": "2ad34de08ef6a757dc2e9889f493358d30d728b71c07787d0cbae7d26be28381",
+      "preservationRelationCount": 83,
+      "preservationManifestSha256": "e98e7c36110dfc34f05c77e8046f88a3c94c95499e4a9d068d2877e5f0047db2"
+    },
+    "protectedObserver": {
+      "file": "scripts/lib/current-stage-install-observer.mjs",
+      "sha256": "4bb5c7d21c97c009911c75d15e0ba92e84045d3eb91cec7dd80be124771b22d9",
+      "dependencyRows": [
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/agent-identity.mjs",
+          "sha256": "4d7ed128b4c590029fbc443488b151b296e75db2dd389f19c0998c437e6d241e"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/bounded-fetch.mjs",
+          "sha256": "402227b6eaa4146d14fe91bd767e4018ba64a59c6e1e5e302e07e7d1a424a1bc"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/capability-probe-specs.mjs",
+          "sha256": "113c0b42f9c845f3be51b9e9a67b230ab659a1d785cf79c214b5d7135ce49060"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/cf-deploy.mjs",
+          "sha256": "81e6fc02f03ac03f6a9d43104afadbacf8b31b4634bfe2d83d70711e8c5c3f66"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/fast-node.mjs",
+          "sha256": "e7a6fe7b99ee810ed89ec9dc220fdad036d24bfb944f4cee4ccd90413e2d739d"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/git-window-guard.mjs",
+          "sha256": "b226f223f10c7782f30a90c6d3f050c0d8c2bed3c7f1c789098f84a99d32d8c8"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/hetzner-ssh.mjs",
+          "sha256": "218737acc964d310908e3ead2dbe7aefd5b0f1c638c082979a493c28357604f2"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/model-quality-gate.mjs",
+          "sha256": "ba96c43c1be85fccb326ab08c3bd8e5bd3c6fc6f6592ac694a704f467391951f"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/model-router.mjs",
+          "sha256": "9d3bfbdbd30ed8b1076bdb67c37bb7d90dac4956d73b16b4e78a0ea948488747"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/obelisk-broker.mjs",
+          "sha256": "5172dd3b7bf930336f4f0c5dce7fc9be69744113e09212a71adb222e07d0ffb3"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/openai-model-catalog.mjs",
+          "sha256": "14751f9588a7eecfd9f46482951e5f0e6067bbdf9cb51f6fbc55d82a1f796a36"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/release-proof.mjs",
+          "sha256": "6ae72e78d28412104f936f05c75fedbc802d14976b46814cfc7d284c8a8a5151"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/safe-spawn.mjs",
+          "sha256": "57b466cf2a5f8f61d1a150447b6ed2b5b6bb60367ee2ee63029d885bc63ffb4f"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/secrets.mjs",
+          "sha256": "41a39eebd5afc1c5c5abdb275ebfd10de0365df1eb3d3a7a190763cf389a93d9"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/turn-classifier.mjs",
+          "sha256": "d9d0011f99abe5b142e49de87cb59065137a3eefee063d394a9e83321e3fe27e"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/vault-client.mjs",
+          "sha256": "ba4d1b2368a3ba0e0dfb2547b56e6b3eb59cda888461b7502c6fe673761824d5"
+        },
+        {
+          "file": ".cache/S419/current-stage-install/current-host-readback.py",
+          "sha256": "1955628ddc8400a5e0f796e4541299e4ea1f0fc732b4fc49b2af836a0b1f60f0"
+        },
+        {
+          "file": ".cache/S419/production-three-functions/eszip-source-proof.mjs",
+          "sha256": "2274bc974facd21d6fea5e7278459e554b3ad93fe407acdfc8b67b8daee4fc47"
+        },
+        {
+          "file": "cloudflare/worker-lib.mjs",
+          "sha256": "673188123d19a88b0ef99bd918f896f39dfa62c026767987e3478cc7997f0431"
+        },
+        {
+          "file": "scripts/archive-staging-rollbacks.mjs",
+          "sha256": "4eabad7a83cc8b23bd8835e658705ea900d59d838c2a24e38b28f2db67e1ac04"
+        },
+        {
+          "file": "scripts/build-candidate-artifact-manifest.mjs",
+          "sha256": "806eb3d4e4e0e0534327f8a56d016fa6574d204902121e7257bd03f4e5b39771"
+        },
+        {
+          "file": "scripts/build-identity-migration-receipt.mjs",
+          "sha256": "d84d569ecd34a6daaa7a2126edaac46923499b92800be5e2afccf85509d873de"
+        },
+        {
+          "file": "scripts/build-release-dependencies.mjs",
+          "sha256": "0794643f68e95a7e15dd49aa484130939769035bf6effe811c38e6a6cd1cc316"
+        },
+        {
+          "file": "scripts/build-release-proof.mjs",
+          "sha256": "443f52af79e4601988973bdd6479f08dd9ae1efe4161709cd7f84b61c211ea3a"
+        },
+        {
+          "file": "scripts/check-production-promotion-gate.mjs",
+          "sha256": "01562396b0e3204390475951b28abb1017ed389f999695f6693e3e888e32d315"
+        },
+        {
+          "file": "scripts/check-promotion-scope.mjs",
+          "sha256": "ff6aaed267e328f59860e039549dde25cb82d95f973ec0e4a19e1973049bda10"
+        },
+        {
+          "file": "scripts/deploy-staging.mjs",
+          "sha256": "c92a6bf1e153d1191059af8f0ed59742390117c1e3fc030d118b784b2a1991b8"
+        },
+        {
+          "file": "scripts/generate-build-sha.mjs",
+          "sha256": "395c9651693dafe41277bbcee7f0234a6dc828c2f990ded244745aa20e46d011"
+        },
+        {
+          "file": "scripts/lib/argv-guard.mjs",
+          "sha256": "0600c15692710021afc2a8b2f3c991afb36643f814db1f365946c1a3190739ae"
+        },
+        {
+          "file": "scripts/lib/build-check-evidence.mjs",
+          "sha256": "c783a48e10c0c7fc3fb7c14d0ec8bc2a330344c234c5e92dda65541caf876234"
+        },
+        {
+          "file": "scripts/lib/current-stage-admission.mjs",
+          "sha256": "bd15abb2d97006d030abf9d9381fdab1337336b398ba799461dab0a8b8bcd30f"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-contract.mjs",
+          "sha256": "99fd94915570f00d3ddafc8c0cdb6a4df602bd9cb65c62754c456c08bc4d0df8"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-http.mjs",
+          "sha256": "1b3f6e80bbb8672f4f6328b626bf9f2f06fceba030a76db8011ac342c54b11e9"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-observer.mjs",
+          "sha256": "4bb5c7d21c97c009911c75d15e0ba92e84045d3eb91cec7dd80be124771b22d9"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-producer.mjs",
+          "sha256": "addb147e1fcc9590bb71ace5f15b67d11bb98a8896170d9cc6465dffcef9f582"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-production.mjs",
+          "sha256": "096e33a97e954d5356fbd8698da5b340b58cb0f320e6423603851cd85ee2f868"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-readback.mjs",
+          "sha256": "4a548e5da646999546ca96cb252be228ee76f8c1de915a9dd0eab89ed6816a75"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-runtime.mjs",
+          "sha256": "bfef8375e55033ad1ccdf20482dfa076532d8e78b7226d027a2567dc94f808d6"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-browser-runtime.mjs",
+          "sha256": "0d13347cb447d30e959ed48cdee1e9b0f7a56dd56ddea2f2785a851878dca739"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-callback-boundaries.mjs",
+          "sha256": "1fb862424b10059cdf2dfc955ece4ab69d92abd26cdfb3d0f74c8697df4a0138"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-contract.mjs",
+          "sha256": "6140626be1ab78aef045a8c196c01db1d376dbf23916d5e2d3ee91dcc992d21d"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-controls.mjs",
+          "sha256": "aa014e3d95dc76f5cebe3b956df44c015581d2c0dd143f1fc510c27a8743569f"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-entry.mjs",
+          "sha256": "32fcf18e87bafe5a9721dfd6a0a9ab4578039eec72ace0f727a630e2855442c7"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-factory.mjs",
+          "sha256": "977b26efdc3d76b9aff498efeee36cb8b1152ed53c5afd2c8fa4ecb63b4b6d55"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-launcher.mjs",
+          "sha256": "c8f870f2cbd5a27d6374f5d53276ae10909fea1c39b0b7305d2b990368ecf680"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-manual.mjs",
+          "sha256": "b4145cc62cc9470c7e74484625288fbf2f94ce0eb17ff35dd396c33b67df4813"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-observer.mjs",
+          "sha256": "aa453848095f17c2ad6dd1270e00bdf0a887250318e385150a60e47c2f38130a"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-production.mjs",
+          "sha256": "19fb94ee81b543a92ea9d7eb0388b41bd8edceea7488e8437dfdd501b98bcf02"
+        },
+        {
+          "file": "scripts/lib/deploy-argv.mjs",
+          "sha256": "0a2504254f67e1b294be7783b1726ca3fed88eb69c5f72dada862c4d88e40fcf"
+        },
+        {
+          "file": "scripts/lib/evidence-io.mjs",
+          "sha256": "05be502b2e8e18f9f71a9c239318aad4943a20078ba21fd3ed20fe8dd6cc4f96"
+        },
+        {
+          "file": "scripts/lib/fast-node.mjs",
+          "sha256": "e7a6fe7b99ee810ed89ec9dc220fdad036d24bfb944f4cee4ccd90413e2d739d"
+        },
+        {
+          "file": "scripts/lib/git-tree-source.mjs",
+          "sha256": "9e46be0a502f56f139f92b16c8bb343fb1c2f1079a06ef2353ff687d3fa161a1"
+        },
+        {
+          "file": "scripts/lib/git-window-guard.mjs",
+          "sha256": "c23b0169d1f8587683099fc010d3d2b8738983fdd701323fea5f7f7dd55aea9a"
+        },
+        {
+          "file": "scripts/lib/isolated-staging-contract.mjs",
+          "sha256": "0798c3d4d80ec045ce39338c6a15069ccea88483c15c9631356baa62125f5703"
+        },
+        {
+          "file": "scripts/lib/isolated-staging-evidence.mjs",
+          "sha256": "5bdbdf50255ea34d17d56b6ee91b32890d34684b1c2d2e63ecdcaa9e3e0ff056"
+        },
+        {
+          "file": "scripts/lib/model-quality-gate.mjs",
+          "sha256": "ba96c43c1be85fccb326ab08c3bd8e5bd3c6fc6f6592ac694a704f467391951f"
+        },
+        {
+          "file": "scripts/lib/model-router.mjs",
+          "sha256": "6ec3a138a6cd381c04b93d96f8d8f60d4686999877cde5fb5171fd3b4567bbba"
+        },
+        {
+          "file": "scripts/lib/openai-model-catalog.mjs",
+          "sha256": "14751f9588a7eecfd9f46482951e5f0e6067bbdf9cb51f6fbc55d82a1f796a36"
+        },
+        {
+          "file": "scripts/lib/production-input-inventory.mjs",
+          "sha256": "a3c25d72e9df1f24056220227d203ada5c83606dac06f48b98c99fd0e379d329"
+        },
+        {
+          "file": "scripts/lib/production-postflight.mjs",
+          "sha256": "feb28b06a7477a1b456aa0e93fe3f782b8d3862263228e16ad34735f2cd507ac"
+        },
+        {
+          "file": "scripts/lib/release-proof.mjs",
+          "sha256": "6ae72e78d28412104f936f05c75fedbc802d14976b46814cfc7d284c8a8a5151"
+        },
+        {
+          "file": "scripts/lib/safe-spawn.mjs",
+          "sha256": "6930ef62551a558d9f29c8cdb086cec3608f2ecad858404fdf663fe2eb020910"
+        },
+        {
+          "file": "scripts/lib/secrets.mjs",
+          "sha256": "63678cc4364542ce16c178630dd5a51c106e8c49380ed02b0912541a85858f1e"
+        },
+        {
+          "file": "scripts/lib/served-surface.mjs",
+          "sha256": "b90402cd8eb8119ec7252a1d7de09cd882bd25b5e6a99cf0a0d8744eb25a9c20"
+        },
+        {
+          "file": "scripts/lib/shell-parity.mjs",
+          "sha256": "0459a6591ce5ea4765cb20080b5bb4800ba00695a424f306f4db680a7fc0e446"
+        },
+        {
+          "file": "scripts/lib/staging-archive-retention.mjs",
+          "sha256": "98e2e3781e9a9852841efd9b623bc9e212706195c628c3abfdf6c7da1e4d0b94"
+        },
+        {
+          "file": "scripts/lib/staging-archive.mjs",
+          "sha256": "abd9909fb1a589ecbb4c5d84558b294e682a1b4593da4811c49654e35c592778"
+        },
+        {
+          "file": "scripts/lib/staging-deploy-continuity.mjs",
+          "sha256": "41150a977aa590edd16ab6854505a23ddb602cb093c850d91c650061666183b3"
+        },
+        {
+          "file": "scripts/lib/staging-deploy-history.mjs",
+          "sha256": "8aee4d4f998486a4c44f3958bd9aecbcf6458cb25dc57768d885e7f57cb367b2"
+        },
+        {
+          "file": "scripts/lib/staging-deploy-receipt.mjs",
+          "sha256": "14c464a4f11ec5018f03de06ab2c52c8d828e3b1228e11dfe17d6c0a7eabb2e3"
+        },
+        {
+          "file": "scripts/lib/staging-isolated-data.mjs",
+          "sha256": "398a4d41e6ce0ea303e3403b502ebccf426123aecb5ed6b4e6b79150be7b1c56"
+        },
+        {
+          "file": "scripts/lib/turn-classifier.mjs",
+          "sha256": "d9d0011f99abe5b142e49de87cb59065137a3eefee063d394a9e83321e3fe27e"
+        },
+        {
+          "file": "scripts/lib/vault-client.mjs",
+          "sha256": "ba4d1b2368a3ba0e0dfb2547b56e6b3eb59cda888461b7502c6fe673761824d5"
+        },
+        {
+          "file": "scripts/package-compiled-production.mjs",
+          "sha256": "5d9ffc5ffb8fb119a6e648d90f8c03a3e48b2f24147408347de5e01d876b0247"
+        },
+        {
+          "file": "scripts/run-release-ceremony.mjs",
+          "sha256": "3a48f6fc9d53b081bd71848b6b0ec245ee4ede2a16304f666bbc9428d2f5ec2c"
+        },
+        {
+          "file": "supabase/functions/_shared/aiRequestLimit.ts",
+          "sha256": "a0d8c60a6811499f2b8cef2377fd8ddf6a6b576a25c48a73f2c1c1f72132b226"
+        },
+        {
+          "file": "supabase/functions/_shared/ignisCache.ts",
+          "sha256": "d244b81f966b20d90388976983122e57d531d36db4e5747222a8396baa5fd953"
+        },
+        {
+          "file": "supabase/functions/_shared/membershipAccess.ts",
+          "sha256": "0dca6e2df809366b8b08f77053de59c69a2fc3b2e52608e181d07eb65c4d402a"
+        },
+        {
+          "file": "supabase/functions/_shared/modelPricing.ts",
+          "sha256": "b004431b55d6ac0445fe8e8da01b7678785170d157306e7e30cc4798c817aaf6"
+        },
+        {
+          "file": "supabase/functions/_shared/tokenMeter.ts",
+          "sha256": "1699386da33c3f58c1559892588b281d3e1f174423979df5e85c6c8aecdbe4b5"
+        },
+        {
+          "file": "supabase/functions/_shared/vaultGrounding.ts",
+          "sha256": "58b6638ca6c81ea0259221679017d63d267bcd06738106512dcc648fa23624df"
+        },
+        {
+          "file": "supabase/functions/ask-ignis/index.ts",
+          "sha256": "619f2341681bfdfac6687ee3adbe876aaa92ba80130cc6bf3b5c76551e026638"
+        },
+        {
+          "file": "supabase/functions/eternal-intelligence/index.ts",
+          "sha256": "54e128fedb44ae68e84ed9fd59cca471b98df51473ad6a2aecdd5eb8789cab85"
+        },
+        {
+          "file": "supabase/functions/semantic-search/index.ts",
+          "sha256": "16b5fa6e3daf139d8dcdcbc19d4d22c540169a8e629e87a78b174ca70372a6d0"
+        },
+        {
+          "file": "supabase/migrations/20261123041000_website_ai_request_limits.sql",
+          "sha256": "1d8018278d3262160fcf4461aa071f42fb4d9ceeb9c74071a80717b63bb0201c"
+        }
+      ],
+      "scope": "s419-current-protected-observer-v1",
+      "protocol": "isolated-staging-current-protected-observer-v1",
+      "actualRelationCount": 83,
+      "actualRelationManifestSha256": "e98e7c36110dfc34f05c77e8046f88a3c94c95499e4a9d068d2877e5f0047db2",
+      "backendSourceClosureSha256": "1a37fc6fa153146b85a7054f78fdc3015d503b4ab993666262660c5a0e801afe",
+      "workerVersionId": "06a99f10-708b-4bb5-9fc2-0fa091d68517",
+      "workerResourcesSha256": "2ad34de08ef6a757dc2e9889f493358d30d728b71c07787d0cbae7d26be28381"
+    },
+    "productionPostflightProducer": {
+      "schemaVersion": 1,
+      "scope": "s419-current-production-postflight-v1",
+      "file": "scripts/lib/current-stage-native-production.mjs",
+      "sha256": "19fb94ee81b543a92ea9d7eb0388b41bd8edceea7488e8437dfdd501b98bcf02",
+      "exportName": "executeCurrentProductionNativePostflight",
+      "assertExportName": "consumeCurrentProductionNativePostflight",
+      "dependencyRows": [
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/agent-identity.mjs",
+          "sha256": "4d7ed128b4c590029fbc443488b151b296e75db2dd389f19c0998c437e6d241e"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/bounded-fetch.mjs",
+          "sha256": "402227b6eaa4146d14fe91bd767e4018ba64a59c6e1e5e302e07e7d1a424a1bc"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/capability-probe-specs.mjs",
+          "sha256": "113c0b42f9c845f3be51b9e9a67b230ab659a1d785cf79c214b5d7135ce49060"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/cf-deploy.mjs",
+          "sha256": "81e6fc02f03ac03f6a9d43104afadbacf8b31b4634bfe2d83d70711e8c5c3f66"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/fast-node.mjs",
+          "sha256": "e7a6fe7b99ee810ed89ec9dc220fdad036d24bfb944f4cee4ccd90413e2d739d"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/git-window-guard.mjs",
+          "sha256": "b226f223f10c7782f30a90c6d3f050c0d8c2bed3c7f1c789098f84a99d32d8c8"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/hetzner-ssh.mjs",
+          "sha256": "218737acc964d310908e3ead2dbe7aefd5b0f1c638c082979a493c28357604f2"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/model-quality-gate.mjs",
+          "sha256": "ba96c43c1be85fccb326ab08c3bd8e5bd3c6fc6f6592ac694a704f467391951f"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/model-router.mjs",
+          "sha256": "9d3bfbdbd30ed8b1076bdb67c37bb7d90dac4956d73b16b4e78a0ea948488747"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/obelisk-broker.mjs",
+          "sha256": "5172dd3b7bf930336f4f0c5dce7fc9be69744113e09212a71adb222e07d0ffb3"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/openai-model-catalog.mjs",
+          "sha256": "14751f9588a7eecfd9f46482951e5f0e6067bbdf9cb51f6fbc55d82a1f796a36"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/release-proof.mjs",
+          "sha256": "6ae72e78d28412104f936f05c75fedbc802d14976b46814cfc7d284c8a8a5151"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/safe-spawn.mjs",
+          "sha256": "57b466cf2a5f8f61d1a150447b6ed2b5b6bb60367ee2ee63029d885bc63ffb4f"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/secrets.mjs",
+          "sha256": "41a39eebd5afc1c5c5abdb275ebfd10de0365df1eb3d3a7a190763cf389a93d9"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/turn-classifier.mjs",
+          "sha256": "d9d0011f99abe5b142e49de87cb59065137a3eefee063d394a9e83321e3fe27e"
+        },
+        {
+          "file": "../vaultspark-studio-ops/scripts/lib/vault-client.mjs",
+          "sha256": "ba4d1b2368a3ba0e0dfb2547b56e6b3eb59cda888461b7502c6fe673761824d5"
+        },
+        {
+          "file": ".cache/S419/current-stage-install/current-host-readback.py",
+          "sha256": "1955628ddc8400a5e0f796e4541299e4ea1f0fc732b4fc49b2af836a0b1f60f0"
+        },
+        {
+          "file": ".cache/S419/production-three-functions/eszip-source-proof.mjs",
+          "sha256": "2274bc974facd21d6fea5e7278459e554b3ad93fe407acdfc8b67b8daee4fc47"
+        },
+        {
+          "file": "cloudflare/worker-lib.mjs",
+          "sha256": "673188123d19a88b0ef99bd918f896f39dfa62c026767987e3478cc7997f0431"
+        },
+        {
+          "file": "scripts/archive-staging-rollbacks.mjs",
+          "sha256": "4eabad7a83cc8b23bd8835e658705ea900d59d838c2a24e38b28f2db67e1ac04"
+        },
+        {
+          "file": "scripts/build-candidate-artifact-manifest.mjs",
+          "sha256": "806eb3d4e4e0e0534327f8a56d016fa6574d204902121e7257bd03f4e5b39771"
+        },
+        {
+          "file": "scripts/build-identity-migration-receipt.mjs",
+          "sha256": "d84d569ecd34a6daaa7a2126edaac46923499b92800be5e2afccf85509d873de"
+        },
+        {
+          "file": "scripts/build-release-dependencies.mjs",
+          "sha256": "0794643f68e95a7e15dd49aa484130939769035bf6effe811c38e6a6cd1cc316"
+        },
+        {
+          "file": "scripts/build-release-proof.mjs",
+          "sha256": "443f52af79e4601988973bdd6479f08dd9ae1efe4161709cd7f84b61c211ea3a"
+        },
+        {
+          "file": "scripts/check-production-promotion-gate.mjs",
+          "sha256": "01562396b0e3204390475951b28abb1017ed389f999695f6693e3e888e32d315"
+        },
+        {
+          "file": "scripts/check-promotion-scope.mjs",
+          "sha256": "ff6aaed267e328f59860e039549dde25cb82d95f973ec0e4a19e1973049bda10"
+        },
+        {
+          "file": "scripts/deploy-staging.mjs",
+          "sha256": "c92a6bf1e153d1191059af8f0ed59742390117c1e3fc030d118b784b2a1991b8"
+        },
+        {
+          "file": "scripts/generate-build-sha.mjs",
+          "sha256": "395c9651693dafe41277bbcee7f0234a6dc828c2f990ded244745aa20e46d011"
+        },
+        {
+          "file": "scripts/lib/argv-guard.mjs",
+          "sha256": "0600c15692710021afc2a8b2f3c991afb36643f814db1f365946c1a3190739ae"
+        },
+        {
+          "file": "scripts/lib/build-check-evidence.mjs",
+          "sha256": "c783a48e10c0c7fc3fb7c14d0ec8bc2a330344c234c5e92dda65541caf876234"
+        },
+        {
+          "file": "scripts/lib/current-stage-admission.mjs",
+          "sha256": "bd15abb2d97006d030abf9d9381fdab1337336b398ba799461dab0a8b8bcd30f"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-contract.mjs",
+          "sha256": "99fd94915570f00d3ddafc8c0cdb6a4df602bd9cb65c62754c456c08bc4d0df8"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-http.mjs",
+          "sha256": "1b3f6e80bbb8672f4f6328b626bf9f2f06fceba030a76db8011ac342c54b11e9"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-observer.mjs",
+          "sha256": "4bb5c7d21c97c009911c75d15e0ba92e84045d3eb91cec7dd80be124771b22d9"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-producer.mjs",
+          "sha256": "addb147e1fcc9590bb71ace5f15b67d11bb98a8896170d9cc6465dffcef9f582"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-production.mjs",
+          "sha256": "096e33a97e954d5356fbd8698da5b340b58cb0f320e6423603851cd85ee2f868"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-readback.mjs",
+          "sha256": "4a548e5da646999546ca96cb252be228ee76f8c1de915a9dd0eab89ed6816a75"
+        },
+        {
+          "file": "scripts/lib/current-stage-install-runtime.mjs",
+          "sha256": "bfef8375e55033ad1ccdf20482dfa076532d8e78b7226d027a2567dc94f808d6"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-browser-runtime.mjs",
+          "sha256": "0d13347cb447d30e959ed48cdee1e9b0f7a56dd56ddea2f2785a851878dca739"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-callback-boundaries.mjs",
+          "sha256": "1fb862424b10059cdf2dfc955ece4ab69d92abd26cdfb3d0f74c8697df4a0138"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-contract.mjs",
+          "sha256": "6140626be1ab78aef045a8c196c01db1d376dbf23916d5e2d3ee91dcc992d21d"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-controls.mjs",
+          "sha256": "aa014e3d95dc76f5cebe3b956df44c015581d2c0dd143f1fc510c27a8743569f"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-entry.mjs",
+          "sha256": "32fcf18e87bafe5a9721dfd6a0a9ab4578039eec72ace0f727a630e2855442c7"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-factory.mjs",
+          "sha256": "977b26efdc3d76b9aff498efeee36cb8b1152ed53c5afd2c8fa4ecb63b4b6d55"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-launcher.mjs",
+          "sha256": "c8f870f2cbd5a27d6374f5d53276ae10909fea1c39b0b7305d2b990368ecf680"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-manual.mjs",
+          "sha256": "b4145cc62cc9470c7e74484625288fbf2f94ce0eb17ff35dd396c33b67df4813"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-observer.mjs",
+          "sha256": "aa453848095f17c2ad6dd1270e00bdf0a887250318e385150a60e47c2f38130a"
+        },
+        {
+          "file": "scripts/lib/current-stage-native-production.mjs",
+          "sha256": "19fb94ee81b543a92ea9d7eb0388b41bd8edceea7488e8437dfdd501b98bcf02"
+        },
+        {
+          "file": "scripts/lib/deploy-argv.mjs",
+          "sha256": "0a2504254f67e1b294be7783b1726ca3fed88eb69c5f72dada862c4d88e40fcf"
+        },
+        {
+          "file": "scripts/lib/evidence-io.mjs",
+          "sha256": "05be502b2e8e18f9f71a9c239318aad4943a20078ba21fd3ed20fe8dd6cc4f96"
+        },
+        {
+          "file": "scripts/lib/fast-node.mjs",
+          "sha256": "e7a6fe7b99ee810ed89ec9dc220fdad036d24bfb944f4cee4ccd90413e2d739d"
+        },
+        {
+          "file": "scripts/lib/git-tree-source.mjs",
+          "sha256": "9e46be0a502f56f139f92b16c8bb343fb1c2f1079a06ef2353ff687d3fa161a1"
+        },
+        {
+          "file": "scripts/lib/git-window-guard.mjs",
+          "sha256": "c23b0169d1f8587683099fc010d3d2b8738983fdd701323fea5f7f7dd55aea9a"
+        },
+        {
+          "file": "scripts/lib/isolated-staging-contract.mjs",
+          "sha256": "0798c3d4d80ec045ce39338c6a15069ccea88483c15c9631356baa62125f5703"
+        },
+        {
+          "file": "scripts/lib/isolated-staging-evidence.mjs",
+          "sha256": "5bdbdf50255ea34d17d56b6ee91b32890d34684b1c2d2e63ecdcaa9e3e0ff056"
+        },
+        {
+          "file": "scripts/lib/model-quality-gate.mjs",
+          "sha256": "ba96c43c1be85fccb326ab08c3bd8e5bd3c6fc6f6592ac694a704f467391951f"
+        },
+        {
+          "file": "scripts/lib/model-router.mjs",
+          "sha256": "6ec3a138a6cd381c04b93d96f8d8f60d4686999877cde5fb5171fd3b4567bbba"
+        },
+        {
+          "file": "scripts/lib/openai-model-catalog.mjs",
+          "sha256": "14751f9588a7eecfd9f46482951e5f0e6067bbdf9cb51f6fbc55d82a1f796a36"
+        },
+        {
+          "file": "scripts/lib/production-input-inventory.mjs",
+          "sha256": "a3c25d72e9df1f24056220227d203ada5c83606dac06f48b98c99fd0e379d329"
+        },
+        {
+          "file": "scripts/lib/production-postflight.mjs",
+          "sha256": "feb28b06a7477a1b456aa0e93fe3f782b8d3862263228e16ad34735f2cd507ac"
+        },
+        {
+          "file": "scripts/lib/release-proof.mjs",
+          "sha256": "6ae72e78d28412104f936f05c75fedbc802d14976b46814cfc7d284c8a8a5151"
+        },
+        {
+          "file": "scripts/lib/safe-spawn.mjs",
+          "sha256": "6930ef62551a558d9f29c8cdb086cec3608f2ecad858404fdf663fe2eb020910"
+        },
+        {
+          "file": "scripts/lib/secrets.mjs",
+          "sha256": "63678cc4364542ce16c178630dd5a51c106e8c49380ed02b0912541a85858f1e"
+        },
+        {
+          "file": "scripts/lib/served-surface.mjs",
+          "sha256": "b90402cd8eb8119ec7252a1d7de09cd882bd25b5e6a99cf0a0d8744eb25a9c20"
+        },
+        {
+          "file": "scripts/lib/shell-parity.mjs",
+          "sha256": "0459a6591ce5ea4765cb20080b5bb4800ba00695a424f306f4db680a7fc0e446"
+        },
+        {
+          "file": "scripts/lib/staging-archive-retention.mjs",
+          "sha256": "98e2e3781e9a9852841efd9b623bc9e212706195c628c3abfdf6c7da1e4d0b94"
+        },
+        {
+          "file": "scripts/lib/staging-archive.mjs",
+          "sha256": "abd9909fb1a589ecbb4c5d84558b294e682a1b4593da4811c49654e35c592778"
+        },
+        {
+          "file": "scripts/lib/staging-deploy-continuity.mjs",
+          "sha256": "41150a977aa590edd16ab6854505a23ddb602cb093c850d91c650061666183b3"
+        },
+        {
+          "file": "scripts/lib/staging-deploy-history.mjs",
+          "sha256": "8aee4d4f998486a4c44f3958bd9aecbcf6458cb25dc57768d885e7f57cb367b2"
+        },
+        {
+          "file": "scripts/lib/staging-deploy-receipt.mjs",
+          "sha256": "14c464a4f11ec5018f03de06ab2c52c8d828e3b1228e11dfe17d6c0a7eabb2e3"
+        },
+        {
+          "file": "scripts/lib/staging-isolated-data.mjs",
+          "sha256": "398a4d41e6ce0ea303e3403b502ebccf426123aecb5ed6b4e6b79150be7b1c56"
+        },
+        {
+          "file": "scripts/lib/turn-classifier.mjs",
+          "sha256": "d9d0011f99abe5b142e49de87cb59065137a3eefee063d394a9e83321e3fe27e"
+        },
+        {
+          "file": "scripts/lib/vault-client.mjs",
+          "sha256": "ba4d1b2368a3ba0e0dfb2547b56e6b3eb59cda888461b7502c6fe673761824d5"
+        },
+        {
+          "file": "scripts/package-compiled-production.mjs",
+          "sha256": "5d9ffc5ffb8fb119a6e648d90f8c03a3e48b2f24147408347de5e01d876b0247"
+        },
+        {
+          "file": "scripts/run-release-ceremony.mjs",
+          "sha256": "3a48f6fc9d53b081bd71848b6b0ec245ee4ede2a16304f666bbc9428d2f5ec2c"
+        },
+        {
+          "file": "supabase/functions/_shared/aiRequestLimit.ts",
+          "sha256": "a0d8c60a6811499f2b8cef2377fd8ddf6a6b576a25c48a73f2c1c1f72132b226"
+        },
+        {
+          "file": "supabase/functions/_shared/ignisCache.ts",
+          "sha256": "d244b81f966b20d90388976983122e57d531d36db4e5747222a8396baa5fd953"
+        },
+        {
+          "file": "supabase/functions/_shared/membershipAccess.ts",
+          "sha256": "0dca6e2df809366b8b08f77053de59c69a2fc3b2e52608e181d07eb65c4d402a"
+        },
+        {
+          "file": "supabase/functions/_shared/modelPricing.ts",
+          "sha256": "b004431b55d6ac0445fe8e8da01b7678785170d157306e7e30cc4798c817aaf6"
+        },
+        {
+          "file": "supabase/functions/_shared/tokenMeter.ts",
+          "sha256": "1699386da33c3f58c1559892588b281d3e1f174423979df5e85c6c8aecdbe4b5"
+        },
+        {
+          "file": "supabase/functions/_shared/vaultGrounding.ts",
+          "sha256": "58b6638ca6c81ea0259221679017d63d267bcd06738106512dcc648fa23624df"
+        },
+        {
+          "file": "supabase/functions/ask-ignis/index.ts",
+          "sha256": "619f2341681bfdfac6687ee3adbe876aaa92ba80130cc6bf3b5c76551e026638"
+        },
+        {
+          "file": "supabase/functions/eternal-intelligence/index.ts",
+          "sha256": "54e128fedb44ae68e84ed9fd59cca471b98df51473ad6a2aecdd5eb8789cab85"
+        },
+        {
+          "file": "supabase/functions/semantic-search/index.ts",
+          "sha256": "16b5fa6e3daf139d8dcdcbc19d4d22c540169a8e629e87a78b174ca70372a6d0"
+        },
+        {
+          "file": "supabase/migrations/20261123041000_website_ai_request_limits.sql",
+          "sha256": "1d8018278d3262160fcf4461aa071f42fb4d9ceeb9c74071a80717b63bb0201c"
+        }
+      ]
+    }
   }
 }

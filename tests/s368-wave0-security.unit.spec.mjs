@@ -124,13 +124,11 @@ test('S368 ask-ignis: interview pinned to Haiku, generic 502, fail-closed for an
   assert.doesNotMatch(src, /Number\(body\.interviewTurn/);
 });
 
-test('S368 semantic-search: response cache before the paid call, fail-closed cap', () => {
+test('public search retains corpus-versioned caching without a paid inference entrypoint', () => {
   const src = read('supabase/functions/semantic-search/index.ts');
-  const cacheAt = src.indexOf('getCachedSearch(supabase, cacheKey)');
-  const capAt = src.indexOf("isCapBreached(supabase, 'semantic-search', { failClosed: true })");
-  const callAt = src.indexOf('await fetch(ANTHROPIC_API');
-  assert.ok(cacheAt > 0 && capAt > cacheAt && callAt > capAt, 'cache lookup → cap check → Claude call');
+  assert.doesNotMatch(src, /ANTHROPIC_API_KEY|OPENAI_API_KEY|api\.anthropic|api\.openai/);
   assert.match(src, /setCachedSearch\(supabase, cacheKey, payload\)/);
+  assert.match(src, /SEARCH_CACHE_TTL_MS/);
 });
 
 test('S368 search cache key: query + sources + intel version', async () => {

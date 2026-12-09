@@ -1,3 +1,17 @@
+## Account and portal continuation — source repairs reviewed, release pending — December 8, 2026
+
+The approved current verification path is implemented and reviewed. Sourceff74f7957d was pushed normally and its static website was installed on staging. The installation wrapper did not produce an accepted installation receipt, so this is not final staging acceptance or a production release.
+
+The exact-source browser job, accessibility and Lighthouse passed. Compliance failed because the import validator did not recognize a valid generator export; the focused parser repair now passes its self-test and the full module scan. A new source commit and its required workflows remain necessary.
+
+Actual browser diagnosis found speculative requests to the sign-in route before the user's navigation. Account and private routes are now excluded from static and adaptive speculation; the observer accepts only real main-frame document navigation as the start of sign-in. Seven browser cases produced no excluded requests while public control routes remained eligible. The rebuilt assets and final member/investor entry pages passed desktop, mobile and all-seven-theme visual review.
+
+Staging preservation now pins the website's actual network dependencies while recording unrelated shared-server changes without claiming global workload preservation. The historical verification path is unchanged. Focused preservation tests and independent review passed; a fresh installation still requires its own evidence.
+
+The ordinary provider authenticator form was reached in an isolated headless diagnostic; successful sign-in remains unproved. Genuine account/private/menu/account-choice/logout acceptance remains pending. This diagnostic does not satisfy the final visible-button journey. No new accounts, model calls, new spending or desktop control were used.
+
+The revised three handlers remain qualified only for their recorded staging installation. Production handler code remains at its prior versions, Ask stays paused at cap0, and the broader cost audit remains AUDIT-PENDING. Durable session419, operational continuation420 and historical SIL799 are unchanged. No full release or closeout completion is claimed.
+
 ## S419 Desk recovery — verified, 2026-12-07
 
 The Desk recovery is verified. The normal scheduled run47889306354 authored Meta Contributes Velox through the fixed Cloudflare Workers Free route on attempt3 at18:24:51UTC. Its immutable artifact16091658098 passed source/prose/date/image review. Native staging-first release47891086455 succeeded; production serves the exact article text and its prepared Pages bytes at content head0f18ad611df372b10cb22c22d833616934d411b9. Application baseline69b4772b and the existing Worker remain separate from this content release. No billing upgrade or paid fallback was enabled; routine operation is hosted and does not need a desktop session.

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-07T15:39:24.196Z",
+  "generatedAt": "2026-12-09T03:38:45.373Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
-  "browserGatesGreen": true,
-  "verifiedBrowserHeadSha": "5c25ba071efba7d08582b17b42f84667abe7b48f",
+  "browserGatesGreen": false,
+  "verifiedBrowserHeadSha": null,
   "hasDeadCron": false,
   "hasScheduledUnknown": true,
   "hasScheduledStale": false,
@@ -15,34 +15,34 @@
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "unknown",
+  "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 4 days old); production promotion state is unobserved, not stranded. CI gate status is unknown.",
+  "summary": "Production deployment is stranded for 9 consecutive receipts. One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
-    "state": "unobserved",
+    "state": "stranded",
     "threshold": 2,
-    "alert": false,
+    "alert": true,
     "window": 20,
     "gradable": 20,
     "reconciled": 0,
     "reconciledPct": 0,
-    "lastStrandedAt": "2026-12-03T07:41:52.627Z",
-    "currentBehindStreak": 3,
-    "newestGradableAt": "2026-12-03T07:41:52.627Z",
-    "newestAgeHours": 104,
+    "lastStrandedAt": "2026-12-08T01:13:03.374Z",
+    "currentBehindStreak": 9,
+    "newestGradableAt": "2026-12-08T01:13:03.374Z",
+    "newestAgeHours": 26.4,
     "maxAgeHours": 48,
-    "stale": true,
-    "strandedAlert": false
+    "stale": false,
+    "strandedAlert": true
   },
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "success",
+      "status": "failure",
       "rawStatus": "completed",
-      "conclusion": "success",
-      "updatedAt": "2026-12-07T15:35:34Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47851874357",
-      "headSha": "5c25ba071efba7d08582b17b42f84667abe7b48f",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-09T03:34:35Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48219716617",
+      "headSha": "cbcdfd44574714669d21ee55419e1deacc74c3ba",
       "event": "push"
     },
     {
@@ -50,9 +50,9 @@
       "status": "success",
       "rawStatus": "completed",
       "conclusion": "success",
-      "updatedAt": "2026-12-07T15:20:33Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47851874423",
-      "headSha": "5c25ba071efba7d08582b17b42f84667abe7b48f",
+      "updatedAt": "2026-12-09T03:23:25Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48219716697",
+      "headSha": "cbcdfd44574714669d21ee55419e1deacc74c3ba",
       "event": "push"
     },
     {
@@ -60,9 +60,9 @@
       "status": "success",
       "rawStatus": "completed",
       "conclusion": "success",
-      "updatedAt": "2026-12-07T15:34:05Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47851874453",
-      "headSha": "5c25ba071efba7d08582b17b42f84667abe7b48f",
+      "updatedAt": "2026-12-09T03:36:47Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48219716587",
+      "headSha": "cbcdfd44574714669d21ee55419e1deacc74c3ba",
       "event": "push"
     },
     {
@@ -80,7 +80,7 @@
     {
       "name": "Website Membership Deletion Retry",
       "lastConclusion": "skipped",
-      "lastUpdatedAt": "2026-12-07T15:27:57Z",
+      "lastUpdatedAt": "2026-12-09T03:36:08Z",
       "recentConclusions": [
         "skipped",
         "skipped",
@@ -89,7 +89,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.19,
+      "ageHours": 0.04,
       "staleAfterHours": 48
     },
     {
@@ -194,14 +194,14 @@
     {
       "name": "Cloudflare Pages Deploy",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-07T12:49:12Z",
+      "lastUpdatedAt": "2026-12-09T01:00:26Z",
       "recentConclusions": [
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.84,
+      "ageHours": 2.64,
       "staleAfterHours": 48
     },
     {
@@ -217,13 +217,15 @@
     },
     {
       "name": "Refresh Live Data",
-      "lastConclusion": "unknown",
-      "lastUpdatedAt": null,
-      "recentConclusions": [],
+      "lastConclusion": "success",
+      "lastUpdatedAt": "2026-12-09T00:47:53Z",
+      "recentConclusions": [
+        "success"
+      ],
       "dead": false,
       "streak": 0,
-      "state": "unknown",
-      "ageHours": null,
+      "state": "healthy",
+      "ageHours": 2.85,
       "staleAfterHours": 48
     },
     {
@@ -239,26 +241,28 @@
     },
     {
       "name": "uptime-probe",
-      "lastConclusion": "unknown",
-      "lastUpdatedAt": "2026-12-07T15:36:12Z",
-      "recentConclusions": [],
+      "lastConclusion": "success",
+      "lastUpdatedAt": "2026-12-09T03:06:51Z",
+      "recentConclusions": [
+        "success",
+        "cancelled",
+        "success"
+      ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.05,
+      "ageHours": 0.53,
       "staleAfterHours": 48
     },
     {
       "name": "Generate Vault Narrative",
-      "lastConclusion": "failure",
-      "lastUpdatedAt": "2026-12-07T13:11:57Z",
-      "recentConclusions": [
-        "failure"
-      ],
+      "lastConclusion": "unknown",
+      "lastUpdatedAt": null,
+      "recentConclusions": [],
       "dead": false,
-      "streak": 1,
-      "state": "healthy",
-      "ageHours": 2.46,
+      "streak": 0,
+      "state": "unknown",
+      "ageHours": null,
       "staleAfterHours": 48
     },
     {

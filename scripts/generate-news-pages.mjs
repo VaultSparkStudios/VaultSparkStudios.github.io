@@ -20,6 +20,7 @@
  *   node scripts/generate-news-pages.mjs --apply   # write files
  *   node scripts/generate-news-pages.mjs --check   # exit 1 on drift
  */
+import { renderSpeculationBlock } from './lib/speculation-rules.mjs';
 import { createHash } from 'node:crypto';
 import { escapeNewsHtml } from './lib/news-html.mjs';
 import { safeInlineJson } from './lib/safe-inline-json.mjs';
@@ -121,7 +122,7 @@ let deskAmbientBlock = ambientBlock.replace(
   // propagate-nav emits the same bytes for /news/ pages; change both together.
   '<template data-after-paint>\n<script src="/assets/csrf-token.js" defer></script>\n<script src="/assets/turnstile.js" defer></script>\n</template>\n<script src="/assets/after-paint.js" defer></script>\n<!-- vs-ambient:end -->',
 );
-const speculationBlock = slice('<!-- vs-speculation:start -->', '<!-- vs-speculation:end -->', '<!-- vs-speculation:end -->'.length);
+const speculationBlock = renderSpeculationBlock();
 const styleHref = (sample.match(/href="([^"]*style\.shell-[a-f0-9]+\.css)"/) || [])[1] || '../../assets/style.css';
 // build-shell-assets injects the nav-sheet loader per page; emitting it here
 // keeps generator output byte-identical with the reconciled page (no cycle).

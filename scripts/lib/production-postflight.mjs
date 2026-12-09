@@ -47,16 +47,45 @@ export async function readProductionWorker(expected,{fetchImpl=fetch,getSecret,b
  const settingsResponse=JSON.parse(await get('/settings')),settings=settingsResponse.result;need(settingsResponse.success===true&&Array.isArray(settings?.bindings)&&settings.bindings.length>0&&settings.bindings.length<=256&&settings.bindings.every(b=>typeof b.name==='string'&&typeof b.type==='string')&&new Set(settings.bindings.map(b=>b.name)).size===settings.bindings.length,'full-worker-binding-metadata');
  const completeMetadata={versionResources:version.result.resources,settings:{...settings,bindings:[...settings.bindings].sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)}};
  const metadataSha256=postflightHash(canonical(stable(completeMetadata)));if(expected.workerMetadataSha256)need(metadataSha256===expected.workerMetadataSha256,'production-config');
- consumeRequest(budget);const response=await fetchImpl(base+'/content/v2?version='+versionId,{method:'GET',redirect:'error',headers:{Authorization:`Bearer ${token}`},signal:requestSignal(budget)});
- const body=await bounded(response,4*1024*1024,budget),type=response.headers.get('content-type')||'';let modules;
- if(type.startsWith('multipart/form-data;')){const data=await new Response(body,{headers:{'content-type':type}}).formData();modules=[];for(const[name,value]of data){need(typeof value!=='string'&&typeof value.arrayBuffer==='function','bundle-part');const bytes=Buffer.from(await value.arrayBuffer());modules.push({file:name,bytes:bytes.length,sha256:postflightHash(bytes)});}modules.sort((a,b)=>a.file<b.file?-1:1);need(modules.length>0&&modules.length<=128&&new Set(modules.map(x=>x.file)).size===modules.length&&modules.some(m=>m.file===response.headers.get('cf-entrypoint')),'bundle-modules');}
- else{need(/^(application\/javascript|text\/javascript)/.test(type),'bundle-content-type');modules=[{file:'index.js',bytes:body.length,sha256:postflightHash(body)}];}
+ // The legacy /content/v2 endpoint can ignore its version selector. Read the
+ // immutable version's full module closure, including source maps, instead.
+ consumeRequest(budget);const response=await fetchImpl(`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/workers/workers/${WORKER}/versions/${versionId}?include=modules,sourcemaps`,{method:'GET',redirect:'error',headers:{Authorization:`Bearer ${token}`,Accept:'application/json'},signal:requestSignal(budget)});
+ const content=JSON.parse(await bounded(response,8*1024*1024,budget)),immutable=content.result;
+ need(content.success===true&&immutable?.id===versionId,'immutable-version');
+ need(Array.isArray(immutable.modules)&&immutable.modules.length>0&&immutable.modules.length<=128,'bundle-modules');
+ let total=0;const names=new Set();const modules=immutable.modules.map(m=>{
+  need(m&&typeof m.name==='string'&&m.name.length<=256&&/^[A-Za-z0-9_-][A-Za-z0-9_.\/-]*$/.test(m.name)&&m.name.split('/').every(p=>p&&p!=='.'&&p!=='..')&&!names.has(m.name.toLowerCase()),'bundle-path');names.add(m.name.toLowerCase());
+  need(typeof m.content_base64==='string'&&m.content_base64.length<=Math.ceil(4*1024*1024/3)*4,'bundle-base64');
+  const bytes=Buffer.from(m.content_base64,'base64');need(bytes.toString('base64')===m.content_base64&&bytes.length>0&&bytes.length<=4*1024*1024&&(total+=bytes.length)<=4*1024*1024,'bundle-base64');
+  return {file:m.name,bytes:bytes.length,sha256:postflightHash(bytes)};
+ }).sort((a,b)=>a.file<b.file?-1:a.file>b.file?1:0);
+ need(typeof immutable.main_module==='string'&&modules.some(m=>m.file===immutable.main_module),'bundle-entrypoint');
  if(bundleDirectory){for(const m of modules){need(/^[A-Za-z0-9_.\/-]+$/.test(m.file)&&!m.file.split('/').includes('..'),'bundle-path');const full=path.join(bundleDirectory,m.file),st=fs.lstatSync(full);need(st.isFile()&&!st.isSymbolicLink()&&st.nlink===1&&st.size===m.bytes&&postflightHash(fs.readFileSync(full))===m.sha256,'uploaded-bundle-source');}}
  const bundleSha256=postflightHash(canonical(modules));if(expected.workerBundleSha256)need(bundleSha256===expected.workerBundleSha256,'production-bundle');else need(bundleDirectory||observePriorVersion===true,'unassociated-bundle');await deployments();
  return {workerVersionId:versionId,workerMetadataSha256:metadataSha256,workerBundleSha256:bundleSha256};
 }
 
-export const AUTH_INPUT_ROOTS=Object.freeze(['login.html','auth/callback.html','vault-member/index.html','investor-portal/index.html','investor-portal/login/index.html','membership/index.html','assets/identity.js','assets/membership-access.js','assets/supabase-client.js','assets/investor-auth.js','assets/investor-ui.js','vault-member/portal-auth.js','vault-member/portal-core.js','vault-member/portal-cache.js','sw.js','manifest.json','assets/shell-manifest.json']);
+export const AUTH_INPUT_ROOTS=Object.freeze(['investor-portal/admin/index.html','login.html','auth/callback.html','vault-member/index.html','investor-portal/index.html','investor-portal/login/index.html','membership/index.html','assets/identity.js','assets/membership-access.js','assets/supabase-client.js','assets/investor-auth.js','assets/investor-ui.js','vault-member/portal-auth.js','vault-member/portal-core.js','vault-member/portal-cache.js','sw.js','manifest.json','assets/shell-manifest.json']);
+function literalAccountChipLoader(file,text){
+ if(!/^assets\/account-chip-loader(?:\.shell-[a-f0-9]{10})?\.js$/.test(file))return null;
+ // Small lexer for this source-owned loader's actual syntax. Quoted examples
+ // and comments are never declarations; escaped/template/dynamic syntax refuses.
+ need(Buffer.byteLength(text)<=16384,'account-chip-loader-bound');const tokens=[];
+ for(let i=0;i<text.length;){const c=text[i];if(/\s/.test(c)){i++;continue;}
+  if(text.startsWith('//',i)){const end=text.indexOf('\n',i+2);i=end<0?text.length:end+1;continue;}
+  if(text.startsWith('/*',i)){const end=text.indexOf('*/',i+2);need(end>=0,'account-chip-loader-comment');i=end+2;continue;}
+  if(c==='"'||c==="'"){const start=++i;while(i<text.length&&text[i]!==c){need(!/[\\\r\n]/.test(text[i]),'unresolved-account-chip-loader-string');i++;}need(i<text.length,'unresolved-account-chip-loader-string');tokens.push({kind:'string',value:text.slice(start,i++)});}
+  else{need(!['/','`','[',']'].includes(c),'unresolved-account-chip-loader-syntax');const m=/^[A-Za-z_$][\w$]*/.exec(text.slice(i));tokens.push({kind:m?'id':'punct',value:m?m[0]:c});i+=m?m[0].length:1;}
+  need(tokens.length<=4096,'account-chip-loader-token-bound');
+ }
+ const at=(i,value,kind)=>tokens[i]?.value===value&&(!kind||tokens[i]?.kind===kind),ids=name=>tokens.flatMap((t,i)=>t.kind==='id'&&t.value===name?[i]:[]),refs=ids('SRC');
+ need(refs.length===2,'unresolved-account-chip-loader-source');const declaration=refs[0],target=tokens[declaration+2];
+ need(['var','const','let'].includes(tokens[declaration-1]?.value)&&at(declaration+1,'=')&&target?.kind==='string'&&/^\/assets\/account-chip(?:\.shell-[a-f0-9]{10})?\.js$/.test(target.value)&&at(declaration+3,';'),'unresolved-account-chip-loader-source');
+ const ref=refs[1];need(at(ref-2,'src','id')&&at(ref-3,'.')&&at(ref-1,'=')&&at(ref+1,';')&&ids('src').filter(i=>at(i-1,'.')&&at(i+1,'=')).length===1,'unresolved-account-chip-loader-assignment');
+ const creates=ids('createElement');need(creates.length===1&&at(creates[0]-2,'document','id')&&at(creates[0]-1,'.')&&at(creates[0]+1,'(')&&at(creates[0]+2,'script','string')&&at(creates[0]+3,')'),'account-chip-loader-script-count');
+ for(const i of ids('setAttribute'))need(at(i+1,'(')&&at(i+2,'data-vs-account-chip','string')&&at(i+3,','),'unresolved-account-chip-loader-assignment');
+ need(!['eval','Function','import','importScripts','write','writeln','innerHTML','outerHTML','insertAdjacentHTML'].some(n=>ids(n).length),'unresolved-account-chip-loader-sink');return [target.value];
+}
 export function deriveAuthInputClosure(files){
  need(files instanceof Map,'auth-source-map');const selected=new Set(),pending=[...AUTH_INPUT_ROOTS];
  const add=(relative,from)=>{if(/^(https?:|data:|\/\/)/.test(relative))return;const value=relative.split(/[?#]/)[0];if(!/\.(?:js|css)$/.test(value))return;const resolved=path.posix.normalize(value.startsWith('/')?value.slice(1):path.posix.join(path.posix.dirname(from),value));need(!resolved.startsWith('../')&&files.has(resolved),'auth-dependency-path');pending.push(resolved);};
@@ -72,7 +101,8 @@ export function deriveAuthInputClosure(files){
  // Reviewed loader tables: auth-named ambient features and the entire member idle table.
  if(/(?:ambient-loader|ambient-core(?:\.bundle|\.shell-[a-f0-9]{10})?)\.js$/.test(file))for(const m of text.matchAll(/\bsrc\s*:\s*["']([^"']+)["']/g))if(/(?:auth|identity|supabase|member|investor)/i.test(m[1]))add(m[1],file);
  if(/membership-idle-loader(?:\.shell-[a-f0-9]{10})?\.js$/.test(file)){const table=text.match(/const scripts\s*=\s*\[([\s\S]*?)\];/);need(table,'member-loader-table');const literal=table[1].replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,'');need(/^\s*(?:["']\/assets\/[A-Za-z0-9_.\/-]+\.js["']\s*,\s*)*(?:["']\/assets\/[A-Za-z0-9_.\/-]+\.js["']\s*,?\s*)?$/.test(literal),'unresolved-member-loader-table');const entries=[...literal.matchAll(/["']([^"']+\.js)["']/g)];need(entries.length>0&&entries.length<=32,'member-loader-count');for(const m of entries)add(m[1],file);}
- if(/createElement\(['"]script['"]\)/.test(text)&&/\.src\s*=\s*[^\s"'=]/.test(text))need(/(?:ambient-core(?:\.bundle|\.shell-[a-f0-9]{10})?|membership-idle-loader(?:\.shell-[a-f0-9]{10})?|sentry-init(?:\.shell-[a-f0-9]{10})?|turnstile(?:\.shell-[a-f0-9]{10})?|obelisk-seal-entry(?:\.shell-[a-f0-9]{10})?)\.js$/.test(file)||file==='assets/vendor/sentry-browser-7.99.0.870e7f88.js','unreviewed-dynamic-auth-loader');
+ const literalLoader=literalAccountChipLoader(file,text);if(literalLoader)for(const child of literalLoader)add(child,file);
+ if(/createElement\(['"]script['"]\)/.test(text)&&/\.src\s*=\s*[^\s"'=]/.test(text))need(literalLoader||/(?:ambient-core(?:\.bundle|\.shell-[a-f0-9]{10})?|membership-idle-loader(?:\.shell-[a-f0-9]{10})?|sentry-init(?:\.shell-[a-f0-9]{10})?|turnstile(?:\.shell-[a-f0-9]{10})?|obelisk-seal-entry(?:\.shell-[a-f0-9]{10})?)\.js$/.test(file)||file==='assets/vendor/sentry-browser-7.99.0.870e7f88.js','unreviewed-dynamic-auth-loader:'+file);
  }
  return [...selected].sort().map(file=>({file,bytes:files.get(file).length,sha256:postflightHash(files.get(file))}));
 }

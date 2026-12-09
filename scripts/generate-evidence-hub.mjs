@@ -34,6 +34,7 @@
  *   node scripts/generate-evidence-hub.mjs --check   # exit 1 if stale
  *   node scripts/generate-evidence-hub.mjs --self-test
  */
+import { renderSpeculationBlock } from './lib/speculation-rules.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
@@ -372,7 +373,7 @@ function readChrome() {
     navRight,
     footer: between('<footer class="site-footer"', '</footer>').replaceAll('../assets/', '../assets/'),
     ambient: between('<!-- vs-ambient:start -->', '<!-- vs-ambient:end -->'),
-    speculation: between('<!-- vs-speculation:start -->', '<!-- vs-speculation:end -->'),
+    speculation: renderSpeculationBlock(),
     themeBoot,
     style: (sample.match(/href="(?:\.\.\/)*(assets\/style\.shell-[a-f0-9]+\.css)"/) || [])[1] || 'assets/style.css',
     navSheet: (sample.match(/<script src="\/assets\/nav-sheet\.shell-[a-f0-9]+\.js" defer><\/script>/) || [''])[0],

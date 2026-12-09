@@ -287,33 +287,18 @@ test('usageRow is privacy-safe and carries the cost fields', () => {
 
 // ── Edge function contract (source-level) ────────────────────────────────────
 
-test('semantic-search: zero-token gate → cache → fail-closed cap → model; generic 502', () => {
+test('public search: retrieval gate, corpus-versioned cache and source excerpts without paid inference', () => {
   const src = read('supabase/functions/semantic-search/index.ts');
-  assert.match(src, /from '\.\.\/_shared\/vaultGrounding\.ts'/);
   const gateAt = src.indexOf('if (!retrieval.answerable)');
   const cacheAt = src.indexOf('getCachedSearch(supabase, cacheKey)');
-  const capAt = src.indexOf("isCapBreached(supabase, 'semantic-search', { failClosed: true })");
-  const callAt = src.indexOf('await fetch(ANTHROPIC_API');
-  assert.ok(gateAt > 0 && cacheAt > gateAt && capAt > cacheAt && callAt > capAt, 'gate → cache → cap → model');
-  assert.match(src, /buildSearchCacheKey\(query, CACHE_NAMESPACE, corpus\.version\)/, 'cache key binds the corpus version');
-  // Static-first prompt order with exactly one breakpoint on the grounding block.
-  assert.equal((src.match(/cache_control:/g) || []).length, 1);
-  assert.match(src, /\{ type: 'text', text: grounding, cache_control: \{ type: 'ephemeral' \} \}/);
-  const groundAt = src.indexOf("text: grounding, cache_control");
-  const questionAt = src.indexOf('buildQuestionBlock(query)');
-  assert.ok(groundAt > 0 && questionAt > groundAt, 'question comes after the cached grounding block');
-  assert.match(src, /system: ASK_VAULT_SYSTEM/);
-  assert.match(src, /\.\.\.modelRequestExtras\(model\)/);
-  assert.doesNotMatch(src, /role: 'assistant'/, 'no prefill (400 on 5.x models)');
-  // Measurement on every path.
-  for (const outcome of ['no_answer_short_circuit', 'cache_hit', 'capped', 'upstream_error']) {
-    assert.match(src, new RegExp(`outcome: '${outcome}'`), `usage row for ${outcome}`);
+  const excerptsAt = src.indexOf('const excerpts = retrieval.passages');
+  assert.ok(gateAt > 0 && cacheAt > gateAt && excerptsAt > cacheAt);
+  assert.match(src, /buildSearchCacheKey\(query, CACHE_NAMESPACE, corpus\.version\)/);
+  assert.doesNotMatch(src, /ANTHROPIC_API_KEY|OPENAI_API_KEY|api\.anthropic|api\.openai/);
+  for (const outcome of ['no_answer_short_circuit', 'cache_hit', 'answer']) {
+    assert.match(src, new RegExp(`outcome: '${outcome}'`));
   }
-  assert.match(src, /meterCall\(supabase, 'semantic-search', out\.usage, usedModel\)/);
-  // 502 never echoes upstream text; responses never echo raw usage.
-  assert.doesNotMatch(src, /json\(\{[^}]*errText/);
-  assert.doesNotMatch(src, /json\(\{[^}]*usage/, 'client responses never carry raw token usage');
-  // Back-compat fields for assets/command-palette.js.
+  assert.doesNotMatch(src, /json\(\{[^}]*usage/);
   assert.match(src, /synthesis:/);
   assert.match(src, /sources: linkSet/);
 });

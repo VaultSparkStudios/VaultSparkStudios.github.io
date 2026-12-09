@@ -1,32 +1,26 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-status-proof.mjs",
-  "generatedAt": "2026-12-08T05:11:10.731Z",
+  "generatedAt": "2026-12-09T05:05:02.874Z",
   "publicSafe": true,
   "note": "Unified, self-grading proof manifest. Each proof carries its own source generatedAt + staleness. One fetch verifies the studio's live posture.",
   "summary": {
     "feeds": 18,
     "present": 18,
-    "fresh": 15,
-    "stale": 3,
-    "trustScore": 83,
+    "fresh": 16,
+    "stale": 2,
+    "trustScore": 89,
     "worstStale": {
       "key": "identity-migration-receipt",
-      "ageSeconds": 8999156,
+      "ageSeconds": 9085188,
       "generatedAt": "2026-08-26T01:25:14.581Z"
     },
     "seedRisk": [
       {
         "key": "identity-migration-receipt",
-        "ageHours": 2500,
+        "ageHours": 2524,
         "staleAfterH": 336,
-        "pctOfWindow": 744
-      },
-      {
-        "key": "supabase-control-plane",
-        "ageHours": 351,
-        "staleAfterH": 168,
-        "pctOfWindow": 209
+        "pctOfWindow": 751
       }
     ]
   },
@@ -34,19 +28,19 @@
     "uptime": {
       "present": true,
       "source": "/api/uptime.json",
-      "generatedAt": "2026-12-08T05:11:05.092Z",
-      "freshnessSeconds": 6,
+      "generatedAt": "2026-12-09T05:04:59.052Z",
+      "freshnessSeconds": 4,
       "staleAfterH": 6,
       "stale": false,
       "data": {
         "schemaVersion": "2.0",
-        "generatedAt": "2026-12-08T05:11:05.092Z",
+        "generatedAt": "2026-12-09T05:04:59.052Z",
         "generatedBy": "scripts/probe-uptime.mjs",
         "overall": "edge-unobservable",
         "liveness": {
           "endpoint": "/api/build-sha.json",
           "status": 403,
-          "ms": 83,
+          "ms": 49,
           "ok": false,
           "shape": "challenged",
           "observable": false,
@@ -55,7 +49,7 @@
         "workerIngest": {
           "endpoint": "/v/rum (OPTIONS)",
           "status": 403,
-          "ms": 61,
+          "ms": 43,
           "ok": false,
           "shape": "challenged",
           "observable": false,
@@ -64,7 +58,7 @@
         "rumIngestPost": {
           "endpoint": "/v/rum (POST)",
           "status": 403,
-          "ms": 84,
+          "ms": 35,
           "ok": false,
           "contractLive": false,
           "shape": "challenged",
@@ -74,7 +68,7 @@
         "login": {
           "endpoint": "/login (GET)",
           "status": 403,
-          "ms": 56,
+          "ms": 49,
           "ok": true,
           "shape": "challenged",
           "degraded": false,
@@ -85,17 +79,17 @@
           {
             "route": "/",
             "status": 200,
-            "ms": 218,
+            "ms": 151,
             "ok": true,
             "origin": {
               "status": 200,
-              "ms": 218,
+              "ms": 151,
               "ok": true,
               "body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"dark-mode\" data-theme=\"dark\">\n<head>\n  <meta charset=\"UTF-8\" />\n\n  <!-- Resource hints -->\n  <link rel=\"preconnect\" href=\"https://fjnpzjjyhnpmunfoycrp.supabase.co\" />\n  <link rel=\"dns-prefetch\" href=\"https://js.stripe.com\" />\n  <link rel=\"dns-prefetch\" href=\"https://fjnpzjjyhnpmunfoycrp.supabase.co\" />\n\n\n  <meta name=\"p:domain_verify\" content=\"c8175438f6c7e03b305b86ffcae36881\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n\n  <title>VaultSpark Studios — AI &amp; Super Intelligence Studio: Games, Tools, Worlds</title>\n  <meta name=\"description\" content=\"VaultSpark Studios is an AI &amp; Synthetic Intelligence (SI) studio building browser games, immersive worlds, and intelligence tools under one public operating rhythm.\" />\n  <meta name=\"keywords\" content=\"VaultSpark Studios, independent game studio, browser games, Call of Doodie, Gridiron GM, sports simulation, roguelite RPG, Solara, VaultFront, DreadSpike\" />\n  <link rel=\"canonical\" href=\"https://vaultsparkstudios.com/\" />\n  <meta name=\"theme-color\" content=\"#000000\" />\n  <meta name=\"robots\" content=\"index, follow\" />\n  <meta name=\"supabase-key\" content=\"sb_publishable_thM93D_GVKW5qzAiZpNl1w_AVGILCij\" />\n\n  <meta property=\"og:title\" content=\"VaultSpark Studios | The Vault Is Sparked\" />\n  <meta property=\"og:description\" content=\"An independent AI &amp; Synthetic Intelligence (SI) studio forging games, cinematic worlds, and intelligence tools. From Artificial Intelligence to Synthetic Intelligence.\" />\n  <meta property=\"og:type\" content=\"website\" />\n  <meta property=\"og:url\" content=\"https://vaultsparkstudios.com/\" />\n  <meta property=\"og:image\" content=\"https://vaultsparkstudios.com/assets/og/og-home.png\" />\n  <meta property=\"og:image:width\" content=\"1200\" />\n  <meta property=\"og:image:height\" content=\"630\" />\n  <meta property=\"og:image:type\" content=\"image/png\" />\n  <meta property=\"og:image:alt\" content=\"VaultSpark Studios — The Vault Is Sparked\" />\n  <meta property=\"og:site_name\" content=\"VaultSpark Studios\" />\n\n  <meta name=\"twitter:card\" content=\"summary_large_image\" />\n  <meta name=\"twitter:site\" content=\"@VaultSparkStudios\" />\n  <meta name=\"twitter:title\" content=\"VaultSpark Studios | The Vault Is Sparked\" />\n  <meta name=\"twitter:description\" content=\"An independent AI &amp; Synthetic Intelligence (SI) studio forging games, cinematic worlds, and intelligence tools. From Artificial Intelligence to Synthetic Intelligence.\" />\n  <meta name=\"twitter:image\" content=\"https://vaultsparkstudios.com/assets/og/og-home.png\" />\n\n  <link rel=\"icon\" type=\"image/png\" href=\"assets/icon-32.png\" />\n  <link rel=\"apple-touch-icon\" href=\"assets/icon-256.png\" />\n  <link rel=\"manifest\" href=\"/manifest.json\" />\n  <style data-vs-critical-shell>:root{--max:1200px;--nav-height:78px;--bg:#07080f;--bg-soft:#0c0e18;--text:#eef2ff;--muted:#a8b4d0;--dim:#6e7fb0;--gold:#ffc400;--page-bg:#07080f;--header-bg:rgba(7,8,16,.90);--header-border:rgba(255,255,255,.05);--radius:24px;--shadow:0 18px 60px rgba(0,0,0,.55);color-scheme:dark}*{box-sizing:border-box}body{margin:0;position:relative;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:var(--page-bg);line-height:1.55;overflow-x:clip}a{color:inherit;text-decoration:none}.skip-link{position:absolute;top:-100%;left:1rem;z-index:9999}.skip-link:focus{top:0}img,video{max-width:100%;display:block}h1,h2,h3,h4,h5,h6{margin:0;line-height:1.1}h1,h2{font-family:Georgia,\"Times New Roman\",serif;letter-spacing:0}p{margin:0}.container{width:min(calc(100% - 2rem),var(--max));margin:0 auto}.site-header{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--header-border);background:var(--header-bg)}.nav{min-height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:inline-flex;align-items:center;gap:.85rem;font-weight:700;flex-shrink:0;min-height:44px}.brand img{width:44px;height:44px;object-fit:contain}.brand>span{display:block;line-height:1.15;font-size:1rem;whi"
             },
             "edge": {
               "status": 403,
-              "ms": 123,
+              "ms": 120,
               "shape": "challenged",
               "note": "edge-challenged (informational; real browsers pass)"
             }
@@ -103,17 +97,17 @@
           {
             "route": "/games/",
             "status": 200,
-            "ms": 91,
+            "ms": 68,
             "ok": true,
             "origin": {
               "status": 200,
-              "ms": 91,
+              "ms": 68,
               "ok": true,
               "body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"dark-mode\" data-theme=\"dark\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <link rel=\"preconnect\" href=\"https://fjnpzjjyhnpmunfoycrp.supabase.co\" />\n  <link rel=\"dns-prefetch\" href=\"https://js.stripe.com\" />\n  <link rel=\"dns-prefetch\" href=\"https://fjnpzjjyhnpmunfoycrp.supabase.co\" />\n\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <meta name=\"supabase-key\" content=\"sb_publishable_thM93D_GVKW5qzAiZpNl1w_AVGILCij\" />\n  <title>Games — All VaultSpark Studios Games | VaultSpark Studios</title>\n  <meta name=\"description\" content=\"Play Call of Doodie and Franchise Architect free in your browser, plus explore Solara, VaultFront, MindFrame, The Exodus and more from VaultSpark Studios.\" />\n  <meta name=\"keywords\" content=\"VaultSpark games, Call of Doodie, Gridiron GM, browser games, sports simulation, football management game, roguelite RPG, card game, VaultFront strategy game\" />\n  <link rel=\"canonical\" href=\"https://vaultsparkstudios.com/games/\" />\n  <meta name=\"theme-color\" content=\"#000000\" />\n  <meta property=\"og:title\" content=\"VaultSpark Games | Every World We've Forged\" />\n  <meta property=\"og:description\" content=\"Browse every VaultSpark Studios game — live, in development, and sealed. Sports sim, action comedy, strategy, roguelite RPG and card games.\" />\n  <meta property=\"og:type\" content=\"website\" />\n  <meta property=\"og:url\" content=\"https://vaultsparkstudios.com/games/\" />\n  <meta property=\"og:image\" content=\"https://vaultsparkstudios.com/assets/og-games.png\" />\n  <meta name=\"twitter:card\" content=\"summary_large_image\" />\n  <meta name=\"twitter:site\" content=\"@VaultSparkStudios\" />\n  <meta name=\"twitter:title\" content=\"VaultSpark Games | Every World We've Forged\" />\n  <meta name=\"twitter:image\" content=\"https://vaultsparkstudios.com/assets/og-games.png\" />\n  <link rel=\"icon\" type=\"image/png\" href=\"../assets/icon-32.png\" />\n  <link rel=\"apple-touch-icon\" href=\"../assets/icon-256.png\" />\n  <link rel=\"manifest\" href=\"/manifest.json\" />\n  <style data-vs-critical-shell>:root{--max:1200px;--nav-height:78px;--bg:#07080f;--bg-soft:#0c0e18;--text:#eef2ff;--muted:#a8b4d0;--dim:#6e7fb0;--gold:#ffc400;--page-bg:#07080f;--header-bg:rgba(7,8,16,.90);--header-border:rgba(255,255,255,.05);--radius:24px;--shadow:0 18px 60px rgba(0,0,0,.55);color-scheme:dark}*{box-sizing:border-box}body{margin:0;position:relative;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:var(--page-bg);line-height:1.55;overflow-x:clip}a{color:inherit;text-decoration:none}.skip-link{position:absolute;top:-100%;left:1rem;z-index:9999}.skip-link:focus{top:0}img,video{max-width:100%;display:block}h1,h2,h3,h4,h5,h6{margin:0;line-height:1.1}h1,h2{font-family:Georgia,\"Times New Roman\",serif;letter-spacing:0}p{margin:0}.container{width:min(calc(100% - 2rem),var(--max));margin:0 auto}.site-header{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--header-border);background:var(--header-bg)}.nav{min-height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:inline-flex;align-items:center;gap:.85rem;font-weight:700;flex-shrink:0;min-height:44px}.brand img{width:44px;height:44px;object-fit:contain}.brand>span{display:block;line-height:1.15;font-size:1rem;white-space:nowrap}.brand small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;margin-top:.16rem}.nav-center{display:flex;align-items:center;gap:.15rem;flex:1;justify-content:center}.nav-center a{color:var(--muted);font-size:.91rem;font-weight:500;padding:.44rem .8rem;border-radius:8px;white-space:nowrap}.nav-item{position:relative;display:flex;align-items:center}.nav-item>a{display:flex;align-items:center;gap:.3rem}.nav-dropdown{display:none}.mobile-nav-footer{display:none}.nav-icon-link{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:var(--muted);flex-shrink:0}.nav-signin{color:var(--muted);font-size:.88rem;font-weig"
             },
             "edge": {
               "status": 403,
-              "ms": 71,
+              "ms": 51,
               "shape": "challenged",
               "note": "edge-challenged (informational; real browsers pass)"
             }
@@ -121,17 +115,17 @@
           {
             "route": "/vault-member/",
             "status": 200,
-            "ms": 82,
+            "ms": 67,
             "ok": true,
             "origin": {
               "status": 200,
-              "ms": 82,
+              "ms": 67,
               "ok": true,
               "body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"dark-mode\" data-theme=\"dark\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <link rel=\"preconnect\" href=\"https://fjnpzjjyhnpmunfoycrp.supabase.co\" />\n  <link rel=\"dns-prefetch\" href=\"https://js.stripe.com\" />\n  <link rel=\"preconnect\" href=\"https://cdn.jsdelivr.net\" crossorigin />\n  <link rel=\"dns-prefetch\" href=\"https://fjnpzjjyhnpmunfoycrp.supabase.co\" />\n\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Vault Member Portal | VaultSpark Studios Account</title>\n  <meta name=\"description\" content=\"Create your free VaultSpark Studios account. Track progress across every VaultSpark game, earn Vault Rank, and get early access drops.\" />\n  <link rel=\"canonical\" href=\"https://vaultsparkstudios.com/vault-member/\" />\n  <meta name=\"theme-color\" content=\"#000000\" />\n  <meta property=\"og:title\" content=\"Vault Member Portal | VaultSpark Studios\" />\n  <meta property=\"og:description\" content=\"Join VaultSpark Studios. Track your rank across every game, unlock exclusive lore, and get early access.\" />\n  <meta property=\"og:type\" content=\"website\" />\n  <meta property=\"og:url\" content=\"https://vaultsparkstudios.com/vault-member/\" />\n  <meta property=\"og:image\" content=\"https://vaultsparkstudios.com/assets/og-vault-member.png\" />\n  <meta name=\"twitter:card\" content=\"summary_large_image\" />\n  <meta name=\"twitter:site\" content=\"@VaultSparkStudios\" />\n  <meta name=\"robots\" content=\"noindex, follow\" />\n  <link rel=\"icon\" type=\"image/png\" href=\"../assets/icon-32.png\" />\n  <link rel=\"apple-touch-icon\" href=\"../assets/icon-256.png\" />\n  <link rel=\"manifest\" href=\"/manifest.json\" />\n  <style data-vs-critical-shell>:root{--max:1200px;--nav-height:78px;--bg:#07080f;--bg-soft:#0c0e18;--text:#eef2ff;--muted:#a8b4d0;--dim:#6e7fb0;--gold:#ffc400;--page-bg:#07080f;--header-bg:rgba(7,8,16,.90);--header-border:rgba(255,255,255,.05);--radius:24px;--shadow:0 18px 60px rgba(0,0,0,.55);color-scheme:dark}*{box-sizing:border-box}body{margin:0;position:relative;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:var(--page-bg);line-height:1.55;overflow-x:clip}a{color:inherit;text-decoration:none}.skip-link{position:absolute;top:-100%;left:1rem;z-index:9999}.skip-link:focus{top:0}img,video{max-width:100%;display:block}h1,h2,h3,h4,h5,h6{margin:0;line-height:1.1}h1,h2{font-family:Georgia,\"Times New Roman\",serif;letter-spacing:0}p{margin:0}.container{width:min(calc(100% - 2rem),var(--max));margin:0 auto}.site-header{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--header-border);background:var(--header-bg)}.nav{min-height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:inline-flex;align-items:center;gap:.85rem;font-weight:700;flex-shrink:0;min-height:44px}.brand img{width:44px;height:44px;object-fit:contain}.brand>span{display:block;line-height:1.15;font-size:1rem;white-space:nowrap}.brand small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;margin-top:.16rem}.nav-center{display:flex;align-items:center;gap:.15rem;flex:1;justify-content:center}.nav-center a{color:var(--muted);font-size:.91rem;font-weight:500;padding:.44rem .8rem;border-radius:8px;white-space:nowrap}.nav-item{position:relative;display:flex;align-items:center}.nav-item>a{display:flex;align-items:center;gap:.3rem}.nav-dropdown{display:none}.mobile-nav-footer{display:none}.nav-icon-link{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:var(--muted);flex-shrink:0}.nav-signin{color:var(--muted);font-size:.88rem;font-weight:600;padding:.44rem .8rem;border-radius:8px;white-space:nowrap}.nav-right{display:flex;align-items:center;gap:.6rem;flex-shrink:0;justify-content:flex-end;min-width:292px}.nav-right::after{content:\"\";display:block;flex:0 0 92px;height:34px;order:20}.nav-right:has(.theme-picker)::after{display:none}.theme-picker{position:relative;flex:0 0 92px;min-width:0}.theme-picker-btn{display"
             },
             "edge": {
               "status": 403,
-              "ms": 83,
+              "ms": 49,
               "shape": "challenged",
               "note": "edge-challenged (informational; real browsers pass)"
             }
@@ -139,17 +133,17 @@
           {
             "route": "/membership/",
             "status": 200,
-            "ms": 68,
+            "ms": 82,
             "ok": true,
             "origin": {
               "status": 200,
-              "ms": 68,
+              "ms": 82,
               "ok": true,
               "body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"dark-mode\" data-theme=\"dark\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <link rel=\"preconnect\" href=\"https://fjnpzjjyhnpmunfoycrp.supabase.co\" />\n  <link rel=\"dns-prefetch\" href=\"https://js.stripe.com\" />\n  <link rel=\"dns-prefetch\" href=\"https://fjnpzjjyhnpmunfoycrp.supabase.co\" />\n\n\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Vault Membership — VaultSpark Studios</title>\n  <meta name=\"description\" content=\"Vault Membership is your identity inside VaultSpark Studios. One account, every world we build. Three tiers: Vault Member (free), VaultSparked ($4.99 a month) and VaultSparked Eternal ($29.99 a month). Every game is free to play.\" />\n  <link rel=\"canonical\" href=\"https://vaultsparkstudios.com/membership/\" />\n  <meta name=\"theme-color\" content=\"#000000\" />\n  <meta name=\"robots\" content=\"index, follow\" />\n\n  <meta property=\"og:title\" content=\"Vault Membership | VaultSpark Studios\" />\n  <meta property=\"og:description\" content=\"One account. Every world we build. Every game free to play — go deeper with VaultSparked or VaultSparked Eternal.\" />\n  <meta property=\"og:type\" content=\"website\" />\n  <meta property=\"og:url\" content=\"https://vaultsparkstudios.com/membership/\" />\n  <meta property=\"og:image\" content=\"https://vaultsparkstudios.com/assets/og/og-membership.png\" />\n\n  <meta name=\"twitter:card\" content=\"summary_large_image\" />\n  <meta name=\"twitter:title\" content=\"Vault Membership | VaultSpark Studios\" />\n  <meta name=\"twitter:description\" content=\"One account. Every world we build. Every game free to play — go deeper with VaultSparked or VaultSparked Eternal.\" />\n\n  <link rel=\"icon\" type=\"image/png\" href=\"../assets/icon-32.png\" />\n  <link rel=\"apple-touch-icon\" href=\"../assets/icon-256.png\" />\n  <link rel=\"manifest\" href=\"/manifest.json\" />\n  <style data-vs-critical-shell>:root{--max:1200px;--nav-height:78px;--bg:#07080f;--bg-soft:#0c0e18;--text:#eef2ff;--muted:#a8b4d0;--dim:#6e7fb0;--gold:#ffc400;--page-bg:#07080f;--header-bg:rgba(7,8,16,.90);--header-border:rgba(255,255,255,.05);--radius:24px;--shadow:0 18px 60px rgba(0,0,0,.55);color-scheme:dark}*{box-sizing:border-box}body{margin:0;position:relative;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:var(--page-bg);line-height:1.55;overflow-x:clip}a{color:inherit;text-decoration:none}.skip-link{position:absolute;top:-100%;left:1rem;z-index:9999}.skip-link:focus{top:0}img,video{max-width:100%;display:block}h1,h2,h3,h4,h5,h6{margin:0;line-height:1.1}h1,h2{font-family:Georgia,\"Times New Roman\",serif;letter-spacing:0}p{margin:0}.container{width:min(calc(100% - 2rem),var(--max));margin:0 auto}.site-header{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--header-border);background:var(--header-bg)}.nav{min-height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:inline-flex;align-items:center;gap:.85rem;font-weight:700;flex-shrink:0;min-height:44px}.brand img{width:44px;height:44px;object-fit:contain}.brand>span{display:block;line-height:1.15;font-size:1rem;white-space:nowrap}.brand small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;margin-top:.16rem}.nav-center{display:flex;align-items:center;gap:.15rem;flex:1;justify-content:center}.nav-center a{color:var(--muted);font-size:.91rem;font-weight:500;padding:.44rem .8rem;border-radius:8px;white-space:nowrap}.nav-item{position:relative;display:flex;align-items:center}.nav-item>a{display:flex;align-items:center;gap:.3rem}.nav-dropdown{display:none}.mobile-nav-footer{display:none}.nav-icon-link{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:var(--muted);flex-shrink:0}.nav-signin{color:var(--muted);font-size:.88rem;font-weight:600;padding:.44rem .8rem;border-radius:8px;white-space:nowrap}.nav-right{display:flex;align-items:center;gap:.6rem;flex-shrink:0;justify-content:flex-end;min-width:292px}.nav-right::"
             },
             "edge": {
               "status": 403,
-              "ms": 116,
+              "ms": 40,
               "shape": "challenged",
               "note": "edge-challenged (informational; real browsers pass)"
             }
@@ -157,17 +151,17 @@
           {
             "route": "/status/",
             "status": 200,
-            "ms": 39,
+            "ms": 52,
             "ok": true,
             "origin": {
               "status": 200,
-              "ms": 39,
+              "ms": 52,
               "ok": true,
               "body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"dark-mode\" data-theme=\"dark\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <link rel=\"preconnect\" href=\"https://fjnpzjjyhnpmunfoycrp.supabase.co\" />\n  <link rel=\"dns-prefetch\" href=\"https://js.stripe.com\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>System Status | VaultSpark Studios</title>\n  <meta name=\"description\" content=\"Real-time status of VaultSpark Studios services — Vault, games, and infrastructure.\" />\n  <link rel=\"canonical\" href=\"https://vaultsparkstudios.com/status/\" />\n  <link rel=\"alternate\" type=\"application/json\" href=\"/api/status-proof.json\" title=\"VaultSpark Studios live proof manifest\" />\n  <meta name=\"robots\" content=\"index, follow\" />\n  <meta property=\"og:title\" content=\"Studio Status | VaultSpark Studios\" />\n  <meta property=\"og:description\" content=\"Real-time status of VaultSpark Studios services — Vault, games, and infrastructure.\" />\n  <meta property=\"og:type\" content=\"website\" />\n  <meta property=\"og:url\" content=\"https://vaultsparkstudios.com/status/\" />\n  <meta property=\"og:image\" content=\"https://vaultsparkstudios.com/assets/og/og-status.png\" />\n  <meta name=\"twitter:card\" content=\"summary_large_image\" />\n  <meta name=\"twitter:site\" content=\"@VaultSparkStudios\" />\n  <meta name=\"twitter:title\" content=\"Studio Status | VaultSpark Studios\" />\n  <meta name=\"twitter:description\" content=\"Real-time status of VaultSpark Studios services — Vault, games, and infrastructure.\" />\n  <meta name=\"twitter:image\" content=\"https://vaultsparkstudios.com/assets/og/og-status.png\" />\n  <link rel=\"icon\" type=\"image/png\" href=\"/assets/icon-32.png\" />\n  <style data-vs-critical-shell>:root{--max:1200px;--nav-height:78px;--bg:#07080f;--bg-soft:#0c0e18;--text:#eef2ff;--muted:#a8b4d0;--dim:#6e7fb0;--gold:#ffc400;--page-bg:#07080f;--header-bg:rgba(7,8,16,.90);--header-border:rgba(255,255,255,.05);--radius:24px;--shadow:0 18px 60px rgba(0,0,0,.55);color-scheme:dark}*{box-sizing:border-box}body{margin:0;position:relative;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:var(--page-bg);line-height:1.55;overflow-x:clip}a{color:inherit;text-decoration:none}.skip-link{position:absolute;top:-100%;left:1rem;z-index:9999}.skip-link:focus{top:0}img,video{max-width:100%;display:block}h1,h2,h3,h4,h5,h6{margin:0;line-height:1.1}h1,h2{font-family:Georgia,\"Times New Roman\",serif;letter-spacing:0}p{margin:0}.container{width:min(calc(100% - 2rem),var(--max));margin:0 auto}.site-header{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--header-border);background:var(--header-bg)}.nav{min-height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:inline-flex;align-items:center;gap:.85rem;font-weight:700;flex-shrink:0;min-height:44px}.brand img{width:44px;height:44px;object-fit:contain}.brand>span{display:block;line-height:1.15;font-size:1rem;white-space:nowrap}.brand small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;margin-top:.16rem}.nav-center{display:flex;align-items:center;gap:.15rem;flex:1;justify-content:center}.nav-center a{color:var(--muted);font-size:.91rem;font-weight:500;padding:.44rem .8rem;border-radius:8px;white-space:nowrap}.nav-item{position:relative;display:flex;align-items:center}.nav-item>a{display:flex;align-items:center;gap:.3rem}.nav-dropdown{display:none}.mobile-nav-footer{display:none}.nav-icon-link{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:var(--muted);flex-shrink:0}.nav-signin{color:var(--muted);font-size:.88rem;font-weight:600;padding:.44rem .8rem;border-radius:8px;white-space:nowrap}.nav-right{display:flex;align-items:center;gap:.6rem;flex-shrink:0;justify-content:flex-end;min-width:292px}.nav-right::after{content:\"\";display:block;flex:0 0 92px;height:34px;order:20}.nav-right:has(.theme-picker)::after{display:none}.theme-picker{position:relative;flex:0 0 92px;min-width:0}.theme-picker-"
             },
             "edge": {
               "status": 403,
-              "ms": 60,
+              "ms": 56,
               "shape": "challenged",
               "note": "edge-challenged (informational; real browsers pass)"
             }
@@ -196,7 +190,7 @@
       "present": true,
       "source": "/api/worker-route-provenance.json",
       "generatedAt": "2026-12-03T00:09:56.338Z",
-      "freshnessSeconds": 450074,
+      "freshnessSeconds": 536107,
       "staleAfterH": 6,
       "stale": true,
       "data": {
@@ -314,7 +308,7 @@
           }
         ],
         "buildVantage": {
-          "generatedAt": "2026-12-08T05:11:09.319Z",
+          "generatedAt": "2026-12-09T05:05:02.378Z",
           "observedOrigin": "https://vaultspark-security-headers-staging.founder-d73.workers.dev",
           "attests": "build",
           "sourceSha256": "78b400726c9cfcf7163a28792fbcdb507a3d619e5e2672cf3563bc1c901a237e",
@@ -330,14 +324,14 @@
     "deploy-currency": {
       "present": true,
       "source": "/api/deploy-currency.json",
-      "generatedAt": "2026-12-08T05:11:06.167Z",
-      "freshnessSeconds": 5,
+      "generatedAt": "2026-12-09T05:04:59.958Z",
+      "freshnessSeconds": 3,
       "staleAfterH": 6,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
         "generatedBy": "scripts/build-deploy-currency.mjs",
-        "generatedAt": "2026-12-08T05:11:06.167Z",
+        "generatedAt": "2026-12-09T05:04:59.958Z",
         "publicSafe": true,
         "privacy": {
           "responseBodiesRecorded": false,
@@ -350,18 +344,18 @@
           ]
         },
         "state": "stale",
-        "observedAt": "2026-12-08T05:11:06.167Z",
+        "observedAt": "2026-12-09T05:04:59.958Z",
         "observedOrigin": "multi-vantage-quorum",
         "deployedSha": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
         "deployedShaShort": "69b4772b1e4d",
-        "repoTipShaShort": "b1dde9c24642",
-        "commitsBehind": 1360,
+        "repoTipShaShort": "086f23341e7f",
+        "commitsBehind": 1470,
         "deployedCommitAt": "2026-11-18T08:40:25.000Z",
-        "ageHours": 476,
-        "undeployedContentCommits": 1,
-        "oldestUndeployedContentAt": "2026-12-08T04:35:48Z",
-        "contentLagHours": 0.6,
-        "ageDays": 19.8,
+        "ageHours": 500,
+        "undeployedContentCommits": 11,
+        "oldestUndeployedContentAt": "2026-12-08T12:34:53Z",
+        "contentLagHours": 16.5,
+        "ageDays": 20.8,
         "thresholds": {
           "warnHours": 12,
           "blockHours": 48,
@@ -381,19 +375,19 @@
           "state": "overlay-agreed",
           "required": 2,
           "agreementCount": 2,
-          "observedAt": "2026-12-08T05:11:06.167Z",
+          "observedAt": "2026-12-09T05:04:59.958Z",
           "agreedShaShort": "69b4772b1e4d",
           "agreedSha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
-          "contentLaneHeadShort": "a883c007d804",
-          "contentLaneHeadSha256": "c8f6e7498d965a501d9a38187362060e145bf708781ba04da4cfb5aa9dc980e8",
-          "contentLanePathSetSha256": "66eb6bd4ed902e9a5e95e3b8d9dc392d41fb628e58468ce64788e49cd9999d8e",
+          "contentLaneHeadShort": "887869605f1f",
+          "contentLaneHeadSha256": "c6181848461adad05cfa1e1674a0ee0681c69453e28c7048fc9d66da00d54518",
+          "contentLanePathSetSha256": "e015e4794ae4ac4cf00e2539008b60d15c0e93b89167328b3256c0d65c336a7a",
           "interpretation": "provider baseline plus workflow-attested content overlay",
           "evidence": [
             {
               "id": "routed-apex",
               "evidenceClass": "routed-http",
               "state": "challenged",
-              "observedAt": "2026-12-08T05:11:06.167Z",
+              "observedAt": "2026-12-09T05:04:59.958Z",
               "shaShort": null,
               "sha256": null,
               "httpStatus": 403,
@@ -407,26 +401,26 @@
               "id": "provider-origin",
               "evidenceClass": "provider-origin-http",
               "state": "observed",
-              "observedAt": "2026-12-08T05:11:06.197Z",
+              "observedAt": "2026-12-09T05:04:59.977Z",
               "shaShort": "69b4772b1e4d",
               "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
               "httpStatus": 200,
               "reason": null,
               "evidenceIdSha256": null,
-              "contentLaneHeadShort": "a883c007d804",
-              "contentLaneHeadSha256": "c8f6e7498d965a501d9a38187362060e145bf708781ba04da4cfb5aa9dc980e8",
-              "contentLanePathSetSha256": "66eb6bd4ed902e9a5e95e3b8d9dc392d41fb628e58468ce64788e49cd9999d8e"
+              "contentLaneHeadShort": "887869605f1f",
+              "contentLaneHeadSha256": "c6181848461adad05cfa1e1674a0ee0681c69453e28c7048fc9d66da00d54518",
+              "contentLanePathSetSha256": "e015e4794ae4ac4cf00e2539008b60d15c0e93b89167328b3256c0d65c336a7a"
             },
             {
               "id": "cloudflare-pages-api",
               "evidenceClass": "provider-metadata",
               "state": "observed",
-              "observedAt": "2026-12-08T05:11:06.198Z",
-              "shaShort": "a883c007d804",
-              "sha256": "c8f6e7498d965a501d9a38187362060e145bf708781ba04da4cfb5aa9dc980e8",
+              "observedAt": "2026-12-09T05:04:59.978Z",
+              "shaShort": "887869605f1f",
+              "sha256": "c6181848461adad05cfa1e1674a0ee0681c69453e28c7048fc9d66da00d54518",
               "httpStatus": 200,
               "reason": null,
-              "evidenceIdSha256": "b418687d6f823162ea662f2932eac03b7356e7efd8893bd69e77ed1e6c55d1bd",
+              "evidenceIdSha256": "7f7370547d22ca8689e2b03a0549094b296807eb233aa912a5c509bcfaa1a125",
               "contentLaneHeadShort": null,
               "contentLaneHeadSha256": null,
               "contentLanePathSetSha256": null
@@ -434,13 +428,13 @@
             {
               "id": "github-deploy-step",
               "evidenceClass": "workflow-attestation",
-              "state": "observed",
-              "observedAt": "2026-12-08T05:11:06.200Z",
-              "shaShort": "688fbf46e03d",
-              "sha256": "6f49998326166409ebb475969fe004dfd47cad2b2f2d8c88e0678eb77a87cedd",
+              "state": "unobserved",
+              "observedAt": "2026-12-09T05:04:59.979Z",
+              "shaShort": null,
+              "sha256": null,
               "httpStatus": 200,
-              "reason": null,
-              "evidenceIdSha256": "789971ee271c8c9861bbe2274c5c8a3fcd3725c79cf7f5f51b8e3b1b7a3efd28",
+              "reason": "no-successful-deploy-step",
+              "evidenceIdSha256": null,
               "contentLaneHeadShort": null,
               "contentLaneHeadSha256": null,
               "contentLanePathSetSha256": null
@@ -448,18 +442,13 @@
           ],
           "disagreements": [
             {
-              "shaShort": "688fbf46e03d",
-              "sha256": "6f49998326166409ebb475969fe004dfd47cad2b2f2d8c88e0678eb77a87cedd",
-              "count": 1
-            },
-            {
               "shaShort": "69b4772b1e4d",
               "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
               "count": 1
             },
             {
-              "shaShort": "a883c007d804",
-              "sha256": "c8f6e7498d965a501d9a38187362060e145bf708781ba04da4cfb5aa9dc980e8",
+              "shaShort": "887869605f1f",
+              "sha256": "c6181848461adad05cfa1e1674a0ee0681c69453e28c7048fc9d66da00d54518",
               "count": 1
             }
           ]
@@ -467,15 +456,15 @@
         "shellParity": {
           "state": "drift",
           "route": "/",
-          "observedAt": "2026-12-08T05:11:06.167Z",
-          "expectedFrom": "fa01cc6bd6345d1b88d00566fa8739ab361527a15d86228b50f1908c5cd2944c",
+          "observedAt": "2026-12-09T05:04:59.958Z",
+          "expectedFrom": "2e4f759a0b722bfcf150b8711d0bdaedac2de4b352a980fe4c483b780bdf8d3b",
           "supersededBy": null,
           "ageHours": 0,
           "stale": false,
           "observedOrigin": "https://vaultsparkstudios-website.pages.dev",
           "expected": [
             "assets/after-paint.shell-0392b76d45.js",
-            "assets/ambient-core.shell-f1b5c6ef6d.js",
+            "assets/ambient-core.shell-c98bd9ed3b.js",
             "assets/ambient-feature.shell-dbfd95a4bb.js",
             "assets/hero-choice-tracking.shell-8dd57eb3a3.js",
             "assets/hero-ticker.shell-550971e267.js",
@@ -514,7 +503,7 @@
             "assets/vault-door.shell-20bb2584bc.js"
           ],
           "missing": [
-            "assets/ambient-core.shell-f1b5c6ef6d.js",
+            "assets/ambient-core.shell-c98bd9ed3b.js",
             "assets/home-idle-loader.shell-9b7ed059c9.js",
             "assets/style.shell-aa42c09b0c.css"
           ],
@@ -542,8 +531,8 @@
     "field-win": {
       "present": true,
       "source": "/api/field-win.json",
-      "generatedAt": "2026-12-08T04:37:28.368Z",
-      "freshnessSeconds": 2022,
+      "generatedAt": "2026-12-09T04:36:44.495Z",
+      "freshnessSeconds": 1698,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -595,27 +584,27 @@
             "boundary": "2026-06-05",
             "label": "S173 critical path + S175 origin migration to CF Pages",
             "verdict": "neutral",
-            "lcpDeltaPct": 5.4,
+            "lcpDeltaPct": 7,
             "confidence": "low",
             "preSamples": 5,
-            "postSamples": 86,
+            "postSamples": 85,
             "preLcpP75": 1294,
-            "postLcpP75": 1364
+            "postLcpP75": 1384
           }
         ],
-        "generatedAt": "2026-12-08T04:37:28.368Z"
+        "generatedAt": "2026-12-09T04:36:44.495Z"
       }
     },
     "ai-discovery-health": {
       "present": true,
       "source": "/api/ai-discovery-health.json",
-      "generatedAt": "2026-12-08T04:37:47.436Z",
-      "freshnessSeconds": 2003,
+      "generatedAt": "2026-12-09T04:36:58.608Z",
+      "freshnessSeconds": 1684,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-08T04:37:47.436Z",
+        "generatedAt": "2026-12-09T04:36:58.608Z",
         "generatedBy": "scripts/build-ai-discovery-health.mjs",
         "publicSafe": true,
         "status": "healthy",
@@ -643,16 +632,16 @@
     "ci-status": {
       "present": true,
       "source": "/api/ci-status.json",
-      "generatedAt": "2026-12-07T15:39:24.196Z",
-      "freshnessSeconds": 48707,
+      "generatedAt": "2026-12-09T03:38:45.373Z",
+      "freshnessSeconds": 5178,
       "staleAfterH": 96,
       "stale": false,
       "data": {
-        "generatedAt": "2026-12-07T15:39:24.196Z",
+        "generatedAt": "2026-12-09T03:38:45.373Z",
         "generatedBy": "scripts/build-ci-status-beacon.mjs",
         "allGreen": false,
-        "browserGatesGreen": true,
-        "verifiedBrowserHeadSha": "5c25ba071efba7d08582b17b42f84667abe7b48f",
+        "browserGatesGreen": false,
+        "verifiedBrowserHeadSha": null,
         "hasDeadCron": false,
         "hasScheduledUnknown": true,
         "hasScheduledStale": false,
@@ -664,34 +653,34 @@
           "stale": 0,
           "dead": 0
         },
-        "terminalState": "unknown",
+        "terminalState": "failing",
         "knownTerminalBlockers": [],
-        "summary": "Deployment reconciliation ledger is stale (newest receipt 4 days old); production promotion state is unobserved, not stranded. CI gate status is unknown.",
+        "summary": "Production deployment is stranded for 9 consecutive receipts. One or more CI gates have unexpected failures. Studio is investigating.",
         "deploymentReconciliation": {
-          "state": "unobserved",
+          "state": "stranded",
           "threshold": 2,
-          "alert": false,
+          "alert": true,
           "window": 20,
           "gradable": 20,
           "reconciled": 0,
           "reconciledPct": 0,
-          "lastStrandedAt": "2026-12-03T07:41:52.627Z",
-          "currentBehindStreak": 3,
-          "newestGradableAt": "2026-12-03T07:41:52.627Z",
-          "newestAgeHours": 104,
+          "lastStrandedAt": "2026-12-08T01:13:03.374Z",
+          "currentBehindStreak": 9,
+          "newestGradableAt": "2026-12-08T01:13:03.374Z",
+          "newestAgeHours": 26.4,
           "maxAgeHours": 48,
-          "stale": true,
-          "strandedAlert": false
+          "stale": false,
+          "strandedAlert": true
         },
         "workflows": [
           {
             "name": "E2E Test Suite",
-            "status": "success",
+            "status": "failure",
             "rawStatus": "completed",
-            "conclusion": "success",
-            "updatedAt": "2026-12-07T15:35:34Z",
-            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47851874357",
-            "headSha": "5c25ba071efba7d08582b17b42f84667abe7b48f",
+            "conclusion": "failure",
+            "updatedAt": "2026-12-09T03:34:35Z",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48219716617",
+            "headSha": "cbcdfd44574714669d21ee55419e1deacc74c3ba",
             "event": "push"
           },
           {
@@ -699,9 +688,9 @@
             "status": "success",
             "rawStatus": "completed",
             "conclusion": "success",
-            "updatedAt": "2026-12-07T15:20:33Z",
-            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47851874423",
-            "headSha": "5c25ba071efba7d08582b17b42f84667abe7b48f",
+            "updatedAt": "2026-12-09T03:23:25Z",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48219716697",
+            "headSha": "cbcdfd44574714669d21ee55419e1deacc74c3ba",
             "event": "push"
           },
           {
@@ -709,9 +698,9 @@
             "status": "success",
             "rawStatus": "completed",
             "conclusion": "success",
-            "updatedAt": "2026-12-07T15:34:05Z",
-            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/47851874453",
-            "headSha": "5c25ba071efba7d08582b17b42f84667abe7b48f",
+            "updatedAt": "2026-12-09T03:36:47Z",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48219716587",
+            "headSha": "cbcdfd44574714669d21ee55419e1deacc74c3ba",
             "event": "push"
           },
           {
@@ -729,7 +718,7 @@
           {
             "name": "Website Membership Deletion Retry",
             "lastConclusion": "skipped",
-            "lastUpdatedAt": "2026-12-07T15:27:57Z",
+            "lastUpdatedAt": "2026-12-09T03:36:08Z",
             "recentConclusions": [
               "skipped",
               "skipped",
@@ -738,7 +727,7 @@
             "dead": false,
             "streak": 0,
             "state": "healthy",
-            "ageHours": 0.19,
+            "ageHours": 0.04,
             "staleAfterHours": 48
           },
           {
@@ -843,14 +832,14 @@
           {
             "name": "Cloudflare Pages Deploy",
             "lastConclusion": "success",
-            "lastUpdatedAt": "2026-12-07T12:49:12Z",
+            "lastUpdatedAt": "2026-12-09T01:00:26Z",
             "recentConclusions": [
               "success"
             ],
             "dead": false,
             "streak": 0,
             "state": "healthy",
-            "ageHours": 2.84,
+            "ageHours": 2.64,
             "staleAfterHours": 48
           },
           {
@@ -866,13 +855,15 @@
           },
           {
             "name": "Refresh Live Data",
-            "lastConclusion": "unknown",
-            "lastUpdatedAt": null,
-            "recentConclusions": [],
+            "lastConclusion": "success",
+            "lastUpdatedAt": "2026-12-09T00:47:53Z",
+            "recentConclusions": [
+              "success"
+            ],
             "dead": false,
             "streak": 0,
-            "state": "unknown",
-            "ageHours": null,
+            "state": "healthy",
+            "ageHours": 2.85,
             "staleAfterHours": 48
           },
           {
@@ -888,26 +879,28 @@
           },
           {
             "name": "uptime-probe",
-            "lastConclusion": "unknown",
-            "lastUpdatedAt": "2026-12-07T15:36:12Z",
-            "recentConclusions": [],
+            "lastConclusion": "success",
+            "lastUpdatedAt": "2026-12-09T03:06:51Z",
+            "recentConclusions": [
+              "success",
+              "cancelled",
+              "success"
+            ],
             "dead": false,
             "streak": 0,
             "state": "healthy",
-            "ageHours": 0.05,
+            "ageHours": 0.53,
             "staleAfterHours": 48
           },
           {
             "name": "Generate Vault Narrative",
-            "lastConclusion": "failure",
-            "lastUpdatedAt": "2026-12-07T13:11:57Z",
-            "recentConclusions": [
-              "failure"
-            ],
+            "lastConclusion": "unknown",
+            "lastUpdatedAt": null,
+            "recentConclusions": [],
             "dead": false,
-            "streak": 1,
-            "state": "healthy",
-            "ageHours": 2.46,
+            "streak": 0,
+            "state": "unknown",
+            "ageHours": null,
             "staleAfterHours": 48
           },
           {
@@ -927,14 +920,14 @@
     "newsroom-run": {
       "present": true,
       "source": "/api/newsroom-run.json",
-      "generatedAt": "2026-12-07T15:39:24.196Z",
-      "freshnessSeconds": 48707,
+      "generatedAt": "2026-12-09T03:38:45.373Z",
+      "freshnessSeconds": 5178,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
         "generatedBy": "scripts/build-newsroom-run.mjs",
-        "generatedAt": "2026-12-07T15:39:24.196Z",
+        "generatedAt": "2026-12-09T03:38:45.373Z",
         "publicSafe": true,
         "state": "abstained",
         "workflow": {
@@ -950,11 +943,11 @@
         "lastRunAt": null,
         "lastConclusion": null,
         "lastSuccessfulStage": null,
-        "latestEditionDate": "2026-12-07",
-        "nextExpectedRunAt": "2026-12-07T18:07:00.000Z",
+        "latestEditionDate": "2026-12-08",
+        "nextExpectedRunAt": "2026-12-09T06:07:00.000Z",
         "rebuildEvidence": {
-          "feedItems": 218,
-          "corpusStories": 218,
+          "feedItems": 221,
+          "corpusStories": 221,
           "latestDayStories": 3,
           "feedAndCorpusAgree": true
         },
@@ -969,8 +962,8 @@
           "note": "This receipt reports run-level workflow evidence and public corpus counts only."
         },
         "sourceHashes": {
-          "ciStatusSha256": "127a2b6b050610707ed288164eeef147df167f65439bab12e8961b280a236b2a",
-          "newsFeedSha256": "b63497ab64aa39a21ea3320d0092a1ffd57eac313607db1321a7d23f94b45bd1",
+          "ciStatusSha256": "7b3e787e8e502e3469f34dd200205fbdd0b78e84b15e8d90afde22ba2d86695f",
+          "newsFeedSha256": "2feea7bcb4d7c553e4bd99cf87d9dd8fd6ed61aa33d2d92c39601864fb32c369",
           "workflowSha256": "a02e7660c6a288cb48cea744b2c2c9a653300662cf03ce88dc9bd7bd7b30e086"
         }
       }
@@ -979,7 +972,7 @@
       "present": true,
       "source": "/api/promotion-receipt.json",
       "generatedAt": "2026-12-08T01:13:03.374Z",
-      "freshnessSeconds": 14287,
+      "freshnessSeconds": 100320,
       "staleAfterH": 336,
       "stale": false,
       "data": {
@@ -1097,18 +1090,18 @@
     "site-health": {
       "present": true,
       "source": "/api/site-health.json",
-      "generatedAt": "2026-12-08T02:45:01.401Z",
-      "freshnessSeconds": 8769,
+      "generatedAt": "2026-12-08T13:08:05.554Z",
+      "freshnessSeconds": 57417,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-08T02:45:01.401Z",
+        "generatedAt": "2026-12-08T13:08:05.554Z",
         "generatedBy": "scripts/build-site-health.mjs",
         "publicSafe": true,
         "source": "field-rum",
         "windowDays": 7,
-        "totalSamples": 16,
+        "totalSamples": 17,
         "routesObserved": 3,
         "minSamples": 50,
         "fieldReady": false,
@@ -1125,27 +1118,30 @@
     "staging-health": {
       "present": true,
       "source": "/api/staging-health.json",
-      "generatedAt": "2026-12-08T05:11:06.098Z",
-      "freshnessSeconds": 5,
+      "generatedAt": "2026-12-09T05:04:59.906Z",
+      "freshnessSeconds": 3,
       "staleAfterH": 168,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-08T05:11:06.098Z",
+        "generatedAt": "2026-12-09T05:04:59.906Z",
         "candidateReady": false,
         "candidateFindings": [
-          "staging-build-sha-mismatch",
           "staging-artifact-root-mismatch",
+          "/:stagingCanonicalCsp",
           "/:localShellParity",
+          "/studio/:stagingCanonicalCsp",
+          "/studio/:localShellParity",
+          "/membership/:stagingCanonicalCsp",
           "/membership/:localShellParity"
         ],
-        "candidateBuildSha": "dc2a37f835bb1b683e1fc82bd8dd1a92f819f83f",
-        "stagingBuildSha": "aa506d16fb1c9d34f008323e6db7e068b66bef22",
+        "candidateBuildSha": "5433b758e5834ca4ca15fcd7c2d2b27c3b252052",
+        "stagingBuildSha": "5433b758e5834ca4ca15fcd7c2d2b27c3b252052",
         "artifactManifest": {
-          "candidateRoot": "d95920dde10c1c59246bce15059d734459c3dc4d99fd3fd11dc3596f0b738d79",
-          "candidateLeafCount": 84,
-          "stagingRoot": "5974cc53f55834ca7c4298efb0e84e5eee3fa9d112ea434d6d9cd2cd1d5df4a4",
-          "stagingLeafCount": 84,
+          "candidateRoot": "b49d40486a378b8ea9c714ccdd54c3454aa3b86a75f61df83e75947a7304be40",
+          "candidateLeafCount": 87,
+          "stagingRoot": "52ca6bedaf53bfba42ccc590cbbf724e3a780d3e51ccc72dab7e2858e16b8c03",
+          "stagingLeafCount": 87,
           "matched": false
         },
         "generatedBy": "scripts/check-staging-parity.mjs",
@@ -1156,7 +1152,7 @@
         "surfaceParity": {
           "state": "uncomparable",
           "productionRoutes": null,
-          "stagingRoutes": 370,
+          "stagingRoutes": 373,
           "missingOnStaging": [],
           "missingOnStagingCount": null,
           "aheadOnStaging": [],
@@ -1176,11 +1172,11 @@
             "prodShell": [],
             "stagingShell": [
               "assets/after-paint.shell-0392b76d45.js",
-              "assets/ambient-core.shell-bc969274be.js",
+              "assets/ambient-core.shell-2fd550fca4.js",
               "assets/ambient-feature.shell-dbfd95a4bb.js",
               "assets/hero-choice-tracking.shell-8dd57eb3a3.js",
               "assets/hero-ticker.shell-550971e267.js",
-              "assets/home-idle-loader.shell-7b976ad580.js",
+              "assets/home-idle-loader.shell-9b7ed059c9.js",
               "assets/nav-sheet.shell-c0fddc0c73.js",
               "assets/nav-toggle.shell-8c1f2155b5.js",
               "assets/public-intelligence.shell-c86a6ecc39.js",
@@ -1190,8 +1186,8 @@
               "assets/sentry-init.shell-64fc9a90a4.js",
               "assets/shell-health.shell-0995bd7945.js",
               "assets/stats-surface.shell-b33242e1cc.js",
-              "assets/style.shell-56ae8098ff.css",
-              "assets/theme-toggle.shell-c2c9a3a78c.js",
+              "assets/style.shell-aa42c09b0c.css",
+              "assets/theme-toggle.shell-3bb80f23b7.js",
               "assets/vault-door.shell-20bb2584bc.js"
             ],
             "headerParity": false,
@@ -1202,20 +1198,21 @@
               "referrer": "same-origin"
             },
             "stagingHeaders": {
-              "csp": "default-src 'self'; script-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
+              "csp": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://website-data.staging.vaultsparkstudios.com https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
               "hsts": "max-age=31536000; includeSubDomains; preload",
               "xcto": "nosniff",
               "referrer": "strict-origin-when-cross-origin"
             },
             "stagingStaticCspSafe": true,
             "stagingCspMode": "dynamic-worker",
-            "stagingCanonicalCsp": true,
+            "stagingCanonicalCsp": false,
             "stagingSecurityHeaders": true,
             "reasonCodes": [
               "status-mismatch",
               "prod-forbidden",
               "shell-mismatch",
-              "header-mismatch"
+              "header-mismatch",
+              "staging-canonical-csp-drift"
             ]
           },
           {
@@ -1224,7 +1221,7 @@
             "stagingStatus": 200,
             "stagingReachable": true,
             "statusParity": true,
-            "shellParity": true,
+            "shellParity": false,
             "prodShell": [
               "assets/ambient-core.shell-f1b5c6ef6d.js",
               "assets/ambient-feature.shell-dbfd95a4bb.js",
@@ -1240,7 +1237,7 @@
               "assets/theme-toggle.shell-c2c9a3a78c.js"
             ],
             "stagingShell": [
-              "assets/ambient-core.shell-f1b5c6ef6d.js",
+              "assets/ambient-core.shell-2fd550fca4.js",
               "assets/ambient-feature.shell-dbfd95a4bb.js",
               "assets/nav-sheet.shell-c0fddc0c73.js",
               "assets/nav-toggle.shell-8c1f2155b5.js",
@@ -1251,9 +1248,9 @@
               "assets/studio-pages.shell-69dd71f595.css",
               "assets/studio-pulse-live.shell-7d6ed865a8.js",
               "assets/style.shell-aa42c09b0c.css",
-              "assets/theme-toggle.shell-c2c9a3a78c.js"
+              "assets/theme-toggle.shell-3bb80f23b7.js"
             ],
-            "headerParity": true,
+            "headerParity": false,
             "prodHeaders": {
               "csp": "default-src 'self'; script-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
               "hsts": "max-age=31536000; includeSubDomains; preload",
@@ -1261,16 +1258,20 @@
               "referrer": "strict-origin-when-cross-origin"
             },
             "stagingHeaders": {
-              "csp": "default-src 'self'; script-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
+              "csp": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://website-data.staging.vaultsparkstudios.com https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
               "hsts": "max-age=31536000; includeSubDomains; preload",
               "xcto": "nosniff",
               "referrer": "strict-origin-when-cross-origin"
             },
             "stagingStaticCspSafe": true,
             "stagingCspMode": "dynamic-worker",
-            "stagingCanonicalCsp": true,
+            "stagingCanonicalCsp": false,
             "stagingSecurityHeaders": true,
-            "reasonCodes": []
+            "reasonCodes": [
+              "shell-mismatch",
+              "header-mismatch",
+              "staging-canonical-csp-drift"
+            ]
           },
           {
             "route": "/membership/",
@@ -1278,7 +1279,7 @@
             "stagingStatus": 200,
             "stagingReachable": true,
             "statusParity": true,
-            "shellParity": true,
+            "shellParity": false,
             "prodShell": [
               "assets/ambient-core.shell-bc969274be.js",
               "assets/ambient-feature.shell-dbfd95a4bb.js",
@@ -1293,19 +1294,19 @@
               "assets/trust-depth.shell-bad58045cc.js"
             ],
             "stagingShell": [
-              "assets/ambient-core.shell-bc969274be.js",
+              "assets/ambient-core.shell-2fd550fca4.js",
               "assets/ambient-feature.shell-dbfd95a4bb.js",
-              "assets/membership-idle-loader.shell-202362ca41.js",
+              "assets/membership-idle-loader.shell-3872837998.js",
               "assets/nav-sheet.shell-c0fddc0c73.js",
               "assets/public-intelligence.shell-c86a6ecc39.js",
               "assets/pwa-nav.shell-5f63b6b75a.js",
               "assets/recent-ships.shell-001af71d31.js",
               "assets/schema-injector.shell-33115efcde.js",
-              "assets/style.shell-56ae8098ff.css",
-              "assets/theme-toggle.shell-c2c9a3a78c.js",
-              "assets/trust-depth.shell-bad58045cc.js"
+              "assets/style.shell-aa42c09b0c.css",
+              "assets/theme-toggle.shell-3bb80f23b7.js",
+              "assets/trust-depth.shell-51863ec14a.js"
             ],
-            "headerParity": true,
+            "headerParity": false,
             "prodHeaders": {
               "csp": "default-src 'self'; script-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
               "hsts": "max-age=31536000; includeSubDomains; preload",
@@ -1313,16 +1314,20 @@
               "referrer": "strict-origin-when-cross-origin"
             },
             "stagingHeaders": {
-              "csp": "default-src 'self'; script-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
+              "csp": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://website-data.staging.vaultsparkstudios.com https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
               "hsts": "max-age=31536000; includeSubDomains; preload",
               "xcto": "nosniff",
               "referrer": "strict-origin-when-cross-origin"
             },
             "stagingStaticCspSafe": true,
             "stagingCspMode": "dynamic-worker",
-            "stagingCanonicalCsp": true,
+            "stagingCanonicalCsp": false,
             "stagingSecurityHeaders": true,
-            "reasonCodes": []
+            "reasonCodes": [
+              "shell-mismatch",
+              "header-mismatch",
+              "staging-canonical-csp-drift"
+            ]
           }
         ]
       }
@@ -1331,7 +1336,7 @@
       "present": true,
       "source": "/api/identity-migration-receipt.json",
       "generatedAt": "2026-08-26T01:25:14.581Z",
-      "freshnessSeconds": 8999156,
+      "freshnessSeconds": 9085188,
       "staleAfterH": 336,
       "stale": true,
       "data": {
@@ -1461,7 +1466,7 @@
                 }
               ]
             },
-            "sha256": "c76692045e7bbd0a7323a35417908360cc6b7b363cb08b9c856709303ed86f31"
+            "sha256": "54e128fedb44ae68e84ed9fd59cca471b98df51473ad6a2aecdd5eb8789cab85"
           }
         },
         "providerJourney": {
@@ -1502,13 +1507,13 @@
     "supabase-control-plane": {
       "present": true,
       "source": "/api/supabase-control-plane.json",
-      "generatedAt": "2026-11-23T13:47:07.437Z",
-      "freshnessSeconds": 1265043,
+      "generatedAt": "2026-12-08T14:39:34.976Z",
+      "freshnessSeconds": 51928,
       "staleAfterH": 168,
-      "stale": true,
+      "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-11-23T13:47:07.437Z",
+        "generatedAt": "2026-12-08T14:39:34.976Z",
         "generatedBy": "scripts/probe-supabase-control-plane.mjs",
         "publicSafe": true,
         "projectRef": "fjnpzjjyhnpmunfoycrp",
@@ -1546,7 +1551,7 @@
               },
               "function": {
                 "path": "supabase/functions/eternal-intelligence/index.ts",
-                "sha256": "c76692045e7bbd0a7323a35417908360cc6b7b363cb08b9c856709303ed86f31"
+                "sha256": "54e128fedb44ae68e84ed9fd59cca471b98df51473ad6a2aecdd5eb8789cab85"
               }
             }
           },
@@ -1559,7 +1564,7 @@
             },
             "source": {
               "path": "supabase/functions/eternal-intelligence/index.ts",
-              "sha256": "c76692045e7bbd0a7323a35417908360cc6b7b363cb08b9c856709303ed86f31"
+              "sha256": "54e128fedb44ae68e84ed9fd59cca471b98df51473ad6a2aecdd5eb8789cab85"
             }
           }
         },
@@ -1575,13 +1580,13 @@
     "geo-vitals": {
       "present": true,
       "source": "/api/geo-vitals.json",
-      "generatedAt": "2026-12-08T05:11:10.514Z",
+      "generatedAt": "2026-12-09T05:05:02.715Z",
       "freshnessSeconds": 0,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-08T05:11:10.514Z",
+        "generatedAt": "2026-12-09T05:05:02.715Z",
         "generatedBy": "scripts/build-geo-vitals.mjs",
         "publicSafe": true,
         "note": "Per-country field vitals from real visits. Countries under 3 samples are bucketed as \"other\" (privacy). Rows under 20 samples are confidence:\"low\" — render those as \"insufficient samples\", not as a measurement. dataWindow reports when the underlying visits actually happened; readers must surface staleness rather than trusting generatedAt.",
@@ -1730,7 +1735,7 @@
       "present": true,
       "source": "/api/funnel-summary.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7708271,
+      "freshnessSeconds": 7794303,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2127,7 +2132,7 @@
       "present": true,
       "source": "/api/attention-pressure.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 7708271,
+      "freshnessSeconds": 7794303,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2157,13 +2162,13 @@
     "canonical-destination-reachability": {
       "present": true,
       "source": "/api/canonical-destination-reachability.json",
-      "generatedAt": "2026-12-08T04:37:47.140Z",
-      "freshnessSeconds": 2004,
+      "generatedAt": "2026-12-09T04:36:47.550Z",
+      "freshnessSeconds": 1695,
       "staleAfterH": 36,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-08T04:37:47.140Z",
+        "generatedAt": "2026-12-09T04:36:47.550Z",
         "generatedBy": "scripts/probe-canonical-destinations.mjs",
         "publicSafe": true,
         "source": {
@@ -2183,7 +2188,7 @@
           "passed": 18,
           "failed": 0,
           "unknown": 2,
-          "longestUnknownStreak": 1119,
+          "longestUnknownStreak": 1138,
           "neverKnownGood": 2
         },
         "results": [
@@ -2201,7 +2206,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2218,7 +2223,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2235,7 +2240,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2252,7 +2257,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2269,7 +2274,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2286,7 +2291,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2303,7 +2308,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2320,7 +2325,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2337,7 +2342,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2358,7 +2363,7 @@
                 "outcome": "unknown"
               }
             ],
-            "unknownStreak": 1119,
+            "unknownStreak": 1138,
             "lastKnownGoodAt": null,
             "lastKnownGoodAgeHours": null
           },
@@ -2376,7 +2381,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2393,7 +2398,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2410,7 +2415,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2427,7 +2432,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2435,13 +2440,8 @@
             "destination": "https://syntha.music/",
             "verdict": "passed",
             "reason": "response-reached",
-            "attemptCount": 2,
+            "attemptCount": 1,
             "attempts": [
-              {
-                "status": null,
-                "redirected": false,
-                "outcome": "unknown"
-              },
               {
                 "status": 200,
                 "redirected": false,
@@ -2449,7 +2449,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2470,7 +2470,7 @@
                 "outcome": "unknown"
               }
             ],
-            "unknownStreak": 1082,
+            "unknownStreak": 1101,
             "lastKnownGoodAt": null,
             "lastKnownGoodAgeHours": null
           },
@@ -2488,7 +2488,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2505,7 +2505,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2522,7 +2522,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2539,7 +2539,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-08T04:37:47.140Z",
+            "lastKnownGoodAt": "2026-12-09T04:36:47.550Z",
             "lastKnownGoodAgeHours": 0
           }
         ],
@@ -2549,14 +2549,14 @@
     "public-status": {
       "present": true,
       "source": "/api/public-status.json",
-      "generatedAt": "2026-12-08T00:00:00.000Z",
-      "freshnessSeconds": 18671,
+      "generatedAt": "2026-12-09T00:00:00.000Z",
+      "freshnessSeconds": 18303,
       "staleAfterH": 720,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
         "generatedBy": "scripts/build-public-status.mjs",
-        "generatedAt": "2026-12-08",
+        "generatedAt": "2026-12-09",
         "publicSafe": true,
         "source": "Derived from public feeds (public-intelligence + heartbeat + commit-map) until the Hub Worker /public-status endpoint is wired. Every value traces to a live source.",
         "studio": {
@@ -2565,9 +2565,9 @@
           "forge": 17,
           "vaulted": 5,
           "activeThisWeek": 1,
-          "lastArkBroadcastAt": "2026-12-08T03:04:26.000Z",
+          "lastArkBroadcastAt": "2026-12-09T03:14:36.000Z",
           "ignisHeartbeatAt": "2026-12-08T02:40:49.672Z",
-          "lastShippedOn": "2026-12-08"
+          "lastShippedOn": "2026-12-09"
         },
         "edgeIntegrity": {
           "state": "matched",
@@ -2604,7 +2604,7 @@
           },
           {
             "label": "Last shipped",
-            "value": "on 2026-12-08"
+            "value": "on 2026-12-09"
           }
         ]
       }
@@ -2612,14 +2612,14 @@
     "security-posture": {
       "present": true,
       "source": "/api/security-posture.json",
-      "generatedAt": "2026-12-08T00:00:00.000Z",
-      "freshnessSeconds": 18671,
+      "generatedAt": "2026-12-09T00:00:00.000Z",
+      "freshnessSeconds": 18303,
       "staleAfterH": 720,
       "stale": false,
       "data": {
         "schemaVersion": "1.1",
         "generatedBy": "scripts/build-security-posture.mjs",
-        "generatedAt": "2026-12-08",
+        "generatedAt": "2026-12-09",
         "publicSafe": true,
         "posture": "active",
         "source": "Derived from live repo evidence at build time. Each control links the file or build gate that proves it; an unresolvable control downgrades to unverified rather than being asserted.",

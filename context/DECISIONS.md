@@ -1500,3 +1500,30 @@ Founder explicitly requested /closeout, all memory/context/CDR/task-board update
 ### S419 source qualification and actual-result separation
 
 Final closing source, required CI, actual main push, staging/production deployment and retained-content readback are governed by [the S419 closing evidence receipt](../docs/visual-qa/S419-CLOSEOUT-RESULT.json). Until that receipt exists and reports the relevant acceptance, no final publication is inferred. This stable evidence reference permits actual deployment results to be recorded after source qualification without changing the reviewed application or pretending future success. The three Desk recovery outcomes remain delivered; the original full application stays partial on its affected authenticated journeys. No separate Obelisk owner signature is a deployment requirement. Non-Desk runtime projections stay with that application hold; the preservation-capable Desk release is the selected release path.
+
+
+## D-S420.1 — Verified identity and entitlement presentation — 2026-12-08
+
+Apply the founder-authorized portal repair using the existing Obelisk identity authority. Present a neutral Account label during pending/failed entitlement reads, use verified member/subscription data for paid labels and discard stale responses after an identity change. Existing alternate-account sign-in remains an Obelisk destination; this does not add remembered account switching or universal game saves. No new tier, price or quota is introduced.
+
+## D-S420.2 — Zero new public guidance/search inference and truthful unavailable states — 2026-12-08
+
+Use the canonical local catalog for the plan guide and cited published excerpts for public search. Keep paid Ask IGNIS behind authoritative membership checks, returning unavailable on lookup or missing-model configuration. The two existing public inference budgets were disabled at zero with readback while the paid Ask IGNIS budget was preserved. Product copy describes unavailable uploads plainly and links to existing documents. Source implementation, live cap containment, configuration-only staging proof, fixture pixels and authenticated/deployment acceptance are separate claims.
+
+
+## D-S420.3 — Separate live inference containment from local entitlement repair — 2026-12-08
+
+The initial public guidance/search budget containment left Ask IGNIS unchanged; preserve that history. Downloaded live Ask IGNIS code later showed a stale-member entitlement path after subscription expiry/cancellation, with provider configuration present and an enabled budget. Temporarily disable only its budget at zero under the founder’s zero-Free-inference-cost direction, preserving the exact previous state and every other budget row. One-row readback is verified; no model call or incurred charge is inferred. Legitimate paid Ask IGNIS is temporarily unavailable too. The live authenticated cap-read failure behavior remains a limitation until corrected source deployment. Keep containment and source repair distinct; restoration requires a separate decision after the corrected three-function release and acceptance. This scoped website review does not complete the broader cost audit or authorize new inference spend.
+
+
+## D-S420.4 — Stage corpus compatibility and request-limit migration — 2026-12-08
+
+The staging EdgeRuntime userStaticFs does not expose host bind mounts. Only staged semantic search therefore embeds the exact bytes of three existing published corpus files; dispatcher, authentication and twelve other handlers remain unchanged, with no added external retrieval. This is a staging runtime compatibility correction, not a new content or model source.
+
+The existing canonical request-limit SQL was applied on staging and production, retaining service-only RPC access and private row-level security. Its two database objects and checks are distinct from handler code promotion. No identity permissions, evidence-admission policy or producer approval changed. The proposed current-actor verifier extension remains approval-pending; genuine account/private/logout and final production code acceptance remain pending.
+
+## D-S420.5 — Approved current verification and deliberate sign-in navigation — 2026-12-08
+
+The founder subsequently approved a separate, source-pinned current verification path. Keep the historical path and its evidence intact. Current staging preservation covers the website's actual dependencies and retains observations of unrelated workloads without claiming to preserve every shared-server project. Source review and offline checks do not replace fresh installation or genuine account acceptance.
+
+Exclude identity and private-account routes from document prefetch and prerender. Only a real main-frame document navigation starts the observed sign-in flow; speculative responses do not establish authentication authority. Provider origin, request binding, same-actor correlation and normal logout checks remain required. Wait for rendered provider controls before selecting the existing authenticator method. This changes neither membership pricing nor identity ownership, and authorizes no model inference or new spending.

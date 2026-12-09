@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from './safe-spawn.mjs';
+import {listTree,catFileBatch} from './git-tree-source.mjs';
 import { randomBytes } from 'node:crypto';
 import {buildFromRepo,CORE_PATHS,OBSERVED_PATHS,shellPaths} from '../build-candidate-artifact-manifest.mjs';
 import {productionInputRows,productionInputFingerprint} from './production-input-inventory.mjs';
@@ -12,6 +13,7 @@ import { receiptIdFor } from './build-check-evidence.mjs';
 import { validateStagingDeployReceipt } from './staging-deploy-receipt.mjs';
 import { parseStagingDeployHistory, historyRowFor, renderStagingDeployHistory } from './staging-deploy-history.mjs';
 import { buildContinuitySummary } from './staging-deploy-continuity.mjs';
+import {CURRENT_NATIVE_SCOPE,CURRENT_PROTECTED_SCOPE,CURRENT_RUNTIME_PREFIX,validateCurrentPreservationProjection,validateCurrentAdmissionShape,validateCurrentProtectedDescriptorShape,verifyCurrentProducerSource} from './current-stage-admission.mjs';
 import { REPOSITORY, STAGING_ORIGIN, sha256, requireFact as need, exactKeys, hashFields, isHash,
   positiveInteger, parseBoundedJson, validatePublisherPolicy, publisherCommitment, validatePreservationProjection, validateStageNative, validateNativeSuccessorRecord, nativeDescriptorFor, NATIVE_S418_PREFIX, validateProtectedSuccessorShape } from './isolated-staging-contract.mjs';
 
@@ -36,6 +38,11 @@ export const CONTRACT_FILES = Object.freeze([
   'scripts/prune-served-surface.mjs','config/served-surface.json','sitemap.xml','agents.json','.well-known/llms.txt',
   'scripts/build-content-release-receipt.mjs','scripts/check-live-news-release.mjs',
   'scripts/production-postflight.mjs','scripts/lib/production-postflight.mjs',
+  'scripts/lib/current-stage-admission.mjs','scripts/lib/current-stage-native-contract.mjs',
+  'scripts/lib/current-stage-native-factory.mjs','scripts/lib/current-stage-install-runtime.mjs',
+  'scripts/lib/current-stage-native-production.mjs',
+  'scripts/lib/current-stage-install-producer.mjs','scripts/lib/current-stage-install-observer.mjs',
+  'scripts/lib/staging-archive.mjs','scripts/deploy-staging.mjs','scripts/lib/staging-archive-retention.mjs',
 ]);
 export const canonical = value => JSON.stringify(value);
 export const REQUEST_WAIT_MS = 900000;
@@ -60,6 +67,7 @@ const publishable = new WeakMap();
 const nativeDescriptors = new WeakMap();
 const nativeInstallPreflights = new WeakMap();
 const productionContexts = new WeakMap();
+const currentProductionBindings = new WeakMap();
 const productionAuthorizations = new WeakMap();
 const productionCompletions = new WeakMap();
 const rollbackCaptureContexts = new WeakMap();
@@ -89,11 +97,38 @@ export function verifyFrozenSource(root, sourceCommit, options = {}) {
     need(result.status === 0, 'git-source-read'); return result.stdout;
   };
   need(String(run(['rev-parse','HEAD'])).trim() === sourceCommit, 'source-ref-mismatch');
-  const rows=verifierSourceClosure(file=>run(['cat-file','blob',`${sourceCommit}:${file}`]));
+  const rows=readVerifierSourceClosure(root,sourceCommit);
   const unchanged=()=>{for(const row of rows)if(!compiled||row.file!=='api/candidate-artifact-manifest.json')need(row.sha256===sha256(readOwned(root,row.file)),'later-verifier-source');};
   unchanged();
   if(compiled){validateCompiledCandidate(root,sourceCommit);unchanged();}
   return {sourceCommit,sourceTreeSha:String(run(['rev-parse',`${sourceCommit}^{tree}`])).trim(),verifierContractSha256:sha256(canonical(rows))};
+}
+/** Discover raw-G relative imports in bounded OID-correlated batch waves. No working import text is read. */
+export function readVerifierSourceClosure(root,sourceCommit,gitOptions={}) {
+  const tree=listTree(root,sourceCommit,gitOptions);need(tree!==null,'git-source-read');
+  const byPath=new Map(tree.map(row=>[row.path,row])),seen=new Map(),pending=new Set();
+  function schedule(file){
+    need(typeof file==='string'&&!file.includes('\\')&&!path.posix.isAbsolute(file)&&!file.split('/').includes('..'),'verifier-closure-path');
+    if(seen.has(file)||pending.has(file))return;need(seen.size+pending.size<256,'verifier-closure-bound');pending.add(file);
+  }
+  CONTRACT_FILES.forEach(schedule);
+  while(pending.size){
+    const files=[...pending],items=files.map(file=>{
+      const row=byPath.get(file);need(row,'git-source-read');
+      need(row.size===undefined||row.size<=16*1024*1024,'verifier-source-bound');return row;
+    });
+    // Complete and verify each batch protocol before publishing its bodies. The
+    // canonical reader checks requested OID, tree size, framing and missing blobs.
+    for(const [row,raw]of catFileBatch(root,items,{...gitOptions,chunkBytes:16*1024*1024})){
+      need(Buffer.isBuffer(raw)&&raw.length<=16*1024*1024,'verifier-source-bound');
+      pending.delete(row.path);seen.set(row.path,{file:row.path,sha256:sha256(raw)});
+      const importText=raw.toString().replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'');
+      if(/\.(?:mjs|js|cjs)$/.test(row.path))for(const match of importText.matchAll(/(?:from\s*|import\s*\(?\s*|require\s*\(\s*)['"](\.[^'"]+)['"]/g)){
+        schedule(path.posix.normalize(path.posix.join(path.posix.dirname(row.path),match[1])));
+      }
+    }
+  }
+  return [...seen.values()].sort((a,b)=>a.file.localeCompare(b.file,'en'));
 }
 /** Validate only the compiled artifact view; source authority still requires verifyFrozenSource. */
 export function validateCompiledCandidate(root,sourceCommit){
@@ -261,7 +296,12 @@ function validateStageObservationFacts(v, request, installation, now, minimumSec
   if(installation.schemaVersion===2)need(v.captureStartedAtEpochMs>=Date.parse(installation.stageNative.finishedAt),'native-current-capture-after-journeys');
   need(v.installReceiptSha256 === r.installationEvidence.installReceiptSha256 && v.postReceiptSha256 === r.installationEvidence.postReceiptSha256
     && v.stageManifestSha256 === r.stageVariant.rawManifestSha256 && v.fullInventorySha256 === r.stageVariant.fullInventorySha256, 'observation-installed-association');
-  if(installation.stageNative?.scope==='s418-new-website-profile-pair-v1'){
+  if(installation.stageNative?.scope===CURRENT_NATIVE_SCOPE){
+    const p=v.opaquePreservation,n=installation.stageNative;
+    exactKeys(p,['scope','relationCount','manifestSha256','beforeProjectionSha256','afterProjectionSha256'],'current-opaque-fields');
+    need(p.scope==='s419-current-database-manifest-v1'&&p.relationCount===n.preservationRelationCount&&p.manifestSha256===n.preservationManifestSha256
+      &&isHash(p.beforeProjectionSha256)&&p.beforeProjectionSha256===p.afterProjectionSha256,'current-actual-readonly-preservation');
+  }else if(installation.stageNative?.scope==='s418-new-website-profile-pair-v1'){
     const p=v.opaquePreservation,n=installation.stageNative;exactKeys(p,['scope','relationCount','manifestSha256','beforeProjectionSha256','afterProjectionSha256','nativePreservationSha256'],'s418-opaque-fields');
     need(p.scope==='s418-actual-database-manifest-v1'&&p.relationCount===n.preservationRelationCount&&p.manifestSha256===n.preservationManifestSha256&&p.nativePreservationSha256===n.nativePreservationSha256&&isHash(p.beforeProjectionSha256)&&p.beforeProjectionSha256===p.afterProjectionSha256,'s418-actual-native-preservation');
   }else{
@@ -269,7 +309,7 @@ function validateStageObservationFacts(v, request, installation, now, minimumSec
   need(v.opaquePreservation.relationCount === 21 && isHash(v.opaquePreservation.beforeProjectionSha256)
     && v.opaquePreservation.beforeProjectionSha256 === v.opaquePreservation.afterProjectionSha256, 'opaque-21-preservation');
   }
-  validatePreservationProjection(v.preservationProjection);
+  if(installation.stageNative?.scope===CURRENT_NATIVE_SCOPE)validateCurrentPreservationProjection(v.preservationProjection);else validatePreservationProjection(v.preservationProjection);
   return v;
 }
 export function validateObservation(v,request,installation,now,minimumSeconds=0){
@@ -360,6 +400,18 @@ export function assertProductionPostflightContext(context,now=Date.now()) {
   need(productionContexts.get(context)===sha256(canonical(context)),'production-postflight-context-not-admitted');
   need(context.request.schemaVersion===2&&context.request.phase==='production-postflight'&&now<context.request.deadlineEpochMs,'production-postflight-request-expired');
   return context;
+}
+function bindCurrentProductionInstallation(root,context){
+ assertProductionPostflightContext(context);need(context.installation.stageNative?.scope===CURRENT_NATIVE_SCOPE,'current-production-native-parent');
+ const file=CURRENT_RUNTIME_PREFIX+'PRODUCTION_BINDING.json',raw=readOwned(root,file,16777216),v=JSON.parse(raw);
+ need(v.schemaVersion===1&&v.scope==='s419-current-production-installation-binding-v1'&&v.sourceCommit===context.request.sourceCommit,'current-production-fixed-binding');
+ const value={file,sha256:sha256(raw)};const existing=currentProductionBindings.get(context);
+ need(!existing||canonical(existing.ref)===canonical(value),'current-production-binding-drift');
+ currentProductionBindings.set(context,{root,ref:value});return value;
+}
+export function currentProductionInstallationBinding(context){
+ assertProductionPostflightContext(context);const row=currentProductionBindings.get(context);need(row,'current-production-binding-not-owned');
+ need(sha256(readOwned(row.root,row.ref.file,16777216))===row.ref.sha256,'current-production-binding-bytes');return Object.freeze({...row.ref});
 }
 export function productionPostflightAuthorization(context) {
   if(productionCompletions.get(context)!==sha256(canonical(context)))assertProductionPostflightContext(context);
@@ -454,7 +506,21 @@ export async function loadHistoricalStageContext(root,file,expectedHash,api,poli
  return historicalStageAdmission(api,policy,frozen,t.installationId,t.installationHash,{requestId:t.requestId,requestHash:t.requestHash,observationId:t.observationId,observationHash:t.observationHash},t.runId,t.runAttempt,String(readOwned(root,'data/staging-deploy-history.ndjson')));
 }
 const POSTFLIGHT_OUTPUTS=Object.freeze(['api/identity-migration-receipt.json','api/promotion-receipt.json','api/release-proof.json']);
+export function validateCurrentProductionResult(v,request){
+ exactKeys(v,['schemaVersion','scope','environment','sourceCommit','sourceTreeSha','runId','runAttempt','installationPayloadSha256','startedAt','finishedAt',
+  'journeySha256','identityReceiptSha256','releaseProofSha256','promotionReceiptSha256','associationSha256','applicationInventorySha256','overlayPathSetSha256',
+  'backendSourceClosureSha256','backendSourceVerified','allAffectedJourneysPassed','investorAccessKind','investorPrivateUiVerified','approvedInvestorObserved','cleanupComplete','sharedIdentitySignupClaimed','newWebsiteProfileClaimed','metadataPublicationPending','fullReleaseAccepted'],'current-production-result-fields');
+ need(v.schemaVersion===2&&v.scope==='s419-current-production-postflight-v1'&&v.environment==='production'&&v.sourceCommit===request.sourceCommit&&v.sourceTreeSha===request.sourceTreeSha
+  &&v.runId===request.workflowRunId&&v.runAttempt===request.workflowRunAttempt&&v.installationPayloadSha256===request.installationPayloadSha256,'current-production-result-source');
+ hashFields(v,['journeySha256','identityReceiptSha256','releaseProofSha256','promotionReceiptSha256','associationSha256','applicationInventorySha256','overlayPathSetSha256','backendSourceClosureSha256'],'current-production-result');
+ need(v.associationSha256===sha256(canonical(request.productionDeployment))&&v.applicationInventorySha256===request.productionDeployment.applicationInventorySha256&&v.overlayPathSetSha256===sha256(canonical(POSTFLIGHT_OUTPUTS)),'current-production-result-association');
+ need(Number.isFinite(Date.parse(v.startedAt))&&Date.parse(v.startedAt)>=request.requestedAtEpochMs&&Date.parse(v.finishedAt)>=Date.parse(v.startedAt)&&Date.parse(v.finishedAt)<=request.deadlineEpochMs,'current-production-result-time');
+ need(['admin','approved-investor'].includes(v.investorAccessKind)&&v.approvedInvestorObserved===(v.investorAccessKind==='approved-investor'),'current-production-role');
+ need(v.backendSourceVerified===true&&v.allAffectedJourneysPassed===true&&v.investorPrivateUiVerified===true&&v.cleanupComplete===true&&v.sharedIdentitySignupClaimed===false
+  &&v.newWebsiteProfileClaimed===false&&v.metadataPublicationPending===true&&v.fullReleaseAccepted===false,'current-production-result-nonclaims');return v;
+}
 function validateProductionResult(v,request){
+ if(v?.schemaVersion===2&&v.scope==='s419-current-production-postflight-v1')return validateCurrentProductionResult(v,request);
  exactKeys(v,['schemaVersion','environment','sourceCommit','sourceTreeSha','runId','runAttempt','installationPayloadSha256','startedAt','finishedAt',
   'journeySha256','identityReceiptSha256','releaseProofSha256','promotionReceiptSha256','associationSha256','applicationInventorySha256','overlayPathSetSha256',
   'allFiveLegsPassed','approvedInvestorObserved','cleanupComplete','metadataPublicationPending','fullReleaseAccepted'],'production-result-fields');
@@ -480,7 +546,8 @@ function validatePostflightObservation(v,request,requestId,requestHash,policy,no
  need(v.schemaVersion===2&&v.kind==='isolated-staging-run-observation'&&v.repository===REPOSITORY&&v.phase==='production-postflight'&&v.publicSafe===true
   &&v.requestDeploymentId===requestId&&v.requestPayloadSha256===requestHash,'production-observation-kind');
  for(const k of['sourceCommit','sourceTreeSha','verifierContractSha256','nonce','workflowRunId','workflowRunAttempt','installationDeploymentId','installationPayloadSha256'])need(v[k]===request[k],'production-observation-request');
- const d=policy.productionPostflightProducer;need(d&&v.producerContractSha256===d.sha256&&v.producerClosureSha256===sha256(canonical(d.dependencyRows)),'production-observation-producer');
+ const current=v.productionPostflight?.schemaVersion===2&&v.productionPostflight?.scope==='s419-current-production-postflight-v1';
+ const d=current?validateCurrentAdmissionShape(policy.currentStage).productionPostflightProducer:policy.productionPostflightProducer;need(d&&v.producerContractSha256===d.sha256&&v.producerClosureSha256===sha256(canonical(d.dependencyRows)),'production-observation-producer');
  need(positiveInteger(v.observedAtEpochMs)&&v.observedAtEpochMs>=request.requestedAtEpochMs&&v.observedAtEpochMs<=request.deadlineEpochMs&&v.observedAtEpochMs<=now,'production-observation-time');
  validateProductionResult(v.productionPostflight,request);need(Date.parse(v.productionPostflight.finishedAt)<=v.observedAtEpochMs,'production-observation-finish');decodeProductionOutputs(v.productionOutputs,v.productionPostflight);return v;
 }
@@ -495,10 +562,14 @@ export function validateProductionProducerDescriptor(root,d){
   need(!seen.has(r.file)&&isHash(r.sha256)&&sha256(raw)===r.sha256,'production-producer-row-bytes');seen.add(r.file);}
  need(d.dependencyRows.some(r=>r.file===d.file&&r.sha256===d.sha256),'production-producer-body');return d;
 }
-export async function invokeProductionPostflight(root,policy,context,channel){
- assertProductionPostflightContext(context);const d=validateProductionProducerDescriptor(root,policy.productionPostflightProducer);
+export async function invokeProductionPostflight(root,policy,context,channel,actorReadiness){
+ assertProductionPostflightContext(context);
+ const current=context.installation.stageNative?.scope===CURRENT_NATIVE_SCOPE;
+ need(actorReadiness===undefined||current&&['existing-authorized-actor','existing-authorized-manual-passkey'].includes(actorReadiness),'current-production-readiness');
+ if(current)bindCurrentProductionInstallation(root,context);
+ const d=current?verifyCurrentProducerSource(root,validateCurrentAdmissionShape(policy.currentStage).productionPostflightProducer):validateProductionProducerDescriptor(root,policy.productionPostflightProducer);
  const factory=await import(pathToFileURL(path.resolve(root,d.file)).href);
- const result=factory.assertProductionPostflightResult(await factory.runProductionPostflight({context,channel}));validateProductionResult(result,context.request);
+ const result=current?factory.consumeCurrentProductionNativePostflight(await factory.executeCurrentProductionNativePostflight({context,channel,...(actorReadiness===undefined?{}:{actorReadiness})})):factory.assertProductionPostflightResult(await factory.runProductionPostflight({context,channel}));validateProductionResult(result,context.request);
  const prefix=`.cache/production-postflight/${context.request.sourceCommit}/${context.request.workflowRunId}-${context.request.workflowRunAttempt}/native-live/`;
  const rows=POSTFLIGHT_OUTPUTS.map(file=>{const raw=readOwned(root,prefix+file,32768);return{file,encoding:'base64url-json',body:raw.toString('base64url'),sha256:sha256(raw)};});decodeProductionOutputs(rows,result);
  const request=context.request,v={schemaVersion:2,kind:'isolated-staging-run-observation',repository:REPOSITORY,sourceCommit:request.sourceCommit,sourceTreeSha:request.sourceTreeSha,verifierContractSha256:request.verifierContractSha256,
@@ -773,6 +844,7 @@ export function invokeInstallProjection(root, policy, frozen, runtimeBindings, e
 }
 /** Only this invocation's actual pinned protected process can produce an observation. */
 export function invokeProtectedObserver(root, policy, frozen, request, installation, runtimeBindings, execute = spawnSync) {
+  if(installation.stageNative?.scope===CURRENT_NATIVE_SCOPE)return invokeProtectedObserverCurrent(root,policy,frozen,request,installation,runtimeBindings);
   if(installation.stageNative?.scope==='s418-new-website-profile-pair-v1')return invokeProtectedObserverS418(root,policy,frozen,request,installation,runtimeBindings,execute);
   validatePublisherPolicy(policy); validateObserverDescriptor(root,policy.protectedObserver);
   validateRuntimeBindings(root,runtimeBindings);
@@ -1026,10 +1098,12 @@ export function invokeInstallProjectionS418(root,policy,frozen,runtimeBindings,e
 }
 
 export function selectedProtectedDescriptor(policy,installation){
+ if(installation?.stageNative?.scope===CURRENT_NATIVE_SCOPE)return validateCurrentProtectedDescriptorShape(validateCurrentAdmissionShape(policy.currentStage).protectedObserver);
  if(installation?.stageNative?.scope==='s418-new-website-profile-pair-v1')return validateProtectedSuccessorShape(policy.protectedSuccessor);
  return policy.protectedObserver;
 }
 export function validateSelectedProtectedBroker(root,policy){
+ if(policy.currentStage){const d=verifyCurrentProducerSource(root,validateCurrentAdmissionShape(policy.currentStage).protectedObserver);need(d.dependencyRows.some(r=>r.file==='../vaultspark-studio-ops/scripts/lib/github-broker.mjs'),'current-github-broker-not-pinned');return d;}
  let d;if(policy.nativeSuccessor&&policy.protectedSuccessor)d=validateProtectedSuccessorDescriptor(root,policy.protectedSuccessor);else{d=policy.protectedObserver;validateObserverDescriptor(root,d);}
  need(d.dependencyRows.some(r=>r.file==='../vaultspark-studio-ops/scripts/lib/github-broker.mjs'),'github-broker-not-pinned');return d;
 }
@@ -1043,4 +1117,48 @@ export function invokeProtectedObserverS418(root,policy,frozen,request,installat
  exactKeys(raw,['schemaVersion','scope','readOnly','sourceCommit','sourceTreeSha','verifierContractSha256','requestSha256','installReceiptSha256','postReceiptSha256','observerClosureSha256','observedAtEpochMs','captureStartedAtEpochMs','captureExpiresAtEpochMs','effectiveExpiresAtEpochMs','stageManifestSha256','fullInventorySha256','stableBracketSha256','workerProofObservedAtEpochMs','workerProofExpiresAtEpochMs','postAdmissionStartedAtEpochMs','opaquePreservation','preservationProjection'],'s418-protected-result-fields');
  need(raw.schemaVersion===1&&raw.scope===d.scope&&raw.readOnly===true&&raw.requestSha256===sha256(canonical(request))&&raw.observedAtEpochMs>=started,'s418-protected-result-invocation');for(const[k,v]of Object.entries(frozen))need(raw[k]===v,'s418-protected-result-source');need(raw.observerClosureSha256===sha256(canonical(d.dependencyRows)),'s418-protected-result-closure');
  need(raw.opaquePreservation.manifestSha256===d.actualRelationManifestSha256&&raw.opaquePreservation.relationCount===d.actualRelationCount,'s418-admitted-actual-manifest');protectedResults.set(raw,{rawSha256:sha256(canonical(raw)),requestSha256:sha256(canonical(request)),installationSha256:sha256(canonical(installation))});return raw;
+}
+
+// Current code is selected explicitly. No historical descriptor or producer is restamped.
+export function validateCurrentRuntimeBindings(root,bindings){
+ exactKeys(bindings,['installation'],'current-runtime-role');const r=bindings.installation;
+ exactKeys(r,['file','sha256'],'current-runtime-reference');
+ need(r.file===CURRENT_RUNTIME_PREFIX+'INSTALLATION_BINDING.json'&&isHash(r.sha256),'current-runtime-fixed-path');
+ parseBoundedJson(readOwned(root,r.file,16777216),r.sha256,16777216);return bindings;
+}
+function currentRuntimeGuards(root,frozen,policy){
+ validatePublisherPolicy(policy);const section=validateCurrentAdmissionShape(policy.currentStage);
+ for(const name of ['NODE_OPTIONS','NODE_PATH','VAULTSPARK_FAST_NODE','VAULTSPARK_SECRETS_DIR_OVERRIDE','STUDIO_OPS_SECRETS_DIR'])need(!process.env[name],'current-runtime-override');
+ const actual=verifyFrozenSource(root,frozen.sourceCommit,{candidateArtifact:'compiled-build'});
+ for(const key of Object.keys(actual))need(actual[key]===frozen[key],'current-frozen-source');
+ verifyCurrentProducerSource(root,section.nativeProducer);verifyCurrentProducerSource(root,section.protectedObserver);
+ return section;
+}
+export async function invokeNativeInstallProjectionCurrent(root,policy,frozen,runtimeBindings,channel,actorReadiness){
+ need(channel==='chrome'&&['existing-authorized-actor','existing-authorized-manual-passkey'].includes(actorReadiness),'current-native-readiness');
+ const section=currentRuntimeGuards(root,frozen,policy);validateCurrentRuntimeBindings(root,runtimeBindings);
+ const observer=await import(pathToFileURL(path.join(root,'scripts/lib/current-stage-install-observer.mjs')).href);
+ const envelope=await observer.projectCurrentInstallation({root,frozen,runtimeBindings,descriptor:section.protectedObserver});
+ validateInstallation(envelope,frozen,String(readOwned(root,'data/staging-deploy-history.ndjson')));need(envelope.schemaVersion===1,'current-original-install-required');
+ const runtime=await import(pathToFileURL(path.join(root,'scripts/lib/current-stage-install-runtime.mjs')).href);
+ const cap=await runtime.admitCurrentStageInstallation({root,frozen,runtimeBindings,descriptor:section.nativeProducer});
+ const producer=await import(pathToFileURL(path.join(root,'scripts/lib/current-stage-native-factory.mjs')).href);
+ const execution=await producer.executeCurrentStageNativePair({installationCapability:cap,channel,actorReadiness});
+ const stageNative=producer.consumeCurrentStageNativePair(execution);
+ currentRuntimeGuards(root,frozen,policy);validateStageNative(stageNative,envelope,frozen,section.nativeProducer);
+ const combined={...envelope,schemaVersion:2,stageNative};validateInstallation(combined,frozen,String(readOwned(root,'data/staging-deploy-history.ndjson')),policy);
+ need(Buffer.byteLength(canonical(combined))<=49152,'metadata-public-bound');publishable.set(combined,sha256(canonical(combined)));return combined;
+}
+export async function invokeProtectedObserverCurrent(root,policy,frozen,request,installation,runtimeBindings){
+ const section=currentRuntimeGuards(root,frozen,policy),d=section.protectedObserver;
+ validateCurrentRuntimeBindings(root,runtimeBindings);validateInstallation(installation,frozen,String(readOwned(root,'data/staging-deploy-history.ndjson')),policy);
+ const started=Date.now(),observer=await import(pathToFileURL(path.join(root,'scripts/lib/current-stage-install-observer.mjs')).href);
+ const raw=await observer.observeCurrentInstallation({root,frozen,request,installation,runtimeBindings,descriptor:d});
+ currentRuntimeGuards(root,frozen,policy);
+ exactKeys(raw,['schemaVersion','scope','readOnly','sourceCommit','sourceTreeSha','verifierContractSha256','requestSha256','installReceiptSha256','postReceiptSha256','observerClosureSha256','observedAtEpochMs','captureStartedAtEpochMs','captureExpiresAtEpochMs','effectiveExpiresAtEpochMs','stageManifestSha256','fullInventorySha256','stableBracketSha256','workerProofObservedAtEpochMs','workerProofExpiresAtEpochMs','postAdmissionStartedAtEpochMs','opaquePreservation','preservationProjection'],'current-protected-result-fields');
+ need(raw.schemaVersion===1&&raw.scope===CURRENT_PROTECTED_SCOPE&&raw.readOnly===true&&raw.observedAtEpochMs>=started
+  &&raw.requestSha256===sha256(canonical(request))&&raw.observerClosureSha256===sha256(canonical(d.dependencyRows)),'current-protected-invocation');
+ for(const key of Object.keys(frozen))need(raw[key]===frozen[key],'current-protected-source');
+ need(raw.opaquePreservation?.relationCount===d.actualRelationCount&&raw.opaquePreservation?.manifestSha256===d.actualRelationManifestSha256,'current-protected-catalog');
+ protectedResults.set(raw,{rawSha256:sha256(canonical(raw)),requestSha256:sha256(canonical(request)),installationSha256:sha256(canonical(installation))});return raw;
 }

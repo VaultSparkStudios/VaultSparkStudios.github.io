@@ -9,6 +9,7 @@
       try {
         const { data: files, error } = await VSSupabase.rpc('get_classified_files');
         if (error || !files) {
+          if (badge) badge.textContent = 'Archive unavailable';
           list.innerHTML = '<div style="color:var(--dim);font-size:0.88rem;">Could not load files.</div>';
           return;
         }
@@ -85,6 +86,7 @@
         wireArchiveClicks();
 
       } catch (_) {
+        if (badge) badge.textContent = 'Archive unavailable';
         if (list) list.innerHTML = '<div style="color:var(--dim);font-size:0.88rem;">Could not load files.</div>';
       }
     }

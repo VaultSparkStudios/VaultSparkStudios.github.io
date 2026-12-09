@@ -162,6 +162,13 @@
       if (sparkedBadge) sparkedBadge.style.display = rowIsSparked ? '' : 'none';
       if (ctaPanel)     ctaPanel.style.display     = rowIsSparked ? 'none' : '';
       if (proCtaPanel)  proCtaPanel.style.display  = (rowIsSparked && !rowIsPro) ? '' : 'none';
+      if (sparkedBadge) {
+        sparkedBadge.classList.toggle('p-hidden', !rowIsSparked);
+        const label = sparkedBadge.querySelector('.vs-text');
+        if (label) label.textContent = rowIsPro ? 'VaultSparked Eternal' : 'VaultSparked';
+      }
+      if (ctaPanel) ctaPanel.classList.toggle('p-hidden', rowIsSparked);
+      if (proCtaPanel) proCtaPanel.classList.toggle('p-hidden', !(rowIsSparked && !rowIsPro));
       if (profileAvEl2) {
         profileAvEl2.classList.toggle('sparked-theme', rowIsSparked && !rowIsPro);
         profileAvEl2.classList.toggle('pro-theme', rowIsPro);
@@ -170,13 +177,15 @@
       // Studio Access panel — initial render from row data
       if (typeof loadStudioAccessPanel === 'function') loadStudioAccessPanel(rowPlanKey, rank.name);
 
-      // Async subscription check as authoritative fallback (catches members where plan_key column may be missing)
+      // A subscription row is authoritative, including cancellation/expiry.
+      // Without one, preserve an existing exact-plan member grant.
       VSSupabase.from('subscriptions')
         .select('status, plan, current_period_end')
         .eq('user_id', member._id)
         .maybeSingle()
-        .then(({ data: sub }) => {
-          const planKey   = VSMembership.getActivePlanKey(sub);
+        .then(({ data: sub, error }) => {
+          if (error) throw error;
+          const planKey   = sub ? VSMembership.getActivePlanKey(sub) : rowPlanKey;
           const isSparked = VSMembership.isVaultSparkedPlan(planKey);
           const isPro     = VSMembership.isVaultSparkedProPlan
             ? VSMembership.isVaultSparkedProPlan(planKey)
@@ -185,6 +194,13 @@
           if (sparkedBadge) sparkedBadge.style.display = isSparked ? '' : 'none';
           if (ctaPanel)     ctaPanel.style.display     = isSparked ? 'none' : '';
           if (proCtaPanel)  proCtaPanel.style.display  = (isSparked && !isPro) ? '' : 'none';
+          if (sparkedBadge) {
+            sparkedBadge.classList.toggle('p-hidden', !isSparked);
+            const label = sparkedBadge.querySelector('.vs-text');
+            if (label) label.textContent = isPro ? 'VaultSparked Eternal' : 'VaultSparked';
+          }
+          if (ctaPanel) ctaPanel.classList.toggle('p-hidden', isSparked);
+          if (proCtaPanel) proCtaPanel.classList.toggle('p-hidden', !(isSparked && !isPro));
           if (profileAvEl2) {
             profileAvEl2.classList.toggle('sparked-theme', isSparked && !isPro);
             profileAvEl2.classList.toggle('pro-theme', isPro);
@@ -201,6 +217,10 @@
           if (sparkedBadge) sparkedBadge.style.display = 'none';
           if (ctaPanel)     ctaPanel.style.display     = '';
           if (proCtaPanel)  proCtaPanel.style.display  = 'none';
+          if (sparkedBadge) sparkedBadge.classList.add('p-hidden');
+          if (ctaPanel) ctaPanel.classList.remove('p-hidden');
+          if (proCtaPanel) proCtaPanel.classList.add('p-hidden');
+          if (profileAvEl2) profileAvEl2.classList.remove('sparked-theme', 'pro-theme');
           member.is_sparked = false;
           member.plan_key   = 'free';
           member.is_pro     = false;
@@ -210,11 +230,12 @@
         });
 
       // Extended stats (PromoGrind / Ledger)
-      VSSupabase.rpc('get_member_stats', { p_user_id: member._id }).then(({ data: stats }) => {
+      VSSupabase.rpc('get_member_stats', { p_user_id: member._id }).then(({ data: stats, error }) => {
+        if (error) throw error;
         const calcsEl  = document.getElementById('stat-calcs');
         const ledgerEl = document.getElementById('stat-ledger');
-        if (stats && calcsEl)  calcsEl.textContent  = stats.calc_count   ?? '0';
-        if (stats && ledgerEl) ledgerEl.textContent = stats.ledger_count ?? '0';
+        if (calcsEl)  calcsEl.textContent  = stats?.calc_count ?? '—';
+        if (ledgerEl) ledgerEl.textContent = stats?.ledger_count ?? '—';
       }).catch(() => {
         const calcsEl  = document.getElementById('stat-calcs');
         const ledgerEl = document.getElementById('stat-ledger');

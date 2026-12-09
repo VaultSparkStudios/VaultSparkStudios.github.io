@@ -1,5 +1,7 @@
 /** Explicit isolated-staging data contracts. Structural validity is not live admission. */
 import crypto from 'node:crypto';
+import {CURRENT_NATIVE_SCOPE,validateCurrentAdmissionShape} from './current-stage-admission.mjs';
+import {validateCurrentStageNative,validateCurrentNativeDescriptorShape} from './current-stage-native-contract.mjs';
 export const STAGING_ORIGIN = 'https://website.staging.vaultsparkstudios.com';
 export const REPOSITORY = 'VaultSparkStudios/VaultSparkStudios.github.io';
 export const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -90,7 +92,7 @@ export function validatePreservationProjection(p) {
 }
 export function validatePublisherPolicy(policy) {
   exactKeys(policy,['schemaVersion','repository','environment','workflowPaths','publisherCommitmentSha256',
-    'requestBotCommitmentSha256','protectedObserver',...(['nativeProducer','productionPostflightProducer','nativeSuccessor','protectedSuccessor'].filter(k=>Object.hasOwn(policy,k)))],'policy-fields');
+    'requestBotCommitmentSha256','protectedObserver',...(['nativeProducer','productionPostflightProducer','nativeSuccessor','protectedSuccessor','currentStage'].filter(k=>Object.hasOwn(policy,k)))],'policy-fields');
   requireFact(policy.schemaVersion === 1 && policy.repository === REPOSITORY
     && policy.environment === 'website-isolated-staging'
     && JSON.stringify(policy.workflowPaths) === JSON.stringify(['.github/workflows/pages-deploy.yml','.github/workflows/cloudflare-worker-deploy.yml']), 'policy-scope');
@@ -99,10 +101,12 @@ export function validatePublisherPolicy(policy) {
   requireFact(policy.protectedObserver !== null, 'observer-unresolved');
   if(Object.hasOwn(policy,'nativeSuccessor'))validateNativeSuccessorRecord(policy.nativeSuccessor);
   if(Object.hasOwn(policy,'protectedSuccessor'))validateProtectedSuccessorShape(policy.protectedSuccessor);
+  if(Object.hasOwn(policy,'currentStage'))validateCurrentAdmissionShape(policy.currentStage);
   return policy;
 }
 /** Separate stage observations; never maps to production providerJourney statuses. */
 export function validateStageNative(v, installation, frozen, descriptor) {
+  if(v?.scope===CURRENT_NATIVE_SCOPE)return validateCurrentStageNative(v,installation,frozen,descriptor);
   if(v?.scope===NATIVE_S418_SCOPE)return validateStageNativeS418(v,installation,frozen,descriptor);
   requireFact(Buffer.byteLength(JSON.stringify(v)) <= 8192,'stage-native-bound');
   exactKeys(v,['schemaVersion','scope','repository','environment','session','sourceCommit','sourceTreeSha','verifierContractSha256',
@@ -182,6 +186,7 @@ export function validateNativeSuccessorRecord(record) {
   return d;
 }
 export function nativeDescriptorFor(policy,stageNative) {
+  if(stageNative?.scope===CURRENT_NATIVE_SCOPE)return validateCurrentNativeDescriptorShape(validateCurrentAdmissionShape(policy?.currentStage).nativeProducer);
   if(stageNative?.scope===NATIVE_S418_SCOPE)return validateNativeSuccessorRecord(policy?.nativeSuccessor);
   // The historical branch remains exact in validateStageNative.
   return policy?.nativeProducer;
