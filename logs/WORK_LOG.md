@@ -850,3 +850,7 @@ The repaired authentication Worker was qualified through immutable provider modu
 ### Welcome and Vault home direction — December 9, 2026
 
 Reconciled current context for the founder's welcome/home/navigation/favorites and single sign-in-action direction. Latest genuine passkey evidence reaches verified identity/profile setup, without completed private/logout acceptance. Seven portal sources have 42 focused portal checks, 17 membership checks and 172 inspected working fixture images after both review fixes. Shared entry has 12 passing tests and 14 inspected investor layouts. Final compiled/candidate evidence and live persistence remain pending. Exact failed-successor container cleanup succeeded with preserved services/source/static and Worker; the next corpus successor remains held for fresh final inputs. No production/UI deployment, model invocation, privilege change, new score or closeout completion is claimed. Private screenshot content was excluded.
+
+### S419 current staging corpus qualification — December 9, 2026
+
+Installed the reviewed current-corpus backend successor on staging. Independent source readback confirmed only the intended semantic-search and manifest rows changed, with all other source rows preserved. Eight anonymous checks passed, including exact public excerpts/citations without a model and unpaid AI denial. Earlier static pages remain installed. No genuine private/logout, new portal static, production or full closeout acceptance is claimed. Existing zero-spend containment remains.

@@ -1,11 +1,12 @@
 ## Welcome and Vault home direction — December 9, 2026
 
 - [x] Record genuine partial passkey recognition and verified-identity/profile-setup state without claiming a completed account journey.
-- [x] Prepare welcome/home/navigation/favorites source with 39+17 tests and 144 working local fixture images; retain source-only qualification.
+- [x] Implement welcome/home/navigation/favorites with 42 focused portal checks, 17 membership checks and inspected working fixture images; retain final-candidate qualification as separate.
 - [x] Preserve reserved-handle safeguards; distinguish missing isolated-stage membership from production data without copying profiles or granting privileges.
 - [x] Remove only the failed successor's never-started container with exact preservation checks; retain its failed evidence.
-- [ ] Finish shared one-primary-action and investor rendered review, then independent welcome/home acceptance.
-- [ ] Freeze canonical source/context/corpus; qualify a fresh corpus successor, source-bound visual/mobile evidence and required exact-source CI.
+- [x] Finish shared one-primary-action/investor working review and fix both independent portal review findings.
+- [x] Freeze the current generated corpus and qualify/install its backend successor with independent readback and eight anonymous checks.
+- [ ] Establish final compiled source, visual/mobile evidence and required exact-source CI.
 - [ ] Finish current immutable staging installation and genuine existing-account private/menu/choice/logout acceptance with authorized cleanup.
 - [ ] Complete qualified production promotion/readback and final closeout. Keep Ask paused and cost audit AUDIT-PENDING.
 
