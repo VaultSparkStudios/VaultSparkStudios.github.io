@@ -562,13 +562,14 @@ export function validateProductionProducerDescriptor(root,d){
   need(!seen.has(r.file)&&isHash(r.sha256)&&sha256(raw)===r.sha256,'production-producer-row-bytes');seen.add(r.file);}
  need(d.dependencyRows.some(r=>r.file===d.file&&r.sha256===d.sha256),'production-producer-body');return d;
 }
-export async function invokeProductionPostflight(root,policy,context,channel){
+export async function invokeProductionPostflight(root,policy,context,channel,actorReadiness){
  assertProductionPostflightContext(context);
  const current=context.installation.stageNative?.scope===CURRENT_NATIVE_SCOPE;
+ need(actorReadiness===undefined||current&&['existing-authorized-actor','existing-authorized-manual-passkey'].includes(actorReadiness),'current-production-readiness');
  if(current)bindCurrentProductionInstallation(root,context);
  const d=current?verifyCurrentProducerSource(root,validateCurrentAdmissionShape(policy.currentStage).productionPostflightProducer):validateProductionProducerDescriptor(root,policy.productionPostflightProducer);
  const factory=await import(pathToFileURL(path.resolve(root,d.file)).href);
- const result=current?factory.consumeCurrentProductionNativePostflight(await factory.executeCurrentProductionNativePostflight({context,channel})):factory.assertProductionPostflightResult(await factory.runProductionPostflight({context,channel}));validateProductionResult(result,context.request);
+ const result=current?factory.consumeCurrentProductionNativePostflight(await factory.executeCurrentProductionNativePostflight({context,channel,...(actorReadiness===undefined?{}:{actorReadiness})})):factory.assertProductionPostflightResult(await factory.runProductionPostflight({context,channel}));validateProductionResult(result,context.request);
  const prefix=`.cache/production-postflight/${context.request.sourceCommit}/${context.request.workflowRunId}-${context.request.workflowRunAttempt}/native-live/`;
  const rows=POSTFLIGHT_OUTPUTS.map(file=>{const raw=readOwned(root,prefix+file,32768);return{file,encoding:'base64url-json',body:raw.toString('base64url'),sha256:sha256(raw)};});decodeProductionOutputs(rows,result);
  const request=context.request,v={schemaVersion:2,kind:'isolated-staging-run-observation',repository:REPOSITORY,sourceCommit:request.sourceCommit,sourceTreeSha:request.sourceTreeSha,verifierContractSha256:request.verifierContractSha256,
@@ -1134,7 +1135,7 @@ function currentRuntimeGuards(root,frozen,policy){
  return section;
 }
 export async function invokeNativeInstallProjectionCurrent(root,policy,frozen,runtimeBindings,channel,actorReadiness){
- need(channel==='chrome'&&actorReadiness==='existing-authorized-actor','current-native-readiness');
+ need(channel==='chrome'&&['existing-authorized-actor','existing-authorized-manual-passkey'].includes(actorReadiness),'current-native-readiness');
  const section=currentRuntimeGuards(root,frozen,policy);validateCurrentRuntimeBindings(root,runtimeBindings);
  const observer=await import(pathToFileURL(path.join(root,'scripts/lib/current-stage-install-observer.mjs')).href);
  const envelope=await observer.projectCurrentInstallation({root,frozen,runtimeBindings,descriptor:section.protectedObserver});
@@ -1142,7 +1143,7 @@ export async function invokeNativeInstallProjectionCurrent(root,policy,frozen,ru
  const runtime=await import(pathToFileURL(path.join(root,'scripts/lib/current-stage-install-runtime.mjs')).href);
  const cap=await runtime.admitCurrentStageInstallation({root,frozen,runtimeBindings,descriptor:section.nativeProducer});
  const producer=await import(pathToFileURL(path.join(root,'scripts/lib/current-stage-native-factory.mjs')).href);
- const execution=await producer.executeCurrentStageNativePair({installationCapability:cap,channel});
+ const execution=await producer.executeCurrentStageNativePair({installationCapability:cap,channel,actorReadiness});
  const stageNative=producer.consumeCurrentStageNativePair(execution);
  currentRuntimeGuards(root,frozen,policy);validateStageNative(stageNative,envelope,frozen,section.nativeProducer);
  const combined={...envelope,schemaVersion:2,stageNative};validateInstallation(combined,frozen,String(readOwned(root,'data/staging-deploy-history.ndjson')),policy);

@@ -2,6 +2,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {PassThrough} from 'node:stream';import fs from 'node:fs';
 import {assertControls,assertProbe,sdkProbeDom,dropdownLogout,assertAccountChoice,providerChoiceDom,controlsDom,assertBackendRecognition,eternalProbeDom} from '../scripts/lib/current-stage-native-controls.mjs';
 import {launchOptions} from '../scripts/lib/current-stage-native-launcher.mjs';
+import {ceremonyMode,manualPasskeyLaunchOptions,waitForManualPasskey,MANUAL_PASSKEY_READINESS,MANUAL_PASSKEY_TIMEOUT_MS} from '../scripts/lib/current-stage-native-manual.mjs';
+import {executeCurrentStageNativePair} from '../scripts/lib/current-stage-native-factory.mjs';
 import {validateTotpEnvelope,providerReturnBinding,readOneTimeTotp,validateProviderSwitch,providerSwitchDom,followProviderAccountSwitch,validateMethodEnvelope,validateEmailEnvelope,validateMagicLink} from '../scripts/lib/current-stage-native-entry.mjs';
 const controls=()=>({sdkSessionPresent:true,identityMatches:true,chipVisible:true,menuVisible:true,guestControlsVisible:false,badge:'MEMBER',dropdownSignoutVisible:true,anotherAccountLinkValid:true});
 const free=()=>({status:403,code:'membership_required',access:{authenticated:true,planKey:'free',isSparked:false}});
@@ -14,6 +16,41 @@ test('new dropdown signout is used and every cleanup dimension is required',asyn
 test('provider href/redirect alone never proves actual account choice',()=>{assert.throws(()=>assertAccountChoice({providerOrigin:'https://obeliskgate.com',normalSigninIntent:true,explicitAccountChoiceVisible:false}),/choice-unproved/);assert.throws(()=>assertAccountChoice({providerOrigin:'https://example.invalid',normalSigninIntent:true,explicitAccountChoiceVisible:true}));assert.equal(assertAccountChoice({providerOrigin:'https://obeliskgate.com',normalSigninIntent:true,explicitAccountChoiceVisible:true}).rememberedSwitcherClaimed,false);});
 
 test('launcher permits only a pinned fresh HEADLESS process without session/profile injection',()=>{const p=launchOptions({executablePath:'UNIT-BROWSER',sha256:'a'.repeat(64)});assert.equal(p.headless,true);assert.equal(p.executablePath,'UNIT-BROWSER');for(const k of ['args','storageState','userDataDir','channel','proxy','ignoreDefaultArgs'])assert.equal(Object.hasOwn(p,k),false);assert.throws(()=>launchOptions({executablePath:'UNIT-BROWSER'}));});
+test('manual passkey is explicit, fixed headed isolation; default remains headless TOTP',()=>{
+ assert.equal(ceremonyMode(), 'headless-totp');assert.equal(ceremonyMode('existing-authorized-actor'),'headless-totp');assert.equal(ceremonyMode(MANUAL_PASSKEY_READINESS),'headed-manual-passkey');
+ const pin={executablePath:'UNIT-BROWSER',sha256:'a'.repeat(64)},headed=manualPasskeyLaunchOptions(pin,MANUAL_PASSKEY_READINESS);
+ assert.equal(headed.headless,false);assert.deepEqual({...headed,headless:true},launchOptions(pin));
+ for(const k of ['args','storageState','userDataDir','channel','proxy','ignoreDefaultArgs','connectOverCDP'])assert.equal(Object.hasOwn(headed,k),false);
+ for(const x of [null,false,'manual','existing-authorized-actor','headless-totp'])assert.throws(()=>manualPasskeyLaunchOptions(pin,x),/opt-in-required/);
+ for(const x of [null,false,'manual','headed',{}])assert.throws(()=>ceremonyMode(x),/explicit-actor-readiness/);
+});
+test('manual wait observes real-provider UI and waits600s for owned observer; never clicks, fills or reads input',async()=>{
+ const ret='https://obeliskgate.com/auth/authorize/complete?req=UNIT-request-123',url='https://obeliskgate.com/auth?screen=signin&return='+encodeURIComponent(ret),calls=[];
+ const page={url:()=>url,waitForURL:async(fn,opts)=>{assert.equal(fn(new URL(url)),true);assert.equal(opts.waitUntil,'domcontentloaded');},locator:selector=>{assert.ok(selector.includes('login-discoverable'));return{count:async()=>1,nth:()=>({isVisible:async()=>true})};}},observer={waitIdentity:async ms=>calls.push(ms)};
+ await waitForManualPasskey(page,observer,'member','initial');assert.deepEqual(calls,[600000]);assert.equal(MANUAL_PASSKEY_TIMEOUT_MS,600000);
+ await assert.rejects(()=>waitForManualPasskey({...page,url:()=>url.replace('obeliskgate.com/auth?','evil.invalid/auth?')},observer,'member','initial'),/provider-origin/);
+ await assert.rejects(()=>waitForManualPasskey({...page,locator:()=>({count:async()=>0})},observer,'member','initial'),/provider-ui-required/);
+ await assert.rejects(()=>waitForManualPasskey(page,observer,'signup','initial'),/manual-passkey-phase/);
+ await assert.rejects(()=>waitForManualPasskey(page,{waitIdentity:async()=>{throw Error('unit-real-ceremony-did-not-complete');}},'investor','account-choice'),/did-not-complete/);
+});
+test('manual enum cannot accept caller Page, launch options or fabricated installation capability',async()=>{
+ await assert.rejects(()=>executeCurrentStageNativePair({installationCapability:{},channel:'chrome',actorReadiness:MANUAL_PASSKEY_READINESS,page:{}}),/factory-input-fields/);
+ await assert.rejects(()=>executeCurrentStageNativePair({installationCapability:{},channel:'chrome',actorReadiness:'manual'}),/explicit-actor-readiness/);
+ const argv=[...process.execArgv];process.execArgv.length=0;try{await assert.rejects(()=>executeCurrentStageNativePair({installationCapability:{},channel:'chrome',actorReadiness:MANUAL_PASSKEY_READINESS}),/source-admitted-one-use-installation-capability/);}finally{process.execArgv.push(...argv);}
+});
+test('manual chooser requires actual editable provider identifier AND visible passkey, never link or email alone',()=>{
+ const b={providerOrigin:'https://obeliskgate.com',normalSigninIntent:true,explicitAccountChoiceVisible:true,editableProviderIdentifier:true,visiblePasskeyChoice:true};assert.equal(assertAccountChoice(b,'headed-manual-passkey').accountChoiceObserved,true);
+ for(const k of ['editableProviderIdentifier','visiblePasskeyChoice','explicitAccountChoiceVisible'])assert.throws(()=>assertAccountChoice({...b,[k]:false},'headed-manual-passkey'));
+});
+test('actual provider DOM admits expanded username+passkey, refuses hidden/disabled passkey as manual choice',()=>{
+ const prior={document:globalThis.document,location:globalThis.location,getComputedStyle:globalThis.getComputedStyle};
+ try{const field={disabled:false,readOnly:false,hidden:false,getClientRects:()=>[{}]},button={disabled:false,readOnly:false,hidden:false,getClientRects:()=>[{}],getAttribute:()=>null};
+  globalThis.location={origin:'https://obeliskgate.com'};globalThis.getComputedStyle=()=>({display:'block',visibility:'visible'});globalThis.document={querySelector:s=>s==='[data-user]'?field:null,querySelectorAll:s=>s.includes('[data-action=')?[button]:[]};
+  let d=providerChoiceDom();assert.equal(d.editableProviderIdentifier,true);assert.equal(d.visiblePasskeyChoice,true);assertAccountChoice({...d,normalSigninIntent:true},'headed-manual-passkey');
+  for(const patch of [{hidden:true},{disabled:true},{getAttribute:()=> 'true'}]){Object.assign(button,patch);d=providerChoiceDom();assert.equal(d.visiblePasskeyChoice,false);assert.throws(()=>assertAccountChoice({...d,normalSigninIntent:true},'headed-manual-passkey'));Object.assign(button,{hidden:false,disabled:false,getAttribute:()=>null});}
+  field.hidden=true;d=providerChoiceDom();assert.equal(d.editableProviderIdentifier,false);
+ }finally{for(const[k,v]of Object.entries(prior))if(v===undefined)delete globalThis[k];else globalThis[k]=v;}
+});
 test('provider return is exact issuer-owned completion with one request binding',()=>{const ret='https://obeliskgate.com/auth/authorize/complete?req=UNIT-request-123';const u='https://obeliskgate.com/auth/totp-signin?return='+encodeURIComponent(ret);assert.equal(providerReturnBinding(u),ret);for(const bad of [u.replace('https://obeliskgate.com/auth/totp','https://evil.invalid/auth/totp'),u.replace('/auth/totp-signin','/account'),u.replace(encodeURIComponent(ret),encodeURIComponent('https://evil.invalid/auth/authorize/complete?req=UNIT-request-123')),u.replace(encodeURIComponent(ret),encodeURIComponent(ret+'&other=1')),'https://obeliskgate.com/auth/totp-signin'])assert.throws(()=>providerReturnBinding(bad));});
 test('one-use input grammar has no token/session/email-link/identity provisioning field',()=>{assert.ok(validateTotpEnvelope({accountName:'UNIT-existing',code:'000000'}));for(const x of [{accountName:'UNIT',code:'12345'},{accountName:'UNIT',code:'000000',token:'UNIT'},{emailLink:'https://obeliskgate.com/'},{accountName:'UNIT',code:123456}])assert.throws(()=>validateTotpEnvelope(x));});
 test('protected pipe consumes exactly one bounded code message and refuses echoing TTY',async()=>{const pipe=new PassThrough();const p=readOneTimeTotp(pipe);pipe.write(JSON.stringify({accountName:'UNIT-existing',code:'000000'})+'\n');const value=await p;assert.equal(value.accountName,'UNIT-existing');value.accountName='';value.code='';const tty=new PassThrough();tty.isTTY=true;await assert.rejects(()=>readOneTimeTotp(tty),/protected-pipe/);});

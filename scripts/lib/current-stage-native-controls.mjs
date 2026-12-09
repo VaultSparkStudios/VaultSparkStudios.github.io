@@ -80,19 +80,24 @@ async function dropdownLogoutAt(page,observer,context,origin){
  for(const k of ['edgeProviderLogoutObserved','nativeLocalLogoutObserved','stageCookieAbsent','meNullObserved','session401Observed'])need(r[k]===true,'ordinary-'+k);
  return {newDropdownSignoutUsed:true,providerAndNativeCleanupObserved:true,edgeProviderLogoutObserved:true,nativeLocalLogoutObserved:true,stageCookieAbsent:true,meNullObserved:true,session401Observed:true};
 }
-export function assertAccountChoice(s){
+export function assertAccountChoice(s,mode='headless-totp'){
+ need(['headless-totp','headed-manual-passkey'].includes(mode),'account-choice-ceremony-mode');
  need(s?.providerOrigin==='https://obeliskgate.com'&&s.normalSigninIntent===true,'provider-signin-contract');
  need(s.explicitAccountChoiceVisible===true,'actual-account-choice-unproved');
+ if(mode==='headed-manual-passkey')need(s.visiblePasskeyChoice===true&&s.editableProviderIdentifier===true,'manual-passkey-account-choice-unproved');
  return {providerJourneyObserved:true,accountChoiceObserved:true,rememberedSwitcherClaimed:false,universalGameProfileClaimed:false};
 }
 export function providerChoiceDom(){
- const visible=e=>!!e&&!e.disabled&&!e.readOnly&&!e.hidden&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&e.getClientRects().length>0;
- const knownProviderForm=visible(document.querySelector('[data-user]'))&&[...document.querySelectorAll('[data-action="totp-signin"],[data-action="login-passkey"]')].some(visible);
+ const visible=e=>!!e&&!e.disabled&&!e.readOnly&&!e.hidden&&e.getAttribute?.('aria-disabled')!=='true'&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&e.getClientRects().length>0;
+ const editableProviderIdentifier=visible(document.querySelector('[data-user]'));
+ const visiblePasskeyChoice=[...document.querySelectorAll('[data-action="login-discoverable"],[data-action="login-passkey"],[data-action="login-otherdevice"]')].some(visible);
+ const knownProviderForm=editableProviderIdentifier&&[...document.querySelectorAll('[data-action="totp-signin"],[data-action="login-passkey"]')].some(visible);
  const identifier=knownProviderForm||[...document.querySelectorAll('input[autocomplete="username"],input[type="email"]')].some(e=>visible(e)&&!!e.form&&[...e.form.querySelectorAll('button,input[type="submit"]')].some(b=>visible(b)&&/^(Sign in|Log in|Continue|Next)$/i.test((b.textContent||b.value||'').trim())));
  // A switch LINK is navigation, not proof that the account can be selected.
- return {providerOrigin:location.origin,explicitAccountChoiceVisible:identifier,kind:identifier?'editable-provider-identifier':null};
+ return {providerOrigin:location.origin,explicitAccountChoiceVisible:identifier,editableProviderIdentifier,visiblePasskeyChoice,kind:identifier?'editable-provider-identifier':null};
 }
-async function observeAccountChoiceAt(page,observer,origin){
+async function observeAccountChoiceAt(page,observer,origin,mode='headless-totp'){
+ need(['headless-totp','headed-manual-passkey'].includes(mode),'account-choice-ceremony-mode');
  need(new URL(page.url()).origin===origin,'fixed-origin');
  if(await page.locator('.vs-account-chip').getAttribute('aria-expanded')!=='true')await page.locator('.vs-account-chip').click();
  const link=page.locator('.vs-account-menu a').filter({hasText:'Use another Obelisk account'});
@@ -110,12 +115,12 @@ async function observeAccountChoiceAt(page,observer,origin){
  },null,{timeout:15000});
  const observed=await page.evaluate(providerChoiceDom);await observer.drain();
  need(observer.project().holdReasons.length===0,'provider-authorization-held');
- return {...assertAccountChoice({...observed,normalSigninIntent:true}),kind:observed.kind};
+ return {...assertAccountChoice({...observed,normalSigninIntent:true},mode),kind:observed.kind};
 }
 
 export const checkControlsAndProbe=page=>checkControlsAndProbeAt(page,STAGE);
 export const checkProductionControlsAndProbe=page=>checkControlsAndProbeAt(page,PRODUCTION);
 export const dropdownLogout=(page,observer,context)=>dropdownLogoutAt(page,observer,context,STAGE);
 export const productionDropdownLogout=(page,observer,context)=>dropdownLogoutAt(page,observer,context,PRODUCTION);
-export const observeAccountChoice=(page,observer)=>observeAccountChoiceAt(page,observer,STAGE);
-export const observeProductionAccountChoice=(page,observer)=>observeAccountChoiceAt(page,observer,PRODUCTION);
+export const observeAccountChoice=(page,observer,mode)=>observeAccountChoiceAt(page,observer,STAGE,mode);
+export const observeProductionAccountChoice=(page,observer,mode)=>observeAccountChoiceAt(page,observer,PRODUCTION,mode);

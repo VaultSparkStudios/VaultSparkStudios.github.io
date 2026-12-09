@@ -38,7 +38,9 @@ let pending=false;
 async function readProtectedInput(validate,stream=process.stdin){
  need(!pending&&stream.isTTY!==true,'protected-pipe-required');pending=true;
  try{return await new Promise((resolve,reject)=>{
-  let bytes=Buffer.alloc(0),done=false;const timer=setTimeout(()=>finish(Error('current-stage-native:one-use-code-timeout')),120000);
+  // Allow time to switch to the authenticator and reply. The provider still
+  // checks code freshness and one-time use when the ordinary form submits it.
+  let bytes=Buffer.alloc(0),done=false;const timer=setTimeout(()=>finish(Error('current-stage-native:one-use-code-timeout')),600000);
   function finish(error,value){if(done)return;done=true;clearTimeout(timer);stream.off('data',data);stream.off('end',end);stream.off('error',fail);stream.pause();bytes.fill(0);error?reject(error):resolve(value);}
   function data(chunk){const next=Buffer.from(chunk);if(bytes.length+next.length>2048)return finish(Error('current-stage-native:one-use-code-bound'));bytes=Buffer.concat([bytes,next]);if(!bytes.includes(10))return;let value;try{const text=bytes.toString('utf8');need(text.trim().split(/\r?\n/).length===1,'one-input-per-prompt');value=validate(JSON.parse(text));}catch{finish(Error('current-stage-native:one-use-code-invalid'));return;}finish(null,value);}
   function end(){finish(Error('current-stage-native:one-use-code-channel-closed'));}function fail(){finish(Error('current-stage-native:one-use-code-channel-error'));}

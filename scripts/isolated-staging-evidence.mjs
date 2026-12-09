@@ -36,7 +36,7 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
       '--check-worker-upload':['source-commit','installation-deployment-id','installation-payload-sha256','worker-upload-deployment-id','worker-upload-payload-sha256'],
       '--request-production-postflight':['source-commit','installation-deployment-id','installation-payload-sha256','worker-upload-deployment-id','worker-upload-payload-sha256','isolated-staging-context','isolated-staging-context-sha256'],
       '--receive-production-postflight':['source-commit','installation-deployment-id','installation-payload-sha256','request-deployment-id','request-payload-sha256','output'],
-      '--observe-production-postflight':['source-commit','installation-deployment-id','installation-payload-sha256','request-deployment-id','request-payload-sha256',...(Object.hasOwn(flags,'channel')?['channel']:[])],
+      '--observe-production-postflight':['source-commit','installation-deployment-id','installation-payload-sha256','request-deployment-id','request-payload-sha256',...(Object.hasOwn(flags,'channel')?['channel']:[]),...(Object.hasOwn(flags,'actor-ready')?['actor-ready']:[])],
       '--publish-finalization':['source-commit','isolated-staging-context','isolated-staging-context-sha256'],
     };
     need(Object.keys(flags).sort().join('\0')===[...perMode[args[0]]].sort().join('\0'),'mode-argument-set');
@@ -137,7 +137,7 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
         if(args[0]==='--observe-production-postflight'){
           need(request.schemaVersion===2&&request.phase==='production-postflight'&&(!Object.hasOwn(flags,'channel')||['chrome','msedge','chromium'].includes(flags.channel)),'observer-fixed-production-phase');
           const context=await admitProductionPhaseRequest({api,policy,frozen,installationId,installationHash,requestId,requestHash,baseHistoryText,runId:request.workflowRunId,runAttempt:request.workflowRunAttempt});
-          console.log(JSON.stringify(await publishMetadata(api,policy,frozen,await invokeProductionPostflight(ROOT,policy,context,flags.channel??null))));return;
+          console.log(JSON.stringify(await publishMetadata(api,policy,frozen,await invokeProductionPostflight(ROOT,policy,context,flags.channel??null,flags['actor-ready']))));return;
         }
         need(request.schemaVersion===1||request.schemaVersion===2&&request.phase==='staging-preflight','observer-fixed-stage-phase');
         const run=await api('GET',`/actions/runs/${request.workflowRunId}`);

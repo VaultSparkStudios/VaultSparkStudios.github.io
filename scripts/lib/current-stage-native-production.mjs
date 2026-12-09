@@ -24,7 +24,8 @@ export function currentVerificationFromPair(pair,request,descriptor){
  const investor=pair.cases[1],kind=investor.investorAccessKind;
  need(['admin','approved-investor'].includes(kind)&&investor.investorPrivateUiVerified===true&&investor.approvedInvestorVerified===(kind==='approved-investor'),'actual-investor-role');
  if(kind==='admin')need(investor.authenticatedAdminRouteVerified===true&&(investor.publishedBodyVerified===true||investor.publishedEmptyStateVerified===true),'actual-admin-private-route');
- const journey={scope:CURRENT_PRODUCTION_SCOPE,environment:'production',sourceCommit:pair.sourceCommit,sourceTreeSha:pair.sourceTreeSha,sameSubjectVerified:true,cleanupComplete:true,cases:pair.cases,sharedIdentitySignupClaimed:false,newWebsiteProfileClaimed:false};
+ if(pair.ceremonyMode!==undefined)need(['headed-manual-passkey','headless-totp'].includes(pair.ceremonyMode),'actual-production-ceremony-mode');
+ const journey={scope:CURRENT_PRODUCTION_SCOPE,environment:'production',sourceCommit:pair.sourceCommit,sourceTreeSha:pair.sourceTreeSha,sameSubjectVerified:true,cleanupComplete:true,cases:pair.cases,sharedIdentitySignupClaimed:false,newWebsiteProfileClaimed:false,...(pair.ceremonyMode===undefined?{}:{ceremonyMode:pair.ceremonyMode})};
  const journeySha256=postflightHash(JSON.stringify(journey));
  const verification={schemaVersion:1,scope:'s419-current-production-account-verification-v1',environment:'production',sourceCommit:request.sourceCommit,sourceTreeSha:request.sourceTreeSha,runId:request.workflowRunId,runAttempt:request.workflowRunAttempt,installationPayloadSha256:request.installationPayloadSha256,verifiedAt:pair.finishedAt,journeySha256,workerVersionId:pair.workerVersionId,backendSourceClosureSha256:pair.backendSourceClosureSha256,producerDescriptorSha256:pair.producerDescriptorSha256,sameSubjectVerified:true,memberPrivateUiVerified:true,investorAccessKind:kind,investorPrivateUiVerified:true,approvedInvestorVerified:kind==='approved-investor',sdkBackendIdentityVerified:true,accountControlsVerified:true,accountChoiceVerified:true,ordinaryLogoutVerified:true,fullAuthInputClosureObserved:true,newSharedIdentityCreated:false,sharedIdentitySignupClaimed:false,newWebsiteProfileClaimed:false};
  return {verification,journey};
@@ -35,8 +36,8 @@ function ownedOutputDirectory(run){
 }
 const completed=new WeakMap();
 export async function executeCurrentProductionNativePostflight(options){
- need(options&&Object.keys(options).sort().join('|')==='channel|context'&&['chrome','msedge'].includes(options.channel),'fixed-production-input');
- const {context,channel}=options;assertProductionPostflightContext(context);assertNativeExecutionEnvironment();const request=context.request;
+ need(options&&Object.keys(options).sort().join('|')===['channel','context',...(Object.hasOwn(options,'actorReadiness')?['actorReadiness']:[])].sort().join('|')&&['chrome','msedge'].includes(options.channel),'fixed-production-input');
+ const {context,channel}=options,actorReadiness=options.actorReadiness??'existing-authorized-actor';need(['existing-authorized-actor','existing-authorized-manual-passkey'].includes(actorReadiness),'fixed-production-readiness');assertProductionPostflightContext(context);assertNativeExecutionEnvironment();const request=context.request;
  need(request.phase==='production-postflight'&&context.installation?.stageNative?.scope==='s419-current-existing-actor-pair-v1','current-production-request-required');
  const frozen=verifyFrozenSource(ROOT,request.sourceCommit,{candidateArtifact:'compiled-build'});
  const policy=JSON.parse(readOwned(ROOT,'config/isolated-staging-admission.json')),descriptor=validateCurrentProductionDescriptorShape(policy.currentStage?.productionPostflightProducer);verifySource(descriptor);
@@ -50,7 +51,7 @@ export async function executeCurrentProductionNativePostflight(options){
  for(const k of ['pagesDeploymentId','pagesDeploymentUrl','pagesMetadataSha256'])need(beforePages[k]===deployment[k],'actual-pages-association');
  await readProductionInventory(report.rows,{immutableOrigin:deployment.pagesDeploymentUrl,budget});await readProductionRouteParity(ROOT,frozen.sourceCommit,{budget});
  pauseAuthReadbackBudget(budget);
- const pairCapability=await executeCurrentProductionPair({context,channel});assertProductionPostflightContext(context);verifySource(descriptor);
+ const pairCapability=await executeCurrentProductionPair({context,channel,actorReadiness});assertProductionPostflightContext(context);verifySource(descriptor);
  resumeAuthReadbackBudget(budget);const afterWorker=await readProductionWorker(deployment,{budget}),afterPages=await readProductionPages(frozen.sourceCommit,{budget});await readProductionRouteParity(ROOT,frozen.sourceCommit,{budget});pauseAuthReadbackBudget(budget);
  need(canonical(beforeWorker)===canonical(afterWorker)&&canonical(beforePages)===canonical(afterPages),'production-resource-bracket');
  await revalidateCurrentProductionPair(pairCapability);const pair=consumeCurrentProductionPair(pairCapability);const {verification,journey}=currentVerificationFromPair(pair,request,descriptor);

@@ -8,7 +8,7 @@ const need=(v,c)=>{if(!v)throw Error('current-native:'+c);};
 const hash=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const sha=v=>crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const keys=(v,k,c)=>need(v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join('|')===[...k].sort().join('|'),c);
-const required=['observer','controls','browser-runtime','launcher','factory','callback-boundaries','contract','entry'].map(n=>'scripts/lib/current-stage-native-'+n+'.mjs').concat(['scripts/lib/current-stage-install-runtime.mjs']);
+const required=['observer','controls','browser-runtime','launcher','manual','factory','callback-boundaries','contract','entry'].map(n=>'scripts/lib/current-stage-native-'+n+'.mjs').concat(['scripts/lib/current-stage-install-runtime.mjs']);
 export function validateCurrentNativeDescriptorShape(d){
  keys(d,['schemaVersion','scope','file','sha256','exportName','assertExportName','dependencyRows','workerVersionId','workerResourcesSha256','preservationRelationCount','preservationManifestSha256'],'descriptor-fields');
  need(d.schemaVersion===1&&d.scope===CURRENT_NATIVE_SCOPE&&d.file==='scripts/lib/current-stage-native-factory.mjs'&&d.exportName==='executeCurrentStageNativePair'&&d.assertExportName==='consumeCurrentStageNativePair','descriptor-fixed');
@@ -23,7 +23,8 @@ export function validateCurrentNativeDescriptorShape(d){
 export function validateCurrentStageNative(v,installation,frozen,descriptor){
  const d=validateCurrentNativeDescriptorShape(descriptor);
  need(Buffer.byteLength(JSON.stringify(v))<=16384,'projection-bound');
- keys(v,['schemaVersion','scope','repository','environment','session','sourceCommit','sourceTreeSha','verifierContractSha256','stageSealSha256','installReceiptSha256','postReceiptSha256','stageManifestSha256','workerVersion','workerResourcesSha256','sourceSnapshotSha256','stageInputInventorySha256','executionDescriptorSha256','startedAt','finishedAt','sameSubjectVerified','cleanupComplete','preservationRelationCount','preservationManifestSha256','cases','productionNativePending','productionIdentityVerified','fullReleaseAccepted','newWebsiteProfileClaimed','sharedIdentitySignupClaimed','signatureCryptographicallyVerifiedByHarness','nativeIssuanceServerRequestsObserved'],'projection-fields');
+ keys(v,['schemaVersion','scope','repository','environment','session','sourceCommit','sourceTreeSha','verifierContractSha256','stageSealSha256','installReceiptSha256','postReceiptSha256','stageManifestSha256','workerVersion','workerResourcesSha256','sourceSnapshotSha256','stageInputInventorySha256','executionDescriptorSha256','startedAt','finishedAt','sameSubjectVerified','cleanupComplete','preservationRelationCount','preservationManifestSha256','cases','productionNativePending','productionIdentityVerified','fullReleaseAccepted','newWebsiteProfileClaimed','sharedIdentitySignupClaimed','signatureCryptographicallyVerifiedByHarness','nativeIssuanceServerRequestsObserved',...(Object.hasOwn(v||{},'ceremonyMode')?['ceremonyMode']:[])],'projection-fields');
+ need(!Object.hasOwn(v,'ceremonyMode')||['headless-totp','headed-manual-passkey'].includes(v.ceremonyMode),'projection-ceremony-mode');
  need(v.schemaVersion===1&&v.scope===CURRENT_NATIVE_SCOPE&&v.repository===REPO&&v.environment==='staging'&&v.session===419,'projection-fixed');
  for(const k of ['sourceCommit','sourceTreeSha','verifierContractSha256'])need(v[k]===frozen[k]&&installation[k]===frozen[k],'projection-source');
  need(/^[a-f0-9]{40}$/.test(v.sourceCommit)&&/^[a-f0-9]{40}$/.test(v.sourceTreeSha)&&hash(v.verifierContractSha256),'source-shapes');
