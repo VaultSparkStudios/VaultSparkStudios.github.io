@@ -2,7 +2,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import crypto from 'node:crypto';
 import {CURRENT_NATIVE_SCOPE,validateCurrentNativeDescriptorShape,validateCurrentStageNative} from '../scripts/lib/current-stage-native-contract.mjs';
 import {REQUIRED_SOURCE_FILES,BRACKET_KEYS,assertBracket,consumeCurrentStageNativePair,validateCurrentRuntimeShape} from '../scripts/lib/current-stage-native-factory.mjs';
-const H=x=>x.repeat(64),hash=v=>crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex'),W='06a99f10-708b-4bb5-9fc2-0fa091d68517';
+const H=x=>x.repeat(64),hash=v=>crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex'),W='d7429155-5f3a-4041-9d30-5ec2b3f1d419';
 function fixture(){
  const descriptor={schemaVersion:1,scope:CURRENT_NATIVE_SCOPE,file:'scripts/lib/current-stage-native-factory.mjs',sha256:H('a'),exportName:'executeCurrentStageNativePair',assertExportName:'consumeCurrentStageNativePair',dependencyRows:REQUIRED_SOURCE_FILES.map(file=>({file,sha256:H('a')})),workerVersionId:W,workerResourcesSha256:H('b'),preservationRelationCount:29,preservationManifestSha256:H('c')};
  const frozen={sourceCommit:'a'.repeat(40),sourceTreeSha:'b'.repeat(40),verifierContractSha256:H('d')};

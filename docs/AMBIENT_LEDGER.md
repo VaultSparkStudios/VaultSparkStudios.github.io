@@ -21,7 +21,7 @@
 | `assets/edge-swipe-nav.js` | core | sitewide-core | — | — | — |
 | `assets/pointerdown-warm.js` | core | sitewide-core | — | — | — |
 | `assets/command-palette-loader.js` | core | sitewide-core | — | — | — |
-| `assets/adaptive-speculation.js` | core | sitewide-core | 5.5kb | — | low |
+| `assets/adaptive-speculation.js` | core | sitewide-core | 5.6kb | — | low |
 | `assets/rum-beacon.js` | core | sitewide-core | — | — | — |
 | `assets/page-sigil.js` | feature | feature-bundle | 8.7kb | — | low |
 | `assets/vault-atlas.js` | feature | feature-bundle | 4.2kb | — | low |

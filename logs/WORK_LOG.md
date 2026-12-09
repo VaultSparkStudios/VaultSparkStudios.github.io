@@ -841,3 +841,8 @@ Source35713c967e was pushed normally to main. Hosted browser, accessibility and 
 ### S419 / operational S420 genuine sign-in repair checkpoint — December 8, 2026
 
 The founder’s real staging passkey return still failed with flow_expired. Durable auth-state repair is in progress using the existing binding with no new spending. Service-worker authentication bypass and retained-cache cleanup passed eleven handler checks and an actual controlled headless-browser check; public offline navigation remained available. Prior CI source/receipt-ordering refusal is preserved. Staging auth activation, genuine account acceptance, final exact-source qualification and production promotion remain pending.
+
+
+### S419 / operational S420 staging auth activation — December 8, 2026
+
+The repaired authentication Worker was qualified through immutable provider modules and activated on staging with unchanged existing bindings/runtime and production. Nine owned live callback/storage boundary checks passed; no provider authorization page was followed and no identity was created. Genuine account/private/logout acceptance remains pending. The current static release, required CI, production promotion and final closeout remain pending.

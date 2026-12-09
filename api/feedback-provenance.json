@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-09",
   "generatedBy": "scripts/build-feedback-provenance.mjs",
   "source": "api/commit-map.json (theme-classified, public commit subjects only)",
   "kind": "feedback-provenance",
@@ -9,8 +9,15 @@
     {
       "key": "conversion",
       "label": "Conversion",
-      "count": 3,
+      "count": 4,
       "commits": [
+        {
+          "sha": "465162b0",
+          "move": "Fixed",
+          "tone": "fix",
+          "summary": "make website sign-in state atomic and bypass auth caches",
+          "ts": "2026-12-09T03:56:28.000Z"
+        },
         {
           "sha": "dc5d492b",
           "move": "Tended",
@@ -37,8 +44,15 @@
     {
       "key": "frontdoor",
       "label": "Front door",
-      "count": 1,
+      "count": 2,
       "commits": [
+        {
+          "sha": "c47f2b3b",
+          "move": "Fixed",
+          "tone": "fix",
+          "summary": "contracts preserve installer liveness and rendered menu coverage",
+          "ts": "2026-12-09T03:13:27.000Z"
+        },
         {
           "sha": "83775e5b",
           "move": "Fixed",

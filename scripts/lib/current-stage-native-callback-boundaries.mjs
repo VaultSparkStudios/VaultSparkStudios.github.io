@@ -1,5 +1,5 @@
 // Private fixed-stage callback-context boundaries only; import/default call inert.
-export const FIXED=Object.freeze({stage:'https://website.staging.vaultsparkstudios.com',issuer:'https://obeliskgate.com',client:'vaultsparkstudios-website',callback:'https://website.staging.vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow_staging',portalCookie:'vs_portal_session_staging',workerVersion:'06a99f10-708b-4bb5-9fc2-0fa091d68517'});
+export const FIXED=Object.freeze({stage:'https://website.staging.vaultsparkstudios.com',issuer:'https://obeliskgate.com',client:'vaultsparkstudios-website',callback:'https://website.staging.vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow_staging',portalCookie:'vs_portal_session_staging',workerVersion:'d7429155-5f3a-4041-9d30-5ec2b3f1d419'});
 // Independent literal expectations from current errorReturnPath + affected unit contract.
 export const CASES=Object.freeze([
  {name:'member-signin',audience:'member',intent:'signin',returnTo:'/vault-member/#profile',entry:'/vault-member/',hash:'#login'},
@@ -43,7 +43,7 @@ export async function probeCallbackContext({execute=false,fetchImpl=globalThis.f
   if(u.pathname==='/auth/callback')need(u.searchParams.get('error')==='access_denied'&&!u.searchParams.has('code'),'provider-error-only-callback');
   const headers={'User-Agent':'S415-owned-callback-context-boundary','Accept':'application/json'};
   if(cookie){need(u.pathname==='/auth/callback'&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{43}$/.test(cookie),'flow-cookie-only');headers.Cookie=FIXED.flowCookie+'='+cookie;}
-  // Journal before every request, including temporary KV-writing login/callback.
+  // Journal before every request, including temporary Durable Object-writing login/callback.
   journal({sequence:count+1,operation,slot:slot??null});count++;
   const response=await fetchImpl(u.href,{method:'GET',redirect:'manual',credentials:'omit',headers,signal:AbortSignal.timeout(10000)});
   need(response&&response.redirected!==true,'redirect-was-followed');if(u.pathname!=='/api/auth/me'&&response.body)await response.body.cancel();cookieParts(response);return response;
@@ -88,7 +88,7 @@ export async function probeCallbackContext({execute=false,fetchImpl=globalThis.f
  finally{
   for(const f of flows)if(!f.cleanupAttempted&&f.state&&f.cookie){try{await clean(f);}catch{safeHold('owned-flow-cleanup-unverified');}}
  }
- const residual=flows.filter(f=>f.loginRequestIssued&&!f.cleanupVerified).map(f=>({slot:f.slot,cleanupAttempted:f.cleanupAttempted,disposition:'owned-temporary-flow-may-remain-until-normal-600-second-KV-TTL'}));
+ const residual=flows.filter(f=>f.loginRequestIssued&&!f.cleanupVerified).map(f=>({slot:f.slot,cleanupAttempted:f.cleanupAttempted,disposition:'owned-temporary-flow-may-remain-until-normal-600-second-Durable-Object-TTL'}));
  if(residual.length)safeHold('temporary-flow-TTL-residual-unverified');
  const passed=holds.length===0&&observations.length===(includeAnonymous?8:6)&&flows.length===6;
  // No state/nonce/verifier/code/cookie/provider URL/native ID/PII/raw errors persist.

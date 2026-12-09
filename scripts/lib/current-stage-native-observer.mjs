@@ -1,6 +1,6 @@
 // Bounded selected-outcome observer. Import is inert; no browser/credential IO.
 import crypto from 'node:crypto';
-export const TARGET=Object.freeze({stage:'https://website.staging.vaultsparkstudios.com',data:'https://website-data.staging.vaultsparkstudios.com',issuer:'https://obeliskgate.com',client:'vaultsparkstudios-website',callback:'https://website.staging.vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow_staging',sessionCookie:'vs_portal_session_staging',workerVersion:'06a99f10-708b-4bb5-9fc2-0fa091d68517'});
+export const TARGET=Object.freeze({stage:'https://website.staging.vaultsparkstudios.com',data:'https://website-data.staging.vaultsparkstudios.com',issuer:'https://obeliskgate.com',client:'vaultsparkstudios-website',callback:'https://website.staging.vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow_staging',sessionCookie:'vs_portal_session_staging',workerVersion:'d7429155-5f3a-4041-9d30-5ec2b3f1d419'});
 export const PRODUCTION_TARGET=Object.freeze({stage:'https://vaultsparkstudios.com',data:'https://fjnpzjjyhnpmunfoycrp.supabase.co',issuer:'https://obeliskgate.com',client:'vaultsparkstudios-website',callback:'https://vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow',sessionCookie:'vs_portal_session'});
 const need=(v,c)=>{if(!v)throw Error(c);},uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
 const ranks=Object.freeze({standard:0,lead:1,strategic:2});

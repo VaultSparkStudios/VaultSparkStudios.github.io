@@ -1,3 +1,9 @@
+## Staging authentication repair — genuine acceptance pending — December 8, 2026
+
+The repaired authentication Worker is now active on staging. Immutable provider code, existing bindings/runtime and unchanged production were verified before and after activation. Nine live boundary checks passed: speculative/HEAD requests do not start a flow, incomplete callbacks preserve it, terminal callbacks consume it once, and replay fails closed for member and investor destinations. These checks do not prove a genuine authenticated account journey.
+
+The founder has been asked to retry the normal Windows-passkey flow in their own browser. Account menu, private access and logout acceptance remain pending. The new service-worker cache bypass is source-tested but awaits the current static release. Staging still serves the earlier static candidate; production website and handler promotion remain pending. No new spending, identity, desktop control or model call was used.
+
 ## Genuine account return remains unverified — December 8, 2026
 
 The founder’s latest real staging Windows-passkey journey returned `flow_expired`. Reaching Obelisk, passing anonymous checks or excluding prefetch requests does not prove a website session. Confirmed source defects concern KV flow visibility, premature callback consumption and non-atomic claim; their durable repair is in progress and not deployed. The separate service-worker identity bypass passed eleven actual-handler tests and a real controlled headless-browser offline/online check. Production account/handler promotion and final closeout remain pending. No new account, desktop control, model call or spending was used.
