@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T08:58:38.735Z",
+  "generatedAt": "2026-12-09T09:02:05.811Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -15,9 +15,9 @@
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "in_progress",
+  "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "Production deployment is stranded for 9 consecutive receipts. CI gates are still running.",
+  "summary": "Production deployment is stranded for 9 consecutive receipts. One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
     "state": "stranded",
     "threshold": 2,
@@ -37,10 +37,10 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-09T08:35:37Z",
+      "status": "failure",
+      "rawStatus": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-09T08:58:51Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48262304423",
       "headSha": "eb63a6b87494c435929d537bca25343d30375b76",
       "event": "push"
@@ -89,7 +89,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.4,
+      "ageHours": 0.46,
       "staleAfterHours": 48
     },
     {
@@ -113,7 +113,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.04,
+      "ageHours": 2.1,
       "staleAfterHours": 48
     },
     {
@@ -148,7 +148,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.7,
+      "ageHours": 1.76,
       "staleAfterHours": 48
     },
     {
@@ -172,7 +172,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 2.33,
+      "ageHours": 2.38,
       "staleAfterHours": 48
     },
     {
@@ -196,7 +196,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.44,
+      "ageHours": 2.49,
       "staleAfterHours": 48
     },
     {
@@ -209,7 +209,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.82,
+      "ageHours": 1.88,
       "staleAfterHours": 48
     },
     {
@@ -234,7 +234,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 0.24,
+      "ageHours": 0.3,
       "staleAfterHours": 48
     },
     {
@@ -247,7 +247,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.33,
+      "ageHours": 2.39,
       "staleAfterHours": 48
     },
     {
@@ -262,7 +262,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.31,
+      "ageHours": 0.37,
       "staleAfterHours": 48
     },
     {
