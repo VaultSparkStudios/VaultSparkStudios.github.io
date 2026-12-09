@@ -1,3 +1,11 @@
+## Welcome and Vault home direction — December 9, 2026
+
+Continue durable419 / operational420; this is not a new arc or completed closeout. Latest genuine founder passkey evidence reaches verified identity and final website-profile setup. Earlier expired-flow failures remain historical; private/menu/choice/logout and closed-producer acceptance remain incomplete. Do not copy or publish the founder's private screenshot or personal data.
+
+Current priority: finish the clear welcome/home, important-area navigation, account-synced favorites and one primary sign-in action with accurate Obelisk attribution. Six portal files have 39+17 tests and 144 reviewed working fixture images; shared entry has 12 passing tests, investor pixels remain in progress. No final compiled or deployed UI claim. Preserve reserved-handle safeguards and account ownership; do not clone production membership or grant privileges.
+
+Repaired staging auth Worker is active; installed static remains the earlier G5 source. Exact failed-successor cleanup succeeded, preserving original services/source/static and Worker. Corpus successor R6 is held pending new final UI/context/corpus. Canonical generation, exact-source CI/review/install, genuine affected journeys, production code/readback and final closeout remain outstanding. Provider branding/owner-contract cargo is delivered only, not adopted. No new spending or model invocation; Ask remains paused and cost audit AUDIT-PENDING.
+
 ## Staging authentication repair — genuine acceptance pending — December 8, 2026
 
 The repaired authentication Worker is now active on staging. Immutable provider code, existing bindings/runtime and unchanged production were verified before and after activation. Nine live boundary checks passed: speculative/HEAD requests do not start a flow, incomplete callbacks preserve it, terminal callbacks consume it once, and replay fails closed for member and investor destinations. These checks do not prove a genuine authenticated account journey.

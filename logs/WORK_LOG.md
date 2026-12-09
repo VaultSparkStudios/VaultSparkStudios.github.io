@@ -846,3 +846,7 @@ The founder’s real staging passkey return still failed with flow_expired. Dura
 ### S419 / operational S420 staging auth activation — December 8, 2026
 
 The repaired authentication Worker was qualified through immutable provider modules and activated on staging with unchanged existing bindings/runtime and production. Nine owned live callback/storage boundary checks passed; no provider authorization page was followed and no identity was created. Genuine account/private/logout acceptance remains pending. The current static release, required CI, production promotion and final closeout remain pending.
+
+### Welcome and Vault home direction — December 9, 2026
+
+Reconciled current context for the founder's welcome/home/navigation/favorites and single sign-in-action direction. Latest genuine passkey evidence reaches verified identity/profile setup, without completed private/logout acceptance. Six portal files have 39+17 focused tests and 144 working local fixture images; shared entry has 12 passing tests and investor visual review is pending. Exact failed-successor container cleanup succeeded with preserved services/source/static and Worker; the next corpus successor remains held for fresh final inputs. No production/UI deployment, model invocation, privilege change, new score or closeout completion is claimed. Private screenshot content was excluded.

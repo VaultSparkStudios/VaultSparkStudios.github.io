@@ -1,3 +1,11 @@
+## Welcome and Vault home direction — December 9, 2026
+
+The founder's latest ordinary staging passkey return reached verified identity and final website-profile setup, rather than the earlier expired-flow screen. This is genuine partial progress, not completed account/private/menu/account-choice/logout acceptance. An Obelisk identity and a website membership profile are separate; reserved names retain their privilege safeguards. No profile cloning, administrative grant or new shared identity is authorized.
+
+The current source prepares a clearer welcome and Vault home, important-area navigation, saved favorites and one primary sign-in action with plain Obelisk attribution. Favorites reuse owner-scoped account preferences with browser backup and honest sync-failure states. Six portal files have working review: 39+17 focused tests and 144 inspected local fixture images. These are not compiled, final-candidate or deployed evidence. The shared one-action treatment has 12 passing tests; investor visual review is still in progress.
+
+Staging runs the repaired authentication Worker while the earlier static candidate remains installed. The failed corpus successor's never-started container was removed with preservation checks; its evidence remains retained. The next corpus successor is on hold until welcome/UI/context changes and new canonical corpus bytes are frozen. Required CI, current staging installation and genuine journeys, production promotion/readback and final closeout remain pending. Ask remains paused at zero; broader cost status is AUDIT-PENDING. Durable419, operational420 and historical SIL799 are unchanged.
+
 ## Staging authentication repair — genuine acceptance pending — December 8, 2026
 
 The repaired authentication Worker is now active on staging. Immutable provider code, existing bindings/runtime and unchanged production were verified before and after activation. Nine live boundary checks passed: speculative/HEAD requests do not start a flow, incomplete callbacks preserve it, terminal callbacks consume it once, and replay fails closed for member and investor destinations. These checks do not prove a genuine authenticated account journey.

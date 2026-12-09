@@ -1,3 +1,9 @@
+## Welcome and Vault home direction — December 9, 2026
+
+Current truth is yellow. The latest ordinary passkey return shows verified identity and website-profile setup; it does not show the earlier expired-flow result. This is partial genuine evidence, not a complete private/menu/choice/logout journey or closed native proof. Missing isolated-stage membership does not authorize copying production rows or bypassing reserved-name privilege checks.
+
+Welcome/home/favorites/navigation changes are working source with focused tests and local fixture pixels only; shared one-primary-action/investor review is unfinished. Authentication Worker is active on staging, but current UI/static and production promotion remain pending. Failed-successor container cleanup succeeded under preservation checks; the next corpus successor remains held for new frozen inputs. Provider cargo delivery is not application. No final release, closeout, new SIL score, authentication acceptance or inference availability is claimed.
+
 ## Staging authentication repair — genuine acceptance pending — December 8, 2026
 
 The repaired authentication Worker is now active on staging. Immutable provider code, existing bindings/runtime and unchanged production were verified before and after activation. Nine live boundary checks passed: speculative/HEAD requests do not start a flow, incomplete callbacks preserve it, terminal callbacks consume it once, and replay fails closed for member and investor destinations. These checks do not prove a genuine authenticated account journey.

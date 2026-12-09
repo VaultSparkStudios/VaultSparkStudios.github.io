@@ -3,6 +3,118 @@
     // a later one indefinitely.
     let _portalRelease = null;
 
+    // Public catalog destinations + private, member-bound preferences. No page history tracking.
+    let _vaultHomeOwner = null, _vaultDestinations = [], _vaultHomeFilter = 'all', _vaultHomeBusy = false, _vaultHomeMember = null, _vaultHomeGeneration = 0;
+    const VAULT_AREAS = [
+      ['games','Games','/games/'], ['projects','Projects','/projects/'], ['news','The Desk','/news/'],
+      ['community','Community','/community/'], ['ranks','Ranks & points','/ranks/'], ['leaderboards','Leaderboards','/leaderboards/'],
+      ['universe','Universe & stories','/universe/'], ['studio','Meet the studio','/studio/'], ['changelog','Studio updates','/changelog/'],
+      ['roadmap','Roadmap','/roadmap/'], ['journal','Studio journal','/journal/'], ['help','Help & answers','/faq/'],
+      ['evidence','Evidence & trust','/evidence/'], ['contact','Contact & help','/contact/'], ['membership','Membership plans','/membership/'],
+      ['investors','Investor Relations','/investor-portal/login/']
+    ].map(([id,name,href]) => ({ id:'area:'+id, name, href, kind:'area', detail:'Studio area' }));
+    function vaultHomeIds(key) {
+      const prefs = window.VSPortalLoop && VSPortalLoop.prefs;
+      let value = prefs ? prefs.get(key) : _currentMember?.prefs?.[key];
+      if (key === 'vault_favorites' && _vaultHomeOwner) {
+        try { const pending=localStorage.getItem('vs_vault_favorites_pending_'+_vaultHomeOwner);if(pending!==null)value=JSON.parse(pending); } catch (_) {}
+      }
+      return Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && /^(area|game|project):[a-z0-9-]{1,80}$/.test(id)))].slice(0, 60) : [];
+    }
+    function vaultHomeCurrent(owner) { return !!owner && _vaultHomeOwner === owner && _currentMember?._id === owner && document.getElementById('dashboard-view').style.display !== 'none'; }
+    function resetVaultHome() { _vaultHomeOwner=null; _vaultHomeMember=null; _vaultHomeGeneration++; _vaultDestinations=[]; _vaultHomeBusy=false; }
+    function vaultDestinationNode(item, saved) {
+      const card = document.createElement('div'); card.className = 'vault-destination';
+      const link = document.createElement('a'); link.href = item.href; link.dataset.vaultVisit = item.id;
+      const name = document.createElement('strong'); name.textContent = item.name;
+      const detail = document.createElement('small'); detail.textContent = item.detail;
+      link.append(name, detail); card.append(link);
+      const star = document.createElement('button'); star.type = 'button'; star.dataset.vaultSave = item.id;
+      star.setAttribute('aria-pressed', String(saved)); star.setAttribute('aria-label', (saved ? 'Remove ' : 'Save ') + item.name + (saved ? ' from favorites' : ' to favorites'));
+      star.textContent = saved ? '★' : '☆'; star.setAttribute('aria-disabled',String(_vaultHomeBusy)); card.append(star); return card;
+    }
+    function paintVaultDestinations() {
+      if (!vaultHomeCurrent(_vaultHomeOwner)) return;
+      const favorites = vaultHomeIds('vault_favorites'), recent = vaultHomeIds('vault_recent');
+      const saved = document.getElementById('vault-saved'), directory = document.getElementById('vault-destinations');
+      if (!saved || !directory) return;
+      const focused=document.activeElement, focusedId=focused?.dataset?.vaultSave, focusedRoot=focused?.closest('#vault-saved')?saved:directory;
+      const selected = _vaultDestinations.filter(item => favorites.includes(item.id));
+      saved.replaceChildren(...selected.map(item => vaultDestinationNode(item, true)));
+      if (!selected.length) { const p = document.createElement('p'); p.className='vault-home-empty'; p.textContent='Star the areas, games and projects you love. They’ll be waiting here next time.'; saved.append(p); }
+      document.getElementById('vault-saved-count').textContent = selected.length ? '· '+selected.length : '';
+      const query = document.getElementById('vault-destination-search').value.trim().toLocaleLowerCase();
+      const visible = _vaultDestinations.filter(item => (_vaultHomeFilter === 'all' || item.kind === _vaultHomeFilter) && (item.name+' '+item.detail).toLocaleLowerCase().includes(query));
+      directory.replaceChildren(...visible.map(item => vaultDestinationNode(item, favorites.includes(item.id))));
+      document.getElementById('vault-directory-status').textContent = visible.length ? visible.length+' destinations · star any to save' : 'No destinations match. Try another name or type.';
+      const recentItems = recent.map(id => _vaultDestinations.find(item => item.id === id)).filter(Boolean).slice(0,4);
+      const recentRoot = document.getElementById('vault-recent'); recentRoot.replaceChildren();
+      for (const item of recentItems) { const a=document.createElement('a');a.href=item.href;a.dataset.vaultVisit=item.id;a.textContent=item.name+' ↗';recentRoot.append(a); }
+      document.getElementById('vault-recent-section').hidden = !recentItems.length;
+      if(focusedId)focusedRoot.querySelector('[data-vault-save="'+focusedId+'"]')?.focus({preventScroll:true});
+    }
+    async function saveVaultHomePreferences(patch) {
+      const owner = _vaultHomeOwner, generation = _vaultHomeGeneration, status = document.getElementById('vault-save-status'), retry = document.getElementById('vault-save-retry');
+      if (!vaultHomeCurrent(owner) || _vaultHomeBusy) return;
+      if (!window.VSPortalLoop?.prefs) { status.textContent='Your preferences are unavailable. Reload before saving favorites.';retry.hidden=true;return; }
+      _vaultHomeBusy = true; status.textContent = 'Saving your favorites…'; retry.hidden = true;
+      const pendingKey='vs_vault_favorites_pending_'+owner;
+      if (patch.vault_favorites) { try { localStorage.setItem(pendingKey,JSON.stringify(patch.vault_favorites)); } catch (_) {} }
+      let saved = false;
+      try { if (window.VSPortalLoop?.prefs) { const task=VSPortalLoop.prefs.save(patch); paintVaultDestinations(); saved=await task; } }
+      catch (_) { saved=false; }
+      if (!vaultHomeCurrent(owner) || generation !== _vaultHomeGeneration) return;
+      if (saved) { try { localStorage.removeItem(pendingKey); } catch (_) {} }
+      _vaultHomeBusy = false; paintVaultDestinations();
+      status.textContent = saved ? 'Saved to your member account. Ready on your other devices when you sign in.' : 'Account sync could not be confirmed. Your choices remain in this browser when storage is available. Retry to save across devices.';
+      retry.hidden = !!saved;
+    }
+    async function renderVaultHome(member) {
+      if (!member?._id) return;
+      const owner=member._id;
+      if (_vaultHomeMember !== member) { _vaultHomeMember=member;_vaultHomeGeneration++;_vaultHomeBusy=false; }
+      const generation=_vaultHomeGeneration;
+      if (_vaultHomeOwner !== owner) {
+        _vaultDestinations=VAULT_AREAS.slice(); _vaultHomeFilter='all'; _vaultHomeBusy=false;
+        document.getElementById('vault-destination-search').value='';
+        document.querySelectorAll('[data-vault-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vaultFilter==='all')));
+        document.getElementById('vault-save-status').textContent='Favorites use your member preferences, with a backup on this device.';
+        document.getElementById('vault-save-retry').hidden=true;
+        try { if(localStorage.getItem('vs_vault_favorites_pending_'+owner)!==null){document.getElementById('vault-save-status').textContent='Your device has favorites waiting to sync to your account.';document.getElementById('vault-save-retry').hidden=false;} } catch (_) {}
+      }
+      _vaultHomeOwner=owner;
+      document.getElementById('vault-home-greeting').textContent='Welcome back, '+member.username+'.';
+      const root=document.querySelector('.vault-home');
+      if (!root.dataset.bound) {
+        root.dataset.bound='true';
+        root.addEventListener('click', event => {
+          const save=event.target.closest('[data-vault-save]');
+          if (save && root.contains(save)) { const id=save.dataset.vaultSave;if (!_vaultDestinations.some(item=>item.id===id)||_vaultHomeBusy) return;const ids=vaultHomeIds('vault_favorites');saveVaultHomePreferences({vault_favorites:ids.includes(id)?ids.filter(x=>x!==id):[...ids,id].slice(-60)}); }
+          const visit=event.target.closest('[data-vault-visit]');
+          if (visit && root.contains(visit) && vaultHomeCurrent(_vaultHomeOwner)) { const id=visit.dataset.vaultVisit;if (_vaultDestinations.some(item=>item.id===id) && window.VSPortalLoop?.prefs) VSPortalLoop.prefs.save({vault_recent:[id,...vaultHomeIds('vault_recent').filter(x=>x!==id)].slice(0,4)}).catch(()=>{}); }
+          const filter=event.target.closest('[data-vault-filter]');
+          if (filter) { _vaultHomeFilter=filter.dataset.vaultFilter; root.querySelectorAll('[data-vault-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===filter)));paintVaultDestinations(); }
+        });
+        document.getElementById('vault-destination-search').addEventListener('input',paintVaultDestinations);
+        document.getElementById('vault-customize').addEventListener('click',()=>{document.getElementById('vault-directory').open=true;document.getElementById('vault-destination-search').focus();});
+        document.getElementById('vault-save-retry').addEventListener('click',()=>saveVaultHomePreferences({vault_favorites:vaultHomeIds('vault_favorites')}));
+      }
+      paintVaultDestinations();
+      const load = url => fetch(url,{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
+      const [registry,intel] = await Promise.all([load('/data/game-registry.json'),load('/api/public-intelligence.json')]);
+      if (!vaultHomeCurrent(owner) || generation !== _vaultHomeGeneration) return;
+      const games = registry && window.VSPortalLogic ? VSPortalLogic.buildGameList(registry).map(g=>({id:'game:'+g.slug,name:g.name,kind:'game',href:g.slug==='voidfall'?'/universe/voidfall/':g.page,detail:g.status.label})) : [];
+      // Use catalog-owned identifiers; never persist arbitrary links or server-provided HTML.
+      const projects = (Array.isArray(intel?.catalog)?intel.catalog:[]).filter(p=>p.type!=='game'&&/^[a-z0-9-]{1,80}$/.test(p.id||'')).map(p=>{
+        let href='/projects/#catalog';
+        try { const u=new URL(p.deployedUrl); if(u.protocol==='https:'&&!u.username&&!u.password)href=u.href; } catch (_) {}
+        return {id:'project:'+p.id,name:String(p.name||p.id),kind:'project',href,detail:String(p.category||'Studio project')};
+      });
+      _vaultDestinations=[...VAULT_AREAS,...games,...projects].filter((item,index,all)=>all.findIndex(x=>x.id===item.id)===index);
+      paintVaultDestinations();
+      if (!registry || !intel) document.getElementById('vault-directory-status').textContent='Some catalog destinations could not load. Studio areas are ready; reload to retry the full directory.';
+    }
+
     // ── Phase 2: XP chip notification ────────────────────────────
     function showXpChip(pts, label) {
       const existing = document.querySelector('.xp-chip');

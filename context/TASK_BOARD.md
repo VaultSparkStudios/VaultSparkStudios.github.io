@@ -1,3 +1,16 @@
+## Welcome and Vault home direction — December 9, 2026
+
+- [x] Record genuine partial passkey recognition and verified-identity/profile-setup state without claiming a completed account journey.
+- [x] Prepare welcome/home/navigation/favorites source with 39+17 tests and 144 working local fixture images; retain source-only qualification.
+- [x] Preserve reserved-handle safeguards; distinguish missing isolated-stage membership from production data without copying profiles or granting privileges.
+- [x] Remove only the failed successor's never-started container with exact preservation checks; retain its failed evidence.
+- [ ] Finish shared one-primary-action and investor rendered review, then independent welcome/home acceptance.
+- [ ] Freeze canonical source/context/corpus; qualify a fresh corpus successor, source-bound visual/mobile evidence and required exact-source CI.
+- [ ] Finish current immutable staging installation and genuine existing-account private/menu/choice/logout acceptance with authorized cleanup.
+- [ ] Complete qualified production promotion/readback and final closeout. Keep Ask paused and cost audit AUDIT-PENDING.
+
+Provider branding and owner-contract questions were delivered; delivery does not establish adoption. Durable419 / operational420 / historical SIL799 remain.
+
 ## Account sign-in repair — December 8, 2026
 
 - [x] Record the founder’s failed real passkey return without treating earlier prefetch tests as authentication acceptance.

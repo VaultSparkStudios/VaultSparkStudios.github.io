@@ -1532,3 +1532,9 @@ Exclude identity and private-account routes from document prefetch and prerender
 ### S419 continuation — durable website auth state — 2026-12-08
 
 Under the founder’s approved sign-in repair scope, reuse the existing SQLite Durable Object binding for atomic one-use flow state and immediate website session reads/revocation. Do not import legacy KV sessions: stale revoked values cannot safely become new session authority. Existing website sessions therefore require one fresh Obelisk sign-in. Keep Obelisk identity/passkeys, signed context, nonce and PKCE checks unchanged, and introduce no new resources or spending. Authentication routes remain network owned in the service worker. This is a source decision; staging and production acceptance are still pending.
+
+## Welcome and Vault home direction — December 9, 2026
+
+Follow the founder's request for a clearer welcome and useful Vault home with important-area navigation and favorites remembered across devices. Reuse existing owner-scoped preferences and browser backup; show synchronization failures honestly. Offer profile setup only after an authoritative missing-member result, with retry for unavailable or uncertain responses. Verified users should not see conflicting guest sign-in controls.
+
+Use one primary website sign-in action with plain Obelisk attribution; avoid a second interactive provider action when the website already owns the same destination. Do not imply a verified badge or provider capability that is absent. Preserve reserved-handle safeguards and existing entitlements; neither missing staging data nor a production owner association authorizes profile cloning or administrative access. Branding and owner-contract messages remain delivered questions, not adopted policy. Working pixels, real actor progress, installed code and final release acceptance remain separate.

@@ -11,6 +11,99 @@ const cases=[
  {name:'canceled subscription overrides old member grant',row:'vault_sparked_pro',sub:{plan:'vault_sparked_pro',status:'canceled'},expected:'free'},
  {name:'subscription lookup failure',row:'vault_sparked_pro',sub:null,queryError:true,expected:'free'},
 ];
+
+// Real portal scripts with local display-only identity/data adapters. Never auth proof.
+async function vaultHomeFixture(mode, run) {
+ const browser=await launchBrowser();
+ const f=await openFixture(browser,{pages:{'/vault-member/':fs.readFileSync('vault-member/index.html','utf8')},initScripts:[{arg:mode,fn:mode=>{
+  localStorage.setItem('vs_cookie_consent','declined');localStorage.setItem('vs_onboarding_done','1');localStorage.setItem('vs_visit_count','10');
+  window.__homeWrites=[];window.__homeUid='local-one';window.__homeWriteError=false;
+  window.VSGate={getNextAppName:()=>null};
+  const user=()=>({id:window.__homeUid,email:'local@example.test',user_metadata:{},identities:[]});
+  const query=table=>{const q={};for(const k of ['select','order','limit','gte','lt','lte','in','is','range','or','not','match','contains'])q[k]=()=>q;q.eq=(key,value)=>{q.filter={key,value};return q;};q.update=payload=>{q.writing=true;q.payload=payload;window.__homeWrites.push({table,payload});return q;};q.then=(a,b)=>(q.writing&&q.payload.prefs?.vault_favorites&&window.__homeHold?new Promise(resolve=>{window.__homePendingWrite=q.payload;window.__homeResolve=()=>resolve({data:[{id:q.filter.value}],error:null});}):Promise.resolve({data:q.writing&&!window.__homeZeroRows?[{id:window.__homeWrongId?'wrong-member':q.filter.value}]:[],error:window.__homeWriteError?{message:'Local unavailable'}:null})).then(a,b);q.single=q.maybeSingle=async()=>({data:null,error:null});return q;};
+  window.VSSupabase={removeChannel:()=>{},from:query,rpc:async name=>{if(name!=='get_member_bootstrap')return{data:null,error:null};if(mode==='throw')throw Error('Local unavailable');if(mode==='transport')return{data:null,error:{message:'Local unavailable'}};return{data:mode==='null'?null:{error:mode==='no-member'?'no_member':'not_authenticated'},error:null};},functions:{invoke:async()=>({data:{job:null},error:null})},auth:{getSession:async()=>({data:{session:mode==='guest'?null:{user:user()}},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},channel:()=>({on(){return this},subscribe(){return this}})};
+ }}],handlers:[
+  {match:u=>/\/assets\/(?:supabase-client(?:\.shell-[^/]+)?|identity)\.js$/.test(u.pathname),handle:r=>r.fulfill({contentType:'application/javascript',body:'/* isolated fixture adapters */'})},
+  {match:(u,r)=>u.origin===ORIGIN&&r.method()==='GET'&&/^\/(vault-member|api|data)\//.test(u.pathname)&&!u.pathname.endsWith('/'),handle:r=>{const pathname=new URL(r.request().url()).pathname.replace(/\.shell-[a-f0-9]+(?=\.(js|css)$)/,'');const file=path.resolve(ROOT,'.'+pathname);if(!file.startsWith(ROOT+path.sep)||!fs.existsSync(file))return r.fulfill({status:404,body:''});return r.fulfill({contentType:pathname.endsWith('.css')?'text/css':pathname.endsWith('.json')?'application/json':'application/javascript',body:fs.readFileSync(file)});}}
+ ]});try{await f.goto('/vault-member/');await f.page.waitForFunction(()=>typeof showDashboard==='function');await run(f);}finally{await f.close();await browser.close();}
+}
+test('verified profile setup hides all guest credentials and hash links cannot bring them back',async()=>vaultHomeFixture('no-member',async f=>{
+ await f.page.locator('#panel-oauth-complete').waitFor({state:'visible'});
+ assert.equal(await f.page.locator('.auth-tabs').isVisible(),false);
+ assert.equal(await f.page.locator('#obelisk-sign-in').isVisible(),false);
+ assert.equal(await f.page.locator('#nav-signin-link').isVisible(),false);
+ await f.page.evaluate(()=>{location.hash='login';switchTab('register');});
+ assert.equal(await f.page.locator('#panel-oauth-complete').isVisible(),true);
+ assert.equal(await f.page.locator('#panel-register').isVisible(),false);
+ assert.equal(await f.page.locator('#oauth-complete-form').isVisible(),true);
+ assert.equal(await f.page.evaluate(()=>window.__homeWrites.length),0);
+}));
+test('late favorite write cannot update a different account or claim it synced',async()=>vaultHomeFixture('no-member',async f=>{
+ await f.page.locator('#panel-oauth-complete').waitFor({state:'visible'});
+ await f.page.evaluate(()=>{showDashboard(buildMember({id:'local-one',email:'local@example.test'},{username:'First member',points:10,plan_key:'free',created_at:'2026-10-01',prefs:{},achievements:[]}));window.__homeHold=true;});
+ await f.page.locator('#vault-customize').click();await f.page.locator('#vault-destinations [data-vault-save="area:games"]').click();
+ await f.page.waitForFunction(()=>typeof window.__homeResolve==='function');
+ assert.deepEqual(await f.page.evaluate(()=>window.__homePendingWrite.prefs.vault_favorites),['area:games']);
+ await f.page.evaluate(()=>{window.__homeUid='local-two';showDashboard(buildMember({id:'local-two',email:'second@example.test'},{username:'Second member',points:10,plan_key:'free',created_at:'2026-10-01',prefs:{},achievements:[]}));window.__homeResolve();});
+ await f.page.waitForTimeout(30);
+ assert.equal(await f.page.locator('#vault-saved [data-vault-save]').count(),0);
+ assert.doesNotMatch(await f.page.locator('#vault-save-status').textContent(),/Saved to your member account/);
+ assert.match(await f.page.locator('#vault-home-greeting').textContent(),/Second member/);
+}));
+for(const mode of ['transport','throw','null','not-authenticated'])test(`bootstrap ${mode} refuses profile creation and shows a signed-in retry`,async()=>vaultHomeFixture(mode,async f=>{
+ await f.page.locator('#panel-membership-unavailable').waitFor({state:'visible'});
+ assert.equal(await f.page.locator('#oauth-complete-form').isVisible(),false);
+ assert.equal(await f.page.locator('.auth-tabs').isVisible(),false);
+ assert.equal(await f.page.locator('#panel-membership-unavailable .auth-submit').getAttribute('href'),'/vault-member/');
+ assert.equal(await f.page.evaluate(()=>window.__homeWrites.length),0);
+}));
+for(const failure of ['ZeroRows','WrongId'])test(`favorite update ${failure} cannot claim account synchronization`,async()=>vaultHomeFixture('no-member',async f=>{
+ await f.page.locator('#panel-oauth-complete').waitFor({state:'visible'});
+ await f.page.evaluate(failure=>{showDashboard(buildMember({id:'local-one',email:'local@example.test'},{username:'Local member',points:10,plan_key:'free',created_at:'2026-10-01',prefs:{},achievements:[]}));window['__home'+failure]=true;},failure);
+ await f.page.locator('#vault-customize').click();await f.page.locator('#vault-destinations [data-vault-save="area:games"]').click();
+ await f.page.locator('#vault-save-retry').waitFor({state:'visible'});
+ assert.match(await f.page.locator('#vault-save-status').textContent(),/could not be confirmed/);
+ assert.deepEqual(await f.page.evaluate(()=>JSON.parse(localStorage.getItem('vs_vault_favorites_pending_local-one'))),['area:games']);
+ await f.page.evaluate(failure=>{window['__home'+failure]=false;},failure);await f.page.locator('#vault-save-retry').click();
+ await f.page.waitForFunction(()=>document.getElementById('vault-save-status').textContent.includes('Saved to your member account'));
+ assert.equal(await f.page.evaluate(()=>localStorage.getItem('vs_vault_favorites_pending_local-one')),null);
+}));
+
+test('profile retry preserves safe member handoff and referral but drops stale authentication context',async()=>vaultHomeFixture('transport',async f=>{
+ await f.page.locator('#panel-membership-unavailable').waitFor({state:'visible'});
+ const href=await f.page.evaluate(()=>{history.replaceState(null,'','/vault-member/?return='+encodeURIComponent('/vault-member/passport/?view=card')+'&ref=Studio_7&code=stale&state=stale&auth_error=flow_expired#login');showAuth('unavailable');return document.querySelector('#panel-membership-unavailable .auth-submit').getAttribute('href');});
+ const next=new URL(href,ORIGIN);assert.equal(next.searchParams.get('return'),'/vault-member/passport/?view=card');assert.equal(next.searchParams.get('ref'),'Studio_7');assert.deepEqual([...next.searchParams.keys()],['return','ref']);assert.equal(next.hash,'');
+ for(const raw of ['//foreign.test/vault-member/passport/','https://foreign.test/','/vault-member/passport/?code=stale','/vault-member/?return=nested']){
+  const rejected=await f.page.evaluate(raw=>{history.replaceState(null,'','/vault-member/?return='+encodeURIComponent(raw)+'&ref=bad%21');showAuth('unavailable');return document.querySelector('#panel-membership-unavailable .auth-submit').getAttribute('href');},raw);
+  assert.equal(rejected,'/vault-member/');
+ }
+}));
+
+test('member home saves bounded favorites through account preferences and truthfully handles sync failure',async()=>vaultHomeFixture('no-member',async f=>{
+ await f.page.locator('#panel-oauth-complete').waitFor({state:'visible'});
+ await f.page.evaluate(()=>showDashboard(buildMember({id:'local-one',email:'local@example.test'},{username:'Local member',points:10,plan_key:'free',created_at:'2026-10-01',prefs:{},achievements:[]})));
+ await f.page.locator('#vault-customize').click();
+ const star=f.page.locator('#vault-destinations [data-vault-save="area:games"]');
+ await star.click();await f.page.waitForFunction(()=>document.getElementById('vault-save-status').textContent.includes('Saved to your member account'));
+ assert.equal(await f.page.locator('#vault-saved [data-vault-save="area:games"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await f.page.evaluate(()=>document.activeElement.dataset.vaultSave),'area:games','saving keeps keyboard focus on the same destination control');
+ const written=await f.page.evaluate(()=>window.__homeWrites.filter(x=>x.payload.prefs?.vault_favorites).at(-1));
+ assert.equal(written.table,'vault_members');assert.deepEqual(written.payload.prefs.vault_favorites,['area:games']);
+ await f.page.evaluate(()=>{window.__homeWriteError=true;});
+ await f.page.locator('#vault-destinations [data-vault-save="area:projects"]').click();
+ await f.page.locator('#vault-save-retry').waitFor({state:'visible'});
+ assert.match(await f.page.locator('#vault-save-status').textContent(),/could not be confirmed/);
+ assert.equal(await f.page.locator('#vault-saved [data-vault-save="area:projects"]').count(),1);
+ await f.page.evaluate(()=>showDashboard(buildMember({id:'local-one',email:'local@example.test'},{username:'Local member',points:10,plan_key:'free',created_at:'2026-10-01',prefs:{vault_favorites:['area:games']},achievements:[]})));
+ assert.equal(await f.page.locator('#vault-saved [data-vault-save="area:projects"]').count(),1,'unconfirmed same-account device choices survive a fresh server projection');
+ await f.page.evaluate(()=>{window.__homeWriteError=false;});await f.page.locator('#vault-save-retry').click();
+ await f.page.waitForFunction(()=>document.getElementById('vault-save-retry').hidden);
+ await f.page.evaluate(()=>{window.__homeUid='local-two';showDashboard(buildMember({id:'local-two',email:'second@example.test'},{username:'Second local member',points:10,plan_key:'free',created_at:'2026-10-01',prefs:{},achievements:[]}));});
+ assert.equal(await f.page.locator('#vault-saved [data-vault-save]').count(),0,'another account never sees the first account favorites');
+ assert.match(await f.page.locator('#vault-home-greeting').textContent(),/Second local member/);
+ await f.page.evaluate(()=>showDashboard(buildMember({id:'local-two',email:'second@example.test'},{username:'Second local member',points:10,plan_key:'free',created_at:'2026-10-01',prefs:{vault_favorites:['area:news']},achievements:[]})));
+ assert.equal(await f.page.locator('#vault-saved [data-vault-save="area:news"]').count(),1,'account preferences restore favorites without a device backup');
+}));
 for(const entry of cases)test(`portal plan display: ${entry.name}`,async()=>{
  const browser=await launchBrowser();
  const f=await openFixture(browser,{pages:{'/vault-member/':fs.readFileSync('vault-member/index.html','utf8')},initScripts:[{arg:entry,fn:entry=>{
@@ -21,10 +114,11 @@ for(const entry of cases)test(`portal plan display: ${entry.name}`,async()=>{
   window.VSSupabase={from:query,rpc:async()=>({data:null,error:{message:'Local stats unavailable'}}),auth:{getSession:async()=>({data:{session:{user}},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},channel:()=>({on(){return this},subscribe(){return this}})};
  }}],handlers:[
   {match:u=>/\/assets\/(?:supabase-client(?:\.shell-[^/]+)?|identity)\.js$/.test(u.pathname),handle:r=>r.fulfill({contentType:'application/javascript',body:'/* keep local adapters */'})},
-  {match:(u,r)=>u.origin===ORIGIN&&u.pathname.startsWith('/vault-member/')&&!u.pathname.endsWith('/')&&r.method()==='GET',handle:r=>{const file=path.join(ROOT,new URL(r.request().url()).pathname);return fs.existsSync(file)?r.fulfill({contentType:file.endsWith('.css')?'text/css':'application/javascript',body:fs.readFileSync(file)}):r.fulfill({status:404,body:''});}},
+  {match:(u,r)=>u.origin===ORIGIN&&u.pathname.startsWith('/vault-member/')&&!u.pathname.endsWith('/')&&r.method()==='GET',handle:r=>{const file=path.join(ROOT,new URL(r.request().url()).pathname.replace(/\.shell-[a-f0-9]+(?=\.(js|css)$)/,''));return fs.existsSync(file)?r.fulfill({contentType:file.endsWith('.css')?'text/css':'application/javascript',body:fs.readFileSync(file)}):r.fulfill({status:404,body:''});}},
  ]});
  try{await f.goto('/vault-member/');await f.page.waitForFunction(()=>typeof showDashboard==='function');await f.page.evaluate(()=>{window.__reviewMember=buildMember({id:'fixture-member',email:'member@example.test'},{username:'Local review',points:10,created_at:'2026-11-01',plan_key:window.__planCase.row,onboarding_completed:true,prefs:{},achievements:[]});showDashboard(window.__reviewMember);});
   await f.page.waitForFunction(expected=>window.__reviewMember.plan_key===expected&&document.getElementById('stat-calcs').textContent==='—',entry.expected);
+  await f.page.locator('#vault-profile-details > summary').click();
   assert.equal(await f.page.locator('#profile-sparked-badge').isVisible(),entry.expected!=='free');
   assert.equal(await f.page.locator('#profile-avatar').evaluate(n=>n.classList.contains('pro-theme')),entry.expected==='vault_sparked_pro');
   assert.equal(await f.page.locator('#stat-ledger').textContent(),'—');

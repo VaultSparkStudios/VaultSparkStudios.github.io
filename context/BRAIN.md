@@ -1,3 +1,7 @@
+## Welcome and Vault home direction — December 9, 2026
+
+Current continuation is durable419 / operational420. Prior release summaries below are historical. Keep provider identity, website membership/profile setup, authoritative paid access and genuine journey acceptance distinct. Latest passkey recognition reaches verified identity/setup; it does not establish completed private access/logout. Welcome/home should clearly guide users to important areas, preserve existing panels, sync favorites through owner-scoped preferences with honest failures, and offer one primary sign-in action with accurate provider attribution. Reserved names are privilege-sensitive; never solve missing staging membership by cloning production data or granting access. Current source/fixture tests are not deployment or authentication proof.
+
 <!-- S406-explicit-closeout-production-2026-10-29 -->
 ## Current release recovery — S406 explicit closeout
 

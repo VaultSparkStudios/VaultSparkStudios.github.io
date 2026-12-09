@@ -111,8 +111,11 @@
       // other: every write sends the full merged object.
       this._chain = this._chain.then(function () {
         return run(function (c) {
-          return c.from('vault_members').update({ prefs: m.prefs }).eq('id', uid);
-        }).then(function (res) { return !res.error; });
+          return c.from('vault_members').update({ prefs: m.prefs }).eq('id', uid).select('id');
+        }).then(function (res) {
+          // An error-free zero-row UPDATE is not proof of account synchronization.
+          return !res.error && Array.isArray(res.data) && res.data.length === 1 && res.data[0].id === uid;
+        });
       });
       return this._chain;
     },

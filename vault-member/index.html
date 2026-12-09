@@ -306,8 +306,7 @@
                 <p class="access-card-copy">Sign in with your existing Obelisk account. Your member profile and progress will be here when you return.</p>
                 <div class="form-error" id="login-error" role="alert"></div>
                 <a class="button auth-submit" id="obelisk-sign-in" href="/login?intent=signin&amp;return=/vault-member/"><span>Sign in to the Vault</span><span aria-hidden="true">→</span></a>
-                <p class="access-identity-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Secure sign-in with Obelisk. No separate Vault password.</span></p>
-                <div data-obelisk-seal data-rp="vaultsparkstudios-website" data-login-url="/login?intent=signin&amp;return=/vault-member/" data-mode="login" data-theme="auto"></div>
+                <p class="access-identity-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>One Studio account. Secure sign-in with <a href="https://obeliskgate.com/">Obelisk</a>.</span></p>
                 <p class="form-sub-text">First time here? <a href="#register" id="switch-to-register-link">Create a free member account</a></p>
                 <div class="access-support"><a href="https://obeliskgate.com/account">Passkeys &amp; account recovery ↗</a><a href="/contact/?topic=account">Get help</a></div>
               </div>
@@ -321,9 +320,15 @@
                 <p class="form-sub-text">Already have an Obelisk account? <a href="#login" id="switch-to-login-link">Sign in instead</a></p>
                 <div class="access-support"><span>Member access is separate from investor approval.</span><a href="/privacy/">Privacy</a></div>
               </div>
+              <div class="auth-panel" id="panel-membership-unavailable" role="tabpanel" aria-label="Member profile unavailable">
+                <p class="access-card-kicker">You’re signed in</p><h2>Your Vault is taking a moment.</h2>
+                <p class="access-card-copy">We couldn’t check your member profile. Your Studio account is still signed in. Retry before creating or changing a profile.</p>
+                <a class="button auth-submit" href="/vault-member/">Retry profile check <span aria-hidden="true">↻</span></a>
+                <div class="access-support"><a href="/api/auth/account">Manage your Studio account</a><a href="/contact/?topic=account">Get help</a></div>
+              </div>
               <div class="auth-panel" id="panel-oauth-complete" role="tabpanel" aria-label="Finish your member profile">
-                <p class="access-card-kicker">Identity verified · final step</p><h2>Make the Vault yours.</h2>
-                <p class="access-card-copy">Choose your public Vault Handle. Your secure account is ready; this creates your free member profile.</p>
+                <p class="access-card-kicker">You’re signed in · profile setup</p><h2>Welcome to the Vault.</h2>
+                <p class="access-card-copy">Your Studio sign-in is complete. Choose a public Vault Handle to finish your free member profile. You won’t need another password.</p>
                 <div class="form-error" id="oauth-complete-error" role="alert"></div>
                 <form id="oauth-complete-form" novalidate>
                   <div class="form-group">
@@ -362,10 +367,14 @@
 
     <!-- ── Dashboard View (shown when logged in) ─── -->
     <div id="dashboard-view">
-      <div class="container member-workspace-bar"><strong>YOUR VAULT · MEMBER WORKSPACE</strong><a href="/investor-portal/login/">Investor Relations ↗</a></div>
+      <div class="container member-workspace-bar"><strong>YOUR VAULT · MAKE YOURSELF AT HOME</strong><a href="/investor-portal/login/">Investor Relations ↗</a></div>
       <div class="dashboard-header">
         <div class="container" style="position:relative;z-index:1;">
 
+          <div class="vault-home-welcome">
+            <div><p class="vault-home-eyebrow" id="vault-home-greeting">Welcome to your Vault</p><h1>Your corner of<br /><em>the studio.</em></h1><p>Keep your favorites close. Find your next world. Make your mark.</p></div>
+            <div class="vault-home-account"><span class="vault-home-orbit" aria-hidden="true">✦</span><span class="vault-home-eyebrow">Your membership</span><strong id="vault-home-plan">Checking your plan…</strong><a href="#settings" data-vault-panel="settings">Profile &amp; account settings →</a></div>
+          </div>
           <!-- Season countdown (data/seasons.json via assets/seasons-rivals.js) -->
           <div class="season-strip" id="season-strip" hidden>
             <span class="season-strip-dot" aria-hidden="true"></span>
@@ -374,6 +383,7 @@
             <a class="season-strip-cta" id="season-strip-cta" href="#season-standings-panel">Standings</a>
           </div>
 
+          <details class="vault-profile-details" id="vault-profile-details"><summary>Your rank &amp; profile <span id="vault-home-rank">Your earned progress</span></summary>
           <div class="profile-card" id="profile-card">
             <div class="profile-avatar" id="profile-avatar">⚡</div>
             <div style="flex:1;min-width:0;">
@@ -414,6 +424,7 @@
               <button type="button" class="signout-btn" id="signout-btn">Sign Out</button>
             </div>
           </div>
+          </details>
 
         </div>
       </div>
@@ -422,8 +433,9 @@
         <div class="container">
 
           <!-- Dashboard Tabs -->
-          <div class="dash-tabs">
-            <button type="button" class="dash-tab active" id="tab-dash-dashboard">Dashboard</button>
+          <div class="vault-section-label">Your member space <span>Swipe for all sections on mobile →</span></div>
+          <div class="dash-tabs" role="group" aria-label="Member sections">
+            <button type="button" class="dash-tab active" id="tab-dash-dashboard">Your home</button>
             <button type="button" class="dash-tab" id="tab-dash-archive">Classified Archive</button>
             <button type="button" class="dash-tab" id="tab-dash-challenges">Vault Challenges</button>
             <button type="button" class="dash-tab" id="tab-dash-earlyaccess">Early Access</button>
@@ -460,26 +472,23 @@
             </div>
           </div>
 
-          <!-- Quick Actions -->
-          <div class="quick-actions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.75rem;margin:0 0 1.5rem;">
-            <a href="/games/" class="quick-action-link qa-blue" style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;padding:1.25rem 1rem;background:rgba(31,162,255,0.07);border:1px solid rgba(31,162,255,0.15);border-radius:14px;text-decoration:none;transition:background 0.15s;text-align:center;">
-              <span style="font-size:1.5rem;">🎮</span>
-              <span style="font-size:0.82rem;font-weight:600;color:var(--text);">Play Games</span>
-            </a>
-            <a href="/leaderboards/" class="quick-action-link qa-gold" style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;padding:1.25rem 1rem;background:rgba(255,196,0,0.07);border:1px solid rgba(255,196,0,0.15);border-radius:14px;text-decoration:none;transition:background 0.15s;text-align:center;">
-              <span style="font-size:1.5rem;">🏆</span>
-              <span style="font-size:0.82rem;font-weight:600;color:var(--text);">Leaderboard</span>
-            </a>
-            <a href="/community/" class="quick-action-link qa-purple" style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;padding:1.25rem 1rem;background:rgba(139,92,246,0.07);border:1px solid rgba(139,92,246,0.15);border-radius:14px;text-decoration:none;transition:background 0.15s;text-align:center;">
-              <span style="font-size:1.5rem;">💬</span>
-              <span style="font-size:0.82rem;font-weight:600;color:var(--text);">Community</span>
-            </a>
-            <a href="/leaderboards/#ranks" class="quick-action-link qa-green" style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;padding:1.25rem 1rem;background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.15);border-radius:14px;text-decoration:none;transition:background 0.15s;text-align:center;">
-              <span style="font-size:1.5rem;">⭐</span>
-              <span style="font-size:0.82rem;font-weight:600;color:var(--text);">View Ranks</span>
-            </a>
-          </div>
-
+          <section class="vault-home" aria-labelledby="vault-launch-heading">
+            <div class="vault-section-heading"><div><span class="vault-home-eyebrow">Go somewhere good</span><h2 id="vault-launch-heading">Quick launch</h2></div><a href="#vault-directory">Explore the studio ↗</a></div>
+            <nav class="vault-launch" aria-label="Studio quick launch">
+              <a href="/games/" data-vault-visit="area:games"><span aria-hidden="true">01 / PLAY</span><strong>Find your next game</strong><span>Browse worlds in play and in the Forge ↗</span></a>
+              <a href="/projects/" data-vault-visit="area:projects"><span aria-hidden="true">02 / DISCOVER</span><strong>Explore the projects</strong><span>Tools, ideas and work taking shape ↗</span></a>
+              <a href="/news/" data-vault-visit="area:news"><span aria-hidden="true">03 / READ</span><strong>Catch the latest signal</strong><span>The Desk · stories with sources ↗</span></a>
+            </nav>
+            <div class="vault-section-heading"><div><span class="vault-home-eyebrow">A little more you</span><h2>Saved for you <span id="vault-saved-count"></span></h2></div><button type="button" id="vault-customize">Choose favorites <span aria-hidden="true">☆</span></button></div>
+            <div id="vault-saved" class="vault-destination-grid"><p class="vault-home-empty">Star the areas, games and projects you love. They’ll be waiting here next time.</p></div>
+            <div class="vault-save-feedback"><p id="vault-save-status" role="status" aria-live="polite">Favorites use your member preferences, with a backup on this device.</p><button type="button" id="vault-save-retry" hidden>Retry account sync</button></div>
+            <div id="vault-recent-section" hidden><h3>Recently opened from your Vault</h3><div id="vault-recent" class="vault-recent"></div></div>
+            <details id="vault-directory" class="vault-directory"><summary>Make this space yours <span>Browse &amp; save studio destinations</span></summary>
+              <label for="vault-destination-search">Find an area, game or project</label><input id="vault-destination-search" type="search" placeholder="Try Games, Community or a project name…" autocomplete="off" />
+              <div class="vault-directory-filters" role="group" aria-label="Destination types"><button type="button" data-vault-filter="all" aria-pressed="true">Everything</button><button type="button" data-vault-filter="area" aria-pressed="false">Studio areas</button><button type="button" data-vault-filter="game" aria-pressed="false">Games</button><button type="button" data-vault-filter="project" aria-pressed="false">Projects</button></div>
+              <p id="vault-directory-status" role="status">Loading the studio directory…</p><div id="vault-destinations" class="vault-destination-grid"></div>
+            </details>
+          </section>
           <section class="member-return-briefing" aria-labelledby="member-return-heading">
             <div class="member-return-heading"><span class="member-return-eyebrow">Your studio, in focus</span><h2 id="member-return-heading">Pick up the signal.</h2><p>Read what matters. See what changed. Make your next move.</p></div>
             <div class="member-return-grid">
