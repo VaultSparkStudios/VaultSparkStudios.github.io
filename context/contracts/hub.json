@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T14:34:40.203Z",
+  "generatedAt": "2026-12-10T18:02:30.203Z",
   "consumer": "studio-hub",
   "listingMetadata": {
     "hubDescription": "Studio OS migration applied. VaultSparked Discord role live.",
@@ -22,14 +22,12 @@
     }
   },
   "pulse": {
-    "currentSession": 419,
-    "lastUpdated": "2026-12-09T09:49:51.702Z",
-    "currentFocus": "Finish clear Vault welcome/home, saved favorites and single sign-in action; qualify genuine account access",
-    "nextMilestone": "Complete genuine passkey verification and revised-candidate CI, then promote and read back production",
+    "currentSession": 421,
+    "lastUpdated": "2026-12-10",
+    "currentFocus": "Genuine passkey account acceptance on staging; then lift the identity hold for full application promotion",
+    "nextMilestone": "Founder passkey journey (private, menu, account choice, logout) on staging, then full promotion of member/investor/auth code and the Worker",
     "blockers": [
-      "Staging welcome/home and current-source visual/mobile verification are complete; the genuine passkey attempt did not complete, so account/private/choice/logout acceptance remains pending.",
-      "Required E2E has stale fixture/assertion and screenshot expectations; focused fixture repairs pass, while actual CI screenshot review awaits the requested archive-download decision.",
-      "Production promotion/readback and final closeout remain unfinished. Ask remains paused at zero; broader cost audit remains AUDIT-PENDING."
+      "Founder-reserved identity hold: member/investor/auth scripts, headers, redirects and the Worker stay at the 69b4772b production baseline until genuine passkey acceptance completes"
     ],
     "queues": {
       "now": [
@@ -45,7 +43,14 @@
       "next": [
         "[S348][SIL][NEWS/AI/P1] Claim-evidence relationship map + agent critique packet — DONE. Every Desk story now links to a deterministic `critique.json` argument map joining stable fact receipts, stances, predictions, and hash-bound visual evidence. Unsupported claims stay explicitly `unlinked`; orphan cross-references fail closed; no runtime model call is made."
       ],
-      "shipped": []
+      "shipped": [
+        "Shipped: 6 items across 3 groups — release gates (retention-index evidence admission, private parity helper), deploy reliability (staging parity retry + settle, Worker-route probe retry, content-bound immutable staging root), release (candidate 45ff5b8 on staging and the production content lane)",
+        "Tests: required CI green on tag release-s421-45ff5b8 (E2E compliance + e2e, Lighthouse, Accessibility) · mobile 215/215 · visual review 154 captures · publisher self-test 22/22, publisher suites 95/95, parity self-test 34/34, provenance self-test 21/21",
+        "Deploy: deployed to staging (website-variant-S421-09008a2e46ed8a75f84c57fd, readback 45ff5b8) and to production via the content lane (run 48592599116, contentLaneHead 45ff5b8); identity-held paths and the Worker remain at the 69b4772b baseline",
+        "Required CI kept failing for release-mechanics reasons, not product defects. CI restamps the candidate to HEAD, so seals must be evidence-only and generated feeds must be committed fresh in the candidate. Bot commits on main every ~30 minutes outran capture cycles, so the release was pinned on tags and required checks were dispatched there.",
+        "The production content lane refused the first green candidate: the production Worker route provenance was from Dec 3, older than its 72-hour bound. It was re-observed from this machine (9/9 production, 9/9 build vantage) after giving the route probe a dropped-connection retry.",
+        "Staging could not install later candidates in the same session because immutable root names hashed the path list only. Root identity now digests path + bytes; E4 installed in a new root."
+      ]
     },
     "ignis": {
       "score": 45695,
