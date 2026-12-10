@@ -253,7 +253,8 @@ async function entryComposition(run, { member = true, intent = 'signin', account
     }
     window.VSSupabase = {from:q,rpc:async(name) => {
       window.__fixtureDataCalls.push(name);
-      if(name==='get_member_bootstrap')return {data:{member:hasMember?${JSON.stringify(row)}:null},error:null};
+      // Match the deployed SQL contract: only explicit no_member permits setup.
+      if(name==='get_member_bootstrap')return {data:hasMember?{member:${JSON.stringify(row)},events:[]}:{error:'no_member'},error:null};
       if(name==='register_open'){hasMember=true;return {data:{},error:null};}
       if(name==='get_my_investor_profile')return {data:{id:'approved-investor'},error:null};
       return {data:null,error:null};
