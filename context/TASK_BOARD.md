@@ -1,3 +1,17 @@
+<!-- S420-E6-staging-checkpoint-20261209 -->
+## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
+
+- [x] Commit/push the welcome/home, preferences/navigation and one-primary-action changes.
+- [x] Complete current-source visual/mobile qualification and install/read back the isolated staging site.
+- [x] Preserve and transparently complete the post-install inventory receipt without repeating deployment.
+- [ ] Finish review of the ten actual CI screenshot changes after the requested artifact-download decision.
+- [ ] Integrate the tested SQL-contract/single-action fixture repairs and reviewed snapshot baselines; obtain passing required CI for the resulting candidate.
+- [ ] Apply the prepared, tested forward fix that derives deployment served counts/hashes from actual uploaded/final inventory.
+- [ ] Complete genuine existing-account member/investor, account-choice and logout checks with temporary staging-fixture cleanup where applicable.
+- [ ] Complete qualified production promotion/readback and final closeout/write-back.
+
+No genuine sign-in completion or production promotion is claimed. Previous task sections remain historical.
+
 ## Welcome and Vault home direction — December 9, 2026
 
 - [x] Record genuine partial passkey recognition and verified-identity/profile-setup state without claiming a completed account journey.

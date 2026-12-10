@@ -1,3 +1,8 @@
+<!-- S420-E6-staging-checkpoint-20261209 -->
+## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
+
+Complete the existing verified staging installation with an explicitly attributed metadata recovery, preserving its failed assembly and all original inputs. Derive final served inventory from actual upload/readback evidence; keep the original prepared manifest intact. Maintain a single website sign-in action and plain Obelisk provider attribution. Preserve reserved-handle safeguards and use the founder-approved isolated passkey interaction without importing a personal browser profile.
+
 <!-- Earlier decision blocks preserved verbatim in context/archive/DECISIONS_before_S397_closeout.md. -->
 
 > Older entries through S402 live verbatim in `context/archive/DECISIONS_S1-S402.md` (exact pre-rotation snapshot). Recent complete entries follow.

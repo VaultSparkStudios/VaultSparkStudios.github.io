@@ -1,39 +1,39 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-03T08:33:10.614Z",
+  "generatedAt": "2026-12-09T07:51:56.966Z",
   "generatedBy": "scripts/check-rum-strict-ladder.mjs",
   "minSamples": 50,
-  "totalSamples": 11,
+  "totalSamples": 13,
   "sufficientRoutes": 0,
   "siteState": "accumulating",
   "nextRoute": {
     "route": "/games/gridiron-gm/",
-    "samples": 6,
+    "samples": 8,
     "minSamples": 50,
     "state": "accumulating",
-    "remaining": 44,
+    "remaining": 42,
     "p75": {
-      "lcp": 1796,
-      "cls": 0.0015,
-      "inp": 112,
-      "fcp": 1796,
-      "ttfb": 759
+      "lcp": 992,
+      "cls": 0.0031,
+      "inp": 200,
+      "fcp": 992,
+      "ttfb": 270
     },
     "overBudget": false
   },
   "routes": [
     {
-      "route": "/games/",
+      "route": "/contact/",
       "samples": 1,
       "minSamples": 50,
       "state": "accumulating",
       "remaining": 49,
       "p75": {
-        "lcp": 0,
+        "lcp": 187,
         "cls": 0,
         "inp": 0,
-        "fcp": 147,
-        "ttfb": 85
+        "fcp": 187,
+        "ttfb": 141
       },
       "overBudget": false
     },
@@ -44,26 +44,26 @@
       "state": "accumulating",
       "remaining": 46,
       "p75": {
-        "lcp": 1024,
-        "cls": 0.0053,
-        "inp": 80,
-        "fcp": 1024,
-        "ttfb": 129
+        "lcp": 331,
+        "cls": 0,
+        "inp": 64,
+        "fcp": 217,
+        "ttfb": 154
       },
       "overBudget": false
     },
     {
       "route": "/games/gridiron-gm/",
-      "samples": 6,
+      "samples": 8,
       "minSamples": 50,
       "state": "accumulating",
-      "remaining": 44,
+      "remaining": 42,
       "p75": {
-        "lcp": 1796,
-        "cls": 0.0015,
-        "inp": 112,
-        "fcp": 1796,
-        "ttfb": 759
+        "lcp": 992,
+        "cls": 0.0031,
+        "inp": 200,
+        "fcp": 992,
+        "ttfb": 270
       },
       "overBudget": false
     }

@@ -1,3 +1,18 @@
+<!-- S420-E6-staging-checkpoint-20261209 -->
+## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
+
+The website changes are committed and pushed to main at eb63a6b87494c435929d537bca25343d30375b76. The new welcome/home, favorites/navigation and single-primary-sign-in presentation are installed on isolated staging. Native deployment byte parity and fresh installation/preservation checks passed. A post-install receipt counted prepared files rather than the actual upload; the original failure was preserved and a separately reviewed metadata completion used the verified uploaded/final inventory. No deployment retry or authentication proof was invented.
+
+Final-source visual evidence covers 154 views across seven themes (13 newly inspected originals and 141 exact matches to prior direct reviews), plus separate homepage evidence. The 215-case mobile audit retains its actual measurement time and passed source/image identity checks for this candidate. Accessibility and Lighthouse workflows passed. Required E2E failed on two stale registration fixtures, three obsolete seal assertions and ten screenshot mismatches awaiting actual-image review. The two test-only repairs pass nine registration and three investor cases locally; they remain uncommitted.
+
+The founder approved an isolated Windows-passkey test window. It opened, but the attempt ended without an observed callback or compatibility identity; browser closure was verified. Genuine account/private/menu/account-choice/logout acceptance is incomplete. A fresh attempt can proceed when the founder is present. Approval to retrieve the exact CI screenshot archive is pending the package-trust protocol's non-release-download decision. Production promotion, production readback and final closeout are not complete. No new spending or model inference was used for these checks.
+
+Obelisk acknowledged the duplicated relying-party/provider wording and queued its correction; it has not reported application. The website uses plain provider attribution, not a verified framing seal. Reserved-handle and identity safeguards remain in place.
+
+This is a continuation of durable session 419 / operational session 420, not a new arc or a completed closeout. Earlier dated checkpoints below are historical.
+
+Resume the existing release work. Preserve the qualified staging installation, original failure, recovery evidence, unrelated local changes and session lock. Do not claim a successful genuine journey from the timed-out attempt.
+
 ## Welcome and Vault home direction — December 9, 2026
 
 Continue durable419 / operational420; this is not a new arc or completed closeout. Latest genuine founder passkey evidence reaches verified identity and final website-profile setup. Earlier expired-flow failures remain historical; private/menu/choice/logout and closed-producer acceptance remain incomplete. Do not copy or publish the founder's private screenshot or personal data.
