@@ -1,300 +1,117 @@
 {
   "schemaVersion": "2.0",
-  "generatedAt": "2026-12-08T12:39:52.290Z",
+  "generatedAt": "2026-12-10T08:18:13.587Z",
   "publicSafe": true,
   "source": "scripts/run-build-check.mjs",
-  "commandCount": 27,
-  "plannedCommandCount": 565,
-  "firstStep": 1,
+  "commandCount": 6,
+  "plannedCommandCount": 566,
+  "firstStep": 561,
   "coverageComplete": false,
-  "planFingerprint": "558dc85b57ed5dcbddfd1ade",
-  "sourceFingerprint": "5b7461e249b6171d56064aa7",
-  "passed": 26,
-  "failed": 1,
-  "totalDurationMs": 915204,
-  "startedAt": "2026-12-08T12:23:58.227Z",
-  "finishedAt": "2026-12-08T12:39:52.290Z",
+  "planFingerprint": "6540bcc245c34d501546d616",
+  "sourceFingerprint": "8d3e42b5c7d93e82ec948222",
+  "passed": 6,
+  "failed": 0,
+  "totalDurationMs": 939495,
+  "startedAt": "2026-12-10T08:02:31.077Z",
+  "finishedAt": "2026-12-10T08:18:13.587Z",
   "slowest": [
     {
-      "step": 1,
-      "command": "node --test --test-concurrency=1 tests/ledger-rotation.unit.spec.mjs tests/staging-archive.unit.spec.mjs tests/offline-recovery.unit.spec.mjs tests/offline-navigation.unit.spec.mjs tests/deploy-parity.unit.spec.mjs tests/news-article-css.unit.spec.mjs tests/news-kicker-clearance.unit.spec.mjs tests/page-sigil-scroll.unit.spec.mjs tests/website-supabase-probe-credential.unit.spec.mjs tests/served-parity.unit.spec.mjs tests/account-data.unit.spec.mjs tests/account-data-browser.unit.spec.mjs tests/contact-report.unit.spec.mjs tests/edge-ai-rate-limit.unit.spec.mjs tests/eternal-inference-boundary.unit.spec.mjs tests/edge-remote-imports.unit.spec.mjs tests/public-mcp.unit.spec.mjs tests/account-kit-marketing.unit.spec.mjs tests/ignis-index-cache.unit.spec.mjs tests/account-data-transport.unit.spec.mjs tests/project-waitlist.unit.spec.mjs tests/project-waitlist-browser.unit.spec.mjs tests/inline-style-transaction.unit.spec.mjs tests/account-data-media.unit.spec.mjs tests/press-palette.unit.spec.mjs tests/availability-surfaces.unit.spec.mjs tests/active-availability.unit.spec.mjs",
+      "step": 561,
+      "command": "node --test --test-concurrency=1 tests/provider-journey-credential.unit.spec.mjs tests/production-postflight.unit.spec.mjs tests/content-baseline.unit.spec.mjs tests/checkout-renewal-disclosure.unit.spec.mjs tests/desk-publication-boundary.unit.spec.mjs",
       "status": 0,
-      "durationMs": 407244,
+      "durationMs": 873763,
       "error": null
     },
     {
-      "step": 3,
-      "command": "node --test --test-concurrency=1 tests/served-binary-parity.unit.spec.mjs tests/operational-admission.unit.spec.mjs tests/moderation-admission.unit.spec.mjs tests/public-rest-canary.unit.spec.mjs tests/metadata-backfill.unit.spec.mjs tests/heartbeat-snapshot.unit.spec.mjs tests/rollback-archive.unit.spec.mjs tests/diagnostic-help.unit.spec.mjs tests/writeback-history.unit.spec.mjs tests/git-capture-capacity.unit.spec.mjs",
+      "step": 566,
+      "command": "node --test --test-concurrency=1 tests/account-chip-layout.unit.spec.mjs",
       "status": 0,
-      "durationMs": 308042,
+      "durationMs": 60266,
       "error": null
     },
     {
-      "step": 7,
-      "command": "node --test --test-concurrency=1 tests/deployment-admission.unit.spec.mjs",
+      "step": 562,
+      "command": "node scripts/test/safe-inline-json.mjs",
       "status": 0,
-      "durationMs": 66236,
+      "durationMs": 1738,
       "error": null
     },
     {
-      "step": 6,
-      "command": "node --test --test-concurrency=1 tests/investor-access.unit.spec.mjs tests/member-access-experience.unit.spec.mjs tests/audience-auth-recovery.unit.spec.mjs tests/session-lock-rotation.unit.spec.mjs",
+      "step": 563,
+      "command": "node scripts/test/served-surface-boundary.mjs",
       "status": 0,
-      "durationMs": 48540,
+      "durationMs": 1723,
       "error": null
     },
     {
-      "step": 2,
-      "command": "node --test --test-concurrency=1 tests/pathways-footer-roundtrip.unit.spec.mjs tests/news-footer-roundtrip.unit.spec.mjs tests/served-accessibility-audit.unit.spec.mjs tests/vault-cta-session.unit.spec.mjs tests/games-catalog-titles-browser.unit.spec.mjs tests/registry-style-roundtrip.unit.spec.mjs tests/publisher-cas-contract.unit.spec.mjs",
+      "step": 565,
+      "command": "node scripts/build-project-waitlists.mjs --check",
       "status": 0,
-      "durationMs": 33274,
+      "durationMs": 1160,
       "error": null
     },
     {
-      "step": 5,
-      "command": "node --test --test-concurrency=1 tests/member-registration-completion.unit.spec.mjs tests/open-member-enrollment.unit.spec.mjs",
+      "step": 564,
+      "command": "node scripts/test/age-screen.mjs",
       "status": 0,
-      "durationMs": 29688,
-      "error": null
-    },
-    {
-      "step": 14,
-      "command": "node --test --test-concurrency=1 tests/s371-release-maintenance.unit.spec.mjs tests/s372-redirect-chains.unit.spec.mjs tests/s373-guards.unit.spec.mjs tests/s373-pages-redirects.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 7029,
-      "error": null
-    },
-    {
-      "step": 4,
-      "command": "node --test --test-concurrency=1 tests/og-template-fit.unit.spec.mjs tests/contact-share-draft.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 6406,
-      "error": null
-    },
-    {
-      "step": 12,
-      "command": "node --test --test-concurrency=1 tests/tt-storage.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 1089,
-      "error": null
-    },
-    {
-      "step": 18,
-      "command": "node scripts/desk-art-autopilot.mjs --self-test",
-      "status": 0,
-      "durationMs": 895,
+      "durationMs": 845,
       "error": null
     }
   ],
   "concentration": {
     "maxStepShare": 0.3,
     "minActionableStepMs": 45000,
-    "dominantStep": 1,
-    "dominantCommand": "node --test --test-concurrency=1 tests/ledger-rotation.unit.spec.mjs tests/staging-archive.unit.spec.mjs tests/offline-recovery.unit.spec.mjs tests/offline-navigation.unit.spec.mjs tests/deploy-parity.unit.spec.mjs tests/news-article-css.unit.spec.mjs tests/news-kicker-clearance.unit.spec.mjs tests/page-sigil-scroll.unit.spec.mjs tests/website-supabase-probe-credential.unit.spec.mjs tests/served-parity.unit.spec.mjs tests/account-data.unit.spec.mjs tests/account-data-browser.unit.spec.mjs tests/contact-report.unit.spec.mjs tests/edge-ai-rate-limit.unit.spec.mjs tests/eternal-inference-boundary.unit.spec.mjs tests/edge-remote-imports.unit.spec.mjs tests/public-mcp.unit.spec.mjs tests/account-kit-marketing.unit.spec.mjs tests/ignis-index-cache.unit.spec.mjs tests/account-data-transport.unit.spec.mjs tests/project-waitlist.unit.spec.mjs tests/project-waitlist-browser.unit.spec.mjs tests/inline-style-transaction.unit.spec.mjs tests/account-data-media.unit.spec.mjs tests/press-palette.unit.spec.mjs tests/availability-surfaces.unit.spec.mjs tests/active-availability.unit.spec.mjs",
-    "dominantDurationMs": 407244,
-    "dominantShare": 0.445,
+    "dominantStep": 561,
+    "dominantCommand": "node --test --test-concurrency=1 tests/provider-journey-credential.unit.spec.mjs tests/production-postflight.unit.spec.mjs tests/content-baseline.unit.spec.mjs tests/checkout-renewal-disclosure.unit.spec.mjs tests/desk-publication-boundary.unit.spec.mjs",
+    "dominantDurationMs": 873763,
+    "dominantShare": 0.93,
     "breached": true
   },
-  "failures": [
-    {
-      "step": 27,
-      "command": "node scripts/check-startup-context-budget.mjs",
-      "status": 1,
-      "durationMs": 477,
-      "error": null
-    }
-  ],
+  "failures": [],
   "steps": [
     {
-      "step": 1,
-      "command": "node --test --test-concurrency=1 tests/ledger-rotation.unit.spec.mjs tests/staging-archive.unit.spec.mjs tests/offline-recovery.unit.spec.mjs tests/offline-navigation.unit.spec.mjs tests/deploy-parity.unit.spec.mjs tests/news-article-css.unit.spec.mjs tests/news-kicker-clearance.unit.spec.mjs tests/page-sigil-scroll.unit.spec.mjs tests/website-supabase-probe-credential.unit.spec.mjs tests/served-parity.unit.spec.mjs tests/account-data.unit.spec.mjs tests/account-data-browser.unit.spec.mjs tests/contact-report.unit.spec.mjs tests/edge-ai-rate-limit.unit.spec.mjs tests/eternal-inference-boundary.unit.spec.mjs tests/edge-remote-imports.unit.spec.mjs tests/public-mcp.unit.spec.mjs tests/account-kit-marketing.unit.spec.mjs tests/ignis-index-cache.unit.spec.mjs tests/account-data-transport.unit.spec.mjs tests/project-waitlist.unit.spec.mjs tests/project-waitlist-browser.unit.spec.mjs tests/inline-style-transaction.unit.spec.mjs tests/account-data-media.unit.spec.mjs tests/press-palette.unit.spec.mjs tests/availability-surfaces.unit.spec.mjs tests/active-availability.unit.spec.mjs",
+      "step": 561,
+      "command": "node --test --test-concurrency=1 tests/provider-journey-credential.unit.spec.mjs tests/production-postflight.unit.spec.mjs tests/content-baseline.unit.spec.mjs tests/checkout-renewal-disclosure.unit.spec.mjs tests/desk-publication-boundary.unit.spec.mjs",
       "status": 0,
-      "durationMs": 407244,
+      "durationMs": 873763,
       "error": null
     },
     {
-      "step": 2,
-      "command": "node --test --test-concurrency=1 tests/pathways-footer-roundtrip.unit.spec.mjs tests/news-footer-roundtrip.unit.spec.mjs tests/served-accessibility-audit.unit.spec.mjs tests/vault-cta-session.unit.spec.mjs tests/games-catalog-titles-browser.unit.spec.mjs tests/registry-style-roundtrip.unit.spec.mjs tests/publisher-cas-contract.unit.spec.mjs",
+      "step": 562,
+      "command": "node scripts/test/safe-inline-json.mjs",
       "status": 0,
-      "durationMs": 33274,
+      "durationMs": 1738,
       "error": null
     },
     {
-      "step": 3,
-      "command": "node --test --test-concurrency=1 tests/served-binary-parity.unit.spec.mjs tests/operational-admission.unit.spec.mjs tests/moderation-admission.unit.spec.mjs tests/public-rest-canary.unit.spec.mjs tests/metadata-backfill.unit.spec.mjs tests/heartbeat-snapshot.unit.spec.mjs tests/rollback-archive.unit.spec.mjs tests/diagnostic-help.unit.spec.mjs tests/writeback-history.unit.spec.mjs tests/git-capture-capacity.unit.spec.mjs",
+      "step": 563,
+      "command": "node scripts/test/served-surface-boundary.mjs",
       "status": 0,
-      "durationMs": 308042,
+      "durationMs": 1723,
       "error": null
     },
     {
-      "step": 4,
-      "command": "node --test --test-concurrency=1 tests/og-template-fit.unit.spec.mjs tests/contact-share-draft.unit.spec.mjs",
+      "step": 564,
+      "command": "node scripts/test/age-screen.mjs",
       "status": 0,
-      "durationMs": 6406,
+      "durationMs": 845,
       "error": null
     },
     {
-      "step": 5,
-      "command": "node --test --test-concurrency=1 tests/member-registration-completion.unit.spec.mjs tests/open-member-enrollment.unit.spec.mjs",
+      "step": 565,
+      "command": "node scripts/build-project-waitlists.mjs --check",
       "status": 0,
-      "durationMs": 29688,
+      "durationMs": 1160,
       "error": null
     },
     {
-      "step": 6,
-      "command": "node --test --test-concurrency=1 tests/investor-access.unit.spec.mjs tests/member-access-experience.unit.spec.mjs tests/audience-auth-recovery.unit.spec.mjs tests/session-lock-rotation.unit.spec.mjs",
+      "step": 566,
+      "command": "node --test --test-concurrency=1 tests/account-chip-layout.unit.spec.mjs",
       "status": 0,
-      "durationMs": 48540,
-      "error": null
-    },
-    {
-      "step": 7,
-      "command": "node --test --test-concurrency=1 tests/deployment-admission.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 66236,
-      "error": null
-    },
-    {
-      "step": 8,
-      "command": "node scripts/check-csp-violations.mjs --self-test",
-      "status": 0,
-      "durationMs": 470,
-      "error": null
-    },
-    {
-      "step": 9,
-      "command": "node scripts/check-public-rest-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 197,
-      "error": null
-    },
-    {
-      "step": 10,
-      "command": "node scripts/check-public-rest-contract.mjs",
-      "status": 0,
-      "durationMs": 771,
-      "error": null
-    },
-    {
-      "step": 11,
-      "command": "node --test --test-concurrency=1 tests/csp-reports.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 666,
-      "error": null
-    },
-    {
-      "step": 12,
-      "command": "node --test --test-concurrency=1 tests/tt-storage.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 1089,
-      "error": null
-    },
-    {
-      "step": 13,
-      "command": "node scripts/provision-tt-storage.mjs --self-test",
-      "status": 0,
-      "durationMs": 206,
-      "error": null
-    },
-    {
-      "step": 14,
-      "command": "node --test --test-concurrency=1 tests/s371-release-maintenance.unit.spec.mjs tests/s372-redirect-chains.unit.spec.mjs tests/s373-guards.unit.spec.mjs tests/s373-pages-redirects.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 7029,
-      "error": null
-    },
-    {
-      "step": 15,
-      "command": "node scripts/check-live-surface-matrix.mjs --self-test",
-      "status": 0,
-      "durationMs": 455,
-      "error": null
-    },
-    {
-      "step": 16,
-      "command": "node scripts/check-served-parity.mjs --self-test",
-      "status": 0,
-      "durationMs": 204,
-      "error": null
-    },
-    {
-      "step": 17,
-      "command": "node scripts/verify-clean-checkout.mjs --self-test",
-      "status": 0,
-      "durationMs": 317,
-      "error": null
-    },
-    {
-      "step": 18,
-      "command": "node scripts/desk-art-autopilot.mjs --self-test",
-      "status": 0,
-      "durationMs": 895,
-      "error": null
-    },
-    {
-      "step": 19,
-      "command": "node scripts/repair-evidence-graph.mjs --self-test",
-      "status": 0,
-      "durationMs": 482,
-      "error": null
-    },
-    {
-      "step": 20,
-      "command": "node scripts/review-satire-batch.mjs --self-test",
-      "status": 0,
-      "durationMs": 726,
-      "error": null
-    },
-    {
-      "step": 21,
-      "command": "node scripts/manage-forge-editorial.mjs --self-test",
-      "status": 0,
-      "durationMs": 288,
-      "error": null
-    },
-    {
-      "step": 22,
-      "command": "node scripts/manage-forge-editorial.mjs --check",
-      "status": 0,
-      "durationMs": 218,
-      "error": null
-    },
-    {
-      "step": 23,
-      "command": "node scripts/check-journey-conductor-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 502,
-      "error": null
-    },
-    {
-      "step": 24,
-      "command": "node scripts/check-journey-conductor-contract.mjs --check",
-      "status": 0,
-      "durationMs": 213,
-      "error": null
-    },
-    {
-      "step": 25,
-      "command": "node scripts/build-spark-manifest.mjs --check",
-      "status": 0,
-      "durationMs": 372,
-      "error": null
-    },
-    {
-      "step": 26,
-      "command": "node scripts/check-startup-context-budget.mjs --self-test",
-      "status": 0,
-      "durationMs": 197,
-      "error": null
-    },
-    {
-      "step": 27,
-      "command": "node scripts/check-startup-context-budget.mjs",
-      "status": 1,
-      "durationMs": 477,
+      "durationMs": 60266,
       "error": null
     }
   ],
   "note": "Public-safe build gate timing, plan identity, coverage, and direct exit-code summary. Command output is intentionally excluded.",
-  "receiptId": "d78ba6d58b953b5d756d8d26"
+  "receiptId": "3e4d9f0f38b8d668353dd6d1"
 }
