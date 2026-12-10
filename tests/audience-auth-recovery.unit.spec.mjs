@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { handleObeliskAuthRequest, safeReturnPath, __test } from '../cloudflare/obelisk-auth.js';
 import { portalGateRedirect } from '../cloudflare/worker-lib.mjs';
+import { PublicFormRateLimiter } from '../cloudflare/public-form-rate-limit.mjs';
 import { launchBrowser, openFixture, html, waitFor } from './fixtures/browser-harness.mjs';
 
 const origin = 'https://vaultsparkstudios.com';
@@ -11,8 +12,21 @@ after(async () => { await browser?.close(); });
 let sequence = 0;
 async function journey(returnTo, intent = 'signin') {
   const values = new Map();
+  const objects = new Map();
+  const durable = { idFromName: name => name, get(name) {
+    if (!objects.has(name)) {
+      const rows = new Map(); let queue = Promise.resolve();
+      const storage = { get: async key => structuredClone(rows.get(key)),
+        put: async (key, value) => rows.set(key, structuredClone(value)),
+        delete: async key => rows.delete(key), setAlarm: async () => {},
+        transaction(fn) { const next = queue.then(() => fn(storage)); queue = next.catch(() => {}); return next; } };
+      objects.set(name, { rows, object: new PublicFormRateLimiter({ storage }) });
+    }
+    return { fetch: (url, init) => objects.get(name).object.fetch(new Request(url, init)) };
+  } };
   const issuer = `https://audience-${++sequence}.test`;
   const env = {
+    FORM_RATE_LIMIT: durable,
     RATE_LIMIT: {
       get: async key => values.get(key) || null,
       put: async (key, value) => values.set(key, value),
@@ -48,7 +62,12 @@ async function journey(returnTo, intent = 'signin') {
   const start = await handleObeliskAuthRequest(new Request(startUrl), env, null, { fetchImpl });
   const authorize = new URL(start.headers.get('location'));
   const state = authorize.searchParams.get('state');
-  const flow = JSON.parse(values.get(`auth:flow:${state}`));
+  assert.equal(start.status, 302);
+  const flowRows = [...objects].find(([name]) => name.startsWith('auth-flow:'))[1].rows;
+  const flow = structuredClone(flowRows.get('auth-state').record);
+  const removeFlow = () => flowRows.delete('auth-state');
+  const hasFlow = () => flowRows.get('auth-state')?.state === 'active';
+  const replaceFlow = record => flowRows.set('auth-state', { ...flowRows.get('auth-state'), record });
   const signed = start.headers.get('set-cookie').match(/^vs_obelisk_flow=([^;]+)/)[1];
   async function callback(query = { code: 'one-use-code' }, cookie = signed) {
     const url = new URL('/auth/callback', origin);
@@ -70,7 +89,7 @@ async function journey(returnTo, intent = 'signin') {
       new TextEncoder().encode(`${header}.${payload}`));
     token = `${header}.${payload}.${Buffer.from(signature).toString('base64url')}`;
   }
-  return { values, env, flow, state, signed, start, authorize, calls, callback, prepareToken };
+  return { values, env, flow, state, signed, start, authorize, calls, callback, prepareToken, removeFlow, hasFlow, replaceFlow };
 }
 function destination(response) {
   assert.equal(response.status, 302);
@@ -88,8 +107,8 @@ for (const [audience, returnTo, entry] of [
         const j = await journey(returnTo, intent);
         assert.equal(j.authorize.searchParams.get('login_hint'), intent);
         assert.equal(j.authorize.searchParams.get('code_challenge_method'), 'S256');
-        if (error === 'flow_expired') j.values.delete(`auth:flow:${j.state}`);
-        const query = error === 'provider_denied' ? { error: 'access_denied' } : {};
+        if (error === 'flow_expired') j.removeFlow();
+        const query = error === 'provider_denied' ? { error: 'access_denied' } : error === 'flow_expired' ? { code: 'one-use-code' } : {};
         // A callback cannot replace the signed journey, even with same-origin URLs.
         Object.assign(query, { return: '/vault-member/evil', next: '//evil.test/', audience: 'member', intent: 'signup' });
         const res = await j.callback(query);
@@ -99,7 +118,10 @@ for (const [audience, returnTo, entry] of [
         assert.equal(url.searchParams.get('next'), returnTo);
         assert.equal(url.searchParams.get('auth_intent'), intent);
         assert.equal(url.hash, audience === 'member' ? (intent === 'signup' ? '#register' : '#login') : '');
-        assert.match(res.headers.get('set-cookie'), /Max-Age=0/);
+        if (error === 'code_missing') {
+          assert.equal(res.headers.get('set-cookie'), null, 'incomplete callback preserves signed browser context');
+          assert.equal(j.hasFlow(), true, 'incomplete callback preserves the one-use flow');
+        } else assert.match(res.headers.get('set-cookie'), /Max-Age=0/);
         assert.ok(!j.calls.some(call => call.url.endsWith('/token')));
       });
     }
@@ -112,7 +134,7 @@ for (const [audience, returnTo, entry] of [
     assert.match(res.headers.get('set-cookie'), /vs_portal_session=/);
     const tokenRequest = j.calls.find(call => call.url.endsWith('/token'));
     assert.equal(new URLSearchParams(tokenRequest.init.body).get('code_verifier'), j.flow.verifier);
-    assert.equal(j.values.has(`auth:flow:${j.state}`), false);
+    assert.equal(j.hasFlow(), false);
   });
 }
 
@@ -127,14 +149,14 @@ test('missing, tampered or mismatched flow cookie/state cannot choose an audienc
     assert.equal(url.searchParams.get('auth_error'), 'state_invalid');
     assert.equal(url.searchParams.get('next'), null);
     assert.ok(!j.calls.some(call => call.url.endsWith('/token')));
-    assert.ok(j.values.has(`auth:flow:${j.state}`), 'unmatched state must not consume another flow');
+    assert.ok(j.hasFlow(), 'unmatched state must not consume another flow');
   }
 });
 
 test('an absent or unsafe original return cannot default failed journeys into membership', async () => {
   for (const value of [undefined, 'https://evil.test/', '//evil.test/', '/\\evil.test/', '/ok\r\nLocation:bad', '/other/']) {
     const j = await journey(value, 'signup-injected');
-    j.values.clear();
+    j.removeFlow();
     const url = destination(await j.callback());
     assert.equal(url.pathname, '/sign-in/');
     assert.equal(url.searchParams.get('next'), null);
@@ -152,9 +174,9 @@ test('expired signed browser context loses recovery authority even if a flow exi
   assert.equal(destination(await j.callback({}, signed)).pathname, '/sign-in/');
 });
 
-test('a mutated KV context cannot replace the signed destination or initiate token exchange', async () => {
+test('a mutated durable context cannot replace the signed destination or initiate token exchange', async () => {
   const j = await journey('/investor-portal/private/', 'signup');
-  j.values.set(`auth:flow:${j.state}`, JSON.stringify({ ...j.flow, returnTo: '/vault-member/' }));
+  j.replaceFlow({ ...j.flow, returnTo: '/vault-member/' });
   const url = destination(await j.callback());
   assert.equal(url.pathname, '/investor-portal/login/');
   assert.equal(url.searchParams.get('auth_error'), 'state_invalid');
@@ -164,7 +186,7 @@ test('a mutated KV context cannot replace the signed destination or initiate tok
 
 test('missing PKCE verifier fails closed using signed recovery context', async () => {
   const j = await journey('/investor-portal/private/');
-  j.values.set(`auth:flow:${j.state}`, JSON.stringify({ ...j.flow, verifier: '' }));
+  j.replaceFlow({ ...j.flow, verifier: '' });
   const url = destination(await j.callback());
   assert.equal(url.pathname, '/investor-portal/login/');
   assert.equal(url.searchParams.get('auth_error'), 'flow_expired');
@@ -182,7 +204,7 @@ test('wrong nonce rejects validly signed provider token without issuing an edge 
   assert.ok(!res.headers.get('set-cookie').includes('vs_portal_session='));
 });
 
-test('legacy state-only in-flight cookie still succeeds and recovers known KV context', async () => {
+test('legacy state-only in-flight cookie still succeeds with known durable context', async () => {
   const j = await journey('/investor-portal/');
   const legacy = await __test.signedValue(j.state, j.env);
   await j.prepareToken();
@@ -192,7 +214,7 @@ test('legacy state-only in-flight cookie still succeeds and recovers known KV co
   assert.equal(destination(await denied.callback({ error: 'denied' }, deniedCookie)).pathname, '/investor-portal/login/');
   const expired = await journey('/investor-portal/');
   const expiredCookie = await __test.signedValue(expired.state, expired.env);
-  expired.values.clear();
+  expired.removeFlow();
   assert.equal(destination(await expired.callback({}, expiredCookie)).pathname, '/sign-in/');
 });
 
@@ -231,7 +253,8 @@ async function entryComposition(run, { member = true, intent = 'signin', account
     }
     window.VSSupabase = {from:q,rpc:async(name) => {
       window.__fixtureDataCalls.push(name);
-      if(name==='get_member_bootstrap')return {data:{member:hasMember?${JSON.stringify(row)}:null},error:null};
+      // Match the deployed SQL contract: only explicit no_member permits setup.
+      if(name==='get_member_bootstrap')return {data:hasMember?{member:${JSON.stringify(row)},events:[]}:{error:'no_member'},error:null};
       if(name==='register_open'){hasMember=true;return {data:{},error:null};}
       if(name==='get_my_investor_profile')return {data:{id:'approved-investor'},error:null};
       return {data:null,error:null};
@@ -369,7 +392,7 @@ test('known-entry recovery allowlists handoff context and drops unbounded auth/q
   ]) {
     const original = path + '?' + new URLSearchParams({ ...params, auth_error: 'forged', auth_intent: 'forged', auth_detail: 'forged', extra: 'unbounded' });
     const flow = await journey(original, 'signup');
-    flow.values.clear();
+    flow.removeFlow();
     const recovery = destination(await flow.callback({ error: 'ignored' }));
     assert.equal(recovery.pathname, path);
     assert.equal(recovery.searchParams.get(key), leaf);

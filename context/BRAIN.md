@@ -1,3 +1,12 @@
+<!-- S420-E6-staging-checkpoint-20261209 -->
+## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
+
+Deployment preparation, upload and final installed content are distinct inventories. Final receipts must bind the actual uploaded subset and ordinary post-upload metadata changes. Missing-member test fixtures must follow the deployed SQL contract; unavailable responses must not be treated as permission to create a profile. Keep reviewed UI changes synchronized with the integration assertions and platform-specific visual baselines.
+
+## Welcome and Vault home direction — December 9, 2026
+
+Current continuation is durable419 / operational420. Prior release summaries below are historical. Keep provider identity, website membership/profile setup, authoritative paid access and genuine journey acceptance distinct. Latest passkey recognition reaches verified identity/setup; it does not establish completed private access/logout. Welcome/home should clearly guide users to important areas, preserve existing panels, sync favorites through owner-scoped preferences with honest failures, and offer one primary sign-in action with accurate provider attribution. Reserved names are privilege-sensitive; never solve missing staging membership by cloning production data or granting access. Current source/fixture tests are not deployment or authentication proof.
+
 <!-- S406-explicit-closeout-production-2026-10-29 -->
 ## Current release recovery — S406 explicit closeout
 
@@ -47,3 +56,8 @@ This is a generated static site with serverless capabilities (Supabase edge func
 - Cloudflare Worker: `vaultspark-security-headers-production`
 - Sentry DSN (browser-safe, public): in `assets/sentry.js`
 - SW cache name pattern: `vaultspark-YYYYMMDD-{short-hash}`
+
+
+### Account-flow consistency lesson — S419 continuation
+
+Authentication flow/session authority needs atomic one-use claims and immediately visible revocation. Shared eventually consistent telemetry KV cannot establish those properties. Keep callback completeness checks before consumption and browser authentication routes outside offline caches. A successful anonymous or mocked-handler check remains separate from a genuine existing-account return.

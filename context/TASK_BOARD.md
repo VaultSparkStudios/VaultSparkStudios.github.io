@@ -1,3 +1,41 @@
+<!-- S420-E6-staging-checkpoint-20261209 -->
+## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
+
+- [x] Commit/push the welcome/home, preferences/navigation and one-primary-action changes.
+- [x] Complete current-source visual/mobile qualification and install/read back the isolated staging site.
+- [x] Preserve and transparently complete the post-install inventory receipt without repeating deployment.
+- [ ] Finish review of the ten actual CI screenshot changes after the requested artifact-download decision.
+- [ ] Integrate the tested SQL-contract/single-action fixture repairs and reviewed snapshot baselines; obtain passing required CI for the resulting candidate.
+- [ ] Apply the prepared, tested forward fix that derives deployment served counts/hashes from actual uploaded/final inventory.
+- [ ] Complete genuine existing-account member/investor, account-choice and logout checks with temporary staging-fixture cleanup where applicable.
+- [ ] Complete qualified production promotion/readback and final closeout/write-back.
+
+No genuine sign-in completion or production promotion is claimed. Previous task sections remain historical.
+
+## Welcome and Vault home direction — December 9, 2026
+
+- [x] Record genuine partial passkey recognition and verified-identity/profile-setup state without claiming a completed account journey.
+- [x] Implement welcome/home/navigation/favorites with 42 focused portal checks, 17 membership checks and inspected working fixture images; retain final-candidate qualification as separate.
+- [x] Preserve reserved-handle safeguards; distinguish missing isolated-stage membership from production data without copying profiles or granting privileges.
+- [x] Remove only the failed successor's never-started container with exact preservation checks; retain its failed evidence.
+- [x] Finish shared one-primary-action/investor working review and fix both independent portal review findings.
+- [x] Freeze the current generated corpus and qualify/install its backend successor with independent readback and eight anonymous checks.
+- [ ] Establish final compiled source, visual/mobile evidence and required exact-source CI.
+- [ ] Finish current immutable staging installation and genuine existing-account private/menu/choice/logout acceptance with authorized cleanup.
+- [ ] Complete qualified production promotion/readback and final closeout. Keep Ask paused and cost audit AUDIT-PENDING.
+
+Provider branding and owner-contract questions were delivered; delivery does not establish adoption. Durable419 / operational420 / historical SIL799 remain.
+
+## Account sign-in repair — December 8, 2026
+
+- [x] Record the founder’s failed real passkey return without treating earlier prefetch tests as authentication acceptance.
+- [x] Diagnose one-use flow storage and incomplete-callback handling; implement the existing-binding durable repair in source.
+- [x] Keep identity routes out of service-worker caches; actual-handler and controlled headless-browser checks pass.
+- [x] Finish independent auth source review and immutable staging Worker qualification/activation; nine live boundary cases pass.
+- [ ] Verify a genuine existing-account return, account menu, private access, account choice and logout.
+- [ ] Converge canonical public bytes, refresh exact backend corpus if changed, capture current visual evidence and pass required exact-source CI.
+- [ ] Complete native staging acceptance, qualified production deployment/readback and requested final closeout.
+
 ## Account and portal continuation — source repairs reviewed, release pending — December 8, 2026
 
 - [x] Implement and review the current source-owned installation and existing-account verification path; preserve historical authority records.

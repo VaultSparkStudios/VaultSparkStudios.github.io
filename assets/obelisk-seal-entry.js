@@ -1,7 +1,36 @@
-/* Mount the provider's public seal after each entrance has prepared its safe
- * destination. The provider snapshots that URL when mounting the iframe. */
+/* Keep one primary sign-in action. Where the website already owns that action,
+ * identify its provider without adding the seal's second sign-in button. */
 (function () {
   'use strict';
+  function hasWebsiteAction(mount) {
+    try {
+      var target = new URL(mount.getAttribute('data-login-url') || '', window.location.href);
+      if (target.origin !== window.location.origin || !/^\/login\/?$/.test(target.pathname)) return false;
+      return Array.from(document.querySelectorAll('a[href]')).some(function (link) {
+        return !mount.contains(link) && new URL(link.getAttribute('href'), window.location.href).href === target.href;
+      });
+    } catch (_) { return false; }
+  }
+  function usePassiveProviderNotes() {
+    document.querySelectorAll('[data-obelisk-seal]').forEach(function (mount) {
+      if (!hasWebsiteAction(mount)) return;
+      var note = document.createElement('p');
+      note.className = 'access-identity-note';
+      note.setAttribute('data-obelisk-provider-note', '');
+      var copy = document.createElement('span');
+      copy.appendChild(document.createTextNode('One Studio account. Secure sign-in with '));
+      var link = document.createElement('a');
+      link.className = 'access-provider-link';
+      link.href = 'https://obeliskgate.com/';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', 'About Obelisk account security (opens in a new tab)');
+      link.textContent = 'Obelisk';
+      copy.appendChild(link);
+      note.appendChild(copy);
+      mount.replaceWith(note);
+    });
+  }
   function theme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
   function syncTheme() {
     document.querySelectorAll('[data-obelisk-seal]').forEach(function (mount) {
@@ -16,6 +45,7 @@
     });
   }
   function init() {
+    usePassiveProviderNotes();
     if (!document.querySelector('[data-obelisk-seal]')) return;
     syncTheme();
     var loader = document.createElement('script');

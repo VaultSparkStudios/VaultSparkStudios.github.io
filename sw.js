@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-49678ec82beb8941';
+const CACHE_NAME = 'vaultspark-shell-9f6838868106c2ee';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -42,15 +42,15 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/nav-sheet.shell-c0fddc0c73.js',
   '/assets/supabase-client.shell-bd7ccf3b3d.js',
   '/vault-member/portal-logic.shell-7928261818.js',
-  '/vault-member/portal-dashboard.shell-7a74cbd1c6.js',
-  '/vault-member/portal.shell-b9b2dcf6c5.css',
-  '/assets/investor-theme.shell-34033980bc.css',
-  '/assets/investor-experience.shell-61fea51bf7.js',
-  '/assets/member-access.shell-0565eda203.css',
+  '/vault-member/portal-dashboard.shell-410a4fc467.js',
+  '/vault-member/portal.shell-13c69a605e.css',
+  '/assets/investor-theme.shell-683305d12f.css',
+  '/assets/investor-experience.shell-8bfcc878e1.js',
+  '/assets/member-access.shell-f81ea08d87.css',
   '/assets/account-entry.shell-c3ddf1fcd0.js',
-  '/vault-member/portal-settings.shell-ea189f913d.js',
-  '/vault-member/portal-auth.shell-382986c46a.js',
-  '/assets/obelisk-seal-entry.shell-281c25ac75.js',
+  '/vault-member/portal-settings.shell-2c3287eca5.js',
+  '/vault-member/portal-auth.shell-9adb334e13.js',
+  '/assets/obelisk-seal-entry.shell-c3c93433c8.js',
   '/assets/investor-auth.shell-19fe6f9313.js',
   '/assets/investor-ui.shell-bd0d41782d.js',
   '/assets/contact-page.shell-1ffbd979e9.js',
@@ -296,6 +296,12 @@ const PUBLIC_PRECACHE_PAGES = new Set(STATIC_ASSETS.filter((path) =>
   (path.endsWith('/') || path.endsWith('.html')) && !path.startsWith('/vault-member/')
 ));
 
+// Authentication redirects and cookies must remain browser/network owned. A
+// cached redirect target cannot complete or recover a one-use identity flow.
+function isIdentityPath(pathname) {
+  return /^\/(?:login|logout|sign-in|sign-out|auth|api\/auth)(?:\/|$)/.test(pathname);
+}
+
 // S360: Cache.addAll() REJECTS the whole batch on a duplicate request, and a
 // rejected install makes the worker redundant. Three entries were listed twice
 // (since at least 2026-06-03), so this worker never installed in production:
@@ -317,7 +323,17 @@ self.addEventListener('activate', (e) => {
       // test kept only the precache, so `-api` (and now `-pages`) were destroyed on
       // every single activation. CACHE_NAME carries a build hash, so caches from a
       // previous version have a different prefix and are still collected.
-      Promise.all(keys.filter((k) => k !== CACHE_NAME && !k.startsWith(CACHE_NAME + '-')).map((k) => caches.delete(k)))
+      Promise.all(keys.map(async (name) => {
+        if (name !== CACHE_NAME && !name.startsWith(CACHE_NAME + '-')) return caches.delete(name);
+        // Also remove identity entries from this version: a worker-only update
+        // need not rotate the shell asset hash used in CACHE_NAME.
+        const cache = await caches.open(name);
+        const requests = await cache.keys();
+        await Promise.all(requests.filter((request) => {
+          const url = new URL(typeof request === 'string' ? request : request.url, self.location.origin);
+          return url.origin === self.location.origin && isIdentityPath(url.pathname);
+        }).map((request) => cache.delete(request)));
+      }))
     )
   );
   self.clients.claim();
@@ -380,6 +396,7 @@ self.addEventListener('fetch', (e) => {
 
   // Only handle same-origin requests beyond this point
   if (url.origin !== self.location.origin) return;
+  if (isIdentityPath(url.pathname)) return;
 
   // Stale-while-revalidate for assets (CSS, JS, images, fonts)
   // Serves cached version immediately while fetching fresh copy in background

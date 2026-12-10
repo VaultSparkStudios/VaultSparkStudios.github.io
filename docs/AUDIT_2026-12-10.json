@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "2.1",
+  "generatedAt": "2026-12-10T02:20:00.000Z",
+  "session": 421,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "releaseTarget": null,
+    "mode": "supported-release",
+    "readiness": false,
+    "areas": [],
+    "stageConflict": null,
+    "statusSource": "project-status",
+    "stageSource": "registry"
+  },
+  "scope": "Fresh S421 founder arc (stabilization): carry the already-pushed welcome/home Vault portal candidate through its required checks, isolated staging and a scoped production promotion with byte readback. Identity-plane acceptance stays held for a founder passkey ceremony.",
+  "axes": {
+    "features-depth": 1,
+    "ui-ux-feedback": 2,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2.5,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "speed-organization-efficiency": {
+      "surviving": [
+        "required-ci-candidate-convergence",
+        "production-scoped-promotion-readback"
+      ],
+      "rejectedOnVerify": []
+    },
+    "observability-honesty": {
+      "surviving": [
+        "staging-candidate-refresh"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "staging-install-receipt-forward-fix",
+          "premise": "A prepared forward fix for the post-install inventory receipt is ready to apply.",
+          "evidence": "No such change exists in the working tree, HEAD or the five most recent stashes; it cannot be applied as described. Re-preparing it is a separate outcome."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "genuine-passkey-journey",
+          "premise": "Genuine existing-account sign-in acceptance can be completed by the agent.",
+          "evidence": "It requires the founder's own passkey (hardware-key class, CANON-019 founder-reserved); the identity radius stays held."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "slug": "required-ci-candidate-convergence",
+      "axis": "speed-organization-efficiency",
+      "impact": 10,
+      "innovation": 3,
+      "effortHours": 2,
+      "title": "Make the required E2E workflow pass for the Vault portal candidate",
+      "why": "The required E2E run on eb63a6b8 failed on a stale registration fixture, three retired seal assertions and ten vault-member screenshots captured before the intentional welcome/home redesign, so no candidate can be promoted.",
+      "recipe": "Keep the recovered fixture repairs (explicit no_member bootstrap contract; plain Obelisk provider note). Capture Linux vault-member baselines through the documented visual-regression update_baselines dispatch, inspect every changed image against the intended design in both themes, commit only the reviewed vault-member PNGs, push, and confirm E2E, Lighthouse and accessibility succeed at the exact SHA.",
+      "acceptance": "check-release-candidate reports all three required workflows passing at the pushed SHA; each committed baseline was visually inspected.",
+      "premises": [
+        {
+          "claim": "Investor gateway test asserts the plain provider note",
+          "claims": "content",
+          "adapter": "grep",
+          "target": "tests/pages.spec.js",
+          "pattern": "data-obelisk-provider-note",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "Registration fixture returns the explicit no_member contract",
+          "claims": "content",
+          "adapter": "grep",
+          "target": "tests/member-registration-completion.unit.spec.mjs",
+          "pattern": "error:'no_member'",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "A Linux vault-member baseline exists to be replaced",
+          "claims": "presence",
+          "adapter": "file-exists",
+          "target": "tests/__snapshots__/visual-regression.spec.js-snapshots/vault-member-desktop-1280-dark-chromium-linux.png",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "tier": "🔥",
+      "priority": 22.5,
+      "status": "pending",
+      "selectedRung": "L2",
+      "readinessArea": "supported-release-reliability",
+      "stageRationale": "A released site cannot receive its reviewed portal fix while the required suite is red.",
+      "infoFindingOutcome": "Members get the reviewed welcome/home portal through the normal gated release path.",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Commit the fixture repairs only and re-run E2E to isolate the screenshot failures."
+        },
+        "L2": {
+          "effortHours": 2,
+          "recipe": "Fixture repairs plus inspected Linux baseline refresh for the ten vault-member views, then exact-SHA required checks."
+        },
+        "L3": {
+          "effortHours": 5,
+          "recipe": "Also add a guard that names intentional-redesign baselines in the same commit as the UI change."
+        }
+      },
+      "executionLog": [],
+      "premiseHistory": []
+    },
+    {
+      "id": 2,
+      "slug": "production-scoped-promotion-readback",
+      "axis": "speed-organization-efficiency",
+      "impact": 9,
+      "innovation": 2,
+      "effortHours": 1.5,
+      "title": "Promote the candidate to production through the scoped path and read back bytes",
+      "why": "Production serves the 2026-12-08 content-lane baseline 69b4772b; reviewed portal and site work since then has not reached visitors. The identity hold is scoped and the candidate is disjoint from it.",
+      "recipe": "Confirm check-promotion-scope reports promotable scoped-disjoint, tag the exact candidate, dispatch pages-deploy with confirm_production, verify the deploy step at step level, then compare served Pages-origin bytes to the tagged tree.",
+      "acceptance": "Pages deploy step succeeded with the promotion-held step skipped, and served-parity against the Pages origin reports tree-current for the tagged SHA.",
+      "premises": [
+        {
+          "claim": "The identity hold declares the scoped blast radius",
+          "claims": "content",
+          "adapter": "grep",
+          "target": "context/PRODUCTION_PROMOTION.json",
+          "pattern": "real-provider-e2e-pending",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The scope checker exists",
+          "claims": "presence",
+          "adapter": "file-exists",
+          "target": "scripts/check-promotion-scope.mjs",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "tier": "🔥",
+      "priority": 25,
+      "status": "pending",
+      "selectedRung": "L2",
+      "readinessArea": "supported-release-reliability",
+      "stageRationale": "Founder authorized a full staging and production deployment for this arc.",
+      "infoFindingOutcome": "Visitors and members receive the reviewed site at a byte-verified SHA.",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Content lane only."
+        },
+        "L2": {
+          "effortHours": 1.5,
+          "recipe": "Full scoped promotion from a pinned tag with Pages-origin byte readback."
+        },
+        "L3": {
+          "effortHours": 4,
+          "recipe": "Also clear the identity hold after a founder passkey ceremony and promote the auth Worker."
+        }
+      },
+      "executionLog": [],
+      "premiseHistory": []
+    },
+    {
+      "id": 3,
+      "slug": "staging-candidate-refresh",
+      "axis": "observability-honesty",
+      "impact": 8,
+      "innovation": 2,
+      "effortHours": 1,
+      "title": "Stage the exact promoted candidate and verify staging parity",
+      "why": "CANON-007 requires staging to carry what production receives; staging currently serves eb63a6b8 and the candidate adds test and baseline commits plus regenerated receipts.",
+      "recipe": "After required checks pass, deploy the candidate to website.staging.vaultsparkstudios.com with the repository's operator publisher, then run the staging parity probe and the release ceremony against staging.",
+      "acceptance": "Staging build-sha reports the candidate (or its declared content baseline) and the parity check passes with no missing advertised surfaces.",
+      "premises": [
+        {
+          "claim": "The operator staging publisher exists",
+          "claims": "presence",
+          "adapter": "file-exists",
+          "target": "scripts/deploy-staging.mjs",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The staging parity checker exists",
+          "claims": "presence",
+          "adapter": "file-exists",
+          "target": "scripts/check-staging-parity.mjs",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "tier": "⚡",
+      "priority": 15.14,
+      "status": "pending",
+      "selectedRung": "L2",
+      "readinessArea": "supported-release-reliability",
+      "stageRationale": "Staging-first is a standing release gate for this SPARKED site.",
+      "infoFindingOutcome": "Staging shows exactly what production is about to receive.",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.3,
+          "recipe": "Read the served staging sha and record the gap."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Publish the candidate to staging and pass parity plus the release ceremony."
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Also automate the staging refresh from CI (requires a founder decision on the staging key)."
+        }
+      },
+      "executionLog": [],
+      "premiseHistory": []
+    }
+  ],
+  "totals": {
+    "count": 3,
+    "priority": 62.6,
+    "top3": [
+      "production-scoped-promotion-readback",
+      "required-ci-candidate-convergence",
+      "staging-candidate-refresh"
+    ]
+  },
+  "innovationReserve": [],
+  "skipped": [
+    {
+      "slug": "staging-install-receipt-forward-fix",
+      "reason": "The described prepared fix is not present in the tree, HEAD or recent stashes; re-preparing it is a separate outcome recorded on the task board."
+    },
+    {
+      "slug": "genuine-passkey-journey",
+      "reason": "Needs the founder's own passkey; identity radius stays held and named on the public receipt."
+    }
+  ],
+  "steeringHistory": []
+}

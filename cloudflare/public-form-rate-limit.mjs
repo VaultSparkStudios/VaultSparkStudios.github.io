@@ -1,5 +1,6 @@
 // Public-form counters have their own SQLite-backed namespace. Shared telemetry
 // KV write exhaustion must not prevent visitors from subscribing or contacting us.
+import { isAuthStateRequest, handleAuthStateRequest, expireAuthState } from './auth-state-store.mjs';
 export const FORM_WINDOW_MS = 3600000;
 export const FORM_MAX_ATTEMPTS = 3;
 
@@ -7,6 +8,7 @@ export class PublicFormRateLimiter {
   constructor(state) { this.state = state; }
 
   async fetch(request) {
+    if (isAuthStateRequest(request)) return handleAuthStateRequest(request, this.state);
     const { seed = 0 } = await request.json();
     const window = Math.floor(Date.now() / FORM_WINDOW_MS);
     const result = await this.state.storage.transaction(async storage => {
@@ -19,6 +21,8 @@ export class PublicFormRateLimiter {
     });
     return Response.json(result);
   }
+
+  async alarm() { await expireAuthState(this.state.storage); }
 }
 
 export async function checkDurableFormRateLimit(env, ip, path) {

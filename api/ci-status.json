@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T03:38:45.373Z",
+  "generatedAt": "2026-12-10T04:55:54.492Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -9,19 +9,19 @@
   "hasScheduledStale": false,
   "scheduledCoverage": {
     "total": 17,
-    "observed": 4,
-    "healthy": 4,
-    "unknown": 13,
+    "observed": 6,
+    "healthy": 6,
+    "unknown": 11,
     "stale": 0,
     "dead": 0
   },
   "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "Production deployment is stranded for 9 consecutive receipts. One or more CI gates have unexpected failures. Studio is investigating.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 2 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
-    "state": "stranded",
+    "state": "unobserved",
     "threshold": 2,
-    "alert": true,
+    "alert": false,
     "window": 20,
     "gradable": 20,
     "reconciled": 0,
@@ -29,10 +29,10 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 26.4,
+    "newestAgeHours": 51.7,
     "maxAgeHours": 48,
-    "stale": false,
-    "strandedAlert": true
+    "stale": true,
+    "strandedAlert": false
   },
   "workflows": [
     {
@@ -40,9 +40,9 @@
       "status": "failure",
       "rawStatus": "completed",
       "conclusion": "failure",
-      "updatedAt": "2026-12-09T03:34:35Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48219716617",
-      "headSha": "cbcdfd44574714669d21ee55419e1deacc74c3ba",
+      "updatedAt": "2026-12-10T04:48:47Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48472763412",
+      "headSha": "fe1f3bffa03fc6b8a591f251d5c0f6687935be74",
       "event": "push"
     },
     {
@@ -50,19 +50,19 @@
       "status": "success",
       "rawStatus": "completed",
       "conclusion": "success",
-      "updatedAt": "2026-12-09T03:23:25Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48219716697",
-      "headSha": "cbcdfd44574714669d21ee55419e1deacc74c3ba",
+      "updatedAt": "2026-12-10T04:38:25Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48472763310",
+      "headSha": "fe1f3bffa03fc6b8a591f251d5c0f6687935be74",
       "event": "push"
     },
     {
       "name": "Lighthouse CI",
-      "status": "success",
+      "status": "failure",
       "rawStatus": "completed",
-      "conclusion": "success",
-      "updatedAt": "2026-12-09T03:36:47Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48219716587",
-      "headSha": "cbcdfd44574714669d21ee55419e1deacc74c3ba",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-10T04:48:28Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48472763382",
+      "headSha": "fe1f3bffa03fc6b8a591f251d5c0f6687935be74",
       "event": "push"
     },
     {
@@ -80,7 +80,7 @@
     {
       "name": "Website Membership Deletion Retry",
       "lastConclusion": "skipped",
-      "lastUpdatedAt": "2026-12-09T03:36:08Z",
+      "lastUpdatedAt": "2026-12-10T04:35:12Z",
       "recentConclusions": [
         "skipped",
         "skipped",
@@ -89,7 +89,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.04,
+      "ageHours": 0.35,
       "staleAfterHours": 48
     },
     {
@@ -116,13 +116,15 @@
     },
     {
       "name": "The Desk Dispatch — Daily Digest",
-      "lastConclusion": "unknown",
-      "lastUpdatedAt": null,
-      "recentConclusions": [],
+      "lastConclusion": "success",
+      "lastUpdatedAt": "2026-12-09T23:37:39Z",
+      "recentConclusions": [
+        "success"
+      ],
       "dead": false,
       "streak": 0,
-      "state": "unknown",
-      "ageHours": null,
+      "state": "healthy",
+      "ageHours": 5.3,
       "staleAfterHours": 48
     },
     {
@@ -182,26 +184,29 @@
     },
     {
       "name": "The Desk — Scheduled Publish",
-      "lastConclusion": "unknown",
-      "lastUpdatedAt": null,
-      "recentConclusions": [],
-      "dead": false,
-      "streak": 0,
-      "state": "unknown",
-      "ageHours": null,
-      "staleAfterHours": 48
-    },
-    {
-      "name": "Cloudflare Pages Deploy",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-09T01:00:26Z",
+      "lastUpdatedAt": "2026-12-09T22:26:05Z",
       "recentConclusions": [
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.64,
+      "ageHours": 6.5,
+      "staleAfterHours": 48
+    },
+    {
+      "name": "Cloudflare Pages Deploy",
+      "lastConclusion": "success",
+      "lastUpdatedAt": "2026-12-10T01:03:37Z",
+      "recentConclusions": [
+        "success",
+        "success"
+      ],
+      "dead": false,
+      "streak": 0,
+      "state": "healthy",
+      "ageHours": 3.87,
       "staleAfterHours": 48
     },
     {
@@ -218,14 +223,16 @@
     {
       "name": "Refresh Live Data",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-09T00:47:53Z",
+      "lastUpdatedAt": "2026-12-10T04:38:04Z",
       "recentConclusions": [
+        "success",
+        "success",
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.85,
+      "ageHours": 0.3,
       "staleAfterHours": 48
     },
     {
@@ -242,16 +249,16 @@
     {
       "name": "uptime-probe",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-09T03:06:51Z",
+      "lastUpdatedAt": "2026-12-10T04:42:09Z",
       "recentConclusions": [
         "success",
-        "cancelled",
+        "success",
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.53,
+      "ageHours": 0.23,
       "staleAfterHours": 48
     },
     {

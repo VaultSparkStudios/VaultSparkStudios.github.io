@@ -129,7 +129,8 @@ async function journeyFixture({ existing = false, denied = false, rejection = fa
           if(!rejection&&!missingRow)member=true;
           return r.fulfill({json:{data:rejection?{error:'username_taken'}:{},error:null}});
         }
-        return r.fulfill({json:{data:name==='get_member_bootstrap'?{member:member?memberRow():null}:null,error:null}});
+        // Match the deployed SQL contract: only explicit no_member permits setup.
+        return r.fulfill({json:{data:name==='get_member_bootstrap'?(member?{member:memberRow(),events:[]}:{error:'no_member'}):null,error:null}});
       } },
       { match:u=>/^\/vault-member\/[a-zA-Z0-9.-]+\.(?:js|css)$/.test(u.pathname), handle:(r,req)=>{
         let name=new URL(req.url()).pathname.slice(1).replace(/\.shell-[a-f0-9]+(?=\.js$)/,'');

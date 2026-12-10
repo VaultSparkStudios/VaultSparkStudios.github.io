@@ -34,6 +34,10 @@
     // ── Tab switching ───────────────────────────────────────────
     // 'forgot' and 'reset' are overlay panels with no tab button
     function switchTab(which) {
+      const access = document.getElementById('auth-view')?.dataset.access;
+      if (access === 'unavailable') which = 'membership-unavailable';
+      else if (access === 'verified' && ['login', 'register', 'forgot'].includes(which)) which = 'oauth-complete';
+      document.querySelectorAll('#auth-view .auth-tabs').forEach(el => { el.hidden = access === 'verified' || access === 'unavailable'; });
       const noTab = which === 'forgot' || which === 'reset';
       document.querySelectorAll('.auth-tab').forEach(t => {
         t.classList.toggle('active', !noTab && t.id === 'tab-' + which);
@@ -497,6 +501,7 @@
 
       setPanelText('vault-status-theme', themeStatus);
       setPanelText('vault-status-membership', membershipStatus);
+      setPanelText('vault-home-plan', membershipStatus);
       setPanelText('vault-status-discord', member.discord_id ? 'Connected and ready for role sync' : 'Not connected');
       setPanelText('vault-status-dispatch', dispatchEnabled ? 'Studio updates enabled' : 'Dispatch muted');
       // Sign-in credentials live with Obelisk, the studio identity plane — this
@@ -525,7 +530,7 @@
 
     // ── Dashboard tab switcher ───────────────────────────────────
     function switchDashTab(which) {
-      localStorage.setItem('vs_active_tab', which);
+      if (_currentMember?._id) localStorage.setItem('vs_active_tab_' + _currentMember._id, which);
       document.querySelectorAll('.dash-tab').forEach(t => {
         t.classList.toggle('active', t.id === 'tab-dash-' + which);
       });
@@ -647,6 +652,7 @@
       // ── Auth tabs ──────────────────────────────────────────────────────────
       on('tab-register', 'click', function () { switchTab('register'); });
       on('tab-login',    'click', function () { switchTab('login'); });
+      onQ('[data-vault-panel]', 'click', function (e) { e.preventDefault(); switchDashTab(this.dataset.vaultPanel); });
 
       // ── OAuth buttons ──────────────────────────────────────────────────────
 

@@ -25,10 +25,12 @@ function fixtureSealLoader(){
  window.addEventListener('load',scan);
 }
 const sealStub='('+fixtureSealLoader.toString()+')();';
-async function fixture(run,{denied=false,seal=false,slowEntry=false}={}){
+async function fixture(run,{denied=false,seal=false,slowEntry=false,pages={}}={}){
  const f=await openFixture(browser,{
-  pages:{'/vault-member/':fs.readFileSync('vault-member/index.html','utf8'),'/sign-in/':fs.readFileSync('sign-in/index.html','utf8'),'/investor-portal/login/':fs.readFileSync('investor-portal/login/index.html','utf8')},
+  pages:{'/vault-member/':fs.readFileSync('vault-member/index.html','utf8'),'/sign-in/':fs.readFileSync('sign-in/index.html','utf8'),'/investor-portal/login/':fs.readFileSync('investor-portal/login/index.html','utf8'),...pages},
   handlers:[
+   {match:u=>/^\/assets\/obelisk-seal-entry(?:\.shell-[^/]+)?\.js$/.test(u.pathname),handle:r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('assets/obelisk-seal-entry.js')})},
+   {match:u=>/^\/assets\/member-access(?:\.shell-[^/]+)?\.css$/.test(u.pathname),handle:r=>r.fulfill({contentType:'text/css',body:fs.readFileSync('assets/member-access.css')})},
    {match:u=>seal&&u.origin==='https://obeliskgate.com'&&u.pathname==='/embed/seal.js',handle:r=>r.fulfill({contentType:'application/javascript',body:sealStub})},
    {match:u=>seal&&u.origin==='https://obeliskgate.com'&&u.pathname==='/embed/v1/seal',handle:r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Local loader fixture; no authentication or placement verdict.</p>'})},
    {match:u=>/^\/assets\/(?:account-entry|investor-experience)(?:\.shell-[^/]+)?\.js$/.test(u.pathname),handle:async(r,req)=>{if(slowEntry)await new Promise(resolve=>setTimeout(resolve,250));const name=new URL(req.url()).pathname.includes('account-entry')?'account-entry':'investor-experience';return r.fulfill({contentType:'application/javascript',body:fs.readFileSync('assets/'+name+'.js','utf8')});}},
@@ -54,47 +56,65 @@ test('member entrance defaults to returning members; shared identity creation ke
  });
 });
 
-test('destructive seal mount preserves member controls and snapshots the same deep-link destination',async()=>{
+test('member entrance has one sign-in action and passive provider identity with safe late-bound context',async()=>{
  for(const slowEntry of [false,true])await fixture(async f=>{
   const query=new URLSearchParams({next:'/vault-member/passport/?view=progress#achievements',ref:'VaultFriend',auth_error:'bridge_failed',auth_intent:'signin'});
   await f.goto('/vault-member/?'+query+'#login');
-  const mount=f.page.locator('#panel-login [data-obelisk-seal]');
-  assert.equal(await mount.count(),1,'seal owns a dedicated child mount');
-  await mount.locator('iframe').waitFor();
-  assert.equal(await mount.locator('iframe').count(),1,'local loader actually replaces mount content');
   assert.equal(await f.page.locator('#obelisk-sign-in').isVisible(),true);
   assert.equal(await f.page.locator('#login-error').isVisible(),true);
   assert.match(await f.page.locator('#login-error').innerText(),/could not attach/);
-  const href=await f.page.locator('#obelisk-sign-in').getAttribute('href');
-  assert.equal(await mount.getAttribute('data-login-url'),href,'metadata tracks the provider link');
-  assert.equal(await mount.locator('iframe').getAttribute('data-fixture-login-target'),new URL(href,'https://unit.fixture.test').href,'loader snapshots the current deep link rather than stale default');
+  const href=await f.page.locator('#obelisk-sign-in').getAttribute('href'),url=new URL(href,'https://unit.fixture.test');
+  assert.equal(url.pathname,'/login');assert.equal(url.searchParams.get('intent'),'signin');
+  const target=new URL(url.searchParams.get('return'),'https://unit.fixture.test');
+  assert.equal(target.searchParams.get('return'),'/vault-member/passport/?view=progress#achievements');
+  assert.equal(target.searchParams.get('ref'),'VaultFriend');assert.equal(target.hash,'#login');
+  assert.equal(await f.page.locator('#auth-view [data-obelisk-seal],#auth-view iframe').count(),0);
+  assert.equal(f.log.requests.some(r=>r.url.startsWith('https://obeliskgate.com/embed/')),false);
   await f.page.locator('#tab-register').click();assert.equal(await f.page.locator('#panel-register').isVisible(),true);
   await f.page.locator('#tab-login').click();assert.equal(await f.page.locator('#obelisk-sign-in').isVisible(),true);
-  assert.equal(await f.page.locator('#panel-login .access-support a').count(),2);
-  const frame=mount.locator('iframe');
-  let src=new URL(await frame.getAttribute('src'));
-  assert.equal(src.origin,'https://obeliskgate.com');assert.equal(src.pathname,'/embed/v1/seal');
-  assert.equal(src.searchParams.get('theme'),'dark');
-  await f.page.evaluate(()=>window.VSTheme.set('light'));
-  await waitFor(async()=>new URL(await frame.getAttribute('src')).searchParams.get('theme')==='light');
-  assert.equal(await mount.getAttribute('data-theme'),'light');
  },{seal:true,slowEntry});
 });
 
-test('investor seal snapshots its prepared private destination even when entry script arrives late',async()=>{
+test('investor entrance keeps one primary sign-in with passive provider attribution and prepared private destination',async()=>{
  await fixture(async f=>{
   const next='/investor-portal/documents/?type=legal#record';
   await f.goto('/investor-portal/login/?'+new URLSearchParams({next}));
-  const mount=f.page.locator('[data-obelisk-seal]');await mount.locator('iframe').waitFor();
+  await waitFor(async()=>await f.page.locator('[data-obelisk-provider-note]').count()===1);
   const href=await f.page.locator('#investorObeliskSignIn').getAttribute('href');
   assert.equal(new URL(href,'https://unit.fixture.test').searchParams.get('return'),next);
-  assert.equal(await mount.getAttribute('data-login-url'),href);
-  assert.equal(await mount.locator('iframe').getAttribute('data-fixture-login-target'),new URL(href,'https://unit.fixture.test').href);
+  assert.equal(await f.page.locator('[data-obelisk-seal],iframe').count(),0);
+  assert.equal(await f.page.locator('[data-obelisk-provider-note]').innerText(),'One Studio account. Secure sign-in with Obelisk');
+  assert.equal(await f.page.locator('[data-obelisk-provider-note] a').getAttribute('href'),'https://obeliskgate.com/');
   assert.equal(await f.page.locator('#investorObeliskSignIn').isVisible(),true);
   assert.equal(await f.page.locator('#investorApplyLink').isVisible(),true);
-  assert.equal(new URL(await mount.locator('iframe').getAttribute('src')).origin,'https://obeliskgate.com');
+  assert.equal(f.log.requests.some(r=>r.url.startsWith('https://obeliskgate.com/embed/')),false);
+  await f.page.evaluate(()=>window.VSTheme.set('light'));
+  assert.equal(await f.page.locator('#investor-theme').inputValue(),'light');
  },{seal:true,slowEntry:true});
 });
+
+function sealPage(action='') {return '<!doctype html><html data-theme="dark"><head><script src="/assets/obelisk-seal-entry.js" defer></script></head><body><main>'+action+'<div data-obelisk-seal data-rp="vaultsparkstudios-website" data-mode="login" data-login-url="/login?intent=signin&amp;return=%2Fvault-member%2F"></div></main></body></html>';}
+
+test('only an exact same-origin website login action replaces the duplicate interactive seal',async()=>{
+ await fixture(async f=>{
+  await f.goto('/duplicate-seal/');
+  await waitFor(async()=>await f.page.locator('[data-obelisk-provider-note]').count()===1);
+  assert.equal(await f.page.locator('iframe,[data-obelisk-seal]').count(),0);
+  assert.equal(await f.page.locator('#owned-login').getAttribute('href'),'/login?intent=signin&return=%2Fvault-member%2F');
+  assert.equal(f.log.requests.some(r=>r.url.startsWith('https://obeliskgate.com/embed/')),false);
+ },{seal:true,pages:{'/duplicate-seal/':sealPage('<a id="owned-login" href="/login?intent=signin&amp;return=%2Fvault-member%2F">Sign in</a>')}});
+});
+
+test('the provider seal remains functional as the sole login action and follows theme changes',async()=>{
+ await fixture(async f=>{
+  await f.goto('/sole-seal/');const mount=f.page.locator('[data-obelisk-seal]');await mount.locator('iframe').waitFor();
+  assert.equal(await f.page.locator('[data-obelisk-provider-note]').count(),0);
+  assert.equal(await mount.locator('iframe').getAttribute('data-fixture-login-target'),'https://unit.fixture.test/login?intent=signin&return=%2Fvault-member%2F');
+  await f.page.evaluate(()=>{document.documentElement.setAttribute('data-theme','light');window.dispatchEvent(new CustomEvent('vs:theme-changed'));});
+  await waitFor(async()=>new URL(await mount.locator('iframe').getAttribute('src')).searchParams.get('theme')==='light');
+ },{seal:true,pages:{'/sole-seal/':sealPage('<a href="/login?intent=signup&amp;return=%2Fvault-member%2F">Create account</a>')}});
+});
+
 test('tabs support arrow, Home and End navigation with correct focus semantics',async()=>{
  await fixture(async f=>{
   await f.goto('/vault-member/#login');await f.page.locator('#tab-login').focus();await f.page.keyboard.press('ArrowRight');

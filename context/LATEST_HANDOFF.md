@@ -1,3 +1,42 @@
+<!-- S420-E6-staging-checkpoint-20261209 -->
+## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
+
+The website changes are committed and pushed to main at eb63a6b87494c435929d537bca25343d30375b76. The new welcome/home, favorites/navigation and single-primary-sign-in presentation are installed on isolated staging. Native deployment byte parity and fresh installation/preservation checks passed. A post-install receipt counted prepared files rather than the actual upload; the original failure was preserved and a separately reviewed metadata completion used the verified uploaded/final inventory. No deployment retry or authentication proof was invented.
+
+Final-source visual evidence covers 154 views across seven themes (13 newly inspected originals and 141 exact matches to prior direct reviews), plus separate homepage evidence. The 215-case mobile audit retains its actual measurement time and passed source/image identity checks for this candidate. Accessibility and Lighthouse workflows passed. Required E2E failed on two stale registration fixtures, three obsolete seal assertions and ten screenshot mismatches awaiting actual-image review. The two test-only repairs pass nine registration and three investor cases locally; they remain uncommitted.
+
+The founder approved an isolated Windows-passkey test window. It opened, but the attempt ended without an observed callback or compatibility identity; browser closure was verified. Genuine account/private/menu/account-choice/logout acceptance is incomplete. A fresh attempt can proceed when the founder is present. Approval to retrieve the exact CI screenshot archive is pending the package-trust protocol's non-release-download decision. Production promotion, production readback and final closeout are not complete. No new spending or model inference was used for these checks.
+
+Obelisk acknowledged the duplicated relying-party/provider wording and queued its correction; it has not reported application. The website uses plain provider attribution, not a verified framing seal. Reserved-handle and identity safeguards remain in place.
+
+This is a continuation of durable session 419 / operational session 420, not a new arc or a completed closeout. Earlier dated checkpoints below are historical.
+
+Resume the existing release work. Preserve the qualified staging installation, original failure, recovery evidence, unrelated local changes and session lock. Do not claim a successful genuine journey from the timed-out attempt.
+
+## Welcome and Vault home direction — December 9, 2026
+
+Continue durable419 / operational420; this is not a new arc or completed closeout. Latest genuine founder passkey evidence reaches verified identity and final website-profile setup. Earlier expired-flow failures remain historical; private/menu/choice/logout and closed-producer acceptance remain incomplete. Do not copy or publish the founder's private screenshot or personal data.
+
+Current priority: finish the clear welcome/home, important-area navigation, account-synced favorites and one primary sign-in action with accurate Obelisk attribution. Seven portal sources have 42 focused portal checks plus 17 membership checks; 144 initial and 28 follow-up working images were inspected. Shared entry has 12 passing tests and 14 inspected investor layouts. No final compiled or deployed UI claim. Preserve reserved-handle safeguards and account ownership; do not clone production membership or grant privileges.
+
+Repaired staging auth Worker is active; installed static remains the earlier G5 source. Exact failed-successor cleanup succeeded, preserving original services/source/static and Worker. The reviewed current-corpus backend successor is now active, independently read back and passed eight anonymous checks without model use. Earlier failed and held plans remain historical. Canonical generation, exact-source CI/review/install, genuine affected journeys, production code/readback and final closeout remain outstanding. Provider branding/owner-contract cargo is delivered only, not adopted. No new spending or model invocation; Ask remains paused and cost audit AUDIT-PENDING.
+
+## Staging authentication repair — genuine acceptance pending — December 8, 2026
+
+The repaired authentication Worker is now active on staging. Immutable provider code, existing bindings/runtime and unchanged production were verified before and after activation. Nine live boundary checks passed: speculative/HEAD requests do not start a flow, incomplete callbacks preserve it, terminal callbacks consume it once, and replay fails closed for member and investor destinations. These checks do not prove a genuine authenticated account journey.
+
+The founder has been asked to retry the normal Windows-passkey flow in their own browser. Account menu, private access and logout acceptance remain pending. The new service-worker cache bypass is source-tested but awaits the current static release. Staging still serves the earlier static candidate; production website and handler promotion remain pending. No new spending, identity, desktop control or model call was used.
+
+## Account sign-in repair — acceptance pending — December 8, 2026
+
+The founder’s latest genuine Windows-passkey staging test still returned `flow_expired` and the guest sign-in surface. Earlier speculative-request exclusions were insufficient to establish a working account journey. No successful genuine account menu, private access or logout acceptance is claimed.
+
+Source review and actual-handler diagnostics found that KV could miss a newly written sign-in record, incomplete callbacks consumed valid records, and read/delete did not provide atomic single use. The current repair uses the existing SQLite Durable Object binding for ten-minute atomic flow claims and versioned website sessions. Nonce, PKCE, signed browser context and provider code checks remain required. Legacy website sessions require one fresh Obelisk sign-in rather than importing potentially stale revoked KV records. No new resource, paid service or spending is introduced. This source repair is not yet deployed.
+
+The service worker now leaves authentication routes to the browser/network and purges previously cached identity responses during activation. Eleven actual-handler checks and a fresh controlled headless-browser check passed; public offline pages still work. This does not prove the founder’s authenticated journey.
+
+Current staging static source5433b758 is installed with independent byte readback, while the outer installation acceptance remains absent. The existing staging Worker still has the prior auth storage. Sourcecbcdfd passed hosted browser, accessibility and Lighthouse checks, but compliance rejected regenerated source bytes after visual review. Final canonical generation must converge before new source-bound review and release. Production website and handler promotion, genuine-account acceptance and final closeout remain pending. Historical evidence, zero-spend containment and the bound durable419 continuation are preserved.
+
 ## Account and portal continuation — source repairs reviewed, release pending — December 8, 2026
 
 The approved current verification path is implemented and reviewed. Sourceff74f7957d was pushed normally and its static website was installed on staging. The installation wrapper did not produce an accepted installation receipt, so this is not final staging acceptance or a production release.

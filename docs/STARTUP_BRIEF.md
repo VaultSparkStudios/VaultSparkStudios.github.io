@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-08 (last closed Session 419; active/next Session 420) -->
+<!-- generated-at: 2026-12-10 (last closed Session 419; active/next Session 420) -->
 <!-- semantic-freshness: hash=9af51f73f12e5245 next=420 silSession=419 silScore=799 handoff=419 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 419 · active/next Session 420 · generated 2026-12-08.
+> **Fast-boot brief** — last closed Session 419 · active/next Session 420 · generated 2026-12-10.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,7 +15,7 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 420 · 2026-12-08 · FOUNDER MODE                         ║
+║  Session 420 · 2026-12-10 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -43,7 +43,7 @@
 ║                                                                  ║
 ║    799/1000   ███████████████████░░░░░   80%                     ║
 ║    SIL v3.0  ·  Avg3: 812  ·  Velocity 3→                        ║
-║    Last active: 0d  ·  Last closeout: 1d  ·  (active = newest…   ║
+║    Last active: 1d  ·  Last closeout: 3d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -69,7 +69,7 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no ledger measurement yet this session — a byte estimate…    ║
+║     no session lock — agent identity unavailable, so there is…   ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -77,27 +77,27 @@
 ║  ⚠  Tests         Source UNVERIFIED: 26/565 steps; 1 failed;…    ║
 ║  ✓  Velocity      3   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ⛔  Context age   44d                                            ║
-║  ✓  IGNIS         45695 FORGE  ·  1d old                         ║
+║  ⛔  Context age   46d                                            ║
+║  ✓  IGNIS         45695 FORGE  ·  3d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
+║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.172  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⚠  Revenue sig.  10d old (2026-11-28)                           ║
+║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
-║  ⛔  Doctor        13/17 (76%)  ·  1 failing                      ║
-║  ✓  Codex trust   trusted project active                         ║
+║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
+║  ⚠  Codex trust   local hooks/config not trusted                 ║
 ║  ⚠  Canon adopt.  6/57 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ FOUNDER UNLOCKS ═════════════════════════════════════════════╗
 ║  Single founder actions that reopen sprint surface:              ║
-║   107d · Authorize or decline immutable warm-origin migrati      ║
-║   107d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
+║   109d · Authorize or decline immutable warm-origin migrati      ║
+║   109d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ ORCHESTRATOR ════════════════════════════════════════════════╗
@@ -124,17 +124,17 @@
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Complete genuine existing-account private/  ║
-║        Complete genuine existing-account private/menu/account-c  ║
+║   90  [PRODUCT]      Apply the prepared, tested forward fix tha  ║
+║        Apply the prepared, tested forward fix that derives depl  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Complete qualified production code deploym  ║
-║        Complete qualified production code deployment/readback a  ║
+║   87  [PRODUCT]      Complete genuine existing-account member/i  ║
+║        Complete genuine existing-account member/investor, accou  ║
 ║                                                                  ║
-║   90  [INTELLIGENCE]  Restore Ask only by separate review after  ║
-║        Restore Ask only by separate review after acceptance; ca  ║
+║   86  [VERIFY]       Finish review of the ten actual CI screens  ║
+║        Finish review of the ten actual CI screenshot changes af  ║
 ║                                                                  ║
-║   86  [VERIFY]       Publish the new source normally, qualify i  ║
-║        Publish the new source normally, qualify its required CI  ║
+║   84  [PRODUCT]      Complete qualified production promotion/re  ║
+║        Complete qualified production promotion/readback and fin  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 419 · active/next Session 420 · 2026-12-08*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 419 · active/next Session 420 · 2026-12-10*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

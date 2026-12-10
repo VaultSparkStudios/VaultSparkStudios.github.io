@@ -836,3 +836,35 @@ V3 anonymous staging acceptance passed for three revised handlers with dispatche
 ### S419 / operational S420 published portal checkpoint — December 8, 2026
 
 Source35713c967e was pushed normally to main. Hosted browser, accessibility and local/staging Lighthouse jobs passed; overall E2E failed the stale authority receipt source check. The canonical read-only provider probe freshly passed all four authority planes; the original receipt is preserved. The duplicate local full suite was stopped incomplete and is not claimed as acceptance. Pages workflow held production and skipped deployment. All metadata holds are restored. Genuine journeys, evidence-path approval, final exact-source qualification and production code promotion remain pending.
+
+
+### S419 / operational S420 genuine sign-in repair checkpoint — December 8, 2026
+
+The founder’s real staging passkey return still failed with flow_expired. Durable auth-state repair is in progress using the existing binding with no new spending. Service-worker authentication bypass and retained-cache cleanup passed eleven handler checks and an actual controlled headless-browser check; public offline navigation remained available. Prior CI source/receipt-ordering refusal is preserved. Staging auth activation, genuine account acceptance, final exact-source qualification and production promotion remain pending.
+
+
+### S419 / operational S420 staging auth activation — December 8, 2026
+
+The repaired authentication Worker was qualified through immutable provider modules and activated on staging with unchanged existing bindings/runtime and production. Nine owned live callback/storage boundary checks passed; no provider authorization page was followed and no identity was created. Genuine account/private/logout acceptance remains pending. The current static release, required CI, production promotion and final closeout remain pending.
+
+### Welcome and Vault home direction — December 9, 2026
+
+Reconciled current context for the founder's welcome/home/navigation/favorites and single sign-in-action direction. Latest genuine passkey evidence reaches verified identity/profile setup, without completed private/logout acceptance. Seven portal sources have 42 focused portal checks, 17 membership checks and 172 inspected working fixture images after both review fixes. Shared entry has 12 passing tests and 14 inspected investor layouts. Final compiled/candidate evidence and live persistence remain pending. Exact failed-successor container cleanup succeeded with preserved services/source/static and Worker; the next corpus successor remains held for fresh final inputs. No production/UI deployment, model invocation, privilege change, new score or closeout completion is claimed. Private screenshot content was excluded.
+
+### S419 current staging corpus qualification — December 9, 2026
+
+Installed the reviewed current-corpus backend successor on staging. Independent source readback confirmed only the intended semantic-search and manifest rows changed, with all other source rows preserved. Eight anonymous checks passed, including exact public excerpts/citations without a model and unpaid AI denial. Earlier static pages remain installed. No genuine private/logout, new portal static, production or full closeout acceptance is claimed. Existing zero-spend containment remains.
+
+
+<!-- S420-E6-staging-checkpoint-20261209 -->
+### 2026-12-09T09:49:51.702Z — continuation checkpoint
+
+The website changes are committed and pushed to main at eb63a6b87494c435929d537bca25343d30375b76. The new welcome/home, favorites/navigation and single-primary-sign-in presentation are installed on isolated staging. Native deployment byte parity and fresh installation/preservation checks passed. A post-install receipt counted prepared files rather than the actual upload; the original failure was preserved and a separately reviewed metadata completion used the verified uploaded/final inventory. No deployment retry or authentication proof was invented.
+
+Final-source visual evidence covers 154 views across seven themes (13 newly inspected originals and 141 exact matches to prior direct reviews), plus separate homepage evidence. The 215-case mobile audit retains its actual measurement time and passed source/image identity checks for this candidate. Accessibility and Lighthouse workflows passed. Required E2E failed on two stale registration fixtures, three obsolete seal assertions and ten screenshot mismatches awaiting actual-image review. The two test-only repairs pass nine registration and three investor cases locally; they remain uncommitted.
+
+The founder approved an isolated Windows-passkey test window. It opened, but the attempt ended without an observed callback or compatibility identity; browser closure was verified. Genuine account/private/menu/account-choice/logout acceptance is incomplete. A fresh attempt can proceed when the founder is present. Approval to retrieve the exact CI screenshot archive is pending the package-trust protocol's non-release-download decision. Production promotion, production readback and final closeout are not complete. No new spending or model inference was used for these checks.
+
+Obelisk acknowledged the duplicated relying-party/provider wording and queued its correction; it has not reported application. The website uses plain provider attribution, not a verified framing seal. Reserved-handle and identity safeguards remain in place.
+
+This is a continuation of durable session 419 / operational session 420, not a new arc or a completed closeout. Earlier dated checkpoints below are historical.

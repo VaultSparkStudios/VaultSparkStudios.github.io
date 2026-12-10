@@ -420,7 +420,7 @@
       // compatibility data-plane session established by /api/auth/session.
       VSSupabase.auth.onAuthStateChange(function(event, session) {
         if (event === 'SIGNED_OUT' && !session) {
-          showAuth();
+          showAuth('guest');
           switchTab('login');
         }
       });
@@ -501,7 +501,17 @@
         }
 
         // Phase 38: single bootstrap RPC combines vault_members + recent point_events
-        const { data: boot } = await VSSupabase.rpc('get_member_bootstrap');
+        let boot, bootstrapError;
+        try {
+          const result = await VSSupabase.rpc('get_member_bootstrap');
+          boot = result && result.data;
+          bootstrapError = !result || result.error || !boot || (boot.error && boot.error !== 'no_member');
+        } catch (_) { bootstrapError = true; }
+        if (bootstrapError || (!boot.member && boot.error !== 'no_member')) {
+          showAuth('unavailable');
+          switchTab('membership-unavailable');
+          return;
+        }
         const row = boot?.member || null;
 
         if (row) {
@@ -554,7 +564,7 @@
         }
 
         // Obelisk-authenticated identity without a Vault Membership profile → complete site-owned onboarding
-        showAuth();
+        showAuth('verified');
         switchTab('oauth-complete');
         // Pre-fill the handle from verified Obelisk/Supabase compatibility metadata when available
         const oauthName = window.VSObeliskIdentity?.name || session.user.user_metadata?.display_name || session.user.user_metadata?.full_name || session.user.user_metadata?.name || '';

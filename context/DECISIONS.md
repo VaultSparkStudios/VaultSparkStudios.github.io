@@ -1,3 +1,8 @@
+<!-- S420-E6-staging-checkpoint-20261209 -->
+## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
+
+Complete the existing verified staging installation with an explicitly attributed metadata recovery, preserving its failed assembly and all original inputs. Derive final served inventory from actual upload/readback evidence; keep the original prepared manifest intact. Maintain a single website sign-in action and plain Obelisk provider attribution. Preserve reserved-handle safeguards and use the founder-approved isolated passkey interaction without importing a personal browser profile.
+
 <!-- Earlier decision blocks preserved verbatim in context/archive/DECISIONS_before_S397_closeout.md. -->
 
 > Older entries through S402 live verbatim in `context/archive/DECISIONS_S1-S402.md` (exact pre-rotation snapshot). Recent complete entries follow.
@@ -1527,3 +1532,14 @@ The existing canonical request-limit SQL was applied on staging and production, 
 The founder subsequently approved a separate, source-pinned current verification path. Keep the historical path and its evidence intact. Current staging preservation covers the website's actual dependencies and retains observations of unrelated workloads without claiming to preserve every shared-server project. Source review and offline checks do not replace fresh installation or genuine account acceptance.
 
 Exclude identity and private-account routes from document prefetch and prerender. Only a real main-frame document navigation starts the observed sign-in flow; speculative responses do not establish authentication authority. Provider origin, request binding, same-actor correlation and normal logout checks remain required. Wait for rendered provider controls before selecting the existing authenticator method. This changes neither membership pricing nor identity ownership, and authorizes no model inference or new spending.
+
+
+### S419 continuation — durable website auth state — 2026-12-08
+
+Under the founder’s approved sign-in repair scope, reuse the existing SQLite Durable Object binding for atomic one-use flow state and immediate website session reads/revocation. Do not import legacy KV sessions: stale revoked values cannot safely become new session authority. Existing website sessions therefore require one fresh Obelisk sign-in. Keep Obelisk identity/passkeys, signed context, nonce and PKCE checks unchanged, and introduce no new resources or spending. Authentication routes remain network owned in the service worker. This is a source decision; staging and production acceptance are still pending.
+
+## Welcome and Vault home direction — December 9, 2026
+
+Follow the founder's request for a clearer welcome and useful Vault home with important-area navigation and favorites remembered across devices. Reuse existing owner-scoped preferences and browser backup; show synchronization failures honestly. Offer profile setup only after an authoritative missing-member result, with retry for unavailable or uncertain responses. Verified users should not see conflicting guest sign-in controls.
+
+Use one primary website sign-in action with plain Obelisk attribution; avoid a second interactive provider action when the website already owns the same destination. Do not imply a verified badge or provider capability that is absent. Preserve reserved-handle safeguards and existing entitlements; neither missing staging data nor a production owner association authorizes profile cloning or administrative access. Branding and owner-contract messages remain delivered questions, not adopted policy. Working pixels, real actor progress, installed code and final release acceptance remain separate.

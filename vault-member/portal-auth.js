@@ -36,7 +36,36 @@
     };
 
     // ── UI helpers ──────────────────────────────────────────────
-    function showAuth() {
+    function showAuth(mode) {
+      if (!mode && window.VSSignedInState?.getSession()) mode = 'unavailable';
+      if (typeof resetVaultHome === 'function') resetVaultHome();
+      _currentMember = null;
+      const verified = mode === 'verified' || mode === 'unavailable';
+      // Retry only the member handoff context, never stale OAuth response parameters.
+      const retry = document.querySelector('#panel-membership-unavailable .auth-submit');
+      if (retry) {
+        const params = new URLSearchParams(location.search);
+        const target = new URL('/vault-member/', location.origin);
+        const raw = params.get('return') || params.get('next');
+        if (raw && raw.length <= 1024 && raw.startsWith('/') && !raw.startsWith('//') && !/[\r\n\\]/.test(raw)) {
+          try {
+            const next = new URL(raw, location.origin);
+            if (next.origin === location.origin && /^\/vault-member\/.+/.test(next.pathname) && !['return', 'next', 'code', 'state', 'auth_error'].some(key => next.searchParams.has(key))) target.searchParams.set('return', next.pathname + next.search + next.hash);
+          } catch (_) {}
+        }
+        const ref = params.get('ref');
+        if (ref && /^[a-zA-Z0-9_]{1,32}$/.test(ref)) target.searchParams.set('ref', ref);
+        if ((target.pathname + target.search).length > 1024) target.searchParams.delete('return');
+        retry.href = target.pathname + target.search;
+      }
+      const authView = document.getElementById('auth-view');
+      authView.dataset.access = verified ? mode : 'guest';
+      document.querySelectorAll('#auth-view .auth-tabs').forEach(el => { el.hidden = verified; });
+      document.body.classList.toggle('vault-identity-ready', verified);
+      const heading = document.getElementById('member-heading');
+      if (heading) heading.innerHTML = verified ? 'Welcome<br />to <em>your Vault.</em>' : 'Your place<br />in <em>the Vault.</em>';
+      const deck = document.querySelector('.member-access-deck');
+      if (deck) deck.textContent = verified ? 'You’re signed in with your Studio account. Your Vault profile is your home for saved favorites, earned progress and the work you care about.' : 'A home for your favorite games, studio projects and the progress you earn. One Studio account. Your own place in the Vault.';
       // Phase 10: tear down realtime channel on logout/auth switch
       if (_pulseChannel) { VSSupabase.removeChannel(_pulseChannel); _pulseChannel = null; }
       // Feature 3: tear down notification realtime channel
@@ -48,13 +77,15 @@
       const bellWrap = document.getElementById('notif-bell-wrap');
       if (bellWrap) bellWrap.style.display = 'none';
       const _navSignIn = document.getElementById('nav-signin-link');
-      if (_navSignIn) _navSignIn.style.display = '';
+      if (_navSignIn) _navSignIn.style.display = verified ? 'none' : '';
       const _navJoin = document.getElementById('nav-join-btn');
-      if (_navJoin) _navJoin.style.display = '';
+      if (_navJoin) _navJoin.style.display = verified ? 'none' : '';
     }
 
     function showDashboard(member) {
       _currentMember = member;
+      document.body.classList.add('vault-identity-ready');
+      document.getElementById('auth-view').dataset.access = 'member';
 
       // A member in their first three days with Vault Initiation unfinished
       // gets a quiet first session: the inline quest owns attention, so the
@@ -79,6 +110,10 @@
       if (_navJoin2) _navJoin2.style.display = 'none';
 
       const rank     = VS.getRank(member.points);
+      const rankSummary = document.getElementById('vault-home-rank');
+      if (rankSummary) rankSummary.textContent = rank.name + ' · ' + member.points + ' pts';
+      const profileDetails = document.getElementById('vault-profile-details');
+      if (profileDetails && !profileDetails.dataset.ready) { profileDetails.open = false; profileDetails.dataset.ready = 'true'; }
       const nextRank = VS.getNextRank(member.points);
       const progress = VS.getRankProgress(member.points);
       const createdDate = new Date(member.createdAt);
@@ -184,6 +219,7 @@
         .eq('user_id', member._id)
         .maybeSingle()
         .then(({ data: sub, error }) => {
+          if (_currentMember !== member) return;
           if (error) throw error;
           const planKey   = sub ? VSMembership.getActivePlanKey(sub) : rowPlanKey;
           const isSparked = VSMembership.isVaultSparkedPlan(planKey);
@@ -214,6 +250,7 @@
           // Studio Access panel — update with authoritative plan
           if (typeof loadStudioAccessPanel === 'function') loadStudioAccessPanel(planKey, rank.name);
         }).catch(() => {
+          if (_currentMember !== member) return;
           if (sparkedBadge) sparkedBadge.style.display = 'none';
           if (ctaPanel)     ctaPanel.style.display     = '';
           if (proCtaPanel)  proCtaPanel.style.display  = 'none';
@@ -225,6 +262,7 @@
           member.plan_key   = 'free';
           member.is_pro     = false;
           updateVaultStatusPanel(member, { isSparked: false });
+          setPanelText('vault-home-plan', 'Membership status unavailable');
           updateClaimCenter(member, { isSparked: false });
           if (typeof loadStudioAccessPanel === 'function') loadStudioAccessPanel('free', rank.name);
         });
@@ -300,6 +338,7 @@
       setInfo('info-days',          daysInVault === 0 ? 'Joined today' : daysInVault + (daysInVault === 1 ? ' day' : ' days'));
       setInfo('info-member-number', member.member_number ? '#' + member.member_number + (member.member_number <= 100 ? ' — Founding Member ✦' : '') : '—');
       updateVaultStatusPanel(member, { isSparked: member.is_sparked });
+      setPanelText('vault-home-plan', 'Checking your plan…');
       updateClaimCenter(member, { isSparked: member.is_sparked });
 
       // Check for rank-up (delayed so dashboard renders first)
@@ -353,7 +392,7 @@
       // remembered tab; admin is never deep-linkable for non-admins.
       const hashTab = (window.location.hash || '').slice(1);
       const deepTab = hashTab && hashTab !== 'admin' && document.getElementById('tab-dash-' + hashTab) ? hashTab : null;
-      const savedTab = localStorage.getItem('vs_active_tab');
+      const savedTab = localStorage.getItem('vs_active_tab_' + member._id);
       if (deepTab) switchDashTab(deepTab);
       else if (savedTab && savedTab !== 'dashboard' && savedTab !== 'admin') switchDashTab(savedTab);
 
@@ -385,6 +424,7 @@
 
       // Return loop: since-last-visit, Vault Initiation, season, rival, games.
       if (window.VSPortalLoop) VSPortalLoop.onDashboard(member);
+      if (typeof renderVaultHome === 'function') renderVaultHome(member);
     }
 
     // ── Current member reference (for card generation etc.) ──────

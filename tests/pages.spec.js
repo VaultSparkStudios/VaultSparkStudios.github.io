@@ -84,10 +84,20 @@ test.describe('Miscellaneous pages', () => {
           return { origin: url.origin, path: url.pathname, intent: url.searchParams.get('intent'), destination: url.searchParams.get('return') };
         }).toEqual({ origin, path: '/login', intent, destination });
       }
-      const seal = gateway.locator('[data-obelisk-seal]');
-      await expect(seal).toHaveCount(1);
-      await expect(seal).toHaveAttribute('data-rp', 'vaultsparkstudios-website');
-      await expect(seal).toHaveAttribute('data-login-url', await signin.getAttribute('href'));
+      // The website owns the single sign-in action. Obelisk attribution is a
+      // plain information link, not a second SDK control or verification proof.
+      const providerNote = gateway.locator('[data-obelisk-provider-note]');
+      await expect(providerNote).toBeVisible();
+      await expect(providerNote).toHaveText('One Studio account. Secure sign-in with Obelisk');
+      const providerInfo = providerNote.getByRole('link', { name: 'About Obelisk account security (opens in a new tab)' });
+      await expect(providerInfo).toHaveAttribute('href', 'https://obeliskgate.com/');
+      await expect(providerInfo).toHaveAttribute('target', '_blank');
+      await expect(providerInfo).toHaveAttribute('rel', 'noopener noreferrer');
+      await expect(gateway.locator('[data-obelisk-seal], iframe')).toHaveCount(0);
+      await expect.poll(() => gateway.locator('a[href]').evaluateAll(links => links.filter(link => {
+        const url = new URL(link.href);
+        return url.origin === location.origin && /^\/login\/?$/.test(url.pathname) && url.searchParams.get('intent') === 'signin';
+      }).length)).toBe(1);
       const apply = gateway.getByRole('link', { name: /Request investor access/ });
       await expect(apply).toBeVisible();
       await expect(apply).toHaveAttribute('href', '/investor-portal/apply/?' + new URLSearchParams({ next: journey.destination }));

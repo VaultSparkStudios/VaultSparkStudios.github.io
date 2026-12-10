@@ -8,6 +8,8 @@
  * Supabase session for those existing policies.
  */
 
+import { authFlowCreate, authFlowClaim, authSessionCreate, authSessionRead, authSessionUpdate, authSessionRevoke, authSessionRefreshAcquire, authSessionRefreshRelease } from './auth-state-store.mjs';
+
 const DEFAULTS = Object.freeze({
   issuer: 'https://obeliskgate.com',
   clientId: 'vaultsparkstudios-website',
@@ -225,8 +227,8 @@ function errorReturnPath(flow, code, detail) {
   return `${target.pathname}${target.search}${target.hash}`;
 }
 
-// A signed browser context can recover an expired/missing KV record, but cannot
-// authorize a callback. Nonce and PKCE remain exclusively in the one-use KV flow.
+// Signed browser context supports safe recovery, never callback authority.
+// Nonce and PKCE remain exclusively in the atomic one-use Durable Object flow.
 async function readFlowCookie(value, env) {
   const plain = await verifySignedValue(value, env);
   if (!plain) return null;
@@ -663,7 +665,7 @@ async function refreshSupabaseSession(refreshToken, { config, fetchImpl = fetch 
 
 async function startLogin(request, env, fetchImpl) {
   const config = authConfig(env);
-  if (!env.RATE_LIMIT) return json({ ok: false, code: 'auth_store_missing' }, 503);
+  if (!env.FORM_RATE_LIMIT) return json({ ok: false, code: 'auth_store_missing' }, 503);
   if (!signingSecret(env)) return json({ ok: false, code: 'auth_signing_key_missing' }, 503);
   const url = new URL(request.url);
   const returnTo = safeReturnPath(url.searchParams.get('return') || url.searchParams.get('next'), '/sign-in/');
@@ -712,25 +714,14 @@ async function startLogin(request, env, fetchImpl) {
     }, 503);
   }
 
-  // S319 — the OTHER half of the live 500. Free-tier KV allows ~1,000 writes a
-  // day, and the /v/rum beacon was writing a rate-limit counter on every single
-  // request against this same namespace. Once the quota was exhausted this
-  // `.put()` rejected, the rejection escaped, and sign-in returned Cloudflare
-  // 1101 / HTTP 500 — a telemetry endpoint taking down authentication.
-  //
-  // Unlike the beacon this cannot fail open: without a persisted flow record the
-  // callback has no nonce or PKCE verifier to verify against, so continuing
-  // would start a login that can never complete securely. It fails CLOSED, but
-  // as a named 503 rather than a crash.
+  // Persist in the strongly consistent existing Durable Object namespace before
+  // redirect. KV visibility and its shared telemetry quota are not auth authority.
   try {
-    await env.RATE_LIMIT.put(`auth:flow:${state}`, JSON.stringify({ nonce, verifier, returnTo, intent }), {
-      expirationTtl: FLOW_TTL_SECONDS,
-    });
+    await authFlowCreate(env, state, { nonce, verifier, returnTo, intent });
   } catch (error) {
     return json({
       ok: false,
       code: 'auth_store_unavailable',
-      detail: String(error?.message || error).slice(0, 120),
     }, 503);
   }
   const authorize = new URL(discovery.authorization_endpoint);
@@ -779,39 +770,24 @@ async function finishLogin(request, env, fetchImpl) {
   const fail = (context, code, detail) => redirect(errorReturnPath(context, code, detail), {
     'Set-Cookie': cookie(config.flowCookieName, '', { clear: true }),
   });
-  if (!state || state !== browserFlow?.state || !env.RATE_LIMIT) return fail(null, 'state_invalid');
-  // S321 — the CALLBACK leg of the same crash class S319 fixed in startLogin.
-  // `.delete()` is a KV *write*, so the free-tier write-quota exhaustion that took
-  // sign-in down in S319 rejects here exactly as it did there. Left unguarded, the
-  // rejection escaped finishLogin → handleObeliskAuthRequest → the Worker fetch
-  // handler (which has no last-resort catch), and Cloudflare answered 1101 /
-  // HTTP 500. S319 hardened only the start leg; this is the costlier one, because
-  // the member has already completed the passkey ceremony by the time they arrive.
-  //
-  // Same rule as S319: a dependency being down is a KNOWN state, not an unhandled
-  // error. It degrades to the identical honest named 503 the start leg uses. It
-  // fails CLOSED — without the flow record there is no nonce or PKCE verifier to
-  // verify against, so continuing would finish a login that cannot be trusted.
-  let flowRaw;
+  if (!state || state !== browserFlow?.state) return fail(null, 'state_invalid');
+  // An incomplete/speculative callback is not authority to consume a valid
+  // one-use flow. Keep its signed browser context for the actual terminal leg.
+  const providerError = url.searchParams.has('error');
+  const code = url.searchParams.get('code');
+  if (!providerError && (!code || code.length > 4096)) {
+    return redirect(errorReturnPath(browserFlow.context, 'code_missing'));
+  }
+  // Atomic claim returns the server-held nonce/PKCE to exactly one terminal
+  // callback. A missing/unavailable durable store never falls back to KV.
+  let flow;
   try {
-    flowRaw = await env.RATE_LIMIT.get(`auth:flow:${state}`);
-    await env.RATE_LIMIT.delete(`auth:flow:${state}`);
+    flow = await authFlowClaim(env, state);
   } catch (error) {
     return json({
       ok: false,
       code: 'auth_store_unavailable',
-      detail: String(error?.message || error).slice(0, 120),
     }, 503);
-  }
-  let flow = null;
-  if (flowRaw) {
-    try {
-      flow = JSON.parse(flowRaw);
-    } catch (_) {
-      // The key was already deleted above; a second delete is redundant, and as a
-      // KV write it was itself an unguarded throw on the same quota condition.
-      return fail(browserFlow.context, 'flow_expired');
-    }
   }
   if (!flow || typeof flow !== 'object' || !/^[A-Za-z0-9_-]{43}$/.test(flow.nonce)
     || !/^[A-Za-z0-9_-]{64}$/.test(flow.verifier)) return fail(browserFlow.context, 'flow_expired');
@@ -820,9 +796,7 @@ async function finishLogin(request, env, fetchImpl) {
   if (browserFlow.context && JSON.stringify(recoveryContext(flow)) !== JSON.stringify(browserFlow.context)) {
     return fail(browserFlow.context, 'state_invalid');
   }
-  if (url.searchParams.has('error')) return fail(flow, 'provider_denied');
-  const code = url.searchParams.get('code');
-  if (!code || code.length > 4096) return fail(flow, 'code_missing');
+  if (providerError) return fail(flow, 'provider_denied');
 
   let plane = 'exchange';
   try {
@@ -857,10 +831,10 @@ async function finishLogin(request, env, fetchImpl) {
       supabase,
       link,
     };
-    await env.RATE_LIMIT.put(`auth:session:${sessionId}`, JSON.stringify(record), { expirationTtl: SESSION_TTL_SECONDS });
+    await authSessionCreate(env, sessionId, record);
     await recordJourney(env, 'callback');
     const headers = new Headers({ Location: safeReturnPath(flow.returnTo), 'Cache-Control': 'no-store', Vary: 'Cookie' });
-    headers.append('Set-Cookie', cookie(config.cookieName, await signedValue(sessionId, env)));
+    headers.append('Set-Cookie', cookie(config.cookieName, await signedValue('v3.' + sessionId, env)));
     headers.append('Set-Cookie', cookie(config.flowCookieName, '', { clear: true }));
     return new Response(null, { status: 302, headers });
   } catch (error) {
@@ -874,13 +848,13 @@ async function finishLogin(request, env, fetchImpl) {
 
 async function loadSession(request, env) {
   const config = authConfig(env);
-  if (!env.RATE_LIMIT) return null;
   const signed = parseCookies(request)[config.cookieName];
-  const sessionId = await verifySignedValue(signed, env);
-  if (!sessionId || !/^[A-Za-z0-9_-]{40,64}$/.test(sessionId)) return null;
-  const raw = await env.RATE_LIMIT.get(`auth:session:${sessionId}`);
-  if (!raw) return null;
-  try { return { sessionId, record: JSON.parse(raw), config }; } catch (_) { return null; }
+  const value = await verifySignedValue(signed, env);
+  // Legacy KV cookies deliberately require fresh sign-in. A cached, previously
+  // revoked legacy record cannot safely be imported as new session authority.
+  if (!value || !/^v3\.[A-Za-z0-9_-]{43}$/.test(value)) return null;
+  const sessionId = value.slice(3), stored = await authSessionRead(env, sessionId);
+  return stored ? { sessionId, record: stored.record, revision: stored.revision, config } : null;
 }
 
 /**
@@ -907,7 +881,7 @@ export function supabaseSessionFresh(session, now = Date.now(), skewMs = REFRESH
   return Math.min(...candidates) > now + skewMs;
 }
 
-async function refreshSessionIfNeeded(loaded, env, fetchImpl) {
+async function refreshSessionOwned(loaded, env, fetchImpl, owner = null) {
   const { sessionId, record, config } = loaded;
   const now = Date.now();
   if (!record?.obelisk?.sub || !record?.supabase?.user?.id) return null;
@@ -962,8 +936,31 @@ async function refreshSessionIfNeeded(loaded, env, fetchImpl) {
     record.supabase = renewed;
   }
   record.lastSeenAt = now;
-  await env.RATE_LIMIT.put(`auth:session:${sessionId}`, JSON.stringify(record), { expirationTtl: SESSION_TTL_SECONDS });
-  return loaded;
+  const updated = await authSessionUpdate(env, sessionId, record, loaded.revision, owner);
+  if (!updated || !supabaseSessionFresh(updated.record.supabase, now)
+      || updated.record.obelisk.idTokenExpiresAt <= now + REFRESH_SKEW_MS) return null;
+  return { ...loaded, record: updated.record, revision: updated.revision };
+}
+
+async function refreshSessionIfNeeded(loaded, env, fetchImpl) {
+  const now = Date.now(), record = loaded.record;
+  const fresh = value => value?.obelisk?.idTokenExpiresAt > Date.now() + REFRESH_SKEW_MS && supabaseSessionFresh(value?.supabase);
+  if (record.obelisk.idTokenExpiresAt > now + REFRESH_SKEW_MS && supabaseSessionFresh(record.supabase, now)) return refreshSessionOwned(loaded, env, fetchImpl);
+  // Acquire ownership before touching a rotating provider token. A concurrent
+  // request never submits the same refresh token or revokes the winner's record.
+  const owner = randomToken(), status = await authSessionRefreshAcquire(env, loaded.sessionId, loaded.revision, owner);
+  if (status === 'busy') throw new Error('auth_refresh_busy');
+  if (status === 'conflict') {
+    const current = await authSessionRead(env, loaded.sessionId);
+    return current && fresh(current.record) ? { ...loaded, ...current } : null;
+  }
+  if (status !== 'acquired') return null;
+  try { return await refreshSessionOwned(loaded, env, fetchImpl, owner); }
+  finally {
+    // A failed release merely leaves the bounded 60-second lease in place.
+    // It cannot authorize an expired pair or resurrect a revoked session.
+    await authSessionRefreshRelease(env, loaded.sessionId, loaded.revision, owner).catch(() => {});
+  }
 }
 
 export async function authenticateObeliskRequest(request, env, { fetchImpl = fetch } = {}) {
@@ -973,16 +970,18 @@ export async function authenticateObeliskRequest(request, env, { fetchImpl = fet
     const refreshed = await refreshSessionIfNeeded(loaded, env, fetchImpl);
     if (refreshed) return refreshed;
   } catch (error) {
+    if (error?.message === 'auth_refresh_busy' || error?.message === 'auth_state_unavailable') throw error;
     console.error('Obelisk session refresh failed', { code: error?.message || 'unknown' });
   }
-  await env.RATE_LIMIT?.delete(`auth:session:${loaded.sessionId}`);
+  // A provider error/invalid_grant is ambiguous, not authority to revoke shared
+  // state. No stale bearer is returned; explicit logout remains unconditional.
   return null;
 }
 
 /**
  * RFC 7009 token revocation at Obelisk.
  *
- * Deleting our KV record only ends OUR session — it leaves the provider grant
+ * Revoking our local record only ends OUR session — it leaves the provider grant
  * and its refresh token alive, so "sign out" did not sign the user out of
  * anything durable. This revokes at the source.
  *
@@ -1093,8 +1092,12 @@ function sameOriginMutation(request) {
 
 export async function handleObeliskAuthRequest(request, env, _ctx, { fetchImpl = fetch } = {}) {
   const url = new URL(request.url);
+  const speculative = /prefetch|prerender/i.test((request.headers.get('Sec-Purpose') || '') + ' ' + (request.headers.get('Purpose') || ''));
+  if (['/login', '/login/', '/auth/callback', '/auth/callback/'].includes(url.pathname) && speculative) {
+    return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+  }
   if (url.pathname === '/login' || url.pathname === '/login/') {
-    if (request.method !== 'GET' && request.method !== 'HEAD') return json({ ok: false, code: 'method_not_allowed' }, 405);
+    if (request.method !== 'GET') return json({ ok: false, code: 'method_not_allowed' }, 405);
     return startLogin(request, env, fetchImpl);
   }
   if (url.pathname === '/auth/callback' || url.pathname === '/auth/callback/') {
@@ -1109,11 +1112,15 @@ export async function handleObeliskAuthRequest(request, env, _ctx, { fetchImpl =
   if (url.pathname === '/api/auth/logout') {
     if (request.method !== 'POST' || !sameOriginMutation(request)) return json({ ok: false, code: 'invalid_logout_request' }, 403);
     const config = authConfig(env);
-    const loaded = await loadSession(request, env);
+    let loaded, storeReadFailed = false;
+    try { loaded = await loadSession(request, env); } catch { storeReadFailed = true; }
     let providerLogout = { attempted: false, reason: 'no_session', revoked: [], failed: [] };
     let endSession = null;
-    let storeCleared = true;
+    let storeCleared = !storeReadFailed;
     if (loaded) {
+      // Make local revocation visible before provider I/O. Tokens needed for
+      // provider revocation remain in this request's private in-memory record.
+      try { await authSessionRevoke(env, loaded.sessionId); } catch { storeCleared = false; }
       // Revoke BEFORE dropping the record. The record is the only place the
       // tokens exist, so deleting first would strand a live provider grant we
       // can no longer revoke. Revocation is non-fatal by construction, so this
@@ -1124,24 +1131,8 @@ export async function handleObeliskAuthRequest(request, env, _ctx, { fetchImpl =
       } catch (_) {
         endSession = null;
       }
-      // S321 — third instance of the S319 KV-write crash class. This one cannot
-      // simply 503: the browser-side logout (clearing the signed cookie below)
-      // is the part that actually ends the member's session, and it succeeds
-      // regardless of KV. Failing the whole request would leave the credential
-      // sitting in the browser — strictly worse than a degraded store delete.
-      //
-      // So it degrades instead of throwing, and REPORTS the degradation rather
-      // than claiming a clean logout (CANON-031). The orphaned record is
-      // unreachable once the cookie is gone — no one holds its session id — and
-      // it expires on its own TTL.
-      try {
-        await env.RATE_LIMIT?.delete(`auth:session:${loaded.sessionId}`);
-      } catch (error) {
-        console.error('Obelisk logout: session record delete failed', {
-          code: String(error?.message || error).slice(0, 120),
-        });
-        storeCleared = false;
-      }
+      // Cookie clearing remains possible during a store outage, but the response
+      // reports storeCleared:false instead of claiming server revocation.
       await recordJourney(env, 'logout', providerLogout);
     }
     return json({ ok: true, providerLogout, endSession, storeCleared }, 200, {
@@ -1150,7 +1141,9 @@ export async function handleObeliskAuthRequest(request, env, _ctx, { fetchImpl =
   }
   if (request.method !== 'GET') return json({ ok: false, code: 'method_not_allowed' }, 405);
   if (url.pathname === '/api/auth/progression' && url.search) return json({ ok: false, code: 'invalid_request' }, 400);
-  const loaded = await authenticateObeliskRequest(request, env, { fetchImpl });
+  let loaded;
+  try { loaded = await authenticateObeliskRequest(request, env, { fetchImpl }); }
+  catch { return json({ ok: false, code: 'auth_store_unavailable' }, 503); }
   // Ambient identity is a public projection, so anonymous is a successful
   // null identity (avoids noisy browser 401s). The credential-bearing session
   // endpoint remains a strict 401 when the signed edge session is absent.

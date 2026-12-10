@@ -177,6 +177,7 @@
     if (select && window.VSTheme) {
       select.value = window.VSTheme.get();
       select.addEventListener('change', function () { window.VSTheme.set(select.value); });
+      window.addEventListener('vs:theme-changed', function (event) { select.value = event.detail && event.detail.theme || window.VSTheme.get(); });
     }
     initGateway(); initApplication(); initNavigation();
   }
