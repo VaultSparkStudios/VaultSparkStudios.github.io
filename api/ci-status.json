@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T11:55:33.380Z",
+  "generatedAt": "2026-12-10T12:07:00.346Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -15,9 +15,9 @@
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "in_progress",
+  "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 2 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 2 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 58.7,
+    "newestAgeHours": 58.9,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -37,10 +37,10 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-10T11:48:18Z",
+      "status": "failure",
+      "rawStatus": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-10T12:04:45Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48539059153",
       "headSha": "fa4c5683685ed1caabcdeaa3694c2d24a07a8de8",
       "event": "push"
@@ -60,7 +60,7 @@
       "status": "in_progress",
       "rawStatus": "in_progress",
       "conclusion": null,
-      "updatedAt": "2026-12-10T11:48:18Z",
+      "updatedAt": "2026-12-10T12:00:37Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48539059226",
       "headSha": "fa4c5683685ed1caabcdeaa3694c2d24a07a8de8",
       "event": "push"
@@ -89,7 +89,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.4,
+      "ageHours": 0.59,
       "staleAfterHours": 48
     },
     {
@@ -102,7 +102,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 2.61,
+      "ageHours": 2.8,
       "staleAfterHours": 48
     },
     {
@@ -115,7 +115,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 4.98,
+      "ageHours": 5.17,
       "staleAfterHours": 48
     },
     {
@@ -150,7 +150,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 4.64,
+      "ageHours": 4.83,
       "staleAfterHours": 48
     },
     {
@@ -174,7 +174,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 5.26,
+      "ageHours": 5.45,
       "staleAfterHours": 48
     },
     {
@@ -198,7 +198,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 5.33,
+      "ageHours": 5.52,
       "staleAfterHours": 48
     },
     {
@@ -211,7 +211,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 4.95,
+      "ageHours": 5.14,
       "staleAfterHours": 48
     },
     {
@@ -235,7 +235,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.22,
+      "ageHours": 3.41,
       "staleAfterHours": 48
     },
     {
@@ -248,13 +248,13 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 5.27,
+      "ageHours": 5.46,
       "staleAfterHours": 48
     },
     {
       "name": "uptime-probe",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-10T11:36:31Z",
+      "lastUpdatedAt": "2026-12-10T12:03:45Z",
       "recentConclusions": [
         "success",
         "success",
@@ -263,7 +263,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.32,
+      "ageHours": 0.05,
       "staleAfterHours": 48
     },
     {
