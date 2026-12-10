@@ -112,17 +112,33 @@ export function compareRoute(prod, staging) {
   };
 }
 
+// S421: one dropped connection made a healthy origin read as unreachable (the
+// operator publisher then rolled back a good root three times). Retry only a
+// thrown fetch/read — never an HTTP status — with a fresh 8s bound per attempt,
+// so a down origin still fails within ~30s and every status is reported as-is.
+export async function fetchWithRetry(url, init, read, { attempts = 3, backoffMs = 1500, fetchImpl = fetch } = {}) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const res = await fetchImpl(url, { ...init, signal: AbortSignal.timeout(8000) });
+      return await read(res);
+    } catch (error) {
+      lastError = error;
+      if (attempt < attempts) await new Promise((resolve) => setTimeout(resolve, backoffMs));
+    }
+  }
+  throw lastError;
+}
+
 async function fetchRoute(base, route) {
   // S192: never throw on an unreachable origin — a hung/down Hetzner staging box
   // must still yield a writable result (status 0, reachable:false) so the feed
   // refreshes honestly instead of crashing and freezing its timestamp.
   try {
-    const res = await fetch(`${base}${route}`, {
+    return await fetchWithRetry(`${base}${route}`, {
       redirect: 'follow',
       headers: { 'user-agent': 'VaultSpark staging parity checker' },
-      signal: AbortSignal.timeout(8000),
-    });
-    return {
+    }, async (res) => ({
       route,
       status: res.status,
       reachable: true,
@@ -130,7 +146,7 @@ async function fetchRoute(base, route) {
       cspMode: nonceWorkerCspSafe(res.headers.get('content-security-policy') || '') ? 'dynamic-worker' : 'static',
       headers: securityHeaders(res.headers),
       html: await res.text(),
-    };
+    }));
   } catch (err) {
     return { route, status: 0, reachable: false, headers: {}, html: '', error: String(err && err.name || err) };
   }
@@ -138,13 +154,11 @@ async function fetchRoute(base, route) {
 
 async function fetchBuildSha(base) {
   try {
-    const res = await fetch(`${base}/api/build-sha.json`, {
+    const payload = await fetchWithRetry(`${base}/api/build-sha.json`, {
       redirect: 'follow',
       headers: { 'user-agent': 'VaultSpark staging parity checker' },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) return null;
-    const payload = await res.json();
+    }, async (res) => (res.ok ? res.json() : null));
+    if (!payload) return null;
     return /^[0-9a-f]{40}$/i.test(payload?.sha || '') ? payload.sha : null;
   } catch {
     return null;
@@ -153,13 +167,11 @@ async function fetchBuildSha(base) {
 
 async function fetchArtifactManifest(base) {
   try {
-    const res = await fetch(`${base}/api/candidate-artifact-manifest.json`, {
+    const payload = await fetchWithRetry(`${base}/api/candidate-artifact-manifest.json`, {
       redirect: 'follow',
       headers: { 'user-agent': 'VaultSpark staging parity checker' },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) return null;
-    const payload = await res.json();
+    }, async (res) => (res.ok ? res.json() : null));
+    if (!payload) return null;
     return /^[0-9a-f]{64}$/i.test(payload?.root || '') && Number.isInteger(payload?.leafCount) ? payload : null;
   } catch {
     return null;
@@ -247,12 +259,11 @@ async function fetchSitemapRoutes(origin) {
   // Same never-throw contract as fetchRoute: an unreachable origin yields null,
   // which compareSurfaces() reports as `uncomparable` rather than as parity.
   try {
-    const res = await fetch(`${origin}/sitemap.xml`, {
+    const xml = await fetchWithRetry(`${origin}/sitemap.xml`, {
       headers: { 'user-agent': 'VaultSpark staging parity checker' },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) return null;
-    return parseSitemapRoutes(await res.text(), [PROD, STAGING]);
+    }, async (res) => (res.ok ? res.text() : null));
+    if (xml === null) return null;
+    return parseSitemapRoutes(xml, [PROD, STAGING]);
   } catch {
     return null;
   }
@@ -394,6 +405,21 @@ if (SELF_TEST) {
     })()],
     ['reachable but mismatched → yellow', classifyStatus([compareRoute(reachable, { ...reachable, html: '<script src="assets/ambient.shell-zzzzzzzzzz.js"></script>' })]) === 'yellow'],
   ];
+  // S421 retry contract: a transient thrown fetch recovers; an HTTP status is never retried.
+  {
+    let calls = 0;
+    const flaky = async () => { calls += 1; if (calls < 3) throw new TypeError('fetch failed'); return { status: 200 }; };
+    const recovered = await fetchWithRetry('https://x.test/', {}, async (res) => res.status, { backoffMs: 0, fetchImpl: flaky });
+    cases.push(['a transient dropped connection is retried, not reported unreachable', recovered === 200 && calls === 3]);
+    let statusCalls = 0;
+    const down = async () => { statusCalls += 1; return { status: 503 }; };
+    const status = await fetchWithRetry('https://x.test/', {}, async (res) => res.status, { backoffMs: 0, fetchImpl: down });
+    cases.push(['an HTTP failure status is reported as-is without retry', status === 503 && statusCalls === 1]);
+    let deadCalls = 0;
+    const dead = async () => { deadCalls += 1; throw new TypeError('fetch failed'); };
+    const threw = await fetchWithRetry('https://x.test/', {}, async (res) => res.status, { backoffMs: 0, fetchImpl: dead }).then(() => false, () => true);
+    cases.push(['a persistently unreachable origin still fails after bounded attempts', threw && deadCalls === 3]);
+  }
   let failed = 0;
   for (const [name, ok] of cases) {
     console.log(`  ${ok ? 'ok' : 'fail'} ${name}`);

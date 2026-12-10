@@ -305,6 +305,23 @@ try {
   const remoteFileCount = acknowledgement.remoteFileCount;
   if (remoteFileCount !== manifest.length) throw new Error(`remote file count ${remoteFileCount} does not match bounded manifest ${manifest.length}`);
 
+  // S421: activation reloads the shared Caddy server ("stopping apps"), and the
+  // public staging hostname can fail for several seconds afterwards. Probing at
+  // once judged a healthy root unreachable and rolled it back twice. Settle on
+  // three consecutive 200 responses (bounded at 90s) before the unchanged
+  // parity check; a root that never settles still fails that check.
+  {
+    const settleDeadline = Date.now() + 90_000;
+    let consecutive = 0;
+    while (consecutive < 3 && Date.now() < settleDeadline) {
+      try {
+        const response = await fetch('https://website.staging.vaultsparkstudios.com/', { redirect: 'manual', signal: AbortSignal.timeout(10_000), headers: { 'cache-control': 'no-cache' } });
+        consecutive = response.status === 200 ? consecutive + 1 : 0;
+      } catch { consecutive = 0; }
+      if (consecutive < 3) await new Promise(resolve => setTimeout(resolve, 2_000));
+    }
+    console.log(`deploy-staging: post-activation settle ${consecutive >= 3 ? 'reached' : 'not reached'} before parity`);
+  }
   checked(run(process.execPath, [path.join(packageRoot, 'scripts', 'check-staging-parity.mjs')], { cwd: packageRoot, timeout: 120_000 }), 'post-deploy staging parity');
   const parity = JSON.parse(fs.readFileSync(path.join(packageRoot, 'api', 'staging-health.json'), 'utf8'));
   const build = JSON.parse(fs.readFileSync(path.join(packageRoot, 'api', 'build-sha.json'), 'utf8'));
