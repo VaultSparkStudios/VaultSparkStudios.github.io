@@ -116,7 +116,7 @@ export function compareRoute(prod, staging) {
 // operator publisher then rolled back a good root three times). Retry only a
 // thrown fetch/read — never an HTTP status — with a fresh 8s bound per attempt,
 // so a down origin still fails within ~30s and every status is reported as-is.
-export async function fetchWithRetry(url, init, read, { attempts = 3, backoffMs = 1500, fetchImpl = fetch } = {}) {
+async function fetchWithRetry(url, init, read, { attempts = 3, backoffMs = 1500, fetchImpl = fetch } = {}) {
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
