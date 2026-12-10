@@ -4,13 +4,20 @@
   "source": "api/commit-map.json (theme-classified, public commit subjects only)",
   "kind": "feedback-provenance",
   "note": "Recent forge moves in the areas people flag. A correlation surface, not a per-ticket link.",
-  "themeCount": 3,
+  "themeCount": 4,
   "themes": [
     {
       "key": "conversion",
       "label": "Conversion",
-      "count": 2,
+      "count": 3,
       "commits": [
+        {
+          "sha": "41648ac4",
+          "move": "Tended",
+          "tone": "muted",
+          "summary": "refresh reviewed Linux vault-member baselines and record arc audit",
+          "ts": "2026-12-10T02:33:17.000Z"
+        },
         {
           "sha": "8581bb74",
           "move": "Tended",
@@ -24,6 +31,20 @@
           "tone": "fix",
           "summary": "make website sign-in state atomic and bypass auth caches",
           "ts": "2026-12-09T03:56:28.000Z"
+        }
+      ]
+    },
+    {
+      "key": "transparency",
+      "label": "Transparency",
+      "count": 1,
+      "commits": [
+        {
+          "sha": "3a808190",
+          "move": "Tended",
+          "tone": "muted",
+          "summary": "regenerate public intelligence from recovered project status",
+          "ts": "2026-12-10T02:35:12.000Z"
         }
       ]
     },
