@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "simulated": false,
-  "leadSlug": "anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician",
+  "leadSlug": "anthropic-bans-using-claude-chatbot-to-crack-encryption-systems",
   "stories": [
     {
       "slug": "anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician",
@@ -126,6 +126,128 @@
         "fellBack": false,
         "attempt": 2,
         "at": "2026-12-10T06:31:59.605Z",
+        "route": "cloudflare-workers-ai-free"
+      }
+    },
+    {
+      "slug": "anthropic-bans-using-claude-chatbot-to-crack-encryption-systems",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "midday",
+      "headline": "Feds Eye AI Crypto Crackdown",
+      "hook": ": Anthropic bans Claude for encryption research",
+      "tldr": ": Anthropic bans Claude for encryption research as NSA weighs restrictions",
+      "facts": [
+        {
+          "text": "The changes to Claude’s usage policy were announced as the US National Security Agency (NSA) reportedly weighed restrictions on AI-assisted research into cryptography and encryption.",
+          "sourceUrl": "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption"
+        },
+        {
+          "text": "Anthropic is banning the use of its flagship chatbot for research into cracking protections for secure communications and transactions across the internet, the company announced on Tuesday.",
+          "sourceUrl": "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "mara",
+          "direction": 0,
+          "horizon": 1,
+          "verdict": "fair",
+          "confidence": 0.8,
+          "position": "NSA weighs restrictions on AI-assisted cryptography research",
+          "sources": [
+            "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "horizon": 2,
+          "verdict": "underhyped",
+          "confidence": 0.9,
+          "position": "Anthropic bans Claude for encryption research, unlocking new security measures",
+          "sources": [
+            "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "mara",
+          "text": "The Receipt: what would prove Anthropic's ban on Claude for encryption research false?"
+        },
+        {
+          "personaId": "rex",
+          "text": "The Overhang: what new security measures will Anthropic's ban on Claude unlock?"
+        }
+      ],
+      "memeLine": {
+        "text": ": AI crypto crackdown coming",
+        "personaId": "mara"
+      },
+      "body": [
+        {
+          "voice": "mara",
+          "text": "Anthropic's ban on using Claude for encryption research is a significant move, but what does it really mean? As the US National Security Agency (NSA) reportedly weighs restrictions on AI-assisted research into cryptography and encryption, Anthropic is taking a proactive step."
+        },
+        {
+          "voice": "rex",
+          "text": "You are going to see a ripple effect from this ban, as companies and researchers scramble to find new ways to crack encryption codes. But Anthropic's move could also unlock new security measures, as the company focuses on developing more secure AI systems."
+        },
+        {
+          "voice": "mara",
+          "text": "The fine print is key here. According to the announcement, Anthropic is banning the use of its flagship chatbot for research into cracking protections for secure communications and transactions across the internet. But what about other potential uses for Claude?"
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-10--anthropic-bans-using-claude-chatbot-to-crack-encryption-systems.png",
+        "scene": "a researcher sitting in front of a computer, with a chatbot interface on the screen The composition shows researcher banning Claude.",
+        "alt": "a person looking at a computer screen with a chatbot conversation The composition shows researcher banning Claude.",
+        "anchors": [
+          "US National Security Agency",
+          "flagship chatbot",
+          "secure communications"
+        ],
+        "relationships": [
+          {
+            "id": "crypto-research",
+            "subject": [
+              "researcher"
+            ],
+            "action": [
+              "banning"
+            ],
+            "object": [
+              "Claude"
+            ],
+            "evidenceAnchorRefs": [
+              "US National Security Agency"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "4bb94973e7e7104e24335b25a066ce25d05180da8000c370258ac9df759ade9b",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.134
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The National Security Agency's approach to regulating AI",
+          "setup": "overly broad restrictions on AI research",
+          "payoff": "ineffective and overly restrictive regulations",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 2,
+        "at": "2026-12-10T12:30:20.925Z",
         "route": "cloudflare-workers-ai-free"
       }
     }
