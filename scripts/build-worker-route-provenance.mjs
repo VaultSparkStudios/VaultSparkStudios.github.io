@@ -138,25 +138,36 @@ export function deriveReceipt({ observations = [], observedAt = null, workerSour
   };
 }
 
+// S421 — a dropped connection is not an observation of the route. Retry only
+// thrown fetch errors (fresh timeout each attempt); an HTTP status, whatever it
+// is, is recorded on first sight and never retried.
+const PROBE_ATTEMPTS = 3;
+const PROBE_BACKOFF_MS = 1500;
+
 async function probeRoute(route, origin = PROD) {
   const started = Date.now();
-  try {
-    const response = await fetch(new URL(route.path, origin), {
-      method: route.method,
-      headers: { accept: route.contentType || '*/*', 'user-agent': 'VaultSparkWorkerProvenance/1.0' },
-      redirect: 'manual',
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      credentials: 'omit',
-    });
-    return {
-      id: route.id,
-      status: response.status,
-      contentType: response.headers.get('content-type'),
-      elapsedMs: Date.now() - started,
-    };
-  } catch (error) {
-    return { id: route.id, status: 0, elapsedMs: Date.now() - started, error: String(error?.message || error).slice(0, 120) };
+  let lastError;
+  for (let attempt = 1; attempt <= PROBE_ATTEMPTS; attempt += 1) {
+    try {
+      const response = await fetch(new URL(route.path, origin), {
+        method: route.method,
+        headers: { accept: route.contentType || '*/*', 'user-agent': 'VaultSparkWorkerProvenance/1.0' },
+        redirect: 'manual',
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+        credentials: 'omit',
+      });
+      return {
+        id: route.id,
+        status: response.status,
+        contentType: response.headers.get('content-type'),
+        elapsedMs: Date.now() - started,
+      };
+    } catch (error) {
+      lastError = error;
+      if (attempt < PROBE_ATTEMPTS) await new Promise((resolve) => setTimeout(resolve, PROBE_BACKOFF_MS * attempt));
+    }
   }
+  return { id: route.id, status: 0, elapsedMs: Date.now() - started, error: String(lastError?.message || lastError).slice(0, 120) };
 }
 
 function normalizeCommitted(routes) {
