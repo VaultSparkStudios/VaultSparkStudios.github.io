@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T16:06:20.067Z",
+  "generatedAt": "2026-12-10T16:37:18.549Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
@@ -77,14 +77,14 @@
     "sourceContractSha256": "78b400726c9cfcf7163a28792fbcdb507a3d619e5e2672cf3563bc1c901a237e"
   },
   "productionDeploy": {
-    "state": "stale",
-    "commitsBehind": 1600,
-    "ageHours": 534.9,
-    "observedAt": "2026-12-10T16:06:20.067Z",
+    "state": "content-current",
+    "commitsBehind": 1601,
+    "ageHours": 535.4,
+    "observedAt": "2026-12-10T16:37:18.549Z",
     "shellParity": {
-      "state": "drift",
+      "state": "matched",
       "route": "/",
-      "observedAt": "2026-12-10T16:06:20.067Z",
+      "observedAt": "2026-12-10T16:37:18.549Z",
       "expectedFrom": "2e4f759a0b722bfcf150b8711d0bdaedac2de4b352a980fe4c483b780bdf8d3b",
       "supersededBy": null,
       "ageHours": 0,
@@ -112,11 +112,11 @@
       ],
       "actual": [
         "assets/after-paint.shell-0392b76d45.js",
-        "assets/ambient-core.shell-bc969274be.js",
+        "assets/ambient-core.shell-c98bd9ed3b.js",
         "assets/ambient-feature.shell-dbfd95a4bb.js",
         "assets/hero-choice-tracking.shell-8dd57eb3a3.js",
         "assets/hero-ticker.shell-550971e267.js",
-        "assets/home-idle-loader.shell-7b976ad580.js",
+        "assets/home-idle-loader.shell-9b7ed059c9.js",
         "assets/nav-sheet.shell-c0fddc0c73.js",
         "assets/nav-toggle.shell-8c1f2155b5.js",
         "assets/public-intelligence.shell-c86a6ecc39.js",
@@ -126,20 +126,12 @@
         "assets/sentry-init.shell-64fc9a90a4.js",
         "assets/shell-health.shell-0995bd7945.js",
         "assets/stats-surface.shell-b33242e1cc.js",
-        "assets/style.shell-56ae8098ff.css",
+        "assets/style.shell-aa42c09b0c.css",
         "assets/theme-toggle.shell-c2c9a3a78c.js",
         "assets/vault-door.shell-20bb2584bc.js"
       ],
-      "missing": [
-        "assets/ambient-core.shell-c98bd9ed3b.js",
-        "assets/home-idle-loader.shell-9b7ed059c9.js",
-        "assets/style.shell-aa42c09b0c.css"
-      ],
-      "unexpected": [
-        "assets/ambient-core.shell-bc969274be.js",
-        "assets/home-idle-loader.shell-7b976ad580.js",
-        "assets/style.shell-56ae8098ff.css"
-      ],
+      "missing": [],
+      "unexpected": [],
       "challengedAt": null,
       "challengeError": null
     }
@@ -199,7 +191,7 @@
     "stagingDeployHistoryBound": true,
     "automaticWorkerRollback": true,
     "productionWorkerRoutesMatched": true,
-    "productionShellParityMatched": false,
+    "productionShellParityMatched": true,
     "shellManifestPresent": true,
     "deployPointerPresent": true,
     "identityMigrationVerified": false,
@@ -212,7 +204,6 @@
     "stagingCandidateShaBound",
     "stagingArtifactManifestBound",
     "stagingDeployAttested",
-    "productionShellParityMatched",
     "identityMigrationVerified",
     "productionPromotionReady",
     "promotion:real-provider-e2e-pending",
