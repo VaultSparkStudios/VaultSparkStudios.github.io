@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T09:35:11.038Z",
+  "generatedAt": "2026-12-10T09:47:08.198Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -15,9 +15,9 @@
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "in_progress",
+  "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 2 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 2 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 56.4,
+    "newestAgeHours": 56.6,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -37,10 +37,10 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-10T09:28:12Z",
+      "status": "failure",
+      "rawStatus": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-10T09:45:02Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48514829954",
       "headSha": "bbbc6ae0e3eca0642b023f4f8b9eb01ba25ed68d",
       "event": "push"
@@ -60,7 +60,7 @@
       "status": "in_progress",
       "rawStatus": "in_progress",
       "conclusion": null,
-      "updatedAt": "2026-12-10T09:28:12Z",
+      "updatedAt": "2026-12-10T09:38:06Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/48514830366",
       "headSha": "bbbc6ae0e3eca0642b023f4f8b9eb01ba25ed68d",
       "event": "push"
@@ -89,7 +89,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.02,
+      "ageHours": 0.22,
       "staleAfterHours": 48
     },
     {
@@ -102,7 +102,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 0.27,
+      "ageHours": 0.47,
       "staleAfterHours": 48
     },
     {
@@ -115,7 +115,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.64,
+      "ageHours": 2.84,
       "staleAfterHours": 48
     },
     {
@@ -150,7 +150,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.3,
+      "ageHours": 2.5,
       "staleAfterHours": 48
     },
     {
@@ -174,7 +174,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 2.92,
+      "ageHours": 3.12,
       "staleAfterHours": 48
     },
     {
@@ -198,7 +198,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.99,
+      "ageHours": 3.19,
       "staleAfterHours": 48
     },
     {
@@ -211,7 +211,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.61,
+      "ageHours": 2.81,
       "staleAfterHours": 48
     },
     {
@@ -236,7 +236,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.88,
+      "ageHours": 1.08,
       "staleAfterHours": 48
     },
     {
@@ -249,22 +249,22 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.93,
+      "ageHours": 3.13,
       "staleAfterHours": 48
     },
     {
       "name": "uptime-probe",
-      "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-10T09:05:29Z",
+      "lastConclusion": "cancelled",
+      "lastUpdatedAt": "2026-12-10T09:42:09Z",
       "recentConclusions": [
-        "success",
         "cancelled",
-        "success"
+        "success",
+        "cancelled"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.5,
+      "ageHours": 0.08,
       "staleAfterHours": 48
     },
     {
