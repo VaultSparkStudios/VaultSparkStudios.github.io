@@ -106,7 +106,7 @@
       ],
       "tier": "🔥",
       "priority": 22.5,
-      "status": "pending",
+      "status": "shipped",
       "selectedRung": "L2",
       "readinessArea": "supported-release-reliability",
       "stageRationale": "A released site cannot receive its reviewed portal fix while the required suite is red.",
@@ -126,7 +126,8 @@
         }
       },
       "executionLog": [],
-      "premiseHistory": []
+      "premiseHistory": [],
+      "outcome": "Required E2E (compliance + e2e), Lighthouse and Accessibility passed on tag release-s421-45ff5b8 (runs 48585698960, 48585735579, 48585756592); check-release-candidate hosted-exact-sha 45ff5b8."
     },
     {
       "id": 2,
@@ -160,7 +161,7 @@
       ],
       "tier": "🔥",
       "priority": 25,
-      "status": "pending",
+      "status": "shipped",
       "selectedRung": "L2",
       "readinessArea": "supported-release-reliability",
       "stageRationale": "Founder authorized a full staging and production deployment for this arc.",
@@ -180,7 +181,8 @@
         }
       },
       "executionLog": [],
-      "premiseHistory": []
+      "premiseHistory": [],
+      "outcome": "Production updated through the content lane, not confirm_production: full promotion is blocked by the founder-reserved identity hold. Run 48592599116 deployed contentLaneHead 45ff5b8; served-parity 1238/1394 identical, 0 content-lane differences, 96 identity-held paths at the 69b4772b baseline. Partial relative to the original full-promotion recipe."
     },
     {
       "id": 3,
@@ -213,7 +215,7 @@
       ],
       "tier": "⚡",
       "priority": 15.14,
-      "status": "pending",
+      "status": "shipped",
       "selectedRung": "L2",
       "readinessArea": "supported-release-reliability",
       "stageRationale": "Staging-first is a standing release gate for this SPARKED site.",
@@ -233,7 +235,8 @@
         }
       },
       "executionLog": [],
-      "premiseHistory": []
+      "premiseHistory": [],
+      "outcome": "Staging serves 45ff5b8 from website-variant-S421-09008a2e46ed8a75f84c57fd; parity probe yellow (staging ahead of production)."
     }
   ],
   "totals": {
@@ -256,5 +259,12 @@
       "reason": "Needs the founder's own passkey; identity radius stays held and named on the public receipt."
     }
   ],
-  "steeringHistory": []
+  "steeringHistory": [],
+  "executionLog": [
+    {
+      "session": 421,
+      "at": "2026-12-10T17:04:46.065Z",
+      "summary": "Items 1 and 3 done; item 2 delivered through the content lane with the identity hold unchanged (partial vs full promotion)."
+    }
+  ]
 }

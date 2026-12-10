@@ -868,3 +868,14 @@ The founder approved an isolated Windows-passkey test window. It opened, but the
 Obelisk acknowledged the duplicated relying-party/provider wording and queued its correction; it has not reported application. The website uses plain provider attribution, not a verified framing seal. Reserved-handle and identity safeguards remain in place.
 
 This is a continuation of durable session 419 / operational session 420, not a new arc or a completed closeout. Earlier dated checkpoints below are historical.
+
+### Session 421 — 2026-12-10 — release convergence
+
+/arc (start, audit AUDIT_2026-12-10 with 3 items, implement, closeout) under the founder's authorization for a direct main push and full staging + production deploy.
+
+- Required CI: fixed passport-contract, auth-recovery fixture, orphan allowlist and module-import gates; admitted the derived retention index to evidence-only seals; made the parity retry helper module-private after CI step 558 failed on a VM-evaluated export.
+- Release mechanics: four capture cycles were lost to bot commits on main; the release was then pinned on tags with required checks dispatched there. Final tag release-s421-45ff5b8: E2E (compliance + e2e), Lighthouse and Accessibility success; check-release-candidate hosted-exact-sha.
+- Staging: parity false negatives fixed (retry + settle); same-session root collisions fixed (content-bound root identity). Staging serves 45ff5b8 from website-variant-S421-09008a2e46ed8a75f84c57fd.
+- Production: content lane first refused on 7-day-old Worker route provenance; re-observed 9/9 after adding a dropped-connection retry to the probe. Run 48592599116 deployed 935 paths, contentLaneHead 45ff5b8; 1238/1394 served paths byte-identical, 0 content-lane differences, 96 identity-held paths at the 69b4772b baseline by design.
+- Main: landing merge [skip ci]; closeout write-back.
+- Not done: genuine passkey journey (founder), "1 destinations" grammar, Ark doorbell drain, host cleanup of moved-aside failed roots.

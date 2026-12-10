@@ -12,7 +12,7 @@
   "localPath": null,
   "github": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io",
   "liveUrl": "https://vaultsparkstudios.com/",
-  "currentFocus": "Finish clear Vault welcome/home, saved favorites and single sign-in action; qualify genuine account access",
+  "currentFocus": "Genuine passkey account acceptance on staging; then lift the identity hold for full application promotion",
   "cardRelease": {
     "status": "verified",
     "sourceCommit": "62b04b592f5e682180197ea28da2d5c8c3cf7827",
@@ -22,21 +22,19 @@
     "remainingArcComplete": false
   },
   "publicNote": "See the membership page for current plans, benefits and account-access availability.",
-  "nextMilestone": "Complete genuine passkey verification and revised-candidate CI, then promote and read back production",
+  "nextMilestone": "Founder passkey journey (private, menu, account choice, logout) on staging, then full promotion of member/investor/auth code and the Worker",
   "blockers": [
-    "Staging welcome/home and current-source visual/mobile verification are complete; the genuine passkey attempt did not complete, so account/private/choice/logout acceptance remains pending.",
-    "Required E2E has stale fixture/assertion and screenshot expectations; focused fixture repairs pass, while actual CI screenshot review awaits the requested archive-download decision.",
-    "Production promotion/readback and final closeout remain unfinished. Ask remains paused at zero; broader cost audit remains AUDIT-PENDING."
+    "Founder-reserved identity hold: member/investor/auth scripts, headers, redirects and the Worker stay at the 69b4772b production baseline until genuine passkey acceptance completes"
   ],
-  "lastUpdated": "2026-12-09T09:49:51.702Z",
-  "currentSession": 419,
+  "lastUpdated": "2026-12-10",
+  "currentSession": 421,
   "truthAuditStatus": "yellow",
-  "truthAuditLastRun": "2026-12-09",
-  "silScore": 799,
-  "silAvg3": 812,
-  "silVelocity": 3,
+  "truthAuditLastRun": "2026-12-10",
+  "silScore": 800,
+  "silAvg3": 800,
+  "silVelocity": 5,
   "silDebt": "stable",
-  "silLastSession": 419,
+  "silLastSession": 421,
   "stagingUrl": "https://website.staging.vaultsparkstudios.com",
   "stagingType": "hetzner",
   "testingSurfaces": [
@@ -44,13 +42,13 @@
       "url": "https://vaultsparkstudios.com/",
       "type": "production",
       "status": "green",
-      "note": "S418 catalog content release62b04b592f verified on this surface; protected account/provider acceptance remains separate."
+      "note": "S421 content-lane release 45ff5b8 (run 48592599116) byte-verified: 0 content-lane differences; identity-held code and the Worker stay at the 69b4772b baseline."
     },
     {
       "url": "https://website.staging.vaultsparkstudios.com/",
       "type": "staging",
       "status": "yellow",
-      "note": "Repaired auth Worker active; earlier static candidate remains installed. Genuine passkey return reaches verified identity/profile setup; current UI and complete affected account journeys remain pending."
+      "note": "S421 candidate 45ff5b8 installed (content-bound root) and read back; parity yellow (staging ahead). Genuine passkey account journey remains founder-pending."
     },
     {
       "url": "https://vaultsparkstudios.com/?nav=sheet",
@@ -77,8 +75,8 @@
     {
       "command": "npm run build:check",
       "type": "tests",
-      "status": "yellow",
-      "note": "Earlier full565 failed startup-budget step27; current normal build plus26 postbuild checks passed, not a current full565 qualification."
+      "status": "green",
+      "note": "S421 required compliance job (full build:check, 566 steps) passed in CI on tag release-s421-45ff5b8; local runs were segmented."
     }
   ],
   "vaultStatus": "SPARKED",
@@ -93,18 +91,18 @@
   "silRubricVersion": "3.0",
   "silMax": 1000,
   "silCategoriesV3": {
-    "devHealth": 88,
-    "creativeAlignment": 90,
-    "momentum": 70,
-    "engagement": 74,
-    "processQuality": 40,
-    "crossRepoCoherence": 88,
+    "devHealth": 86,
+    "creativeAlignment": 80,
+    "momentum": 85,
+    "engagement": 70,
+    "processQuality": 62,
+    "crossRepoCoherence": 80,
     "securityPosture": 90,
-    "ecosystemIntegration": 86,
-    "capitalEfficiency": 83,
-    "automationCoverage": 90
+    "ecosystemIntegration": 84,
+    "capitalEfficiency": 75,
+    "automationCoverage": 88
   },
-  "silCategoriesUpdatedSession": 419,
+  "silCategoriesUpdatedSession": 421,
   "silScoreV3MigratedAt": "2026-04-21",
   "doctorScore": {
     "date": "2026-12-07",
@@ -244,9 +242,9 @@
   "modelPlanModeSlash": null,
   "silScoreReconciledAt": "2026-05-18",
   "silScoreReconciledFrom": 978,
-  "publicNextStep": "Monitor article performance while identity remains held; retain staging-first verification for the next scoped release.",
+  "publicNextStep": "Complete account sign-in acceptance before promoting member and investor features.",
   "doctorBlockingFailing": 0,
-  "lastAgent": "codex",
+  "lastAgent": "claude-code",
   "mobileParity": true,
   "mobileParityAttestedAt": "2026-10-06",
   "mobileParityEvidence": [
@@ -257,7 +255,7 @@
     "docs/visual-qa/SPARK_HELD_MEMBERSHIP.json"
   ],
   "truthGenome": "23/25",
-  "lastSessionSummary": "S419 continuation: scoped staging static/Worker/data and V3 anonymous handlers verified; request-limit migration applied on stage/production; rebuilt candidate still needs final qualification",
+  "lastSessionSummary": "S421: release 45ff5b8 passed required CI on tag release-s421-45ff5b8, runs on staging and is the production content-lane head (0 content-lane byte differences); release-gate and staging-publisher reliability fixes; identity hold unchanged.",
   "runtimeUrl": "https://vaultsparkstudios.com/",
   "sessionShellHygiene": {
     "session": 411,

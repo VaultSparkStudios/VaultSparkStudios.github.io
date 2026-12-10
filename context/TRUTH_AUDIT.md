@@ -1,3 +1,7 @@
+## Session 421 truth refresh — December 10, 2026
+
+Production content-lane head is 45ff5b8 (run 48592599116), byte-verified against the Pages origin: 1238/1394 identical, 0 content-lane differences. Identity-held paths and the Worker remain at the 69b4772b baseline; production is not a full application promotion. Staging serves 45ff5b8. Production Worker route provenance was re-observed 9/9 on 2026-12-10T14:31Z. Main's newest release commit has no CI run of its own: the required checks ran on tag release-s421-45ff5b8 (same tree minus the landing merge and closeout write-back). Engagement and conversion were not measured this session.
+
 <!-- S420-E6-staging-checkpoint-20261209 -->
 ## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
 

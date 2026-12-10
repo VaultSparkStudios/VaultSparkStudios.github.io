@@ -1,3 +1,16 @@
+## Session 421 — release convergence — December 10, 2026
+
+- [x] Required CI green on the release candidate (tag release-s421-45ff5b8: E2E, Lighthouse, Accessibility).
+- [x] Install the exact candidate on isolated staging and read it back (45ff5b8).
+- [x] Promote to production through the content lane and byte-verify (run 48592599116; 0 content-lane differences).
+- [x] Land the release on main.
+- [ ] [SIL] Release-readiness preflight before the first capture: content-lane capability slice, Worker route provenance age, staging root identity.
+- [ ] [SIL] Scripted tag-pinned release driver (candidate, stamp, capture, review, seal, tag, dispatch) replacing the hand-run .cache helpers.
+- [ ] Fix "1 destinations" grammar in vault-member/portal-dashboard.js.
+- [ ] Founder: genuine Windows-passkey private/menu/account-choice/logout acceptance on staging; identity hold stays founder-reserved.
+- [ ] Clear the moved-aside failed S421 staging roots on the host after review.
+- [ ] Drain the Ark doorbell (obelisk handoff + answer, studio-ops council cargo).
+
 <!-- S420-E6-staging-checkpoint-20261209 -->
 ## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
 

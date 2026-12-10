@@ -1,6 +1,6 @@
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠  Tests         Source UNVERIFIED: 6/566 steps; partial…       ║
-║  ✓  Velocity      3   ·  Debt: →                                 ║
+║  ✓  Velocity      5   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   46d                                            ║
 ║  ✓  IGNIS         45695 FORGE  ·  3d old                         ║
