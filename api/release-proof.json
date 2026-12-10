@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T04:05:44.559Z",
+  "generatedAt": "2026-12-10T04:41:03.656Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
@@ -21,7 +21,6 @@
     ],
     "candidateReady": false,
     "candidateFindings": [
-      "staging-build-sha-mismatch",
       "staging-artifact-root-mismatch",
       "/:stagingCanonicalCsp",
       "/:localShellParity",
@@ -30,13 +29,13 @@
       "/membership/:stagingCanonicalCsp",
       "/membership/:localShellParity"
     ],
-    "candidateBuildSha": "f57a6c3beba91dffdafb6143415ccc8c67cb993e",
-    "deployedBuildSha": "eb63a6b87494c435929d537bca25343d30375b76",
-    "candidateShaBound": false,
+    "candidateBuildSha": "0d8b1a9dac5b5b363623a5cc6df4d4e5aab78632",
+    "deployedBuildSha": "0d8b1a9dac5b5b363623a5cc6df4d4e5aab78632",
+    "candidateShaBound": true,
     "artifactManifest": {
-      "candidateRoot": "d18908f4a90e5437b460013fbe1d0cf3239c0ad675f9ce903a659605f7f32ce6",
+      "candidateRoot": "708c0a9978ecdb81bb4b4646c7f2433144555d78f3583b61746eba50719f656a",
       "candidateLeafCount": 87,
-      "stagingRoot": "d531fa26b2e6428116faa52fb54693fae73a5dac45c7119d620b0d718b123611",
+      "stagingRoot": "8ffc8333d28d4d4045d702b48c9f44550099769216f9a6c4e88bcec1a3c32d5f",
       "stagingLeafCount": 87,
       "matched": false
     },
@@ -78,13 +77,13 @@
   },
   "productionDeploy": {
     "state": "stale",
-    "commitsBehind": 1542,
-    "ageHours": 523,
-    "observedAt": "2026-12-10T04:05:44.559Z",
+    "commitsBehind": 1549,
+    "ageHours": 523.8,
+    "observedAt": "2026-12-10T04:41:03.656Z",
     "shellParity": {
       "state": "drift",
       "route": "/",
-      "observedAt": "2026-12-10T04:05:44.559Z",
+      "observedAt": "2026-12-10T04:41:03.656Z",
       "expectedFrom": "2e4f759a0b722bfcf150b8711d0bdaedac2de4b352a980fe4c483b780bdf8d3b",
       "supersededBy": null,
       "ageHours": 0,
@@ -193,7 +192,7 @@
     "canonicalFavicon": true,
     "stagingReachable": true,
     "stagingCandidateReady": false,
-    "stagingCandidateShaBound": false,
+    "stagingCandidateShaBound": true,
     "stagingArtifactManifestBound": false,
     "stagingDeployAttested": false,
     "stagingDeployHistoryBound": true,
@@ -209,7 +208,6 @@
   },
   "blockers": [
     "stagingCandidateReady",
-    "stagingCandidateShaBound",
     "stagingArtifactManifestBound",
     "stagingDeployAttested",
     "productionShellParityMatched",
