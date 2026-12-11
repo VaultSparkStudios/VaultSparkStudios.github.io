@@ -43,7 +43,7 @@
     .faction-nu{color:#9aa3b2;}
     .empty{text-align:center;color:#9aa3b2;font-size:13px;padding:40px;grid-column:1/-1;}
     footer{border-top:1px solid #2a1008;padding:16px 24px;text-align:center;color:#9aa3b2;font-size:10px;}
-    footer a{color:#5a3090;text-decoration:none;}
+    footer a{color:#a97fe0;text-decoration:none;}
     footer a:hover{color:#c8a84e;}
     .loading{text-align:center;color:#9aa3b2;padding:40px;grid-column:1/-1;}
     #no-supabase{background:#1a0606;border:1px solid #4a1010;border-radius:6px;padding:16px;text-align:center;color:#888;font-size:12px;grid-column:1/-1;line-height:1.6;}
@@ -58,14 +58,14 @@
 </header>
 <div class="controls">
   <label>Search:</label>
-  <input type="text" id="search" placeholder="Name or epitaph..." oninput="filterGraves()"/>
-  <select id="faction-filter" onchange="filterGraves()">
+  <input type="text" id="search" placeholder="Name or epitaph..." data-vs-input="filterGraves()"/>
+  <select id="faction-filter" data-vs-change="filterGraves()">
     <option value="">All Factions</option>
     <option value="sunkeeper">☀ Sunkeepers</option>
     <option value="eclipser">🌑 Eclipsers</option>
     <option value="neutral">⚖ Neutral</option>
   </select>
-  <select id="sort" onchange="loadGraves()">
+  <select id="sort" data-vs-change="loadGraves()">
     <option value="newest">Newest first</option>
     <option value="oldest">Oldest first</option>
     <option value="wave">Highest wave</option>
@@ -185,5 +185,6 @@ loadSunState();
 loadGraves();
 </script>
 <script src="/assets/nav-sheet.shell-c0fddc0c73.js" defer></script>
+<script src="/assets/inline-actions.js" defer></script>
 </body>
 </html>

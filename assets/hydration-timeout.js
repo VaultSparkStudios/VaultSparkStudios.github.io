@@ -26,7 +26,7 @@
       body: 'You can still reach us at',
       links: [
         { href: '/contact/', label: 'Contact form' },
-        { href: 'mailto:founder@vaultsparkstudios.com', label: 'Email the founder' }
+        { href: 'mailto:hello@vaultsparkstudios.com', label: 'Email the studio' }
       ]
     },
     'network-spine': {

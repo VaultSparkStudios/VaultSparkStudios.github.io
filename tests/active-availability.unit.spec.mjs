@@ -182,7 +182,7 @@ test('Home snapshot real pulse survives and source generator preserves snapshot 
  const r=await renderHomeSnapshot(['pi','proof'],{pulse:['Recorded public release note']});assert.equal(r.pulse.textContent,'Recorded public release note');
  const source=fs.readFileSync('scripts/derive-registry-surfaces.mjs','utf8'),fn=source.match(/export function renderHomeSpine\(model\) \{[\s\S]*?\n\}/)[0].replace('export ','');
  const render=vm.runInNewContext('('+fn+')');const html=render({counts:{portfolio:{sparked:4,forge:22}}});assert.match(html,/>4<\/strong> projects marked live/);assert.match(html,/>22<\/strong> projects in development/);
- const home=fs.readFileSync('index.html','utf8');assert.match(home,/Studio snapshot/);assert.match(home,/>3<\/strong> projects marked live/);assert.match(home,/>17<\/strong> projects in development/);assert.match(home,/href="\/studio\/#pulse"[^>]*>Read the studio overview/);
+ const home=fs.readFileSync('index.html','utf8');assert.match(home,/Studio snapshot/);assert.match(home,/>3<\/strong> projects marked live/);assert.match(home,/>18<\/strong> projects in development/);assert.match(home,/href="\/studio\/#pulse"[^>]*>Read the studio overview/);
 });
 
 // S418 actual late-loaded visitor guidance lifecycle.

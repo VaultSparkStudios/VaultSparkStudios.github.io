@@ -119,12 +119,24 @@ function runManifestChecks() {
   return failures;
 }
 
-function runMemberInlineHandlerChecks() {
-  const memberRoot = path.join(ROOT, 'vault-member');
-  const handlerPattern = /\son(?:click|change|submit|error|mouseenter|mouseleave|mouseover|mouseout)\s*=/i;
+// The site CSP authorizes scripts by hash and per-response nonce, never 'unsafe-hashes', so any
+// inline on* handler is dead on arrival. S422's live crawl found 34 public pages (FAQ toggles,
+// journal filters, member lookup, membership IGNIS form) broken this way while this gate only
+// walked vault-member/. It now walks every served file. Use data-vs-* + /assets/inline-actions.js.
+// studio-hub/ is the internal operator console with its own build and is out of scope here.
+const NOT_SERVED = new Set([
+  'node_modules', 'docs', 'tests', 'scripts', 'context', 'logs', 'memory', 'prompts', 'handoffs', 'secrets',
+  'supabase', 'cloudflare', 'output', 'playwright-report', 'test-results', 'lighthouse-results', 'audits',
+  'portfolio', 'infra', 'studio-hub', 'dist', 'coverage',
+]);
+
+function runPublicInlineHandlerChecks() {
+  const handlerPattern = /\son(?:click|change|input|submit|error|load|mouseenter|mouseleave|mouseover|mouseout)\s*=\s*["']/i;
   let failures = 0;
-  const walk = (directory) => {
+  const walk = (directory, top = false) => {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (entry.name.startsWith('.')) continue;
+      if (top && entry.isDirectory() && NOT_SERVED.has(entry.name)) continue;
       const absolute = path.join(directory, entry.name);
       if (entry.isDirectory()) walk(absolute);
       else if (/\.(?:html|js)$/i.test(entry.name) && !/\.min\.js$/i.test(entry.name)) {
@@ -138,11 +150,11 @@ function runMemberInlineHandlerChecks() {
       }
     }
   };
-  walk(memberRoot);
-  console.log(`[tt-active-sinks] member inline-handler violations: ${failures}`);
+  walk(ROOT, true);
+  console.log(`[tt-active-sinks] public inline-handler violations: ${failures}`);
   return failures;
 }
 
-const failures = runLegacyChecks() + runManifestChecks() + runMemberInlineHandlerChecks();
+const failures = runLegacyChecks() + runManifestChecks() + runPublicInlineHandlerChecks();
 if (failures) process.exit(1);
 console.log('[tt-active-sinks] active Trusted Types sink burn-down guards passed');

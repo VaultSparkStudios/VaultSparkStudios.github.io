@@ -1,17 +1,17 @@
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⚠  Tests         Source UNVERIFIED: 6/566 steps; partial…       ║
+║  ⛔  Tests         Source RED: 81/566 steps; 1 failed; partial    ║
 ║  ✓  Velocity      5   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ⛔  Context age   46d                                            ║
-║  ✓  IGNIS         45695 FORGE  ·  3d old                         ║
+║  ⛔  Context age   47d                                            ║
+║  ✓  IGNIS         45695 FORGE  ·  4d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
+║  ⛔  Compliance   30/38 (79%) ↓ ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.172  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  1d old (2026-12-09)                            ║
+║  ✓  Revenue sig.  2d old (2026-12-09)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        13/17 (76%)  ·  1 failing                      ║
 ║  ✓  Codex trust   trusted project active                         ║

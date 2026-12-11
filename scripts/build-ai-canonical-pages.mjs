@@ -197,10 +197,12 @@ h1{font:700 1.7rem/1.2 Georgia,serif;margin:.2rem 0 1rem}
 .status{display:inline-block;padding:.18rem .55rem;border:1px solid currentColor;border-radius:999px;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;margin:.4rem 0 1.5rem;opacity:.85}
 ul{padding-left:1.2rem}
 li{margin:.35rem 0}
-.cite{margin-top:2.5rem;padding:1rem 1.25rem;border:1px dashed #6b7280;border-radius:8px;font-size:.92rem;opacity:.92}
-.cite code{font-size:.86em;background:rgba(127,127,127,.12);padding:.1em .4em;border-radius:4px}
+.cite{margin-top:2.5rem;padding:1rem 1.25rem;border:1px dashed #6b7280;border-radius:8px;font-size:.92rem;opacity:.92;overflow-wrap:anywhere}
+.cite code{font-size:.86em;background:rgba(127,127,127,.12);padding:.1em .4em;border-radius:4px;overflow-wrap:anywhere;word-break:break-word}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-footer{margin-top:3rem;font-size:.78rem;opacity:.6}
+/* S422: opacity:.6 measured 4.46:1 on the light ground. Explicit inks clear 4.5:1 in each mode. */
+footer{margin-top:3rem;font-size:.78rem;color:#4b5563}
+@media (prefers-color-scheme:dark){footer{color:#aab2c5}}
 </style>
 </head>
 <body>
@@ -269,7 +271,11 @@ function crossLinkHumanPage(projectDir, slugPath) {
 function main() {
   const registry = loadRegistry();
   const projects = (registry.projects || [])
-    .filter((p) => p.audience && p.audience.startsWith('public') && p.vaultStatus !== 'vaulted')
+    // A vaulted project gets no NEW sheet, but a sheet already published for it must keep
+    // telling agents the truth. S422: projects/sparkraid/.ai was frozen saying "FORGE" (and
+    // missing every later style fix) because vaulting dropped it from this list entirely.
+    .filter((p) => p.audience && p.audience.startsWith('public')
+      && (p.vaultStatus !== 'vaulted' || (() => { const f = findProjectDir(p.slug); return !!f && fs.existsSync(path.join(f.dir, '.ai', 'index.html')); })()))
     .map((p) => (PUBLIC_SUMMARY[p.slug] ? { ...p, summary: PUBLIC_SUMMARY[p.slug] } : p));
 
   const targets = [];

@@ -1,25 +1,25 @@
 # Proof Surface Diagnostics
 
-Generated: 2026-12-10T06:30:02.856Z
-Receipt: `cc528622c038cb63e46cbe6c` · coverage 109/109
+Generated: 2026-12-11T10:51:17.980Z
+Receipt: `9fcc1e50fdbdd3c74f44aafc` · coverage 88/109
 
-Latest: **108/109** passed · blocking 92/92 · advisory findings 1/17 · total 398.1s
+Latest: **87/88** passed · blocking 87/88 · advisory findings 0/0 · total 62.4s
 
 ## Slowest Substeps
 
 | Step | Class | Duration | Status | Command |
 |---:|---|---:|---:|---|
-| 37 | blocking | 33.5s | 0 | `node scripts/build-news-desk.mjs --check` |
-| 49 | blocking | 27.6s | 0 | `node scripts/clean-stale-shells.mjs --check` |
-| 90 | blocking | 27.4s | 0 | `node scripts/check-visual-qa-retention.mjs --check` |
-| 78 | blocking | 19.6s | 0 | `node scripts/build-news-visual-receipts.mjs --check` |
-| 38 | blocking | 17.1s | 0 | `node scripts/generate-news-pages.mjs --check` |
-| 36 | blocking | 14.9s | 0 | `node scripts/build-news-desk.mjs --self-test` |
-| 88 | blocking | 8.5s | 0 | `node scripts/check-receipt-ordering.mjs` |
-| 14 | blocking | 8.1s | 0 | `node scripts/build-og-cards.mjs --self-test` |
-| 24 | blocking | 7.5s | 0 | `node scripts/check-game-playability-coherence.mjs` |
-| 18 | blocking | 7.4s | 0 | `node scripts/check-videogame-schema.mjs` |
+| 88 | blocking | 6.7s | 1 | `node scripts/check-receipt-ordering.mjs` |
+| 37 | blocking | 1.9s | 0 | `node scripts/build-news-desk.mjs --check` |
+| 78 | blocking | 1.7s | 0 | `node scripts/build-news-visual-receipts.mjs --check` |
+| 49 | blocking | 1.7s | 0 | `node scripts/clean-stale-shells.mjs --check` |
+| 65 | blocking | 1.6s | 0 | `node scripts/check-content-coherence.mjs` |
+| 13 | blocking | 1.4s | 0 | `node scripts/build-og-coverage.mjs --check` |
+| 18 | blocking | 1.4s | 0 | `node scripts/check-videogame-schema.mjs` |
+| 87 | blocking | 1.4s | 0 | `node scripts/check-receipt-ordering.mjs --self-test` |
+| 38 | blocking | 1.3s | 0 | `node scripts/generate-news-pages.mjs --check` |
+| 82 | blocking | 1.3s | 0 | `node scripts/build-route-consolidation.mjs --check` |
 
 ## Failures
 
-- Step 106 [advisory]: `node scripts/generate-build-sha.mjs --check` exited 1 — self/freshness
+- Step 88 [blocking]: `node scripts/check-receipt-ordering.mjs` exited 1 — self/contract

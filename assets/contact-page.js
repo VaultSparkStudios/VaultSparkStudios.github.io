@@ -34,7 +34,7 @@
       toastIcon.textContent = '✕';
       toastTitle.style.color = '#f87171';
       toastTitle.textContent = 'Transmission failed.';
-      toastMsg.textContent = 'Something went wrong — please email founder@vaultsparkstudios.com directly.';
+      toastMsg.textContent = 'Something went wrong — please email hello@vaultsparkstudios.com directly.';
     } else {
       toastIcon.textContent = '✓';
       toastTitle.style.color = '';
@@ -142,7 +142,7 @@
         showFeedback('good', 'Report submitted', 'The contact service accepted your report. Email delivery and content review are not yet confirmed.');
         feedback.focus();
       } else {
-        showFeedback('good', 'Signal transmitted', 'Response time is typically within 48 hours. If this is time-sensitive, email founder@vaultsparkstudios.com directly.');
+        showFeedback('good', 'Signal transmitted', 'Response time is typically within 48 hours. If this is time-sensitive, email hello@vaultsparkstudios.com directly.');
         showToast(false);
       }
       if (typeof gtag === 'function') gtag('event', 'form_submit', { form_id: 'contact' });
@@ -151,7 +151,7 @@
         window.VSFunnel.trackStage('contact_signal', 'success', { page_path: window.location.pathname });
       }
     } catch (error) {
-      showFeedback('bad', reportMode ? 'Report not submitted' : 'Transmission failed', reportMode ? 'We could not confirm acceptance. Your details are still here. Retry, or email founder@vaultsparkstudios.com with the public page address and concern.' : 'Please retry, or email founder@vaultsparkstudios.com directly if the issue continues.');
+      showFeedback('bad', reportMode ? 'Report not submitted' : 'Transmission failed', reportMode ? 'We could not confirm acceptance. Your details are still here. Retry, or email hello@vaultsparkstudios.com with the public page address and concern.' : 'Please retry, or email hello@vaultsparkstudios.com directly if the issue continues.');
       if (reportMode) feedback.focus(); else showToast(true);
       if (typeof gtag === 'function') gtag('event', 'form_error', { form_id: 'contact', error: 'submission_failed' });
       if (window.VSFunnel) {

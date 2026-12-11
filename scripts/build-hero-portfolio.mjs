@@ -52,7 +52,7 @@ const COVERS = {
   'call-of-doodie': 'doodie', 'football-gm': 'footballgm', 'franchise-architect': 'footballgm',
   'gridiron-gm': 'gridiron', 'mindframe': 'mindframe', 'solara': 'solara',
   'the-exodus': 'the-exodus', 'vaultfront': 'vaultfront',
-  'veilos': 'veilos', 'vorn': 'vorn',
+  'veilos': 'veilos', 'vorn': 'vorn', 'statvault': 'statvault',
 };
 
 function esc(s) {

@@ -1,0 +1,12 @@
+name = "vaultspark-www-redirect"
+main = "www-redirect-worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = false
+
+# Production only: www has no staging twin. Deploy:
+#   npx wrangler deploy --config cloudflare/wrangler-www.toml --env production
+[env.production]
+workers_dev = false
+routes = [
+  { pattern = "www.vaultsparkstudios.com/*", zone_name = "vaultsparkstudios.com" }
+]

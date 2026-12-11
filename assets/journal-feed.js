@@ -33,7 +33,7 @@
     const shareUrl = 'https://twitter.com/intent/tweet?url=https://vaultsparkstudios.com' +
       encodeURIComponent(post.url || '/journal/') + '&text=' + shareText;
     const reactionButtons = reactions.map(function (name) {
-      return '<button type="button" class="reaction-btn" data-emoji="' + name + '" onclick="jrnReact(this)"><span class="reaction-emoji">' +
+      return '<button type="button" class="reaction-btn" data-emoji="' + name + '" data-vs-click="jrnReact(this)"><span class="reaction-emoji">' +
         reactionGlyphs[name] + '</span><span class="reaction-count">0</span></button>';
     }).join('');
 
@@ -48,7 +48,7 @@
       '<div class="share-row">' +
       '<span class="share-label">Share:</span>' +
       '<a class="share-chip" href="' + shareUrl + '" target="_blank" rel="noopener">X Share</a>' +
-      '<button type="button" class="share-chip" data-copy-url="https://vaultsparkstudios.com' + escapeHtml(post.url) + '" onclick="copyJournalLink(this)">Copy link</button>' +
+      '<button type="button" class="share-chip" data-copy-url="https://vaultsparkstudios.com' + escapeHtml(post.url) + '" data-vs-click="copyJournalLink(this)">Copy link</button>' +
       '</div>' +
       '<div class="reaction-row" id="reactions-' + escapeHtml(post.slug) + '" data-slug="' + escapeHtml(post.slug) + '">' +
       reactionButtons +

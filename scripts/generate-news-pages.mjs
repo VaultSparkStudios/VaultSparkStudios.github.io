@@ -187,7 +187,25 @@ const clampWords = (s, max) => {
 // and the NewsArticle JSON-LD headline. Only the SERP/tab string is clamped.
 const TITLE_SUFFIX = ' — The Desk · VaultSpark Studios';
 const HEADLINE_TITLE_MAX = 70 - TITLE_SUFFIX.length;
-const storyTitle = (headline) => `${clampWords(headline, HEADLINE_TITLE_MAX)}${TITLE_SUFFIX}`;
+// S422: two stories whose headlines share their first ~37 characters clamped to the SAME
+// <title> (2026-10-19: "Anthropic pledges shares to public…" twice), so search and tabs
+// could not tell them apart. A colliding story keeps the 70-character ceiling but trades the
+// long brand suffix for the short one, which buys the headline room to differ.
+const SHORT_TITLE_SUFFIX = ' — The Desk';
+const COLLIDING_HEADLINE_MAX = 70 - SHORT_TITLE_SUFFIX.length;
+export function makeStoryTitle(allHeadlines = []) {
+  const counts = new Map();
+  for (const h of allHeadlines) {
+    const key = clampWords(h, HEADLINE_TITLE_MAX);
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  return (headline) => {
+    const clamped = clampWords(headline, HEADLINE_TITLE_MAX);
+    if ((counts.get(clamped) || 0) < 2) return `${clamped}${TITLE_SUFFIX}`;
+    return `${clampWords(headline, COLLIDING_HEADLINE_MAX)}${SHORT_TITLE_SUFFIX}`;
+  };
+}
+const storyTitle = makeStoryTitle(days.flatMap((day) => (day.stories || []).filter((story) => !story.supersededBy).map((story) => story.headline)));
 
 // Cast size appears in prose in several places. Hardcoding it is how "three
 // personas" survives a roster change and quietly becomes a lie on a public

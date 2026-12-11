@@ -436,7 +436,7 @@ function buildFooter(assetPrefix) {
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 VaultSpark Studios LLC. All rights reserved. VaultSpark&trade; and VaultSpark Studios&trade; are trademarks of VaultSpark Studios LLC.</span>
-        <span><a href="/privacy/">Privacy</a> &nbsp;&middot;&nbsp; <a href="/cookies/">Cookies</a> &nbsp;&middot;&nbsp; <a href="/terms/">Terms</a> &nbsp;&middot;&nbsp; <a href="/data-deletion/">Data Deletion</a> &nbsp;&middot;&nbsp; <a href="/contact/">Contact</a> &nbsp;&middot;&nbsp; <a href="/evidence/#verify" title="Re-verify our deploy ledger in your own browser">Independently verifiable &#10003;</a></span>
+        <span><a href="/privacy/">Privacy</a> &nbsp;&middot;&nbsp; <a href="/cookies/">Cookies</a> &nbsp;&middot;&nbsp; <a href="/terms/">Terms</a> &nbsp;&middot;&nbsp; <a href="/data-deletion/">Data Deletion</a> &nbsp;&middot;&nbsp; <a href="/contact/">Contact</a> &nbsp;&middot;&nbsp; <a href="mailto:hello@vaultsparkstudios.com">hello@vaultsparkstudios.com</a> &nbsp;&middot;&nbsp; <a href="/evidence/#verify" title="Re-verify our deploy ledger in your own browser">Independently verifiable &#10003;</a></span>
       </div>
     </div>
   </footer>`;

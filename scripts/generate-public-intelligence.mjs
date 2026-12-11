@@ -34,6 +34,7 @@ const outputTargets = [
 // player-facing language aligned even when the registry description is
 // engineer-flavoured. Keys are registry `id` values.
 const CATALOG_NOTES = {
+  'statvault': 'In the forge. A sports analytics platform built on its own rating model, ForgeRating.',
   'call-of-doodie': 'Playable now. Satirical multiplayer chaos, live and still sharpening.',
   'franchise-architect': 'Live beta. Deep football GM with analytics — polish rounds still in motion.',
   'football-gm': 'Live beta. Deep football GM with analytics — polish rounds still in motion.',
@@ -87,6 +88,7 @@ const CATALOG_CATEGORIES = {
   'obelisk': 'Trust Protocol',
   'canon': 'Taste Platform',
   'living-protocol': 'Wellness OS',
+  'statvault': 'Sports Analytics',
 };
 const TYPE_CATEGORY = { game: 'Game', tool: 'Tool', platform: 'Platform', infrastructure: 'Intelligence' };
 
@@ -118,7 +120,9 @@ function progressForPhase(phase, vaultStatus) {
 // everywhere else on the site (Atlas, constellation, /games, /projects) — this governs
 // ONLY the hero tile membership + order. Keep every id in sync with the registry; the
 // check-hero-spotlight-coherence gate blocks a dangling/duplicate/VAULTED spotlight id.
-const HERO_SPOTLIGHT = ['call-of-doodie', 'mindframe', 'veilos', 'vorn', 'football-gm'];
+// S422 founder direction: StatVault is the featured (index 0) flagship; Call of Doodie leaves
+// the hero and stays everywhere else on the site.
+const HERO_SPOTLIGHT = ['statvault', 'mindframe', 'veilos', 'vorn', 'football-gm'];
 
 async function loadRegistryCatalog() {
   const registryUrl = pathToFileURL(
@@ -143,7 +147,6 @@ async function loadRegistryCatalog() {
     'studio-ops', 'social-dashboard', 'sparkfunnel',
     'vaultspark-studio-hub', 'vaultspark-ignis',
     'gridiron-gm-play',
-    'statsforge', // internal sports-analytics platform (public name: StatVault)
   ]);
 
   for (const project of PROJECTS) {
@@ -161,19 +164,23 @@ async function loadRegistryCatalog() {
       : 'FORGE';
     const typeMap = { game: 'game', tool: 'tool', platform: 'platform', infrastructure: 'tool' };
     const type = typeMap[project.type] || 'project';
+    // The registry still carries StatVault's pre-rename id; its public id, page and
+    // ecosystem slug are all "statvault" (S422: it was hidden here as "internal" while
+    // its public page, nav entry and IGNIS card were live).
+    const publicId = project.id === 'statsforge' ? 'statvault' : project.id;
     catalog.push({
-      id: project.id,
+      id: publicId,
       name: project.name,
       type,
-      category: CATALOG_CATEGORIES[project.id] || TYPE_CATEGORY[project.type] || 'Project',
+      category: CATALOG_CATEGORIES[publicId] || TYPE_CATEGORY[project.type] || 'Project',
       status,
       progress: progressForPhase(project.developmentPhase, vaultRaw),
-      note: CATALOG_NOTES[project.id] || 'In the forge.',
+      note: CATALOG_NOTES[publicId] || 'In the forge.',
       deployedUrl: project.deployedUrl || null,
       color: project.color || null,
       // Editorial hero rank (>=0) when spotlighted, else omitted. The hero builder
       // uses this to curate its tile set; all other surfaces ignore it.
-      ...(HERO_SPOTLIGHT.includes(project.id) ? { spotlight: HERO_SPOTLIGHT.indexOf(project.id) } : {}),
+      ...(HERO_SPOTLIGHT.includes(publicId) ? { spotlight: HERO_SPOTLIGHT.indexOf(publicId) } : {}),
     });
   }
   // Stable order: SPARKED first, then FORGE by progress desc, then VAULTED last
@@ -601,7 +608,7 @@ const RESOLVED_CONSUMER_CHANGELOG = resolveConsumerChangelog();
 // CANON RULE: only public-facing projects (non-internal, non-VAULTED) may
 // appear here. All edges must be founder-confirmed — do NOT infer
 // relationships from genre/topic similarity alone.
-// Internal projects excluded: social-dashboard, statsforge, studio-ops,
+// Internal projects excluded: social-dashboard, studio-ops,
 // sparkfunnel, studio-hub, ignis, gridiron-gm, gridiron-gm-play, vaultfront.
 const PROJECT_EDGES = [
   // No verified public-to-public edges currently on record.

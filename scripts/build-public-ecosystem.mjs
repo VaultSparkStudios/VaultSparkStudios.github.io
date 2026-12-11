@@ -29,10 +29,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
+import { composeReading, readFreshSignals, normalizeHealth, checkReadings } from './lib/public-ignis-reading.mjs';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const SRC = path.join(ROOT, 'ignis', 'output', 'ecosystem-state.json');
+const LEGACY_SRC = path.join(ROOT, 'ignis', 'output', 'ecosystem-state.json');
+// S422: Studio Ops stopped mirroring into this repo's ignis/output/ (owner boundary), so the
+// legacy mirror froze on 2026-10-27 and every public IGNIS card went stale. The live source is
+// Studio Ops' own portfolio/ECOSYSTEM_STATE.json, read here (never written). Newest wins.
+const OPS_ROOT = path.resolve(ROOT, '..', 'vaultspark-studio-ops');
+const OPS_SRC = path.join(OPS_ROOT, 'portfolio', 'ECOSYSTEM_STATE.json');
+const REGISTRY = path.join(OPS_ROOT, 'portfolio', 'PROJECT_REGISTRY.json');
+function pickSource() {
+  const read = (p) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
+  const candidates = [OPS_SRC, LEGACY_SRC].map((p) => ({ p, j: read(p) })).filter((c) => c.j && Array.isArray(c.j.projects));
+  candidates.sort((a, b) => String(b.j.generatedAt || '').localeCompare(String(a.j.generatedAt || '')));
+  return candidates[0] || null;
+}
 const OUT = path.join(ROOT, 'api', 'ecosystem-state.json');
 
 const CHECK = process.argv.includes('--check');
@@ -90,7 +103,9 @@ function sanitizeProject(p, publicNote, catalogEntry = null) {
     type: p.type,
     medium: p.medium,
     vaultStatus: c.status ? String(c.status).toLowerCase() : p.vaultStatus,
-    health: p.health,
+    // Enum only: upstream rows have carried free text here (a test-run log line), which this
+    // file would otherwise have republished verbatim.
+    health: normalizeHealth(p.health),
     liveUrl: c.deployedUrl || p.liveUrl || p.runtimeUrl || null,
     // public curated copy only; truncated + jargon-scrubbed as a safety net.
     currentFocus: sanitize(publicNote).slice(0, 240),
@@ -123,12 +138,30 @@ function sanitizeProject(p, publicNote, catalogEntry = null) {
    self-test and --check so the producer and the gate police one list. */
 const RECENCY_KEYS = ['lastUpdated', 'staleDays', 'ignisLastComputed', 'lastActivityAt', 'lastCommitAt', 'updatedAt'];
 
-function build(srcJson, publicCatalog) {
+function build(srcJson, publicCatalog, readingCtx = {}) {
   const byId = new Map((publicCatalog || []).map((c) => [c.id, c]));
   const catalogFor = (slug) => byId.get(PI_ALIAS[slug] || slug) || null;
   const publicProjects = (srcJson.projects || []).filter(isPublic)
     .map((p) => sanitizeProject(p, (catalogFor(p.slug) || {}).note || '', catalogFor(p.slug)))
     .filter((p) => String(p.vaultStatus || '').toLowerCase() !== 'vaulted');
+  // Public IGNIS reading per project (S422). Rank is among public projects with a score.
+  const ranked = publicProjects.filter((p) => Number(p.ignisScore) > 0).sort((a, b) => b.ignisScore - a.ignisScore);
+  const prev = readingCtx.prevScores || new Map();
+  const prevRanked = publicProjects.map((p) => p.slug).filter((slug) => Number(prev.get(slug)) > 0)
+    .sort((a, b) => prev.get(b) - prev.get(a));
+  for (const p of publicProjects) {
+    const rank = ranked.indexOf(p) + 1;
+    // A repository name is not a public name: inside the reading the site is "The VaultSpark
+    // Studios website". The row's own name is left alone (other corpora match on it).
+    const spoken = /\.github\.io$/i.test(p.name || '') ? { ...p, name: 'The VaultSpark Studios website' } : p;
+    p.voice = sanitize(composeReading(spoken, {
+      prevScore: prev.get(p.slug),
+      prevRank: prevRanked.indexOf(p.slug) + 1 || null,
+      rank: rank || null,
+      total: ranked.length,
+      signals: readingCtx.signalsFor ? readingCtx.signalsFor(p.slug) : null,
+    }));
+  }
   const agg = srcJson.ignisAggregate || null;
   const publicAgg = agg ? {
     currentStudioScore: agg.currentStudioScore ?? null,
@@ -180,7 +213,14 @@ function runSelfTest() {
   ]);
   t('catalog name/status/deployedUrl win over the sibling row (aliased slug)', canon.projects[0].name === 'Franchise Architect' && canon.projects[0].vaultStatus === 'sparked' && canon.projects[0].liveUrl === 'https://new.example/');
   t('a project the catalog vaults never leaks', !canon.projects.some((p) => p.slug === 'gone'));
-  t('build drops internal voice', sample.projects[0].voice === '');
+  t('build replaces internal voice with a public reading', !!sample.projects[0].voice && !sample.projects[0].voice.includes('S191') && checkReadings(sample.projects).length === 0);
+  t('build normalizes free-text health', build({ projects: [{ slug: 'h', name: 'H', audience: 'public-live', vaultStatus: 'forge', health: 'S356: 3,377 tests' }] }, []).projects[0].health === null);
+  const two = build({ projects: [
+    { slug: 'x', name: 'X', audience: 'public-live', vaultStatus: 'forge', health: 'green', ignisScore: 40000 },
+    { slug: 'y', name: 'Y', audience: 'public-live', vaultStatus: 'forge', health: 'green', ignisScore: 41000 },
+  ] }, []);
+  t('readings differ between projects', two.projects[0].voice !== two.projects[1].voice);
+  t('a forge project never reads as live', !/\blive\b/i.test(two.projects[0].voice));
   t('build keeps only public', sample.projects.length === 1 && sample.projects[0].slug === 'a');
   t('build zeroes blockerCount', sample.projects[0].blockerCount === 0);
   // CANON-028: the sanitizer must strip every work-recency field even when the
@@ -228,6 +268,9 @@ if (CHECK) {
     }
     if (LEAK.test(p.currentFocus || '') || LEAK.test(p.voice || '') || LEAK.test(p.nextMilestone || '')) errs.push(`voice-leak in ${p.slug}`);
   }
+  errs.push(...checkReadings(art.projects || []));
+  const ageDays = art.generatedAt ? (Date.now() - Date.parse(art.generatedAt)) / 86400000 : Infinity;
+  if (ageDays > 14) console.warn(`build-public-ecosystem --check: WARNING feed is ${Math.round(ageDays)} days old; run node scripts/build-public-ecosystem.mjs in a checkout beside vaultspark-studio-ops`);
   if (art.ignisAggregate && LEAK.test(art.ignisAggregate.studioVoice || '')) errs.push('voice-leak in studioVoice');
   if (errs.length) {
     console.error('build-public-ecosystem --check FAILED:');
@@ -239,13 +282,37 @@ if (CHECK) {
 }
 
 // ── Default: regenerate from local source (skip gracefully if absent) ─────────
-if (!fs.existsSync(SRC)) {
-  console.log('build-public-ecosystem: local ignis/output/ecosystem-state.json absent (CI) — keeping committed artifact, skipping regen');
+const source = pickSource();
+if (!source) {
+  console.log('build-public-ecosystem: no local ecosystem source (CI) — keeping committed artifact, skipping regen');
   process.exit(0);
 }
-const srcJson = JSON.parse(fs.readFileSync(SRC, 'utf8'));
+const srcJson = { ...source.j };
+// The newest project list can come from a source whose studio aggregate is empty (Studio Ops'
+// portfolio copy carries projects only). Keep the public cognition score from whichever source has
+// one, so the Oracle fallback never loses it (check-intelligence-hydration).
+if (typeof srcJson.ignisAggregate?.currentStudioScore !== 'number') {
+  for (const p of [OPS_SRC, LEGACY_SRC]) {
+    try {
+      const agg = JSON.parse(fs.readFileSync(p, 'utf8')).ignisAggregate;
+      if (typeof agg?.currentStudioScore === 'number') { srcJson.ignisAggregate = agg; break; }
+    } catch { /* source absent */ }
+  }
+}
+// Rank movement compares against the PREVIOUS source generation. A rebuild from the same source keeps
+// that baseline (stored in the artifact), so rerunning the build never resets every reading to 'held'.
+let existing = null;
+try { existing = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { /* first build */ }
+const scoresOf = (art) => Object.fromEntries((art?.projects || []).map((p) => [p.slug, p.ignisScore]));
+const rankBaseline = existing && existing.generatedAt === srcJson.generatedAt && existing.rankBaseline?.scores
+  ? existing.rankBaseline
+  : (existing ? { generatedAt: existing.generatedAt || null, scores: scoresOf(existing) } : null);
+const prevScores = new Map(Object.entries(rankBaseline?.scores || {}));
+let dirs = new Map();
+try { dirs = new Map((JSON.parse(fs.readFileSync(REGISTRY, 'utf8')).projects || []).map((p) => [p.slug, p.localPath ? path.resolve(OPS_ROOT, '..', path.basename(String(p.localPath).replace(/\\/g, '/'))) : null])); } catch { /* none */ }
 let publicCatalog = [];
 try { publicCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'api', 'public-intelligence.json'), 'utf8')).catalog || []; } catch { /* none */ }
-const artifact = build(srcJson, publicCatalog);
+const artifact = build(srcJson, publicCatalog, { prevScores, signalsFor: (slug) => readFreshSignals(dirs.get(slug)) });
+if (rankBaseline) artifact.rankBaseline = rankBaseline;
 fs.writeFileSync(OUT, JSON.stringify(artifact, null, 2) + '\n');
-console.log(`build-public-ecosystem -> api/ecosystem-state.json (${artifact.projects.length} public projects, sealed/internal excluded)`);
+console.log(`build-public-ecosystem -> api/ecosystem-state.json (${artifact.projects.length} public projects, sealed/internal excluded; source ${path.relative(ROOT, source.p)} @ ${srcJson.generatedAt})`);

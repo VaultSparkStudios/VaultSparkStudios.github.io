@@ -484,8 +484,21 @@ function writeEvidenceAndRebuild(journey) {
 /* ── --watch: the founder journeys in their OWN browser ────────────────── */
 
 const KV_NAMESPACE_PRODUCTION = '6fde74ca7f3d462786afbb85c85611e0';
+// S422: the staging Worker writes its journey receipts to its own RATE_LIMIT
+// namespace (cloudflare/wrangler.toml [env.staging]), so a founder journey on
+// staging is observed there, never in the production namespace.
+const KV_NAMESPACE_STAGING = 'a723f2358dc940a495bf0b36bbece25b';
+export const WATCH_TARGETS = Object.freeze({
+  'https://vaultsparkstudios.com': { environment: 'production', namespace: KV_NAMESPACE_PRODUCTION },
+  'https://website.staging.vaultsparkstudios.com': { environment: 'staging', namespace: KV_NAMESPACE_STAGING },
+});
+export function watchTarget(origin) {
+  const target = WATCH_TARGETS[String(origin || '').replace(/\/+$/, '')];
+  if (!target) throw new Error(`--watch observes only ${Object.keys(WATCH_TARGETS).join(' or ')} (got "${origin}")`);
+  return { origin: String(origin).replace(/\/+$/, ''), ...target };
+}
 
-async function kvJourneyReceipts() {
+async function kvJourneyReceipts(namespace = KV_NAMESPACE_PRODUCTION) {
   const { spawnSync } = await import('./lib/safe-spawn.mjs');
   const { envForSpawn, resolveCapability } = await import('./lib/secrets.mjs');
   const readiness = resolveCapability('cloudflare.deploy');
@@ -495,12 +508,12 @@ async function kvJourneyReceipts() {
   const env = readiness.ok ? envForSpawn('cloudflare.deploy', ['CLOUDFLARE_API_TOKEN']) : { ...process.env };
   const bin = path.resolve(ROOT, 'node_modules', 'wrangler', 'bin', 'wrangler.js');
   const run = (args) => spawnSync(process.execPath, [bin, ...args], { cwd: ROOT, encoding: 'utf8', env });
-  const list = run(['kv', 'key', 'list', `--namespace-id=${KV_NAMESPACE_PRODUCTION}`, '--prefix=auth:journey:']);
+  const list = run(['kv', 'key', 'list', `--namespace-id=${namespace}`, '--prefix=auth:journey:']);
   if (list.status !== 0) throw new Error(`kv list failed: ${(list.stderr || list.stdout).slice(-200)}`);
   const keys = JSON.parse(list.stdout).map((k) => k.name);
   const receipts = [];
   for (const key of keys) {
-    const get = run(['kv', 'key', 'get', key, `--namespace-id=${KV_NAMESPACE_PRODUCTION}`]);
+    const get = run(['kv', 'key', 'get', key, `--namespace-id=${namespace}`]);
     if (get.status !== 0) continue;
     try { receipts.push(JSON.parse(get.stdout.trim())); } catch { /* malformed — ignore */ }
   }
@@ -519,16 +532,17 @@ async function anonDenied(table) {
   return Array.isArray(rows) && rows.length === 0;
 }
 
-async function runWatch({ sinceHours = null } = {}) {
+async function runWatch({ sinceHours = null, origin = 'https://vaultsparkstudios.com' } = {}) {
+  const target = watchTarget(origin);
   const key = await serviceRoleKey();
   if (!key) throw new Error('service-role key unavailable — the truth reads need it');
   // Default is unchanged: only journeys occurring from now on count.
   const sinceMs = sinceHours == null
     ? Date.now()
     : Date.now() - Math.min(sinceHours, RECEIPT_TTL_HOURS) * 3600000;
-  console.log('\nverify-provider-journey --watch');
+  console.log(`\nverify-provider-journey --watch (${target.environment})`);
   console.log('In YOUR OWN browser (any device — native Windows Hello):');
-  console.log('  1. Sign in at  https://vaultsparkstudios.com/login');
+  console.log(`  1. Sign in at  ${target.origin}/login?intent=signin&return=/vault-member/`);
   console.log('  2. Land on /vault-member/ — then SIGN OUT there.');
   console.log('The Worker records each leg as a privacy-safe receipt; I observe.\n');
   if (sinceHours == null) {
@@ -543,7 +557,7 @@ async function runWatch({ sinceHours = null } = {}) {
   let receipts = [];
   for (;;) {
     if (Date.now() > deadline) throw new Error('journey not observed within the window — nothing was written');
-    receipts = (await kvJourneyReceipts()).filter((r) => Number.isFinite(r?.at) && r.at >= sinceMs);
+    receipts = (await kvJourneyReceipts(target.namespace)).filter((r) => Number.isFinite(r?.at) && r.at >= sinceMs);
     const legs = new Set(receipts.map((r) => r.leg));
     process.stdout.write(`\r  observed: callback:${legs.has('callback') ? '✓' : '·'} compat:${legs.has('compat') ? '✓' : '·'} logout:${legs.has('logout') ? '✓' : '·'}   `);
     if (legs.has('callback') && legs.has('compat') && legs.has('logout')) break;
@@ -566,6 +580,8 @@ async function runWatch({ sinceHours = null } = {}) {
   // A reader must be able to tell a journey observed live from one read back out
   // of KV, and how far the window reached. Timestamps only, never identifiers.
   journey.observationWindow = {
+    environment: target.environment,
+    origin: target.origin,
     mode: sinceHours == null ? 'run-start' : 'explicit-since',
     hours: sinceHours == null ? null : Math.min(sinceHours, RECEIPT_TTL_HOURS),
     sinceIso: new Date(sinceMs).toISOString(),
@@ -629,6 +645,11 @@ function selfTest() {
   const sessionSurvived = structuredClone(goodObs);
   sessionSurvived.meAfterLogout = { ok: true, identity: { provider: 'obelisk', sub: 'x', supabaseUserId: 'y' } };
   cases.push([deriveJourney(sessionSurvived).revocation === 'failed', 'an edge session that survives logout fails the leg']);
+
+  // S422 --watch target: staging reads the staging namespace, never production's
+  cases.push([watchTarget('https://website.staging.vaultsparkstudios.com/').namespace === KV_NAMESPACE_STAGING, 'staging --watch reads the staging receipt namespace']);
+  cases.push([watchTarget('https://vaultsparkstudios.com').namespace === KV_NAMESPACE_PRODUCTION, 'production --watch keeps the production namespace']);
+  cases.push([(() => { try { watchTarget('https://evil.example'); return false; } catch { return true; } })(), 'an unknown origin is refused, never defaulted']);
 
   // --watch receipt derivation
   const rc = (leg, at, extra = {}) => ({ version: 1, at, leg, ...extra });
@@ -696,7 +717,7 @@ if (flag('--self-test')) {
       process.exit(2);
     }
   }
-  runWatch({ sinceHours }).catch((error) => {
+  runWatch({ sinceHours, origin: opt('--origin', 'https://vaultsparkstudios.com') }).catch((error) => {
     console.error(`\n✗ ${error.message}`);
     process.exit(1);
   });
@@ -720,7 +741,7 @@ if (flag('--self-test')) {
     process.exit(1);
   });
 } else {
-  console.error('Usage: --self-test | --watch [--since=<hours>] | --live [--origin=https://…] [--channel=chrome|msedge|chromium] [--wait-minutes=N]');
+  console.error('Usage: --self-test | --watch [--origin=https://website.staging.vaultsparkstudios.com] [--since=<hours>] | --live [--origin=https://…] [--channel=chrome|msedge|chromium] [--wait-minutes=N]');
   process.exitCode = 2;
 }
 }

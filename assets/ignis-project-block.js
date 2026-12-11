@@ -32,7 +32,7 @@
         const pulse = {
           entries: eco.projects.map(p => ({
             id: p.slug, name: p.name, health: p.health, vaultStatus: p.vaultStatus,
-            currentFocus: p.currentFocus, blockerCount: p.blockerCount,
+            currentFocus: p.currentFocus, blockerCount: p.blockerCount, voice: p.voice || "",
             // No work-recency passthrough: the public feed no longer
             // emits them, and this widget must not resurrect per-project work
             // recency from any other source (CANON-028 Founder Identity Privacy).
@@ -168,14 +168,17 @@
     const _focusBrief = clipFocus(_rawFocus, 90).replace(/\.$/, '').toLowerCase();
     const _statusUpper = status;
     const _pName = el.getAttribute('data-project') || 'this world';
-    const _synthesizedQuote = _focusBrief
-      ? (_statusUpper === 'SPARKED'
-          ? `${_pName} burns in the vault — ${_focusBrief}.`
-          : `Deep in the forge — ${_focusBrief}.`)
-      : (_statusUpper === 'SPARKED'
-          ? `${_pName} is live and the flame reads it clearly.`
-          : `The forge holds ${_pName} — the signal is gathering.`);
-    const quote = publicText(voiceEntry?.quote || fallback?.quote || _synthesizedQuote);
+    // Last-resort line when the feed has no reading for this card. It must not restate the
+    // focus text, which the card already shows under "Right now" (S422: every card echoed it).
+    void _focusBrief;
+    const _synthesizedQuote = _statusUpper === 'SPARKED'
+      ? `${_pName} is live; IGNIS has not published a fresh reading for it yet.`
+      : `${_pName} is in the forge; IGNIS has not published a fresh reading for it yet.`;
+    // S422: the public feed carries each reading as a plain string (`voice`); older private
+    // voice files used { quote }. Accept both, and fall back to the matched feed row's own
+    // reading, so a page whose data-voice key differs from the registry slug still gets it.
+    const feedVoice = typeof voiceEntry === 'string' ? voiceEntry : voiceEntry?.quote;
+    const quote = publicText(feedVoice || pulseEntry?.voice || fallback?.quote || _synthesizedQuote);
     const projectName = el.getAttribute('data-project') || '';
     const statusAccent = status === 'SPARKED' ? '#FFC400'
                       : status === 'FORGE'   ? '#FF7A00'

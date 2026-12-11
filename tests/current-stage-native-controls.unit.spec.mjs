@@ -36,7 +36,9 @@ test('manual wait observes real-provider UI and waits600s for owned observer; ne
 test('manual enum cannot accept caller Page, launch options or fabricated installation capability',async()=>{
  await assert.rejects(()=>executeCurrentStageNativePair({installationCapability:{},channel:'chrome',actorReadiness:MANUAL_PASSKEY_READINESS,page:{}}),/factory-input-fields/);
  await assert.rejects(()=>executeCurrentStageNativePair({installationCapability:{},channel:'chrome',actorReadiness:'manual'}),/explicit-actor-readiness/);
- const argv=[...process.execArgv];process.execArgv.length=0;try{await assert.rejects(()=>executeCurrentStageNativePair({installationCapability:{},channel:'chrome',actorReadiness:MANUAL_PASSKEY_READINESS}),/source-admitted-one-use-installation-capability/);}finally{process.execArgv.push(...argv);}
+ // Host isolation: a guarded Windows host injects the window-hide shim through NODE_OPTIONS, which the
+ // factory's runtime-override guard (correctly) refuses before reaching the capability check under test.
+ const argv=[...process.execArgv],nodeOptions=process.env.NODE_OPTIONS;process.execArgv.length=0;delete process.env.NODE_OPTIONS;try{await assert.rejects(()=>executeCurrentStageNativePair({installationCapability:{},channel:'chrome',actorReadiness:MANUAL_PASSKEY_READINESS}),/source-admitted-one-use-installation-capability/);}finally{process.execArgv.push(...argv);if(nodeOptions!==undefined)process.env.NODE_OPTIONS=nodeOptions;}
 });
 test('manual chooser requires actual editable provider identifier AND visible passkey, never link or email alone',()=>{
  const b={providerOrigin:'https://obeliskgate.com',normalSigninIntent:true,explicitAccountChoiceVisible:true,editableProviderIdentifier:true,visiblePasskeyChoice:true};assert.equal(assertAccountChoice(b,'headed-manual-passkey').accountChoiceObserved,true);

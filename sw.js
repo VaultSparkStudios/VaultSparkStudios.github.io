@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-9f6838868106c2ee';
+const CACHE_NAME = 'vaultspark-shell-d55b26dbf2d60200';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -53,7 +53,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/obelisk-seal-entry.shell-c3c93433c8.js',
   '/assets/investor-auth.shell-19fe6f9313.js',
   '/assets/investor-ui.shell-bd0d41782d.js',
-  '/assets/contact-page.shell-1ffbd979e9.js',
+  '/assets/contact-page.shell-102790e226.js',
   '/assets/membership-interview.shell-0c74e0133f.js',
   '/assets/membership-idle-loader.shell-3872837998.js',
   '/assets/ignis-platform.shell-ea89bed65c.js',
@@ -86,7 +86,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/github-stream.shell-37d24392f4.js',
   '/assets/honest-traction-scoreboard.shell-5bafed982d.js',
   '/assets/ignis-lens.shell-d369cfd082.js',
-  '/assets/ignis-project-block.shell-0fbab844d7.js',
+  '/assets/ignis-project-block.shell-170874fab7.js',
   '/assets/oracle-extra.shell-a71c845b99.js',
   '/assets/oracle-insights-compute.shell-355aaa84cf.js',
   '/assets/proof-card.shell-1af2012142.js',
