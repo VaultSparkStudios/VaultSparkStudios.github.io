@@ -1,5 +1,5 @@
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⛔  Tests         Source RED: 81/566 steps; 1 failed; partial    ║
+║  ⚠  Tests         Source UNVERIFIED: 173/566 steps; 1 failed;…   ║
 ║  ✓  Velocity      5   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   47d                                            ║

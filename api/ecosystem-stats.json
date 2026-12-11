@@ -35,7 +35,7 @@
     }
   },
   "totals": {
-    "publicProjects": 22,
+    "publicProjects": 23,
     "audienceMeasuredProjects": 10,
     "edgeMeasuredProjects": 17,
     "humanPageLoads30": {
@@ -66,9 +66,9 @@
     "unmappedHosts30": [],
     "activeZonesAccessible": 31,
     "registryComplete": true,
-    "publicProjects": 22,
-    "audienceProjectCoveragePct": 45,
-    "edgeProjectCoveragePct": 77,
+    "publicProjects": 23,
+    "audienceProjectCoveragePct": 43,
+    "edgeProjectCoveragePct": 74,
     "feedCoverageNote": "Project-specific Analytica Feed v1 coverage is independent from Cloudflare audience and edge coverage and must not be merged into one flattering percentage."
   },
   "projects": [
@@ -279,7 +279,7 @@
       "medium": "game",
       "vaultStatus": "forge",
       "health": "amber",
-      "liveUrl": "https://solara.vaultsparkstudios.com/",
+      "liveUrl": "https://solara.vaultsparkstudios.com",
       "measurementState": "unobserved",
       "zones": [],
       "hostsMeasured": [],
@@ -429,7 +429,7 @@
       "name": "Vorn",
       "medium": "platform",
       "vaultStatus": "sparked",
-      "health": "yellow",
+      "health": "green",
       "liveUrl": "https://joinvorn.com",
       "measurementState": "edge-only",
       "zones": [
@@ -454,7 +454,7 @@
       "name": "The Living Protocol",
       "medium": "app",
       "vaultStatus": "forge",
-      "health": "yellow",
+      "health": null,
       "liveUrl": "https://thelivingprotocol.life",
       "measurementState": "audience-and-edge",
       "zones": [
@@ -608,8 +608,8 @@
       "name": "Syntha",
       "medium": "app",
       "vaultStatus": "forge",
-      "health": "yellow",
-      "liveUrl": "https://syntha.music",
+      "health": "green",
+      "liveUrl": "https://syntha.founder-d73.workers.dev",
       "measurementState": "audience-and-edge",
       "zones": [
         "syntha.music",
@@ -749,6 +749,25 @@
         "cachedRequests": 84462,
         "bytes": 1531319144,
         "threats": 901
+      }
+    },
+    {
+      "slug": "vaultspark-discovery",
+      "name": "VaultSpark Discovery",
+      "medium": "website",
+      "vaultStatus": "forge",
+      "health": null,
+      "liveUrl": null,
+      "measurementState": "unobserved",
+      "zones": [],
+      "hostsMeasured": [],
+      "audience30": {
+        "available": false,
+        "reason": "No mapped production Web Analytics host was observed."
+      },
+      "infrastructure30": {
+        "available": false,
+        "reason": "No registered zone traffic was observed."
       }
     }
   ],

@@ -174,6 +174,9 @@ export const DRIFT_META = {
   'sil-rolling-header-currency': { driftClass: 'local-broken', blocking: false },
   // S289 — ratchet against recorded debt; diagnoses a growing conflation count.
   'null-vs-absent-ratchet':     { driftClass: 'local-broken', blocking: false },
+  'second-server-trigger':      { driftClass: 'local-stale', blocking: false },
+  'studio-focus-valid':         { driftClass: 'local-broken', blocking: false },
+  'ark-reach':                  { driftClass: 'portfolio-outdated', blocking: false },
   'falsy-legitimate-contracts': { driftClass: 'local-broken', blocking: false },
   'ranked-summary-contracts':   { driftClass: 'local-broken', blocking: false },
   'sibling-adoption-proof':     { driftClass: 'portfolio-outdated', blocking: false },

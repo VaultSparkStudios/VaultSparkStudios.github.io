@@ -1,24 +1,24 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-status-proof.mjs",
-  "generatedAt": "2026-12-11T17:36:00.778Z",
+  "generatedAt": "2026-12-11T18:47:13.895Z",
   "publicSafe": true,
   "note": "Unified, self-grading proof manifest. Each proof carries its own source generatedAt + staleness. One fetch verifies the studio's live posture.",
   "summary": {
     "feeds": 18,
     "present": 18,
-    "fresh": 16,
-    "stale": 2,
-    "trustScore": 89,
+    "fresh": 17,
+    "stale": 1,
+    "trustScore": 94,
     "worstStale": {
       "key": "identity-migration-receipt",
-      "ageSeconds": 9303046,
+      "ageSeconds": 9307319,
       "generatedAt": "2026-08-26T01:25:14.581Z"
     },
     "seedRisk": [
       {
         "key": "identity-migration-receipt",
-        "ageHours": 2584,
+        "ageHours": 2585,
         "staleAfterH": 336,
         "pctOfWindow": 769
       }
@@ -29,7 +29,7 @@
       "present": true,
       "source": "/api/uptime.json",
       "generatedAt": "2026-12-11T17:35:56.937Z",
-      "freshnessSeconds": 4,
+      "freshnessSeconds": 4277,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -189,14 +189,14 @@
     "worker-route-provenance": {
       "present": true,
       "source": "/api/worker-route-provenance.json",
-      "generatedAt": "2026-12-10T14:31:11.230Z",
-      "freshnessSeconds": 97490,
+      "generatedAt": "2026-12-11T18:09:48.393Z",
+      "freshnessSeconds": 2246,
       "staleAfterH": 6,
-      "stale": true,
+      "stale": false,
       "data": {
         "schemaVersion": "1.0",
         "generatedBy": "scripts/build-worker-route-provenance.mjs",
-        "generatedAt": "2026-12-10T14:31:11.230Z",
+        "generatedAt": "2026-12-11T18:09:48.393Z",
         "observedOrigin": "https://vaultsparkstudios.com",
         "publicSafe": true,
         "privacy": {
@@ -229,7 +229,7 @@
             "observedStatus": 200,
             "expectedContentType": "application/json",
             "observedContentType": "application/json; charset=utf-8",
-            "elapsedMs": 1417,
+            "elapsedMs": 295,
             "matched": true
           },
           {
@@ -240,7 +240,7 @@
             "observedStatus": 200,
             "expectedContentType": "application/json",
             "observedContentType": "application/json; charset=utf-8",
-            "elapsedMs": 357,
+            "elapsedMs": 200,
             "matched": true
           },
           {
@@ -249,7 +249,7 @@
             "path": "/v/rum",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 7392,
+            "elapsedMs": 167,
             "matched": true
           },
           {
@@ -258,7 +258,7 @@
             "path": "/v/desk-reaction",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 1351,
+            "elapsedMs": 217,
             "matched": true
           },
           {
@@ -267,7 +267,7 @@
             "path": "/v/desk-presence",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 19006,
+            "elapsedMs": 187,
             "matched": true
           },
           {
@@ -276,7 +276,7 @@
             "path": "/v/desk-comments",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 19065,
+            "elapsedMs": 183,
             "matched": true
           },
           {
@@ -285,7 +285,7 @@
             "path": "/v/desk-comments/report",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 19023,
+            "elapsedMs": 188,
             "matched": true
           },
           {
@@ -294,7 +294,7 @@
             "path": "/v/tt-report",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 19032,
+            "elapsedMs": 164,
             "matched": true
           },
           {
@@ -303,12 +303,12 @@
             "path": "/v/csp-report",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 24720,
+            "elapsedMs": 210,
             "matched": true
           }
         ],
         "buildVantage": {
-          "generatedAt": "2026-12-11T17:36:00.216Z",
+          "generatedAt": "2026-12-11T18:09:48.707Z",
           "observedOrigin": "https://vaultspark-security-headers-staging.founder-d73.workers.dev",
           "attests": "build",
           "sourceSha256": "78b400726c9cfcf7163a28792fbcdb507a3d619e5e2672cf3563bc1c901a237e",
@@ -325,7 +325,7 @@
       "present": true,
       "source": "/api/deploy-currency.json",
       "generatedAt": "2026-12-11T17:35:57.879Z",
-      "freshnessSeconds": 3,
+      "freshnessSeconds": 4276,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -523,8 +523,8 @@
     "field-win": {
       "present": true,
       "source": "/api/field-win.json",
-      "generatedAt": "2026-12-11T16:40:41.199Z",
-      "freshnessSeconds": 3320,
+      "generatedAt": "2026-12-11T18:45:46.278Z",
+      "freshnessSeconds": 88,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -584,19 +584,19 @@
             "postLcpP75": 1464
           }
         ],
-        "generatedAt": "2026-12-11T16:40:41.199Z"
+        "generatedAt": "2026-12-11T18:45:46.278Z"
       }
     },
     "ai-discovery-health": {
       "present": true,
       "source": "/api/ai-discovery-health.json",
-      "generatedAt": "2026-12-11T16:40:49.845Z",
-      "freshnessSeconds": 3311,
+      "generatedAt": "2026-12-11T18:46:32.284Z",
+      "freshnessSeconds": 42,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-11T16:40:49.845Z",
+        "generatedAt": "2026-12-11T18:46:32.284Z",
         "generatedBy": "scripts/build-ai-discovery-health.mjs",
         "publicSafe": true,
         "status": "healthy",
@@ -625,7 +625,7 @@
       "present": true,
       "source": "/api/ci-status.json",
       "generatedAt": "2026-12-10T12:12:50.155Z",
-      "freshnessSeconds": 105791,
+      "freshnessSeconds": 110064,
       "staleAfterH": 96,
       "stale": false,
       "data": {
@@ -925,7 +925,7 @@
       "present": true,
       "source": "/api/newsroom-run.json",
       "generatedAt": "2026-12-10T12:12:50.155Z",
-      "freshnessSeconds": 105791,
+      "freshnessSeconds": 110064,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -976,7 +976,7 @@
       "present": true,
       "source": "/api/promotion-receipt.json",
       "generatedAt": "2026-12-08T01:13:03.374Z",
-      "freshnessSeconds": 318177,
+      "freshnessSeconds": 322451,
       "staleAfterH": 336,
       "stale": false,
       "data": {
@@ -1094,25 +1094,25 @@
     "site-health": {
       "present": true,
       "source": "/api/site-health.json",
-      "generatedAt": "2026-12-10T02:39:45.065Z",
-      "freshnessSeconds": 140176,
+      "generatedAt": "2026-12-11T18:46:23.343Z",
+      "freshnessSeconds": 51,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-10T02:39:45.065Z",
+        "generatedAt": "2026-12-11T18:46:23.343Z",
         "generatedBy": "scripts/build-site-health.mjs",
         "publicSafe": true,
         "source": "field-rum",
         "windowDays": 7,
         "totalSamples": 10,
-        "routesObserved": 3,
+        "routesObserved": 2,
         "minSamples": 50,
         "fieldReady": false,
         "measured": [],
         "engagement": {
           "observationEnd": "2026-09-10",
-          "ageDays": 91,
+          "ageDays": 92,
           "fresh": false,
           "eventCount": 97,
           "note": "Engagement evidence is stale; conversion decisions must abstain."
@@ -1123,7 +1123,7 @@
       "present": true,
       "source": "/api/staging-health.json",
       "generatedAt": "2026-12-11T17:35:57.804Z",
-      "freshnessSeconds": 3,
+      "freshnessSeconds": 4276,
       "staleAfterH": 168,
       "stale": false,
       "data": {
@@ -1341,7 +1341,7 @@
       "present": true,
       "source": "/api/identity-migration-receipt.json",
       "generatedAt": "2026-08-26T01:25:14.581Z",
-      "freshnessSeconds": 9303046,
+      "freshnessSeconds": 9307319,
       "staleAfterH": 336,
       "stale": true,
       "data": {
@@ -1513,7 +1513,7 @@
       "present": true,
       "source": "/api/supabase-control-plane.json",
       "generatedAt": "2026-12-08T14:39:34.976Z",
-      "freshnessSeconds": 269786,
+      "freshnessSeconds": 274059,
       "staleAfterH": 168,
       "stale": false,
       "data": {
@@ -1586,7 +1586,7 @@
       "present": true,
       "source": "/api/geo-vitals.json",
       "generatedAt": "2026-12-11T17:36:00.562Z",
-      "freshnessSeconds": 0,
+      "freshnessSeconds": 4273,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1740,7 +1740,7 @@
       "present": true,
       "source": "/api/funnel-summary.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 8012161,
+      "freshnessSeconds": 8016434,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2137,7 +2137,7 @@
       "present": true,
       "source": "/api/attention-pressure.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 8012161,
+      "freshnessSeconds": 8016434,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2167,19 +2167,19 @@
     "canonical-destination-reachability": {
       "present": true,
       "source": "/api/canonical-destination-reachability.json",
-      "generatedAt": "2026-12-11T16:40:49.619Z",
-      "freshnessSeconds": 3311,
+      "generatedAt": "2026-12-11T18:26:41.218Z",
+      "freshnessSeconds": 1233,
       "staleAfterH": 36,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-11T16:40:49.619Z",
+        "generatedAt": "2026-12-11T18:26:41.218Z",
         "generatedBy": "scripts/probe-canonical-destinations.mjs",
         "publicSafe": true,
         "source": {
           "path": "api/ecosystem-state.json",
           "generatedBy": "scripts/build-public-ecosystem.mjs",
-          "digest": "ba1775f3d8d5d62c9e706398a254196290d3e59ebd6ecf1f0dcc1fe07eddf51f"
+          "digest": "137f0cbcbc9671643b5899327c447f602ccb4563a0ab34473be68d230468443d"
         },
         "sampling": {
           "deterministic": true,
@@ -2193,7 +2193,7 @@
           "passed": 18,
           "failed": 0,
           "unknown": 2,
-          "longestUnknownStreak": 1187,
+          "longestUnknownStreak": 1188,
           "neverKnownGood": 2
         },
         "results": [
@@ -2211,7 +2211,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2228,7 +2228,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2245,7 +2245,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2262,7 +2262,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2279,7 +2279,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2296,7 +2296,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2313,7 +2313,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2330,7 +2330,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2347,7 +2347,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2358,7 +2358,7 @@
             "attemptCount": 2,
             "attempts": [
               {
-                "status": 403,
+                "status": 401,
                 "redirected": false,
                 "outcome": "unknown"
               },
@@ -2368,7 +2368,7 @@
                 "outcome": "unknown"
               }
             ],
-            "unknownStreak": 1187,
+            "unknownStreak": 1188,
             "lastKnownGoodAt": null,
             "lastKnownGoodAgeHours": null
           },
@@ -2386,7 +2386,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2403,7 +2403,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2420,7 +2420,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2437,12 +2437,12 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
             "slug": "syntha",
-            "destination": "https://syntha.music/",
+            "destination": "https://syntha.founder-d73.workers.dev/",
             "verdict": "passed",
             "reason": "response-reached",
             "attemptCount": 1,
@@ -2454,7 +2454,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2475,7 +2475,7 @@
                 "outcome": "unknown"
               }
             ],
-            "unknownStreak": 1150,
+            "unknownStreak": 1151,
             "lastKnownGoodAt": null,
             "lastKnownGoodAgeHours": null
           },
@@ -2493,7 +2493,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2510,7 +2510,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2527,7 +2527,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           },
           {
@@ -2544,7 +2544,7 @@
               }
             ],
             "unknownStreak": 0,
-            "lastKnownGoodAt": "2026-12-11T16:40:49.619Z",
+            "lastKnownGoodAt": "2026-12-11T18:26:41.218Z",
             "lastKnownGoodAgeHours": 0
           }
         ],
@@ -2555,7 +2555,7 @@
       "present": true,
       "source": "/api/public-status.json",
       "generatedAt": "2026-12-11T00:00:00.000Z",
-      "freshnessSeconds": 63361,
+      "freshnessSeconds": 67634,
       "staleAfterH": 720,
       "stale": false,
       "data": {
@@ -2567,10 +2567,10 @@
         "studio": {
           "reposOnline": 26,
           "sparked": 3,
-          "forge": 17,
-          "vaulted": 5,
+          "forge": 18,
+          "vaulted": 4,
           "activeThisWeek": 1,
-          "lastArkBroadcastAt": "2026-12-11T08:12:48.000Z",
+          "lastArkBroadcastAt": "2026-12-11T18:33:06.000Z",
           "ignisHeartbeatAt": "2026-12-08T02:40:49.672Z",
           "lastShippedOn": "2026-12-11"
         },
@@ -2597,11 +2597,11 @@
           },
           {
             "label": "In the Forge",
-            "value": 17
+            "value": 18
           },
           {
             "label": "Vaulted",
-            "value": 5
+            "value": 4
           },
           {
             "label": "Active this week",
@@ -2618,7 +2618,7 @@
       "present": true,
       "source": "/api/security-posture.json",
       "generatedAt": "2026-12-11T00:00:00.000Z",
-      "freshnessSeconds": 63361,
+      "freshnessSeconds": 67634,
       "staleAfterH": 720,
       "stale": false,
       "data": {
@@ -2655,7 +2655,7 @@
           {
             "label": "Production Worker route provenance",
             "status": "active",
-            "detail": "9/9 expected production Worker routes matched bounded privacy-safe probes at 2026-12-10T14:31:11.230Z.",
+            "detail": "9/9 expected production Worker routes matched bounded privacy-safe probes at 2026-12-11T18:09:48.393Z.",
             "verified": true,
             "evidence": "api/worker-route-provenance.json"
           },

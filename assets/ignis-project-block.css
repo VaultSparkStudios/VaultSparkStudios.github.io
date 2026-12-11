@@ -269,6 +269,11 @@ body.light-mode .ignis-block-frame {
 }
 body.dawn-mode .ignis-block-quote,
 body.light-mode .ignis-block-quote { color: rgba(40, 25, 10, 0.92); }
+/* The dark-theme #FFC400 attribution and tone fall far below 4.5:1 on the cream frame. */
+body.dawn-mode .ignis-block-quote footer,
+body.light-mode .ignis-block-quote footer { color: #7a5200; }
+body.dawn-mode .ignis-block-tone,
+body.light-mode .ignis-block-tone { color: #7a5200; }
 body.dawn-mode .ignis-block-readout,
 body.light-mode .ignis-block-readout { background: rgba(0, 0, 0, 0.025); border-color: rgba(0, 0, 0, 0.07); }
 body.dawn-mode .ignis-block-readout-item span,
