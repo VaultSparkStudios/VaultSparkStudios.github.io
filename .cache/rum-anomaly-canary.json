@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0",
-  "generatedAt": "2026-12-03T00:00:00.000Z",
+  "generatedAt": "2026-12-07T00:00:00.000Z",
   "windowDays": 7,
   "minSamples": 50,
   "evidenceState": "thin",
@@ -8,104 +8,86 @@
   "status": "thin",
   "ok": null,
   "coverage": {
-    "totalRows": 397,
-    "observedRoutes": 5,
+    "totalRows": 373,
+    "observedRoutes": 4,
     "sufficientRoutes": 0,
-    "latestDay": "2026-12-03",
-    "latestAgeDays": 0,
+    "latestDay": "2026-12-07",
+    "latestAgeDays": 3,
     "freshnessMaxDays": 7,
     "currentFresh": true
   },
   "comparison": {
     "basis": "last-known-observation",
-    "latestStart": "2026-11-27",
-    "latestEndExclusive": "2026-12-04",
-    "previousStart": "2026-11-20"
+    "latestStart": "2026-12-01",
+    "latestEndExclusive": "2026-12-08",
+    "previousStart": "2026-11-24"
   },
   "routes": {
     "/games/franchise-architect/": {
-      "currentSamples": 4,
+      "currentSamples": 6,
       "previousSamples": 3,
       "sufficient": false,
       "current": {
-        "lcpP75": 520,
-        "clsP75": 0.0015,
-        "inpP75": 0
+        "lcpP75": 331,
+        "clsP75": 0,
+        "inpP75": 48
       },
       "previous": {
-        "lcpP75": 186,
+        "lcpP75": 271,
         "clsP75": 0,
-        "inpP75": 0
+        "inpP75": 80
       },
       "lcpDeltaPct": null,
       "clsDelta": null,
       "status": "insufficient"
     },
     "/games/gridiron-gm/": {
-      "currentSamples": 6,
+      "currentSamples": 10,
       "previousSamples": 5,
       "sufficient": false,
       "current": {
-        "lcpP75": 900,
-        "clsP75": 0,
-        "inpP75": 40
+        "lcpP75": 946,
+        "clsP75": 0.00155,
+        "inpP75": 136
       },
       "previous": {
-        "lcpP75": 451.5,
+        "lcpP75": 589,
+        "clsP75": 0.00075,
+        "inpP75": 40
+      },
+      "lcpDeltaPct": null,
+      "clsDelta": null,
+      "status": "insufficient"
+    },
+    "/contact/": {
+      "currentSamples": 1,
+      "previousSamples": 0,
+      "sufficient": false,
+      "current": {
+        "lcpP75": 187,
         "clsP75": 0,
-        "inpP75": 20
+        "inpP75": 0
+      },
+      "previous": {
+        "lcpP75": null,
+        "clsP75": null,
+        "inpP75": null
       },
       "lcpDeltaPct": null,
       "clsDelta": null,
       "status": "insufficient"
     },
     "/games/": {
-      "currentSamples": 1,
-      "previousSamples": 0,
+      "currentSamples": 0,
+      "previousSamples": 1,
       "sufficient": false,
       "current": {
+        "lcpP75": null,
+        "clsP75": null,
+        "inpP75": null
+      },
+      "previous": {
         "lcpP75": 0,
-        "clsP75": 0,
-        "inpP75": 0
-      },
-      "previous": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/news/2026-09-09/muse-metas-new-personal-ai-agent-needs-you-to": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 6384,
-        "clsP75": 0,
-        "inpP75": 0
-      },
-      "lcpDeltaPct": null,
-      "clsDelta": null,
-      "status": "insufficient"
-    },
-    "/": {
-      "currentSamples": 0,
-      "previousSamples": 1,
-      "sufficient": false,
-      "current": {
-        "lcpP75": null,
-        "clsP75": null,
-        "inpP75": null
-      },
-      "previous": {
-        "lcpP75": 656,
         "clsP75": 0,
         "inpP75": 0
       },

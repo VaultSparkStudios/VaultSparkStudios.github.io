@@ -353,5 +353,6 @@ test('bound-file and aggregate verification still reject otherwise allowed evide
 test('unchanged per-file digests do not excuse a tampered aggregate binding',()=>fixture(({write,commit,receipt,check})=>{write('docs/visual-qa/LATEST.json','new receipt');commit();receipt.source.sha256='0'.repeat(64);assert.ok(check().some(e=>e.includes('aggregate source digest is stale')));}));
 test('rejects missing Git history without fallback',()=>{const root=fs.mkdtempSync(path.join(os.tmpdir(),'s418-no-git-'));try{assert.equal(proveEvidenceSuccessor(root,'a'.repeat(40),'b'.repeat(40)).ok,false);}finally{fs.rmSync(root,{recursive:true,force:true});}});
 test('evidence paths reject traversal, separators, suffix spoof and narratives',()=>{for(const p of ['../docs/visual-qa/x.png','docs/visual-qa/../x.png','docs/visual-qa/x.png/../y.json','docs\\visual-qa\\x.png','/docs/visual-qa/x.png','docs/visual-qa/x.png.js','docs/mobile-audit/narrative.md'])assert.equal(isEvidencePath(p),false,p);});
+test('admits only the derived visual-qa retention index beyond rendered evidence',()=>{assert.equal(isEvidencePath('docs/performance/visual-qa-retention.json'),true);for(const p of ['docs/performance/other.json','docs/performance/visual-qa-retention.json.js','docs/performance/sub/visual-qa-retention.json','api/visual-qa-retention.json'])assert.equal(isEvidencePath(p),false,p);});
 
 }

@@ -34,7 +34,11 @@ export function isEvidencePath(value) {
   if (typeof value !== 'string' || value.includes('\\') || !value.split('/').every(part => /^[A-Za-z0-9_.-]+$/.test(part) && part !== '.' && part !== '..')) return false;
   return /^docs\/visual-qa\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:png|json)$/.test(value)
     || /^docs\/mobile-audit\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.png$/.test(value)
-    || ['docs/mobile-audit/findings.jsonl', 'docs/mobile-audit/receipt.json'].includes(value);
+    || ['docs/mobile-audit/findings.jsonl', 'docs/mobile-audit/receipt.json'].includes(value)
+    // S421: the retention index is derived only from docs/visual-qa and is
+    // byte-checked by check-visual-qa-retention --check, so publishing captures
+    // must be able to refresh it in the same evidence-only seal commit.
+    || value === 'docs/performance/visual-qa-retention.json';
 }
 
 export function proveEvidenceSuccessor(root, reviewedSha, candidateSha) {

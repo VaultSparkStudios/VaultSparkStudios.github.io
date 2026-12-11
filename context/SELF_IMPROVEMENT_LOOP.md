@@ -7,11 +7,11 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 ---
 
 <!-- rolling-status-start -->
-## Rolling Status (Desk recovery delivered; original application scope partial)
-Sparkline (last5 V3 totals):939 · 939 · 835 · 802 · 799
-Avgs — 3:812 |5:862.8 |10:900.9 |25:923 |all:929.7
-Last session:2026-12-07 |Session 419 |Total:799/1000 |Velocity:3 |Recorded [DEBT] delta:0 (stable)
-  └ Normal scheduled Desk publication verified; original account/provider acceptance remains separate.
+## Rolling Status (S421 release on staging and the production content lane; identity hold unchanged)
+Sparkline (last5 V3 totals):939 · 835 · 802 · 799 · 800
+Avgs — 3:800.3 |5:835 |10:887 (est.) |25:917.6 (est.) |all:929.4 (est.)
+Last session:2026-12-10 |Session 421 |Total:800/1000 |Velocity:5 |Recorded [DEBT] delta:0 (stable)
+  └ Candidate 45ff5b8 passed required CI on its release tag, runs on staging and is the production content-lane head; member/investor/auth code and the Worker stay at the 69b4772b baseline.
 <!-- rolling-status-end -->
 
 > Older entries through S401 live verbatim in `context/archive/SIL_S1-S401.md` (exact committed pre-rotation snapshot). Recent complete entries follow.
@@ -2483,3 +2483,38 @@ Preserve historical score799; this unfinished repair does not rescore the sessio
 ### 2026-12-09T09:49:51.702Z — in-progress continuation review
 
 This is not a final closeout score; historical SIL 799 remains historical. Reviewed work exposed stale integration fixtures/snapshots and a prepared-versus-uploaded inventory defect. Preserve failure evidence, fix the actual contract, and keep genuine authentication separate from synthetic UI and file-parity evidence. Follow-up tasks recorded on TASK_BOARD: synchronize the integration baselines and use actual uploaded/final inventory in the native receipt producer.
+
+## Session 421 — 2026-12-10 — release convergence: required CI, staging and production content lane
+
+**Score:** 800 / 1000
+**Total:** 800/1000
+Velocity:5 · Debt delta:stable.
+
+| Category | Score |
+|---|---|
+| Dev Health | 86 |
+| Creative Alignment | 80 |
+| Momentum | 85 |
+| Engagement | 70 |
+| Process Quality | 62 |
+| Cross-Repo Coherence | 80 |
+| Security Posture | 90 |
+| Ecosystem Integration | 84 |
+| Capital Efficiency | 75 |
+| Automation Coverage | 88 |
+
+Founder outcome (/arc with an authorized main push and staging + production deploy): achieved within the content-lane scope. Candidate 45ff5b8 passed E2E (compliance + e2e), Lighthouse and Accessibility on tag release-s421-45ff5b8, was installed on isolated staging (content-bound root, readback 45ff5b8) and is the production content-lane head (run 48592599116; 1238/1394 served paths byte-identical, 0 content-lane differences). The identity hold is unchanged: member/investor/auth scripts, headers, redirects and the Worker remain at the 69b4772b baseline. Genuine passkey acceptance remains founder-pending.
+
+Five defects were fixed at the root rather than retried around: evidence-only seal admission for the derived retention index; staging parity false negatives (fetch retry + settle); a VM-evaluated export that broke CI step 558; parallel Worker-route probe drops that blocked fresh production provenance; and immutable staging roots named from the path list only, which made same-session redeploys collide with the active root.
+
+Process Quality 62: four capture cycles were discarded to bot-commit races before tag pinning, and two candidate cycles were spent discovering gates (72-hour provenance, root identity) only at deploy time. Capital efficiency reflects repeated full CI runs; no paid spend. Engagement was not measured.
+
+**Top win:** the release converged by pinning candidate + seal on a tag and dispatching required checks there, instead of racing bot commits on main.
+**Top gap:** deploy-time gates (provenance freshness, root identity) surfaced only after full CI; a pre-release readiness probe would have caught both before capture.
+
+**Brainstorm**
+1. A release-readiness preflight that runs the content-lane capability slice, provenance age and staging root identity before the first visual capture.
+2. A single scripted release driver (G, stamp, capture, review, seal, tag, dispatch) replacing the hand-run .cache helpers.
+3. Bot-commit quiet windows surfaced in the startup brief so capture cycles avoid :05-:07 and :34-:45.
+
+**Committed to TASK_BOARD:** [SIL] release-readiness preflight before capture · [SIL] scripted tag-pinned release driver

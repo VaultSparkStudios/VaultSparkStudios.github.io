@@ -41,6 +41,19 @@ const selfTest = args.includes('--self-test');
 
 // ── Allowlist: scripts legitimately referenced-by-nothing-scannable ───────────
 const ALLOWLIST = {
+  // S420 portal presentation capture tools (S421 allowlist). Manual CANON-053
+  // rendered-pixel producers: each launches Chromium over local presentation
+  // fixtures across seven themes and seals a provenance-bound capture set for
+  // direct review. They are browser-heavy, operator-run during portal UI work,
+  // and never authentication evidence, so they are deliberately not build steps.
+  'capture-investor-admin-qa.mjs':
+    'Manual CANON-053 capture of investor admin presentation fixtures (seven themes); operator-run during portal UI changes.',
+  'capture-membership-guide-qa.mjs':
+    'Manual CANON-053 capture of membership guide presentation fixtures (seven themes); operator-run during membership UI changes.',
+  'capture-portal-account-qa.mjs':
+    'Manual CANON-053 capture of portal account-menu presentation fixtures; local fixtures only, never authentication evidence.',
+  'capture-portal-components-qa.mjs':
+    'Manual CANON-053 capture of portal component presentation fixtures (seven themes); operator-run during portal UI changes.',
   'check-premise-gate-timing.mjs':
     'Session audit timing diagnostic: invoked with the selected --audit sidecar before closeout. ' +
     'It measures session-specific gate chronology, including honest nonpassing results; it is not a repository build gate.',

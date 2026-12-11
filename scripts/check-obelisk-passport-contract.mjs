@@ -42,7 +42,14 @@ function check(fixtures = null) {
   assert(/header\.alg !== 'ES256'/.test(files.auth), 'ES256 algorithm pin is missing', failures);
   assert(/email_verified !== true/.test(files.auth), 'verified-email requirement is missing', failures);
   assert(/id_token_nonce_invalid/.test(files.auth), 'OIDC nonce verification is missing', failures);
-  assert(/auth:session:/.test(files.auth) && /HttpOnly; Secure; SameSite=Lax/.test(files.auth), 'signed server-side session contract is missing', failures);
+  // S420 (DECISIONS: atomic one-use flow state + immediate session reads/revocation)
+  // moved website sessions from KV keys into the SQLite Durable Object store. The
+  // contract is unchanged in strength: a signed v3 cookie naming a server-side
+  // record that is created, read and revoked through that store.
+  assert(/from '\.\/auth-state-store\.mjs'/.test(files.auth) && /authSessionCreate\(/.test(files.auth)
+    && /authSessionRead\(/.test(files.auth) && /authSessionRevoke\(/.test(files.auth)
+    && /signedValue\('v3\.'/.test(files.auth) && /HttpOnly; Secure; SameSite=Lax/.test(files.auth),
+    'signed server-side session contract is missing', failures);
   assert(/SUPABASE_SERVICE_ROLE_KEY/.test(files.auth), 'server-only Supabase continuity bridge is missing', failures);
   assert(/admin\/users\?page=/.test(files.auth) && /app_metadata\?\.obelisk_sub/.test(files.auth), 'Obelisk subject → preserved UUID lookup is missing', failures);
   assert(/supabase_session_identity_mismatch/.test(files.auth), 'compatibility-session UUID invariant is missing', failures);
@@ -63,7 +70,17 @@ function check(fixtures = null) {
   assert(/provider: 'obelisk'/.test(files.identity), 'VSIdentity does not report Obelisk as the active provider', failures);
   assert(/Obelisk is the required VaultSpark identity provider/.test(files.identity), 'identity facade remains provider-swappable on this required surface', failures);
 
-  for (const [name, html] of [['member', files.member], ['investor', files.investor]]) {
+  // S420 (DECISIONS: one primary website sign-in action with plain Obelisk
+  // attribution). The member entrance must carry exactly that: one website
+  // action that starts the OIDC edge flow, passive attribution to Obelisk, and
+  // no second interactive provider seal that would imply an absent capability.
+  const memberActions = files.member.match(/<a\b[^>]*id="obelisk-sign-in"[^>]*>/g) || [];
+  assert(memberActions.length === 1 && /href="\/login\?intent=signin/.test(memberActions[0]),
+    'member auth surface does not have exactly one primary sign-in action', failures);
+  assert(/Secure sign-in with <a href="https:\/\/obeliskgate\.com\/">Obelisk<\/a>/.test(files.member),
+    'member auth surface does not attribute sign-in to Obelisk', failures);
+  assert(!/data-obelisk-seal/.test(files.member), 'member auth surface shows a second interactive provider seal', failures);
+  for (const [name, html] of [['investor', files.investor]]) {
     assert(/data-obelisk-seal/.test(html), `${name} auth surface is missing the live Obelisk seal`, failures);
     assert(/\/login\?intent=signin/.test(html), `${name} auth surface does not start the OIDC edge flow`, failures);
     // S343: the assertion above tests for an ATTRIBUTE STRING, and the element it
@@ -156,13 +173,13 @@ function check(fixtures = null) {
 
 function selfTest() {
   const good = {
-    auth: "response_type code code_challenge_method S256 state nonce verifier if (header.alg !== 'ES256'){} if (claims.email_verified !== true){} id_token_nonce_invalid auth:session: HttpOnly; Secure; SameSite=Lax SUPABASE_SERVICE_ROLE_KEY /auth/v1/admin/users?page= user.app_metadata?.obelisk_sub supabase_session_identity_mismatch",
+    auth: "import { authSessionCreate } from './auth-state-store.mjs'; response_type code code_challenge_method S256 state nonce verifier if (header.alg !== 'ES256'){} if (claims.email_verified !== true){} id_token_nonce_invalid authSessionCreate(env) authSessionRead(env) authSessionRevoke(env) signedValue('v3.' + id) HttpOnly; Secure; SameSite=Lax SUPABASE_SERVICE_ROLE_KEY /auth/v1/admin/users?page= user.app_metadata?.obelisk_sub supabase_session_identity_mismatch",
     worker: 'handleObeliskAuthRequest authenticateObeliskRequest',
     client: "VSAuthReady /api/auth/session scope: 'local' persistSession: false autoRefreshToken: false clearLegacyAuthStorage",
     identity: "provider: 'obelisk' Obelisk is the required VaultSpark identity provider",
     signedState: '/api/auth/me',
     chipLoader: 'VSSignedInState.getSession',
-    member: '<div data-obelisk-seal data-rp="vaultsparkstudios-website" data-login-url="/login?intent=signin"></div> /login?intent=signin',
+    member: '<a class="button" id="obelisk-sign-in" href="/login?intent=signin&amp;return=/vault-member/">Sign in</a><p>One Studio account. Secure sign-in with <a href="https://obeliskgate.com/">Obelisk</a>.</p>',
     memberAuth: 'register_open',
     investor: '<div data-obelisk-seal data-rp="vaultsparkstudios-website" data-login-url="/login?intent=signin"></div> /login?intent=signin <a id="investorApplyLink" href="/investor-portal/apply/">Apply</a><script src="/assets/investor-experience.js"></script>',
     investorApply: '<script src="/assets/investor-experience.js"></script><form id="applyForm"><input id="applyName" required><input type="email" id="applyEmail" required><textarea id="applyWhyApprove" required></textarea><textarea id="applyWhyVS" required></textarea><input type="radio" name="priorGaming" value="yes"><input type="radio" name="priorGaming" value="no" checked><button type="submit" id="applyBtn">Submit</button></form>',
@@ -205,11 +222,17 @@ function selfTest() {
     ['wrong application table', { investorExperience: good.investorExperience.replace("from('investor_requests')", "from('unrelated')") }, 'write investor_requests'],
     ['lost prior gaming answer', { investorExperience: good.investorExperience.replace('prior_gaming:', 'old_answer:') }, 'lost prior_gaming'],
     ['uninitialized application', { investorExperience: good.investorExperience.replace('initGateway(); initApplication();', 'initGateway();') }, 'not initialized'],
+    ['KV-only session without the atomic store', { auth: good.auth.replace("import { authSessionCreate } from './auth-state-store.mjs';", '').replace('authSessionCreate(env)', 'auth:session:') }, 'session contract'],
+    ['session without revocation', { auth: good.auth.replace('authSessionRevoke(env)', '') }, 'session contract'],
+    ['member seal re-added', { member: good.member + '<div data-obelisk-seal data-rp="vaultsparkstudios-website"></div>' }, 'second interactive provider seal'],
+    ['duplicate member sign-in action', { member: good.member + '<a id="obelisk-sign-in" href="/login?intent=signin">Again</a>' }, 'exactly one primary sign-in'],
+    ['member sign-in leaves the edge flow', { member: good.member.replace('href="/login?intent=signin', 'href="https://example.test/login') }, 'exactly one primary sign-in'],
+    ['member attribution removed', { member: good.member.replace('Secure sign-in with', 'Sign in with') }, 'attribute sign-in to Obelisk'],
   ];
   for (const [name, change, expected] of applicationNegatives) {
     if (!check({ ...good, ...change }).some(item => item.includes(expected))) throw new Error(`${name} was not rejected`);
   }
-  console.log('check-obelisk-passport-contract --self-test: OK (activation + 12 negative paths)');
+  console.log('check-obelisk-passport-contract --self-test: OK (activation + 18 negative paths)');
 }
 
 if (process.argv.includes('--self-test')) {

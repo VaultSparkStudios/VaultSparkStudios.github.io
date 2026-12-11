@@ -1,3 +1,13 @@
+## Session 421 — release delivered on staging and the production content lane — December 10, 2026
+
+Candidate 45ff5b8ef8fa8f29d7801896ba06b05e8aa6f525 (source 1bcd2b2, evidence-only seal) passed the required E2E, Lighthouse and Accessibility workflows on tag release-s421-45ff5b8, and `check-release-candidate` reports hosted-exact-sha.
+
+Staging: isolated staging serves 45ff5b8 from the content-bound immutable root website-variant-S421-09008a2e46ed8a75f84c57fd; parity probe yellow (staging ahead of production, as expected).
+
+Production: the content lane (pages-deploy run 48592599116) deployed 935 content paths with contentLaneHead 45ff5b8. Byte readback against the Pages origin: 1238 of 1394 served paths identical, 0 content-lane differences, 96 full-promotion-only paths lagging by design, 52 unread on the local network. The founder-reserved identity hold is unchanged, so member/investor/auth scripts, headers, redirects, Supabase functions and the Worker stay at the 69b4772b baseline. Fresh production Worker route provenance (9/9, 2026-12-10T14:31Z) is committed.
+
+Main carries the release through a `[skip ci]` landing merge; the tag holds the CI evidence. Genuine passkey account acceptance remains founder-pending.
+
 <!-- S420-E6-staging-checkpoint-20261209 -->
 ## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
 

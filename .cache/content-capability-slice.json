@@ -3,8 +3,18 @@
   "generatedBy": "scripts/check-content-capability-slice.mjs",
   "callers": [
     {
-      "path": "assets/ambient-core.shell-f1b5c6ef6d.js",
-      "sourceSha256": "f1b5c6ef6df2287634d1b47dcfa50393acec1613b751b221de2855b6d54d7b1d",
+      "path": "assets/account-chip-loader.shell-05345bd593.js",
+      "sourceSha256": "05345bd5937f630f225eb599c7c6dd1872879f30ae30145710eb4bba17284487",
+      "routes": []
+    },
+    {
+      "path": "assets/account-chip.shell-c101ceb9d1.js",
+      "sourceSha256": "c101ceb9d115aab4ed27009f8ee518bd97b3cf4288faf9e260bd90e12204c0d8",
+      "routes": []
+    },
+    {
+      "path": "assets/ambient-core.shell-c98bd9ed3b.js",
+      "sourceSha256": "c98bd9ed3b09cc7fc8979f9021fe5c28493ebd854dd7d3710cea730cbff5b03b",
       "routes": [
         "/v/rum"
       ]
@@ -30,8 +40,28 @@
       "routes": []
     },
     {
+      "path": "assets/investor-experience.shell-8bfcc878e1.js",
+      "sourceSha256": "8bfcc878e163338310f50b98a81f53273b7608b812619bad827935544b279380",
+      "routes": []
+    },
+    {
+      "path": "assets/membership-idle-loader.shell-3872837998.js",
+      "sourceSha256": "387283799899b4aae4a43fa3308755d3e88b958acdb7062faae54de5600e80f2",
+      "routes": []
+    },
+    {
+      "path": "assets/membership-interview.shell-0c74e0133f.js",
+      "sourceSha256": "0c74e0133f40139cca2a9536f874340c72f67b4500e8a0b0a09ca46ac2a5a9b4",
+      "routes": []
+    },
+    {
       "path": "assets/notify-me.shell-d3784116f2.js",
       "sourceSha256": "d3784116f26f597f3203fcf208ba57096862e74e18ddb2267baaf32ea1c6750c",
+      "routes": []
+    },
+    {
+      "path": "assets/obelisk-seal-entry.shell-c3c93433c8.js",
+      "sourceSha256": "c3c93433c8e90348b8bce3bcdb9f93e2bf7c2a09c54a66cc1fadc5a1ddf3a48e",
       "routes": []
     },
     {
@@ -42,6 +72,11 @@
     {
       "path": "assets/report-content.shell-b74c6d5d2a.js",
       "sourceSha256": "b74c6d5d2a0809c31dcf04868eb491e094d7692b61bed8a1425264c2ae15b8a5",
+      "routes": []
+    },
+    {
+      "path": "assets/signed-in-state.shell-48078db84d.js",
+      "sourceSha256": "48078db84d1f445db9ec057ef675480b6515d1e6b678172f12e846e0437f7e95",
       "routes": []
     },
     {
@@ -68,6 +103,8 @@
   "requiredRoutes": [
     "/v/rum"
   ],
-  "allowed": true,
-  "blockers": []
+  "allowed": false,
+  "blockers": [
+    "Worker route provenance is missing, future-dated, or older than 72 hours"
+  ]
 }

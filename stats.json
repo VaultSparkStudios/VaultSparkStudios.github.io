@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T05:06:30.472Z",
+  "generatedAt": "2026-12-11T05:06:24.481Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -77,7 +77,7 @@
       "value": 950,
       "unitOrDenominator": "bot-excluded browser page loads",
       "period": "30 complete UTC days",
-      "computedAt": "2026-12-09T06:56:07.426Z",
+      "computedAt": "2026-12-10T06:56:33.658Z",
       "source": "/api/ecosystem-analytics.json",
       "sourceType": "cloudflare-web-analytics",
       "sourceDataset": "rumPageloadEventsAdaptiveGroups",
@@ -94,7 +94,7 @@
           "sampleSize": 95
         }
       },
-      "observedThrough": "2026-12-09",
+      "observedThrough": "2026-12-10",
       "freshnessState": "fresh",
       "category": "audience",
       "format": "integer",
@@ -102,8 +102,8 @@
       "available": true,
       "window": {
         "days": 30,
-        "start": "2026-11-09",
-        "endExclusive": "2026-12-09",
+        "start": "2026-11-10",
+        "endExclusive": "2026-12-10",
         "timezone": "UTC",
         "completeDaysOnly": true
       },
@@ -112,10 +112,10 @@
     {
       "id": "news-stories",
       "label": "Desk stories",
-      "value": 223,
+      "value": 227,
       "unitOrDenominator": "published editorial stories",
       "period": "all published editions",
-      "computedAt": "2026-12-09T00:00:00.000Z",
+      "computedAt": "2026-12-10T00:00:00.000Z",
       "source": "/api/news-desk-stats.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/news-desk-stats.json",
@@ -124,11 +124,11 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-09T00:00:00.000Z",
+      "observedThrough": "2026-12-10T00:00:00.000Z",
       "freshnessState": "fresh",
       "category": "editorial",
       "format": "integer",
-      "interpretation": "703 sourced facts across 223 stories; prediction accuracy remains withheld until the sample earns it."
+      "interpretation": "716 sourced facts across 227 stories; prediction accuracy remains withheld until the sample earns it."
     },
     {
       "id": "forge-projects",
@@ -154,10 +154,10 @@
     {
       "id": "sourced-facts",
       "label": "Sourced Desk facts",
-      "value": 703,
+      "value": 716,
       "unitOrDenominator": "source-linked factual claims",
       "period": "all published editions",
-      "computedAt": "2026-12-09T00:00:00.000Z",
+      "computedAt": "2026-12-10T00:00:00.000Z",
       "source": "/api/news-desk-stats.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/news-desk-stats.json",
@@ -166,7 +166,7 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-09T00:00:00.000Z",
+      "observedThrough": "2026-12-10T00:00:00.000Z",
       "freshnessState": "fresh",
       "category": "editorial",
       "format": "integer",
@@ -178,7 +178,7 @@
       "value": 89,
       "unitOrDenominator": "percent of proof feeds fresh",
       "period": "current proof snapshot",
-      "computedAt": "2026-12-10T05:06:30.472Z",
+      "computedAt": "2026-12-11T05:06:24.481Z",
       "source": "/api/status-proof.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/status-proof.json",
@@ -187,7 +187,7 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-10T05:06:30.472Z",
+      "observedThrough": "2026-12-11T05:06:24.481Z",
       "freshnessState": "fresh",
       "category": "trust",
       "format": "percent",
@@ -196,10 +196,10 @@
     {
       "id": "performance-samples-7d",
       "label": "Performance samples",
-      "value": 13,
+      "value": 16,
       "unitOrDenominator": "accepted anonymous route-performance observations",
       "period": "7 complete UTC days",
-      "computedAt": "2026-12-10T02:39:44.693Z",
+      "computedAt": "2026-12-10T06:56:33.697Z",
       "source": "/api/analytics-summary.json",
       "sourceType": "vaultspark-rum",
       "sourceDataset": "data/rum-history.ndjson",
@@ -234,7 +234,7 @@
     },
     "proofFreshness": {
       "source": "/api/status-proof.json",
-      "computedAt": "2026-12-10T05:06:30.472Z",
+      "computedAt": "2026-12-11T05:06:24.481Z",
       "values": {
         "fresh": 16,
         "stale": 2,
@@ -243,10 +243,10 @@
     },
     "deskRecord": {
       "source": "/api/news-desk-stats.json",
-      "computedAt": "2026-12-09T00:00:00.000Z",
+      "computedAt": "2026-12-10T00:00:00.000Z",
       "values": {
-        "stories": 223,
-        "facts": 703,
+        "stories": 227,
+        "facts": 716,
         "sources": 57,
         "predictionsGraded": 0
       }
@@ -345,15 +345,19 @@
       {
         "day": "2026-12-07",
         "samples": 2
+      },
+      {
+        "day": "2026-12-09",
+        "samples": 3
       }
     ],
     "source": "/api/analytics-summary.json",
-    "computedAt": "2026-12-10T02:39:44.693Z",
+    "computedAt": "2026-12-10T06:56:33.697Z",
     "warning": "Performance samples are not an audience trend."
   },
   "reconciliation": {
     "source": "/api/ecosystem-analytics.json",
-    "computedAt": "2026-12-09T06:56:07.426Z",
+    "computedAt": "2026-12-10T06:56:33.658Z",
     "dimensions": [
       {
         "id": "human-page-loads",

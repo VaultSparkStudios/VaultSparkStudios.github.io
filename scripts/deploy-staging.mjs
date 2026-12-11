@@ -82,6 +82,20 @@ export function immutableRoot(lock, inventorySha256) {
   return `/opt/studio/staging/website-variant-S${matches[0][1]}-${inventorySha256.slice(0, 24)}`;
 }
 
+// S421 — the archive inventory hashes the path list only, so a second release
+// in one session with the same paths but changed bytes resolved to the root
+// already active and the host refused to activate it onto itself. The root's
+// identity is therefore bound to every staged file's path AND bytes.
+export function contentBoundRootSha256(inventorySha256, baseDir, files, readFile = fs.readFileSync) {
+  if (!/^[a-f0-9]{64}$/.test(inventorySha256)) throw new Error('content-bound root requires an exact inventory SHA-256');
+  const digest = crypto.createHash('sha256').update(`inventory\0${inventorySha256}\n`);
+  for (const file of [...files].sort()) {
+    const bytes = crypto.createHash('sha256').update(readFile(path.join(baseDir, file))).digest('hex');
+    digest.update(`${file}\0${bytes}\n`);
+  }
+  return digest.digest('hex');
+}
+
 export function parseDeployAcknowledgement(output) {
   const matches = [...String(output || '').matchAll(/(?:^|\r?\n)STAGING_DEPLOYED\s+(\d{14})\s+(\d+)(?=\r?$|\r?\n)/g)];
   if (matches.length !== 1) throw new Error(`expected one staging acknowledgement, received ${matches.length}`);
@@ -138,6 +152,15 @@ if (SELF_TEST) {
     ['accepts bounded web roots', safeRemoteRoot('/var/www/website/staging') && safeRemoteRoot('/srv/www/vaultspark') && safeRemoteRoot('/opt/studio/staging/website')],
     ['rejects dangerous roots', !safeRemoteRoot('/') && !safeRemoteRoot('/var/www') && !safeRemoteRoot('/srv/site/../other')],
     ['immutable root binds current session and inventory', immutableRoot('session_id: 420\n', 'a'.repeat(64)) === '/opt/studio/staging/website-variant-S420-' + 'a'.repeat(24)],
+    ['immutable root identity changes when bytes change under the same paths', (() => {
+      const inv = 'c'.repeat(64), files = ['b.txt', 'a.txt'];
+      const read = (bytes) => (full) => Buffer.from(`${path.basename(full)}:${bytes[path.basename(full)]}`);
+      const one = contentBoundRootSha256(inv, '/x', files, read({ 'a.txt': '1', 'b.txt': '2' }));
+      const same = contentBoundRootSha256(inv, '/x', [...files].reverse(), read({ 'a.txt': '1', 'b.txt': '2' }));
+      const changed = contentBoundRootSha256(inv, '/x', files, read({ 'a.txt': '1', 'b.txt': '3' }));
+      const otherPaths = contentBoundRootSha256('d'.repeat(64), '/x', files, read({ 'a.txt': '1', 'b.txt': '2' }));
+      return /^[a-f0-9]{64}$/.test(one) && one === same && one !== changed && one !== otherPaths;
+    })()],
     ['immutable root refuses missing/ambiguous session', ['', 'session_id: 420\nsession_id: 421', 'session_id: ../../420'].every(lock => { try { immutableRoot(lock, 'a'.repeat(64)); return false; } catch { return true; } })],
     ['rejects aliases that bypass exact rollback guards', ['/opt/studio/staging/website/', '/opt/studio/staging/./website', '/opt/studio/staging//website', ' /opt/studio/staging/website'].every(root => !safeRemoteRoot(root))],
     ['ack parser accepts bounded noise and CRLF', (() => { const parsed = parseDeployAcknowledgement('notice\r\nSTAGING_DEPLOYED 20260728000000 42\r\n'); return parsed.deployId === '20260728000000' && parsed.remoteFileCount === 42; })()],
@@ -249,7 +272,7 @@ try {
   checked(run('tar', ['-czf', packageArchive, '--null', '-T', packageList], { cwd: packageRoot, timeout: 1_800_000 }), 'release archive');
   const archiveInventory = await verifyStagingArchive(packageRoot, packageArchive, manifest);
   prepared?.assertSourceUnchanged();
-  if (IMMUTABLE) remoteRoot = immutableRoot(fs.readFileSync(path.join(ROOT, 'context/.session-lock'), 'utf8'), archiveInventory.inventorySha256);
+  if (IMMUTABLE) remoteRoot = immutableRoot(fs.readFileSync(path.join(ROOT, 'context/.session-lock'), 'utf8'), contentBoundRootSha256(archiveInventory.inventorySha256, packageRoot, manifest));
   console.log(`deploy-staging: verified exact archive inventory · ${archiveInventory.fileCount} regular files · ${archiveInventory.inventorySha256}`);
   const archiveBytes = fs.statSync(archivePath).size;
   const archiveSha256 = await fileSha256(archivePath);
@@ -305,6 +328,23 @@ try {
   const remoteFileCount = acknowledgement.remoteFileCount;
   if (remoteFileCount !== manifest.length) throw new Error(`remote file count ${remoteFileCount} does not match bounded manifest ${manifest.length}`);
 
+  // S421: activation reloads the shared Caddy server ("stopping apps"), and the
+  // public staging hostname can fail for several seconds afterwards. Probing at
+  // once judged a healthy root unreachable and rolled it back twice. Settle on
+  // three consecutive 200 responses (bounded at 90s) before the unchanged
+  // parity check; a root that never settles still fails that check.
+  {
+    const settleDeadline = Date.now() + 90_000;
+    let consecutive = 0;
+    while (consecutive < 3 && Date.now() < settleDeadline) {
+      try {
+        const response = await fetch('https://website.staging.vaultsparkstudios.com/', { redirect: 'manual', signal: AbortSignal.timeout(10_000), headers: { 'cache-control': 'no-cache' } });
+        consecutive = response.status === 200 ? consecutive + 1 : 0;
+      } catch { consecutive = 0; }
+      if (consecutive < 3) await new Promise(resolve => setTimeout(resolve, 2_000));
+    }
+    console.log(`deploy-staging: post-activation settle ${consecutive >= 3 ? 'reached' : 'not reached'} before parity`);
+  }
   checked(run(process.execPath, [path.join(packageRoot, 'scripts', 'check-staging-parity.mjs')], { cwd: packageRoot, timeout: 120_000 }), 'post-deploy staging parity');
   const parity = JSON.parse(fs.readFileSync(path.join(packageRoot, 'api', 'staging-health.json'), 'utf8'));
   const build = JSON.parse(fs.readFileSync(path.join(packageRoot, 'api', 'build-sha.json'), 'utf8'));
