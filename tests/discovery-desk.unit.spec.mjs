@@ -61,7 +61,7 @@ test('the record is quoted, the model only comments, and invented backing is ref
   const directory = setup(t), launchStory = { slug: DISCOVERY_LAUNCH_SLUG, section: 'discovery', discovery: { launch: true } };
   await prepareDiscovery({ date: '2026-12-13', edition: 'latenight', scoped: true, config: launched, directory, fetchImpl, stories: [launchStory] });
   const draft = only(directory), ids = draft.story.stances.map((s) => s.personaId);
-  const take = 'The quiet tone is persuasive because it stayed put after the storms and the ships were taken out. A shifting ice shelf would settle it, so the sensible next step is to look for the same tone near the ice and see whether it moves with the season. If it does, the mystery closes politely. If it does not, the record stays open and gets more interesting for everyone reading along.';
+  const take = 'The quiet tone is persuasive because it stayed put after the storms and the ships were taken out. A shifting ice shelf would settle it, so the sensible next step is to look for the same tone near the ice and see whether it moves with the season. If it does, the mystery closes politely. If it does not, the record stays open and gets more interesting for everyone reading along at home this winter.';
   const proposal = (extra) => ({
     headline: 'What Keeps Humming Under the Ice?', hook: 'A steady tone outlasted every ordinary cause', memeLine: 'The ocean has a hum and no manners.',
     tldr: 'A steady tone in public buoy logs stayed after storms and ships were removed from the list. The record calls it unexplained, with a shifting ice shelf as the leading ordinary idea. The Desk explains what was checked, what is still open, and which new discovery would settle the question one way or the other.',

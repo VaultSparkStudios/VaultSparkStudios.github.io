@@ -1073,10 +1073,16 @@ export async function prepareDiscovery({ date, edition, scoped, fetchImpl = fetc
     Object.assign(draft.story, { section: DISCOVERY_SECTION.id, discovery: storyDiscovery(entry, feed), kind: 'trending', facts });
     draft._authoring.editionBrief = `${DISCOVERY_SECTION.name} — one record from the VaultSpark Discovery catalog, explained plainly: what was looked at, how it was checked, what was left over, what it could mean.`;
     draft.record = recordParagraphs(entry);
-    const quoted = draft.record.map((b) => b.text).join(' ').split(/\s+/).length, each = Math.ceil(Math.max(180, 360 - quoted) / 3);
+    const quoted = draft.record.map((b) => b.text).join(' ').split(/\s+/).length;
+    // Match the form to the record. The Desk's free model comments briefly, so a
+    // short record is a Quick Take; only a long one fills the explainer.
+    const fmt = formatById(quoted <= 200 ? 'quick' : 'explainer'), each = fmt.id === 'quick' ? 25 : 45;
+    draft.story.format = fmt.id;
+    draft._authoring.formatBrief = `${fmt.name} — ${fmt.brief}`;
     Object.assign(draft._authoring.constraints, {
+      tldr: fmt.id === 'quick' ? '25–50 words, ONE paragraph, no URLs, no markdown' : '50–90 words, ONE paragraph, no URLs, no markdown',
       headline: '≤90 chars; name the record and its open question in plain words, for example "What Keeps Pulling on the Serpens Anchor?"',
-      body: `exactly 3 prose blocks of ${each}–${each + 35} words each, COMMENTARY ONLY. The page already quotes the record above them, so do not retell it. Say what is persuasive, which ordinary cause would settle it, and what a reader should watch for. Use only seated persona ids as voice; no markdown`,
+      body: `exactly 3 prose blocks of ${each}–${each + (fmt.id === 'quick' ? 15 : 30)} words each, COMMENTARY ONLY. The page already quotes the record above them, so do not retell it. Say what is persuasive, which ordinary cause would settle it, and what a reader should watch for. Use only seated persona ids as voice; no markdown`,
     });
     draft._authoring.standardsWillBlock.push(...DISCOVERY_BLOCKS);
   }
