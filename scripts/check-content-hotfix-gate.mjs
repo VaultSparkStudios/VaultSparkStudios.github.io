@@ -348,6 +348,21 @@ function selfTest() {
   console.log(`check-content-hotfix-gate --self-test: ${cases.length}/${cases.length} passed`);
 }
 
+/**
+ * S423: what the production tree will really hold under a Desk release is the
+ * baseline plus the content already live, which retain-content-overlay.mjs replays
+ * with byte proof before this release lands (and fails the deploy if it cannot).
+ * Judging references against the baseline alone held every Desk release that
+ * followed a content release. Reads the live receipt with that step's own rules.
+ */
+export async function liveRetainedPaths({ baselineSha, paths, fetchImpl = fetch }) {
+  const { DESK_BASELINE_ORIGINS } = await import('./lib/desk-baseline-variant.mjs'), { retainedRows } = await import('./retain-content-overlay.mjs');
+  const read = async (file) => { const r = await fetchImpl(DESK_BASELINE_ORIGINS.production + '/' + file + '?desk-retained=' + Date.now(), { redirect: 'error', signal: AbortSignal.timeout(20000) }); if (r.status !== 200) throw Error('Live content evidence HTTP ' + r.status + ': ' + file); return r.json(); };
+  const stamp = await read('api/build-sha.json');
+  const receipt = stamp.contentLaneHead == null ? {} : await read('api/content-deploy-receipt.json');
+  return new Set(retainedRows(receipt, stamp, baselineSha, paths).rows.map((row) => row.path));
+}
+
 export async function prepareDeskVariantArtifact({root=ROOT,role,paths,baselineSha,fetchImpl=fetch}) {
   const {DESK_BASELINE_ORIGINS,referencedBaselineAssets,prepareDeskVariant,writeDeskVariantArtifact,digest,requireDeskBaselineHistory,requireObservedStagingShells}=await import('./lib/desk-baseline-variant.mjs');
   const origin=DESK_BASELINE_ORIGINS[role];if(!origin||!/^[a-f0-9]{40}$/.test(baselineSha||''))throw Error('Desk variant role/baseline required');
@@ -402,7 +417,7 @@ async function main() {
     baselineHas = (p) => listed.has(p);
   }
   const requested=raw.split(/[\s,]+/).filter(Boolean);let artifact=null,options=baselineHas?{baselineHas}:{};
-  if(value('--desk-variant')){if(value('--desk-variant')!=='production'||!baselineArg)throw Error('Explicit production Desk variant requires baseline');artifact=await prepareDeskVariantArtifact({role:'production',paths:requested,baselineSha:baselineArg.slice('--baseline='.length)});const {loadDeskVariant,resolvedLocalAssetRefs}=await import('./lib/desk-baseline-variant.mjs');const ctx=loadDeskVariant({root:ROOT,planFile:artifact.planFile,candidateRoot:artifact.preparedRoot,role:'production'});options={...options,read:p=>ctx.readPrepared(p).toString('utf8'),assetRefs:(html,p)=>resolvedLocalAssetRefs(html,p,ctx.plan.origin)};}
+  if(value('--desk-variant')){if(value('--desk-variant')!=='production'||!baselineArg)throw Error('Explicit production Desk variant requires baseline');artifact=await prepareDeskVariantArtifact({role:'production',paths:requested,baselineSha:baselineArg.slice('--baseline='.length)});const {loadDeskVariant,resolvedLocalAssetRefs}=await import('./lib/desk-baseline-variant.mjs');const ctx=loadDeskVariant({root:ROOT,planFile:artifact.planFile,candidateRoot:artifact.preparedRoot,role:'production'});const retained=await liveRetainedPaths({baselineSha:baselineArg.slice('--baseline='.length),paths:requested}),inBaseline=options.baselineHas;options={...options,baselineHas:p=>inBaseline(p)||retained.has(p),read:p=>ctx.readPrepared(p).toString('utf8'),assetRefs:(html,p)=>resolvedLocalAssetRefs(html,p,ctx.plan.origin)};}
   const result = gate(requested,options);
   const emit = process.argv.includes('--emit-github-output');
 

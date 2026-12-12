@@ -1,5 +1,30 @@
 # S423 live handoff (Claude Code → Codex)
 
+## LATEST — 2026-12-12 — Desk publishing and the Discovery section (read this block; the rest is history)
+**Done, on main**
+- Desk releases had failed since 2026-12-08. Two causes, both fixed: (1) staging's compiled shell list
+  legitimately differs from Git, and the check demanded equality (`scripts/lib/desk-baseline-variant.mjs`,
+  staging only, production stays exact); (2) a full staging pass diffed from staging's newer release, so it
+  installed 529 of the 865 paths verified next (`scripts/deploy-staging-desk-content.mjs`).
+- Headlines, hooks and summaries can no longer start with punctuation; three stories repaired.
+- A failed release opens one GitHub issue and closes it on the next good release.
+- Discovery section: `scripts/lib/discovery-desk.mjs`, launch story `data/news-desk/discovery-launch.json`,
+  tests `tests/discovery-desk.unit.spec.mjs`. DARK until `config/discovery-desk.json` has `launched: true`.
+  Then the next edition publishes the launch story and Late Night carries one catalog record a day,
+  rotating fields, full records only, claim level on every story. Writer test without publishing:
+  `gh workflow run desk-discovery-rehearsal.yml`.
+- Ark: sign-in notes to Obelisk `01K9KBJ4IJE3546E8AEFD7EAEA`, copy to Studio Ops `01K9KBJ4UC083EAD63105E6D4A`.
+
+**To do, in order**
+1. Founder approval: raise the staging receiver limit (`scripts/ci/staging-desk-receiver.py` and its root-owned
+   host copy, plus `assertDeskVariantPackageBounds`). 865 of 1,024 files used, about 33 more a day, and the
+   compressed package is near its 50 MB limit. Without it publishing stops again around 2026-12-17.
+2. Founder: say when to launch Discovery; flip `launched`, push, run `news-publish.yml`, check it live.
+3. Staging sign-in: cause unknown. Save a reason for every failed return (`finishLogin` in
+   `cloudflare/obelisk-auth.js`), find why staging saves no receipts, retest with the founder.
+4. AI-facing text rewrite in the founder's order, with the cinematic studios group.
+
+
 **Last update: 2026-12-11 ~19:15Z. Claude usage exhausted. CODEX: START HERE.**
 
 ## Exact state now

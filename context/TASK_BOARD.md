@@ -4,11 +4,14 @@
 - [x] Land the release on main and close out S422 and S423.
 - [ ] [SIL] Make the production deploy workflow fail, not pass, when a requested content deploy is held. Run 48911234095 was green and published nothing.
 - [ ] [SIL] Run the real content gate (`check-content-hotfix-gate.mjs --paths-file=… --baseline=…`) before captures. Carried from S421, with Worker route provenance age and staging root identity.
-- [ ] Publish the Desk art merged from main (2026-12-11 stories) on the next content deploy.
-- [x] WEB-25 function permissions closed on production (D-S423.5).
+- [ ] Confirm 2026-12-11 Desk stories and art are live.
+- [x] WEB-25 function permissions (D-S423.5).
 - [ ] Founder: approve the WEB-25 remainder (views, admin guard, leaked passwords).
 - [ ] Founder: passkey account check on staging; admin allowlist address in `assets/admin-ignis-spend.js`.
-- [ ] Discovery navigation, feed and widget (docs/S422_CODEX_HANDOFF.md), on a branch, staged first.
+- [x] Desk section for Discovery, built dark; launch switch `config/discovery-desk.json`.
+- [ ] Founder: launch it. Then Discovery navigation and homepage widget, staged first.
+- [ ] **[P0]** Raise the staging receiver limit (865 of 1,024 files, ~33 a day). Founder approval.
+- [ ] Staging sign-in: cause unknown; Ark `01K9KBJ4IJ…` to Obelisk. Save a reason for every failed return.
 
 ## Founder request — AI/agent descriptions — December 11, 2026
 
@@ -17,7 +20,6 @@
 - [ ] Lead order for that text (founder): Obelisk, Envolt, StatVault, Vorn, MindFrame, Seamline, Canon, The Living Protocol, VEILOS, then Franchise Architect, Call of Doodie and the rest. One written line each, statuses from the registry. Add a cinematic-studios group once the founder approves the public names.
 - [ ] Add a "Cinematic studios" group to that text, The Montage Showroom first (it launches first; no date). Approved one-liners: The Montage Showroom, "Cinematic films and montages that bring faith, history and the human spirit to life."; Somewhere Unseen, "Original story universes told through animated and cinematic films." Full approved paragraphs: docs/CREATIVE_DIRECTION_RECORD.md (Session 423). Unannounced titles stay private.
 - [ ] Remove the Voidfall companion staging URL from agents.json; give Envolt a page here.
-- [ ] Desk writer drops the start of some headlines (": HomeView Update", 2026-12-11; also 2026-12-08). Reject headlines that begin with punctuation and repair the two stories.
 - [ ] Mobile: the fixed page sigil covers the /devlog/ banner text.
 
 ## Session 421 — release convergence — December 10, 2026
@@ -27,7 +29,7 @@ Finished items: logs/WORK_LOG.md.
 - [ ] [SIL] Scripted tag-pinned release driver (candidate, stamp, capture, review, seal, tag, dispatch) replacing the hand-run .cache helpers.
 - [ ] Fix "1 destinations" grammar in vault-member/portal-dashboard.js.
 - [ ] Founder: genuine Windows-passkey private/menu/account-choice/logout acceptance on staging; identity hold stays founder-reserved.
-- [ ] Clear the moved-aside failed S421 staging roots on the host after review.
+- [ ] Clear failed S421 staging roots on the host after review.
 - [ ] Drain the Ark doorbell (obelisk handoff + answer, studio-ops council cargo).
 
 <!-- S420-E6-staging-checkpoint-20261209 -->

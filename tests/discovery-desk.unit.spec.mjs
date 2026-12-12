@@ -56,6 +56,13 @@ test('after launch only Late Night carries a record, with its claim level; tease
   assert.equal(await prepareDiscovery({ ...base, edition: 'latenight', directory: setup(t), stories: [launchStory, { section: 'discovery', discovery: { id: 'VS-ANOM-0001', field: 'ocean' } }] }), false);
 });
 
+test('a bot check on the public address falls back to the same deployment', async (t) => {
+  const asked = [];
+  const guarded = async (url) => { asked.push(url); return asked.length === 1 ? { ok: false, status: 403 } : fetchImpl(); };
+  assert.equal(await prepareDiscovery({ date: '2026-12-13', edition: 'wire', scoped: true, config: launched, stories: [], directory: setup(t), fetchImpl: guarded }), true);
+  assert.deepEqual(asked.map((u) => new URL(u).host), ['discovery.vaultsparkstudios.com', 'vaultspark-discovery.pages.dev']);
+});
+
 test('a catalog outage hands the slot back to the ordinary queue', async (t) => {
   assert.equal(await prepareDiscovery({ date: '2026-12-13', edition: 'latenight', scoped: true, config: launched, stories: [], directory: setup(t), fetchImpl: async () => ({ ok: false, status: 503 }) }), false);
 });

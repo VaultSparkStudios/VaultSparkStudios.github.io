@@ -379,7 +379,16 @@ jobs:
 
       - name: Promotion held — no production mutation
         if: steps.promotion-gate.outputs.allowed != 'true' && steps.hotfix-gate.outputs.allowed != 'true' && steps.content-refs.outputs.allowed != 'true'
-        run: echo "Production promotion is held and no content hotfix or content-lane promotion was authorised; source-control update only."
+        env:
+          CONTENT_REQUESTED: ${{ inputs.confirm_content == true || inputs.confirm_desk == true || inputs.confirm_hotfix == true }}
+        # S423: a requested release that publishes nothing is a failure. Held runs
+        # reported success twice on 2026-12-12 while production did not change.
+        run: |
+          echo "Production promotion is held and no content hotfix or content-lane promotion was authorised; source-control update only."
+          if [ "$CONTENT_REQUESTED" = "true" ]; then
+            echo "::error title=Content release held::A content release was requested and nothing was published. The gate steps above name the refusal."
+            exit 1
+          fi
 
       - name: Validate discovery content partition
         if: steps.content-refs.outputs.allowed == 'true'

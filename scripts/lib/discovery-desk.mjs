@@ -16,7 +16,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const DISCOVERY_ORIGIN = 'https://discovery.vaultsparkstudios.com';
-export const DISCOVERY_FEED = `${DISCOVERY_ORIGIN}/discoveries.json`;
+/** The public address answers hosted runners with a bot check (HTTP 403), so the same deployment's Pages address is the fallback. Links always use the public one. */
+export const DISCOVERY_FEEDS = [`${DISCOVERY_ORIGIN}/discoveries.json`, 'https://vaultspark-discovery.pages.dev/discoveries.json'];
 export const DISCOVERY_SECTION = Object.freeze({ id: 'discovery', name: 'Science, Research and Discovery', motto: 'Open results, closed engine' });
 export const DISCOVERY_LAUNCH_SLUG = 'vaultspark-discovery-opens-its-catalog';
 const MAX_FEED_BYTES = 8 * 1024 * 1024;
@@ -32,8 +33,16 @@ export const isDiscoveryStory = (story) => story?.section === DISCOVERY_SECTION.
 export const readDiscoveryConfig = (file = path.join(ROOT, 'config/discovery-desk.json')) => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 export async function fetchDiscoveryFeed({ fetchImpl = fetch } = {}) {
-  const res = await fetchImpl(DISCOVERY_FEED, { redirect: 'error', signal: AbortSignal.timeout(15_000), headers: { 'user-agent': 'VaultSparkNewsDesk/1.0 (+https://vaultsparkstudios.com/news/)' } });
-  if (!res.ok) throw Error(`Discovery catalog HTTP ${res.status}`);
+  let res = null, reason = '';
+  for (const url of DISCOVERY_FEEDS) {
+    try {
+      res = await fetchImpl(url, { redirect: 'error', signal: AbortSignal.timeout(15_000), headers: { 'user-agent': 'VaultSparkNewsDesk/1.0 (+https://vaultsparkstudios.com/news/)' } });
+      if (res.ok) break;
+      reason = `HTTP ${res.status}`;
+    } catch (err) { reason = String(err?.name || err); }
+    res = null;
+  }
+  if (!res) throw Error(`Discovery catalog ${reason}`);
   const text = await res.text();
   if (text.length > MAX_FEED_BYTES) throw Error('Discovery catalog is over the size limit');
   const feed = JSON.parse(text);

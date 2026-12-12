@@ -282,6 +282,17 @@ test('an observed baseline is stored for staging only, and production never acce
  const staged=write('staging');assert.ok(fs.existsSync(path.join(path.dirname(staged.planFile),'inputs/observed/assets/shell-manifest.json')));
  assert.throws(()=>write('production'),/observed-baseline-is-staging-only/);
 });
+test('content already live counts as deployed; an invalid or missing receipt refuses',async()=>{
+ const baselineSha='b'.repeat(40),contentLaneHead='c'.repeat(40),leaf={path:'assets/covers/example.avif',sha256:'d'.repeat(64),bytes:10};
+ const receipt={type:'content-release-verification',contentVerdict:'exact',baselineSha,contentLaneHead,receiptId:'e'.repeat(64),promotedCount:1,leaves:[leaf],manifestRoot:variantHash(Buffer.from(leaf.path+'\0'+leaf.sha256+'\0'+leaf.bytes))};
+ const serve=(r,stamp={sha:baselineSha,baselineSha,contentLaneHead})=>async url=>({status:200,json:async()=>String(url).includes('build-sha')?stamp:r});
+ const live=o=>liveRetainedPaths({baselineSha,paths:[],...o});
+ assert.ok((await live({fetchImpl:serve(receipt)})).has(leaf.path));
+ assert.equal((await live({fetchImpl:serve(null,{sha:baselineSha})})).size,0);
+ await assert.rejects(live({fetchImpl:serve({...receipt,manifestRoot:'f'.repeat(64)})}),/evidence is invalid/);
+ await assert.rejects(live({fetchImpl:serve({...receipt,baselineSha:'a'.repeat(40)})}),/evidence is invalid/);
+ await assert.rejects(live({fetchImpl:async()=>({status:503})}),/HTTP 503/);
+});
 test('roles remain separately bound even when bytes/maps equal',()=>{const f=variantFixture(),stage=prepareDeskVariant(f.args),prod=prepareDeskVariant({...f.args,role:'production'});assert.ok(stage.files[f.file].equals(prod.files[f.file]));assert.notEqual(stage.plan.id,prod.plan.id);assert.throws(()=>validateDeskVariant(stage.plan,{role:'production',sourceCommit:f.args.sourceCommit}),/role-source/);});
 test('rederive refuses self-rehashed malicious prepared body, source/SRI/manifest/role drift',()=>{const f=variantFixture(),r=prepareDeskVariant(f.args),validate=(plan=r.plan,files=r.files)=>validateDeskVariant(plan,{...f.args,readPrepared:p=>files[p]});validate();const files={...r.files,[f.file]:Buffer.from('not source content')},bad=structuredClone(r.plan);bad.rows[0].preparedSha256=variantHash(files[f.file]);const {id,...body}=bad;bad.id=variantHash(Buffer.from(JSON.stringify(body)));assert.throws(()=>validate(bad,files),/plan-rederivation/);f.sources.set(f.file,Buffer.from(f.body+'changed'));assert.throws(()=>validate(),/plan-rederivation/);});
 test('missing/unknown/cross-origin/duplicate attributes and baseline mapping/SRI mismatches refuse',()=>{for(const change of ['foreign','query','unknown','duplicate','badSri','wrongSource','badBaseline']){const f=variantFixture();let html=f.body;if(change==='foreign')html=html.replace('<script defer src="/'+f.c[1].path,'<script defer src="https://other.invalid/'+f.c[1].path);if(change==='query')html=html.replace('<script defer src="/'+f.c[1].path,'<script defer src="/'+f.c[1].path+'?bad=1');if(change==='unknown')html=html.replaceAll(f.c[1].path,'assets/unknown.shell-1234567890.js');if(change==='duplicate')html=html.replace('<script defer src=','<script src="/'+f.c[1].path+'" defer src=');if(change==='badSri')html=html.replace(variantSri(f.sources.get(f.c[1].path)),'sha384-wrong');if(change==='wrongSource'){const m=JSON.parse(f.args.baselineManifest);m.assets.ambientCore.source='assets/other.js';f.args.baselineManifest=Buffer.from(JSON.stringify(m));}if(change==='badBaseline')f.baseline.set(f.b[1].path,Buffer.from('changed baseline'));f.sources.set(f.file,Buffer.from(html));assert.throws(()=>prepareDeskVariant(f.args),/desk-variant:/,change);}});
@@ -309,7 +320,7 @@ test('typed content currency requires exact source/prepared/live/asset associati
 test('actual receiver keeps root/path/lock refusal checks and typed raw-marker/shell/asset CAS regressions',()=>{
  const root=path.resolve(import.meta.dirname,'..');const result=spawnSync(process.platform==='win32'?'python':'python3',['scripts/ci/staging-desk-receiver.py','--self-test'],{cwd:root,encoding:'utf8',windowsHide:true,timeout:30000});assert.equal(result.status,0,result.stderr);assert.match(result.stdout,/staging typed variant: prepared positive/);assert.match(result.stdout,/19 paths passed/);
 });
-import {prepareDeskVariantArtifact,applyDeskVariantDist} from '../scripts/check-content-hotfix-gate.mjs';
+import {liveRetainedPaths,prepareDeskVariantArtifact,applyDeskVariantDist} from '../scripts/check-content-hotfix-gate.mjs';
 import {packageDeskVariantArchive} from '../scripts/deploy-staging-desk-content.mjs';
 test('actual producer, credential-free package and Pages dist owner consume prepared bytes and retain withheld baseline code',async t=>{
  const f=fixture(t),old=Buffer.from('body{color:white}'),next=Buffer.from('body{color:black}'),oldPath='assets/style.shell-'+variantHash(old).slice(0,10)+'.css',newPath='assets/style.shell-'+variantHash(next).slice(0,10)+'.css';
