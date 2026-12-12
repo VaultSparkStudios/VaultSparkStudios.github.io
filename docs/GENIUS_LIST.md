@@ -6,7 +6,7 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 
 ## Score Summary
 
-- Overall opportunity pressure: **80/100**
+- Overall opportunity pressure: **79/100**
 - Health: **yellow**
 - Current SIL: **800/1000**
 - CI health: **check gh run list**
@@ -22,77 +22,75 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [PRODUCT] Release-readiness preflight before the first capture: content-lane ca…
-Final score: **96**
-[SIL] Release-readiness preflight before the first capture: content-lane capability slice, Worker route provenance age, staging root identity.
-Why it matters: Release-readiness preflight before the first capture: content-lane cap is open, local, and unblocked — can ship this session.
-
-#### 2. [VERIFY] Post-push CI confirmation
+#### 1. [VERIFY] Post-push CI confirmation
 Final score: **96**
 Confirm Lighthouse, Accessibility, and E2E after the local-preview CI recovery lands.
 Why it matters: The current implementation is only complete once the remote browser gates prove the runner is auditing the real artifact.
 
 First command: `gh run list --limit 10`
 
-#### 3. [PRODUCT] Scripted tag-pinned release driver (candidate, stamp, capture, review…
+#### 2. [PRODUCT] Release-readiness preflight before the first capture: content-lane ca…
 Final score: **93**
+[SIL] Release-readiness preflight before the first capture: content-lane capability slice, Worker route provenance age, staging root identity.
+Why it matters: Release-readiness preflight before the first capture: content-lane cap is open, local, and unblocked — can ship this session.
+
+#### 3. [PRODUCT] Scripted tag-pinned release driver (candidate, stamp, capture, review…
+Final score: **90**
 [SIL] Scripted tag-pinned release driver (candidate, stamp, capture, review, seal, tag, dispatch) replacing the hand-run .cache helpers.
 Why it matters: Scripted tag-pinned release driver (candidate, stamp, capture, review, is open, local, and unblocked — can ship this session.
 
 #### 4. [PRODUCT] Founder: genuine Windows-passkey private/menu/account-choice/logout a…
-Final score: **90**
+Final score: **87**
 Founder: genuine Windows-passkey private/menu/account-choice/logout acceptance on staging; identity hold stays founder-reserved.
 Why it matters: Founder: genuine Windows-passkey private/menu/account-choice/logout ac is open, local, and unblocked — can ship this session.
 
 ### NEXT
 
-#### 1. [PRODUCT] Clear the moved-aside failed S421 staging roots on the host after rev…
-Final score: **87**
+#### 1. [PRODUCT] Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-fu…
+Final score: **84**
+Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-full.txt and its shards, /agents.json, the .ai/ pages, related JSON-LD) so it fully and currently describes the studio: mission, value proposition, branding, and the top projects and games (StatVault is now the featured hero). Derive counts and statuses from the registry rather than hand-writing them; keep CANON-028 (no founder name) and CANON-030 (expand acronyms).
+Why it matters: Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-ful is open, local, and unblocked — can ship this session.
+
+#### 2. [PRODUCT] Clear the moved-aside failed S421 staging roots on the host after rev…
+Final score: **84**
 Clear the moved-aside failed S421 staging roots on the host after review.
 Why it matters: Clear the moved-aside failed S421 staging roots on the host after revi is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Apply the prepared, tested forward fix that derives deployment served…
-Final score: **78**
+#### 3. [PRODUCT] Apply the prepared, tested forward fix that derives deployment served…
+Final score: **75**
 Apply the prepared, tested forward fix that derives deployment served counts/hashes from actual uploaded/final inventory.
 Why it matters: Apply the prepared, tested forward fix that derives deployment served  is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Complete genuine existing-account member/investor, account-choice and…
-Final score: **75**
+#### 4. [PRODUCT] Complete genuine existing-account member/investor, account-choice and…
+Final score: **72**
 Complete genuine existing-account member/investor, account-choice and logout checks with temporary staging-fixture cleanup where applicable.
 Why it matters: Complete genuine existing-account member/investor, account-choice and  is open, local, and unblocked — can ship this session.
 
-#### 4. [VERIFY] Finish review of the ten actual CI screenshot changes after the reque…
-Final score: **74**
+#### 5. [VERIFY] Finish review of the ten actual CI screenshot changes after the reque…
+Final score: **71**
 Finish review of the ten actual CI screenshot changes after the requested artifact-download decision.
 Why it matters: Finish review of the ten actual CI screenshot changes after the reques is a 421-session-old carry-forward; verify or close it so it stops polluting the hit list.
 
 First command: `npm run build:check && node scripts/csp-audit.mjs`
 
-#### 5. [PRODUCT] Complete qualified production promotion/readback and final closeout/w…
-Final score: **72**
+### LATER
+
+#### 1. [PRODUCT] Complete qualified production promotion/readback and final closeout/w…
+Final score: **69**
 Complete qualified production promotion/readback and final closeout/write-back.
 Why it matters: Complete qualified production promotion/readback and final closeout/wr is open, local, and unblocked — can ship this session.
 
-### LATER
-
-#### 1. [VERIFY] Integrate the tested SQL-contract/single-action fixture repairs and r…
-Final score: **71**
+#### 2. [VERIFY] Integrate the tested SQL-contract/single-action fixture repairs and r…
+Final score: **68**
 Integrate the tested SQL-contract/single-action fixture repairs and reviewed snapshot baselines; obtain passing required CI for the resulting candidate.
 Why it matters: Integrate the tested SQL-contract/single-action fixture repairs and re is a 421-session-old carry-forward; verify or close it so it stops polluting the hit list.
 
 First command: `npm run build:check && node scripts/csp-audit.mjs`
 
-#### 2. [PRODUCT] Finish current immutable staging installation and genuine existing-ac…
-Final score: **66**
+#### 3. [PRODUCT] Finish current immutable staging installation and genuine existing-ac…
+Final score: **63**
 Finish current immutable staging installation and genuine existing-account private/menu/choice/logout acceptance with authorized cleanup.
 Why it matters: Finish current immutable staging installation and genuine existing-acc is open, local, and unblocked — can ship this session.
-
-#### 3. [INTELLIGENCE] Complete qualified production promotion/readback and final closeout. …
-Final score: **66**
-Complete qualified production promotion/readback and final closeout. Keep Ask paused and cost audit AUDIT-PENDING.
-Why it matters: Complete qualified production promotion/readback and final closeout. K keeps the ranked audit current so later sessions don't iterate on stale signal.
-
-First command: `node scripts/generate-genius-list.mjs`
 
 ### DEFERRED / GATED
 
@@ -138,18 +136,18 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 
 ## Recommended Build Order
 
-1. Release-readiness preflight before the first capture: content-lane ca…
-2. Post-push CI confirmation
+1. Post-push CI confirmation
+2. Release-readiness preflight before the first capture: content-lane ca…
 3. Scripted tag-pinned release driver (candidate, stamp, capture, review…
 4. Founder: genuine Windows-passkey private/menu/account-choice/logout a…
-5. Clear the moved-aside failed S421 staging roots on the host after rev…
-6. Apply the prepared, tested forward fix that derives deployment served…
-7. Complete genuine existing-account member/investor, account-choice and…
-8. Finish review of the ten actual CI screenshot changes after the reque…
-9. Complete qualified production promotion/readback and final closeout/w…
-10. Integrate the tested SQL-contract/single-action fixture repairs and r…
-11. Finish current immutable staging installation and genuine existing-ac…
-12. Complete qualified production promotion/readback and final closeout. …
+5. Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-fu…
+6. Clear the moved-aside failed S421 staging roots on the host after rev…
+7. Apply the prepared, tested forward fix that derives deployment served…
+8. Complete genuine existing-account member/investor, account-choice and…
+9. Finish review of the ten actual CI screenshot changes after the reque…
+10. Complete qualified production promotion/readback and final closeout/w…
+11. Integrate the tested SQL-contract/single-action fixture repairs and r…
+12. Finish current immutable staging installation and genuine existing-ac…
 
 ## Best Immediate Move
 

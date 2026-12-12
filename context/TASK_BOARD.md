@@ -1,3 +1,7 @@
+## Founder request — AI/agent descriptions — December 11, 2026
+
+- [ ] Rewrite the AI- and agent-facing text (`/.well-known/llms.txt`, `llms-full.txt` and its shards, `/agents.json`, the `.ai/` pages, related JSON-LD) so it fully and currently describes the studio: mission, value proposition, branding, and the top projects and games (StatVault is now the featured hero). Derive counts and statuses from the registry rather than hand-writing them; keep CANON-028 (no founder name) and CANON-030 (expand acronyms).
+
 ## Session 421 — release convergence — December 10, 2026
 
 - [x] Required CI green on the release candidate (tag release-s421-45ff5b8: E2E, Lighthouse, Accessibility).

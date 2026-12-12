@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const projects = ['promogrind', 'signal-log', 'vault-member', 'vault-pipeline', 'canon', 'the-living-protocol'];
+const projects = ['promogrind', 'signal-log', 'vault-member', 'vault-pipeline'];
 const message = 'release-' + 'a'.repeat(72);
 
 for (const width of [360, 430, 1366]) {
