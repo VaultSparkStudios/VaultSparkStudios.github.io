@@ -29,7 +29,7 @@ Finished items: logs/WORK_LOG.md.
 - [ ] [SIL] Scripted tag-pinned release driver (candidate, stamp, capture, review, seal, tag, dispatch) replacing the hand-run .cache helpers.
 - [ ] Fix "1 destinations" grammar in vault-member/portal-dashboard.js.
 - [ ] Founder: genuine Windows-passkey private/menu/account-choice/logout acceptance on staging; identity hold stays founder-reserved.
-- [ ] Clear failed S421 staging roots on the host after review.
+- [ ] Review failed S421 staging roots.
 - [ ] Drain the Ark doorbell (obelisk handoff + answer, studio-ops council cargo).
 
 <!-- S420-E6-staging-checkpoint-20261209 -->
