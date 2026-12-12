@@ -5,7 +5,8 @@
 - [ ] [SIL] Make the production deploy workflow fail, not pass, when a requested content deploy is held. Run 48911234095 was green and published nothing.
 - [ ] [SIL] Run the real content gate (`check-content-hotfix-gate.mjs --paths-file=… --baseline=…`) before captures. Carried from S421, with Worker route provenance age and staging root identity.
 - [ ] Publish the Desk art merged from main (2026-12-11 stories) on the next content deploy.
-- [ ] Founder: authorize the WEB-25 database permission migration.
+- [x] WEB-25 function permissions closed on production (D-S423.5).
+- [ ] Founder: approve the WEB-25 remainder (views, admin guard, leaked passwords).
 - [ ] Founder: passkey account check on staging; admin allowlist address in `assets/admin-ignis-spend.js`.
 - [ ] Discovery navigation, feed and widget (docs/S422_CODEX_HANDOFF.md), on a branch, staged first.
 

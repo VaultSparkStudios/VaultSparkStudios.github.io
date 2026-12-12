@@ -15,7 +15,7 @@ Intent outcome: Achieved within the content-lane scope.
 
 ### Open / next
 - Next job: the AI-facing text rewrite (top founder section of TASK_BOARD).
-- Founder: passkey check on staging; WEB-25 migration authorization; admin allowlist address.
+- Founder: passkey check on staging; WEB-25 remainder (views, admin guard, leaked-password protection); admin allowlist address.
 - Running notes: docs/S423_CODEX_HANDOFF.md and docs/S422_CODEX_HANDOFF.md.
 
 # Latest Handoff — Session 421

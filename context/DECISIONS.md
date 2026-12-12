@@ -1577,3 +1577,7 @@ Same rule as D-S421.4: receipts bind the sealed release, while main's tip is a `
 ## D-S423.4 — Keep the committed entity graph — 2026-12-12
 
 Regenerating it copies internal registry notes into a public file. The reviewed public wording stays until the registry has a separate public summary (proposed to Studio Ops).
+
+## D-S423.5 — Server-only functions are callable by the server only — 2026-12-12
+
+Founder approved. Ten functions lost signed-out access and nine of them have no member access; the investor KPI series stays readable by signed-in users. Staging lacks these functions, so the change was rehearsed there on copied definitions in a discarded transaction, then verified on production by catalog, refused signed-out calls and unchanged public pages. New public functions must revoke anon and authenticated explicitly.

@@ -78,7 +78,7 @@ site is owned by its agent; never edit that repo. Founder said production goes t
 - Ark `01K9F1RTC53D2AF4CFDD48B25F` (Obelisk): www now 301s to the apex (Worker version a2dd93b7).
 - Sent to Discovery: `01K9I0IG4C964C89B7205AE057` (llms.txt, Dataset markup, mobile menu, footer, press page,
   visual bar, shared nav). AI crawlers: founder decided to keep `ai_training=disallow` zone-wide.
-- **Security (WEB-25):** database permission hardening, needs founder authorization for a production migration.
+- **Security (WEB-25):** function permissions were closed on production 2026-12-12; the remaining items need founder authorization.
   The specifics are kept out of this public repository.
 - **Identity hold (founder runs this):** re-enrol the authenticator at obeliskgate.com (or use the passkey in
   ordinary Chrome), run `node scripts/verify-provider-journey.mjs --watch --origin=https://website.staging.vaultsparkstudios.com`,
