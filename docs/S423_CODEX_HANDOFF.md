@@ -24,10 +24,14 @@
 - Ark: sign-in notes to Obelisk `01K9KBJ4IJE3546E8AEFD7EAEA`, copy to Studio Ops `01K9KBJ4UC083EAD63105E6D4A`.
 
 **To do, in order**
-1. Founder approval: raise the staging receiver limit (`scripts/ci/staging-desk-receiver.py` and its root-owned
-   host copy, plus `assertDeskVariantPackageBounds`). 865 of 1,024 files used, about 33 more a day, and the
-   compressed package is near its 50 MB limit. Without it publishing stops again around 2026-12-17.
-2. Founder: say when to launch Discovery; flip `launched`, push, run `news-publish.yml`, check it live.
+1. DONE 2026-12-12, founder approved: staging receiver limits tripled (3,072 files, 150 MB compressed, 450 MB total,
+   1,572,864-byte manifest) in the repo and on the host. Rollback on the host:
+   `/root/vss-desk-content-receiver.S423-before`; revert both copies together.
+   NEXT CEILING: workflows pass the path list in one environment value (72 KB at 865 paths, Linux stops at 128 KB),
+   so releases break near 1,580 paths, about 2027-01-02. Pass it by file.
+2. DONE 2026-12-12, founder approved: Discovery launched (`launched: true`). The next scheduled edition (Midday, 12:07 UTC)
+   publishes the announcement; Late Night (22:07 UTC) carries the first record. CHECK BOTH LIVE:
+   /news/ shows the `#discovery` block. To stop it, set `launched` back to false and push.
 3. Staging sign-in: cause unknown. Save a reason for every failed return (`finishLogin` in
    `cloudflare/obelisk-auth.js`), find why staging saves no receipts, retest with the founder.
 4. AI-facing text rewrite in the founder's order, with the cinematic studios group.

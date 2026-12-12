@@ -898,3 +898,4 @@ S422 ended without a push when usage ran out and the PC restarted. S423 rebased 
 - Rehearsed with the live model on GitHub: it invented funders, so facts are now quoted from the catalog and only commentary is written. All 74 open records pass the Desk rules with sample commentary.
 - Sent staging sign-in notes to Obelisk and Studio Ops over Ark. Cause still unknown.
 - Open: staging receiver limit (founder approval), Discovery launch date (founder), sign-in retest.
+- Founder approved both open items: Discovery switched on, and the staging receiver limits tripled on the host and in the repo (host self-test passed after install; the installer's own pre-swap self-test had not run, because it needs a repo settings file).

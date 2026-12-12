@@ -1581,3 +1581,7 @@ Regenerating it copies internal registry notes into a public file. The reviewed 
 ## D-S423.5 — Server-only functions are callable by the server only — 2026-12-12
 
 Founder approved. Ten functions lost signed-out access and nine of them have no member access; the investor KPI series stays readable by signed-in users. Staging lacks these functions, so the change was rehearsed there on copied definitions in a discarded transaction, then verified on production by catalog, refused signed-out calls and unchanged public pages. New public functions must revoke anon and authenticated explicitly.
+
+## D-S423.6 — Discovery launches on The Desk; staging release limits tripled — 2026-12-12
+
+Founder approved both. The Desk announces Science, Research and Discovery in its next edition, then covers one catalog record a day with its claim level shown. The staging receiver's archive, total, file-count and manifest limits are three times their old values in the repo and on the host; per-file limits and path rules did not change.

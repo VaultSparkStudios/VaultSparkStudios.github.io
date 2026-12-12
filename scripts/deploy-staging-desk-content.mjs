@@ -82,7 +82,7 @@ function emitGithub(value) {
   fs.appendFileSync(process.env.GITHUB_OUTPUT, `staging_paths=${value.paths.length}\nstaging_delta=${value.paths.length ? 'yes' : 'no'}\nstaging_head=${value.head}\nstaging_baseline=${value.baseline}\n`);
 }
 
-export function assertDeskVariantPackageBounds({files,manifestBytes,totalBytes}){if(!Number.isSafeInteger(files)||files<1||files>1024||!Number.isSafeInteger(manifestBytes)||manifestBytes<1||manifestBytes>524288||!Number.isSafeInteger(totalBytes)||totalBytes<0||totalBytes>150*1024*1024)throw Error('Prepared archive receiver limits');}
+export function assertDeskVariantPackageBounds({files,manifestBytes,totalBytes}){if(!Number.isSafeInteger(files)||files<1||files>3072||!Number.isSafeInteger(manifestBytes)||manifestBytes<1||manifestBytes>1572864||!Number.isSafeInteger(totalBytes)||totalBytes<0||totalBytes>450*1024*1024)throw Error('Prepared archive receiver limits');}
 
 export function packageDeskVariantArchive({root=ROOT,artifact}) {
   const ctx=loadDeskVariant({root,planFile:artifact.planFile,candidateRoot:artifact.preparedRoot,role:'staging'}),{plan}=ctx;
@@ -93,7 +93,7 @@ export function packageDeskVariantArchive({root=ROOT,artifact}) {
     const stage=path.join(temp,'files');fs.mkdirSync(path.join(stage,'.cache'),{recursive:true});fs.writeFileSync(path.join(stage,'.cache/staging-desk-release.json'),encoded,{flag:'wx'});
     for(const row of plan.rows){const file=path.join(stage,row.file);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,ctx.readPrepared(row.file),{flag:'wx'});}
     const list=path.join(temp,'paths.txt'),archive=path.join(temp,'payload.tgz');fs.writeFileSync(list,Buffer.from(['.cache/staging-desk-release.json',...plan.rows.map(r=>r.file)].join('\0')+'\0'));
-    checked(run('tar',['-czf',archive,'--null','-T',list],{cwd:stage,timeout:300000}),'Prepared Desk archive');ctx.revalidate();const payload=fs.readFileSync(archive);if(payload.length>50*1024*1024)throw Error('Prepared archive compressed limit');return {payload,sha256:sha256(payload),bytes:payload.length,manifest};
+    checked(run('tar',['-czf',archive,'--null','-T',list],{cwd:stage,timeout:300000}),'Prepared Desk archive');ctx.revalidate();const payload=fs.readFileSync(archive);if(payload.length>150*1024*1024)throw Error('Prepared archive compressed limit');return {payload,sha256:sha256(payload),bytes:payload.length,manifest};
   } finally {const resolved=path.resolve(temp),base=fs.realpathSync(os.tmpdir());if(path.dirname(resolved)!==base||!path.basename(resolved).startsWith('vss-desk-')||fs.lstatSync(resolved).isSymbolicLink()||fs.realpathSync(resolved)!==resolved)throw Error('temporary cleanup path refused');fs.rmSync(resolved,{recursive:true,force:true});}
 }
 async function deploy(value) {

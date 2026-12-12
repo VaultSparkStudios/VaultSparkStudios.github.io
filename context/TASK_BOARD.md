@@ -8,8 +8,10 @@
 - [ ] Founder: approve the WEB-25 remainder (views, admin guard, leaked passwords).
 - [ ] Founder: passkey account check on staging; admin allowlist address in `assets/admin-ignis-spend.js`.
 - [x] Desk section for Discovery, built dark; launch switch `config/discovery-desk.json`.
-- [ ] Founder: launch it. Then Discovery navigation and homepage widget, staged first.
-- [ ] **[P0]** Raise the staging receiver limit (865 of 1,024 files, ~33 a day). Founder approval.
+- [x] Launch approved and switched on 2026-12-12. Confirm the announcement and first record live.
+- [ ] Discovery navigation and homepage widget, staged first.
+- [x] Staging receiver limits tripled (3,072 files).
+- [ ] **[P1]** Pass release path lists by file, not environment: 128 KB Linux cap hits near 1,580 paths, ~2027-01-02.
 - [ ] Staging sign-in: cause unknown; Ark `01K9KBJ4IJ…` to Obelisk. Save a reason for every failed return.
 
 ## Founder request — AI/agent descriptions — December 11, 2026
