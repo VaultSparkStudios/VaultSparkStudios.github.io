@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T03:06:18.602Z",
+  "generatedAt": "2026-12-12T03:41:04.787Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
@@ -23,7 +23,6 @@
     "candidateFindings": [
       "staging-build-sha-mismatch",
       "staging-artifact-root-mismatch",
-      "staging-artifact-leaf-count-mismatch",
       "/:stagingCanonicalCsp",
       "/:localShellParity",
       "/studio/:stagingCanonicalCsp",
@@ -31,12 +30,12 @@
       "/membership/:stagingCanonicalCsp",
       "/membership/:localShellParity"
     ],
-    "candidateBuildSha": "6f257a206ef5e60eed8f01ccff4d196323bb0dcc",
+    "candidateBuildSha": "97445addc5df80a3886483c81b015b696bb57c2f",
     "deployedBuildSha": "3031be7055b62a39dfa65de6a8793cdb0e756a93",
     "candidateShaBound": false,
     "artifactManifest": {
-      "candidateRoot": "bb524d8a60a0d272e5a04aa11e4b1f5de6ef6cada86766e063f310b4ce59b115",
-      "candidateLeafCount": 87,
+      "candidateRoot": "a29c74d864db229f675af35a7623654c91e8fdfde5dfbffc765acb9ca0b1b411",
+      "candidateLeafCount": 89,
       "stagingRoot": "913158680537b6c12afa1ab9edc79e67f392e72926dadeb0b9dccac855fcae47",
       "stagingLeafCount": 89,
       "matched": false
@@ -79,13 +78,13 @@
   },
   "productionDeploy": {
     "state": "content-current",
-    "commitsBehind": 1714,
-    "ageHours": 570,
-    "observedAt": "2026-12-12T03:06:18.602Z",
+    "commitsBehind": 1739,
+    "ageHours": 570.8,
+    "observedAt": "2026-12-12T03:41:04.787Z",
     "shellParity": {
       "state": "matched",
       "route": "/",
-      "observedAt": "2026-12-12T03:06:18.602Z",
+      "observedAt": "2026-12-12T03:41:04.787Z",
       "expectedFrom": "2e4f759a0b722bfcf150b8711d0bdaedac2de4b352a980fe4c483b780bdf8d3b",
       "supersededBy": null,
       "ageHours": 0,
