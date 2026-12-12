@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "simulated": false,
-  "leadSlug": "vaultspark-discovery-opens-its-catalog",
+  "leadSlug": "openai-google-and-anthropic-rely-on-the-same-small",
   "stories": [
     {
       "slug": "openai-confirms-it-will-not-reveal-its-hardware-device",
@@ -299,6 +299,132 @@
         "url": "https://discovery.vaultsparkstudios.com/",
         "claimLevel": "launch",
         "asOf": "2026-12-11"
+      }
+    },
+    {
+      "slug": "openai-google-and-anthropic-rely-on-the-same-small",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "close",
+      "headline": "Limited Data Sources Found",
+      "hook": "AI models rely on same data",
+      "tldr": "Study finds overlap in data suppliers for OpenAI, Google, and Anthropic, which may explain similarities in AI models",
+      "facts": [
+        {
+          "text": "Sign in Source: Paper Comment Copy link Share Earlier coverage Nov 26, 2026 After OpenAI and Anthropic shut the door on their data, a Chinese AI developer is turning to Google and Meta instead",
+          "sourceUrl": "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/"
+        },
+        {
+          "text": "They drew on public reports, company disclosures, and technical documents to analyze 1,950 supplier relationships among 1,386 companies and found more overlap than expected.",
+          "sourceUrl": "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/"
+        },
+        {
+          "text": "Training on the same data may also help explain why AI models are becoming more alike . 1 / 3 The study also found that the supply network splits along national lines, centered mainly on US and Chinese companies.",
+          "sourceUrl": "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "vera",
+          "direction": 0,
+          "horizon": 0,
+          "verdict": "fair",
+          "confidence": 0.5,
+          "position": "Data overlap may limit innovation",
+          "sources": [
+            "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "horizon": 1,
+          "verdict": "underhyped",
+          "confidence": 0.8,
+          "position": "Shared data sources will drive convergence",
+          "sources": [
+            "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "vera",
+          "text": "The study's findings suggest that the overlap in data suppliers among OpenAI, Google, and Anthropic may lead to similarities in their AI models. This could be a challenge for companies trying to differentiate themselves in the market."
+        },
+        {
+          "personaId": "rex",
+          "text": "You are going to see more companies relying on the same data sources, which will drive convergence in the AI industry. This convergence could lead to more consistent results, but it also raises questions about the potential for innovation."
+        }
+      ],
+      "memeLine": {
+        "text": "'Same data, same results'",
+        "personaId": "vera"
+      },
+      "body": [
+        {
+          "voice": "vera",
+          "text": "The study analyzed 1,950 supplier relationships among 1,386 companies and found more overlap than expected. This overlap may limit innovation in the AI industry, as companies may be relying on the same data to train their models. The study's authors drew on public reports, company disclosures, and technical documents to analyze the supplier relationships."
+        },
+        {
+          "voice": "rex",
+          "text": "The fact that OpenAI, Google, and Anthropic rely on the same small group of data suppliers is a significant finding. It will be interesting to see how this affects the development of AI models in the future, particularly in terms of their ability to learn from diverse data sources. You are going to see companies trying to find ways to differentiate themselves, whether through proprietary data sources or new training methods."
+        },
+        {
+          "voice": "vera",
+          "text": "The study also found that the supply network splits along national lines, centered mainly on US and Chinese companies. This could have implications for the global AI industry, particularly in terms of data sharing and collaboration. As the industry continues to evolve, it will be important to consider the potential consequences of relying on limited data sources."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-12--openai-google-and-anthropic-rely-on-the-same-small.png",
+        "scene": "A small group of data suppliers at the center of a web of connections to major AI companies The composition shows OpenAI rely on data suppliers.",
+        "alt": "A diagram showing the overlap in data suppliers among OpenAI, Google, and Anthropic The composition shows OpenAI rely on data suppliers.",
+        "anchors": [
+          "same small group",
+          "public reports, company disclosures",
+          "national lines"
+        ],
+        "relationships": [
+          {
+            "id": "data-supplier-relationships",
+            "subject": [
+              "OpenAI"
+            ],
+            "action": [
+              "rely on"
+            ],
+            "object": [
+              "data suppliers"
+            ],
+            "evidenceAnchorRefs": [
+              "same small group"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "800048e70333a25b616774b0e86e82f51e0df5afe643364c3879240a8e86744e",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.13
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The AI industry's reliance on limited data sources",
+          "setup": "Companies competing with similar data",
+          "payoff": "Limited innovation due to shared sources",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 3,
+        "at": "2026-12-12T18:24:50.585Z",
+        "route": "cloudflare-workers-ai-free"
       }
     }
   ]
