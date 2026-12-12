@@ -113,6 +113,19 @@ export function withinArtScope(item, scope) {
 }
 export function scopedPendingImages(items, scope) { return items.filter(item => withinArtScope(item, scope)); }
 
+/**
+ * S423: one weak image used to stop the whole backlog, so on 2026-12-12 two runs
+ * threw away finished art for other stories. A failed image is never staged, and every
+ * staged image is still validated and reviewed. Setup errors (exit 2), scoped runs and
+ * a new edition's own art still refuse.
+ */
+export function backlogMayContinue({ status, out = '', scoped = false, newEdition = false }) {
+  if (status === 0) return true;
+  if (status !== 1 || scoped || newEdition) return false;
+  const summary = /^(\d+) staged · (\d+) failed · results:/m.exec(String(out));
+  return Boolean(summary) && Number(summary[1]) > 0 && Number(summary[2]) > 0;
+}
+
 /** Source-preserving preparation cannot enter the generator/reviewer backlog. */
 export function existingArtPreparation(root, scope) {
   if (!scope.stories.length || !scope.kind) throw new Error('--prepare-only requires explicit --story and banner/satire --kind');
@@ -803,7 +816,8 @@ async function main() {
     log(`generate: ${genArgs.slice(1).join(' ') || '(all pending)'}`);
     const generation = node(...genArgs);
     log(lines(generation.out).filter((l) => /staged ·|preflight|refus|error/i.test(l)).join(' | ') || 'generate: nothing reported');
-    if (generation.status !== 0) throw new Error('Scoped art generation failed; review/publication refused');
+    if (!backlogMayContinue({ status: generation.status, out: generation.out, scoped: scope.stories.length > 0, newEdition: Boolean(subscriptionEdition) })) throw new Error('Scoped art generation failed; review/publication refused');
+    if (generation.status !== 0) log('one or more images failed generation; those stories keep their fallback and the staged images go to review');
 
     const today = startedAt.slice(0, 10);
     reviewArtRounds({ today, approved,
