@@ -40,7 +40,7 @@ test('the launch story is complete, passes the standards desk and runs in the ne
 test('the launch story also passes with the size of the real catalog', () => {
   const big = { ...feed, entries: Array.from({ length: 103 }, (_, i) => entry(1, { release: i < 74 ? 'full' : 'teaser' })), ruledOut: Array(99).fill({}) };
   const story = buildLaunchStory(big, { date: '2026-12-12' });
-  assert.match(story.hook, /^103 open records, 99 rejected signals/);
+  assert.match(story.hook, /^103 public records, 99 rejected signals/);
   assert.deepEqual(runStandards(story).filter((f) => f.severity === 'block'), []);
 });
 

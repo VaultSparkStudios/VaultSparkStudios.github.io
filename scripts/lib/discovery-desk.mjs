@@ -69,14 +69,16 @@ export function entryFacts(entry, feed) {
 }
 
 /** Least recently covered field first, then the strongest claim level, then the newest record. */
-export function chooseEntry(feed, published = []) {
+export function chooseEntry(feed, published = [], date = null) {
   const done = new Set(published.map((s) => s?.discovery?.id).filter(Boolean));
   const last = new Map();
   published.forEach((s, i) => { if (s?.discovery?.field) last.set(s.discovery.field, i); });
-  return publishableEntries(feed).filter((e) => !done.has(e.id)).sort((a, b) =>
+  const ranked = publishableEntries(feed).filter((e) => !done.has(e.id)).sort((a, b) =>
     (last.get(a.field) ?? -1) - (last.get(b.field) ?? -1)
     || LEVELS.indexOf(a.claimLevel) - LEVELS.indexOf(b.claimLevel)
-    || String(b.updated).localeCompare(String(a.updated)) || a.id.localeCompare(b.id))[0] || null;
+    || String(b.updated).localeCompare(String(a.updated)) || a.id.localeCompare(b.id));
+  // A record the writer could not finish must not be retried every night: the day picks among the top three.
+  return ranked[date ? Math.floor(Date.parse(date) / 86_400_000) % Math.min(3, ranked.length || 1) : 0] || null;
 }
 
 const slugify = (text) => clean(text).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');

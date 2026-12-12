@@ -1066,7 +1066,7 @@ export async function prepareDiscovery({ date, edition, scoped, fetchImpl = fetc
     const story = { ...buildLaunchStory(feed, { date }), edition };
     draft = { schemaVersion: '1.0', generatedBy: 'scripts/news-draft-edition.mjs --prepare', publicSafe: false, status: 'draft', date, edition, topic: { title: story.headline, slug: story.slug, score: 100, beats: ['research'], reasons: ['Discovery section launch'] }, story };
   } else {
-    const entry = chooseEntry(feed, published);
+    const entry = chooseEntry(feed, published, date);
     if (!entry) { console.log('  Discovery: every open record has been covered — using the ordinary queue'); return false; }
     const facts = entryFacts(entry, feed), topic = entryTopic(entry);
     draft = buildDraft(topic, { date, edition, standing: personaForm(readJson(LEDGER_PATH, { entries: [] })), sources: [{ url: entry.url, ok: true, facts }] });

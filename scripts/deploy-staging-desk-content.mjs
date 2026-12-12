@@ -29,7 +29,10 @@ function changedPaths(range) {
 }
 
 function chooseDiffBase(receipt, head, productionBaseline, full = false, isAncestor = (from) => run('git', ['merge-base', '--is-ancestor', from, head]).status === 0) {
-  const candidates = full ? [receipt.sha, productionBaseline] : [receipt.contentLaneHead, receipt.sha, productionBaseline];
+  // S423: a full pass must install every path the production release will carry. Staging
+  // can sit on a newer full release than production, and diffing from that release
+  // installed 529 of the 865 paths the next step then verified.
+  const candidates = full ? [productionBaseline, receipt.sha] : [receipt.contentLaneHead, receipt.sha, productionBaseline];
   const from = candidates.find((value) => /^[a-f0-9]{40}$/.test(String(value || '')) && isAncestor(value));
   if (!from) throw new Error('staging head is outside this checkout and no ancestral production baseline was supplied');
   return from;
@@ -44,13 +47,15 @@ function selfTestDiffBase() {
   if (chooseDiffBase(receipt, 'd'.repeat(40), older, false, available) !== lane) throw new Error('merged staging head was not preferred');
   if (chooseDiffBase(receipt, 'd'.repeat(40), older, false, (value) => value === older) !== older) throw new Error('production fallback did not recover an unmerged staging head');
   if (chooseDiffBase(receipt, 'd'.repeat(40), older, true, available) !== older) throw new Error('full staging pass did not use the ancestral baseline');
+  if (chooseDiffBase(receipt, 'd'.repeat(40), older, true, () => true) !== older) throw new Error('full staging pass preferred a newer staging release over the production baseline');
+  if (chooseDiffBase(receipt, 'd'.repeat(40), '', true, () => true) !== staged) throw new Error('full staging pass lost its staging fallback');
   try {
     chooseDiffBase(receipt, 'd'.repeat(40), older, false, () => false);
     throw new Error('unresolvable staging ancestry was accepted');
   } catch (error) {
     if (!error.message.includes('no ancestral production baseline')) throw error;
   }
-  return 4;
+  return 6;
 }
 
 async function stagingReceipt() {
