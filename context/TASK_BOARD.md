@@ -2,6 +2,11 @@
 
 - [ ] Rewrite the AI- and agent-facing text (`/.well-known/llms.txt`, `llms-full.txt` and its shards, `/agents.json`, the `.ai/` pages, related JSON-LD) so it fully and currently describes the studio: mission, value proposition, branding, and the top projects and games (StatVault is now the featured hero). Derive counts and statuses from the registry rather than hand-writing them; keep CANON-028 (no founder name) and CANON-030 (expand acronyms).
 
+- [ ] Lead order for that text (founder): Obelisk, Envolt, StatVault, Vorn, MindFrame, Seamline, Canon, The Living Protocol, VEILOS, then Franchise Architect, Call of Doodie and the rest. One written line each, statuses from the registry. Add a cinematic-studios group once the founder approves the public names.
+- [ ] Remove the Voidfall companion staging URL from agents.json; give Envolt a page here.
+- [ ] Desk writer drops the start of some headlines (": HomeView Update", 2026-12-11; also 2026-12-08). Reject headlines that begin with punctuation and repair the two stories.
+- [ ] Mobile: the fixed page sigil covers the /devlog/ banner text.
+
 ## Session 421 — release convergence — December 10, 2026
 
 - [x] Required CI green on the release candidate (tag release-s421-45ff5b8: E2E, Lighthouse, Accessibility).
