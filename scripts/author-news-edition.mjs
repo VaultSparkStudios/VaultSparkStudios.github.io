@@ -44,7 +44,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { blankFields } from './news-draft-edition.mjs';
 import {
-  runStandards, personaById, VERDICTS, validateStance, validateDay,
+  runStandards, personaById, trimLeadIn, VERDICTS, validateStance, validateDay,
   validateStoryVisual, repairVisualAnchors, normalizeVisualText, visualAnchorCorpus,
 } from './lib/news-desk.mjs';
 import { chat, extractJson, selfTestDeskInference } from './lib/desk-inference.mjs';
@@ -221,9 +221,9 @@ export function applyProposal(draft, proposal) {
   const s = next.story;
   const p = proposal || {};
 
-  if (typeof p.headline === 'string') s.headline = p.headline.trim();
-  if (typeof p.hook === 'string') s.hook = p.hook.trim();
-  if (typeof p.tldr === 'string') s.tldr = p.tldr.trim();
+  if (typeof p.headline === 'string') s.headline = trimLeadIn(p.headline);
+  if (typeof p.hook === 'string') s.hook = trimLeadIn(p.hook);
+  if (typeof p.tldr === 'string') s.tldr = trimLeadIn(p.tldr);
   if (typeof p.memeLine === 'string') s.memeLine = { ...s.memeLine, text: p.memeLine.trim() };
   else if (typeof p.memeLine?.text === 'string') s.memeLine = { ...s.memeLine, text: p.memeLine.text.trim() };
 
@@ -578,6 +578,7 @@ function selfTest() {
   };
 
   const applied = applyProposal(baseDraft, goodProposal);
+  add('a stray label colon never opens a headline', applyProposal(baseDraft, { headline: ': HomeView Update', hook: ' — Adds apps' }).story.headline === 'HomeView Update');
   add('judgment fields are filled', applied.story.headline === 'A thing happened' && applied.story.stances[0].position !== '');
   add('no blanks remain after a complete proposal', blankFields(applied).length === 0);
   add('the source draft is never mutated', baseDraft.story.headline === '');

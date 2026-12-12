@@ -42,6 +42,12 @@ export function resolvedLocalAssetRefs(html,file,origin){
 function assetMaps(raw){const value=JSON.parse(text(raw));need(value?.schemaVersion==='1.0'&&value.assets&&typeof value.assets==='object','shell-manifest-shape');const byPath=new Map(),byKey=new Map();
  for(const [key,row]of Object.entries(value.assets)){need(row&&typeof row.source==='string'&&safePath(row.source)&&safePath(row.path),'shell-row');need(!byPath.has(row.path),'duplicate-shell-path');need(![...byKey.values()].some(x=>x.source===row.source),'duplicate-shell-source');const r={key,...row};byPath.set(row.path,r);byKey.set(key,r);}return {byPath,byKey};
 }
+// Isolated staging may differ from Git only in the compiled bytes of known shells:
+// the same logical shells from the same sources, each at a content-addressed path.
+export function requireObservedStagingShells({observedManifest,gitManifest}){
+ const observed=assetMaps(observedManifest).byKey,git=assetMaps(gitManifest).byKey;need(observed.size===git.size,'staging-shell-set');
+ for(const [key,row]of git){const other=observed.get(key);need(other&&other.source===row.source&&path.posix.dirname(other.path)===path.posix.dirname(row.path)&&path.posix.extname(other.path)===path.posix.extname(row.path),'staging-shell-identity');need(SHELL_ASSET_RE.test(other.path)||other.path===row.path||/\.shell-[a-f0-9]{6,}\.(js|css)$/.test(other.path),'staging-shell-address');}
+}
 function checkedAsset(row,read){need(SHELL_ASSET_RE.test(row.path),'baseline-asset-kind');const m=/\.shell-([a-f0-9]+)\.(js|css)$/.exec(row.path);need(typeof row.hash==='string'&&m&&m[1]===row.hash,'shell-prefix');const raw=Buffer.from(read(row.path));need(raw.length>0&&raw.length<=15*1024*1024,'shell-byte-bound');const sha256=digest(raw);need(sha256.startsWith(row.hash),'shell-content-address');return {key:row.key,source:row.source,path:row.path,bytes:raw.length,sha256,sri:sri(raw)};}
 function transformHtml(raw,file,{origin,sourceMap,baselineMap,readSource,readBaseline}){
  const html=text(raw),changes=[],spans=[],assets=new Map(),sourceAssets=new Map();
@@ -90,7 +96,9 @@ export function loadDeskVariant({root,planFile,candidateRoot,role}){
  const git=(args,binary=false)=>{const r=spawnSync('git',args,{cwd:sourceRoot,encoding:binary?null:'utf8',windowsHide:true,timeout:15000,maxBuffer:16*1024*1024});need(r.status===0,'git-read');return binary?Buffer.from(r.stdout):r.stdout.trim();};
  const head=()=>git(['rev-parse','HEAD']);const sourceCommit=head();need(sourceCommit===plan.sourceCommit,'current-source-head');
  const blob=(g,f)=>{need(G.test(g)&&safePath(f),'git-blob-path');const k=g+':'+f;if(!cached.has(k))cached.set(k,git(['show',k],true));return cached.get(k);};
- const readSource=f=>blob(sourceCommit,f),readBaseline=f=>blob(plan.baseline.sha,f),readPrepared=f=>readOwned(preparedRoot,f);
+ const readSource=f=>blob(sourceCommit,f),observedRoot=path.join(planDir,'inputs','observed'),hasObserved=fs.existsSync(observedRoot),readBaseline=f=>hasObserved?readOwned(observedRoot,f):blob(plan.baseline.sha,f),readPrepared=f=>readOwned(preparedRoot,f);
+ need(!hasObserved||role==='staging','observed-baseline-is-staging-only');
+ if(hasObserved)requireObservedStagingShells({observedManifest:readBaseline('assets/shell-manifest.json'),gitManifest:blob(plan.baseline.sha,'assets/shell-manifest.json')});
  const verifyBaselineInPrepared=role==='production'&&preparedRoot!==path.join(planDir,'files');
  const revalidate=()=>{need(head()===sourceCommit,'current-source-head');requireDeskBaselineHistory(JSON.parse(text(readOwned(planDir,'inputs/baseline-marker.json'))),sourceCommit,(from,to)=>spawnSync('git',['merge-base','--is-ancestor',from,to],{cwd:sourceRoot,windowsHide:true,timeout:15000}).status===0);need(readOwned(planDir,path.basename(file)).equals(raw),'plan-file-drift');return validateDeskVariant(plan,{role,sourceCommit,readSource,readPrepared,readBaseline,baselineMarker:readOwned(planDir,'inputs/baseline-marker.json'),baselineManifest:readOwned(planDir,'inputs/baseline-shell-manifest.json'),verifyBaselineInPrepared});};
  revalidate();return {plan,readPrepared,revalidate};
@@ -109,12 +117,14 @@ export function deskVariantAssociation(plan){
  const body={kind:plan.kind,planId:plan.id,sourceCommit:plan.sourceCommit,role:plan.role,origin:plan.origin,baseline:plan.baseline,sourceManifestSha256:plan.sourceManifestSha256,sourceRows:plan.rows.map(r=>({file:r.file,sha256:r.sourceSha256,bytes:r.sourceBytes})),preparedRows:plan.rows.map(r=>({file:r.file,sha256:r.preparedSha256,bytes:r.preparedBytes})),baselineAssets:plan.assets,sourceAssets:plan.sourceAssets,rawSourceEqual:plan.rawSourceEqual};
  return {...body,associationSha256:digest(Buffer.from(canonical(body)))};
 }
-export function writeDeskVariantArtifact({root,prepared,baselineMarker,baselineManifest}){
+export function writeDeskVariantArtifact({root,prepared,baselineMarker,baselineManifest,observed=null}){
  const base=fs.realpathSync(path.resolve(root)),{plan,files}=prepared;validateDeskVariant(plan,{role:plan.role,sourceCommit:plan.sourceCommit});
  const relative='.cache/desk-content-variants/'+plan.role+'/'+plan.id,dir=path.join(base,relative);
  const ensure=directory=>{const rel=path.relative(base,directory);need(rel&&!rel.startsWith('..')&&!path.isAbsolute(rel),'artifact-output-scope');let current=base;for(const part of rel.split(path.sep)){current=path.join(current,part);if(!fs.existsSync(current))fs.mkdirSync(current);const st=fs.lstatSync(current);need(st.isDirectory()&&!st.isSymbolicLink()&&fs.realpathSync(current)===current,'artifact-output-directory');}};
  const write=(file,bytes)=>{ensure(path.dirname(file));if(fs.existsSync(file)){const st=fs.lstatSync(file);need(st.isFile()&&!st.isSymbolicLink()&&st.nlink===1&&fs.readFileSync(file).equals(bytes),'artifact-existing-drift');}else fs.writeFileSync(file,bytes,{flag:'wx'});};
  for(const r of plan.rows){need(digest(files[r.file])===r.preparedSha256,'artifact-output-hash');write(path.join(dir,'files',r.file),files[r.file]);}
+ need(!observed||plan.role==='staging','observed-baseline-is-staging-only');
+ if(observed)for(const [file,bytes]of observed){need(safePath(file),'observed-path');write(path.join(dir,'inputs/observed',file),Buffer.from(bytes));}
  write(path.join(dir,'inputs/baseline-marker.json'),Buffer.from(baselineMarker));write(path.join(dir,'inputs/baseline-shell-manifest.json'),Buffer.from(baselineManifest));write(path.join(dir,'plan.json'),Buffer.from(JSON.stringify(plan,null,2)+'\n'));
  return {plan,planFile:path.join(dir,'plan.json'),preparedRoot:path.join(dir,'files'),relativePlanFile:relative+'/plan.json',relativePreparedRoot:relative+'/files'};
 }

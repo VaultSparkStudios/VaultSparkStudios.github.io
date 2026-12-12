@@ -1211,6 +1211,10 @@ export function editorialReview(story, { publishedHeadlines = [], standards = nu
   };
 }
 
+/** A model sometimes drops the label and keeps its colon (": HomeView Update"). */
+const LEAD_IN = /^[\s:;,.|·–—-]+/;
+export const trimLeadIn = (value) => String(value || '').replace(LEAD_IN, '').trim();
+
 /** Cheap headline overlap — enough to catch a re-run, not a semantic model. */
 export function similarHeadline(a, b) {
   const norm = (s) => new Set(String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length > 3));
@@ -1913,6 +1917,7 @@ export function validateDay(day, { today } = {}) {
     if (slugs.has(story?.slug)) errors.push(`${at}: duplicate slug`);
     slugs.add(story?.slug);
     if (!story?.headline || story.headline.length > 90) errors.push(`${at}: headline required, ≤90 chars`);
+    for (const key of ['headline', 'hook', 'tldr']) if (LEAD_IN.test(story?.[key] || '')) errors.push(`${at}: ${key} starts with punctuation`);
     if (!story?.hook || story.hook.length > 120) errors.push(`${at}: hook required, ≤120 chars`);
     const fmt = formatFor(story);
     if (story?.format && !formatById(story.format)) errors.push(`${at}: unknown format "${story.format}"`);

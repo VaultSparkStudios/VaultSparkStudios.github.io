@@ -349,18 +349,25 @@ function selfTest() {
 }
 
 export async function prepareDeskVariantArtifact({root=ROOT,role,paths,baselineSha,fetchImpl=fetch}) {
-  const {DESK_BASELINE_ORIGINS,referencedBaselineAssets,prepareDeskVariant,writeDeskVariantArtifact,digest,requireDeskBaselineHistory}=await import('./lib/desk-baseline-variant.mjs');
+  const {DESK_BASELINE_ORIGINS,referencedBaselineAssets,prepareDeskVariant,writeDeskVariantArtifact,digest,requireDeskBaselineHistory,requireObservedStagingShells}=await import('./lib/desk-baseline-variant.mjs');
   const origin=DESK_BASELINE_ORIGINS[role];if(!origin||!/^[a-f0-9]{40}$/.test(baselineSha||''))throw Error('Desk variant role/baseline required');
   const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true}).trim(),cache=new Map();
   const blob=(g,file)=>{if(!/^[a-f0-9]{40}$/.test(g)||file.startsWith('/')||file.includes('\\')||file.split('/').some(p=>!p||p==='.'||p==='..'))throw Error('Unsafe variant Git input');const key=g+':'+file;if(!cache.has(key))cache.set(key,execFileSync('git',['show',key],{cwd:root,windowsHide:true,maxBuffer:16*1024*1024}));return cache.get(key);};
   let total=0;const read=async(file,max=15*1024*1024)=>{const response=await fetchImpl(origin+'/'+file+'?desk-variant='+sourceCommit,{method:'GET',headers:{Connection:'close'},redirect:'error',signal:AbortSignal.timeout(20000)});if(response.status!==200)throw Error('Desk baseline HTTP '+response.status+': '+file);const reader=response.body.getReader(),chunks=[];let size=0;try{for(;;){const v=await reader.read();if(v.done)break;size+=v.value.length;total+=v.value.length;if(size>max||total>150*1024*1024)throw Error('Desk baseline byte bound');chunks.push(v.value);}}finally{reader.cancel().catch(()=>{});reader.releaseLock();}return Buffer.concat(chunks);};
   const baselineMarker=await read('api/build-sha.json',200000),baselineManifest=await read('assets/shell-manifest.json',200000),sourceManifest=blob(sourceCommit,'assets/shell-manifest.json');
   requireDeskBaselineHistory(JSON.parse(baselineMarker),sourceCommit,(from,to)=>{try{execFileSync('git',['merge-base','--is-ancestor',from,to],{cwd:root,windowsHide:true,timeout:15000,stdio:'pipe'});return true;}catch{return false;}});
-  if(JSON.parse(baselineMarker).sha!==baselineSha||!baselineManifest.equals(blob(baselineSha,'assets/shell-manifest.json')))throw Error('Desk observed/Git baseline mismatch');
-  const args={role,sourceCommit,paths,sourceManifest,baselineMarker,baselineManifest,readSource:f=>blob(sourceCommit,f),readBaseline:f=>blob(baselineSha,f)};
-  for(const file of referencedBaselineAssets(args)){const actual=await read(file);if(!actual.equals(blob(baselineSha,file)))throw Error('Desk observed asset/Git mismatch: '+file);}
+  const gitManifest=blob(baselineSha,'assets/shell-manifest.json');
+  if(JSON.parse(baselineMarker).sha!==baselineSha)throw Error('Desk observed/Git baseline mismatch');
+  // S423: isolated staging compiles a few shells against its own data host, so its
+  // manifest legitimately differs from Git. Staging then binds to the bytes it really
+  // serves, each proven by its content address. Production must still equal Git exactly.
+  const observed=baselineManifest.equals(gitManifest)?null:new Map();
+  if(observed){if(role!=='staging')throw Error('Desk observed/Git baseline mismatch');requireObservedStagingShells({observedManifest:baselineManifest,gitManifest});observed.set('assets/shell-manifest.json',baselineManifest);}
+  const readBaseline=observed?f=>{if(!observed.has(f))throw Error('Desk staging asset not observed: '+f);return observed.get(f);}:f=>blob(baselineSha,f);
+  const args={role,sourceCommit,paths,sourceManifest,baselineMarker,baselineManifest,readSource:f=>blob(sourceCommit,f),readBaseline};
+  for(const file of referencedBaselineAssets(args)){const actual=await read(file);if(observed)observed.set(file,actual);else if(!actual.equals(blob(baselineSha,file)))throw Error('Desk observed asset/Git mismatch: '+file);}
   const prepared=prepareDeskVariant(args);if(execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true}).trim()!==sourceCommit)throw Error('Desk source changed while preparing');
-  return writeDeskVariantArtifact({root,prepared,baselineMarker,baselineManifest});
+  return writeDeskVariantArtifact({root,prepared,baselineMarker,baselineManifest,observed});
 }
 export async function applyDeskVariantDist({root=ROOT,planFile,dist}) {
   const {loadDeskVariant,digest}=await import('./lib/desk-baseline-variant.mjs');const plan=JSON.parse(fs.readFileSync(path.resolve(root,planFile))),cacheRoot=path.join(path.dirname(path.resolve(root,planFile)),'files');
