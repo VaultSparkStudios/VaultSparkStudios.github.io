@@ -130,11 +130,11 @@
 ║   93  [PRODUCT]      Run the real content gate (check-content-h  ║
 ║        Run the real content gate (check-content-hotfix-gate.mjs  ║
 ║                                                                  ║
-║   91  [AI]           Founder: passkey account check on staging;  ║
-║        Founder: passkey account check on staging; admin allowli  ║
-║                                                                  ║
 ║   90  [PRODUCT]      Publish the Desk art merged from main (202  ║
 ║        Publish the Desk art merged from main (2026-12-11 storie  ║
+║                                                                  ║
+║   88  [AI]           Founder: passkey account check on staging;  ║
+║        Founder: passkey account check on staging; admin allowli  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
