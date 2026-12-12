@@ -1,10 +1,11 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T01:38:17.379Z",
+  "generatedAt": "2026-12-12T02:41:35.460Z",
   "candidateReady": false,
   "candidateFindings": [
     "staging-build-sha-mismatch",
     "staging-artifact-root-mismatch",
+    "staging-artifact-leaf-count-mismatch",
     "/:stagingCanonicalCsp",
     "/:localShellParity",
     "/studio/:stagingCanonicalCsp",
@@ -13,12 +14,12 @@
     "/membership/:localShellParity"
   ],
   "candidateBuildSha": "6f257a206ef5e60eed8f01ccff4d196323bb0dcc",
-  "stagingBuildSha": "93ea52a78102adfd57313fc14f2f3eef8ea83810",
+  "stagingBuildSha": "3031be7055b62a39dfa65de6a8793cdb0e756a93",
   "artifactManifest": {
     "candidateRoot": "bb524d8a60a0d272e5a04aa11e4b1f5de6ef6cada86766e063f310b4ce59b115",
     "candidateLeafCount": 87,
-    "stagingRoot": "caab5cf9dc0a11b2d06d771bedfe8d5e8bfbc747461fe6fd24933f212ac86d6f",
-    "stagingLeafCount": 87,
+    "stagingRoot": "913158680537b6c12afa1ab9edc79e67f392e72926dadeb0b9dccac855fcae47",
+    "stagingLeafCount": 89,
     "matched": false
   },
   "generatedBy": "scripts/check-staging-parity.mjs",
@@ -173,6 +174,7 @@
       "stagingShell": [
         "assets/ambient-core.shell-2fd550fca4.js",
         "assets/ambient-feature.shell-dbfd95a4bb.js",
+        "assets/inline-actions.shell-bb144a726e.js",
         "assets/membership-idle-loader.shell-3872837998.js",
         "assets/nav-sheet.shell-c0fddc0c73.js",
         "assets/public-intelligence.shell-c86a6ecc39.js",
