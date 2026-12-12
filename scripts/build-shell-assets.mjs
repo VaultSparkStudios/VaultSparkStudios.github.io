@@ -50,6 +50,11 @@ const SHELL_ASSETS = [
   { key: 'investorAuth', source: 'assets/investor-auth.js', stem: 'investor-auth.shell', attribute: 'src' },
   { key: 'investorUi', source: 'assets/investor-ui.js', stem: 'investor-ui.shell', attribute: 'src' },
   { key: 'contactPage', source: 'assets/contact-page.js', stem: 'contact-page.shell', attribute: 'src' },
+  // S423: 31 pages load inline-actions.js in place of inline handlers. The
+  // content lane withholds plain executables and then refuses every page that
+  // would point at the missing file, so the script ships under a hashed name.
+  { key: 'inlineActions', source: 'assets/inline-actions.js', stem: 'inline-actions.shell', attribute: 'src' },
+  { key: 'ignisProjectBlockStyle', source: 'assets/ignis-project-block.css', stem: 'ignis-project-block.shell', attribute: 'href' },
   // These fixes must reach browsers that still cache the mutable module URLs.
   { key: 'membershipInterview', source: 'assets/membership-interview.js', stem: 'membership-interview.shell', attribute: 'src' },
   { key: 'membershipIdleLoader', source: 'assets/membership-idle-loader.js', stem: 'membership-idle-loader.shell', attribute: 'src' },

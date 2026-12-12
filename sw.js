@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-d55b26dbf2d60200';
+const CACHE_NAME = 'vaultspark-shell-b1e9095c2d848f95';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -54,6 +54,8 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/investor-auth.shell-19fe6f9313.js',
   '/assets/investor-ui.shell-bd0d41782d.js',
   '/assets/contact-page.shell-102790e226.js',
+  '/assets/inline-actions.shell-bb144a726e.js',
+  '/assets/ignis-project-block.shell-ef7ea5d0fe.css',
   '/assets/membership-interview.shell-0c74e0133f.js',
   '/assets/membership-idle-loader.shell-3872837998.js',
   '/assets/ignis-platform.shell-ea89bed65c.js',
@@ -135,6 +137,8 @@ const NON_CACHEABLE_SHELL_SOURCES = [
   '/assets/investor-auth.js',
   '/assets/investor-ui.js',
   '/assets/contact-page.js',
+  '/assets/inline-actions.js',
+  '/assets/ignis-project-block.css',
   '/assets/membership-interview.js',
   '/assets/membership-idle-loader.js',
   '/assets/ignis-platform.js',
