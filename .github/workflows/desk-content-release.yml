@@ -140,3 +140,31 @@ jobs:
           echo "- production candidate: $DEPLOYABLE ($PATHS paths)" >> "$GITHUB_STEP_SUMMARY"
           echo "- staging delta: ${STAGED:-0} paths" >> "$GITHUB_STEP_SUMMARY"
           echo "- production run: ${RUN_ID:-not dispatched}" >> "$GITHUB_STEP_SUMMARY"
+
+  # S423: releases failed for four days while stories kept committing, and only a red
+  # run said so. One issue now opens on failure and closes on the next good release.
+  alert:
+    needs: release
+    if: always() && (needs.release.result == 'failure' || needs.release.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or close the publishing alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.release.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          TITLE="The Desk is not reaching the live site"
+          OPEN=$(gh issue list --state open --limit 100 --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if [ "$RESULT" = success ]; then
+            [ -z "$OPEN" ] || gh issue close "$OPEN" --comment "Publishing works again: $RUN_URL"
+          elif [ -n "$OPEN" ]; then
+            gh issue comment "$OPEN" --body "Another release failed: $RUN_URL"
+          else
+            gh issue create --title "$TITLE" --body "A Desk release failed, so new stories are written but not live. Failed run: $RUN_URL"
+          fi
