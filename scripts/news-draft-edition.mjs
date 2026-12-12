@@ -48,7 +48,7 @@ import {
 } from './lib/news-desk.mjs';
 import { isPaywalledUrl, isOwnPublisherFeed } from './lib/news-trends.mjs';
 
-import { DISCOVERY_SECTION, DISCOVERY_LAUNCH_SLUG, DISCOVERY_BLOCKS, buildLaunchStory, chooseEntry, entryFacts, entryTopic, recordParagraphs, fetchDiscoveryFeed, isDiscoveryStory, readDiscoveryConfig, storyDiscovery } from './lib/discovery-desk.mjs';
+import { DISCOVERY_SECTION, DISCOVERY_LAUNCH_SLUG, DISCOVERY_BLOCKS, buildLaunchStory, chooseEntry, entryFacts, entryTopic, recordParagraphs, recordSummary, fetchDiscoveryFeed, isDiscoveryStory, readDiscoveryConfig, storyDiscovery } from './lib/discovery-desk.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QUEUE_PATH = path.join(ROOT, 'data', 'news-desk', 'topic-queue.json');
@@ -1072,12 +1072,12 @@ export async function prepareDiscovery({ date, edition, scoped, fetchImpl = fetc
     draft = buildDraft(topic, { date, edition, standing: personaForm(readJson(LEDGER_PATH, { entries: [] })), sources: [{ url: entry.url, ok: true, facts }] });
     Object.assign(draft.story, { section: DISCOVERY_SECTION.id, discovery: storyDiscovery(entry, feed), kind: 'trending', facts });
     draft._authoring.editionBrief = `${DISCOVERY_SECTION.name} — one record from the VaultSpark Discovery catalog, explained plainly: what was looked at, how it was checked, what was left over, what it could mean.`;
-    draft.record = recordParagraphs(entry);
-    const quoted = draft.record.map((b) => b.text).join(' ').split(/\s+/).length;
+    const paragraphs = recordParagraphs(entry), quoted = paragraphs.map((b) => b.text).join(' ').split(/\s+/).length;
     // Match the form to the record. The Desk's free model comments briefly, so a
     // short record is a Quick Take; only a long one fills the explainer.
     const fmt = formatById(quoted <= 200 ? 'quick' : 'explainer'), each = fmt.id === 'quick' ? 25 : 45;
     draft.story.format = fmt.id;
+    draft.record = { paragraphs, summary: recordSummary(entry, fmt.tldrRange[0]), summaryWords: fmt.tldrRange[0] };
     draft._authoring.formatBrief = `${fmt.name} — ${fmt.brief}`;
     Object.assign(draft._authoring.constraints, {
       tldr: fmt.id === 'quick' ? '25–50 words, ONE paragraph, no URLs, no markdown' : '50–90 words, ONE paragraph, no URLs, no markdown',

@@ -75,6 +75,9 @@ test('the record is quoted, the model only comments, and invented backing is ref
   assert.equal(good.ok, true, good.reason);
   assert.ok(good.draft.story.body[0].text.includes(plain['What we looked at']) && !good.draft.story.body[0].voice);
   assert.match(good.draft.story.tldr, /new finding would settle/);
+  const thin = await authorDraft(draft, { attempts: 1, dryRun: true, infer: async () => ({ ok: true, content: JSON.stringify({ ...proposal(''), tldr: 'Ice, probably.' }), model: 'test' }) });
+  assert.equal(thin.ok, true, thin.reason);
+  assert.match(thin.draft.story.tldr, /in the catalog's words: “One steady tone stayed/);
   const bad = await run(' Several institutions are funding it.');
   assert.equal(bad.ok, false);
   assert.match(bad.reason, /institutions/); assert.match(bad.reason, /funding/);

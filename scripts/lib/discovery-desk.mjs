@@ -126,16 +126,24 @@ export function recordParagraphs(entry) {
   return out;
 }
 
+/** Used when the model's summary is too thin to run: the finding, in the record's words. */
+export function recordSummary(entry, words) {
+  const p = entry.plainLanguage, count = (t) => t.split(/\s+/).length;
+  let text = `${entry.nickname}, in the catalog's words: “${sentences(p['What we found'], 330)}”`;
+  if (count(text) < words) text += ` What it could mean: “${sentences(p['What it could mean'], 260)}”`;
+  return `${text} Its claim level is ${entry.claimLevel}.`;
+}
+
 const EVERYDAY = [[/\bdiscoveries\b/g, 'findings'], [/\bDiscoveries\b/g, 'Findings'], [/\b(a|A) discovery\b/g, '$1 finding'], [/\bdiscovery\b/g, 'finding'], [/\bdiscovered\b/g, 'found'], [/\bDiscovered\b/g, 'Found'], [/\bdiscovering\b/g, 'finding']];
 const plainer = (text) => EVERYDAY.reduce((t, [from, to]) => t.replace(from, to), String(text || ''));
 
 /** Put the quoted record in front of the model's commentary, in wording the claim level allows. */
-export function composeDiscoveryStory(story, paragraphs) {
+export function composeDiscoveryStory(story, { paragraphs, summary, summaryWords }) {
   if (!isDiscoveryStory(story) || story.discovery?.launch) return story;
   const say = EARNED.has(story.discovery.claimLevel) ? (t) => t : plainer;
   const takes = (story.body || []).filter((b) => b.voice && clean(b.text)).slice(0, 3).map((b) => ({ ...b, text: say(b.text) }));
   return {
-    ...story, headline: say(story.headline), hook: say(story.hook), tldr: say(story.tldr),
+    ...story, headline: say(story.headline), hook: say(story.hook), tldr: clean(story.tldr).split(/\s+/).length < summaryWords ? summary : say(story.tldr),
     stances: (story.stances || []).map((s) => ({ ...s, position: say(s.position) })),
     transcript: (story.transcript || []).map((t) => ({ ...t, text: say(t.text) })),
     memeLine: { ...story.memeLine, text: say(story.memeLine?.text) },
