@@ -29,6 +29,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { fileURLToPath } from 'url';
 import { join, dirname } from 'path';
 import sharp from 'sharp';
+import { DISCOVERY_SECTION, FIELD_NAMES, isDiscoveryStory } from './lib/discovery-desk.mjs';
 import { PERSONAS, DESK_ROLES, STORY_FORMATS, EDITIONS, formatFor, personaById, personaProfile, personaNotebook, roleById, computeHeat, personaTrackRecords, personaForm, deriveDeskPerformance, factReceiptFor } from './lib/news-desk.mjs';
 import { deriveStoryStats, deriveDeskStats } from './lib/news-stats.mjs';
 import { staticDeskEvidence, renderStaticDeskEvidence } from './lib/news-freshness.mjs';
@@ -241,9 +242,29 @@ function metaDescription(story) {
  * Returns '' for an ordinary story: a badge on every card is not a hierarchy.
  */
 function storyBadge(story, day) {
+  if (isDiscoveryStory(story)) return DISCOVERY_SECTION.name;
   if (day && story.slug === day.leadSlug) return 'Today’s lead';
   if (story.kind === 'quiet') return 'The quiet story';
   return '';
+}
+
+/** The claim level sits above the story, so a reader never has to guess how strong a finding is. */
+function discoveryLine(story) {
+  if (!isDiscoveryStory(story)) return '';
+  const d = story.discovery, href = escapeHtml(d.url);
+  const own = 'VaultSpark Discovery is run by VaultSpark Studios, which also publishes The Desk.';
+  if (d.launch) return `<p class="desk-followup"><a href="${href}" rel="noopener" target="_blank">Open the catalog ↗</a> · ${own}</p>`;
+  const level = d.claimLevel[0].toUpperCase() + d.claimLevel.slice(1);
+  return `<p class="desk-followup"><strong>Claim level: ${escapeHtml(level)}</strong> as of ${escapeHtml(d.asOf)} · ${escapeHtml(FIELD_NAMES[d.field] || d.field)} · <a href="${href}" rel="noopener" target="_blank">Read record ${escapeHtml(d.id)} ↗</a> · ${own}</p>`;
+}
+
+/** Appears on its own once the section has a published story; nothing shows before launch. */
+function discoveryHubSection() {
+  const rows = days.flatMap((day) => day.stories.filter((s) => isDiscoveryStory(s) && !s.supersededBy).map((story) => ({ day, story })))
+    .sort((a, b) => b.day.date.localeCompare(a.day.date)).slice(0, 6);
+  if (!rows.length) return '';
+  return `<div class="desk-section-head" id="discovery"><h2>${DISCOVERY_SECTION.name}</h2><p>${DISCOVERY_SECTION.motto}. One record at a time from the <a href="https://discovery.vaultsparkstudios.com/" rel="noopener" target="_blank">VaultSpark Discovery catalog ↗</a>, each with its claim level.</p></div>
+  <div class="desk-formats">${rows.map(({ day, story }) => `<a class="desk-panel desk-format-card" href="/news/${day.date}/${story.slug}/"><h3>${escapeHtml(story.headline)}</h3><p>${escapeHtml(story.hook)}</p><p class="desk-format-bar">${story.discovery.launch ? 'Section launch' : `${escapeHtml(FIELD_NAMES[story.discovery.field] || story.discovery.field)} · Claim level: ${escapeHtml(story.discovery.claimLevel)}`} · ${escapeHtml(day.date)}</p></a>`).join('\n')}</div>`;
 }
 
 function chromeHead({ title, description, canonical, ogImage, ogTitle = null, depth, noindex, breadcrumb, jsonLd, imagePreload = '' }) {
@@ -1026,7 +1047,7 @@ function buildStoryPage(day, story) {
   <p class="desk-kicker"><a href="/news/" class="desk-kicker-home">The Desk</a> · ${kickerParts.join(' · ')}</p>
   <h1>${escapeHtml(story.headline)}</h1>
   <p class="desk-article-deck">${escapeHtml(story.hook)}</p>
-${followUp ? `  ${followUp}\n` : ''}
+${followUp ? `  ${followUp}\n` : ''}${isDiscoveryStory(story) ? `  ${discoveryLine(story)}\n` : ''}
   ${bylineRow(story, day, stats)}
   </header>
 ${day.simulated ? PREVIEW_BANNER : ''}
@@ -1232,8 +1253,9 @@ function buildHubPage() {
   const dayBlocks = dayBlockList.length
     ? [dayBlockList[0], dispatchCta('hub'), ...dayBlockList.slice(1)].join('\n')
     : '';
+  const discoverySection = discoveryHubSection();
   return `${head}<main id="main-content" class="desk-shell"><section class="desk-wrap">
-  <nav class="desk-mini-nav" aria-label="The Desk navigation"><a href="#latest">Latest</a><a href="#anchors">AI anchors</a><a href="/news/archive/">Archive</a><a href="#numbers">In numbers</a><a href="#ledger">Scorecard</a><a href="/news/directors-report/">Director’s report</a><a href="#desk-dispatch">Subscribe ↗</a></nav>
+  <nav class="desk-mini-nav" aria-label="The Desk navigation"><a href="#latest">Latest</a>${discoverySection ? '<a href="#discovery">Science and Discovery</a>' : ''}<a href="#anchors">AI anchors</a><a href="/news/archive/">Archive</a><a href="#numbers">In numbers</a><a href="#ledger">Scorecard</a><a href="/news/directors-report/">Director’s report</a><a href="#desk-dispatch">Subscribe ↗</a></nav>
   <header class="desk-masthead">
   <div><span class="desk-kicker">VaultSpark Studios · The Desk</span>
   <h1 class="desk-display">The AI<br><em>News Desk.</em></h1>
@@ -1248,7 +1270,7 @@ ${allSimulated || days.length === 0 ? PREVIEW_BANNER : ''}
   ${renderStaticDeskEvidence(days)}
   ${deskStatsPanel()}
   <div class="desk-rule"></div>
-  <div class="desk-section-head" id="latest"><h2>Latest editions</h2><p>What actually happened, and what the desk makes of it.</p></div>
+${discoverySection ? `  ${discoverySection}\n` : ''}  <div class="desk-section-head" id="latest"><h2>Latest editions</h2><p>What actually happened, and what the desk makes of it.</p></div>
   ${searchEntries.length ? deskFinderHtml({
     escape: escapeHtml,
     storyCount: searchEntries.length,

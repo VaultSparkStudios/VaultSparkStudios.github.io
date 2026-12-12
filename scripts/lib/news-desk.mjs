@@ -25,6 +25,7 @@
  *    can be re-verified, not merely claimed.
  */
 
+import { discoveryClaimFindings } from './discovery-desk.mjs';
 import crypto from 'node:crypto';
 import { escapeXml, wrapTitle } from './og-template.mjs';
 import { motifKeys, SATIRE_CARTOON_KIND, SATIRE_CARTOON_STYLES, satireCartoonArtSource } from './news-memes.mjs';
@@ -1093,6 +1094,7 @@ export function runStandards(story) {
     }
   }
   findings.push(...checkHorizonSpread(story));
+  findings.push(...discoveryClaimFindings(story, { extractFigures }));
 
   if (new Set(facts.map((f) => f.sourceUrl)).size < 2) {
     findings.push({ severity: 'warn', role: 'standards', detail: 'every fact traces to a single source — corroboration is thin' });

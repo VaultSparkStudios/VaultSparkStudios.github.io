@@ -48,6 +48,8 @@ import {
 } from './lib/news-desk.mjs';
 import { isPaywalledUrl, isOwnPublisherFeed } from './lib/news-trends.mjs';
 
+import { DISCOVERY_SECTION, DISCOVERY_LAUNCH_SLUG, DISCOVERY_BLOCKS, buildLaunchStory, chooseEntry, entryFacts, entryTopic, fetchDiscoveryFeed, isDiscoveryStory, readDiscoveryConfig, storyDiscovery } from './lib/discovery-desk.mjs';
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QUEUE_PATH = path.join(ROOT, 'data', 'news-desk', 'topic-queue.json');
 const LEDGER_PATH = path.join(ROOT, 'data', 'news-desk', 'prediction-ledger.json');
@@ -1044,8 +1046,42 @@ export function writePreparedDraft(draft,{directory=DRAFT_DIR,scoped=false}={}) 
   return out;
 }
 
+/**
+ * Science, Research and Discovery. Dark until config/discovery-desk.json says
+ * launched. The launch story runs in the next edition of any kind; after that
+ * Late Night carries one catalog record a day. Returns true when it wrote a draft;
+ * false hands the slot back to the ordinary queue, so a catalog outage never
+ * costs the Desk an edition.
+ */
+export async function prepareDiscovery({ date, edition, scoped, fetchImpl = fetch, config = readDiscoveryConfig(), stories = null, directory = DRAFT_DIR }) {
+  if (config.launched !== true) return false;
+  const published = stories || fs.readdirSync(DAYS_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
+    .flatMap((f) => readJson(path.join(DAYS_DIR, f))?.stories || []).filter(isDiscoveryStory);
+  const launching = !published.some((s) => s.slug === DISCOVERY_LAUNCH_SLUG);
+  if (!launching && edition !== 'latenight') return false;
+  let feed;
+  try { feed = await fetchDiscoveryFeed({ fetchImpl }); } catch (err) { console.warn(`  ⚠ Discovery catalog unavailable (${String(err.message || err).slice(0, 80)}) — using the ordinary queue`); return false; }
+  let draft;
+  if (launching) {
+    const story = { ...buildLaunchStory(feed, { date }), edition };
+    draft = { schemaVersion: '1.0', generatedBy: 'scripts/news-draft-edition.mjs --prepare', publicSafe: false, status: 'draft', date, edition, topic: { title: story.headline, slug: story.slug, score: 100, beats: ['research'], reasons: ['Discovery section launch'] }, story };
+  } else {
+    const entry = chooseEntry(feed, published);
+    if (!entry) { console.log('  Discovery: every open record has been covered — using the ordinary queue'); return false; }
+    const facts = entryFacts(entry, feed), topic = entryTopic(entry);
+    draft = buildDraft(topic, { date, edition, standing: personaForm(readJson(LEDGER_PATH, { entries: [] })), sources: [{ url: entry.url, ok: true, facts }] });
+    Object.assign(draft.story, { section: DISCOVERY_SECTION.id, discovery: storyDiscovery(entry, feed), kind: 'trending', facts });
+    draft._authoring.editionBrief = `${DISCOVERY_SECTION.name} — one record from the VaultSpark Discovery catalog, explained plainly: what was looked at, how it was checked, what was left over, what it could mean.`;
+    draft._authoring.standardsWillBlock.push(...DISCOVERY_BLOCKS);
+  }
+  const out = writePreparedDraft(draft, { directory, scoped });
+  console.log(`✓ Discovery ${launching ? 'launch' : 'record'} draft prepared → ${path.relative(ROOT, out)}`);
+  return true;
+}
+
 async function prepare(argv) {
   const arg = (n, d = null) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
+  if (!arg('--topic') && arg('--edition') && await prepareDiscovery({ date: arg('--date') || new Date().toISOString().slice(0, 10), edition: arg('--edition'), scoped: argv.includes('--scoped-draft') })) return;
   const queue = readJson(QUEUE_PATH);
   if (!queue?.topics?.length) {
     console.error('✗ no topic queue — run: node scripts/news-trend-radar.mjs --scan');
