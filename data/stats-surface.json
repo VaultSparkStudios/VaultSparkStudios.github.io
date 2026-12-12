@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T12:06:22.800Z",
+  "generatedAt": "2026-12-12T12:27:11.225Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -112,7 +112,7 @@
     {
       "id": "news-stories",
       "label": "Desk stories",
-      "value": 231,
+      "value": 232,
       "unitOrDenominator": "published editorial stories",
       "period": "all published editions",
       "computedAt": "2026-12-12T00:00:00.000Z",
@@ -128,7 +128,7 @@
       "freshnessState": "fresh",
       "category": "editorial",
       "format": "integer",
-      "interpretation": "731 sourced facts across 231 stories; prediction accuracy remains withheld until the sample earns it."
+      "interpretation": "737 sourced facts across 232 stories; prediction accuracy remains withheld until the sample earns it."
     },
     {
       "id": "forge-projects",
@@ -154,7 +154,7 @@
     {
       "id": "sourced-facts",
       "label": "Sourced Desk facts",
-      "value": 731,
+      "value": 737,
       "unitOrDenominator": "source-linked factual claims",
       "period": "all published editions",
       "computedAt": "2026-12-12T00:00:00.000Z",
@@ -170,15 +170,15 @@
       "freshnessState": "fresh",
       "category": "editorial",
       "format": "integer",
-      "interpretation": "Drawn from 57 named source domains; opinions are not counted as facts."
+      "interpretation": "Drawn from 58 named source domains; opinions are not counted as facts."
     },
     {
       "id": "proof-freshness",
       "label": "Proof freshness",
-      "value": 89,
+      "value": 83,
       "unitOrDenominator": "percent of proof feeds fresh",
       "period": "current proof snapshot",
-      "computedAt": "2026-12-12T12:06:22.800Z",
+      "computedAt": "2026-12-12T12:27:11.225Z",
       "source": "/api/status-proof.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/status-proof.json",
@@ -187,11 +187,11 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-12T12:06:22.800Z",
+      "observedThrough": "2026-12-12T12:27:11.225Z",
       "freshnessState": "fresh",
       "category": "trust",
       "format": "percent",
-      "interpretation": "16 of 18 proof feeds are within their declared freshness windows; 2 are stale, not silently treated as green."
+      "interpretation": "15 of 18 proof feeds are within their declared freshness windows; 3 are stale, not silently treated as green."
     },
     {
       "id": "performance-samples-7d",
@@ -234,10 +234,10 @@
     },
     "proofFreshness": {
       "source": "/api/status-proof.json",
-      "computedAt": "2026-12-12T12:06:22.800Z",
+      "computedAt": "2026-12-12T12:27:11.225Z",
       "values": {
-        "fresh": 16,
-        "stale": 2,
+        "fresh": 15,
+        "stale": 3,
         "total": 18
       }
     },
@@ -245,9 +245,9 @@
       "source": "/api/news-desk-stats.json",
       "computedAt": "2026-12-12T00:00:00.000Z",
       "values": {
-        "stories": 231,
-        "facts": 731,
-        "sources": 57,
+        "stories": 232,
+        "facts": 737,
+        "sources": 58,
         "predictionsGraded": 0
       }
     }
