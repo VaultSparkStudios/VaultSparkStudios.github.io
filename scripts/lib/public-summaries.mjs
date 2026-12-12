@@ -11,6 +11,7 @@
  * upstream (Ark → studio-ops) so the registry converges and these can retire.
  */
 export const PUBLIC_SUMMARY = Object.freeze({
+  'vaultspark-discovery': 'Science, research and discovery catalog on its own subdomain (discovery.vaultsparkstudios.com), linked from the main site. Every finding carries its claim level; nothing is called a first-time discovery before it is confirmed.',
   solara: 'A browser roguelite RPG with a shared world. Every player death dims a shared sun — run the daily dungeon, leave your grave on the living map, and fight to keep the light alive.',
   mindframe: 'A live metacognition training platform. Cognitive modes and challenges build a persistent Mind Model of how you think — so your own thinking becomes observable, measurable and trainable.',
   velaxis: 'A live cryptocurrency market intelligence dashboard. Specialized views for market overview, top movers and technical signals — signal over noise for active traders, with no custody of your funds.',
