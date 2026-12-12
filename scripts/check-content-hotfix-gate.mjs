@@ -42,6 +42,7 @@ import path from 'node:path';
 import { execFileSync } from './lib/safe-spawn.mjs';
 import { fileURLToPath } from 'node:url';
 import { isDiscoveryPath } from './lib/discovery-content.mjs';
+import { writePathList } from './lib/path-list.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -423,7 +424,7 @@ async function main() {
 
   if (emit && process.env.GITHUB_OUTPUT) {
     fs.appendFileSync(process.env.GITHUB_OUTPUT, `allowed=${result.allowed}\n`);
-    fs.appendFileSync(process.env.GITHUB_OUTPUT, `paths=${result.paths.join(' ')}\n`);
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `paths=${result.paths.join(' ')}\npaths_file=${writePathList(process.argv.includes('--desk-variant') || fileArg ? 'resolved' : 'hotfix', result.paths)}\n`);
     if(artifact)fs.appendFileSync(process.env.GITHUB_OUTPUT,`desk_variant_plan=${artifact.relativePlanFile}\ndesk_variant_root=${artifact.relativePreparedRoot}\n`);
   }
 

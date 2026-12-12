@@ -27,8 +27,9 @@
 1. DONE 2026-12-12, founder approved: staging receiver limits tripled (3,072 files, 150 MB compressed, 450 MB total,
    1,572,864-byte manifest) in the repo and on the host. Rollback on the host:
    `/root/vss-desk-content-receiver.S423-before`; revert both copies together.
-   NEXT CEILING: workflows pass the path list in one environment value (72 KB at 865 paths, Linux stops at 128 KB),
-   so releases break near 1,580 paths, about 2027-01-02. Pass it by file.
+   The release path list now travels between workflow steps in a file (`scripts/lib/path-list.mjs`, output
+   `paths_file`), because one environment value stops at 128 KB (near 1,580 paths). Next ceiling: the receiver's
+   3,072 files, about 2027-02-17 at 33 a day; the lasting fix is a new production baseline (identity hold).
 2. DONE 2026-12-12, founder approved: Discovery launched (`launched: true`). The next scheduled edition (Midday, 12:07 UTC)
    publishes the announcement; Late Night (22:07 UTC) carries the first record. CHECK BOTH LIVE:
    /news/ shows the `#discovery` block. To stop it, set `launched` back to false and push.

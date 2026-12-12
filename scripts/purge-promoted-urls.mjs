@@ -10,12 +10,13 @@
  * clean-URL probes instead of trusting the API's success flag (which has been
  * observed true while stale copies survived, and false while eviction landed).
  *
- * Inputs (env): LANE_PATHS (space-separated repo paths) · CF_PURGE_TOKEN · CF_ZONE_ID
+ * Inputs (env): LANE_PATHS_FILE (one repo path per line) or LANE_PATHS · CF_PURGE_TOKEN · CF_ZONE_ID
  * Modes: --self-test (pure URL building) · default (purge + verify)
  */
 import { admitDeployment } from './lib/deploy-argv.mjs';
 admitDeployment({ name: 'purge-promoted-urls', boolFlags: ['--self-test'], usage: '[--self-test] (default: purge LANE_PATHS and verify)' });
 
+import { readPathList } from './lib/path-list.mjs';
 import { isChallenged } from './lib/vantage-challenge.mjs';
 
 const ORIGIN = 'https://vaultsparkstudios.com';
@@ -65,7 +66,7 @@ function selfTest() {
 }
 
 async function main() {
-  const paths = String(process.env.LANE_PATHS || '').split(/\s+/).filter(Boolean);
+  const paths = readPathList([]);
   const token = process.env.CF_PURGE_TOKEN;
   const zone = process.env.CF_ZONE_ID;
   if (!paths.length) { console.log('purge-promoted-urls: no promoted paths — nothing to purge'); return; }

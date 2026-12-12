@@ -11,7 +11,7 @@
 - [x] Launch approved and switched on 2026-12-12. Confirm the announcement and first record live.
 - [ ] Discovery navigation and homepage widget, staged first.
 - [x] Staging receiver limits tripled (3,072 files).
-- [ ] **[P1]** Pass release path lists by file, not environment: 128 KB Linux cap hits near 1,580 paths, ~2027-01-02.
+- [x] Release path lists travel by file, past the 128 KB Linux cap.
 - [ ] Staging sign-in: cause unknown; Ark `01K9KBJ4IJ…` to Obelisk. Save a reason for every failed return.
 
 ## Founder request — AI/agent descriptions — December 11, 2026

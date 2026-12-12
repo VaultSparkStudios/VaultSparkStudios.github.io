@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from './lib/safe-spawn.mjs';
 import { deskContentPartition, isDeskContentPath } from './lib/desk-content-paths.mjs';
+import { readPathList } from './lib/path-list.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const STAGING = 'https://website.staging.vaultsparkstudios.com';
@@ -44,7 +45,7 @@ async function main() {
   if (!/^[a-f0-9]{40}$/.test(String(stage.contentLaneHead || ''))) throw new Error('staging content head missing');
   const ancestor = spawnSync('git', ['merge-base', '--is-ancestor', stage.contentLaneHead, head], { cwd: ROOT });
   if (ancestor.status !== 0) throw new Error('staging content head is not an ancestor of candidate');
-  const listed = (arg('--paths') || process.env.LANE_PATHS || '').split(/\s+/).filter(Boolean);
+  const listed = readPathList();
   const changed = git('diff', '--name-only', '--diff-filter=ACMRT', `${prod.sha}..${head}`).split(/\r?\n/).filter(Boolean);
   const expected = deskContentPartition(changed).promotable.filter((file) => fs.existsSync(path.join(ROOT, file)));
   if (!expected.length || !expected.includes('news/index.html') || !expected.includes('index.html')) throw new Error('candidate has no homepage/newsroom Desk edition');

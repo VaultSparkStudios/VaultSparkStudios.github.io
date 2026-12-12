@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readPathList } from './lib/path-list.mjs';
 import { loadDeskVariant, deskVariantAssociation } from './lib/desk-baseline-variant.mjs';
 import { validateRetainedContent, verifyRetainedCandidate, retainedContentAssociation, validateReceiptRetention } from './retain-content-overlay.mjs';
 
@@ -45,7 +46,7 @@ const preparedLeaves = context => context.plan.rows.map(row => ({path:row.file,s
 const leavesRoot = leaves => sha256(Buffer.from(leaves.map(leaf => `${leaf.path}\0${leaf.sha256}\0${leaf.bytes}`).join('\n')));
 
 function initial() {
-  const prepared = preparedMode(), requestedPaths = arg('--paths').split(/\s+/).filter(Boolean).sort();
+  const prepared = preparedMode(), requestedPaths = readPathList(argv, {}).sort();
   const paths = prepared ? prepared.plan.rows.map(row => row.file) : requestedPaths;
   if (prepared && requestedPaths.length && JSON.stringify(requestedPaths) !== JSON.stringify(paths)) throw Error('prepared Desk promoted path set differs from plan');
   if (!paths.length) throw new Error('--paths must include at least one promoted path');

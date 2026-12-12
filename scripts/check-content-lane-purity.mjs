@@ -58,6 +58,7 @@ import path from 'node:path';
 import { execFileSync } from './lib/safe-spawn.mjs';
 import { fileURLToPath } from 'node:url';
 import { classifyPath as hotfixClassifyPath } from './check-content-hotfix-gate.mjs';
+import { writePathList } from './lib/path-list.mjs';
 import { deskContentPartition, selfTestDeskContentPaths } from './lib/desk-content-paths.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -319,7 +320,7 @@ function main() {
     if (process.argv.includes('--emit-github-output') && process.env.GITHUB_OUTPUT) {
       fs.appendFileSync(
         process.env.GITHUB_OUTPUT,
-        `deployable=${part.deployable}\npromotable_count=${part.promotable.length}\nwithheld_count=${part.withheld.length}\npaths=${part.promotable.join(' ')}\n`,
+        `deployable=${part.deployable}\npromotable_count=${part.promotable.length}\nwithheld_count=${part.withheld.length}\npaths=${part.promotable.join(' ')}\npaths_file=${writePathList('promotable', part.promotable)}\n`,
       );
     }
     // Never silently truncate coverage: say what was withheld and why.

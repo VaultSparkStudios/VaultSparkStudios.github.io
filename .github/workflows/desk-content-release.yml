@@ -101,8 +101,8 @@ jobs:
       - name: Verify every production candidate path on staging
         if: steps.production.outputs.deployable == 'true'
         env:
-          LANE_PATHS: ${{ steps.production.outputs.paths }}
-        run: node scripts/check-staging-desk-content.mjs --desk-variant --paths "$LANE_PATHS"
+          LANE_PATHS_FILE: ${{ steps.production.outputs.paths_file }}
+        run: node scripts/check-staging-desk-content.mjs --desk-variant --paths-file "$LANE_PATHS_FILE"
 
       - name: Dispatch the pinned production content lane
         if: steps.production.outputs.deployable == 'true'

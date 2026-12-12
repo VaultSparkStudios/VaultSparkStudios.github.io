@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from './lib/safe-spawn.mjs';
 import { classifyPath } from './check-content-hotfix-gate.mjs';
 import { isDeskContentPath } from './lib/desk-content-paths.mjs';
+import { readPathList } from './lib/path-list.mjs';
 import { parsePagesRedirects, matchPagesRedirect, redirectLocation } from '../cloudflare/pages-redirects.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -195,7 +196,7 @@ async function main() {
   const baseline = arg('--baseline'), dist = path.resolve(arg('--dist')), output = path.resolve(arg('--output'));
   if (!/^pages-dist(?:[-.].*)?$/.test(path.basename(dist)) || fs.lstatSync(dist).isSymbolicLink()) throw Error('retention requires a real pages-dist directory');
   const {fetchBytes,cancel}=createReadback();
-  const paths = arg('--paths').split(/\s+/).filter(Boolean);
+  const paths = readPathList(argv, {});
   if (!paths.length || paths.some(file => !isDeskContentPath(file))) throw Error('retention invocation requires only current Desk paths');
   const stampBytes = await fetchBytes('api/build-sha.json'), stamp = JSON.parse(stampBytes);
   const baselineOnly = stamp.sha === baseline && stamp.baselineSha == null && stamp.contentLaneHead == null;
