@@ -106,13 +106,13 @@
   "silScoreV3MigratedAt": "2026-04-21",
   "doctorScore": {
     "date": "2026-12-12",
-    "passing": 13,
+    "passing": 14,
     "warning": 2,
-    "failing": 2,
-    "blockingFailing": 1,
+    "failing": 1,
+    "blockingFailing": 0,
     "advisoryFailing": 1,
     "total": 17,
-    "score": 76,
+    "score": 82,
     "checks": [
       {
         "id": "manifest",
@@ -228,10 +228,10 @@
       },
       {
         "id": "deploy-currency-live",
-        "pass": false,
-        "warn": false,
+        "pass": true,
+        "warn": true,
         "driftClass": "local-broken",
-        "blocking": true
+        "blocking": false
       }
     ]
   },
