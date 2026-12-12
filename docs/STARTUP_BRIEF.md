@@ -133,8 +133,8 @@
 ║   93  [PRODUCT]      Founder: approve the WEB-25 remainder (vie  ║
 ║        Founder: approve the WEB-25 remainder (views, admin guar  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Staging sign-in: cause unknown; Ark 01K9KB  ║
-║        Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obeli  ║
+║   84  [PRODUCT]      Pass release path lists by file, not envir  ║
+║        Pass release path lists by file, not environment: 128 KB  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

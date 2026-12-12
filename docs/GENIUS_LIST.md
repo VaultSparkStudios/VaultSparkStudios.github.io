@@ -48,88 +48,88 @@ Why it matters: Founder: approve the WEB-25 remainder (views, admin guard, leake
 
 ### NEXT
 
-#### 1. [PRODUCT] Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a re…
+#### 1. [PRODUCT] Pass release path lists by file, not environment: 128 KB Linux cap hi…
 Final score: **84**
+[P1] Pass release path lists by file, not environment: 128 KB Linux cap hits near 1,580 paths, ~2027-01-02.
+Why it matters: Pass release path lists by file, not environment: 128 KB Linux cap hit is open, local, and unblocked — can ship this session.
+
+#### 2. [PRODUCT] Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a re…
+Final score: **81**
 Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a reason for every failed return.
 Why it matters: Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a rea is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Add a "Cinematic studios" group to that text, The Montage Showroom fi…
-Final score: **78**
+#### 3. [PRODUCT] Add a "Cinematic studios" group to that text, The Montage Showroom fi…
+Final score: **75**
 Add a "Cinematic studios" group to that text, The Montage Showroom first (it launches first; no date). Approved one-liners: The Montage Showroom, "Cinematic films and montages that bring faith, history and the human spirit to life."; Somewhere Unseen, "Original story universes told through animated and cinematic films." Full approved paragraphs: docs/CREATIVE_DIRECTION_RECORD.md (Session 423). Unannounced titles stay private.
 Why it matters: Add a "Cinematic studios" group to that text, The Montage Showroom fir is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Remove the Voidfall companion staging URL from agents.json; give Envo…
-Final score: **75**
+#### 4. [PRODUCT] Remove the Voidfall companion staging URL from agents.json; give Envo…
+Final score: **72**
 Remove the Voidfall companion staging URL from agents.json; give Envolt a page here.
 Why it matters: Remove the Voidfall companion staging URL from agents.json; give Envol is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Mobile: the fixed page sigil covers the /devlog/ banner text.
-Final score: **72**
+#### 5. [PRODUCT] Mobile: the fixed page sigil covers the /devlog/ banner text.
+Final score: **69**
 Mobile: the fixed page sigil covers the /devlog/ banner text.
 Why it matters: Mobile: the fixed page sigil covers the /devlog/ banner text. is open, local, and unblocked — can ship this session.
 
-#### 5. [PRODUCT] Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-fu…
-Final score: **69**
+### LATER
+
+#### 1. [PRODUCT] Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-fu…
+Final score: **66**
 Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-full.txt and its shards, /agents.json, the .ai/ pages, related JSON-LD) so it fully and currently describes the studio: mission, value proposition, branding, and the top projects and games (StatVault is now the featured hero). Derive counts and statuses from the registry rather than hand-writing them; keep CANON-028 (no founder name) and CANON-030 (expand acronyms).
 Why it matters: Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-ful is open, local, and unblocked — can ship this session.
 
-### LATER
-
-#### 1. [PRODUCT] Scripted tag-pinned release driver (candidate, stamp, capture, review…
-Final score: **69**
+#### 2. [PRODUCT] Scripted tag-pinned release driver (candidate, stamp, capture, review…
+Final score: **66**
 [SIL] Scripted tag-pinned release driver (candidate, stamp, capture, review, seal, tag, dispatch) replacing the hand-run .cache helpers.
 Why it matters: Scripted tag-pinned release driver (candidate, stamp, capture, review, is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Founder: genuine Windows-passkey private/menu/account-choice/logout a…
-Final score: **66**
+#### 3. [PRODUCT] Founder: genuine Windows-passkey private/menu/account-choice/logout a…
+Final score: **63**
 Founder: genuine Windows-passkey private/menu/account-choice/logout acceptance on staging; identity hold stays founder-reserved.
 Why it matters: Founder: genuine Windows-passkey private/menu/account-choice/logout ac is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Review failed S421 staging roots.
-Final score: **63**
-Review failed S421 staging roots.
-Why it matters: Review failed S421 staging roots. is open, local, and unblocked — can ship this session.
-
 ### DEFERRED / GATED
 
-#### 1. [PRODUCT] Raise the staging receiver limit (865 of 1,024 files, ~33 a day). Fou…
+#### 1. [PRODUCT] Lead order for that text (founder): Obelisk, Envolt, StatVault, Vorn,…
 Final score: **96**
-[P0] Raise the staging receiver limit (865 of 1,024 files, ~33 a day). Founder approval.
-Why it matters: Requires explicit founder authorization or an approved auth/security decision before implementation.
-
-#### 2. [PRODUCT] Lead order for that text (founder): Obelisk, Envolt, StatVault, Vorn,…
-Final score: **93**
 Lead order for that text (founder): Obelisk, Envolt, StatVault, Vorn, MindFrame, Seamline, Canon, The Living Protocol, VEILOS, then Franchise Architect, Call of Doodie and the rest. One written line each, statuses from the registry. Add a cinematic-studios group once the founder approves the public names.
 Why it matters: Requires explicit founder authorization or an approved auth/security decision before implementation.
 
-#### 3. [PRODUCT] Fix "1 destinations" grammar in vault-member/portal-dashboard.js.
-Final score: **90**
+#### 2. [PRODUCT] Fix "1 destinations" grammar in vault-member/portal-dashboard.js.
+Final score: **93**
 Fix "1 destinations" grammar in vault-member/portal-dashboard.js.
 Why it matters: Requires missing credential, provider dashboard data, or an external access path.
 
-#### 4. [PRODUCT] Drain the Ark doorbell (obelisk handoff + answer, studio-ops council …
-Final score: **87**
+#### 3. [PRODUCT] Drain the Ark doorbell (obelisk handoff + answer, studio-ops council …
+Final score: **90**
 Drain the Ark doorbell (obelisk handoff + answer, studio-ops council cargo).
 Why it matters: Owned by another repo or already moved through Ark cargo.
 
-#### 5. [PRODUCT] Preserve original S418 account/provider acceptance; establish an appr…
-Final score: **84**
+#### 4. [PRODUCT] Preserve original S418 account/provider acceptance; establish an appr…
+Final score: **87**
 Preserve original S418 account/provider acceptance; establish an approved trusted actor/native-session path before full application promotion.
 Why it matters: Requires missing credential, provider dashboard data, or an external access path.
 
-#### 6. [PRODUCT] Preserve and resume original account/provider outcomes with a trusted…
-Final score: **81**
+#### 5. [PRODUCT] Preserve and resume original account/provider outcomes with a trusted…
+Final score: **84**
 Preserve and resume original account/provider outcomes with a trusted existing staging actor; fixture authorization is already recorded.
 Why it matters: Requires explicit founder authorization or an approved auth/security decision before implementation.
 
-#### 7. [PRODUCT] Complete remaining account/provider outcomes, including the authorize…
-Final score: **78**
+#### 6. [PRODUCT] Complete remaining account/provider outcomes, including the authorize…
+Final score: **81**
 Complete remaining account/provider outcomes, including the authorized temporary isolated-staging fixtures; retain their separate scope and access gates.
 Why it matters: Requires missing credential, provider dashboard data, or an external access path.
 
-#### 8. [PRODUCT] Complete permitted native/provider and production outcomes; preserve …
-Final score: **75**
+#### 7. [PRODUCT] Complete permitted native/provider and production outcomes; preserve …
+Final score: **78**
 Complete permitted native/provider and production outcomes; preserve existing holds and profile restrictions.
+Why it matters: Requires missing credential, provider dashboard data, or an external access path.
+
+#### 8. [PRODUCT] Existing-account/provider acceptance; no new profiles/accounts.
+Final score: **75**
+Existing-account/provider acceptance; no new profiles/accounts.
 Why it matters: Requires missing credential, provider dashboard data, or an external access path.
 
 ## Recommended Build Order
@@ -138,14 +138,14 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 2. Post-push CI confirmation
 3. Founder: passkey account check on staging; admin allowlist address in…
 4. Founder: approve the WEB-25 remainder (views, admin guard, leaked pas…
-5. Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a re…
-6. Add a "Cinematic studios" group to that text, The Montage Showroom fi…
-7. Remove the Voidfall companion staging URL from agents.json; give Envo…
-8. Mobile: the fixed page sigil covers the /devlog/ banner text.
-9. Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-fu…
-10. Scripted tag-pinned release driver (candidate, stamp, capture, review…
-11. Founder: genuine Windows-passkey private/menu/account-choice/logout a…
-12. Review failed S421 staging roots.
+5. Pass release path lists by file, not environment: 128 KB Linux cap hi…
+6. Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a re…
+7. Add a "Cinematic studios" group to that text, The Montage Showroom fi…
+8. Remove the Voidfall companion staging URL from agents.json; give Envo…
+9. Mobile: the fixed page sigil covers the /devlog/ banner text.
+10. Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-fu…
+11. Scripted tag-pinned release driver (candidate, stamp, capture, review…
+12. Founder: genuine Windows-passkey private/menu/account-choice/logout a…
 
 ## Best Immediate Move
 
