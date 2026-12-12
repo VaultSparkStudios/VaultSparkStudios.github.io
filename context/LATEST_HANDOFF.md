@@ -1,3 +1,23 @@
+# Latest Handoff — Session 423
+
+## Where We Left Off (Session 423)
+- Shipped: 7 items across 4 groups — page controls and contrast, StatVault hero and IGNIS readings, contact addresses, release packaging (S422 and S423 together)
+- Tests: required CI green on tag release-s423-3031be7 (E2E, Lighthouse, Accessibility) · mobile 215/215 · content gate accepts 1091 paths
+- Deploy: deployed to staging and to production via the content lane (run 48918713620, contentLaneHead 3031be70); identity-held paths and the Worker remain at 69b4772b
+
+Session Intent: recover the interrupted S422 session, release it and close out.
+Intent outcome: Achieved within the content-lane scope.
+
+### What happened
+- The first production run (48911234095) reported success but held the deploy: 31 pages needed a script the lane withholds. The script and the IGNIS stylesheet now ship under hashed names.
+- Eight browser tests still described pages S422 had changed; they were updated and the two homepage baselines reviewed.
+- Founder approved public names and descriptions for both cinematic studios. They are not on the site yet.
+
+### Open / next
+- Next job: the AI-facing text rewrite (top founder section of TASK_BOARD).
+- Founder: passkey check on staging; WEB-25 migration authorization; admin allowlist address.
+- Running notes: docs/S423_CODEX_HANDOFF.md and docs/S422_CODEX_HANDOFF.md.
+
 # Latest Handoff — Session 421
 
 ## Where We Left Off (Session 421)
@@ -9,10 +29,7 @@ Session Intent: S421 /arc — get the current candidate through required CI, sta
 Intent outcome: Achieved within the content-lane scope. Full application promotion stays blocked by the founder-reserved identity hold.
 
 ### What happened
-- Required CI kept failing for release-mechanics reasons, not product defects. CI restamps the candidate to HEAD, so seals must be evidence-only and generated feeds must be committed fresh in the candidate. Bot commits on main every ~30 minutes outran capture cycles, so the release was pinned on tags and required checks were dispatched there.
-- The production content lane refused the first green candidate: the production Worker route provenance was from Dec 3, older than its 72-hour bound. It was re-observed from this machine (9/9 production, 9/9 build vantage) after giving the route probe a dropped-connection retry.
-- Staging could not install later candidates in the same session because immutable root names hashed the path list only. Root identity now digests path + bytes; E4 installed in a new root.
-- Main received the release through a `[skip ci]` merge; the required checks ran on the tag, which is the release evidence.
+- Full account: logs/WORK_LOG.md, Session 421.
 
 ### Open / next
 - Founder: genuine Windows-passkey account journey (private access, account menu, account choice, logout) on staging; the identity hold in context/PRODUCTION_PROMOTION.json is founder-reserved.
@@ -73,20 +90,4 @@ Staging preservation now pins the website's actual network dependencies while re
 The ordinary provider authenticator form was reached in an isolated headless diagnostic; successful sign-in remains unproved. Genuine account/private/menu/account-choice/logout acceptance remains pending. This diagnostic does not satisfy the final visible-button journey. No new accounts, model calls, new spending or desktop control were used.
 
 The revised three handlers remain qualified only for their recorded staging installation. Production handler code remains at its prior versions, Ask stays paused at cap0, and the broader cost audit remains AUDIT-PENDING. Durable session419, operational continuation420 and historical SIL799 are unchanged. No full release or closeout completion is claimed.
-
-## Where We Left Off (Session 419)
-
-Last updated: 2026-12-07
-Session Intent: Fresh arc and Desk reliability recovery, with normal main push and staging/production deployment authorized.
-Disposition: Three selected Desk outcomes delivered; original authenticated application scope remains partial.
-Deploy: Desk content deployed to canonical staging and production; application baseline retained.
-Next: Complete closeout publication, then resolve the separately recorded trusted-session dependency.
-
-The Desk recovery is verified. The normal scheduled run47889306354 authored Meta Contributes Velox through the fixed Cloudflare Workers Free route on attempt3 at18:24:51UTC. Its immutable artifact16091658098 passed source/prose/date/image review. Native staging-first release47891086455 succeeded; production serves the exact article text and its prepared Pages bytes at content head0f18ad611df372b10cb22c22d833616934d411b9. Application baseline69b4772b and the existing Worker remain separate from this content release. No billing upgrade or paid fallback was enabled; routine operation is hosted and does not need a desktop session.
-
-Earlier staging repair restored11 missing assets and verified69 baseline references. The typed receiver capacity now admits the reviewed657-path Desk package while preserving its other bounds and authority. Prior212 non-Desk content files were retained and verified after the first release. Exact source5c25ba071efba7d08582b17b42f84667abe7b48f passed all three required workflows:565 build checks,122 owning tests,149 drafter tests,773 browser cases with56 existing credential skips, accessibility and local/staging Lighthouse. The legacy availability diagnostic now distinguishes unknown, unavailable, degraded and healthy results without calling zero completions healthy.
-
-Replacement-model research is not a shipped feature. Gemma protocol access worked, but its retained article failed factual review and was never promoted. The retry-feedback patch is preserved in a named stash and the isolated evaluation branch; the prospective semantic-review design remains unimplemented. Stop those experiments for this Delivery scope. Known limits remain: single-source reports and pending procedural illustrations are disclosed, AI commentary may be wrong, and one successful scheduled edition does not guarantee every future slot.
-
-The three selected S419 Desk outcomes are achieved. The larger original arc is not complete: original S418 authenticated account/provider journeys remain unproved, and no full application/authentication promotion is claimed. Existing staging-only guard work remains unapplied; the owner/native-session question has no supported desktop-free reply in the refreshed Ark digest. Keep that dependency separate from the delivered Desk repair. All owned temporary workflow holds were restored and read back active; no owned timer remains running.
 

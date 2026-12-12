@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-12 (last closed Session 421; active/next Session 422) -->
-<!-- semantic-freshness: hash=b57466c53ec6367a next=422 silSession=421 silScore=800 handoff=421 tests=- -->
+<!-- generated-at: 2026-12-12 (last closed Session 423; active/next Session 424) -->
+<!-- semantic-freshness: hash=4d7c29535f201bb3 next=424 silSession=423 silScore=791 handoff=423 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 421 · active/next Session 422 · generated 2026-12-12.
+> **Fast-boot brief** — last closed Session 423 · active/next Session 424 · generated 2026-12-12.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,12 +15,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 422 · 2026-12-12 · FOUNDER MODE                         ║
+║  Session 424 · 2026-12-12 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S421) - WHAT SHIPPED ══════════════════════════╗
-║  S421: release 45ff5b8 passed required CI on tag release-s421-4  ║
+╔══ LAST SESSION (S423) - WHAT SHIPPED ══════════════════════════╗
+║  S423: release 3031be70 (with the prior session page work) pass  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -41,29 +41,29 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    800/1000   ███████████████████░░░░░   80%                     ║
-║    SIL v3.0  ·  Avg3: 800.3  ·  Velocity 5→                      ║
-║    Last active: 2d  ·  Last closeout: 2d  ·  (active = newest…   ║
+║    791/1000   ██████████████████░░░░░░   79%                     ║
+║    SIL v3.0  ·  Avg3: 796.7  ·  Velocity 7→                      ║
+║    Last active: 0d  ·  Last closeout: 0d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
-║    Dev Health        86    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Alignment         80    ████████░░  ▇▇▇▇▇▇▇▆ →                ║
-║    Momentum          85    █████████░  ▇▇▇▇▇▅▅▆ →                ║
-║    Engagement        70    ███████░░░  ▇▇▇▇▇▆▆▅ →                ║
-║    Process Qual      62    ██████░░░░  ▇▇▇▇▇▅▃▅ →                ║
-║    Coherence         80    ████████░░  ········ →                ║
-║    Security          90    █████████░  ········ →                ║
-║    Ecosystem         84    ████████░░  ········ →                ║
-║    Capital           75    ████████░░  ········ →                ║
-║    Automation        88    █████████░  ········ →                ║
+║    Dev Health        87    █████████░  ▇▇▇▇▇▇▇▇ →                ║
+║    Alignment         84    ████████░░  ▇▇▇▇▇▇▆▆ →                ║
+║    Momentum          84    ████████░░  ▇▇▇▇▅▅▆▆ →                ║
+║    Engagement        70    ███████░░░  ▇▇▇▇▆▆▅▅ →                ║
+║    Process Qual      60    ██████░░░░  ▇▇▇▇▅▃▅▅ →                ║
+║    Coherence         83    ████████░░  ········ →                ║
+║    Security          82    ████████░░  ········ →                ║
+║    Ecosystem         85    █████████░  ········ →                ║
+║    Capital           70    ███████░░░  ········ →                ║
+║    Automation        86    █████████░  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 421 ═══════════════════════════╗
-║  Shipped:  6 items across 3 groups — release gates (retention-i  ║
-║  Tests:    Source UNVERIFIED: 6/566 steps; partial (changed…     ║
+╔══ WHERE WE LEFT OFF  ·  Session 423 ═══════════════════════════╗
+║  Shipped:  7 items across 4 groups — page controls and contrast  ║
+║  Tests:    Source UNVERIFIED: 147/566 steps; partial (changed…   ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -74,22 +74,22 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⚠  Tests         Source UNVERIFIED: 6/566 steps; partial…       ║
-║  ✓  Velocity      5   ·  Debt: →                                 ║
+║  ⚠  Tests         Source UNVERIFIED: 147/566 steps; partial…     ║
+║  ✓  Velocity      7   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   48d                                            ║
 ║  ✓  IGNIS         45695 FORGE  ·  5d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
+║  ⛔  Compliance   30/38 (79%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.172  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
+║  ✓  Revenue sig.  2d old (2026-12-09)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  8/59 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -109,32 +109,32 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
-║  Velocity:   ▂▂▂▄  5→  (last 5 sessions)                         ║
+║  Velocity:   ▂▂▂▄  7→  (last 5 sessions)                         ║
 ║  Intent:     ?% achieved last 5                                  ║
 ║  Streak:     — (last intent not achieved)                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  800/1000  (→0 vs current 800)                       ║
-║  At-risk:    Creative Alignment Δ-6 · Cross-Repo Coher Δ-5 ·…    ║
+║  Projected:  785/1000  (↓6 vs current 791)                       ║
+║  At-risk:    Security Posture Δ-6 · Capital Efficiency Δ-3       ║
 ║  Calibration: MAE 264.3 over last 10 forecasts                   ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Release-readiness preflight before the fir  ║
-║        Release-readiness preflight before the first capture: co  ║
+║   96  [PRODUCT]      Make the production deploy workflow fail,   ║
+║        Make the production deploy workflow fail, not pass, when  ║
 ║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Scripted tag-pinned release driver (candid  ║
-║        Scripted tag-pinned release driver (candidate, stamp, ca  ║
+║   93  [PRODUCT]      Run the real content gate (check-content-h  ║
+║        Run the real content gate (check-content-hotfix-gate.mjs  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Founder: genuine Windows-passkey private/m  ║
-║        Founder: genuine Windows-passkey private/menu/account-ch  ║
+║   91  [AI]           Founder: passkey account check on staging;  ║
+║        Founder: passkey account check on staging; admin allowli  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Clear the moved-aside failed S421 staging   ║
-║        Clear the moved-aside failed S421 staging roots on the h  ║
+║   90  [PRODUCT]      Publish the Desk art merged from main (202  ║
+║        Publish the Desk art merged from main (2026-12-11 storie  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 421 · active/next Session 422 · 2026-12-12*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 423 · active/next Session 424 · 2026-12-12*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

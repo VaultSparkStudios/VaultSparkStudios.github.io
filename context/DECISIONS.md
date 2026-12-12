@@ -1561,3 +1561,19 @@ The founder authorized a direct main push and a full staging + production deploy
 ## D-S421.4 — Closeout commit on main without the local build:check gate — 2026-12-10
 
 The closeout autopilot's local build:check stops at step 174 on main's tip (`check-receipt-ordering`: receipts bind candidate 1bcd2b2 / seal 45ff5b8, while main's tip is the `[skip ci]` landing merge plus newer bot feeds). That is the designed successor rule, not a product defect; resealing on main would race the bots again. The closeout write-back was therefore committed directly with normal git hooks (no `--no-verify`) and `[skip ci]`. The release evidence is tag release-s421-45ff5b8, where the full 566-step compliance job passed in CI. Follow-up: the scripted release driver (TASK_BOARD [SIL]) should make the main landing and closeout part of the release so this gap closes.
+
+## D-S423.1 — Page scripts ship under hashed names — 2026-12-12
+
+The content lane withholds unhashed executables and then refuses pages that reference them. Any script or stylesheet a content page newly depends on is registered in `scripts/build-shell-assets.mjs`.
+
+## D-S423.2 — A content deploy counts only after live readback — 2026-12-12
+
+The workflow reports success when it holds. Completion requires `contentLaneHead` on production to equal the release.
+
+## D-S423.3 — Closeout commit on main without a full local gate pass — 2026-12-12
+
+Same rule as D-S421.4: receipts bind the sealed release, while main's tip is a `[skip ci]` landing merge with newer bot feeds. The release evidence is the tag.
+
+## D-S423.4 — Keep the committed entity graph — 2026-12-12
+
+Regenerating it copies internal registry notes into a public file. The reviewed public wording stays until the registry has a separate public summary (proposed to Studio Ops).

@@ -88,3 +88,4 @@ with the closeout, after E and the `[skip ci]` merge.
 - 01:54Z SEALED + pushed release-s423-3031be7 (candidate f0c7957e; real content gate accepts all 1091 paths). 3 checks dispatched; staging next; then pages-deploy confirm_content=true and READ BACK contentLaneHead.
 - 02:21Z staging=3031be70, 3 checks green on release-s423-3031be7; production content lane dispatched. Read back contentLaneHead before claiming live.
 - 02:30Z PRODUCTION LIVE: content lane run 48918713620, readback contentLaneHead=3031be70, 1091 paths, key pages/assets 200. REMAINING: [skip ci] merge origin/main + push main, then closeout S422+S423, then AI-text rewrite (founder order + approved cinematic descriptions in TASK_BOARD).
+- CLOSEOUT written 2026-12-12: S422 and S423 closed; origin/main merged. Earlier lines about a running preview server, pending candidates or an unconfirmed cinematic name are historical. Next: AI-facing text rewrite (TASK_BOARD top).

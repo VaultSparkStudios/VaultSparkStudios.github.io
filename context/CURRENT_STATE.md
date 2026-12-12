@@ -1,3 +1,11 @@
+## Sessions 422-423 — page readiness release live on the production content lane — December 12, 2026 (UTC)
+
+Release release-s423-3031be7 (candidate f0c7957e, evidence-only seal 3031be70) passed the required E2E, Lighthouse and Accessibility workflows on its tag. The local gate passed except the entity-graph comparison, which differs only because the upstream registry text holds internal notes; the committed public wording is kept.
+
+Staging serves 3031be70. Production: content lane run 48918713620 deployed 1091 paths; live readback shows contentLaneHead 3031be70, with the sampled pages, the hashed control script, the IGNIS stylesheet and the StatVault cover all returning 200. Full application promotion remains behind the founder-reserved identity hold.
+
+Now live: working page controls under the site security policy, StatVault as the featured hero, separate IGNIS readings per project, hello@/privacy@/legal@ contact addresses, readable light-theme IGNIS quotes, and third-party notices on /agents/.
+
 ## Session 421 — release delivered on staging and the production content lane — December 10, 2026
 
 Candidate 45ff5b8ef8fa8f29d7801896ba06b05e8aa6f525 (source 1bcd2b2, evidence-only seal) passed the required E2E, Lighthouse and Accessibility workflows on tag release-s421-45ff5b8, and `check-release-candidate` reports hosted-exact-sha.

@@ -7,11 +7,11 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 ---
 
 <!-- rolling-status-start -->
-## Rolling Status (S421 release on staging and the production content lane; identity hold unchanged)
-Sparkline (last5 V3 totals):939 · 835 · 802 · 799 · 800
-Avgs — 3:800.3 |5:835 |10:887 (est.) |25:917.6 (est.) |all:929.4 (est.)
-Last session:2026-12-10 |Session 421 |Total:800/1000 |Velocity:5 |Recorded [DEBT] delta:0 (stable)
-  └ Candidate 45ff5b8 passed required CI on its release tag, runs on staging and is the production content-lane head; member/investor/auth code and the Worker stay at the 69b4772b baseline.
+## Rolling Status (S423 release on staging and the production content lane; identity hold unchanged)
+Sparkline (last5 V3 totals):835 · 802 · 799 · 800 · 791
+Avgs — 3:796.7 |5:805.4 |10:872.4 (est.) |25:911.8 (est.) |all:929.1 (est.)
+Last session:2026-12-12 |Session 423 |Total:791/1000 |Velocity:7 |Recorded [DEBT] delta:0 (stable)
+  └ Release 3031be70 passed required CI on its tag and is live on the production content lane; member/investor/auth code and the Worker stay at the 69b4772b baseline.
 <!-- rolling-status-end -->
 
 > Older entries through S401 live verbatim in `context/archive/SIL_S1-S401.md` (exact committed pre-rotation snapshot). Recent complete entries follow.
@@ -2518,3 +2518,36 @@ Process Quality 62: four capture cycles were discarded to bot-commit races befor
 3. Bot-commit quiet windows surfaced in the startup brief so capture cycles avoid :05-:07 and :34-:45.
 
 **Committed to TASK_BOARD:** [SIL] release-readiness preflight before capture · [SIL] scripted tag-pinned release driver
+
+## Session 423 — 2026-12-12 — S422 recovery and page readiness release
+
+**Score:** 791 / 1000
+**Total:** 791/1000
+Velocity:7 · Debt delta:stable. Covers S422, which ended before its own closeout.
+
+| Category | Score |
+|---|---|
+| Dev Health | 87 |
+| Creative Alignment | 84 |
+| Momentum | 84 |
+| Engagement | 70 |
+| Process Quality | 60 |
+| Cross-Repo Coherence | 83 |
+| Security Posture | 82 |
+| Ecosystem Integration | 85 |
+| Capital Efficiency | 70 |
+| Automation Coverage | 86 |
+
+Founder outcome (finish, push, deploy and close out the interrupted session): achieved within the content-lane scope and confirmed by live readback.
+
+Process Quality 60: four candidates were needed. One production run reported success while publishing nothing; the readiness preflight committed in S421 would have caught it and had not been built. Security Posture 82: unfixed database hardening detail had been written into a handoff and reached public release tags; it was removed from main and the migration awaits authorization. Capital efficiency reflects repeated full CI runs; no paid spend. Engagement was not measured.
+
+**Top win:** live readback caught a green deploy that had changed nothing.
+**Top gap:** the content gate was first exercised after CI and staging instead of before captures.
+
+**Brainstorm**
+1. Fail the deploy workflow when a requested content deploy is held.
+2. Run the content gate in the local gate so an unhashed page script fails at build time.
+3. Scan handoff documents for unfixed security detail before any tag is pushed.
+
+**Committed to TASK_BOARD:** [SIL] held content deploy must fail · [SIL] real content gate before captures

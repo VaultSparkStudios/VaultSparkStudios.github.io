@@ -2010,3 +2010,24 @@ Final closing source, required CI, actual main push, staging/production deployme
 
 
 S419 closing check update: two complete565/565 local suites passed. Final push/release remains governed by the linked closing receipt; full application remains held.
+
+
+---
+<!-- archived: 2026-12-12 -->
+
+## Where We Left Off (Session 419)
+
+Last updated: 2026-12-07
+Session Intent: Fresh arc and Desk reliability recovery, with normal main push and staging/production deployment authorized.
+Disposition: Three selected Desk outcomes delivered; original authenticated application scope remains partial.
+Deploy: Desk content deployed to canonical staging and production; application baseline retained.
+Next: Complete closeout publication, then resolve the separately recorded trusted-session dependency.
+
+The Desk recovery is verified. The normal scheduled run47889306354 authored Meta Contributes Velox through the fixed Cloudflare Workers Free route on attempt3 at18:24:51UTC. Its immutable artifact16091658098 passed source/prose/date/image review. Native staging-first release47891086455 succeeded; production serves the exact article text and its prepared Pages bytes at content head0f18ad611df372b10cb22c22d833616934d411b9. Application baseline69b4772b and the existing Worker remain separate from this content release. No billing upgrade or paid fallback was enabled; routine operation is hosted and does not need a desktop session.
+
+Earlier staging repair restored11 missing assets and verified69 baseline references. The typed receiver capacity now admits the reviewed657-path Desk package while preserving its other bounds and authority. Prior212 non-Desk content files were retained and verified after the first release. Exact source5c25ba071efba7d08582b17b42f84667abe7b48f passed all three required workflows:565 build checks,122 owning tests,149 drafter tests,773 browser cases with56 existing credential skips, accessibility and local/staging Lighthouse. The legacy availability diagnostic now distinguishes unknown, unavailable, degraded and healthy results without calling zero completions healthy.
+
+Replacement-model research is not a shipped feature. Gemma protocol access worked, but its retained article failed factual review and was never promoted. The retry-feedback patch is preserved in a named stash and the isolated evaluation branch; the prospective semantic-review design remains unimplemented. Stop those experiments for this Delivery scope. Known limits remain: single-source reports and pending procedural illustrations are disclosed, AI commentary may be wrong, and one successful scheduled edition does not guarantee every future slot.
+
+The three selected S419 Desk outcomes are achieved. The larger original arc is not complete: original S418 authenticated account/provider journeys remain unproved, and no full application/authentication promotion is claimed. Existing staging-only guard work remains unapplied; the owner/native-session question has no supported desktop-free reply in the refreshed Ark digest. Keep that dependency separate from the delivered Desk repair. All owned temporary workflow holds were restored and read back active; no owned timer remains running.
+

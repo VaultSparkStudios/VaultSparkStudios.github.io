@@ -1,19 +1,28 @@
+## Sessions 422-423 — page readiness release — December 12, 2026
+
+- [x] Release the S422 page work: CI, staging and production content lane (release-s423-3031be7, live readback).
+- [x] Land the release on main and close out S422 and S423.
+- [ ] [SIL] Make the production deploy workflow fail, not pass, when a requested content deploy is held. Run 48911234095 was green and published nothing.
+- [ ] [SIL] Run the real content gate (`check-content-hotfix-gate.mjs --paths-file=… --baseline=…`) before captures. Carried from S421, with Worker route provenance age and staging root identity.
+- [ ] Publish the Desk art merged from main (2026-12-11 stories) on the next content deploy.
+- [ ] Founder: authorize the WEB-25 database permission migration.
+- [ ] Founder: passkey account check on staging; admin allowlist address in `assets/admin-ignis-spend.js`.
+- [ ] Discovery navigation, feed and widget (docs/S422_CODEX_HANDOFF.md), on a branch, staged first.
+
 ## Founder request — AI/agent descriptions — December 11, 2026
 
 - [ ] Rewrite the AI- and agent-facing text (`/.well-known/llms.txt`, `llms-full.txt` and its shards, `/agents.json`, the `.ai/` pages, related JSON-LD) so it fully and currently describes the studio: mission, value proposition, branding, and the top projects and games (StatVault is now the featured hero). Derive counts and statuses from the registry rather than hand-writing them; keep CANON-028 (no founder name) and CANON-030 (expand acronyms).
 
 - [ ] Lead order for that text (founder): Obelisk, Envolt, StatVault, Vorn, MindFrame, Seamline, Canon, The Living Protocol, VEILOS, then Franchise Architect, Call of Doodie and the rest. One written line each, statuses from the registry. Add a cinematic-studios group once the founder approves the public names.
+- [ ] Add a "Cinematic studios" group to that text, The Montage Showroom first (it launches first; no date). Approved one-liners: The Montage Showroom, "Cinematic films and montages that bring faith, history and the human spirit to life."; Somewhere Unseen, "Original story universes told through animated and cinematic films." Full approved paragraphs: docs/CREATIVE_DIRECTION_RECORD.md (Session 423). Unannounced titles stay private.
 - [ ] Remove the Voidfall companion staging URL from agents.json; give Envolt a page here.
 - [ ] Desk writer drops the start of some headlines (": HomeView Update", 2026-12-11; also 2026-12-08). Reject headlines that begin with punctuation and repair the two stories.
 - [ ] Mobile: the fixed page sigil covers the /devlog/ banner text.
 
 ## Session 421 — release convergence — December 10, 2026
 
-- [x] Required CI green on the release candidate (tag release-s421-45ff5b8: E2E, Lighthouse, Accessibility).
-- [x] Install the exact candidate on isolated staging and read it back (45ff5b8).
-- [x] Promote to production through the content lane and byte-verify (run 48592599116; 0 content-lane differences).
-- [x] Land the release on main.
-- [ ] [SIL] Release-readiness preflight before the first capture: content-lane capability slice, Worker route provenance age, staging root identity.
+Finished items: logs/WORK_LOG.md.
+
 - [ ] [SIL] Scripted tag-pinned release driver (candidate, stamp, capture, review, seal, tag, dispatch) replacing the hand-run .cache helpers.
 - [ ] Fix "1 destinations" grammar in vault-member/portal-dashboard.js.
 - [ ] Founder: genuine Windows-passkey private/menu/account-choice/logout acceptance on staging; identity hold stays founder-reserved.
@@ -23,9 +32,6 @@
 <!-- S420-E6-staging-checkpoint-20261209 -->
 ## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
 
-- [x] Commit/push the welcome/home, preferences/navigation and one-primary-action changes.
-- [x] Complete current-source visual/mobile qualification and install/read back the isolated staging site.
-- [x] Preserve and transparently complete the post-install inventory receipt without repeating deployment.
 - [ ] Finish review of the ten actual CI screenshot changes after the requested artifact-download decision.
 - [ ] Integrate the tested SQL-contract/single-action fixture repairs and reviewed snapshot baselines; obtain passing required CI for the resulting candidate.
 - [ ] Apply the prepared, tested forward fix that derives deployment served counts/hashes from actual uploaded/final inventory.

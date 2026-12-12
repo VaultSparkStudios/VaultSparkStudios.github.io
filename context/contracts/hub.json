@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T02:33:32.853Z",
+  "generatedAt": "2026-12-12T02:57:28.132Z",
   "consumer": "studio-hub",
   "listingMetadata": {
     "hubDescription": "Studio OS migration applied. VaultSparked Discord role live.",
@@ -22,10 +22,10 @@
     }
   },
   "pulse": {
-    "currentSession": 421,
+    "currentSession": 423,
     "lastUpdated": "2026-12-12",
-    "currentFocus": "Genuine passkey account acceptance on staging; then lift the identity hold for full application promotion",
-    "nextMilestone": "Founder passkey journey (private, menu, account choice, logout) on staging, then full promotion of member/investor/auth code and the Worker",
+    "currentFocus": "AI-facing studio text rewrite in the founder lead order, with the cinematic studios group",
+    "nextMilestone": "AI-facing text live on the content lane; founder passkey journey on staging, then full promotion",
     "blockers": [
       "Founder-reserved identity hold: member/investor/auth scripts, headers, redirects and the Worker stay at the 69b4772b production baseline until genuine passkey acceptance completes"
     ],
@@ -44,12 +44,12 @@
         "[S348][SIL][NEWS/AI/P1] Claim-evidence relationship map + agent critique packet — DONE. Every Desk story now links to a deterministic `critique.json` argument map joining stable fact receipts, stances, predictions, and hash-bound visual evidence. Unsupported claims stay explicitly `unlinked`; orphan cross-references fail closed; no runtime model call is made."
       ],
       "shipped": [
-        "Shipped: 6 items across 3 groups — release gates (retention-index evidence admission, private parity helper), deploy reliability (staging parity retry + settle, Worker-route probe retry, content-bound immutable staging root), release (candidate 45ff5b8 on staging and the production content lane)",
-        "Tests: required CI green on tag release-s421-45ff5b8 (E2E compliance + e2e, Lighthouse, Accessibility) · mobile 215/215 · visual review 154 captures · publisher self-test 22/22, publisher suites 95/95, parity self-test 34/34, provenance self-test 21/21",
-        "Deploy: deployed to staging (website-variant-S421-09008a2e46ed8a75f84c57fd, readback 45ff5b8) and to production via the content lane (run 48592599116, contentLaneHead 45ff5b8); identity-held paths and the Worker remain at the 69b4772b baseline",
-        "Required CI kept failing for release-mechanics reasons, not product defects. CI restamps the candidate to HEAD, so seals must be evidence-only and generated feeds must be committed fresh in the candidate. Bot commits on main every ~30 minutes outran capture cycles, so the release was pinned on tags and required checks were dispatched there.",
-        "The production content lane refused the first green candidate: the production Worker route provenance was from Dec 3, older than its 72-hour bound. It was re-observed from this machine (9/9 production, 9/9 build vantage) after giving the route probe a dropped-connection retry.",
-        "Staging could not install later candidates in the same session because immutable root names hashed the path list only. Root identity now digests path + bytes; E4 installed in a new root."
+        "Shipped: 7 items across 4 groups — page controls and contrast, StatVault hero and IGNIS readings, contact addresses, release packaging (S422 and S423 together)",
+        "Tests: required CI green on tag release-s423-3031be7 (E2E, Lighthouse, Accessibility) · mobile 215/215 · content gate accepts 1091 paths",
+        "Deploy: deployed to staging and to production via the content lane (run 48918713620, contentLaneHead 3031be70); identity-held paths and the Worker remain at 69b4772b",
+        "The first production run (48911234095) reported success but held the deploy: 31 pages needed a script the lane withholds. The script and the IGNIS stylesheet now ship under hashed names.",
+        "Eight browser tests still described pages S422 had changed; they were updated and the two homepage baselines reviewed.",
+        "Founder approved public names and descriptions for both cinematic studios. They are not on the site yet."
       ]
     },
     "ignis": {

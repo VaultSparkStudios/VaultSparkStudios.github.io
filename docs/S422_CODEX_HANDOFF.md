@@ -78,11 +78,8 @@ site is owned by its agent; never edit that repo. Founder said production goes t
 - Ark `01K9F1RTC53D2AF4CFDD48B25F` (Obelisk): www now 301s to the apex (Worker version a2dd93b7).
 - Sent to Discovery: `01K9I0IG4C964C89B7205AE057` (llms.txt, Dataset markup, mobile menu, footer, press page,
   visual bar, shared nav). AI crawlers: founder decided to keep `ai_training=disallow` zone-wide.
-- **Security (WEB-25), needs founder authorization for a production DB migration:** revoke anon EXECUTE on
-  `add_reputation`, `get_investor_kpi_series`, `update_interest_embedding`, `consume_api_rate_limit`,
-  `write_investor_kpi_snapshot`, `get_investor_request_count`, follow counters, `maybe_award_genesis_badge`,
-  `promote_verification_tier`; review 12 anon views with `security_invoker=false`; replace the username-based
-  admin guard with `is_vault_admin()`; enable leaked-password protection. No code callers found for the first five.
+- **Security (WEB-25):** database permission hardening, needs founder authorization for a production migration.
+  The specifics are kept out of this public repository.
 - **Identity hold (founder runs this):** re-enrol the authenticator at obeliskgate.com (or use the passkey in
   ordinary Chrome), run `node scripts/verify-provider-journey.mjs --watch --origin=https://website.staging.vaultsparkstudios.com`,
   then sign in at `https://website.staging.vaultsparkstudios.com/login?intent=signin&return=/vault-member/`

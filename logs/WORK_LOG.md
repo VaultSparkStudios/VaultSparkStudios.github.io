@@ -879,3 +879,13 @@ This is a continuation of durable session 419 / operational session 420, not a n
 - Production: content lane first refused on 7-day-old Worker route provenance; re-observed 9/9 after adding a dropped-connection retry to the probe. Run 48592599116 deployed 935 paths, contentLaneHead 45ff5b8; 1238/1394 served paths byte-identical, 0 content-lane differences, 96 identity-held paths at the 69b4772b baseline by design.
 - Main: landing merge [skip ci]; closeout write-back.
 - Not done: genuine passkey journey (founder), "1 destinations" grammar, Ark doorbell drain, host cleanup of moved-aside failed roots.
+
+### Sessions 422-423 — 2026-12-12 — page readiness release
+
+S422 ended without a push when usage ran out and the PC restarted. S423 rebased it, released it and closed both.
+
+- Source: controls moved from inline handlers to one delegated script, dead widgets removed, StatVault hero, distinct IGNIS readings, hello@/privacy@/legal@ addresses, light-theme contrast fix.
+- Candidates: four were built. The first failed CI on eight stale tests, the second on date stamps and a destination probe, the third was held by the content gate, the fourth shipped.
+- Production: run 48911234095 green but held; run 48918713620 deployed 1091 paths, confirmed by live readback.
+- Cross-repo: registry naming and tier proposal plus the approved cinematic descriptions sent to Studio Ops over Ark.
+- Not done: AI-facing text rewrite, Discovery navigation, passkey check, database migration, Desk art publish.

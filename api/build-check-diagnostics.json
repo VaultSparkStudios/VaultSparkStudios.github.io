@@ -1,1329 +1,1132 @@
 {
   "schemaVersion": "2.0",
-  "generatedAt": "2026-12-11T10:51:18.002Z",
+  "generatedAt": "2026-12-12T03:20:19.629Z",
   "publicSafe": true,
   "source": "scripts/run-build-check.mjs",
-  "commandCount": 174,
+  "commandCount": 147,
   "plannedCommandCount": 566,
-  "firstStep": 1,
+  "firstStep": 420,
   "coverageComplete": false,
   "planFingerprint": "6540bcc245c34d501546d616",
-  "sourceFingerprint": "8a27645c84cbeae1ecf02dec",
-  "passed": 173,
-  "failed": 1,
-  "totalDurationMs": 2022054,
-  "startedAt": "2026-12-11T10:17:30.739Z",
-  "finishedAt": "2026-12-11T10:51:18.002Z",
+  "sourceFingerprint": "c5f2379039d88306364d8fba",
+  "passed": 147,
+  "failed": 0,
+  "totalDurationMs": 375814,
+  "startedAt": "2026-12-12T03:13:15.022Z",
+  "finishedAt": "2026-12-12T03:20:19.629Z",
   "slowest": [
     {
-      "step": 133,
-      "command": "node --test --test-concurrency=1 tests/provision-desk-turnstile.unit.spec.js tests/desk-signup-route.unit.spec.js tests/desk-confirmation-email.unit.spec.js tests/deploy-desk-dispatch.unit.spec.js tests/founder-presence-absent.unit.spec.js tests/worker.unit.spec.js tests/public-form-rate-limit.unit.spec.js tests/obelisk-auth.unit.spec.js tests/tt-report-only.unit.spec.js tests/resync-derived.unit.spec.js tests/local-preview.unit.spec.js tests/studio-pulse.unit.spec.js tests/desk-wire.unit.spec.js tests/desk-comments.unit.spec.js tests/consent-analytics.unit.spec.js tests/theme-toggle.unit.spec.js tests/nav-toggle.unit.spec.js tests/csrf-token.unit.spec.js tests/turnstile.unit.spec.js tests/after-paint.unit.spec.js tests/page-feedback-payload.unit.spec.js tests/desk-presence.unit.spec.js tests/public-contract-libs.unit.spec.js tests/shell-assets.unit.spec.js tests/s368-wave0-security.unit.spec.mjs tests/s368-noai-scope.unit.spec.mjs tests/s368-agent-action-scope.unit.spec.mjs tests/membership-tiers.unit.spec.mjs tests/s368-membership-checkout.unit.spec.mjs tests/portal-logic.unit.spec.mjs tests/s368-ask-vault.unit.spec.mjs tests/css-transport.unit.spec.mjs tests/recent-ships.unit.spec.js tests/local-audit-adapters.unit.spec.mjs tests/browser-collection.unit.spec.mjs tests/rank-report-integrity.unit.spec.mjs tests/theme-capture-receipt.unit.spec.mjs tests/oracle-context.unit.spec.mjs",
+      "step": 561,
+      "command": "node --test --test-concurrency=1 tests/provider-journey-credential.unit.spec.mjs tests/production-postflight.unit.spec.mjs tests/content-baseline.unit.spec.mjs tests/checkout-renewal-disclosure.unit.spec.mjs tests/desk-publication-boundary.unit.spec.mjs",
       "status": 0,
-      "durationMs": 513226,
+      "durationMs": 82446,
       "error": null
     },
     {
-      "step": 1,
-      "command": "node --test --test-concurrency=1 tests/staging-isolated-data.unit.spec.mjs tests/staging-immutable.unit.spec.mjs tests/account-chip-authority.unit.spec.mjs tests/free-search-answers.unit.spec.mjs tests/portal-plan-state.unit.spec.mjs tests/portal-account-menu.unit.spec.mjs tests/free-plan-inference.unit.spec.mjs tests/membership-local-guide.unit.spec.mjs tests/ledger-rotation.unit.spec.mjs tests/staging-archive.unit.spec.mjs tests/offline-recovery.unit.spec.mjs tests/offline-navigation.unit.spec.mjs tests/deploy-parity.unit.spec.mjs tests/news-article-css.unit.spec.mjs tests/news-kicker-clearance.unit.spec.mjs tests/page-sigil-scroll.unit.spec.mjs tests/website-supabase-probe-credential.unit.spec.mjs tests/served-parity.unit.spec.mjs tests/account-data.unit.spec.mjs tests/account-data-browser.unit.spec.mjs tests/contact-report.unit.spec.mjs tests/edge-ai-rate-limit.unit.spec.mjs tests/eternal-inference-boundary.unit.spec.mjs tests/edge-remote-imports.unit.spec.mjs tests/public-mcp.unit.spec.mjs tests/account-kit-marketing.unit.spec.mjs tests/ignis-index-cache.unit.spec.mjs tests/account-data-transport.unit.spec.mjs tests/project-waitlist.unit.spec.mjs tests/project-waitlist-browser.unit.spec.mjs tests/inline-style-transaction.unit.spec.mjs tests/account-data-media.unit.spec.mjs tests/press-palette.unit.spec.mjs tests/availability-surfaces.unit.spec.mjs tests/active-availability.unit.spec.mjs tests/current-production-projection.unit.spec.mjs tests/current-production-result.unit.spec.mjs tests/current-stage-admission.unit.spec.mjs tests/current-stage-archive-owner.unit.spec.mjs tests/current-stage-install.unit.spec.mjs tests/current-stage-native-contract.unit.spec.mjs tests/current-stage-native-controls.unit.spec.mjs tests/current-stage-native-observer.unit.spec.mjs tests/current-stage-native-production.unit.spec.mjs tests/current-stage-manual-bridge.unit.spec.mjs tests/staging-archive-retention.unit.spec.mjs",
+      "step": 437,
+      "command": "node scripts/check-build-gate-reachability.mjs",
       "status": 0,
-      "durationMs": 444180,
+      "durationMs": 42107,
       "error": null
     },
     {
-      "step": 3,
-      "command": "node --test --test-concurrency=1 tests/served-binary-parity.unit.spec.mjs tests/operational-admission.unit.spec.mjs tests/moderation-admission.unit.spec.mjs tests/public-rest-canary.unit.spec.mjs tests/metadata-backfill.unit.spec.mjs tests/heartbeat-snapshot.unit.spec.mjs tests/rollback-archive.unit.spec.mjs tests/diagnostic-help.unit.spec.mjs tests/writeback-history.unit.spec.mjs tests/git-capture-capacity.unit.spec.mjs",
+      "step": 556,
+      "command": "node --test --test-concurrency=1 tests/desk-email-art.unit.spec.mjs tests/desk-workers-ai.unit.spec.mjs tests/desk-workers-ai-author.unit.spec.mjs tests/retained-content-overlay.unit.spec.mjs tests/news-source-budget.unit.spec.mjs",
       "status": 0,
-      "durationMs": 364736,
+      "durationMs": 34428,
       "error": null
     },
     {
-      "step": 7,
-      "command": "node --test --test-concurrency=1 tests/deployment-admission.unit.spec.mjs",
+      "step": 526,
+      "command": "node scripts/ingest-news-art.mjs --self-test",
       "status": 0,
-      "durationMs": 136106,
+      "durationMs": 22140,
       "error": null
     },
     {
-      "step": 5,
-      "command": "node --test --test-concurrency=1 tests/member-registration-completion.unit.spec.mjs tests/open-member-enrollment.unit.spec.mjs",
+      "step": 566,
+      "command": "node --test --test-concurrency=1 tests/account-chip-layout.unit.spec.mjs",
       "status": 0,
-      "durationMs": 82983,
+      "durationMs": 20378,
       "error": null
     },
     {
-      "step": 2,
-      "command": "node --test --test-concurrency=1 tests/pathways-footer-roundtrip.unit.spec.mjs tests/news-footer-roundtrip.unit.spec.mjs tests/served-accessibility-audit.unit.spec.mjs tests/vault-cta-session.unit.spec.mjs tests/games-catalog-titles-browser.unit.spec.mjs tests/registry-style-roundtrip.unit.spec.mjs tests/publisher-cas-contract.unit.spec.mjs",
+      "step": 423,
+      "command": "node scripts/check-postbuild-ordering.mjs --self-test",
       "status": 0,
-      "durationMs": 64726,
+      "durationMs": 18862,
       "error": null
     },
     {
-      "step": 174,
-      "command": "node scripts/check-proof-surface.mjs",
-      "status": 1,
-      "durationMs": 62713,
+      "step": 557,
+      "command": "node --test --test-concurrency=1 tests/visual-capture-source.unit.spec.mjs tests/theme-scroll-tiles.unit.spec.mjs tests/vault-pulse.unit.spec.mjs",
+      "status": 0,
+      "durationMs": 14199,
       "error": null
     },
     {
-      "step": 6,
-      "command": "node --test --test-concurrency=1 tests/investor-access.unit.spec.mjs tests/member-access-experience.unit.spec.mjs tests/audience-auth-recovery.unit.spec.mjs tests/session-lock-rotation.unit.spec.mjs",
+      "step": 421,
+      "command": "node scripts/check-workflow-git-depth.mjs --check",
       "status": 0,
-      "durationMs": 48387,
+      "durationMs": 11726,
       "error": null
     },
     {
-      "step": 82,
-      "command": "node scripts/smoke-startup-scripts.mjs",
+      "step": 447,
+      "command": "node scripts/check-site-integrity.mjs",
       "status": 0,
-      "durationMs": 45556,
+      "durationMs": 9920,
       "error": null
     },
     {
-      "step": 127,
-      "command": "node scripts/check-orphan-assets.mjs --strict",
+      "step": 432,
+      "command": "node scripts/check-windows-hide.mjs",
       "status": 0,
-      "durationMs": 22554,
+      "durationMs": 8179,
       "error": null
     }
   ],
   "concentration": {
     "maxStepShare": 0.3,
     "minActionableStepMs": 45000,
-    "dominantStep": 133,
-    "dominantCommand": "node --test --test-concurrency=1 tests/provision-desk-turnstile.unit.spec.js tests/desk-signup-route.unit.spec.js tests/desk-confirmation-email.unit.spec.js tests/deploy-desk-dispatch.unit.spec.js tests/founder-presence-absent.unit.spec.js tests/worker.unit.spec.js tests/public-form-rate-limit.unit.spec.js tests/obelisk-auth.unit.spec.js tests/tt-report-only.unit.spec.js tests/resync-derived.unit.spec.js tests/local-preview.unit.spec.js tests/studio-pulse.unit.spec.js tests/desk-wire.unit.spec.js tests/desk-comments.unit.spec.js tests/consent-analytics.unit.spec.js tests/theme-toggle.unit.spec.js tests/nav-toggle.unit.spec.js tests/csrf-token.unit.spec.js tests/turnstile.unit.spec.js tests/after-paint.unit.spec.js tests/page-feedback-payload.unit.spec.js tests/desk-presence.unit.spec.js tests/public-contract-libs.unit.spec.js tests/shell-assets.unit.spec.js tests/s368-wave0-security.unit.spec.mjs tests/s368-noai-scope.unit.spec.mjs tests/s368-agent-action-scope.unit.spec.mjs tests/membership-tiers.unit.spec.mjs tests/s368-membership-checkout.unit.spec.mjs tests/portal-logic.unit.spec.mjs tests/s368-ask-vault.unit.spec.mjs tests/css-transport.unit.spec.mjs tests/recent-ships.unit.spec.js tests/local-audit-adapters.unit.spec.mjs tests/browser-collection.unit.spec.mjs tests/rank-report-integrity.unit.spec.mjs tests/theme-capture-receipt.unit.spec.mjs tests/oracle-context.unit.spec.mjs",
-    "dominantDurationMs": 513226,
-    "dominantShare": 0.2538,
+    "dominantStep": 561,
+    "dominantCommand": "node --test --test-concurrency=1 tests/provider-journey-credential.unit.spec.mjs tests/production-postflight.unit.spec.mjs tests/content-baseline.unit.spec.mjs tests/checkout-renewal-disclosure.unit.spec.mjs tests/desk-publication-boundary.unit.spec.mjs",
+    "dominantDurationMs": 82446,
+    "dominantShare": 0.2194,
     "breached": false
   },
-  "failures": [
-    {
-      "step": 174,
-      "command": "node scripts/check-proof-surface.mjs",
-      "status": 1,
-      "durationMs": 62713,
-      "error": null
-    }
-  ],
+  "failures": [],
   "steps": [
     {
-      "step": 1,
-      "command": "node --test --test-concurrency=1 tests/staging-isolated-data.unit.spec.mjs tests/staging-immutable.unit.spec.mjs tests/account-chip-authority.unit.spec.mjs tests/free-search-answers.unit.spec.mjs tests/portal-plan-state.unit.spec.mjs tests/portal-account-menu.unit.spec.mjs tests/free-plan-inference.unit.spec.mjs tests/membership-local-guide.unit.spec.mjs tests/ledger-rotation.unit.spec.mjs tests/staging-archive.unit.spec.mjs tests/offline-recovery.unit.spec.mjs tests/offline-navigation.unit.spec.mjs tests/deploy-parity.unit.spec.mjs tests/news-article-css.unit.spec.mjs tests/news-kicker-clearance.unit.spec.mjs tests/page-sigil-scroll.unit.spec.mjs tests/website-supabase-probe-credential.unit.spec.mjs tests/served-parity.unit.spec.mjs tests/account-data.unit.spec.mjs tests/account-data-browser.unit.spec.mjs tests/contact-report.unit.spec.mjs tests/edge-ai-rate-limit.unit.spec.mjs tests/eternal-inference-boundary.unit.spec.mjs tests/edge-remote-imports.unit.spec.mjs tests/public-mcp.unit.spec.mjs tests/account-kit-marketing.unit.spec.mjs tests/ignis-index-cache.unit.spec.mjs tests/account-data-transport.unit.spec.mjs tests/project-waitlist.unit.spec.mjs tests/project-waitlist-browser.unit.spec.mjs tests/inline-style-transaction.unit.spec.mjs tests/account-data-media.unit.spec.mjs tests/press-palette.unit.spec.mjs tests/availability-surfaces.unit.spec.mjs tests/active-availability.unit.spec.mjs tests/current-production-projection.unit.spec.mjs tests/current-production-result.unit.spec.mjs tests/current-stage-admission.unit.spec.mjs tests/current-stage-archive-owner.unit.spec.mjs tests/current-stage-install.unit.spec.mjs tests/current-stage-native-contract.unit.spec.mjs tests/current-stage-native-controls.unit.spec.mjs tests/current-stage-native-observer.unit.spec.mjs tests/current-stage-native-production.unit.spec.mjs tests/current-stage-manual-bridge.unit.spec.mjs tests/staging-archive-retention.unit.spec.mjs",
+      "step": 420,
+      "command": "node scripts/check-workflow-git-depth.mjs --self-test",
       "status": 0,
-      "durationMs": 444180,
+      "durationMs": 774,
       "error": null
     },
     {
-      "step": 2,
-      "command": "node --test --test-concurrency=1 tests/pathways-footer-roundtrip.unit.spec.mjs tests/news-footer-roundtrip.unit.spec.mjs tests/served-accessibility-audit.unit.spec.mjs tests/vault-cta-session.unit.spec.mjs tests/games-catalog-titles-browser.unit.spec.mjs tests/registry-style-roundtrip.unit.spec.mjs tests/publisher-cas-contract.unit.spec.mjs",
+      "step": 421,
+      "command": "node scripts/check-workflow-git-depth.mjs --check",
       "status": 0,
-      "durationMs": 64726,
+      "durationMs": 11726,
       "error": null
     },
     {
-      "step": 3,
-      "command": "node --test --test-concurrency=1 tests/served-binary-parity.unit.spec.mjs tests/operational-admission.unit.spec.mjs tests/moderation-admission.unit.spec.mjs tests/public-rest-canary.unit.spec.mjs tests/metadata-backfill.unit.spec.mjs tests/heartbeat-snapshot.unit.spec.mjs tests/rollback-archive.unit.spec.mjs tests/diagnostic-help.unit.spec.mjs tests/writeback-history.unit.spec.mjs tests/git-capture-capacity.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 364736,
-      "error": null
-    },
-    {
-      "step": 4,
-      "command": "node --test --test-concurrency=1 tests/og-template-fit.unit.spec.mjs tests/contact-share-draft.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 10834,
-      "error": null
-    },
-    {
-      "step": 5,
-      "command": "node --test --test-concurrency=1 tests/member-registration-completion.unit.spec.mjs tests/open-member-enrollment.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 82983,
-      "error": null
-    },
-    {
-      "step": 6,
-      "command": "node --test --test-concurrency=1 tests/investor-access.unit.spec.mjs tests/member-access-experience.unit.spec.mjs tests/audience-auth-recovery.unit.spec.mjs tests/session-lock-rotation.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 48387,
-      "error": null
-    },
-    {
-      "step": 7,
-      "command": "node --test --test-concurrency=1 tests/deployment-admission.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 136106,
-      "error": null
-    },
-    {
-      "step": 8,
-      "command": "node scripts/check-csp-violations.mjs --self-test",
-      "status": 0,
-      "durationMs": 815,
-      "error": null
-    },
-    {
-      "step": 9,
-      "command": "node scripts/check-public-rest-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 820,
-      "error": null
-    },
-    {
-      "step": 10,
-      "command": "node scripts/check-public-rest-contract.mjs",
-      "status": 0,
-      "durationMs": 6402,
-      "error": null
-    },
-    {
-      "step": 11,
-      "command": "node --test --test-concurrency=1 tests/csp-reports.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 3472,
-      "error": null
-    },
-    {
-      "step": 12,
-      "command": "node --test --test-concurrency=1 tests/tt-storage.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 3080,
-      "error": null
-    },
-    {
-      "step": 13,
-      "command": "node scripts/provision-tt-storage.mjs --self-test",
-      "status": 0,
-      "durationMs": 861,
-      "error": null
-    },
-    {
-      "step": 14,
-      "command": "node --test --test-concurrency=1 tests/s371-release-maintenance.unit.spec.mjs tests/s372-redirect-chains.unit.spec.mjs tests/s373-guards.unit.spec.mjs tests/s373-pages-redirects.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 22505,
-      "error": null
-    },
-    {
-      "step": 15,
-      "command": "node scripts/check-live-surface-matrix.mjs --self-test",
-      "status": 0,
-      "durationMs": 271,
-      "error": null
-    },
-    {
-      "step": 16,
-      "command": "node scripts/check-served-parity.mjs --self-test",
-      "status": 0,
-      "durationMs": 845,
-      "error": null
-    },
-    {
-      "step": 17,
-      "command": "node scripts/verify-clean-checkout.mjs --self-test",
-      "status": 0,
-      "durationMs": 844,
-      "error": null
-    },
-    {
-      "step": 18,
-      "command": "node scripts/desk-art-autopilot.mjs --self-test",
-      "status": 0,
-      "durationMs": 2031,
-      "error": null
-    },
-    {
-      "step": 19,
-      "command": "node scripts/repair-evidence-graph.mjs --self-test",
-      "status": 0,
-      "durationMs": 844,
-      "error": null
-    },
-    {
-      "step": 20,
-      "command": "node scripts/review-satire-batch.mjs --self-test",
-      "status": 0,
-      "durationMs": 1216,
-      "error": null
-    },
-    {
-      "step": 21,
-      "command": "node scripts/manage-forge-editorial.mjs --self-test",
-      "status": 0,
-      "durationMs": 270,
-      "error": null
-    },
-    {
-      "step": 22,
-      "command": "node scripts/manage-forge-editorial.mjs --check",
-      "status": 0,
-      "durationMs": 266,
-      "error": null
-    },
-    {
-      "step": 23,
-      "command": "node scripts/check-journey-conductor-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 280,
-      "error": null
-    },
-    {
-      "step": 24,
-      "command": "node scripts/check-journey-conductor-contract.mjs --check",
-      "status": 0,
-      "durationMs": 822,
-      "error": null
-    },
-    {
-      "step": 25,
-      "command": "node scripts/build-spark-manifest.mjs --check",
-      "status": 0,
-      "durationMs": 894,
-      "error": null
-    },
-    {
-      "step": 26,
-      "command": "node scripts/check-startup-context-budget.mjs --self-test",
-      "status": 0,
-      "durationMs": 821,
-      "error": null
-    },
-    {
-      "step": 27,
-      "command": "node scripts/check-startup-context-budget.mjs",
-      "status": 0,
-      "durationMs": 851,
-      "error": null
-    },
-    {
-      "step": 28,
-      "command": "node scripts/build-proof-aware-projects.mjs --self-test",
-      "status": 0,
-      "durationMs": 1402,
-      "error": null
-    },
-    {
-      "step": 29,
-      "command": "node scripts/build-proof-aware-projects.mjs --check",
-      "status": 0,
-      "durationMs": 858,
-      "error": null
-    },
-    {
-      "step": 30,
-      "command": "node scripts/check-theme-boot-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 845,
-      "error": null
-    },
-    {
-      "step": 31,
-      "command": "node scripts/check-theme-boot-contract.mjs",
-      "status": 0,
-      "durationMs": 1011,
-      "error": null
-    },
-    {
-      "step": 32,
-      "command": "node scripts/check-proof-verifier-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 670,
-      "error": null
-    },
-    {
-      "step": 33,
-      "command": "node scripts/check-proof-verifier-contract.mjs",
-      "status": 0,
-      "durationMs": 1174,
-      "error": null
-    },
-    {
-      "step": 34,
-      "command": "node scripts/check-shell-parity-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 814,
-      "error": null
-    },
-    {
-      "step": 35,
-      "command": "node scripts/check-shell-parity-contract.mjs",
-      "status": 0,
-      "durationMs": 814,
-      "error": null
-    },
-    {
-      "step": 36,
-      "command": "node scripts/probe-supabase-control-plane.mjs --self-test",
-      "status": 0,
-      "durationMs": 1026,
-      "error": null
-    },
-    {
-      "step": 37,
-      "command": "node scripts/probe-supabase-control-plane.mjs --check",
-      "status": 0,
-      "durationMs": 823,
-      "error": null
-    },
-    {
-      "step": 38,
-      "command": "node scripts/build-identity-migration-receipt.mjs --self-test",
-      "status": 0,
-      "durationMs": 813,
-      "error": null
-    },
-    {
-      "step": 39,
-      "command": "node scripts/build-identity-migration-receipt.mjs --check",
-      "status": 0,
-      "durationMs": 810,
-      "error": null
-    },
-    {
-      "step": 40,
-      "command": "node scripts/verify-supabase-runtime.mjs --self-test",
-      "status": 0,
-      "durationMs": 807,
-      "error": null
-    },
-    {
-      "step": 41,
-      "command": "node scripts/verify-obelisk-edge-deployment.mjs --self-test",
-      "status": 0,
-      "durationMs": 682,
-      "error": null
-    },
-    {
-      "step": 42,
-      "command": "node scripts/check-capability-discovery-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 992,
-      "error": null
-    },
-    {
-      "step": 43,
-      "command": "node scripts/check-obelisk-link-readiness.mjs --self-test",
-      "status": 0,
-      "durationMs": 804,
-      "error": null
-    },
-    {
-      "step": 44,
-      "command": "node scripts/check-capability-discovery-contract.mjs",
-      "status": 0,
-      "durationMs": 3267,
-      "error": null
-    },
-    {
-      "step": 45,
-      "command": "node scripts/check-promotion-scope.mjs --self-test",
-      "status": 0,
-      "durationMs": 818,
-      "error": null
-    },
-    {
-      "step": 46,
-      "command": "node scripts/check-production-promotion-gate.mjs --self-test",
-      "status": 0,
-      "durationMs": 884,
-      "error": null
-    },
-    {
-      "step": 47,
-      "command": "node scripts/check-production-promotion-gate.mjs --check",
-      "status": 0,
-      "durationMs": 838,
-      "error": null
-    },
-    {
-      "step": 48,
-      "command": "node scripts/check-lighthouse-trend.mjs --self-test",
-      "status": 0,
-      "durationMs": 269,
-      "error": null
-    },
-    {
-      "step": 49,
-      "command": "node scripts/build-ignis-platform-status.mjs --check",
-      "status": 0,
-      "durationMs": 450,
-      "error": null
-    },
-    {
-      "step": 50,
-      "command": "node scripts/check-generated-drift-preflight.mjs",
-      "status": 0,
-      "durationMs": 6344,
-      "error": null
-    },
-    {
-      "step": 51,
-      "command": "node scripts/check-ci-status-freshness.mjs --max-age-hours=96",
-      "status": 0,
-      "durationMs": 1138,
-      "error": null
-    },
-    {
-      "step": 52,
-      "command": "node scripts/build-ci-status-beacon.mjs --self-test",
-      "status": 0,
-      "durationMs": 826,
-      "error": null
-    },
-    {
-      "step": 53,
-      "command": "node scripts/check-uptime-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 631,
-      "error": null
-    },
-    {
-      "step": 54,
-      "command": "node scripts/check-uptime-contract.mjs",
-      "status": 0,
-      "durationMs": 650,
-      "error": null
-    },
-    {
-      "step": 55,
-      "command": "node scripts/build-worker-route-provenance.mjs --self-test",
-      "status": 0,
-      "durationMs": 1160,
-      "error": null
-    },
-    {
-      "step": 56,
-      "command": "node scripts/build-worker-route-provenance.mjs --check",
-      "status": 0,
-      "durationMs": 950,
-      "error": null
-    },
-    {
-      "step": 57,
-      "command": "node scripts/build-worker-route-history.mjs --self-test",
-      "status": 0,
-      "durationMs": 819,
-      "error": null
-    },
-    {
-      "step": 58,
-      "command": "node scripts/build-worker-route-history.mjs --check",
-      "status": 0,
-      "durationMs": 857,
-      "error": null
-    },
-    {
-      "step": 59,
-      "command": "node scripts/build-deploy-currency.mjs --self-test",
-      "status": 0,
-      "durationMs": 1040,
-      "error": null
-    },
-    {
-      "step": 60,
-      "command": "node scripts/build-deploy-currency.mjs --check",
-      "status": 0,
-      "durationMs": 806,
-      "error": null
-    },
-    {
-      "step": 61,
-      "command": "node scripts/build-oracle-velocity-public.mjs --self-test",
-      "status": 0,
-      "durationMs": 3093,
-      "error": null
-    },
-    {
-      "step": 62,
-      "command": "node scripts/build-oracle-velocity-public.mjs --check",
-      "status": 0,
-      "durationMs": 3170,
-      "error": null
-    },
-    {
-      "step": 63,
-      "command": "node scripts/generate-build-sha.mjs --self-test",
-      "status": 0,
-      "durationMs": 634,
-      "error": null
-    },
-    {
-      "step": 64,
-      "command": "node scripts/check-artifact-reproducibility.mjs --self-test",
-      "status": 0,
-      "durationMs": 797,
-      "error": null
-    },
-    {
-      "step": 65,
-      "command": "node scripts/check-artifact-reproducibility.mjs",
-      "status": 0,
-      "durationMs": 866,
-      "error": null
-    },
-    {
-      "step": 66,
-      "command": "node scripts/build-candidate-artifact-manifest.mjs --self-test",
-      "status": 0,
-      "durationMs": 831,
-      "error": null
-    },
-    {
-      "step": 67,
-      "command": "node scripts/build-candidate-artifact-manifest.mjs --check",
-      "status": 0,
-      "durationMs": 908,
-      "error": null
-    },
-    {
-      "step": 68,
-      "command": "node scripts/check-rum-anomaly-canary.mjs --check",
-      "status": 0,
-      "durationMs": 813,
-      "error": null
-    },
-    {
-      "step": 69,
-      "command": "node scripts/build-ambient-bundle.mjs --check",
-      "status": 0,
-      "durationMs": 1044,
-      "error": null
-    },
-    {
-      "step": 70,
-      "command": "node scripts/rollup-rum.mjs --self-test",
-      "status": 0,
-      "durationMs": 861,
-      "error": null
-    },
-    {
-      "step": 71,
-      "command": "node scripts/rollup-rum-ux.mjs --self-test",
-      "status": 0,
-      "durationMs": 998,
-      "error": null
-    },
-    {
-      "step": 72,
-      "command": "node scripts/check-funnel-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 641,
-      "error": null
-    },
-    {
-      "step": 73,
-      "command": "node scripts/check-funnel-contract.mjs",
-      "status": 0,
-      "durationMs": 889,
-      "error": null
-    },
-    {
-      "step": 74,
-      "command": "node scripts/check-play-next-impression-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 810,
-      "error": null
-    },
-    {
-      "step": 75,
-      "command": "node scripts/check-play-next-impression-contract.mjs",
-      "status": 0,
-      "durationMs": 813,
-      "error": null
-    },
-    {
-      "step": 76,
-      "command": "node scripts/check-cta-impression-contracts.mjs",
-      "status": 0,
-      "durationMs": 808,
-      "error": null
-    },
-    {
-      "step": 77,
-      "command": "node scripts/check-cta-readiness.mjs --self-test",
-      "status": 0,
-      "durationMs": 819,
-      "error": null
-    },
-    {
-      "step": 78,
-      "command": "node scripts/check-cta-readiness.mjs --check",
-      "status": 0,
-      "durationMs": 709,
-      "error": null
-    },
-    {
-      "step": 79,
-      "command": "node scripts/run-build-check.mjs --self-test",
-      "status": 0,
-      "durationMs": 7274,
-      "error": null
-    },
-    {
-      "step": 80,
-      "command": "node scripts/check-obelisk-passport-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 826,
-      "error": null
-    },
-    {
-      "step": 81,
-      "command": "node scripts/check-obelisk-passport-contract.mjs",
-      "status": 0,
-      "durationMs": 829,
-      "error": null
-    },
-    {
-      "step": 82,
-      "command": "node scripts/smoke-startup-scripts.mjs",
-      "status": 0,
-      "durationMs": 45556,
-      "error": null
-    },
-    {
-      "step": 83,
-      "command": "node scripts/check-lighthouse-route-tiers.mjs --self-test",
-      "status": 0,
-      "durationMs": 901,
-      "error": null
-    },
-    {
-      "step": 84,
-      "command": "node scripts/check-lighthouse-route-tiers.mjs",
-      "status": 0,
-      "durationMs": 1148,
-      "error": null
-    },
-    {
-      "step": 85,
-      "command": "node scripts/check-startup-meter-freshness.mjs --self-test",
-      "status": 0,
-      "durationMs": 970,
-      "error": null
-    },
-    {
-      "step": 86,
-      "command": "node scripts/check-startup-meter-freshness.mjs",
-      "status": 0,
-      "durationMs": 8549,
-      "error": null
-    },
-    {
-      "step": 87,
-      "command": "node scripts/build-shell-assets.mjs --check",
-      "status": 0,
-      "durationMs": 5971,
-      "error": null
-    },
-    {
-      "step": 88,
-      "command": "node scripts/build-early-hints-headers.mjs --check",
-      "status": 0,
-      "durationMs": 861,
-      "error": null
-    },
-    {
-      "step": 89,
-      "command": "node scripts/build-favicon.mjs --self-test",
-      "status": 0,
-      "durationMs": 259,
-      "error": null
-    },
-    {
-      "step": 90,
-      "command": "node scripts/build-favicon.mjs --check",
-      "status": 0,
-      "durationMs": 870,
-      "error": null
-    },
-    {
-      "step": 91,
-      "command": "node scripts/build-release-proof.mjs --self-test",
-      "status": 0,
-      "durationMs": 279,
-      "error": null
-    },
-    {
-      "step": 92,
-      "command": "node scripts/build-promotion-receipt.mjs --self-test",
-      "status": 0,
-      "durationMs": 264,
-      "error": null
-    },
-    {
-      "step": 93,
-      "command": "node scripts/build-promotion-receipt.mjs --check",
-      "status": 0,
-      "durationMs": 267,
-      "error": null
-    },
-    {
-      "step": 94,
-      "command": "node scripts/build-release-proof.mjs --check",
-      "status": 0,
-      "durationMs": 875,
-      "error": null
-    },
-    {
-      "step": 95,
-      "command": "node scripts/check-sw-shell-coherency.mjs --self-test",
-      "status": 0,
-      "durationMs": 845,
-      "error": null
-    },
-    {
-      "step": 96,
-      "command": "node scripts/check-sw-shell-coherency.mjs",
-      "status": 0,
-      "durationMs": 803,
-      "error": null
-    },
-    {
-      "step": 97,
-      "command": "node scripts/check-home-critical-css-contract.mjs --self-test",
-      "status": 0,
-      "durationMs": 256,
-      "error": null
-    },
-    {
-      "step": 98,
-      "command": "node scripts/check-home-critical-css-contract.mjs",
-      "status": 0,
-      "durationMs": 251,
-      "error": null
-    },
-    {
-      "step": 99,
-      "command": "node scripts/check-critical-shell-geometry.mjs --self-test",
-      "status": 0,
-      "durationMs": 262,
-      "error": null
-    },
-    {
-      "step": 100,
-      "command": "node scripts/check-critical-shell-geometry.mjs",
-      "status": 0,
-      "durationMs": 844,
-      "error": null
-    },
-    {
-      "step": 101,
-      "command": "node scripts/check-s151-contracts.mjs --self-test",
-      "status": 0,
-      "durationMs": 1364,
-      "error": null
-    },
-    {
-      "step": 102,
-      "command": "node scripts/check-s151-contracts.mjs",
-      "status": 0,
-      "durationMs": 10455,
-      "error": null
-    },
-    {
-      "step": 103,
-      "command": "node scripts/sanitize-public-oracle-feed.mjs --check",
-      "status": 0,
-      "durationMs": 1055,
-      "error": null
-    },
-    {
-      "step": 104,
-      "command": "node scripts/generate-public-intelligence.mjs --check",
-      "status": 0,
-      "durationMs": 358,
-      "error": null
-    },
-    {
-      "step": 105,
-      "command": "node scripts/derive-registry-surfaces.mjs --self-test",
-      "status": 0,
-      "durationMs": 1189,
-      "error": null
-    },
-    {
-      "step": 106,
-      "command": "node scripts/derive-registry-surfaces.mjs --check",
-      "status": 0,
-      "durationMs": 885,
-      "error": null
-    },
-    {
-      "step": 107,
-      "command": "node scripts/build-api-index.mjs --self-test",
-      "status": 0,
-      "durationMs": 804,
-      "error": null
-    },
-    {
-      "step": 108,
-      "command": "node scripts/build-api-index.mjs --check",
-      "status": 0,
-      "durationMs": 859,
-      "error": null
-    },
-    {
-      "step": 109,
-      "command": "node scripts/build-sitemap-page.mjs --self-test",
-      "status": 0,
-      "durationMs": 792,
-      "error": null
-    },
-    {
-      "step": 110,
-      "command": "node scripts/build-sitemap-page.mjs --check",
-      "status": 0,
-      "durationMs": 880,
-      "error": null
-    },
-    {
-      "step": 111,
-      "command": "node scripts/publish-changelog-draft.mjs --self-test",
-      "status": 0,
-      "durationMs": 823,
-      "error": null
-    },
-    {
-      "step": 112,
-      "command": "node scripts/build-changelog-live.mjs --self-test",
-      "status": 0,
-      "durationMs": 634,
-      "error": null
-    },
-    {
-      "step": 113,
-      "command": "node scripts/build-changelog-live.mjs --check",
-      "status": 0,
-      "durationMs": 821,
-      "error": null
-    },
-    {
-      "step": 114,
-      "command": "node scripts/check-changelog-reaction-hydration.mjs --self-test",
-      "status": 0,
-      "durationMs": 793,
-      "error": null
-    },
-    {
-      "step": 115,
-      "command": "node scripts/check-changelog-reaction-hydration.mjs",
-      "status": 0,
-      "durationMs": 965,
-      "error": null
-    },
-    {
-      "step": 116,
-      "command": "node scripts/test-changelog-reaction-dedupe.mjs",
-      "status": 0,
-      "durationMs": 617,
-      "error": null
-    },
-    {
-      "step": 117,
-      "command": "node scripts/test-context-wipe-guard.mjs",
-      "status": 0,
-      "durationMs": 4190,
-      "error": null
-    },
-    {
-      "step": 118,
-      "command": "node scripts/build-you-asked-shipped.mjs --self-test",
-      "status": 0,
-      "durationMs": 663,
-      "error": null
-    },
-    {
-      "step": 119,
-      "command": "node scripts/build-you-asked-shipped.mjs --check",
-      "status": 0,
-      "durationMs": 1037,
-      "error": null
-    },
-    {
-      "step": 120,
-      "command": "node scripts/build-flight-director.mjs --self-test",
-      "status": 0,
-      "durationMs": 1430,
-      "error": null
-    },
-    {
-      "step": 121,
-      "command": "node scripts/build-flight-director.mjs --check",
-      "status": 0,
-      "durationMs": 665,
-      "error": null
-    },
-    {
-      "step": 122,
-      "command": "node scripts/generate-heartbeat.mjs --check",
-      "status": 0,
-      "durationMs": 304,
-      "error": null
-    },
-    {
-      "step": 123,
-      "command": "node scripts/smoke-s98-scripts.mjs",
-      "status": 0,
-      "durationMs": 9109,
-      "error": null
-    },
-    {
-      "step": 124,
-      "command": "node scripts/clean-stale-shells.mjs --self-test",
-      "status": 0,
-      "durationMs": 811,
-      "error": null
-    },
-    {
-      "step": 125,
-      "command": "node scripts/check-orphan-shell-assets.mjs --warn-only",
-      "status": 0,
-      "durationMs": 2267,
-      "error": null
-    },
-    {
-      "step": 126,
-      "command": "node scripts/check-orphan-assets.mjs --self-test",
-      "status": 0,
-      "durationMs": 946,
-      "error": null
-    },
-    {
-      "step": 127,
-      "command": "node scripts/check-orphan-assets.mjs --strict",
-      "status": 0,
-      "durationMs": 22554,
-      "error": null
-    },
-    {
-      "step": 128,
-      "command": "node scripts/lint-repo.mjs",
-      "status": 0,
-      "durationMs": 8990,
-      "error": null
-    },
-    {
-      "step": 129,
-      "command": "node scripts/validate-module-imports.mjs --self-test",
-      "status": 0,
-      "durationMs": 761,
-      "error": null
-    },
-    {
-      "step": 130,
-      "command": "node scripts/validate-module-imports.mjs",
-      "status": 0,
-      "durationMs": 1169,
-      "error": null
-    },
-    {
-      "step": 131,
-      "command": "node scripts/check-unit-suite-parity.mjs --self-test",
-      "status": 0,
-      "durationMs": 256,
-      "error": null
-    },
-    {
-      "step": 132,
-      "command": "node scripts/check-unit-suite-parity.mjs",
-      "status": 0,
-      "durationMs": 682,
-      "error": null
-    },
-    {
-      "step": 133,
-      "command": "node --test --test-concurrency=1 tests/provision-desk-turnstile.unit.spec.js tests/desk-signup-route.unit.spec.js tests/desk-confirmation-email.unit.spec.js tests/deploy-desk-dispatch.unit.spec.js tests/founder-presence-absent.unit.spec.js tests/worker.unit.spec.js tests/public-form-rate-limit.unit.spec.js tests/obelisk-auth.unit.spec.js tests/tt-report-only.unit.spec.js tests/resync-derived.unit.spec.js tests/local-preview.unit.spec.js tests/studio-pulse.unit.spec.js tests/desk-wire.unit.spec.js tests/desk-comments.unit.spec.js tests/consent-analytics.unit.spec.js tests/theme-toggle.unit.spec.js tests/nav-toggle.unit.spec.js tests/csrf-token.unit.spec.js tests/turnstile.unit.spec.js tests/after-paint.unit.spec.js tests/page-feedback-payload.unit.spec.js tests/desk-presence.unit.spec.js tests/public-contract-libs.unit.spec.js tests/shell-assets.unit.spec.js tests/s368-wave0-security.unit.spec.mjs tests/s368-noai-scope.unit.spec.mjs tests/s368-agent-action-scope.unit.spec.mjs tests/membership-tiers.unit.spec.mjs tests/s368-membership-checkout.unit.spec.mjs tests/portal-logic.unit.spec.mjs tests/s368-ask-vault.unit.spec.mjs tests/css-transport.unit.spec.mjs tests/recent-ships.unit.spec.js tests/local-audit-adapters.unit.spec.mjs tests/browser-collection.unit.spec.mjs tests/rank-report-integrity.unit.spec.mjs tests/theme-capture-receipt.unit.spec.mjs tests/oracle-context.unit.spec.mjs",
-      "status": 0,
-      "durationMs": 513226,
-      "error": null
-    },
-    {
-      "step": 134,
-      "command": "node scripts/validate-contracts.mjs --check",
-      "status": 0,
-      "durationMs": 254,
-      "error": null
-    },
-    {
-      "step": 135,
-      "command": "node scripts/validate-supabase-queries.mjs --self-test",
-      "status": 0,
-      "durationMs": 254,
-      "error": null
-    },
-    {
-      "step": 136,
-      "command": "node scripts/validate-supabase-queries.mjs --check",
-      "status": 0,
-      "durationMs": 1396,
-      "error": null
-    },
-    {
-      "step": 137,
-      "command": "node scripts/verify-annual-checkout-contract.mjs",
-      "status": 0,
-      "durationMs": 281,
-      "error": null
-    },
-    {
-      "step": 138,
-      "command": "node scripts/verify-push-contract.mjs",
-      "status": 0,
-      "durationMs": 257,
-      "error": null
-    },
-    {
-      "step": 139,
-      "command": "node scripts/verify-changelog-time-machine.mjs",
-      "status": 0,
-      "durationMs": 260,
-      "error": null
-    },
-    {
-      "step": 140,
-      "command": "node scripts/verify-journal-feed.mjs",
-      "status": 0,
-      "durationMs": 261,
-      "error": null
-    },
-    {
-      "step": 141,
-      "command": "node scripts/check-project-info-drift.mjs --check",
-      "status": 0,
-      "durationMs": 411,
-      "error": null
-    },
-    {
-      "step": 142,
-      "command": "node scripts/check-press-kit-drift.mjs --check",
-      "status": 0,
-      "durationMs": 1476,
-      "error": null
-    },
-    {
-      "step": 143,
-      "command": "node scripts/build-brand-assets.mjs --check",
-      "status": 0,
-      "durationMs": 262,
-      "error": null
-    },
-    {
-      "step": 144,
-      "command": "node scripts/check-stale-open-tasks.mjs --self-test",
-      "status": 0,
-      "durationMs": 1025,
-      "error": null
-    },
-    {
-      "step": 145,
-      "command": "node scripts/check-stale-open-tasks.mjs --check",
-      "status": 0,
-      "durationMs": 1289,
-      "error": null
-    },
-    {
-      "step": 146,
-      "command": "node scripts/rotate-taskboard.mjs --self-test",
-      "status": 0,
-      "durationMs": 270,
-      "error": null
-    },
-    {
-      "step": 147,
-      "command": "node scripts/rotate-taskboard.mjs --check-size",
-      "status": 0,
-      "durationMs": 256,
-      "error": null
-    },
-    {
-      "step": 148,
-      "command": "node scripts/rotate-ledger.mjs --self-test",
-      "status": 0,
-      "durationMs": 273,
-      "error": null
-    },
-    {
-      "step": 149,
-      "command": "node scripts/rotate-ledger.mjs --check-size",
-      "status": 0,
-      "durationMs": 297,
-      "error": null
-    },
-    {
-      "step": 150,
-      "command": "node scripts/csp-audit.mjs",
-      "status": 0,
-      "durationMs": 1810,
-      "error": null
-    },
-    {
-      "step": 151,
-      "command": "node scripts/check-sri.mjs",
-      "status": 0,
-      "durationMs": 668,
-      "error": null
-    },
-    {
-      "step": 152,
-      "command": "node scripts/verify-supply-chain.mjs",
-      "status": 0,
-      "durationMs": 2171,
-      "error": null
-    },
-    {
-      "step": 153,
-      "command": "node scripts/check-js-budget.mjs",
+      "step": 422,
+      "command": "node scripts/check-workflow-audit-targets.mjs --self-test",
       "status": 0,
       "durationMs": 775,
       "error": null
     },
     {
-      "step": 154,
-      "command": "node scripts/check-render-blocking-routes.mjs --self-test",
+      "step": 423,
+      "command": "node scripts/check-postbuild-ordering.mjs --self-test",
       "status": 0,
-      "durationMs": 315,
+      "durationMs": 18862,
       "error": null
     },
     {
-      "step": 155,
-      "command": "node scripts/check-render-blocking-routes.mjs",
+      "step": 424,
+      "command": "node scripts/check-workflow-audit-targets.mjs",
       "status": 0,
-      "durationMs": 274,
+      "durationMs": 2671,
       "error": null
     },
     {
-      "step": 156,
-      "command": "node scripts/check-render-contracts.mjs",
+      "step": 425,
+      "command": "node scripts/check-verification-origin-publisher.mjs --self-test",
       "status": 0,
-      "durationMs": 252,
+      "durationMs": 358,
       "error": null
     },
     {
-      "step": 157,
-      "command": "node scripts/check-portfolio-coherence.mjs",
+      "step": 426,
+      "command": "node scripts/check-verification-origin-publisher.mjs",
       "status": 0,
-      "durationMs": 329,
+      "durationMs": 7778,
       "error": null
     },
     {
-      "step": 158,
-      "command": "node scripts/check-mobile-contracts.mjs --self-test",
+      "step": 427,
+      "command": "node scripts/check-receipt-roundtrip-coverage.mjs --self-test",
       "status": 0,
-      "durationMs": 258,
+      "durationMs": 403,
       "error": null
     },
     {
-      "step": 159,
-      "command": "node scripts/check-mobile-contracts.mjs",
+      "step": 428,
+      "command": "node scripts/check-receipt-roundtrip-coverage.mjs",
       "status": 0,
-      "durationMs": 3351,
+      "durationMs": 5981,
       "error": null
     },
     {
-      "step": 160,
-      "command": "node scripts/check-ambient-placement.mjs --self-test",
+      "step": 429,
+      "command": "node scripts/check-home-portfolio-status-coherence.mjs --self-test",
       "status": 0,
-      "durationMs": 273,
+      "durationMs": 452,
       "error": null
     },
     {
-      "step": 161,
-      "command": "node scripts/check-ambient-placement.mjs",
+      "step": 430,
+      "command": "node scripts/check-home-portfolio-status-coherence.mjs",
       "status": 0,
-      "durationMs": 1869,
+      "durationMs": 445,
       "error": null
     },
     {
-      "step": 162,
-      "command": "node scripts/check-perf-budget.mjs --self-test",
+      "step": 431,
+      "command": "node scripts/generate-pathways.mjs --check",
       "status": 0,
-      "durationMs": 513,
+      "durationMs": 519,
       "error": null
     },
     {
-      "step": 163,
-      "command": "node scripts/measure-throttled-vitals.mjs --self-test",
+      "step": 432,
+      "command": "node scripts/check-windows-hide.mjs",
       "status": 0,
-      "durationMs": 508,
+      "durationMs": 8179,
       "error": null
     },
     {
-      "step": 164,
-      "command": "node scripts/pull-rum-summary.mjs --self-test",
+      "step": 433,
+      "command": "node scripts/check-protocol-skill-parity.mjs --self-test",
       "status": 0,
-      "durationMs": 247,
+      "durationMs": 429,
       "error": null
     },
     {
-      "step": 165,
-      "command": "node scripts/pull-rum-summary.mjs --check",
+      "step": 434,
+      "command": "node scripts/check-protocol-skill-parity.mjs",
+      "status": 0,
+      "durationMs": 461,
+      "error": null
+    },
+    {
+      "step": 435,
+      "command": "node scripts/check-scheduled-write-admission.mjs",
+      "status": 0,
+      "durationMs": 421,
+      "error": null
+    },
+    {
+      "step": 436,
+      "command": "node scripts/check-build-gate-reachability.mjs --self-test",
+      "status": 0,
+      "durationMs": 413,
+      "error": null
+    },
+    {
+      "step": 437,
+      "command": "node scripts/check-build-gate-reachability.mjs",
+      "status": 0,
+      "durationMs": 42107,
+      "error": null
+    },
+    {
+      "step": 438,
+      "command": "node scripts/build-changelog-narrative.mjs --check",
+      "status": 0,
+      "durationMs": 1044,
+      "error": null
+    },
+    {
+      "step": 439,
+      "command": "node scripts/build-intent-map.mjs --check",
+      "status": 0,
+      "durationMs": 1324,
+      "error": null
+    },
+    {
+      "step": 440,
+      "command": "node scripts/build-stats-surface.mjs --check",
+      "status": 0,
+      "durationMs": 4502,
+      "error": null
+    },
+    {
+      "step": 441,
+      "command": "node scripts/build-launch-age.mjs --check",
+      "status": 0,
+      "durationMs": 1084,
+      "error": null
+    },
+    {
+      "step": 442,
+      "command": "node scripts/build-rank-climbers.mjs --self-test",
+      "status": 0,
+      "durationMs": 1101,
+      "error": null
+    },
+    {
+      "step": 443,
+      "command": "node scripts/build-rank-climbers.mjs --check",
+      "status": 0,
+      "durationMs": 660,
+      "error": null
+    },
+    {
+      "step": 444,
+      "command": "node scripts/build-tt-summary.mjs --check",
+      "status": 0,
+      "durationMs": 3634,
+      "error": null
+    },
+    {
+      "step": 445,
+      "command": "node scripts/build-release-dependencies.mjs --self-test",
+      "status": 0,
+      "durationMs": 724,
+      "error": null
+    },
+    {
+      "step": 446,
+      "command": "node scripts/check-site-integrity.mjs --self-test",
+      "status": 0,
+      "durationMs": 771,
+      "error": null
+    },
+    {
+      "step": 447,
+      "command": "node scripts/check-site-integrity.mjs",
+      "status": 0,
+      "durationMs": 9920,
+      "error": null
+    },
+    {
+      "step": 448,
+      "command": "node scripts/generate-evidence-hub.mjs --self-test",
+      "status": 0,
+      "durationMs": 1076,
+      "error": null
+    },
+    {
+      "step": 449,
+      "command": "node scripts/generate-evidence-hub.mjs --check",
+      "status": 0,
+      "durationMs": 4077,
+      "error": null
+    },
+    {
+      "step": 450,
+      "command": "node scripts/apply-surface-spine.mjs --self-test",
+      "status": 0,
+      "durationMs": 684,
+      "error": null
+    },
+    {
+      "step": 451,
+      "command": "node scripts/apply-surface-spine.mjs --check",
+      "status": 0,
+      "durationMs": 645,
+      "error": null
+    },
+    {
+      "step": 452,
+      "command": "node scripts/build-parallel-phase.mjs --self-test",
       "status": 0,
       "durationMs": 462,
       "error": null
     },
     {
-      "step": 166,
-      "command": "node scripts/build-geo-vitals.mjs --self-test",
+      "step": 453,
+      "command": "node scripts/check-recovery-process-contract.mjs",
+      "status": 0,
+      "durationMs": 3239,
+      "error": null
+    },
+    {
+      "step": 454,
+      "command": "node scripts/analyze-style-usage.mjs --self-test",
+      "status": 0,
+      "durationMs": 628,
+      "error": null
+    },
+    {
+      "step": 455,
+      "command": "node scripts/append-perf-history.mjs --self-test",
+      "status": 0,
+      "durationMs": 521,
+      "error": null
+    },
+    {
+      "step": 456,
+      "command": "node scripts/audit-site-links.mjs --self-test",
+      "status": 0,
+      "durationMs": 819,
+      "error": null
+    },
+    {
+      "step": 457,
+      "command": "node scripts/build-atlas.mjs --self-test",
+      "status": 0,
+      "durationMs": 501,
+      "error": null
+    },
+    {
+      "step": 458,
+      "command": "node scripts/build-attention-pressure.mjs --self-test",
+      "status": 0,
+      "durationMs": 660,
+      "error": null
+    },
+    {
+      "step": 459,
+      "command": "node scripts/build-changelog-narrative.mjs --self-test",
+      "status": 0,
+      "durationMs": 717,
+      "error": null
+    },
+    {
+      "step": 460,
+      "command": "node scripts/build-commit-map.mjs --self-test",
+      "status": 0,
+      "durationMs": 1138,
+      "error": null
+    },
+    {
+      "step": 461,
+      "command": "node scripts/build-constellation-activity.mjs --self-test",
+      "status": 0,
+      "durationMs": 658,
+      "error": null
+    },
+    {
+      "step": 462,
+      "command": "node scripts/build-content-release-receipt.mjs --self-test",
+      "status": 0,
+      "durationMs": 1101,
+      "error": null
+    },
+    {
+      "step": 463,
+      "command": "node scripts/build-cta-state.mjs --self-test",
+      "status": 0,
+      "durationMs": 492,
+      "error": null
+    },
+    {
+      "step": 464,
+      "command": "node scripts/build-ecosystem-stats-page.mjs --self-test",
+      "status": 0,
+      "durationMs": 690,
+      "error": null
+    },
+    {
+      "step": 465,
+      "command": "node scripts/build-game-covers.mjs --self-test",
+      "status": 0,
+      "durationMs": 1657,
+      "error": null
+    },
+    {
+      "step": 466,
+      "command": "node scripts/build-hero-portfolio.mjs --self-test",
+      "status": 0,
+      "durationMs": 820,
+      "error": null
+    },
+    {
+      "step": 467,
+      "command": "node scripts/build-ignis-search-index.mjs --self-test",
+      "status": 0,
+      "durationMs": 913,
+      "error": null
+    },
+    {
+      "step": 468,
+      "command": "node scripts/build-intent-map.mjs --self-test",
+      "status": 0,
+      "durationMs": 804,
+      "error": null
+    },
+    {
+      "step": 469,
+      "command": "node scripts/build-launch-age.mjs --self-test",
+      "status": 0,
+      "durationMs": 815,
+      "error": null
+    },
+    {
+      "step": 470,
+      "command": "node scripts/build-leaderboard-subpages.mjs --self-test",
+      "status": 0,
+      "durationMs": 779,
+      "error": null
+    },
+    {
+      "step": 471,
+      "command": "node scripts/build-oracle-feedback-themes.mjs --self-test",
+      "status": 0,
+      "durationMs": 723,
+      "error": null
+    },
+    {
+      "step": 472,
+      "command": "node scripts/build-oracle-query-insights.mjs --self-test",
+      "status": 0,
+      "durationMs": 553,
+      "error": null
+    },
+    {
+      "step": 473,
+      "command": "node scripts/build-public-ecosystem.mjs --self-test",
+      "status": 0,
+      "durationMs": 566,
+      "error": null
+    },
+    {
+      "step": 474,
+      "command": "node scripts/cache-genius-list.mjs --self-test",
+      "status": 0,
+      "durationMs": 433,
+      "error": null
+    },
+    {
+      "step": 475,
+      "command": "node scripts/check-build-step-resilience.mjs --self-test",
+      "status": 0,
+      "durationMs": 612,
+      "error": null
+    },
+    {
+      "step": 476,
+      "command": "node scripts/check-canon-compliance.mjs --self-test",
+      "status": 0,
+      "durationMs": 509,
+      "error": null
+    },
+    {
+      "step": 477,
+      "command": "node scripts/check-ci-status-dead-crons.mjs --self-test",
+      "status": 0,
+      "durationMs": 480,
+      "error": null
+    },
+    {
+      "step": 478,
+      "command": "node scripts/check-ci-status-freshness.mjs --self-test",
+      "status": 0,
+      "durationMs": 326,
+      "error": null
+    },
+    {
+      "step": 479,
+      "command": "node scripts/check-content-capability-slice.mjs --self-test",
+      "status": 0,
+      "durationMs": 399,
+      "error": null
+    },
+    {
+      "step": 480,
+      "command": "node scripts/check-cta-impression-contracts.mjs --self-test",
+      "status": 0,
+      "durationMs": 410,
+      "error": null
+    },
+    {
+      "step": 481,
+      "command": "node scripts/check-dead-ctas.mjs --self-test",
+      "status": 0,
+      "durationMs": 418,
+      "error": null
+    },
+    {
+      "step": 482,
+      "command": "node scripts/check-deploy-parity.mjs --self-test",
+      "status": 0,
+      "durationMs": 626,
+      "error": null
+    },
+    {
+      "step": 483,
+      "command": "node scripts/check-deploy-tip.mjs --self-test",
+      "status": 0,
+      "durationMs": 547,
+      "error": null
+    },
+    {
+      "step": 484,
+      "command": "node scripts/check-discovery-content-lane.mjs --self-test",
+      "status": 0,
+      "durationMs": 446,
+      "error": null
+    },
+    {
+      "step": 485,
+      "command": "node scripts/check-generated-drift-preflight.mjs --self-test",
+      "status": 0,
+      "durationMs": 898,
+      "error": null
+    },
+    {
+      "step": 486,
+      "command": "node scripts/check-launch-ready.mjs --self-test",
+      "status": 0,
+      "durationMs": 558,
+      "error": null
+    },
+    {
+      "step": 487,
+      "command": "node scripts/check-live-news-release.mjs --self-test",
+      "status": 0,
+      "durationMs": 1030,
+      "error": null
+    },
+    {
+      "step": 488,
+      "command": "node scripts/check-mission-statement-coherence.mjs --self-test",
+      "status": 0,
+      "durationMs": 537,
+      "error": null
+    },
+    {
+      "step": 489,
+      "command": "node scripts/check-nav-catalog-sync.mjs --self-test",
+      "status": 0,
+      "durationMs": 561,
+      "error": null
+    },
+    {
+      "step": 490,
+      "command": "node scripts/check-nav-sheet-canary.mjs --self-test",
+      "status": 0,
+      "durationMs": 781,
+      "error": null
+    },
+    {
+      "step": 491,
+      "command": "node scripts/check-obelisk-redirect-readiness.mjs --self-test",
+      "status": 0,
+      "durationMs": 349,
+      "error": null
+    },
+    {
+      "step": 492,
+      "command": "node scripts/check-pages-deploy.mjs --self-test",
+      "status": 0,
+      "durationMs": 308,
+      "error": null
+    },
+    {
+      "step": 493,
+      "command": "node scripts/check-project-info-drift.mjs --self-test",
+      "status": 0,
+      "durationMs": 200,
+      "error": null
+    },
+    {
+      "step": 494,
+      "command": "node scripts/check-proof-surface.mjs --self-test",
+      "status": 0,
+      "durationMs": 230,
+      "error": null
+    },
+    {
+      "step": 495,
+      "command": "node scripts/check-propagated-doc-currency.mjs --self-test",
+      "status": 0,
+      "durationMs": 180,
+      "error": null
+    },
+    {
+      "step": 496,
+      "command": "node scripts/check-revenue-freshness.mjs --self-test",
+      "status": 0,
+      "durationMs": 221,
+      "error": null
+    },
+    {
+      "step": 497,
+      "command": "node scripts/check-rum-anomaly-canary.mjs --self-test",
+      "status": 0,
+      "durationMs": 201,
+      "error": null
+    },
+    {
+      "step": 498,
+      "command": "node scripts/check-scheduled-workflow-staleness.mjs --self-test",
+      "status": 0,
+      "durationMs": 275,
+      "error": null
+    },
+    {
+      "step": 499,
+      "command": "node scripts/check-session-state-contract.mjs --self-test",
+      "status": 0,
+      "durationMs": 202,
+      "error": null
+    },
+    {
+      "step": 500,
+      "command": "node scripts/check-sitemap-coverage.mjs --self-test",
+      "status": 0,
+      "durationMs": 267,
+      "error": null
+    },
+    {
+      "step": 501,
+      "command": "node scripts/check-touch-targets.mjs --self-test",
+      "status": 0,
+      "durationMs": 211,
+      "error": null
+    },
+    {
+      "step": 502,
+      "command": "node scripts/check-writeback-currency.mjs --self-test",
+      "status": 0,
+      "durationMs": 369,
+      "error": null
+    },
+    {
+      "step": 503,
+      "command": "node scripts/compare-rum-windows.mjs --self-test",
+      "status": 0,
+      "durationMs": 215,
+      "error": null
+    },
+    {
+      "step": 504,
+      "command": "node scripts/deploy-member-newsletter.mjs --self-test",
+      "status": 0,
+      "durationMs": 295,
+      "error": null
+    },
+    {
+      "step": 505,
+      "command": "node scripts/build-desk-dispatch-digest.mjs --self-test",
+      "status": 0,
+      "durationMs": 4664,
+      "error": null
+    },
+    {
+      "step": 506,
+      "command": "node scripts/check-desk-art-currency.mjs --self-test",
+      "status": 0,
+      "durationMs": 169,
+      "error": null
+    },
+    {
+      "step": 507,
+      "command": "node scripts/lib/desk-dispatch-cta.mjs --self-test",
+      "status": 0,
+      "durationMs": 137,
+      "error": null
+    },
+    {
+      "step": 508,
+      "command": "node scripts/lib/news-publish-time.mjs --self-test",
+      "status": 0,
+      "durationMs": 195,
+      "error": null
+    },
+    {
+      "step": 509,
+      "command": "node scripts/lib/news-search-index.mjs --self-test",
+      "status": 0,
+      "durationMs": 169,
+      "error": null
+    },
+    {
+      "step": 510,
+      "command": "node scripts/lib/desk-finder.mjs --self-test",
+      "status": 0,
+      "durationMs": 165,
+      "error": null
+    },
+    {
+      "step": 511,
+      "command": "node scripts/generate-membership-access.mjs --check",
+      "status": 0,
+      "durationMs": 184,
+      "error": null
+    },
+    {
+      "step": 512,
+      "command": "node scripts/verify-annual-checkout-contract.mjs --self-test",
+      "status": 0,
+      "durationMs": 309,
+      "error": null
+    },
+    {
+      "step": 513,
+      "command": "node scripts/verify-annual-checkout-contract.mjs --check",
+      "status": 0,
+      "durationMs": 305,
+      "error": null
+    },
+    {
+      "step": 514,
+      "command": "node scripts/deploy-staging-content.mjs --self-test",
+      "status": 0,
+      "durationMs": 275,
+      "error": null
+    },
+    {
+      "step": 515,
+      "command": "node scripts/deploy-staging.mjs --self-test",
+      "status": 0,
+      "durationMs": 273,
+      "error": null
+    },
+    {
+      "step": 516,
+      "command": "node scripts/deploy-worker.mjs --self-test",
+      "status": 0,
+      "durationMs": 190,
+      "error": null
+    },
+    {
+      "step": 517,
+      "command": "node scripts/draft-changelog-entry.mjs --self-test",
+      "status": 0,
+      "durationMs": 234,
+      "error": null
+    },
+    {
+      "step": 518,
+      "command": "node scripts/draft-journal-revival.mjs --self-test",
+      "status": 0,
+      "durationMs": 198,
+      "error": null
+    },
+    {
+      "step": 519,
+      "command": "node scripts/draft-weekly-forge.mjs --self-test",
+      "status": 0,
+      "durationMs": 213,
+      "error": null
+    },
+    {
+      "step": 520,
+      "command": "node scripts/export-perf-history.mjs --self-test",
+      "status": 0,
+      "durationMs": 166,
+      "error": null
+    },
+    {
+      "step": 521,
+      "command": "node scripts/gate-scope.mjs --self-test",
+      "status": 0,
+      "durationMs": 168,
+      "error": null
+    },
+    {
+      "step": 522,
+      "command": "node scripts/generate-changelog-entry.mjs --self-test",
+      "status": 0,
+      "durationMs": 187,
+      "error": null
+    },
+    {
+      "step": 523,
+      "command": "node scripts/generate-news-art-codex.mjs --self-test",
+      "status": 0,
+      "durationMs": 1373,
+      "error": null
+    },
+    {
+      "step": 524,
+      "command": "node scripts/generate-news-art.mjs --self-test",
+      "status": 0,
+      "durationMs": 4429,
+      "error": null
+    },
+    {
+      "step": 525,
+      "command": "node scripts/generate-vault-narrative.mjs --self-test",
+      "status": 0,
+      "durationMs": 1750,
+      "error": null
+    },
+    {
+      "step": 526,
+      "command": "node scripts/ingest-news-art.mjs --self-test",
+      "status": 0,
+      "durationMs": 22140,
+      "error": null
+    },
+    {
+      "step": 527,
+      "command": "node scripts/inject-game-push-cta.mjs --self-test",
+      "status": 0,
+      "durationMs": 263,
+      "error": null
+    },
+    {
+      "step": 528,
+      "command": "node scripts/lib/build-cache.mjs --self-test",
+      "status": 0,
+      "durationMs": 492,
+      "error": null
+    },
+    {
+      "step": 529,
+      "command": "node scripts/lib/genius-task-classifier.mjs --self-test",
+      "status": 0,
+      "durationMs": 159,
+      "error": null
+    },
+    {
+      "step": 530,
+      "command": "node scripts/scan-secrets.mjs --self-test",
+      "status": 0,
+      "durationMs": 269,
+      "error": null
+    },
+    {
+      "step": 531,
+      "command": "node scripts/pre-push-scan.mjs --self-test",
+      "status": 0,
+      "durationMs": 241,
+      "error": null
+    },
+    {
+      "step": 532,
+      "command": "node scripts/probe-canonical-destinations.mjs --self-test",
+      "status": 0,
+      "durationMs": 198,
+      "error": null
+    },
+    {
+      "step": 533,
+      "command": "node scripts/probe-capability.mjs --self-test",
+      "status": 0,
+      "durationMs": 455,
+      "error": null
+    },
+    {
+      "step": 534,
+      "command": "node scripts/probe-uptime.mjs --self-test",
+      "status": 0,
+      "durationMs": 293,
+      "error": null
+    },
+    {
+      "step": 535,
+      "command": "node scripts/drain-uptime-kv.mjs --self-test",
+      "status": 0,
+      "durationMs": 429,
+      "error": null
+    },
+    {
+      "step": 536,
+      "command": "node scripts/provision-worker-staging-origin.mjs --self-test",
+      "status": 0,
+      "durationMs": 232,
+      "error": null
+    },
+    {
+      "step": 537,
+      "command": "node scripts/pull-cloudflare-analytics.mjs --self-test",
+      "status": 0,
+      "durationMs": 501,
+      "error": null
+    },
+    {
+      "step": 538,
+      "command": "node scripts/purge-promoted-urls.mjs --self-test",
+      "status": 0,
+      "durationMs": 370,
+      "error": null
+    },
+    {
+      "step": 539,
+      "command": "node scripts/read-link-failure-receipts.mjs --self-test",
+      "status": 0,
+      "durationMs": 249,
+      "error": null
+    },
+    {
+      "step": 540,
+      "command": "node scripts/rollup-inp-telemetry.mjs --self-test",
       "status": 0,
       "durationMs": 258,
       "error": null
     },
     {
-      "step": 167,
-      "command": "node scripts/build-geo-vitals.mjs --check",
+      "step": 541,
+      "command": "node scripts/run-attention-release-gate.mjs --self-test",
       "status": 0,
-      "durationMs": 5928,
+      "durationMs": 258,
       "error": null
     },
     {
-      "step": 168,
-      "command": "node scripts/build-analytics-summary.mjs --self-test",
+      "step": 542,
+      "command": "node scripts/run-doctor.mjs --self-test",
       "status": 0,
-      "durationMs": 484,
+      "durationMs": 267,
       "error": null
     },
     {
-      "step": 169,
-      "command": "node scripts/build-analytics-summary.mjs --check",
+      "step": 543,
+      "command": "node scripts/run-release-ceremony.mjs --self-test",
       "status": 0,
-      "durationMs": 495,
+      "durationMs": 198,
       "error": null
     },
     {
-      "step": 170,
-      "command": "node scripts/build-site-health.mjs --self-test",
+      "step": 544,
+      "command": "node scripts/run-staging-release-gate.mjs --self-test",
       "status": 0,
-      "durationMs": 1473,
+      "durationMs": 185,
       "error": null
     },
     {
-      "step": 171,
-      "command": "node scripts/build-site-health.mjs --check",
+      "step": 545,
+      "command": "node scripts/send-regression-alert.mjs --self-test",
       "status": 0,
-      "durationMs": 262,
+      "durationMs": 139,
       "error": null
     },
     {
-      "step": 172,
-      "command": "node scripts/build-ai-discovery-health.mjs --self-test",
+      "step": 546,
+      "command": "node scripts/smoke-live.mjs --self-test",
       "status": 0,
-      "durationMs": 513,
+      "durationMs": 131,
       "error": null
     },
     {
-      "step": 173,
-      "command": "node scripts/build-ai-discovery-health.mjs --check",
+      "step": 547,
+      "command": "node scripts/sync-ci-health-issue.mjs --self-test",
       "status": 0,
-      "durationMs": 259,
+      "durationMs": 146,
       "error": null
     },
     {
-      "step": 174,
-      "command": "node scripts/check-proof-surface.mjs",
-      "status": 1,
-      "durationMs": 62713,
+      "step": 548,
+      "command": "node scripts/upgrade-individual-pages.mjs --self-test",
+      "status": 0,
+      "durationMs": 139,
+      "error": null
+    },
+    {
+      "step": 549,
+      "command": "node scripts/verify-supply-chain.mjs --self-test",
+      "status": 0,
+      "durationMs": 153,
+      "error": null
+    },
+    {
+      "step": 550,
+      "command": "node scripts/plan-build-check.mjs --self-test",
+      "status": 0,
+      "durationMs": 190,
+      "error": null
+    },
+    {
+      "step": 551,
+      "command": "node scripts/run-impacted-checks.mjs --self-test",
+      "status": 0,
+      "durationMs": 161,
+      "error": null
+    },
+    {
+      "step": 552,
+      "command": "node scripts/test-arc-profile.mjs",
+      "status": 0,
+      "durationMs": 173,
+      "error": null
+    },
+    {
+      "step": 553,
+      "command": "node scripts/verify-browser-collection.mjs",
+      "status": 0,
+      "durationMs": 2341,
+      "error": null
+    },
+    {
+      "step": 554,
+      "command": "node --test --test-concurrency=1 tests/startup-session-identity.unit.spec.mjs",
+      "status": 0,
+      "durationMs": 757,
+      "error": null
+    },
+    {
+      "step": 555,
+      "command": "node --test --test-concurrency=1 tests/oracle-stream.unit.spec.mjs",
+      "status": 0,
+      "durationMs": 6146,
+      "error": null
+    },
+    {
+      "step": 556,
+      "command": "node --test --test-concurrency=1 tests/desk-email-art.unit.spec.mjs tests/desk-workers-ai.unit.spec.mjs tests/desk-workers-ai-author.unit.spec.mjs tests/retained-content-overlay.unit.spec.mjs tests/news-source-budget.unit.spec.mjs",
+      "status": 0,
+      "durationMs": 34428,
+      "error": null
+    },
+    {
+      "step": 557,
+      "command": "node --test --test-concurrency=1 tests/visual-capture-source.unit.spec.mjs tests/theme-scroll-tiles.unit.spec.mjs tests/vault-pulse.unit.spec.mjs",
+      "status": 0,
+      "durationMs": 14199,
+      "error": null
+    },
+    {
+      "step": 558,
+      "command": "node scripts/test/isolated-staging-evidence.mjs",
+      "status": 0,
+      "durationMs": 1092,
+      "error": null
+    },
+    {
+      "step": 559,
+      "command": "node --test --test-concurrency=1 tests/isolated-staging-workflow-inputs.unit.spec.mjs tests/isolated-staging-rendezvous.unit.spec.mjs",
+      "status": 0,
+      "durationMs": 1482,
+      "error": null
+    },
+    {
+      "step": 560,
+      "command": "node --test --test-concurrency=1 tests/ambient-header-priority.unit.spec.mjs",
+      "status": 0,
+      "durationMs": 1157,
+      "error": null
+    },
+    {
+      "step": 561,
+      "command": "node --test --test-concurrency=1 tests/provider-journey-credential.unit.spec.mjs tests/production-postflight.unit.spec.mjs tests/content-baseline.unit.spec.mjs tests/checkout-renewal-disclosure.unit.spec.mjs tests/desk-publication-boundary.unit.spec.mjs",
+      "status": 0,
+      "durationMs": 82446,
+      "error": null
+    },
+    {
+      "step": 562,
+      "command": "node scripts/test/safe-inline-json.mjs",
+      "status": 0,
+      "durationMs": 137,
+      "error": null
+    },
+    {
+      "step": 563,
+      "command": "node scripts/test/served-surface-boundary.mjs",
+      "status": 0,
+      "durationMs": 133,
+      "error": null
+    },
+    {
+      "step": 564,
+      "command": "node scripts/test/age-screen.mjs",
+      "status": 0,
+      "durationMs": 149,
+      "error": null
+    },
+    {
+      "step": 565,
+      "command": "node scripts/build-project-waitlists.mjs --check",
+      "status": 0,
+      "durationMs": 177,
+      "error": null
+    },
+    {
+      "step": 566,
+      "command": "node --test --test-concurrency=1 tests/account-chip-layout.unit.spec.mjs",
+      "status": 0,
+      "durationMs": 20378,
       "error": null
     }
   ],
   "note": "Public-safe build gate timing, plan identity, coverage, and direct exit-code summary. Command output is intentionally excluded.",
-  "receiptId": "c243560c1be924525f3d9b81"
+  "receiptId": "948a7976a064efad5673d2ec"
 }
