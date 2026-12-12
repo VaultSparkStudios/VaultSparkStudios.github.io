@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T06:07:34.105Z",
+  "generatedAt": "2026-12-12T06:45:43.457Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
@@ -34,7 +34,7 @@
     "deployedBuildSha": "3031be7055b62a39dfa65de6a8793cdb0e756a93",
     "candidateShaBound": false,
     "artifactManifest": {
-      "candidateRoot": "4601c455491002398708697f884dbec44d5d25f828208ab79edd728e0ee3be5e",
+      "candidateRoot": "85d82a41444204a74619fda0750046d5b30bf5758b0bb579a9ca85b85c74eae1",
       "candidateLeafCount": 89,
       "stagingRoot": "913158680537b6c12afa1ab9edc79e67f392e72926dadeb0b9dccac855fcae47",
       "stagingLeafCount": 89,
@@ -77,14 +77,14 @@
     "sourceContractSha256": "78b400726c9cfcf7163a28792fbcdb507a3d619e5e2672cf3563bc1c901a237e"
   },
   "productionDeploy": {
-    "state": "content-current",
-    "commitsBehind": 1756,
-    "ageHours": 573.2,
-    "observedAt": "2026-12-12T06:07:34.105Z",
+    "state": "stale",
+    "commitsBehind": 1765,
+    "ageHours": 574,
+    "observedAt": "2026-12-12T06:45:43.457Z",
     "shellParity": {
-      "state": "matched",
+      "state": "drift",
       "route": "/",
-      "observedAt": "2026-12-12T06:07:34.105Z",
+      "observedAt": "2026-12-12T06:45:43.457Z",
       "expectedFrom": "2e4f759a0b722bfcf150b8711d0bdaedac2de4b352a980fe4c483b780bdf8d3b",
       "supersededBy": null,
       "ageHours": 0,
@@ -112,11 +112,11 @@
       ],
       "actual": [
         "assets/after-paint.shell-0392b76d45.js",
-        "assets/ambient-core.shell-c98bd9ed3b.js",
+        "assets/ambient-core.shell-bc969274be.js",
         "assets/ambient-feature.shell-dbfd95a4bb.js",
         "assets/hero-choice-tracking.shell-8dd57eb3a3.js",
         "assets/hero-ticker.shell-550971e267.js",
-        "assets/home-idle-loader.shell-9b7ed059c9.js",
+        "assets/home-idle-loader.shell-7b976ad580.js",
         "assets/nav-sheet.shell-c0fddc0c73.js",
         "assets/nav-toggle.shell-8c1f2155b5.js",
         "assets/public-intelligence.shell-c86a6ecc39.js",
@@ -126,12 +126,20 @@
         "assets/sentry-init.shell-64fc9a90a4.js",
         "assets/shell-health.shell-0995bd7945.js",
         "assets/stats-surface.shell-b33242e1cc.js",
-        "assets/style.shell-aa42c09b0c.css",
+        "assets/style.shell-56ae8098ff.css",
         "assets/theme-toggle.shell-c2c9a3a78c.js",
         "assets/vault-door.shell-20bb2584bc.js"
       ],
-      "missing": [],
-      "unexpected": [],
+      "missing": [
+        "assets/ambient-core.shell-c98bd9ed3b.js",
+        "assets/home-idle-loader.shell-9b7ed059c9.js",
+        "assets/style.shell-aa42c09b0c.css"
+      ],
+      "unexpected": [
+        "assets/ambient-core.shell-bc969274be.js",
+        "assets/home-idle-loader.shell-7b976ad580.js",
+        "assets/style.shell-56ae8098ff.css"
+      ],
       "challengedAt": null,
       "challengeError": null
     }
@@ -191,7 +199,7 @@
     "stagingDeployHistoryBound": true,
     "automaticWorkerRollback": true,
     "productionWorkerRoutesMatched": true,
-    "productionShellParityMatched": true,
+    "productionShellParityMatched": false,
     "shellManifestPresent": true,
     "deployPointerPresent": true,
     "identityMigrationVerified": false,
@@ -204,6 +212,7 @@
     "stagingCandidateShaBound",
     "stagingArtifactManifestBound",
     "stagingDeployAttested",
+    "productionShellParityMatched",
     "identityMigrationVerified",
     "productionPromotionReady",
     "promotion:real-provider-e2e-pending",
