@@ -2,16 +2,24 @@
 
 ## LATEST — 2026-12-12 — Desk publishing and the Discovery section (read this block; the rest is history)
 **Done, on main**
-- Desk releases had failed since 2026-12-08. Two causes, both fixed: (1) staging's compiled shell list
+- Desk releases had failed since 2026-12-08. Four causes, all fixed; release 48941286852 went live at 06:33Z with 865
+  paths, and the 247 other files from the S423 content release were kept: (1) staging's compiled shell list
   legitimately differs from Git, and the check demanded equality (`scripts/lib/desk-baseline-variant.mjs`,
   staging only, production stays exact); (2) a full staging pass diffed from staging's newer release, so it
-  installed 529 of the 865 paths verified next (`scripts/deploy-staging-desk-content.mjs`).
+  installed 529 of the 865 paths verified next (`scripts/deploy-staging-desk-content.mjs`); (3) the production gate
+  ignored content already live, held the release and reported success (`liveRetainedPaths` in
+  `scripts/check-content-hotfix-gate.mjs`); (4) the live receipt outgrew a 2 MB read limit
+  (`scripts/retain-content-overlay.mjs`, now 16 MB).
+- A requested content release that is held now FAILS in `pages-deploy.yml`.
+- `gh run view --log` hides output from steps with a long LANE_PATHS. Read the raw log:
+  `gh api repos/<repo>/actions/jobs/<job id>/logs`.
 - Headlines, hooks and summaries can no longer start with punctuation; three stories repaired.
 - A failed release opens one GitHub issue and closes it on the next good release.
 - Discovery section: `scripts/lib/discovery-desk.mjs`, launch story `data/news-desk/discovery-launch.json`,
   tests `tests/discovery-desk.unit.spec.mjs`. DARK until `config/discovery-desk.json` has `launched: true`.
   Then the next edition publishes the launch story and Late Night carries one catalog record a day,
-  rotating fields, full records only, claim level on every story. Writer test without publishing:
+  rotating fields, full records only, claim level on every story. The facts are quoted from the catalog;
+  the free model only writes short commentary (it invented funders and institutions when it wrote the body). Writer test without publishing:
   `gh workflow run desk-discovery-rehearsal.yml`.
 - Ark: sign-in notes to Obelisk `01K9KBJ4IJE3546E8AEFD7EAEA`, copy to Studio Ops `01K9KBJ4UC083EAD63105E6D4A`.
 

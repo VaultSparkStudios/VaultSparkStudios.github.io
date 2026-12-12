@@ -2,9 +2,8 @@
 
 - [x] Release the S422 page work: CI, staging and production content lane (release-s423-3031be7, live readback).
 - [x] Land the release on main and close out S422 and S423.
-- [ ] [SIL] Make the production deploy workflow fail, not pass, when a requested content deploy is held. Run 48911234095 was green and published nothing.
 - [ ] [SIL] Run the real content gate (`check-content-hotfix-gate.mjs --paths-file=… --baseline=…`) before captures. Carried from S421, with Worker route provenance age and staging root identity.
-- [ ] Confirm 2026-12-11 Desk stories and art are live.
+- [x] Desk releases live again; held releases now fail and open an issue.
 - [x] WEB-25 function permissions (D-S423.5).
 - [ ] Founder: approve the WEB-25 remainder (views, admin guard, leaked passwords).
 - [ ] Founder: passkey account check on staging; admin allowlist address in `assets/admin-ignis-spend.js`.

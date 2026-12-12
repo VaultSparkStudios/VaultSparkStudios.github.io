@@ -889,3 +889,12 @@ S422 ended without a push when usage ran out and the PC restarted. S423 rebased 
 - Production: run 48911234095 green but held; run 48918713620 deployed 1091 paths, confirmed by live readback.
 - Cross-repo: registry naming and tier proposal plus the approved cinematic descriptions sent to Studio Ops over Ark.
 - Not done: AI-facing text rewrite, Discovery navigation, passkey check, database migration, Desk art publish.
+
+## 2026-12-12 — S423 follow-up — Desk publishing repaired, Discovery section built dark
+
+- Desk releases had failed since 2026-12-08. Fixed four separate causes (staging shell list, staging path set, production gate blind to live content, 2 MB receipt read limit). A held release now fails, and a failed release opens one GitHub issue.
+- Repaired three stories whose headline, hook or summary began with a colon; the writer and the validator now refuse it.
+- Built The Desk's Science, Research and Discovery section: launch story, daily record from the public catalog, claim-level rules, hub block. Dark until `config/discovery-desk.json` is switched on by the founder.
+- Rehearsed with the live model on GitHub: it invented funders, so facts are now quoted from the catalog and only commentary is written. All 74 open records pass the Desk rules with sample commentary.
+- Sent staging sign-in notes to Obelisk and Studio Ops over Ark. Cause still unknown.
+- Open: staging receiver limit (founder approval), Discovery launch date (founder), sign-in retest.

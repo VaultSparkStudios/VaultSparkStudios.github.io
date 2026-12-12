@@ -129,7 +129,7 @@ export function recordParagraphs(entry) {
 /** Used when the model's summary is too thin to run: the finding, in the record's words. */
 export function recordSummary(entry, words) {
   const p = entry.plainLanguage, count = (t) => t.split(/\s+/).length;
-  let text = `${entry.nickname}, in the catalog's words: “${sentences(p['What we found'], 330)}”`;
+  let text = `${entry.nickname}, in the catalog's words: “${sentences(p['What we found'], 260)}”`;
   if (count(text) < words) text += ` What it could mean: “${sentences(p['What it could mean'], 260)}”`;
   return `${text} Its claim level is ${entry.claimLevel}.`;
 }
