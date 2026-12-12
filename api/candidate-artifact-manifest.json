@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "generatedBy": "scripts/build-candidate-artifact-manifest.mjs",
-  "generatedAt": "2026-12-12",
+  "generatedAt": "2026-12-10",
   "publicSafe": true,
   "algorithm": {
     "digest": "SHA-256",
@@ -36,10 +36,10 @@
     },
     "observedFieldsReason": "live CI observations are excluded from the source root; complete raw mixed-feed bytes remain hashed in observedRoot; hosted release checks remain separate"
   },
-  "candidateSha": "4c4ce3b9ed93021d5a75ded4190110e0f3c38a53",
-  "root": "a9568451207c4f0a23f96630c578f5a251e39633e73077033cdd30051a2188ed",
-  "leafCount": 89,
-  "totalBytes": 1836713,
+  "candidateSha": "6f257a206ef5e60eed8f01ccff4d196323bb0dcc",
+  "root": "bb524d8a60a0d272e5a04aa11e4b1f5de6ef6cada86766e063f310b4ce59b115",
+  "leafCount": 87,
+  "totalBytes": 1824186,
   "leaves": [
     {
       "path": ".well-known/llms.txt",
@@ -49,24 +49,24 @@
     },
     {
       "path": "agents.json",
-      "bytes": 27160,
-      "sha256": "e3628178af9e8e357e684c33b15809dd0d6fa704cf846257365b38d23f2d40d3",
-      "leafHash": "3f718132a252f9e1fe420ea7fb2b1a66a76539073b27253077db0e4794092738"
+      "bytes": 26964,
+      "sha256": "8369c2bff7daa8df8245d970391d7442d54975c479666b8f0c03ffdb326085e9",
+      "leafHash": "a81f5d03c0d3d65642c0c78b343d93ed20e992f834ba5f4bb110007e94255941"
     },
     {
       "path": "api/build-sha.json",
       "bytes": 322,
-      "sha256": "091c7c053fc3539298b62168eed9cf3b47a93eb20c882c7dbd26234cad00e1fb",
-      "leafHash": "0a42b48fe8418e8cf02d9a50021528adaa4065270b9c624dc43916018a6704c9",
+      "sha256": "3c38e7f61511bdfe778af9a203fb27ec73e8ef08d979265714d5a11b707ccf5b",
+      "leafHash": "12dffaedf36b3d695587b526ea9a8fac6d2374e6fd92009899bb1430ee67000c",
       "volatileFieldsStripped": [
         "builtAt"
       ]
     },
     {
       "path": "api/public-intelligence.json",
-      "bytes": 33628,
-      "sha256": "cec35757d8d6cfb7f06481217fe32bff7bd95c57581f7944ecc4e3a906781258",
-      "leafHash": "7766c8ebbfd433dfa486ab2c97b620416b478561c5517ae2bec296f199ff63b8",
+      "bytes": 34085,
+      "sha256": "aebeb7309c5164216208a2355796ca21f6de36fc6f52df3a4bd69e2aa5cc4c8f",
+      "leafHash": "7c25dc3576d9053d5bb83f72effe3a2aff5b9c68639b9182f1a60610405641d0",
       "volatileFieldsStripped": [
         "generatedAt"
       ],
@@ -76,9 +76,9 @@
     },
     {
       "path": "api/spark-manifest.json",
-      "bytes": 23524,
-      "sha256": "ab730285e6d39b6bb5a808f63b0c3d35d88744e15070c3922b96e490352ee7db",
-      "leafHash": "f7976d3ac85bee6adde0c9d297f004333e9dba5d3843038a26cc03b04edc26bd"
+      "bytes": 22603,
+      "sha256": "9a0870c001d287bbba1ddaa84ae211ac32ce3cdd5ea0ea8bf29ddfe8a0e90bc6",
+      "leafHash": "91246ae2136356cfc47802986a6134fcaa19ac83210f9640cdc3db699d65504a"
     },
     {
       "path": "assets/account-chip-loader.shell-05345bd593.js",
@@ -129,10 +129,10 @@
       "leafHash": "25b9c16625de937c9cf928f6951e7c802ef8e84f5686d11ae14101d03362c150"
     },
     {
-      "path": "assets/contact-page.shell-102790e226.js",
-      "bytes": 16508,
-      "sha256": "102790e2267ebd2ea51dbe232a4e4e7883f10bc7ddbf47e7ca434d3525218bfd",
-      "leafHash": "22c8390de4287b0e7bd1fea88f7c1f414f178b857f9b0a8c46ce6b8a42cb6a94"
+      "path": "assets/contact-page.shell-1ffbd979e9.js",
+      "bytes": 16516,
+      "sha256": "1ffbd979e9bcc11f5d5eaca2c5494069f67f1732af7d61901d0c95997f1b1412",
+      "leafHash": "e8d96cbf70afd96d75bb090a6a1d7d7ab26d492ac487d368c10aac2e447667cf"
     },
     {
       "path": "assets/countdown.shell-f058757524.js",
@@ -225,22 +225,10 @@
       "leafHash": "d13c7d99df85191f622fedb344d287e45d51ff531669de082c30898c4b3c7911"
     },
     {
-      "path": "assets/ignis-project-block.shell-170874fab7.js",
-      "bytes": 13093,
-      "sha256": "170874fab7fd63bd9be6a256d1be74d46a48779db3e13feb4dc1f8df771a052e",
-      "leafHash": "9ad4702e284229b6cfabadfc43106c3a860f611647c5e68aabdb83e1f70152f4"
-    },
-    {
-      "path": "assets/ignis-project-block.shell-ef7ea5d0fe.css",
-      "bytes": 7992,
-      "sha256": "ef7ea5d0fe022b2d2489056490f2f439c360b963036d3849f0b278a8cfc86d12",
-      "leafHash": "384277aa3a13f38004c1d1b37600ab50f60d3b02a9cd60ff56fac9f6f36770e8"
-    },
-    {
-      "path": "assets/inline-actions.shell-bb144a726e.js",
-      "bytes": 4466,
-      "sha256": "bb144a726e5cff0573e58942a278f81d408fc5d1ccc723478fc8dad0f0914140",
-      "leafHash": "e2da64ebfef7f24b5f1731867390e12f772a8032a9f1a27a90d39f01f4182328"
+      "path": "assets/ignis-project-block.shell-0fbab844d7.js",
+      "bytes": 12620,
+      "sha256": "0fbab844d7819f8392a1b4202cca69d70eec0da09c6c6169dcd15f057dd27756",
+      "leafHash": "0e24308e771f23a69d03a4cbb2f9145a02b68d6d939937875d102029649d3830"
     },
     {
       "path": "assets/investor-auth.shell-19fe6f9313.js",
@@ -454,9 +442,9 @@
     },
     {
       "path": "assets/shell-manifest.json",
-      "bytes": 14139,
-      "sha256": "358add13fdef70b8add4d91e94e50f984110ea99f347de7d5b41940148b402bf",
-      "leafHash": "dc427c6d9be265622bad45825982e3b0e74a914da0eb783f5e8cf3737ba1e520",
+      "bytes": 13776,
+      "sha256": "01a8a8c9832b47d4b55004fb96149a8bb6ea83e5910165ea3dea7df1ecaef9d6",
+      "leafHash": "b3d41f79a95823bf255c03f523a0434267481d5cffd582e86a408b51a0387fdb",
       "volatileFieldsStripped": [
         "generatedAt"
       ]
@@ -553,61 +541,61 @@
     },
     {
       "path": "games/index.html",
-      "bytes": 98920,
-      "sha256": "e1155db99f6f1e335e7dbab62a0637eb3c24ead2246a57b02384b19bc2e376ce",
-      "leafHash": "bcd78d32d2ddf728c2a396f2ff2b0a910f0dff4e3ab4a5ff2f40ec30b7a012f8"
+      "bytes": 98723,
+      "sha256": "bd85800a44157e1367cb7e99d13aa59caddbaee8715ed5f09c30906ecdd7188c",
+      "leafHash": "99891b5af3f50453b4a0ff94747f6d330290d09569901a93627485b37ba747ce"
     },
     {
       "path": "games/mindframe/index.html",
-      "bytes": 57205,
-      "sha256": "6e95f38f98d5e4e64571bb76f69ff89f0a44e749806fb009255d2fcb7ff25c10",
-      "leafHash": "ce01e226d91f664e000c02005f7a6e356ccdf07ce89194d67f9ddbd827314df3"
+      "bytes": 58796,
+      "sha256": "651c5810264f104d99f29faeb5af570bbf634d2b54a40a282fc346d47b4bbdde",
+      "leafHash": "f0bdc13df23b3e15fc20a8e53aee9a29827cfd242d6b0082ec60dd04a2c70f9b"
     },
     {
       "path": "index.html",
-      "bytes": 192068,
-      "sha256": "5f75ca6f314d5c2d031573a88d9916d30004465e009cb9101b275f7557589c9e",
-      "leafHash": "c68ab1807667e09d625af150e62f8a2d5f2a8a998f1eee5ae2ba40635175d3de"
+      "bytes": 192372,
+      "sha256": "5950a5263f8e3c25cc6e64620549ecc63b9780ecb41bf093ef833896b7750e78",
+      "leafHash": "85d71f498118a5b9f9c3687f8819044c34da3f86ddf4ccfff2825f8013b78dfe"
     },
     {
       "path": "membership/index.html",
-      "bytes": 125679,
-      "sha256": "8748c32a9c88739254aac878df5d74f2852e841cc65f578a8861bf00c52f2be6",
-      "leafHash": "3178b9523422fe0375642ed999f97244ea28f77ce542bee9ae5f07f632842c1c"
+      "bytes": 125794,
+      "sha256": "1a69b64f77e0225fdc4b68b17f46fccaed6b40d96429b380b0f32ec8840cb0b4",
+      "leafHash": "ebc1839b58af0e8b661d0428a5444123924d5af2056c2adef11ecd40d095e335"
     },
     {
       "path": "status/index.html",
-      "bytes": 92411,
-      "sha256": "86b0a5d639fbfef7db5f79a646abef98a30281fb61ae23cdf0eeb25130bfa98b",
-      "leafHash": "0d8f0abff9924af05400333d679395b7b37c46d38c998310c7619ef92a6d0517"
+      "bytes": 92214,
+      "sha256": "a4ca182a2e88d38ba053586af2d9261ed052bcf7f022f04d2601fc41e9491cd6",
+      "leafHash": "1c782391eb7ad04662a64824ec2d4624f1312a01ee1c5fa7a963d38c65271a94"
     },
     {
       "path": "studio/index.html",
-      "bytes": 117097,
-      "sha256": "54371632d0aade0f68e77683723d07ab5a1eee9c0a49d110ed0ebd80e3faa8e9",
-      "leafHash": "f8c8c3b9ff4f2f82630553d2776c77dad3f9ca89d102f09bfab87ad96e019e2f"
+      "bytes": 116900,
+      "sha256": "f757734a7627093d086605ec7e3389970aa818f7b569f2542950f6595a2d15a3",
+      "leafHash": "5f11aacb029f9c4122b5b0cb831051bf7a68867933e3296e64612b6a99a79f2f"
     }
   ],
-  "observedRoot": "e0f95df5cdafa00f6cece5c72d2ae4988a85f2a610d4b4dd51b596f2955e912a",
+  "observedRoot": "7180c76f650bbd85eb85cf5159bbc361b342b1d7cca33f880818c55d696c2a5b",
   "observedLeafCount": 3,
   "observedLeaves": [
     {
       "path": "api/public-intelligence.json",
-      "bytes": 33628,
-      "sha256": "a76676755b87d93b3a154548f9fdad4ed0859d4a670804ccb9e9ee173fb2c18a",
-      "leafHash": "6f8183babe1110a1c8a4ba20281b3734dd6c7eab0e9924dd3d0e6e205543826c"
+      "bytes": 34085,
+      "sha256": "2dcfdf89e6d402f381742b838b4a728c75902d5110658357a66038f6a80d7ad4",
+      "leafHash": "26f8a380fa6b9961b29054e8075272dc9fac992f72ffbd84265645e2519df7e8"
     },
     {
       "path": "api/uptime.json",
-      "bytes": 26039,
-      "sha256": "5311ca22d0859fdca0f44ca26f63fa99b327d2cfc31cdf57d114adecdd0d3ab9",
-      "leafHash": "eead04d460995b0d316b65f488e0d91b6374889a1b8506bbdf339615de8f44a4"
+      "bytes": 26040,
+      "sha256": "95b1d8bdb50696140dd7c5b757b9d2f46f381a9cdc2c7ca663c018d9d2ff7988",
+      "leafHash": "0106fe49d920535a5b4bd7da6b9e4fe5b825b4a9cc2cebf7922ca088c78dd9e0"
     },
     {
       "path": "api/worker-route-provenance.json",
-      "bytes": 3158,
-      "sha256": "10cde87d503eb13da73a70564250e9126ec7f402253e3ca367399a870f55b135",
-      "leafHash": "9afa82fe8f24ae4dc77695a29f4558cd7711f5be3eb499f5ac3109ca7b9f5c18"
+      "bytes": 3171,
+      "sha256": "cc7b120d025beeff5a720966e9885019a6ce6489a1e86ce6a14431a9c3219264",
+      "leafHash": "f1281f905e57d5a433415814ef4b4f029304c465f4cf6c2568718bc6f955743f"
     }
   ]
 }
