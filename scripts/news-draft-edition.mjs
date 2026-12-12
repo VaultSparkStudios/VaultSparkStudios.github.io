@@ -1075,7 +1075,7 @@ export async function prepareDiscovery({ date, edition, scoped, fetchImpl = fetc
     const paragraphs = recordParagraphs(entry), quoted = paragraphs.map((b) => b.text).join(' ').split(/\s+/).length;
     // Match the form to the record. The Desk's free model comments briefly, so a
     // short record is a Quick Take; only a long one fills the explainer.
-    const fmt = formatById(quoted <= 200 ? 'quick' : 'explainer'), each = fmt.id === 'quick' ? 25 : 45;
+    const fmt = formatById(quoted <= 235 ? 'quick' : 'explainer'), each = fmt.id === 'quick' ? 25 : 45;
     draft.story.format = fmt.id;
     draft.record = { paragraphs, summary: recordSummary(entry, fmt.tldrRange[0]), summaryWords: fmt.tldrRange[0] };
     draft._authoring.formatBrief = `${fmt.name} — ${fmt.brief}`;

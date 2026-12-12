@@ -148,7 +148,9 @@ function readGitBatch(specs) {
 
 function createReadback() {
   const deadline=AbortSignal.timeout(5*60*1000), cancellation=new AbortController();
-  const fetchBytes=async(file,expected=2*1024*1024,expectedRedirect=null)=>{
+  // S423: the release receipt grows about 2.7 KB per path and passed 2 MB at 865 paths,
+  // which refused every Desk release after the first. Retained files keep their exact bound.
+  const fetchBytes=async(file,expected=16*1024*1024,expectedRedirect=null)=>{
     let response;
     try {response=await fetch(`${ORIGIN}${retainedRoute(file)}`,{redirect:'manual',signal:AbortSignal.any([deadline,cancellation.signal,AbortSignal.timeout(30000)]),headers:{'Cache-Control':'no-cache'}});}
     catch(error){throw Error(`retained content fetch failed: ${file} (${error.cause?.code||error.name})`);}
