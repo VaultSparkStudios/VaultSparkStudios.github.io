@@ -73,7 +73,7 @@ export function entryFacts(entry, feed) {
   const p = entry.plainLanguage, texts = [p['What we looked at'], p['How we checked it'], p['What we found'], p['What it could mean'], p['Why it matters']].map((t) => sentences(t)).filter(Boolean);
   texts.push(claimLevelLine(entry, feed));
   const earlier = clean(entry.credit?.original_discoverer);
-  if (earlier && !/vaultspark/i.test(earlier)) texts.push(`Earlier record credited to: ${earlier}.`);
+  if (earlier && !/vaultspark/i.test(earlier)) texts.push(earlier);
   return texts.map((text) => ({ text, sourceUrl: entry.url }));
 }
 
@@ -95,7 +95,7 @@ const slugify = (text) => clean(text).toLowerCase().normalize('NFKD').replace(/[
 export function entryTopic(entry) {
   return {
     title: `${entry.nickname} (${entry.id})`, slug: `${slugify(entry.nickname)}-${entry.id.toLowerCase()}`, score: 100,
-    beats: ['research', 'evaluation', 'education'], reasons: ['VaultSpark Discovery catalog entry'], edition: 'latenight', sources: [{ url: entry.url }],
+    beats: ['evaluation', 'safety', 'research', 'capability'], reasons: ['VaultSpark Discovery catalog entry'], edition: 'latenight', sources: [{ url: entry.url }],
   };
 }
 export const storyDiscovery = (entry, feed) => ({ id: entry.id, url: entry.url, field: entry.field, claimLevel: entry.claimLevel, asOf: feed.asOf });
@@ -104,8 +104,44 @@ export const DISCOVERY_BLOCKS = [
   'Calling the finding a discovery, a breakthrough, proven, or a first of any kind, unless its claim level is confirmed or recognized. Say "unexplained", or use the claim level as given.',
   'Any number in the headline, hook, summary, body, transcript or meme line that appears in no cited fact.',
   'Aliens, or any suggestion of them.',
+  'Money, funding, institutions, agencies, or any claim that the work was verified or peer reviewed, unless a cited fact says it.',
   'Writing as if The Desk is independent of the project. VaultSpark Discovery is run by VaultSpark Studios, which also publishes The Desk.',
 ];
+
+/**
+ * The record tells its own story. Rehearsed on 2026-12-12, the free model invented
+ * funding and partner institutions around a real record, so it no longer writes the
+ * facts: these paragraphs quote the catalog, and the personas only add their take.
+ */
+export function recordParagraphs(entry) {
+  const p = entry.plainLanguage, out = [];
+  const add = (lead, key) => { const text = sentences(p[key]); if (text) out.push({ text: `${lead} “${text}”` }); };
+  add(`${entry.nickname} is record ${entry.id} in the VaultSpark Discovery catalog. The team starts with what it looked at:`, 'What we looked at');
+  add('Then how it was checked:', 'How we checked it');
+  add('And what was left over:', 'What we found');
+  add('On what it could mean, the record says:', 'What it could mean');
+  add('Why bother?', 'Why it matters');
+  const earlier = clean(entry.credit?.original_discoverer);
+  if (earlier && !/vaultspark/i.test(earlier)) out.push({ text: `On who recorded it earlier, the catalog notes: “${earlier}”` });
+  return out;
+}
+
+const EVERYDAY = [[/\bdiscoveries\b/g, 'findings'], [/\bDiscoveries\b/g, 'Findings'], [/\b(a|A) discovery\b/g, '$1 finding'], [/\bdiscovery\b/g, 'finding'], [/\bdiscovered\b/g, 'found'], [/\bDiscovered\b/g, 'Found'], [/\bdiscovering\b/g, 'finding']];
+const plainer = (text) => EVERYDAY.reduce((t, [from, to]) => t.replace(from, to), String(text || ''));
+
+/** Put the quoted record in front of the model's commentary, in wording the claim level allows. */
+export function composeDiscoveryStory(story, paragraphs) {
+  if (!isDiscoveryStory(story) || story.discovery?.launch) return story;
+  const say = EARNED.has(story.discovery.claimLevel) ? (t) => t : plainer;
+  const takes = (story.body || []).filter((b) => b.voice && clean(b.text)).slice(0, 3).map((b) => ({ ...b, text: say(b.text) }));
+  return {
+    ...story, headline: say(story.headline), hook: say(story.hook), tldr: say(story.tldr),
+    stances: (story.stances || []).map((s) => ({ ...s, position: say(s.position) })),
+    transcript: (story.transcript || []).map((t) => ({ ...t, text: say(t.text) })),
+    memeLine: { ...story.memeLine, text: say(story.memeLine?.text) },
+    body: [...paragraphs, ...takes],
+  };
+}
 
 const authoredText = (story) => [
   ['headline', story.headline], ['hook', story.hook], ['summary', story.tldr], ['meme line', story.memeLine?.text],
@@ -120,7 +156,11 @@ export function discoveryClaimFindings(story, { extractFigures }) {
   const facts = (story.facts || []).map((f) => f.text).join(' '), figures = extractFigures(facts);
   if (!story.discovery?.claimLevel || !(ENTRY_URL.test(story.discovery.url || '') || story.discovery.launch === true)) block('a Discovery story must carry its entry link and claim level');
   for (const [where, raw] of authoredText(story)) {
-    const text = String(raw).replace(/VaultSpark Discovery|Science, Research and Discovery/g, 'the project');
+    // A passage quoted from a cited fact is the catalog speaking, not the Desk.
+    const text = (story.facts || []).reduce((t, f) => t.split(f.text).join(' '), String(raw)).replace(/VaultSpark Discovery|Science, Research and Discovery/g, 'the project').replace(/\bVS-ANOM-\d+\b/g, 'the record');
+    for (const m of text.matchAll(/\b(costs?|costly|funding|funded|investments?|investors?|budgets?|institutions?|organi[sz]ations?|agencies|agency|universit(?:y|ies)|verified|peer[- ]reviewed)\b/gi)) {
+      if (!new RegExp('\\b' + m[0] + '\\b', 'i').test(facts)) block(`the ${where} brings up "${m[0]}", which the record never mentions`);
+    }
     if (/\baliens?\b|\bextraterrestrials?\b/i.test(text)) block(`the ${where} mentions aliens`);
     if (!EARNED.has(story.discovery?.claimLevel)) {
       const claim = /\b(discover(?:y|ies|ed|s|ing)?|breakthroughs?|prove[ns]?|proof|first(?:-ever)?|never before seen)\b/i.exec(text);

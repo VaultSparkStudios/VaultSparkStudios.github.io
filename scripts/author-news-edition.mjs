@@ -43,6 +43,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { blankFields } from './news-draft-edition.mjs';
+import { composeDiscoveryStory } from './lib/discovery-desk.mjs';
 import {
   runStandards, personaById, trimLeadIn, VERDICTS, validateStance, validateDay,
   validateStoryVisual, repairVisualAnchors, normalizeVisualText, visualAnchorCorpus,
@@ -468,6 +469,7 @@ export async function authorDraft(draft, { attempts, dryRun, infer = chat, draft
       continue;
     }
     const candidate = applyProposal(draft, proposal);
+    if (draft.record) candidate.story = composeDiscoveryStory(candidate.story, draft.record);
     // S337: record WHICH model wrote this, on the story, before the draft is
     // written.
     //

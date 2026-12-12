@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { extractFigures, runStandards, validateDay, EDITIONS } from '../scripts/lib/news-desk.mjs';
 import { DISCOVERY_LAUNCH_SLUG, DISCOVERY_ORIGIN, buildLaunchStory, selfTestDiscoveryDesk } from '../scripts/lib/discovery-desk.mjs';
+import { authorDraft } from '../scripts/author-news-edition.mjs';
 import { prepareDiscovery, blankFields } from '../scripts/news-draft-edition.mjs';
 
 const plain = { 'What we looked at': 'We read 120 public logs from a buoy network.', 'How we checked it': 'We compared them with storms and ships.', 'What we found': 'One steady tone stayed after every ordinary cause was removed.', 'What it could mean': 'A shifting ice shelf is the leading ordinary idea.', 'Why it matters': 'It shows how quiet signals hide in old data.' };
@@ -54,6 +55,29 @@ test('after launch only Late Night carries a record, with its claim level; tease
   assert.equal(story.discovery.claimLevel, 'candidate');
   assert.ok(story.facts.some((f) => f.text.startsWith('Claim level: candidate.')));
   assert.equal(await prepareDiscovery({ ...base, edition: 'latenight', directory: setup(t), stories: [launchStory, { section: 'discovery', discovery: { id: 'VS-ANOM-0001', field: 'ocean' } }] }), false);
+});
+
+test('the record is quoted, the model only comments, and invented backing is refused', async (t) => {
+  const directory = setup(t), launchStory = { slug: DISCOVERY_LAUNCH_SLUG, section: 'discovery', discovery: { launch: true } };
+  await prepareDiscovery({ date: '2026-12-13', edition: 'latenight', scoped: true, config: launched, directory, fetchImpl, stories: [launchStory] });
+  const draft = only(directory), ids = draft.story.stances.map((s) => s.personaId);
+  const take = 'The quiet tone is persuasive because it stayed put after the storms and the ships were taken out. A shifting ice shelf would settle it, so the sensible next step is to look for the same tone near the ice and see whether it moves with the season. If it does, the mystery closes politely. If it does not, the record stays open and gets more interesting for everyone reading along.';
+  const proposal = (extra) => ({
+    headline: 'What Keeps Humming Under the Ice?', hook: 'A steady tone outlasted every ordinary cause', memeLine: 'The ocean has a hum and no manners.',
+    tldr: 'A steady tone in public buoy logs stayed after storms and ships were removed from the list. The record calls it unexplained, with a shifting ice shelf as the leading ordinary idea. The Desk explains what was checked, what is still open, and which new discovery would settle the question one way or the other.',
+    stances: ids.map((personaId) => ({ personaId, position: 'A patient search through old logs is worth reading closely.', verdict: 'fair', direction: 0, horizon: 1, confidence: 0.6 })),
+    transcript: ids.map((personaId) => ({ personaId, text: 'Listen to the ice, then decide.' })), predictions: [],
+    body: [0, 1, 2].map((i) => ({ voice: ids[i % ids.length], text: take + (extra && i === 0 ? extra : '') })),
+    visual: { scene: 'x'.repeat(90), alt: 'y'.repeat(90), anchors: ['steady tone stayed', 'shifting ice shelf', 'compared them with storms'], relationships: [{ id: 'buoy-hears-tone', subject: ['buoy'], action: ['hears'], object: ['tone'], evidenceAnchorRefs: ['steady tone stayed'] }], satire: { target: 'A very serious ocean committee', setup: 'A committee listens to the sea for hours', payoff: 'The sea files a noise complaint about them', institutional: true } },
+  });
+  const run = (extra) => authorDraft(draft, { attempts: 1, dryRun: true, infer: async () => ({ ok: true, content: JSON.stringify(proposal(extra)), model: 'test' }) });
+  const good = await run('');
+  assert.equal(good.ok, true, good.reason);
+  assert.ok(good.draft.story.body[0].text.includes(plain['What we looked at']) && !good.draft.story.body[0].voice);
+  assert.match(good.draft.story.tldr, /new finding would settle/);
+  const bad = await run(' Several institutions are funding it.');
+  assert.equal(bad.ok, false);
+  assert.match(bad.reason, /institutions/); assert.match(bad.reason, /funding/);
 });
 
 test('a bot check on the public address falls back to the same deployment', async (t) => {

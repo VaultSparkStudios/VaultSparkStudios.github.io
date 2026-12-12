@@ -48,7 +48,7 @@ import {
 } from './lib/news-desk.mjs';
 import { isPaywalledUrl, isOwnPublisherFeed } from './lib/news-trends.mjs';
 
-import { DISCOVERY_SECTION, DISCOVERY_LAUNCH_SLUG, DISCOVERY_BLOCKS, buildLaunchStory, chooseEntry, entryFacts, entryTopic, fetchDiscoveryFeed, isDiscoveryStory, readDiscoveryConfig, storyDiscovery } from './lib/discovery-desk.mjs';
+import { DISCOVERY_SECTION, DISCOVERY_LAUNCH_SLUG, DISCOVERY_BLOCKS, buildLaunchStory, chooseEntry, entryFacts, entryTopic, recordParagraphs, fetchDiscoveryFeed, isDiscoveryStory, readDiscoveryConfig, storyDiscovery } from './lib/discovery-desk.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QUEUE_PATH = path.join(ROOT, 'data', 'news-desk', 'topic-queue.json');
@@ -1072,8 +1072,12 @@ export async function prepareDiscovery({ date, edition, scoped, fetchImpl = fetc
     draft = buildDraft(topic, { date, edition, standing: personaForm(readJson(LEDGER_PATH, { entries: [] })), sources: [{ url: entry.url, ok: true, facts }] });
     Object.assign(draft.story, { section: DISCOVERY_SECTION.id, discovery: storyDiscovery(entry, feed), kind: 'trending', facts });
     draft._authoring.editionBrief = `${DISCOVERY_SECTION.name} — one record from the VaultSpark Discovery catalog, explained plainly: what was looked at, how it was checked, what was left over, what it could mean.`;
-    // The Desk's free model writes short: its first real draft stopped at 247 of 300 words.
-    draft._authoring.constraints.body = 'exactly 5 prose blocks of 80–110 words each, at least 420 words in total: what was looked at, how it was checked, what was left over, what ordinary causes could explain it, why it matters to a reader. Use only seated persona ids as voice; no markdown';
+    draft.record = recordParagraphs(entry);
+    const quoted = draft.record.map((b) => b.text).join(' ').split(/\s+/).length, each = Math.ceil(Math.max(180, 360 - quoted) / 3);
+    Object.assign(draft._authoring.constraints, {
+      headline: '≤90 chars; name the record and its open question in plain words, for example "What Keeps Pulling on the Serpens Anchor?"',
+      body: `exactly 3 prose blocks of ${each}–${each + 35} words each, COMMENTARY ONLY. The page already quotes the record above them, so do not retell it. Say what is persuasive, which ordinary cause would settle it, and what a reader should watch for. Use only seated persona ids as voice; no markdown`,
+    });
     draft._authoring.standardsWillBlock.push(...DISCOVERY_BLOCKS);
   }
   const out = writePreparedDraft(draft, { directory, scoped });
