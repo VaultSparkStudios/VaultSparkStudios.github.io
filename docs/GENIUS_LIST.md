@@ -22,10 +22,10 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [PRODUCT] Make the production deploy workflow fail, not pass, when a requested …
+#### 1. [PRODUCT] Run the real content gate (check-content-hotfix-gate.mjs --paths-file…
 Final score: **96**
-[SIL] Make the production deploy workflow fail, not pass, when a requested content deploy is held. Run 48911234095 was green and published nothing.
-Why it matters: Make the production deploy workflow fail, not pass, when a requested c is open, local, and unblocked — can ship this session.
+[SIL] Run the real content gate (check-content-hotfix-gate.mjs --paths-file=… --baseline=…) before captures. Carried from S421, with Worker route provenance age and staging root identity.
+Why it matters: Run the real content gate (check-content-hotfix-gate.mjs --paths-file= is open, local, and unblocked — can ship this session.
 
 #### 2. [VERIFY] Post-push CI confirmation
 Final score: **96**
@@ -34,61 +34,61 @@ Why it matters: The current implementation is only complete once the remote brow
 
 First command: `gh run list --limit 10`
 
-#### 3. [PRODUCT] Run the real content gate (check-content-hotfix-gate.mjs --paths-file…
-Final score: **93**
-[SIL] Run the real content gate (check-content-hotfix-gate.mjs --paths-file=… --baseline=…) before captures. Carried from S421, with Worker route provenance age and staging root identity.
-Why it matters: Run the real content gate (check-content-hotfix-gate.mjs --paths-file= is open, local, and unblocked — can ship this session.
-
-#### 4. [PRODUCT] Confirm 2026-12-11 Desk stories and art are live.
-Final score: **90**
-Confirm 2026-12-11 Desk stories and art are live.
-Why it matters: Confirm 2026-12-11 Desk stories and art are live. is open, local, and unblocked — can ship this session.
-
-### NEXT
-
-#### 1. [AI] Founder: passkey account check on staging; admin allowlist address in…
-Final score: **88**
+#### 3. [AI] Founder: passkey account check on staging; admin allowlist address in…
+Final score: **94**
 Founder: passkey account check on staging; admin allowlist address in assets/admin-ignis-spend.js.
 Why it matters: Founder: passkey account check on staging; admin allowlist address in  must stay grounded in public intelligence contracts — verify the Vault Oracle boundary is intact.
 
 First command: `node scripts/generate-public-intelligence.mjs`
 
-#### 2. [PRODUCT] Founder: approve the WEB-25 remainder (views, admin guard, leaked pas…
-Final score: **87**
+#### 4. [PRODUCT] Founder: approve the WEB-25 remainder (views, admin guard, leaked pas…
+Final score: **93**
 Founder: approve the WEB-25 remainder (views, admin guard, leaked passwords).
 Why it matters: Founder: approve the WEB-25 remainder (views, admin guard, leaked pass is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a re…
-Final score: **78**
+### NEXT
+
+#### 1. [PRODUCT] Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a re…
+Final score: **84**
 Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a reason for every failed return.
 Why it matters: Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a rea is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Add a "Cinematic studios" group to that text, The Montage Showroom fi…
-Final score: **72**
+#### 2. [PRODUCT] Add a "Cinematic studios" group to that text, The Montage Showroom fi…
+Final score: **78**
 Add a "Cinematic studios" group to that text, The Montage Showroom first (it launches first; no date). Approved one-liners: The Montage Showroom, "Cinematic films and montages that bring faith, history and the human spirit to life."; Somewhere Unseen, "Original story universes told through animated and cinematic films." Full approved paragraphs: docs/CREATIVE_DIRECTION_RECORD.md (Session 423). Unannounced titles stay private.
 Why it matters: Add a "Cinematic studios" group to that text, The Montage Showroom fir is open, local, and unblocked — can ship this session.
 
-#### 5. [PRODUCT] Remove the Voidfall companion staging URL from agents.json; give Envo…
-Final score: **69**
+#### 3. [PRODUCT] Remove the Voidfall companion staging URL from agents.json; give Envo…
+Final score: **75**
 Remove the Voidfall companion staging URL from agents.json; give Envolt a page here.
 Why it matters: Remove the Voidfall companion staging URL from agents.json; give Envol is open, local, and unblocked — can ship this session.
 
-### LATER
-
-#### 1. [PRODUCT] Mobile: the fixed page sigil covers the /devlog/ banner text.
-Final score: **66**
+#### 4. [PRODUCT] Mobile: the fixed page sigil covers the /devlog/ banner text.
+Final score: **72**
 Mobile: the fixed page sigil covers the /devlog/ banner text.
 Why it matters: Mobile: the fixed page sigil covers the /devlog/ banner text. is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-fu…
-Final score: **63**
+#### 5. [PRODUCT] Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-fu…
+Final score: **69**
 Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-full.txt and its shards, /agents.json, the .ai/ pages, related JSON-LD) so it fully and currently describes the studio: mission, value proposition, branding, and the top projects and games (StatVault is now the featured hero). Derive counts and statuses from the registry rather than hand-writing them; keep CANON-028 (no founder name) and CANON-030 (expand acronyms).
 Why it matters: Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-ful is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Scripted tag-pinned release driver (candidate, stamp, capture, review…
-Final score: **63**
+### LATER
+
+#### 1. [PRODUCT] Scripted tag-pinned release driver (candidate, stamp, capture, review…
+Final score: **69**
 [SIL] Scripted tag-pinned release driver (candidate, stamp, capture, review, seal, tag, dispatch) replacing the hand-run .cache helpers.
 Why it matters: Scripted tag-pinned release driver (candidate, stamp, capture, review, is open, local, and unblocked — can ship this session.
+
+#### 2. [PRODUCT] Founder: genuine Windows-passkey private/menu/account-choice/logout a…
+Final score: **66**
+Founder: genuine Windows-passkey private/menu/account-choice/logout acceptance on staging; identity hold stays founder-reserved.
+Why it matters: Founder: genuine Windows-passkey private/menu/account-choice/logout ac is open, local, and unblocked — can ship this session.
+
+#### 3. [PRODUCT] Review failed S421 staging roots.
+Final score: **63**
+Review failed S421 staging roots.
+Why it matters: Review failed S421 staging roots. is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -134,18 +134,18 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 
 ## Recommended Build Order
 
-1. Make the production deploy workflow fail, not pass, when a requested …
+1. Run the real content gate (check-content-hotfix-gate.mjs --paths-file…
 2. Post-push CI confirmation
-3. Run the real content gate (check-content-hotfix-gate.mjs --paths-file…
-4. Confirm 2026-12-11 Desk stories and art are live.
-5. Founder: passkey account check on staging; admin allowlist address in…
-6. Founder: approve the WEB-25 remainder (views, admin guard, leaked pas…
-7. Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a re…
-8. Add a "Cinematic studios" group to that text, The Montage Showroom fi…
-9. Remove the Voidfall companion staging URL from agents.json; give Envo…
-10. Mobile: the fixed page sigil covers the /devlog/ banner text.
-11. Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-fu…
-12. Scripted tag-pinned release driver (candidate, stamp, capture, review…
+3. Founder: passkey account check on staging; admin allowlist address in…
+4. Founder: approve the WEB-25 remainder (views, admin guard, leaked pas…
+5. Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obelisk. Save a re…
+6. Add a "Cinematic studios" group to that text, The Montage Showroom fi…
+7. Remove the Voidfall companion staging URL from agents.json; give Envo…
+8. Mobile: the fixed page sigil covers the /devlog/ banner text.
+9. Rewrite the AI- and agent-facing text (/.well-known/llms.txt, llms-fu…
+10. Scripted tag-pinned release driver (candidate, stamp, capture, review…
+11. Founder: genuine Windows-passkey private/menu/account-choice/logout a…
+12. Review failed S421 staging roots.
 
 ## Best Immediate Move
 

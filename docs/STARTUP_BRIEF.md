@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Make the production deploy workflow fail,   ║
-║        Make the production deploy workflow fail, not pass, when  ║
+║   96  [PRODUCT]      Run the real content gate (check-content-h  ║
+║        Run the real content gate (check-content-hotfix-gate.mjs  ║
 ║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Run the real content gate (check-content-h  ║
-║        Run the real content gate (check-content-hotfix-gate.mjs  ║
-║                                                                  ║
-║   90  [PRODUCT]      Confirm 2026-12-11 Desk stories and art ar  ║
-║        Confirm 2026-12-11 Desk stories and art are live. is ope  ║
-║                                                                  ║
-║   88  [AI]           Founder: passkey account check on staging;  ║
+║   94  [AI]           Founder: passkey account check on staging;  ║
 ║        Founder: passkey account check on staging; admin allowli  ║
+║                                                                  ║
+║   93  [PRODUCT]      Founder: approve the WEB-25 remainder (vie  ║
+║        Founder: approve the WEB-25 remainder (views, admin guar  ║
+║                                                                  ║
+║   84  [PRODUCT]      Staging sign-in: cause unknown; Ark 01K9KB  ║
+║        Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obeli  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
