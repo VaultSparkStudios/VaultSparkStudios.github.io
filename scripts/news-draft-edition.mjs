@@ -1072,6 +1072,8 @@ export async function prepareDiscovery({ date, edition, scoped, fetchImpl = fetc
     draft = buildDraft(topic, { date, edition, standing: personaForm(readJson(LEDGER_PATH, { entries: [] })), sources: [{ url: entry.url, ok: true, facts }] });
     Object.assign(draft.story, { section: DISCOVERY_SECTION.id, discovery: storyDiscovery(entry, feed), kind: 'trending', facts });
     draft._authoring.editionBrief = `${DISCOVERY_SECTION.name} — one record from the VaultSpark Discovery catalog, explained plainly: what was looked at, how it was checked, what was left over, what it could mean.`;
+    // The Desk's free model writes short: its first real draft stopped at 247 of 300 words.
+    draft._authoring.constraints.body = 'exactly 5 prose blocks of 80–110 words each, at least 420 words in total: what was looked at, how it was checked, what was left over, what ordinary causes could explain it, why it matters to a reader. Use only seated persona ids as voice; no markdown';
     draft._authoring.standardsWillBlock.push(...DISCOVERY_BLOCKS);
   }
   const out = writePreparedDraft(draft, { directory, scoped });

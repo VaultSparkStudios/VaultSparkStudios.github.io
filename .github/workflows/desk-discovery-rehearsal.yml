@@ -23,4 +23,4 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           DESK_WORKERS_AI_TOKEN: ${{ secrets.DESK_WORKERS_AI_TOKEN }}
           DESK_WORKERS_AI_FREE_CONFIRMED: Workers Free
-        run: node scripts/rehearse-discovery-story.mjs
+        run: node scripts/rehearse-discovery-story.mjs --count 3
