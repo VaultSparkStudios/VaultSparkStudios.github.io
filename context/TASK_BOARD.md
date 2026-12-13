@@ -1,3 +1,5 @@
+
+
 ## Session 424 — Desk recovery
 
 - [x] Confirm previous release and closeout on main and sample the S423 public changes.
@@ -5,7 +7,6 @@
 - [ ] [SIL] Exercise the scheduled publication copy gate before the corpus leaves the writer job.
 - [ ] [SIL] Separate the dated freshness report check from the current daily cadence check.
 - [ ] Genuine staging passkey, account, and logout evidence for full application promotion.
-
 ## Sessions 422-423 — page readiness release — December 12, 2026
 
 - [x] Release the S422 page work: CI, staging and production content lane (release-s423-3031be7, live readback).
@@ -21,7 +22,6 @@
 - [x] Staging receiver limits tripled (3,072 files).
 - [x] Release path lists travel by file, past the 128 KB Linux cap.
 - [ ] Staging sign-in: cause unknown; Ark `01K9KBJ4IJ…` to Obelisk. Save a reason for every failed return.
-
 ## Founder request — AI/agent descriptions — December 11, 2026
 
 - [ ] Rewrite the AI- and agent-facing text (`/.well-known/llms.txt`, `llms-full.txt` and its shards, `/agents.json`, the `.ai/` pages, related JSON-LD) so it fully and currently describes the studio: mission, value proposition, branding, and the top projects and games (StatVault is now the featured hero). Derive counts and statuses from the registry rather than hand-writing them; keep CANON-028 (no founder name) and CANON-030 (expand acronyms).
@@ -30,7 +30,6 @@
 - [ ] Add a "Cinematic studios" group to that text, The Montage Showroom first (it launches first; no date). Approved one-liners: The Montage Showroom, "Cinematic films and montages that bring faith, history and the human spirit to life."; Somewhere Unseen, "Original story universes told through animated and cinematic films." Full approved paragraphs: docs/CREATIVE_DIRECTION_RECORD.md (Session 423). Unannounced titles stay private.
 - [ ] Remove the Voidfall companion staging URL from agents.json; give Envolt a page here.
 - [ ] Mobile: the fixed page sigil covers the /devlog/ banner text.
-
 ## Session 421 — release convergence — December 10, 2026
 
 Finished items: logs/WORK_LOG.md.
@@ -51,7 +50,6 @@ Finished items: logs/WORK_LOG.md.
 - [ ] Complete qualified production promotion/readback and final closeout/write-back.
 
 No genuine sign-in completion or production promotion is claimed. Previous task sections remain historical.
-
 ## Welcome and Vault home direction — December 9, 2026
 
 - [x] Record genuine partial passkey recognition and verified-identity/profile-setup state without claiming a completed account journey.
@@ -65,7 +63,6 @@ No genuine sign-in completion or production promotion is claimed. Previous task 
 - [ ] Complete qualified production promotion/readback and final closeout. Keep Ask paused and cost audit AUDIT-PENDING.
 
 Provider branding and owner-contract questions were delivered; delivery does not establish adoption. Durable419 / operational420 / historical SIL799 remain.
-
 ## Account sign-in repair — December 8, 2026
 
 - [x] Record the founder’s failed real passkey return without treating earlier prefetch tests as authentication acceptance.
@@ -75,7 +72,6 @@ Provider branding and owner-contract questions were delivered; delivery does not
 - [ ] Verify a genuine existing-account return, account menu, private access, account choice and logout.
 - [ ] Converge canonical public bytes, refresh exact backend corpus if changed, capture current visual evidence and pass required exact-source CI.
 - [ ] Complete native staging acceptance, qualified production deployment/readback and requested final closeout.
-
 ## Account and portal continuation — source repairs reviewed, release pending — December 8, 2026
 
 - [x] Implement and review the current source-owned installation and existing-account verification path; preserve historical authority records.
@@ -90,7 +86,6 @@ Provider branding and owner-contract questions were delivered; delivery does not
 - [ ] Restore Ask only by separate review after acceptance; cap0 and broad cost AUDIT-PENDING remain.
 
 Durable419 / operational420 / historical SIL799 are preserved. No full deployment is claimed.
-
 ## S419 Desk recovery — delivered
 
 - [x] Fresh startup and audit for this native invocation; S419 binding preserved.
@@ -106,29 +101,21 @@ Next, separately scoped:
 - [ ] [SIL:1 S419] Reuse the isolated artifact-retaining evaluation harness and verify real scheduled runs before starting replacement-model experiments.
 
 Scaffold: three selected Delivery outcomes done; replacement-model experiments not adopted.
-
 ## S418 founder closeout — 2026-12-03
 
 - [x] Deliver all22 personalized catalog identities; staging, production and exact-candidate CI verified.
 - [x] Reconcile context, creative direction, memory and partial outcome records for explicit closeout, including append-only score revision ordering.
 - [ ] Preserve and resume original account/provider outcomes with a trusted existing staging actor; fixture authorization is already recorded.
 - [ ] Run the new native goal's full arc after recovery; no prior session is borrowed as completion.
-
 ## Landing-page card identities — 2026-12-02
 
 Historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
-
 ## S418 recovery — current source acceptance pending — 2026-12-02
 
 - [x] Preserve all open tasks while repairing startup context and canonical source-byte drift.
 - [x] Identify the leftover automatic guide in actual images; retire its loader and retained cached URL under existing D-S369.1. Focused browser regression passes and rejects the old behavior.
 - [ ] Verify fresh rendered evidence for reopened outcome9, the complete source suite, current CI, staging and permitted production readback.
 - [ ] Complete remaining account/provider outcomes, including the authorized temporary isolated-staging fixtures; retain their separate scope and access gates.
-
-## S418 E7 final partial disposition — 2026-12-02T04:46:29+00:00
-
-Historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
-
 ## S418 partial verification checkpoint — 2026-12-01T22:51:08.148Z
 
 E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539` passed normal build,350 original reviews,215 mobile cases,full565 and normal main push. Compliance/accessibility/Lighthouse passed; primary E2E failed the Membership iPhone SE light comparison. Static seal passed; fresh predecessor capture failed before mutation, so activation remains pending. Agent inventory refresh/new source cycle and authorized image review remain next; no full-release acceptance.
@@ -137,11 +124,6 @@ E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539` passed normal build,350 original r
 - [x] Required primary E2E comparison passed for exact E7 on attempt1; historical E4 failure above is preserved.
 - [ ] Exact hosted acceptance/current frontend activation: E7 refused before mutation on concurrent shared-host peer drift; owner coordination remains.
 - [ ] Complete permitted native/provider and production outcomes; preserve existing holds and profile restrictions.
-
-## S418 Desk content production verification — 2026-12-01
-
-Historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
-
 ## S418 partial delivery — 2026-12-01
 
 - [x] Source repairs, current Worker staging, scoped pixels and evidence preservation.
@@ -179,9 +161,7 @@ S412–417 remain partial; recovery earns no release credit.
 
 Staging passed; auth/remaining waves pending. Evidence: docs/S416_VERIFICATION_LEDGER.json. History retains its scope.
 
-
 <!-- S415-active-waves -->
-
 ## S415 selected outcomes
 
 - [x] Current E4 full source, Lighthouse and accessibility passed (shared proof).
@@ -243,7 +223,6 @@ Future unselected followups:
 <!-- S410-local-runtime-acceptance -->
 ## S410 selected outcomes and release ownership
 
-
 Wave1 fresh startup/audit complete. Wave2 three selected L2 repairs locally verified. Wave3 combined-source/current staging/hosted/account acceptance and Wave4 main/production/readback/final closeout follow the live RELEASE_S410 ledger; they are not claimed complete by this writeback. Keep S410 lock/binding on continuation. No new audit or session on automatic continuation.
 
 Future unselected commitments:
@@ -281,7 +260,6 @@ Verified release: docs/RELEASE_S407.json. Future unselected:
 
 <!-- S406-explicit-closeout-2026-10-29 -->
 ## S406 explicit closeout
-
 
 Current acceptance: `docs/CLOSEOUT_S406_2026-10-29.json`. No new product work or score increase. The duplicated completed header is preserved byte-for-byte in [VaultSparkStudios.github.io-TASK_BOARD.2026-10-29T18-53-46-816Z.full.md](archive/task-board/2026-10-29-S406-explicit-closeout-budget/VaultSparkStudios.github.io-TASK_BOARD.2026-10-29T18-53-46-816Z.full.md).
 
@@ -329,7 +307,6 @@ Wave 2 · Both selected L2 outcomes — locally verified; Reference49/49, Chromi
 Wave 3 · Staging, full suite, push and production readback — authoritative state: docs/RELEASE_S400.json, waves[2].
 Wave 4 · Canonical closeout and final native audit — authoritative state: docs/RELEASE_S400.json, waves[3].
 
-
 Release and closeout are complete only when the corresponding ledger waves are complete and releaseAccepted is true; local verification alone does not establish deployment.
 
 - [ ] [SIL][S400] Coordinate an evidence-backed distinction between formatting-only source writes and actual pixel changes in visual freshness; existing mandatory gate remains enforced. Future selection only.
@@ -341,12 +318,10 @@ Wave 3 · Full S399 Pages promotion and 1,137-file readback — done.
 Wave 4 · S399 closeout records, checks, publication and cleanup — done. Release, readback, writebacks, intelligence, independent review, two complete547 suites, Ark and owned-process cleanup verified.
 
 - [ ] [SIL][S399] Verify Studio Ops acceptance of the planning-artifact timing classification reproduction; delivered cargo does not prove an applied fix. Future only.
-
 ## S398 — SI, offline gate
 
 - [ ] [SIL][S398] Staging lineage tolerant of publisher data drift.
 ## S397 — offline reliability
-
 
 - [ ] [SIL][S397] Reuse the canonical Pages broker in deploy-currency provider observations; the current Worker-token Pages probe returns403. Future selection only.
 ## S396 — dead internal references fixed and gated
@@ -862,7 +837,6 @@ Verification, S281 (do not re-derive):
 
 ---
 Completed S47–S61 tasks: [verbatim history](archive/TASK_BOARD_ARCHIVE.md#s418-recovery--completed-historical-taskboard-blocks--2026-12-02). All unfinished tasks remain on this board.
-
 ## Next (prior)
 
 - [ ] **Per-form Web3Forms keys** — create 3 separate keys in Web3Forms dashboard (join/, contact/, data-deletion/) for per-form lead tracking; update access_key values in each HTML [low priority]
@@ -959,7 +933,6 @@ Both selected local outcomes are accepted. Whole-project and release checks rema
 - [ ] [SIL][S403] Assess the separate shard-ledger byte-offset path before generalizing dated-ledger UTF-8 planning; future, unselected.
 - [ ] [SIL][S403] Verify Studio Ops adoption of the rotated-ledger pattern after Ark delivery; transport alone does not prove adoption. Future, unselected.
 
-
 <!-- S406-og-freshness -->
 ### S406 coverage freshness release prerequisite
 
@@ -992,9 +965,6 @@ Native invocation 01a1b213-67c9-7af0-9148-611b5d9cbc66, created 1793988988, stil
 - [ ] S412 isolated member/investor acceptance and authorized release promotion.
 
 Waves1–3 verified;4reference/account/release prerequisites unresolved;5full closeout pending.
-
-
-
 ## S418 resumed release waves — 2026-12-02
 
 - [x] Wave1: fresh original host facts; exact predecessor metadata refresh; no host mutation.
@@ -1003,8 +973,6 @@ Waves1–3 verified;4reference/account/release prerequisites unresolved;5full cl
 - [ ] Wave4: original guarded staging installation, applicable account evidence and permitted production promotion/readback.
 
 Final operational receipts retain their actual candidate identity. No future pass or full completion is claimed here. Kit and unattended Desk dependencies remain open.
-
-
 ## S418 current continuation — 2026-12-02
 
 - [x] Qualify and push E8: normal build,full565 and all four hosted workflows passed.
@@ -1014,8 +982,6 @@ Final operational receipts retain their actual candidate identity. No future pas
 - [ ] Verify owner repair of unattended Desk authoring and finish Kit cleanup when private access exists.
 
 These entries report actual E8 results; they do not confer acceptance on a later candidate.
-
-
 ## S418 current approval handoff — 2026-12-02
 
 - [x] Explicit archive format repair; strict real-inventory and negative checks.
@@ -1028,7 +994,6 @@ These entries report actual E8 results; they do not confer acceptance on a later
 - [ ] Complete Kit cleanup when private access exists and verify the Desk authoring owner repair.
 
 No live/native/provider/production acceptance or full arc closeout is inferred from offline code readiness.
-
 
 ### S419 closing acceptance
 
