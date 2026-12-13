@@ -1,3 +1,15 @@
+# Latest Handoff — Session 424
+
+## Where We Left Off (Session 424)
+
+- Shipped: Desk copy checker recognizes complete Discovery catalog IDs and preserves ordinary shouting checks. The homepage launch-age observation now matches the standard build.
+- Tests: 1823 unit cases passed across the original run and a focused retry of one Git-read failure. The 102 copy checks, 215 current mobile checks, 56 Desk captures, 14 compiled-homepage captures, three required workflows, and independent review passed. Doctor found zero blocking failures.
+- Deploy: Candidate fab42406e passed required E2E, Lighthouse and Accessibility. The Desk release was staged and verified before production run 49056216920. Both environments returned the Serpens Anchor article, the launch announcement, the dated cadence report, and a feed entry for the article. The full application identity hold is still active.
+
+Session Intent: recover the S423 follow-up and verify its Desk publication before the new arc.
+
+Next: run the fresh arc. Full application promotion requires a current installer qualification and a genuine native account journey.
+
 # Latest Handoff — Session 423
 
 ## Where We Left Off (Session 423)

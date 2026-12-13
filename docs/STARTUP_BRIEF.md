@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-13 (last closed Session 423; active/next Session 424) -->
-<!-- semantic-freshness: hash=4d7c29535f201bb3 next=424 silSession=423 silScore=791 handoff=423 tests=- -->
+<!-- generated-at: 2026-12-13 (last closed Session 424; active/next Session 425) -->
+<!-- semantic-freshness: hash=e5ac827987a48bff next=425 silSession=424 silScore=810 handoff=424 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 423 · active/next Session 424 · generated 2026-12-13.
+> **Fast-boot brief** — last closed Session 424 · active/next Session 425 · generated 2026-12-13.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,12 +15,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 424 · 2026-12-13 · FOUNDER MODE                         ║
+║  Session 425 · 2026-12-13 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S423) - WHAT SHIPPED ══════════════════════════╗
-║  S423: release 3031be70 (with the prior session page work) pass  ║
+╔══ LAST SESSION (S424) - WHAT SHIPPED ══════════════════════════╗
+║  S424 recovered the late-night Desk edition. Candidate fab42406  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -41,28 +41,28 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    791/1000   ██████████████████░░░░░░   79%                     ║
-║    SIL v3.0  ·  Avg3: 796.7  ·  Velocity 7→                      ║
-║    Last active: 1d  ·  Last closeout: 1d  ·  (active = newest…   ║
+║    810/1000   ███████████████████░░░░░   81%                     ║
+║    SIL v3.0  ·  Avg3: 800.3  ·  Velocity 2→                      ║
+║    Last active: 0d  ·  Last closeout: 0d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
 ║    Dev Health        87    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Alignment         84    ████████░░  ▇▇▇▇▇▇▆▆ →                ║
-║    Momentum          84    ████████░░  ▇▇▇▇▅▅▆▆ →                ║
-║    Engagement        70    ███████░░░  ▇▇▇▇▆▆▅▅ →                ║
-║    Process Qual      60    ██████░░░░  ▇▇▇▇▅▃▅▅ →                ║
-║    Coherence         83    ████████░░  ········ →                ║
-║    Security          82    ████████░░  ········ →                ║
-║    Ecosystem         85    █████████░  ········ →                ║
-║    Capital           70    ███████░░░  ········ →                ║
-║    Automation        86    █████████░  ········ →                ║
+║    Alignment         84    ████████░░  ▇▇▇▇▇▆▆▆ →                ║
+║    Momentum          86    █████████░  ▇▇▇▅▅▆▆▇ →                ║
+║    Engagement        70    ███████░░░  ▇▇▇▆▆▅▅▅ →                ║
+║    Process Qual      66    ███████░░░  ▇▇▇▅▃▅▅▅ →                ║
+║    Coherence         84    ████████░░  ········ →                ║
+║    Security          84    ████████░░  ········ →                ║
+║    Ecosystem         86    █████████░  ········ →                ║
+║    Capital           75    ████████░░  ········ →                ║
+║    Automation        88    █████████░  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 423 ═══════════════════════════╗
-║  Shipped:  7 items across 4 groups — page controls and contrast  ║
+╔══ WHERE WE LEFT OFF  ·  Session 424 ═══════════════════════════╗
+║  Shipped:  Desk copy checker recognizes complete Discovery cata  ║
 ║  Tests:    Source UNVERIFIED: 147/566 steps; partial (changed…   ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -75,7 +75,7 @@
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠  Tests         Source UNVERIFIED: 147/566 steps; partial…     ║
-║  ✓  Velocity      7   ·  Debt: →                                 ║
+║  ✓  Velocity      2 →  ·  Debt: →                                ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   49d                                            ║
 ║  ✓  IGNIS         45695 FORGE  ·  6d old                         ║
@@ -109,32 +109,32 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
-║  Velocity:   ▂▂▂▄  7→  (last 5 sessions)                         ║
+║  Velocity:   ▂▂▂▄  2→  (last 5 sessions)                         ║
 ║  Intent:     ?% achieved last 5                                  ║
 ║  Streak:     — (last intent not achieved)                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  785/1000  (↓6 vs current 791)                       ║
-║  At-risk:    Security Posture Δ-6 · Capital Efficiency Δ-3       ║
-║  Calibration: MAE 264.3 over last 10 forecasts                   ║
+║  Projected:  787/1000  (↓23 vs current 810)                      ║
+║  At-risk:    Security Posture Δ-6 · Momentum Δ-4 · Capital…      ║
+║  Calibration: MAE 266.4 over last 10 forecasts                   ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Run the real content gate (check-content-h  ║
-║        Run the real content gate (check-content-hotfix-gate.mjs  ║
+║   96  [PRODUCT]      Exercise the scheduled publication copy ga  ║
+║        Exercise the scheduled publication copy gate before the   ║
 ║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   94  [AI]           Founder: passkey account check on staging;  ║
-║        Founder: passkey account check on staging; admin allowli  ║
+║   93  [PRODUCT]      Separate the dated freshness report check   ║
+║        Separate the dated freshness report check from the curre  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Founder: approve the WEB-25 remainder (vie  ║
-║        Founder: approve the WEB-25 remainder (views, admin guar  ║
+║   90  [PRODUCT]      Genuine staging passkey, account, and logo  ║
+║        Genuine staging passkey, account, and logout evidence fo  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Staging sign-in: cause unknown; Ark 01K9KB  ║
-║        Staging sign-in: cause unknown; Ark 01K9KBJ4IJ… to Obeli  ║
+║   87  [PRODUCT]      Run the real content gate (check-content-h  ║
+║        Run the real content gate (check-content-hotfix-gate.mjs  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 423 · active/next Session 424 · 2026-12-13*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 424 · active/next Session 425 · 2026-12-13*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

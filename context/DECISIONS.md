@@ -1585,3 +1585,7 @@ Founder approved. Ten functions lost signed-out access and nine of them have no 
 ## D-S423.6 — Discovery launches on The Desk; staging release limits tripled — 2026-12-12
 
 Founder approved both. The Desk announces Science, Research and Discovery in its next edition, then covers one catalog record a day with its claim level shown. The staging receiver's archive, total, file-count and manifest limits are three times their old values in the repo and on the host; per-file limits and path rules did not change.
+
+## D-S424.1 — Discovery catalog IDs are complete tokens — 2026-12-13
+
+The Desk copy check lets a complete Discovery catalog ID break an acronym run. Partial IDs and suffixed uppercase compounds remain subject to the normal copy-quality rules. Hosted and live readbacks track the article release independently from the cadence snapshot.

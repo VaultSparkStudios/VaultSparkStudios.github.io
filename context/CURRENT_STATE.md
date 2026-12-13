@@ -1,3 +1,9 @@
+## Session 424 — Desk edition recovered — 2026-12-13
+
+The previous Desk edition was on main but failed before staging. The copy checker now accepts complete Discovery record IDs, and the edition is live on staged and production Desk content.
+
+Candidate fab42406e passed required E2E, Lighthouse and Accessibility. The Desk release was staged and verified before production run 49056216920. Both environments returned the Serpens Anchor article, the launch announcement, the dated cadence report, and a feed entry for the article. The full application identity hold is still active.
+
 ## Sessions 422-423 — page readiness release live on the production content lane — December 12, 2026 (UTC)
 
 Release release-s423-3031be7 (candidate f0c7957e, evidence-only seal 3031be70) passed the required E2E, Lighthouse and Accessibility workflows on its tag. The local gate passed except the entity-graph comparison, which differs only because the upstream registry text holds internal notes; the committed public wording is kept.

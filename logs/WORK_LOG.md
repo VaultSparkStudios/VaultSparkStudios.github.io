@@ -899,3 +899,10 @@ S422 ended without a push when usage ran out and the PC restarted. S423 rebased 
 - Sent staging sign-in notes to Obelisk and Studio Ops over Ark. Cause still unknown.
 - Open: staging receiver limit (founder approval), Discovery launch date (founder), sign-in retest.
 - Founder approved both open items: Discovery switched on, and the staging receiver limits tripled on the host and in the repo (host self-test passed after install; the installer's own pre-swap self-test had not run, because it needs a repo settings file).
+
+### Session 424 — 2026-12-13 — recover Desk publication
+
+- Verified S423's release and closeout as ancestors of remote main and sampled public contact, privacy, terms, and homepage.
+- Preserved failed Desk run 49034689992. The validator misread a complete Discovery ID as an unknown acronym. Fixed the complete-ID token boundary and refreshed the dated cadence snapshot.
+- Candidate fab42406e passed required E2E, Lighthouse and Accessibility. The Desk release was staged and verified before production run 49056216920. Both environments returned the Serpens Anchor article, the launch announcement, the dated cadence report, and a feed entry for the article. The full application identity hold is still active.
+- Native passkey acceptance and the unrelated queued AI-facing rewrite remain open.

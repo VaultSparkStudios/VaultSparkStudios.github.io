@@ -1,3 +1,9 @@
+## Session 424 truth refresh — 2026-12-13
+
+Candidate fab42406e passed required E2E, Lighthouse and Accessibility. The Desk release was staged and verified before production run 49056216920. Both environments returned the Serpens Anchor article, the launch announcement, the dated cadence report, and a feed entry for the article. The full application identity hold is still active.
+
+The dated cadence report proves the corpus observation date. The build receipts and page readbacks prove publication. No account journey, Worker rollout, or production identity policy change was verified.
+
 ## Session 421 truth refresh — December 10, 2026
 
 Production content-lane head is 45ff5b8 (run 48592599116), byte-verified against the Pages origin: 1238/1394 identical, 0 content-lane differences. Identity-held paths and the Worker remain at the 69b4772b baseline; production is not a full application promotion. Staging serves 45ff5b8. Production Worker route provenance was re-observed 9/9 on 2026-12-10T14:31Z. Main's newest release commit has no CI run of its own: the required checks ran on tag release-s421-45ff5b8 (same tree minus the landing merge and closeout write-back). Engagement and conversion were not measured this session.

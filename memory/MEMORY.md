@@ -30,3 +30,5 @@ Historical S370 acceptance: production `ee8db4f7f`, Pages `37807641227`; see [S3
 
 
 - [S370 Spark/Desk follow-through](S370-followthrough.md): corner buddy, overview-before-art, full reaction names, digest delivery evidence and repeated-closeout rules.
+
+- [S424](S424.md) — Discovery ID copy gate and staged Desk publication readback.

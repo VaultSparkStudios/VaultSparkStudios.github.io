@@ -1,3 +1,11 @@
+## Session 424 — Desk recovery
+
+- [x] Confirm previous release and closeout on main and sample the S423 public changes.
+- [x] Recover and verify the delayed Discovery edition on staging and production.
+- [ ] [SIL] Exercise the scheduled publication copy gate before the corpus leaves the writer job.
+- [ ] [SIL] Separate the dated freshness report check from the current daily cadence check.
+- [ ] Genuine staging passkey, account, and logout evidence for full application promotion.
+
 ## Sessions 422-423 — page readiness release — December 12, 2026
 
 - [x] Release the S422 page work: CI, staging and production content lane (release-s423-3031be7, live readback).
