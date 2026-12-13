@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T06:07:20.781Z",
+  "generatedAt": "2026-12-13T06:38:04.063Z",
   "generatedBy": "scripts/build-geo-vitals.mjs",
   "publicSafe": true,
   "note": "Per-country field vitals from real visits. Countries under 3 samples are bucketed as \"other\" (privacy). Rows under 20 samples are confidence:\"low\" — render those as \"insufficient samples\", not as a measurement. dataWindow reports when the underlying visits actually happened; readers must surface staleness rather than trusting generatedAt.",
@@ -8,36 +8,69 @@
   "confidenceSamples": 20,
   "dataWindow": {
     "firstDay": "2026-05-25",
-    "lastDay": "2026-07-02",
-    "days": 38
+    "lastDay": "2026-12-13",
+    "days": 69
   },
   "countries": [
     {
       "country": "US",
-      "samples": 464,
-      "lcpP75": 992,
-      "ttfbP75": 157,
+      "samples": 595,
+      "lcpP75": 1100,
+      "ttfbP75": 166,
       "confidence": "high",
       "colos": [
         "ATL",
+        "BGR",
         "BOS",
+        "CDG",
+        "CLT",
         "CMH",
         "DEN",
         "DFW",
+        "DUB",
         "EWR",
         "IAD",
         "LAX",
         "MCI",
+        "MSP",
         "ORD",
+        "PDX",
+        "PHX",
+        "PIT",
         "SEA",
-        "SJC"
+        "SJC",
+        "STL",
+        "YYZ"
+      ]
+    },
+    {
+      "country": "TR",
+      "samples": 18,
+      "lcpP75": 1228,
+      "ttfbP75": 307,
+      "confidence": "low",
+      "colos": [
+        "AMS",
+        "FRA"
+      ]
+    },
+    {
+      "country": "CA",
+      "samples": 15,
+      "lcpP75": 1560,
+      "ttfbP75": 520,
+      "confidence": "low",
+      "colos": [
+        "BOS",
+        "YVR",
+        "YYZ"
       ]
     },
     {
       "country": "GB",
-      "samples": 8,
-      "lcpP75": 1388,
-      "ttfbP75": 437,
+      "samples": 9,
+      "lcpP75": 968,
+      "ttfbP75": 337,
       "confidence": "low",
       "colos": [
         "LHR",
@@ -54,17 +87,6 @@
         "BOM",
         "BOS",
         "SIN"
-      ]
-    },
-    {
-      "country": "CA",
-      "samples": 6,
-      "lcpP75": 9960,
-      "ttfbP75": 1286,
-      "confidence": "low",
-      "colos": [
-        "YVR",
-        "YYZ"
       ]
     },
     {
@@ -99,6 +121,26 @@
       ]
     },
     {
+      "country": "ES",
+      "samples": 4,
+      "lcpP75": 1280,
+      "ttfbP75": 417,
+      "confidence": "low",
+      "colos": [
+        "MAD"
+      ]
+    },
+    {
+      "country": "BR",
+      "samples": 3,
+      "lcpP75": 36068,
+      "ttfbP75": 538,
+      "confidence": "low",
+      "colos": [
+        "GRU"
+      ]
+    },
+    {
       "country": "NL",
       "samples": 3,
       "lcpP75": 2992,
@@ -109,36 +151,37 @@
       ]
     },
     {
-      "country": "TR",
+      "country": "VN",
       "samples": 3,
-      "lcpP75": 764,
-      "ttfbP75": 307,
+      "lcpP75": 610,
+      "ttfbP75": 124,
       "confidence": "low",
       "colos": [
-        "FRA"
+        "SIN"
       ]
     },
     {
       "country": "other",
-      "samples": 21,
-      "lcpP75": 1284,
-      "ttfbP75": 538,
+      "samples": 24,
+      "lcpP75": 1584,
+      "ttfbP75": 617,
       "confidence": "high",
       "colos": [
         "ARN",
         "BOM",
         "BRU",
         "BUD",
+        "CDG",
         "DME",
         "FCO",
         "FRA",
-        "GRU",
+        "GBE",
         "LIS",
-        "MAD",
         "MNL",
         "MRS",
         "PRG",
         "SIN",
+        "SYD",
         "WAW"
       ]
     }

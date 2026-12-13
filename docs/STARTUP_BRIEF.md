@@ -69,7 +69,7 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no ledger measurement yet this session — a byte estimate…    ║
+║     no session lock — agent identity unavailable, so there is…   ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -80,16 +80,16 @@
 ║  ⛔  Context age   49d                                            ║
 ║  ✓  IGNIS         45695 FORGE  ·  6d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   30/38 (79%) → ▄▄▄▄▄▄▄▄                          ║
+║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.209  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  3d old (2026-12-09)                            ║
+║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ✓  Codex trust   trusted project active                         ║
+║  ⚠  Codex trust   local hooks/config not trusted                 ║
 ║  ⚠  Canon adopt.  8/59 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -124,17 +124,17 @@
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Investigate a reusable exact-source releas  ║
-║        Investigate a reusable exact-source release receipt for   ║
+║   93  [PRODUCT]      Confirm the immutable staging receipt, his  ║
+║        Confirm the immutable staging receipt, history, and cont  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Genuine staging passkey, account, and logo  ║
-║        Genuine staging passkey, account, and logout evidence fo  ║
+║   87  [PRODUCT]      Investigate a reusable exact-source releas  ║
+║        Investigate a reusable exact-source release receipt for   ║
 ║                                                                  ║
 ║   86  [VERIFY]       Qualify current staging identity installat  ║
 ║        Qualify current staging identity installation and verify  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Run the real content gate (check-content-h  ║
-║        Run the real content gate (check-content-hotfix-gate.mjs  ║
+║   84  [PRODUCT]      Genuine staging passkey, account, and logo  ║
+║        Genuine staging passkey, account, and logout evidence fo  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
