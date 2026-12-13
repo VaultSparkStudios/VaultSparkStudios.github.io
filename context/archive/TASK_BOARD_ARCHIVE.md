@@ -1733,8 +1733,8 @@ Final closing source, required CI, actual main push, staging/production deployme
 
 ## S418 E7 final partial disposition — 2026-12-02T04:46:29+00:00
 
-Historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
+Historical checkpoint preserved in [handoff archive](../HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
 
 ## S418 Desk content production verification — 2026-12-01
 
-Historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
+Historical checkpoint preserved in [handoff archive](../HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
