@@ -300,7 +300,7 @@ function selfTest() {
       } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
     })()],
     ['S373: browser-read and build-time data stay on the full gate', ['data/ignis-search-index.json', 'data/lqip-map.json', 'data/perf-history.ndjson'].every((p) => classifyPath(p) === 'blocked')],
-    ['the four discovery roots are allowed BY EXACT PATH', ['sitemap.xml','robots.txt','agents.json','.well-known/llms.txt'].every((p) => classifyPath(p) === 'content')],
+    ['public discovery roots and full corpus aliases are allowed BY EXACT PATH', ['sitemap.xml', 'robots.txt', 'agents.json', '.well-known/llms.txt', '.well-known/llms-full.txt', 'llms-full.txt'].every((p) => classifyPath(p) === 'content')],
     ['other discovery-shaped paths remain blocked', classifyPath('other.xml') === 'blocked' && classifyPath('.well-known/other.txt') === 'blocked'],
     ['other ndjson stays blocked', classifyPath('api/private.ndjson') === 'blocked' && classifyPath('data/rum-history.ndjson') === 'blocked' && classifyPath('data/staging-deploy-history2.ndjson') === 'blocked'],
     ['UNRECOGNISED TYPES FAIL CLOSED', classifyPath('weird/thing.wasm') === 'blocked' && classifyPath('Makefile') === 'blocked'],

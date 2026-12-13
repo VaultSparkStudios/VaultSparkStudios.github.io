@@ -312,10 +312,11 @@ jobs:
           BASELINE: ${{ steps.content-baseline.outputs.baseline }}
           DESK_ONLY: ${{ inputs.confirm_desk }}
           CONTENT_ONLY: ${{ inputs.confirm_content }}
+          HOTFIX_ONLY: ${{ inputs.confirm_hotfix }}
         run: |
           set -euo pipefail
-          if [ "$DESK_ONLY" = "true" ] && [ "$CONTENT_ONLY" = "true" ]; then
-            echo "Desk and broad content lanes cannot be combined" >&2
+          if [ "$HOTFIX_ONLY" = "true" ] || { [ "$DESK_ONLY" = "true" ] && [ "$CONTENT_ONLY" = "true" ]; }; then
+            echo "Select exactly one content promotion mode" >&2
             exit 1
           fi
           [[ "$BASELINE" =~ ^[0-9a-f]{40}$ ]] || { echo "Missing resolved artifact baseline" >&2; exit 1; }
@@ -391,9 +392,9 @@ jobs:
           fi
 
       - name: Validate discovery content partition
-        if: steps.content-refs.outputs.allowed == 'true'
+        if: steps.hotfix-gate.outputs.allowed == 'true' || steps.content-refs.outputs.allowed == 'true'
         env:
-          LANE_PATHS_FILE: ${{ steps.content-refs.outputs.paths_file }}
+          LANE_PATHS_FILE: ${{ steps.content-refs.outputs.paths_file || steps.hotfix-gate.outputs.paths_file }}
         run: node scripts/check-discovery-content-lane.mjs --paths-file "$LANE_PATHS_FILE" --json-out .cache/discovery-content-result.json
 
       - name: Build clean dist (admitted compiled artifact or legacy source)
@@ -610,9 +611,9 @@ jobs:
         run: node scripts/check-served-feed-content-type.mjs
 
       - name: Verify served discovery content partition
-        if: steps.content-refs.outputs.allowed == 'true'
+        if: steps.hotfix-gate.outputs.allowed == 'true' || steps.content-refs.outputs.allowed == 'true'
         env:
-          LANE_PATHS_FILE: ${{ steps.content-refs.outputs.paths_file }}
+          LANE_PATHS_FILE: ${{ steps.content-refs.outputs.paths_file || steps.hotfix-gate.outputs.paths_file }}
         run: node scripts/check-discovery-content-lane.mjs --paths-file "$LANE_PATHS_FILE" --origin https://vaultsparkstudios-website.pages.dev
 
       # S313: /news previously reached origin while a reader still saw the old

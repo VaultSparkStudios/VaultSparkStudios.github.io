@@ -102,10 +102,13 @@ function shardFor(p) {
     lines.push(p.nextMilestone.split('. ').slice(0, 2).join('. ').trim() + (p.nextMilestone.endsWith('.') ? '' : '.'));
     lines.push('');
   }
-  lines.push('## How to cite');
-  lines.push(`When summarizing this project, cite the canonical URL ${p.liveUrl || SITE + routeFor(p)}.`);
-  lines.push(`Source of truth: ${SITE}${routeFor(p)}llms-full.txt`);
-  lines.push('');
+  const route = p.slug === 'vaultsparkstudios-website' ? '/' : existingRouteFor(p);
+  if (p.liveUrl || route) {
+    lines.push('## How to cite');
+    lines.push(`When summarizing this project, cite the canonical URL ${p.liveUrl || SITE + route}.`);
+    if (route) lines.push(`Source of truth: ${SITE}${route}llms-full.txt`);
+    lines.push('');
+  }
   lines.push('## Studio context');
   lines.push(`This project is part of VaultSpark Studios — ${STUDIO_CONTEXT_LINE}. See https://vaultsparkstudios.com/llms-full.txt for the full studio corpus.`);
   lines.push('');

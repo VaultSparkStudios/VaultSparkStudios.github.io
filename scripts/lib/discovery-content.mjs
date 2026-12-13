@@ -2,7 +2,9 @@ import crypto from 'node:crypto';
 
 export const DISCOVERY_PATHS = Object.freeze([
   '.well-known/llms.txt',
+  '.well-known/llms-full.txt',
   'agents.json',
+  'llms-full.txt',
   'robots.txt',
   'sitemap.xml',
 ]);
@@ -21,8 +23,12 @@ export function validateDiscoveryBundle(read) {
   if (!text['robots.txt'].includes('Allow: /.well-known/llms.txt')) findings.push('robots.txt does not allow the llms discovery file');
   if (agents?.discovery?.sitemap !== 'https://vaultsparkstudios.com/sitemap.xml') findings.push('agents.json sitemap pointer is incoherent');
   if (agents?.discovery?.llmsTxt !== 'https://vaultsparkstudios.com/.well-known/llms.txt') findings.push('agents.json llms.txt pointer is incoherent');
+  if (agents?.discovery?.llmsFull !== 'https://vaultsparkstudios.com/.well-known/llms-full.txt') findings.push('agents.json llms-full.txt pointer is incoherent');
   if (!text['.well-known/llms.txt'].includes('https://vaultsparkstudios.com/api/citation.json')) findings.push('llms.txt omits the canonical citation feed');
-  if (/localhost|127\.0\.0\.1|staging\.vaultsparkstudios/i.test(Object.values(text).join('\n'))) findings.push('discovery bundle contains a non-production origin');
+  if (!text['llms-full.txt'].startsWith(text['.well-known/llms.txt']) || text['llms-full.txt'].length <= text['.well-known/llms.txt'].length || text['llms-full.txt'] !== text['.well-known/llms-full.txt']) {
+    findings.push('public full corpus aliases must match and include the discovery index');
+  }
+  if (/localhost|127\.0\.0\.1|staging\.(?:vaultsparkstudios|voidfall-companion\.pages\.dev)/i.test(Object.values(text).join('\n'))) findings.push('discovery bundle contains a non-production origin');
   const leaves = DISCOVERY_PATHS.map((path) => ({ path, sha256: sha256(Buffer.from(text[path])), bytes: Buffer.byteLength(text[path]) }));
   const manifestRoot = sha256(Buffer.from(leaves.map((leaf) => `${leaf.path}\0${leaf.sha256}\0${leaf.bytes}`).join('\n')));
   return { ok: findings.length === 0, findings, leaves, manifestRoot, urlCount: locations.length };

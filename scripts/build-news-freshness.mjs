@@ -11,6 +11,29 @@ const OUT = path.join(ROOT, 'api', 'news-desk-freshness.json');
 const loadDays = () => fs.readdirSync(DAYS).filter((name) => name.endsWith('.json')).sort()
   .map((name) => JSON.parse(fs.readFileSync(path.join(DAYS, name), 'utf8')));
 
+const renderReport = (value) => `${JSON.stringify(value, null, 2)}\n`;
+
+function freshnessDrift(actual, days, current) {
+  let generatedAt;
+  try {
+    generatedAt = JSON.parse(actual)?.generatedAt;
+  } catch {
+    return 'dated report is missing or invalid JSON';
+  }
+  if (typeof generatedAt !== 'string' || !ISO_DATE_RE.test(generatedAt)) return 'invalid observation date';
+  const observedAt = new Date(`${generatedAt}T00:00:00Z`);
+  if (Number.isNaN(observedAt.getTime()) || observedAt.toISOString().slice(0, 10) !== generatedAt || generatedAt > current.generatedAt) {
+    return 'invalid or future observation date';
+  }
+  // Reproduce the dated report from the current corpus. At midnight the age
+  // can change without changing cadence. A cadence transition needs a fresh report.
+  const observed = deriveDeskFreshness(days, { now: observedAt });
+  if (observed.latestEditionDate && observed.latestEditionDate > generatedAt) return 'edition is newer than the observation';
+  if (actual !== renderReport(observed)) return 'dated report does not match the edition corpus';
+  if (observed.state !== current.state) return `cadence changed from ${observed.state} to ${current.state}`;
+  return null;
+}
+
 function selfTest() {
   const day = (date) => ({ date, simulated: false });
   const now = new Date('2026-08-16T12:00:00Z');
@@ -27,6 +50,19 @@ function selfTest() {
     ['periodic and paused evidence fail the publisher postcondition', !cadenceSatisfied(periodic) && !cadenceSatisfied(paused)],
   ];
   const corpus = [day('2026-08-15')];
+  const report = renderReport(deriveDeskFreshness(corpus, { now: new Date('2026-08-15T23:59:00Z') }));
+  const checkReport = (actual, days = corpus, time = now) => freshnessDrift(actual, days, deriveDeskFreshness(days, { now: time }));
+  cases.push(
+    ['a dated daily report stays valid across UTC midnight', checkReport(report) === null],
+    ['a simulated later edition does not invalidate a dated report', checkReport(report, [...corpus, { date: '2026-08-16', simulated: true }]) === null],
+    ['a newly published edition invalidates an old report', checkReport(report, [...corpus, day('2026-08-16')]) !== null],
+    ['a report cannot observe an edition before its date', checkReport(renderReport(daily).replace('2026-08-16', '2026-08-15'), [day('2026-08-16')]) === 'edition is newer than the observation'],
+    ['a stale daily label fails at the periodic transition', checkReport(report, corpus, new Date('2026-08-17T00:00:00Z')) === 'cadence changed from daily to periodic'],
+    ['a stale periodic label fails when the Desk becomes paused', checkReport(renderReport(deriveDeskFreshness(corpus, { now: new Date('2026-08-21') })), corpus, new Date('2026-08-22')) === 'cadence changed from periodic to paused'],
+    ['missing or invalid JSON cannot pass', checkReport('') !== null && checkReport('{') !== null],
+    ['impossible and future dates cannot pass', checkReport(report.replace('2026-08-15', '2026-02-30')) !== null && checkReport(report.replace('2026-08-15', '2026-08-17')) !== null],
+    ['tampering with the observed age cannot pass', checkReport(report.replace('"ageDays": 0', '"ageDays": 1')) !== null],
+  );
   const before = renderStaticDeskEvidence(corpus);
   const oldDate = globalThis.Date;
   let after;
@@ -169,16 +205,16 @@ function main() {
     return;
   }
   const value = deriveDeskFreshness(days);
-  const rendered = `${JSON.stringify(value, null, 2)}\n`;
   if (process.argv.includes('--check')) {
     const actual = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-    if (actual !== rendered) {
-      console.error('news freshness drift: public cadence no longer matches the latest edition; run node scripts/build-news-freshness.mjs and regenerate news pages');
+    const drift = freshnessDrift(actual, days, value);
+    if (drift) {
+      console.error(`news freshness drift: ${drift}; run node scripts/build-news-freshness.mjs and regenerate news pages`);
       process.exit(1);
     }
     console.log(`news freshness: ${value.state} · latest ${value.latestEditionDate || 'none'} · age ${value.ageDays ?? 'unknown'}d`);
   } else {
-    fs.writeFileSync(OUT, rendered);
+    fs.writeFileSync(OUT, renderReport(value));
     console.log(`news freshness -> ${value.state} · latest ${value.latestEditionDate || 'none'} · age ${value.ageDays ?? 'unknown'}d`);
   }
   if (process.argv.includes('--require-daily') && !cadenceSatisfied(value)) {

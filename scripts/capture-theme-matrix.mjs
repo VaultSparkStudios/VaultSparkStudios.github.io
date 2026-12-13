@@ -426,6 +426,7 @@ function captureSourceFiles(routes) {
     'scripts/capture-theme-matrix.mjs', 'scripts/lib/visual-capture-provenance.mjs', 'scripts/check-visual-review-receipt.mjs',
     ...(routes.includes('/projects/') ? ['assets/projects-card-identities.css', 'scripts/lib/project-card-identities.mjs', 'scripts/build-projects-catalog.mjs'] : []),
     ...(routes.includes('/games/') ? ['assets/games-card-identities.css', 'scripts/derive-registry-surfaces.mjs'] : []),
+    ...(routes.includes('/stats/ecosystem/') ? ['api/ecosystem-stats.json', 'assets/ecosystem-stats.js'] : []),
     ...routes.map((route) => route === '/' ? 'index.html' : `${route.slice(1)}index.html`),
   ].filter((file) => fs.existsSync(path.join(ROOT, file)));
 }

@@ -1,3 +1,39 @@
+<!-- source: docs/AUDIT_2026-12-13.json · Session 425 -->
+# S425 supported release implementation
+
+Run the publisher gate change first, then the dated cadence check and the public discovery fix. Verify each change locally, then qualify the release candidate and read back the corrected public artifacts after staging and production promotion.
+
+1. **desk-precommit-copy-gate — L2**
+
+   Run the existing copy-quality checker in the fail-closed scheduled publisher decision step, before its corpus commit.
+
+   Readers can open editions that the Desk announces in its feed.
+
+   The publisher decision step invokes the existing checker before the commit. Historical Discovery identifiers pass and fixture copy failures still reject.
+
+2. **desk-dated-freshness-check — L2**
+
+   Validate the stored observation date, reconstruct its exact bytes against the current edition corpus, and check whether the current cadence state has changed. Keep the stricter daily and same-day assertions independent.
+
+   Readers and operators can tell whether a dated report describes the edition corpus and whether the cadence remains current.
+
+   A reproducible still-daily report survives midnight. Future or malformed dates, tampering, newer editions and cadence transitions still fail. Daily and exact-edition requirements retain their existing tests.
+
+3. **remove-voidfall-stage-discovery-link — L2**
+
+   At the existing public ecosystem filter, exclude the known staging destination from the public live URL. Regenerate discovery and dependent public outputs with the existing builders, and verify the advertised routes still resolve.
+
+   An agent can discover project status without sending readers to a testing host.
+
+   The public project row preserves its registry status without a testing URL. Agents and language-model corpora omit the staging destination while legitimate live project URLs remain present. Staging and production return the corrected discovery artifacts.
+
+   Promote both public full-corpus aliases together using the existing discovery release verification. Verify their exact served bytes and inspect the corresponding Voidfall card on the ecosystem stats page.
+
+The existing identity acceptance work continues separately. The current decision requires an authentic sign-in and sign-out.
+
+<details>
+<summary>Previous implementation record</summary>
+
 # S419 Desk reliability — delivered
 
 Three selected outcomes are verified: coherent staging/content delivery; normal hosted Workers Free authoring and publication; truthful legacy availability diagnostics.
@@ -80,3 +116,5 @@ A real sufficient draft was authored by the included Max route, then correctly r
 ### S419 closing result authority
 
 Final closing source, required CI, actual main push, staging/production deployment and retained-content readback are governed by [the S419 closing evidence receipt](../docs/visual-qa/S419-CLOSEOUT-RESULT.json). Until that receipt exists and reports the relevant acceptance, no final publication is inferred. This stable evidence reference permits actual deployment results to be recorded after source qualification without changing the reviewed application or pretending future success. The three Desk recovery outcomes remain delivered; the original full application stays partial on its affected authenticated journeys. No separate Obelisk owner signature is a deployment requirement. Non-Desk runtime projections stay with that application hold; the preservation-capable Desk release is the selected release path.
+
+</details>

@@ -6,9 +6,34 @@
 // `--record` now writes a `premiseGate` block into the sidecar; this module judges that
 // record against the session's start_head. Pure: the caller gathers git facts.
 import crypto from 'node:crypto';
-import { sessionStartOf } from './session-trailer.mjs';
+import { sessionStartOf, sessionTrailerValue } from './session-trailer.mjs';
 
 export const PREMISE_GATE_SCHEMA = 'premise-gate/v1';
+
+/** Seal the exact commit observed across the startup drain against its owner receipt. */
+export function bindStartupPropagation({ receipt, slug, lockText, startHead, beforeHead, afterHead, receiptAt }) {
+  const session = sessionTrailerValue(lockText);
+  const sessionNumber = Number(session?.match(/^S(\d+) @/)?.[1]);
+  if (!session || !slug || !startHead || beforeHead !== startHead || !afterHead || afterHead === beforeHead
+    || receipt?.slug !== slug || receipt.commit !== afterHead || receipt.durability !== 'committed'
+    || receipt.recipientSessionSource !== 'lock' || receipt.recipientSession !== sessionNumber
+    || (receiptAt != null && receipt.at !== receiptAt)
+    || !(Date.parse(receipt.at) >= Date.parse(sessionStartOf(session)))) return null;
+  return { schemaVersion: 1, slug, startHead, commit: afterHead, session, at: receipt.at };
+}
+
+export function findBoundStartupPropagation(ledger, binding) {
+  if (!binding.afterHead || binding.afterHead === binding.beforeHead) return null;
+  const lines = ledger.split(/\r?\n/);
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (!lines[i].includes(binding.afterHead)) continue;
+    let receipt;
+    try { receipt = JSON.parse(lines[i]); } catch { continue; }
+    const proof = bindStartupPropagation({ ...binding, receipt });
+    if (proof) return proof;
+  }
+  return null;
+}
 
 /**
  * Paths a session writes as RECORD, not implementation: startup/closeout surfaces, the
@@ -116,9 +141,10 @@ export function otherWriterBasis(commit, { sessionAuthorDigest = null, sessionTr
  * @param {{sha:string, paths:string[], authorDigest?:string|null, session?:string|null}[]} a.commitsBeforeGate  commits in start_head..gate.head
  * @param {string|null} a.sessionAuthorDigest  the session lock's author_digest
  * @param {string|null} a.sessionTrailer       the lock's Studio-Session value (sessionTrailerValue)
+ * @param {object|null} a.startupPropagation  exact startup drain receipt from canon sync
  * @returns {{state:string, ok:boolean, detail:string, offending?:string[], otherWriters?:string[]}}
  */
-export function assessPremiseGateTiming({ gate, currentDigest, startHead, gateDescendsFromStart, commitsBeforeGate = [], auditName = null, sessionAuthorDigest = null, sessionTrailer = null }) {
+export function assessPremiseGateTiming({ gate, currentDigest, startHead, gateDescendsFromStart, commitsBeforeGate = [], auditName = null, sessionAuthorDigest = null, sessionTrailer = null, startupPropagation = null }) {
   if (!gate) return { state: 'missing', ok: false, detail: 'no premiseGate record — run check-audit-premises --strict --record BEFORE the first implementation edit' };
   if (gate.schema !== PREMISE_GATE_SCHEMA) return { state: 'invalid', ok: false, detail: `premiseGate schema ${gate.schema ?? '(none)'} is not ${PREMISE_GATE_SCHEMA}` };
   const recorded = String(gate.sidecar || '').split('/').pop();
@@ -136,10 +162,20 @@ export function assessPremiseGateTiming({ gate, currentDigest, startHead, gateDe
   const knownSession = DIGEST_RE.test(String(sessionAuthorDigest ?? '')) || !!sessionTrailer;
   const isOtherWriter = (c) => otherWriterBasis(c, { sessionAuthorDigest, sessionTrailer }) !== false;
   const implPaths = (c) => (c.paths || []).filter((p) => isImplementationPath(p, policy)).map((p) => `${c.sha.slice(0, 9)}:${p}`);
-  const otherWriters = commitsBeforeGate.filter(isOtherWriter).flatMap(implPaths);
-  const committed = commitsBeforeGate.filter((c) => !isOtherWriter(c)).flatMap(implPaths);
-  const others = otherWriters.length ? { otherWriters } : {};
-  const othersNote = otherWriters.length ? ` · ${otherWriters.length} implementation path(s) from other writers' commits excluded` : '';
+  const startupCommit = startupPropagation?.schemaVersion === 1
+    && startupPropagation.startHead === startHead && startupPropagation.session === sessionTrailer
+    && sessionStartOf(sessionTrailer)
+    && Date.parse(startupPropagation.at) >= Date.parse(sessionStartOf(sessionTrailer))
+    && Date.parse(startupPropagation.at) <= Date.parse(gate.at)
+    ? commitsBeforeGate.find((c) => c.sha === startupPropagation.commit && c.parents?.length === 1 && c.parents[0] === startHead)
+    : null;
+  const startupPaths = startupCommit ? implPaths(startupCommit) : [];
+  const laterCommits = commitsBeforeGate.filter((c) => c !== startupCommit);
+  const otherWriters = laterCommits.filter(isOtherWriter).flatMap(implPaths);
+  const committed = laterCommits.filter((c) => !isOtherWriter(c)).flatMap(implPaths);
+  const others = { ...(otherWriters.length ? { otherWriters } : {}), ...(startupPaths.length ? { startupPropagation: startupPaths } : {}) };
+  const othersNote = (otherWriters.length ? ` · ${otherWriters.length} implementation path(s) from other writers' commits excluded` : '')
+    + (startupPaths.length ? ` · ${startupPaths.length} path(s) from the receipted startup propagation excluded` : '');
   if (dirty.length || committed.length) {
     return {
       state: 'after-implementation',

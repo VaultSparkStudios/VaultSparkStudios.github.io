@@ -95,6 +95,8 @@ function isPublic(p) {
 // check-grounding-coherence fails if any of them drift. Registry slugs that
 // differ from the catalog id are aliased.
 export const PI_ALIAS = Object.freeze({ 'franchise-architect-football': 'football-gm' });
+const isVoidfallCompanionStagingUrl = (url) => URL.parse(url)?.hostname === 'staging.voidfall-companion.pages.dev';
+
 function sanitizeProject(p, publicNote, catalogEntry = null) {
   const c = catalogEntry || {};
   return {
@@ -106,7 +108,7 @@ function sanitizeProject(p, publicNote, catalogEntry = null) {
     // Enum only: upstream rows have carried free text here (a test-run log line), which this
     // file would otherwise have republished verbatim.
     health: normalizeHealth(p.health),
-    liveUrl: c.deployedUrl || p.liveUrl || p.runtimeUrl || null,
+    liveUrl: [c.deployedUrl, p.liveUrl, p.runtimeUrl].find(url => url && !isVoidfallCompanionStagingUrl(url)) || null,
     // public curated copy only; truncated + jargon-scrubbed as a safety net.
     currentFocus: sanitize(publicNote).slice(0, 240),
     nextMilestone: '',
@@ -212,6 +214,10 @@ function runSelfTest() {
     { id: 'gone', name: 'Gone', status: 'VAULTED' },
   ]);
   t('catalog name/status/deployedUrl win over the sibling row (aliased slug)', canon.projects[0].name === 'Franchise Architect' && canon.projects[0].vaultStatus === 'sparked' && canon.projects[0].liveUrl === 'https://new.example/');
+  const staging = 'https://STAGING.voidfall-companion.pages.dev/ping';
+  const companion = { slug: 'voidfall-companion', vaultStatus: 'forge', liveUrl: staging, runtimeUrl: staging };
+  t('a testing origin never advertises a live companion', sanitizeProject(companion, '', { deployedUrl: staging }).liveUrl === null);
+  t('a real runtime URL remains eligible after a staging URL is withheld', sanitizeProject({ ...companion, runtimeUrl: 'https://companion.example/' }, '').liveUrl === 'https://companion.example/');
   t('a project the catalog vaults never leaks', !canon.projects.some((p) => p.slug === 'gone'));
   t('build replaces internal voice with a public reading', !!sample.projects[0].voice && !sample.projects[0].voice.includes('S191') && checkReadings(sample.projects).length === 0);
   t('build normalizes free-text health', build({ projects: [{ slug: 'h', name: 'H', audience: 'public-live', vaultStatus: 'forge', health: 'S356: 3,377 tests' }] }, []).projects[0].health === null);
@@ -261,6 +267,7 @@ if (CHECK) {
     if (String(p.vaultStatus || '').toLowerCase() === 'vaulted') errs.push(`sealed/VAULTED project leaked: ${p.slug}`);
     if (p.blockerCount) errs.push(`internal blockerCount leaked: ${p.slug}`);
     if ('blockers' in p || 'stagingUrl' in p) errs.push(`internal field leaked: ${p.slug}`);
+    if (isVoidfallCompanionStagingUrl(p.liveUrl)) errs.push(`staging origin used as live URL: ${p.slug}`);
     for (const key of RECENCY_KEYS) {
       if (Object.prototype.hasOwnProperty.call(p, key)) {
         errs.push(`founder work-recency field republished (CANON-028): ${p.slug}.${key}`);

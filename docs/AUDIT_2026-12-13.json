@@ -1,0 +1,356 @@
+{
+  "schemaVersion": "2.1",
+  "session": 425,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "releaseTarget": null,
+    "mode": "supported-release",
+    "readiness": false,
+    "areas": [],
+    "stageConflict": null,
+    "statusSource": "project-status",
+    "stageSource": "registry"
+  },
+  "scope": "S425 supported release. Address three verified unresolved items from the previous sessions and verify staging and production. The full application release remains dependent on genuine identity acceptance.",
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 2.5,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "add-discovery-article",
+          "premise": "The first Discovery record still needs its public article.",
+          "evidence": "The Serpens Anchor article returned HTTP 200 on staging and production after workflow 49056216920."
+        },
+        {
+          "slug": "replace-launch-work",
+          "premise": "Envolt needs a new local page to resolve at all.",
+          "evidence": "The public ecosystem names envoltmail.com. A local overview is a separate content task."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "rebuild-desk-home",
+          "premise": "The Desk home panel still needs replacement before this release.",
+          "evidence": "The prior release serves the latest edition and the home module has an existing generated source."
+        },
+        {
+          "slug": "change-launch-links",
+          "premise": "The Discovery launch story is still unreachable.",
+          "evidence": "The staging and production launch URLs both returned HTTP 200."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "restore-prediction-index",
+          "premise": "The prediction archive is absent.",
+          "evidence": "The news navigation exposes the existing predictions view."
+        },
+        {
+          "slug": "add-membership-rewards",
+          "premise": "New rewards are necessary for the editorial publishing fix.",
+          "evidence": "The editorial source and publisher gates do not read membership rank or rewards."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [
+        "remove-voidfall-stage-discovery-link"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "wipe-discovery-spine",
+          "premise": "The public agent spine broadly lacks current sources.",
+          "evidence": "The current manifest and llms index advertise the existing canonical feeds and shards. The confirmed destination error is isolated."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "complete-identity-journey",
+          "premise": "The website owner can establish positive real-provider acceptance using the anonymous probe.",
+          "evidence": "The recorded full promotion hold requires a genuine account journey. Anonymous staging reachability proves only the public boundary."
+        },
+        {
+          "slug": "open-staging-access",
+          "premise": "The editorial or discovery fix requires relaxing the production hold.",
+          "evidence": "The existing content lane already qualified and served the prior Desk release with the hold active."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "desk-precommit-copy-gate"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "invent-new-publisher",
+          "premise": "The fix requires replacing the scheduled writer workflow.",
+          "evidence": "news-publish.yml already has a fail-closed editorial decision step before the content commit."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "switch-editor-model",
+          "premise": "The recovery proves the selected model must change.",
+          "evidence": "The failed run failed after writing at a deterministic copy rule. Existing provider selection is independent."
+        },
+        {
+          "slug": "add-paid-validation",
+          "premise": "A remote model is needed to spot these regressions.",
+          "evidence": "Copy validation and cadence derivation already have deterministic local self-tests."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "desk-dated-freshness-check"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "put-cadence-in-html",
+          "premise": "Static story HTML should assert current daily cadence.",
+          "evidence": "The generated page deliberately links the dated feed, and the existing fixture bans relative age and daily-cadence claims in static HTML."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "repeat-release-recovery",
+          "premise": "The prior Desk release still lacks terminal production evidence.",
+          "evidence": "The production content receipt and workflow 49056216920 were verified in S424."
+        },
+        {
+          "slug": "derive-full-promotion-from-main",
+          "premise": "A main push closes the production deployment record.",
+          "evidence": "The release hold and distinct production build marker explicitly disagree with that assumption."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "slug": "desk-precommit-copy-gate",
+      "axis": "speed-organization-efficiency",
+      "impact": 9,
+      "innovation": 3,
+      "effortHours": 0.5,
+      "title": "Check Desk copy before the publisher commits an edition",
+      "why": "A bad copy decision can reach the committed corpus before the release workflow rejects it.",
+      "recipe": "Run the existing copy-quality checker in the fail-closed scheduled publisher decision step, before its corpus commit.",
+      "acceptance": "The publisher decision step invokes the existing checker before the commit. Historical Discovery identifiers pass and fixture copy failures still reject.",
+      "infoFindingOutcome": "Readers can open editions that the Desk announces in its feed.",
+      "premises": [
+        {
+          "claim": "The writer has a dedicated editorial decision step",
+          "adapter": "grep",
+          "target": ".github/workflows/news-publish.yml",
+          "pattern": "Desk gates",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The scheduled workflow does not run the copy checker",
+          "adapter": "grep",
+          "target": ".github/workflows/news-publish.yml",
+          "pattern": "check-news-copy-quality",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "claim": "The release path already calls the existing checker",
+          "adapter": "grep",
+          "target": ".github/workflows/desk-content-release.yml",
+          "pattern": "check-news-copy-quality",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "tier": "🔥",
+      "priority": 40.85,
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Measure and record the confirmed regression."
+        },
+        "L2": {
+          "effortHours": 0.5,
+          "recipe": "Run the existing copy-quality checker in the fail-closed scheduled publisher decision step, before its corpus commit."
+        },
+        "L3": {
+          "effortHours": 1,
+          "recipe": "Evaluate a wider automation rollout through a separate audit."
+        }
+      }
+    },
+    {
+      "id": 2,
+      "slug": "desk-dated-freshness-check",
+      "axis": "observability-honesty",
+      "impact": 8,
+      "innovation": 5,
+      "effortHours": 1,
+      "title": "Verify the dated cadence report across UTC midnight",
+      "why": "Exact comparison to a newly derived report conflates a date rollover with corpus or cadence drift.",
+      "recipe": "Validate the stored observation date, reconstruct its exact bytes against the current edition corpus, and check whether the current cadence state has changed. Keep the stricter daily and same-day assertions independent.",
+      "acceptance": "A reproducible still-daily report survives midnight. Future or malformed dates, tampering, newer editions and cadence transitions still fail. Daily and exact-edition requirements retain their existing tests.",
+      "infoFindingOutcome": "Readers and operators can tell whether a dated report describes the edition corpus and whether the cadence remains current.",
+      "premises": [
+        {
+          "claim": "The publisher derives and compares the full JSON in check mode",
+          "adapter": "grep",
+          "target": "scripts/build-news-freshness.mjs",
+          "pattern": "actual !== rendered",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "Freshness includes the day of the observation",
+          "adapter": "grep",
+          "target": "scripts/lib/news-freshness.mjs",
+          "pattern": "generatedAt: today",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "tier": "⚡",
+      "priority": 37.86,
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Measure and record the confirmed regression."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Validate the stored observation date, reconstruct its exact bytes against the current edition corpus, and check whether the current cadence state has changed. Keep the stricter daily and same-day assertions independent."
+        },
+        "L3": {
+          "effortHours": 2,
+          "recipe": "Evaluate a wider automation rollout through a separate audit."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "slug": "remove-voidfall-stage-discovery-link",
+      "axis": "ai-intelligence",
+      "impact": 7,
+      "innovation": 3,
+      "effortHours": 1,
+      "title": "Remove the Voidfall companion staging link from public discovery",
+      "why": "The public discovery manifest advertises a testing destination as the live companion.",
+      "recipe": "At the existing public ecosystem filter, exclude the known staging destination from the public live URL. Regenerate discovery and dependent public outputs with the existing builders, and verify the advertised routes still resolve.",
+      "acceptance": "The public project row preserves its registry status without a testing URL. Agents and language-model corpora omit the staging destination while legitimate live project URLs remain present. Staging and production return the corrected discovery artifacts.",
+      "infoFindingOutcome": "An agent can discover project status without sending readers to a testing host.",
+      "premises": [
+        {
+          "claim": "The public ecosystem currently labels the testing origin as a live URL",
+          "adapter": "grep",
+          "target": "api/ecosystem-state.json",
+          "pattern": "staging.voidfall-companion.pages.dev",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The live public manifest advertises the same destination",
+          "adapter": "grep",
+          "target": "agents.json",
+          "pattern": "staging.voidfall-companion.pages.dev",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The language-model corpus repeats the same destination",
+          "adapter": "grep",
+          "target": "llms-full.txt",
+          "pattern": "staging.voidfall-companion.pages.dev",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "tier": "⚡",
+      "priority": 13.25,
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Measure and record the confirmed regression."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "At the existing public ecosystem filter, exclude the known staging destination from the public live URL. Regenerate discovery and dependent public outputs with the existing builders, and verify the advertised routes still resolve."
+        },
+        "L3": {
+          "effortHours": 2,
+          "recipe": "Evaluate a wider automation rollout through a separate audit."
+        }
+      }
+    }
+  ],
+  "totals": {
+    "count": 3,
+    "priority": 91.96000000000001,
+    "top3": [
+      "desk-precommit-copy-gate",
+      "desk-dated-freshness-check",
+      "remove-voidfall-stage-discovery-link"
+    ]
+  },
+  "generatedAt": "2026-12-13T02:48:33.902Z",
+  "premiseGate": {
+    "schema": "premise-gate/v1",
+    "at": "2026-12-13T02:50:37.037Z",
+    "head": "5825e3da6fe497fedabbeeaac015494d88cef8db",
+    "sidecar": "docs/AUDIT_2026-12-13.json",
+    "selectionMode": "explicit",
+    "recordPathPolicy": "project",
+    "strict": true,
+    "exit": 0,
+    "verified": 8,
+    "contradicted": 0,
+    "unverified": 0,
+    "premiseDigest": "d109296e01f5af943804bb13419ccfd0c54b6a93d3f1e58a9c3feca0ef9066a0",
+    "implementationDirty": []
+  }
+}
