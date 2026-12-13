@@ -8,12 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 8 totals): 939 · 939 · 835 · 802 · 799 · 800 · 791 · 810 ██▃▂▁▁▁▂ (↑)
-Avgs — 3: 800.3 | 5: 800.4 | 10: 859.3 | 25: 906.5 | v3 all: 930.7
+Sparkline (last 8 totals): 835 · 802 · 802 · 799 · 800 · 791 · 810 · 824 █▃▃▂▂▁▄▆ (↑)
+Avgs — 3: 808.3 | 5: 804.8 | 10: 834.1 | 25: 896.9 | v3 all: 918.6
 Velocity trend: → | Protocol velocity: → | Debt: →
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-13 | Session 424 | Total: 810/1000 | Velocity: 2
-  └ S424 arc: Candidate fab42406e is verified on staging and the production Desk content lane.
+Last session: 2026-12-13 | Session 425 | Total: 824/1000 | Velocity: 3
+  └ S425 arc: The Desk publisher checks and public discovery updates are verified. Full identity promotion remains open.
 ─────────────────────────────────────────────────────────────────────
 <!-- rolling-status-end -->
 
@@ -2578,3 +2578,26 @@ Velocity: 2. Debt delta: one interrupted release and its write-back recovered. V
 The edition is verified on both environments. Multiple attempts were needed to reconcile the dated and derived files before the tag push.
 
 **Brainstorm and commitments:** check copy before the scheduled job commits and add a rollover fixture for dated cadence evidence. Both are recorded on the task board.
+
+## Session 425 — 2026-12-13 — editorial and discovery release
+
+**Total:** 824/1000
+
+Velocity: 3. Visitor engagement remains unmeasured.
+
+| Category | Score |
+|---|---|
+| dev health | 89 |
+| creative alignment | 85 |
+| momentum | 86 |
+| engagement | 71 |
+| process quality | 72 |
+| cross repo coherence | 84 |
+| security posture | 86 |
+| ecosystem integration | 86 |
+| capital efficiency | 75 |
+| automation coverage | 90 |
+
+The publisher catches copy failures before publishing. Independent review resolved edge cases. The initial full unit run caught the need to update the immutable publisher contract, and the corrected 38-case publisher suite passed. Official postbuild verification was retried after source edits invalidated the first proof.
+
+**Brainstorm and commitments:** verify one scheduled edition through the new gate, and check whether data-backed visual states can reuse an existing exact-source proof. Both are recorded on the task board.

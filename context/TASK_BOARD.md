@@ -1,11 +1,20 @@
+## Session 425 — Supported release reliability
+
+- [x] Check Desk copy before capturing a publishable edition.
+- [x] Separate dated cadence validation and current cadence.
+- [x] Remove the companion testing link and verify both public corpus aliases.
+- [ ] Qualify current staging identity installation and verify positive account acceptance.
+- [ ] [SIL] Verify one normal scheduled edition traverses the new pre-publication check and reaches the production feed.
+- [ ] [SIL] Investigate a reusable exact-source release receipt for data-backed page states.
+
 
 
 ## Session 424 — Desk recovery
 
 - [x] Confirm previous release and closeout on main and sample the S423 public changes.
 - [x] Recover and verify the delayed Discovery edition on staging and production.
-- [ ] [SIL] Exercise the scheduled publication copy gate before the corpus leaves the writer job.
-- [ ] [SIL] Separate the dated freshness report check from the current daily cadence check.
+- [x] Exercise the scheduled publication copy gate before the corpus leaves the writer job. Shipped in S425.
+- [x] Separate the dated freshness report check from the current daily cadence check. Shipped in S425.
 - [ ] Genuine staging passkey, account, and logout evidence for full application promotion.
 ## Sessions 422-423 — page readiness release — December 12, 2026
 
@@ -28,7 +37,8 @@
 
 - [ ] Lead order for that text (founder): Obelisk, Envolt, StatVault, Vorn, MindFrame, Seamline, Canon, The Living Protocol, VEILOS, then Franchise Architect, Call of Doodie and the rest. One written line each, statuses from the registry. Add a cinematic-studios group once the founder approves the public names.
 - [ ] Add a "Cinematic studios" group to that text, The Montage Showroom first (it launches first; no date). Approved one-liners: The Montage Showroom, "Cinematic films and montages that bring faith, history and the human spirit to life."; Somewhere Unseen, "Original story universes told through animated and cinematic films." Full approved paragraphs: docs/CREATIVE_DIRECTION_RECORD.md (Session 423). Unannounced titles stay private.
-- [ ] Remove the Voidfall companion staging URL from agents.json; give Envolt a page here.
+- [x] Remove the Voidfall companion staging URL from public agent discovery. Shipped in S425.
+- [ ] Give Envolt a page here.
 - [ ] Mobile: the fixed page sigil covers the /devlog/ banner text.
 ## Session 421 — release convergence — December 10, 2026
 
@@ -596,7 +606,7 @@ Completed historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.m
 
 - [ ] **[S343][QA/P0] The Phase 0 gate is a HUMAN walkthrough and has not been run.** The plan's own gate is a real signup in a clean browser profile with the subscribe box left checked, landing on the dashboard. The fix is verified by build:check 388/388, mobile 215/215, worker 57/57, and by reading the SERVED bundle — but not by a person actually creating an account. ~3 minutes; do it before any onboarding push.
 
-- [ ] **[S342][AUTH/P0] Complete the Obelisk provider journey — it is the LAST step, and the command is `--watch`.** `node scripts/verify-provider-journey.mjs --watch`, then in YOUR OWN browser (native Windows Hello works): sign in at `/login` → land on `/vault-member/` → **SIGN OUT there** (the logout leg is the revocation evidence). 12-hour window, live `callback:✓ compat:✓ logout:✓`. Self-check: `/api/auth/me` returning `identity: {...}` means the callback landed. Do NOT use `--live` unless the passkey is in Windows Hello — it opens a fresh automated profile that cannot reach a Chrome-held credential (two 10-min runs expired writing nothing). Everything upstream is verified live: registration `active` with both callbacks, authorize with correct PKCE, revocation endpoint live, `recordJourney` wired at all three Worker legs. Clears `real-provider-e2e-pending` and unholds `auth/**`, `surface:identity`, `worker:identity`. **Re-probed S372 (2026-10-10):** `--watch --since=168` observed no callback, compat or logout leg in the last 7 days, so the hold condition is still unmet. The upstream dependency `obelisk-staging-registration` now reads `completed` and live-verified (4/4 checks, probed 2026-10-05), so the founder passkey sign-in and sign-out is the only remaining step. The S372 full promotion (run 38017202206) shipped under the SCOPED path with this hold in place; byte parity showed every `auth/**` page already identical to main.
+- [ ] **[S342][AUTH/P0] Complete the Obelisk provider journey — it is the LAST step, and the command is `--watch`.** `node scripts/verify-provider-journey.mjs --watch`, then in YOUR OWN browser (native Windows Hello works): sign in at `/login` → land on `/vault-member/` → **SIGN OUT there** (the logout leg is the revocation evidence). 12-hour window, live `callback:✓ compat:✓ logout:✓`. Self-check: `/api/auth/me` returning `identity: {...}` means the callback landed. Do NOT use `--live` unless the passkey is in Windows Hello — it opens a fresh automated profile that cannot reach a Chrome-held credential (two 10-min runs expired writing nothing). Everything upstream is verified live: registration `active` with both callbacks, authorize with correct PKCE, revocation endpoint live, `recordJourney` wired at all three Worker legs. Clears `real-provider-e2e-pending` and unholds `auth/**`, `surface:identity`, `worker:identity`. **Re-probed S372 (2026-10-10):** `--watch --since=168` observed no callback, compat or logout leg in the last 7 days, so the hold condition is still unmet. The upstream dependency `obelisk-staging-registration` now reads `completed` and live-verified (4/4 checks, probed 2026-10-05), so the founder passkey sign-in and sign-out is the only remaining step. The S372 full promotion (run 38017202206) shipped under the SCOPED path with this hold in place; byte parity showed every `auth/**` page already identical to main. **S425 update:** Qualify the current staging installer before running the member and investor journeys. Keep the existing requirement for separate production verification.
 
 Completed historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-additional-completed-checkpoint-rotation--december-8-2026).
 
@@ -824,19 +834,7 @@ Verification, S281 (do not re-derive):
 - [x] **[GENIUS][COHESION] Extend gravity onto the `/games/` and `/universe/` hubs** — **DONE S92**: `/games/` and `/universe/` now mount `pathways-router.js` with context-specific four-card intent routing before their existing related rails; `pathways-router.js` understands `games` and `universe` contexts. Verification: `npm run build:check`, `npm run smoke:http`, `node scripts/csp-audit.mjs`, and `node --check assets/pathways-router.js`.
 - [ ] **[OPS] Annual Stripe activation once keys exist** — replace the annual placeholder path only after the real Stripe annual plan keys are created.
 - [ ] **[OPS] CF Worker automation unblock** — add `CF_WORKER_API_TOKEN` so Worker deploys stop depending on local Wrangler auth.
-## Previous (historical)
 
-- [x] **[SIL] robots.txt Cloudflare note** — added comment explaining Cloudflare AI Labyrinth injects directives at CDN edge (S46)
-- [x] **[SIL] prefers-reduced-motion guard** — global `@media (prefers-reduced-motion: reduce)` rule already present in style.css (line ~1464); disables all animations including nav-enter. Done.
-- [x] **[SIL] closeout.md sync** — updated `prompts/closeout.md` to studio-ops v2.4: removed Step 7.5, added Step 8.5 (S46)
-- [x] **[SIL] Theme persistence test contract** — replaced `#theme-select` assertions with `#theme-picker-btn` + `.theme-option[data-theme=x].active`; `body[data-theme]` assertions preserved (S46)
-- [x] **[SIL] Nav backdrop opacity by theme** — added `--nav-backdrop-overlay` var to `:root` (dark) and `body.light-mode` (45% dark-navy); `#nav-backdrop` now uses var (S46)
-- [x] **[SIL] Theme picker swatch pulse** — `@keyframes swatch-pulse` added; `.swatch-pulse` class toggled in click handler + cleaned up on label reset (S46)
-- [x] **[SIL] Portal nav admin link** — added `id="nav-admin-link"` to nav-account-menu in `vault-member/index.html`; `display:none` by default; JS shows it for admin users (S47)
-- [x] **[SIL] Referral attribution wire** — `p_ref_by: sessionStorage.getItem('vs_ref')` wired into all 3 `register_open` RPC calls in `portal-auth.js` + `portal.js` (S47); **requires DB migration**: add `p_ref_by` param to `register_open` Supabase function (human action — see below)
-
----
-Completed S47–S61 tasks: [verbatim history](archive/TASK_BOARD_ARCHIVE.md#s418-recovery--completed-historical-taskboard-blocks--2026-12-02). All unfinished tasks remain on this board.
 ## Next (prior)
 
 - [ ] **Per-form Web3Forms keys** — create 3 separate keys in Web3Forms dashboard (join/, contact/, data-deletion/) for per-form lead tracking; update access_key values in each HTML [low priority]

@@ -1589,3 +1589,7 @@ Founder approved both. The Desk announces Science, Research and Discovery in its
 ## D-S424.1 — Discovery catalog IDs are complete tokens — 2026-12-13
 
 The Desk copy check lets a complete Discovery catalog ID break an acronym run. Partial IDs and suffixed uppercase compounds remain subject to the normal copy-quality rules. Hosted and live readbacks track the article release independently from the cadence snapshot.
+
+## D-S425.1 — Editorial observation and discovery release evidence — 2026-12-13
+
+Verify Desk report bytes at the declared observation date. Current cadence is an independent check. The two canonical full corpora move together through the existing discovery release checks, which compare exact served bytes. Existing identity acceptance remains open under CANON-045. Historical language findings stay queued under CANON-058. The full local unit and build jobs used the shared capacity queue under CANON-059.

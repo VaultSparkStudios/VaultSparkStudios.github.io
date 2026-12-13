@@ -1738,3 +1738,19 @@ Historical checkpoint preserved in [handoff archive](../HANDOFF_ARCHIVE.md#s420-
 ## S418 Desk content production verification — 2026-12-01
 
 Historical checkpoint preserved in [handoff archive](../HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
+
+<!-- S425 closeout · completed historical checklist preserved verbatim -->
+
+## Previous (historical)
+
+- [x] **[SIL] robots.txt Cloudflare note** — added comment explaining Cloudflare AI Labyrinth injects directives at CDN edge (S46)
+- [x] **[SIL] prefers-reduced-motion guard** — global `@media (prefers-reduced-motion: reduce)` rule already present in style.css (line ~1464); disables all animations including nav-enter. Done.
+- [x] **[SIL] closeout.md sync** — updated `prompts/closeout.md` to studio-ops v2.4: removed Step 7.5, added Step 8.5 (S46)
+- [x] **[SIL] Theme persistence test contract** — replaced `#theme-select` assertions with `#theme-picker-btn` + `.theme-option[data-theme=x].active`; `body[data-theme]` assertions preserved (S46)
+- [x] **[SIL] Nav backdrop opacity by theme** — added `--nav-backdrop-overlay` var to `:root` (dark) and `body.light-mode` (45% dark-navy); `#nav-backdrop` now uses var (S46)
+- [x] **[SIL] Theme picker swatch pulse** — `@keyframes swatch-pulse` added; `.swatch-pulse` class toggled in click handler + cleaned up on label reset (S46)
+- [x] **[SIL] Portal nav admin link** — added `id="nav-admin-link"` to nav-account-menu in `vault-member/index.html`; `display:none` by default; JS shows it for admin users (S47)
+- [x] **[SIL] Referral attribution wire** — `p_ref_by: sessionStorage.getItem('vs_ref')` wired into all 3 `register_open` RPC calls in `portal-auth.js` + `portal.js` (S47); **requires DB migration**: add `p_ref_by` param to `register_open` Supabase function (human action — see below)
+
+---
+Completed S47–S61 tasks: [verbatim history](archive/TASK_BOARD_ARCHIVE.md#s418-recovery--completed-historical-taskboard-blocks--2026-12-02). All unfinished tasks remain on this board.

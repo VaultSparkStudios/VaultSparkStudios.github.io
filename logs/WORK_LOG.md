@@ -906,3 +906,10 @@ S422 ended without a push when usage ran out and the PC restarted. S423 rebased 
 - Preserved failed Desk run 49034689992. The validator misread a complete Discovery ID as an unknown acronym. Fixed the complete-ID token boundary and refreshed the dated cadence snapshot.
 - Candidate fab42406e passed required E2E, Lighthouse and Accessibility. The Desk release was staged and verified before production run 49056216920. Both environments returned the Serpens Anchor article, the launch announcement, the dated cadence report, and a feed entry for the article. The full application identity hold is still active.
 - Native passkey acceptance and the unrelated queued AI-facing rewrite remain open.
+
+### Session 425 — 2026-12-13 — editorial and discovery release
+
+- The scheduled Desk publisher checks reader-facing copy before capturing an edition. Cadence validation checks the dated report and the current cadence independently. Public discovery and the ecosystem card no longer advertise the Voidfall companion testing URL.
+- 1823 unit cases, 38 freshness checks, 102 copy checks, 215 mobile cases, 14 manually reviewed candidate captures, and independent reviews passed. Doctor reported zero blocking findings.
+- Source bb424dede was read back on staging. Release 155490640 passed required E2E, Lighthouse and Accessibility before the verified production content release in run 49068057333. Seven discovery artifacts matched their expected bytes in both environments, including the isolated staging copy of the agent manifest. The recovered Discovery edition remained available.
+- Full application promotion still needs the current staging installer qualified, followed by genuine Windows Hello sign-in and sign-out for both member and investor accounts and separate production verification.

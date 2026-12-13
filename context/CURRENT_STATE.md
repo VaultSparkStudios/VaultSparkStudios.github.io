@@ -1,3 +1,11 @@
+## Session 425 — Desk and public discovery reliability — 2026-12-13
+
+The scheduled Desk publisher checks reader-facing copy before capturing an edition. Cadence validation checks the dated report and the current cadence independently. Public discovery and the ecosystem card no longer advertise the Voidfall companion testing URL.
+
+Source bb424dede was read back on staging. Release 155490640 passed required E2E, Lighthouse and Accessibility before the verified production content release in run 49068057333. Seven discovery artifacts matched their expected bytes in both environments, including the isolated staging copy of the agent manifest. The recovered Discovery edition remained available.
+
+Full application promotion still needs the current staging installer qualified, followed by genuine Windows Hello sign-in and sign-out for both member and investor accounts and separate production verification.
+
 ## Session 424 — Desk edition recovered — 2026-12-13
 
 The previous Desk edition was on main but failed before staging. The copy checker now accepts complete Discovery record IDs, and the edition is live on staged and production Desk content.

@@ -1,3 +1,16 @@
+# Latest Handoff — Session 425
+
+## Where We Left Off (Session 425)
+
+- Shipped: The scheduled Desk publisher checks reader-facing copy before capturing an edition. Cadence validation checks the dated report and the current cadence independently. Public discovery and the ecosystem card no longer advertise the Voidfall companion testing URL.
+- Tests: 1823 unit cases, 38 freshness checks, 102 copy checks, 215 mobile cases, 14 manually reviewed candidate captures, and independent reviews passed. Doctor reported zero blocking findings.
+- Deploy: Source bb424dede was read back on staging. Release 155490640 passed required E2E, Lighthouse and Accessibility before the verified production content release in run 49068057333. Seven discovery artifacts matched their expected bytes in both environments, including the isolated staging copy of the agent manifest. The recovered Discovery edition remained available.
+- Open: Full application promotion still needs the current staging installer qualified, followed by genuine Windows Hello sign-in and sign-out for both member and investor accounts and separate production verification.
+
+Session Intent: run a new arc after prior-session recovery, verify selected unfinished work, and promote the qualified candidate through staging and production.
+
+The approved wider AI-facing copy, cinematic group, Envolt overview and Discovery navigation and homepage follow-up remain queued. The full application release depends on real account evidence.
+
 # Latest Handoff — Session 424
 
 ## Where We Left Off (Session 424)
