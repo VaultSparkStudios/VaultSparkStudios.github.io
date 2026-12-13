@@ -112,12 +112,13 @@ function trackedSet() {
 function scanOrphans(libNames, bodies) {
   const counts = new Map(libNames.map(n => [n, 0]));
   for (const [, text] of bodies) {
+    const codeLines = text.split('\n').filter(line => !/^\s*\/\//.test(line)).join('\n');
     for (const name of libNames) {
       // Match the basename as a path token in an import/require/dynamic-import or
       // a path-string manifest entry. Bounded by a non-word char on the left so
       // 'foo.mjs' does not match 'superfoo.mjs'.
       const re = new RegExp(`[\\/'"\`]${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
-      if (re.test(text)) counts.set(name, counts.get(name) + 1);
+      if (re.test(codeLines)) counts.set(name, counts.get(name) + 1);
     }
   }
   return counts;
@@ -153,6 +154,7 @@ if (selfTest) {
     ['scripts/a.mjs', `import { x } from './lib/used.mjs';`],
     ['scripts/b.mjs', `const p = 'scripts/lib/used.mjs'; await import(p);`],
     ['scripts/c.mjs', `import { y } from '../lib/foo.mjs';`],
+    ['scripts/example.mjs', `  // Example only: import './lib/orphan.mjs';`],
     // note: 'prefixfoo.mjs' must NOT be credited by a match on 'foo.mjs'
   ]);
   const counts = scanOrphans(libs, bodies);
