@@ -1593,3 +1593,7 @@ The Desk copy check lets a complete Discovery catalog ID break an acronym run. P
 ## D-S425.1 — Editorial observation and discovery release evidence — 2026-12-13
 
 Verify Desk report bytes at the declared observation date. Current cadence is an independent check. The two canonical full corpora move together through the existing discovery release checks, which compare exact served bytes. Existing identity acceptance remains open under CANON-045. Historical language findings stay queued under CANON-058. The full local unit and build jobs used the shared capacity queue under CANON-059.
+
+## D-S425.2 — Staging receipt completes the continuity publication — 2026-12-13
+
+Keep the receipt pending until the deployment history and its derived continuity summary pass exact remote readback. A failed summary upload leaves the receipt pending.

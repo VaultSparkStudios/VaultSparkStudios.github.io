@@ -2601,3 +2601,7 @@ Velocity: 3. Visitor engagement remains unmeasured.
 The publisher catches copy failures before publishing. Independent review resolved edge cases. The initial full unit run caught the need to update the immutable publisher contract, and the corrected 38-case publisher suite passed. Official postbuild verification was retried after source edits invalidated the first proof.
 
 **Brainstorm and commitments:** verify one scheduled edition through the new gate, and check whether data-backed visual states can reuse an existing exact-source proof. Both are recorded on the task board.
+
+### S425 addendum — Staging continuity publication
+
+Staging readback found that the summary lagged the verified history by one entry. Correction `43af48a458` moves the final receipt after the history and summary checks. The tested failure path retains the pending receipt. Live readback of the repair is still due at the next immutable staging installation.

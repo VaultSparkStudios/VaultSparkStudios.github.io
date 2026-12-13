@@ -4,6 +4,7 @@
 - [x] Separate dated cadence validation and current cadence.
 - [x] Remove the companion testing link and verify both public corpus aliases.
 - [ ] Qualify current staging identity installation and verify positive account acceptance.
+- [ ] Confirm the immutable staging receipt, history, and continuity summary agree after the publisher correction.
 - [ ] [SIL] Verify one normal scheduled edition traverses the new pre-publication check and reaches the production feed.
 - [ ] [SIL] Investigate a reusable exact-source release receipt for data-backed page states.
 

@@ -6,6 +6,8 @@ Source bb424dede was read back on staging. Release 155490640 passed required E2E
 
 Full application promotion still needs the current staging installer qualified, followed by genuine Windows Hello sign-in and sign-out for both member and investor accounts and separate production verification.
 
+Staging publisher correction `43af48a458` verifies deployment history and its continuity summary together before publishing the final receipt. The current staged ledger has 218 entries and the served summary still reports 217. The next immutable staging installation needs a fresh readback of all three artifacts.
+
 ## Session 424 — Desk edition recovered — 2026-12-13
 
 The previous Desk edition was on main but failed before staging. The copy checker now accepts complete Discovery record IDs, and the edition is live on staged and production Desk content.
