@@ -913,3 +913,7 @@ S422 ended without a push when usage ran out and the PC restarted. S423 rebased 
 - 1823 unit cases, 38 freshness checks, 102 copy checks, 215 mobile cases, 14 manually reviewed candidate captures, and independent reviews passed. Doctor reported zero blocking findings.
 - Source bb424dede was read back on staging. Release 155490640 passed required E2E, Lighthouse and Accessibility before the verified production content release in run 49068057333. Seven discovery artifacts matched their expected bytes in both environments, including the isolated staging copy of the agent manifest. The recovered Discovery edition remained available.
 - Full application promotion still needs the current staging installer qualified, followed by genuine Windows Hello sign-in and sign-out for both member and investor accounts and separate production verification.
+
+### Session 425 addendum — staging continuity
+
+The live staging receipt and its ledger agreed at depth 218 while the served summary described depth 217. The deployer now builds and verifies the summary from the new history and receipt, then publishes the final receipt. The regression test covers matching served and local output and refusal to publish a final receipt after a continuity failure. All 21 focused tests, 22 deployer self-tests, 13 continuity self-tests, and independent review passed. Live verification of the summary remains part of the next authorized immutable staging installation.

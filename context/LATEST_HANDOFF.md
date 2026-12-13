@@ -11,6 +11,8 @@ Session Intent: run a new arc after prior-session recovery, verify selected unfi
 
 The approved wider AI-facing copy, cinematic group, Envolt overview and Discovery navigation and homepage follow-up remain queued. The full application release depends on real account evidence.
 
+Staging follow-up: the verified S425 receipt and staging ledger agree at depth 218. The served continuity summary still points to depth 217. The corrected deployer verifies the matching history and summary before publishing the final receipt. Focused tests and independent review passed. Confirm the live summary on the next authorized immutable staging installation.
+
 # Latest Handoff — Session 424
 
 ## Where We Left Off (Session 424)

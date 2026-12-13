@@ -7,6 +7,9 @@ import vm from 'node:vm';
 import { spawnSync } from '../scripts/lib/safe-spawn.mjs';
 import { assertArchivePath, assertArchiveSources, compareArchiveInventory, verifyStagingArchive } from '../scripts/lib/staging-archive.mjs';
 import { createStagingDeployReceipt, validateStagingDeployReceipt } from '../scripts/lib/staging-deploy-receipt.mjs';
+import { appendStagingDeployHistory, parseStagingDeployHistory, renderStagingDeployHistory } from '../scripts/lib/staging-deploy-history.mjs';
+import { assertSummaryMatchesLedger, buildContinuitySummary, CONTINUITY_ARTIFACT_PATH } from '../scripts/lib/staging-deploy-continuity.mjs';
+import { writeJsonAtomic, writeTextAtomic } from '../scripts/lib/evidence-io.mjs';
 
 async function fixture(fn) {
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'vs-archive-'));
@@ -80,6 +83,46 @@ test('both publisher transactions verify inventory before scp',()=>{
     }
   }
 });
+test('full staging publisher writes the matching live and local continuity summary', () => fixture(async packageRoot => {
+  const appRoot = new URL('../', import.meta.url);
+  const publisher = fs.readFileSync(new URL('scripts/deploy-staging.mjs', appRoot), 'utf8');
+  const receiptPath = 'api/staging-deploy-receipt.json';
+  const historyPath = 'data/staging-deploy-history.ndjson';
+  const finalReceipt = JSON.parse(fs.readFileSync(new URL(receiptPath, appRoot)));
+  const priorHistory = fs.readFileSync(new URL(historyPath, appRoot), 'utf8').trimEnd().split('\n').slice(0, -1).join('\n') + '\n';
+  const start = publisher.indexOf('  const historyOut = ');
+  const end = publisher.indexOf('  console.log(`deploy-staging: deployed ', start);
+  assert.ok(start >= 0 && end > start, 'find the publisher evidence transaction');
+  fs.mkdirSync(path.join(packageRoot, 'api'));
+  fs.mkdirSync(path.join(packageRoot, 'data'));
+  fs.writeFileSync(path.join(packageRoot, historyPath), priorHistory);
+  const runTransaction = ({ installAndReadPublicFile, installAndReadReceipt }) => vm.runInNewContext(publisher.slice(start, end), {
+    fs, path, packageRoot, finalReceipt, RECEIPT_REL: receiptPath, HISTORY_REL: historyPath, CONTINUITY_ARTIFACT_PATH,
+    appendStagingDeployHistory, parseStagingDeployHistory, renderStagingDeployHistory, buildContinuitySummary,
+    writeJsonAtomic, writeTextAtomic, IMMUTABLE: false, prepared: null,
+    installAndReadPublicFile, installAndReadReceipt,
+  });
+  assert.throws(() => runTransaction({
+    installAndReadPublicFile: (file) => {
+      if (file === CONTINUITY_ARTIFACT_PATH) throw new Error('continuity verification failed');
+    },
+    installAndReadReceipt: () => assert.fail('verified receipt installed despite failed continuity'),
+  }), /continuity verification failed/);
+  assert.equal(fs.readFileSync(path.join(packageRoot, historyPath), 'utf8'), priorHistory);
+  assert.equal(fs.existsSync(path.join(packageRoot, receiptPath)), false);
+
+  const installed = new Map();
+  runTransaction({
+    installAndReadPublicFile: (file, text) => installed.set(file, text),
+    installAndReadReceipt: (receipt) => installed.set(receiptPath, receipt),
+  });
+  assert.deepEqual([...installed.keys()], [historyPath, CONTINUITY_ARTIFACT_PATH, receiptPath]);
+  const local = fs.readFileSync(path.join(packageRoot, CONTINUITY_ARTIFACT_PATH), 'utf8');
+  assert.equal(installed.get(CONTINUITY_ARTIFACT_PATH), local);
+  assert.equal(installed.get(historyPath), fs.readFileSync(path.join(packageRoot, historyPath), 'utf8'));
+  assertSummaryMatchesLedger(JSON.parse(local), installed.get(historyPath), finalReceipt);
+  assert.equal(JSON.parse(local).ledger.head.receiptId, finalReceipt.receiptId);
+}));
 test('full publisher admits the materialized package root and refuses junction substitutions',()=>fixture(async root=>{
   const text=fs.readFileSync(new URL('../scripts/deploy-staging.mjs',import.meta.url),'utf8');
   const statement=text.match(/^\s*assertArchiveSources\([^;\n]+\);/m)?.[0];

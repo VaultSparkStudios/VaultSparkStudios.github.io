@@ -23,6 +23,7 @@ import { spawnSync } from './lib/safe-spawn.mjs';
 import { verificationSurfaceFingerprint } from './lib/build-check-evidence.mjs';
 import { writeJsonAtomic, writeTextAtomic } from './lib/evidence-io.mjs';
 import { appendStagingDeployHistory, parseStagingDeployHistory, renderStagingDeployHistory } from './lib/staging-deploy-history.mjs';
+import { buildContinuitySummary, CONTINUITY_ARTIFACT_PATH } from './lib/staging-deploy-continuity.mjs';
 import { createStagingDeployReceipt, runStagingDeployReceiptSelfTest, validateStagingDeployReceipt } from './lib/staging-deploy-receipt.mjs';
 import { ROLLBACK_PREFLIGHT, ROLLBACK_ARCHIVE } from './archive-staging-rollbacks.mjs';
 import { assertArchiveSources, verifyStagingArchive } from './lib/staging-archive.mjs';
@@ -401,13 +402,15 @@ try {
   const pendingReceipt = createStagingDeployReceipt({ ...receiptInput, remoteVerified: false });
   installAndReadReceipt(pendingReceipt, 'pending');
   const finalReceipt = createStagingDeployReceipt({ ...receiptInput, remoteVerified: true });
-  installAndReadReceipt(finalReceipt, 'verified');
   validateStagingDeployReceipt(finalReceipt, { requireVerifiedRemote: true });
   const historyOut = path.join(packageRoot, HISTORY_REL), receiptOut = path.join(packageRoot, RECEIPT_REL);
   const existingHistory = fs.existsSync(historyOut) ? parseStagingDeployHistory(fs.readFileSync(historyOut, 'utf8')) : [];
   const nextHistory = appendStagingDeployHistory(existingHistory, finalReceipt);
   const historyText = renderStagingDeployHistory(nextHistory);
+  const continuity = buildContinuitySummary(historyText, finalReceipt);
   installAndReadPublicFile(HISTORY_REL, historyText, 'history');
+  installAndReadPublicFile(CONTINUITY_ARTIFACT_PATH, `${JSON.stringify(continuity, null, 2)}\n`, 'continuity');
+  installAndReadReceipt(finalReceipt, 'verified');
   if (finalReceipt.state !== 'verified') throw new Error(`post-deploy parity degraded — ${finalReceipt.parity.findings.join(', ')}`);
   if (IMMUTABLE) {
     const finished = immutableHost({ ...immutableRequest, mode: 'finish' });
@@ -416,6 +419,7 @@ try {
   prepared?.assertSourceUnchanged();
   writeTextAtomic(historyOut, historyText);
   writeJsonAtomic(receiptOut, finalReceipt);
+  writeJsonAtomic(path.join(packageRoot, CONTINUITY_ARTIFACT_PATH), continuity);
   console.log(`deploy-staging: deployed ${manifest.length} file(s) · ${(archiveBytes / 1_048_576).toFixed(1)} MiB archive · rollback ${remoteRoot}/.rollback/${stamp} · receipt ${finalReceipt.receiptId}`);
   const localArchive=finishLocalStagingArchive({root:ROOT,listPath,archivePath,retain:RETAIN_ARCHIVE});
   if(localArchive.retained)console.log(`deploy-staging: retained verified local archive ${localArchive.archivePath}`);
