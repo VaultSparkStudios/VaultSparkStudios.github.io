@@ -85,6 +85,9 @@ const patterns = [
 ];
 const skipDirs = new Set(WALK_IGNORE_DIRS);
 const RUNTIME_CALL = /\b(?:callClaude(?:Json)?|callWithEscalation|anthropicRequest|callAnthropicRaw|submitBatch|pollBatch|fetchBatchResults|uploadFile)\b/;
+// Editorial citations are article URLs. Their slugs may name model versions,
+// but API host and SDK checks still inspect the full code line.
+const MODEL_CITATION_URL = /\bhttps:\/\/(?:www\.anthropic\.com\/news\/|www\.reuters\.com\/business\/)[^\s'"<>`]+/gi;
 // Recognize the literal read-only catalogue request used by both probe owners.
 // An explicit method must be GET. Dynamic options, other paths and SDK clients
 // still go through the routing-bypass check.
@@ -123,7 +126,8 @@ export function scanModelRouterAdherence(root = process.cwd()) {
     const originalLines = source.split(/\r?\n/);
     for (let i = 0; i < lines.length; i++) {
       for (const pattern of patterns) {
-        if (pattern.regex.test(lines[i])) {
+        const line = pattern.id === 'hardcoded-claude-model' ? lines[i].replace(MODEL_CITATION_URL, '') : lines[i];
+        if (pattern.regex.test(line)) {
           candidates.push({ file: rel, line: i + 1, pattern: pattern.id, excerpt: originalLines[i].trim().slice(0, 180) });
         }
       }
