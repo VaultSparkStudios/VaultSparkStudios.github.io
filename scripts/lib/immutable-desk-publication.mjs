@@ -127,6 +127,7 @@ const GATES_STEP = [
   "        run: |",
   "          node scripts/check-news-ai-disclosure.mjs",
   "          node scripts/check-news-claim-parity.mjs",
+  "          node scripts/check-news-copy-quality.mjs",
   "          node scripts/check-news-stats-coherence.mjs",
   "          node scripts/check-news-engagement-coherence.mjs",
   "          node scripts/build-news-desk.mjs --check",

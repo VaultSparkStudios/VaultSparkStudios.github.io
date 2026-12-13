@@ -21,6 +21,7 @@ test('missing/weakened hash binding, download identity, apply/base source and cr
   ['ref: ${{ github.sha }}','ref: main'],
   ['persist-credentials: false','persist-credentials: true'],
   ['node scripts/check-news-ai-disclosure.mjs','echo node scripts/check-news-ai-disclosure.mjs'],
+  ['          node scripts/check-news-copy-quality.mjs\n',''],
   ['node scripts/build-news-desk.mjs --check','node scripts/build-news-desk.mjs --check || true'],
   ['      - name: Verify and stage the exact validated candidate','      - name: Verify and stage the exact validated candidate\n        continue-on-error: true'],
  ]){const verdict=checkWorkflow('news-publish.yml',mutate(from,to),graph);assert.equal(verdict.ok,false,from);assert.ok(verdict.immutable.errors.length,from);}
