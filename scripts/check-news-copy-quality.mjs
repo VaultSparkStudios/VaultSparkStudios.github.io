@@ -425,7 +425,10 @@ const RULES = [
     id: 'all-caps-run',
     run(text) {
       const out = [];
-      const tokens = String(text).match(/[A-Za-z][A-Za-z'’-]*/g) || [];
+      // Discovery puts its catalog IDs in articles. Treat a complete ID as a
+      // separator so its prefix cannot trigger or extend a run of acronyms.
+      const prose = String(text).replace(/(?<![\w-])VS-ANOM-\d{4,}(?![\w-])/g, ' record ');
+      const tokens = prose.match(/[A-Za-z][A-Za-z'’-]*/g) || [];
       // A single shouted word.
       for (const token of tokens) {
         const t = token.replace(/['’-]/g, '');
@@ -753,6 +756,14 @@ function selfTest() {
       () => clean('LG opened K-EXAONE-2.5 API access.')],
     ['a near-name does not inherit the model-brand exception',
       () => fires('all-caps-run', 'LG opened K-EXAONEX-2.5 API access.')],
+    ['a complete Discovery catalog ID passes in copy',
+      () => clean('The catalog records the Serpens Anchor (VS-ANOM-0002).')],
+    ['a Discovery catalog ID breaks a run of acronyms',
+      () => !fires('all-caps-run', 'NASA MIT VS-ANOM-12345 IEEE ACM.')],
+    ['a short catalog-like prefix does not bypass the all-caps rule',
+      () => fires('all-caps-run', 'An editor pasted VS-ANOM-22.')],
+    ['a catalog-like compound does not bypass the all-caps rule',
+      () => fires('all-caps-run', 'An editor pasted VS-ANOM-0002-UNKNOWN.')],
     ['dense jargon passes',
       () => clean('Inference throughput, latency, parameters, quantization and embeddings all improved on the benchmark.')],
     ['acronyms in normal prose pass',
