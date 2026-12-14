@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-14T00:00:00.000Z",
+  "generatedBy": "scripts/build-news-critique-packets.mjs",
+  "generatedFrom": "published Desk claim receipts and hash-bound visual review evidence; no runtime model call",
+  "story": {
+    "id": "2026-12-14/google-takes-on-metas-muse-with-gemini-agent",
+    "url": "https://vaultsparkstudios.com/news/2026-12-14/google-takes-on-metas-muse-with-gemini-agent/",
+    "claimsFeed": "https://vaultsparkstudios.com/api/news-desk-claims.ndjson"
+  },
+  "facts": [
+    {
+      "id": "fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-01-405080718842",
+      "hash": "405080718842386bc025c97dc554c7b8304bd4f74e104895a50b713511b2ddad",
+      "text": "The company experimented with a browser-based agent in December 2024 with Project Mariner .",
+      "sourceUrl": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
+      "sourceHost": "wired.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-14/google-takes-on-metas-muse-with-gemini-agent/#fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-01-405080718842"
+    },
+    {
+      "id": "fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-02-17f991695ce6",
+      "hash": "17f991695ce6d9377748b79ce7a6728f86c4c6c3e1ca8ee943878f7be4572e79",
+      "text": "Gemini Agent, announced on Monday, now features a continuous conversation thread.",
+      "sourceUrl": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
+      "sourceHost": "wired.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-14/google-takes-on-metas-muse-with-gemini-agent/#fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-02-17f991695ce6"
+    },
+    {
+      "id": "fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-03-e3678ae2b017",
+      "hash": "e3678ae2b01707371d063b4408387d65d35fb80de0be6ffda65e654afd7931aa",
+      "text": "Google also launched Gemini Spark as a beta at its annual developer conference in May.",
+      "sourceUrl": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
+      "sourceHost": "wired.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-14/google-takes-on-metas-muse-with-gemini-agent/#fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-03-e3678ae2b017"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "stance",
+      "id": "vera:underhyped",
+      "persona": "vera",
+      "text": "Gemini needs production testing",
+      "confidence": 0.8,
+      "verdict": "underhyped",
+      "direction": 1,
+      "factRefs": [
+        "fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-01-405080718842",
+        "fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-02-17f991695ce6",
+        "fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-03-e3678ae2b017"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "stance",
+      "id": "rex:underhyped",
+      "persona": "rex",
+      "text": "Gemini unlocks AI possibilities",
+      "confidence": 0.9,
+      "verdict": "underhyped",
+      "direction": 2,
+      "factRefs": [
+        "fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-01-405080718842",
+        "fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-02-17f991695ce6",
+        "fact-2026-12-14-google-takes-on-metas-muse-with-gemini-agent-03-e3678ae2b017"
+      ],
+      "evidenceStatus": "linked"
+    }
+  ],
+  "visualEvidence": {
+    "art": "data/news-desk/art/2026-12-14--google-takes-on-metas-muse-with-gemini-agent.png",
+    "artSha256": "cf17790637f01a2c0b8a3e5f04a25d3de1cf35adb9147f48573be46ed9aa92df",
+    "pageSha256": "a3d028f0f6a01cc33602309f00c253c0d80f2c932af2393d28064ea08ae61ca1",
+    "safeZone": {
+      "xPct": 5,
+      "yPct": 8,
+      "widthPct": 90,
+      "heightPct": 84,
+      "contract": "editorial focal content and legible text stay inside this inset"
+    },
+    "review": {
+      "pixelsReviewed": false,
+      "semanticVerified": false,
+      "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)"
+    },
+    "sceneFingerprint": "63e055addd67b13d9e13443e4c4ab3a9fd07220ba37f9e1101f95d3de2eafbde",
+    "promotionEligible": false
+  },
+  "critiqueProtocol": {
+    "posture": "Treat facts as sourced evidence, stances as arguments, predictions as falsifiable claims, and unlinked claims as unsupported by this packet.",
+    "questions": [
+      "Do the cited facts entail the linked claim, merely support it, or leave a gap?",
+      "Which material counterevidence or alternative explanation is absent?",
+      "Is the stated confidence calibrated to the evidence and uncertainty?",
+      "Does the visual framing clarify the argument or bias interpretation?",
+      "What observation would falsify each prediction by its resolve-by date?"
+    ]
+  }
+}
