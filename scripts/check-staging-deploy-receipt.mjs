@@ -14,8 +14,8 @@ import {
 } from './lib/staging-deploy-history.mjs';
 import {
   assertSummaryMatchesLedger,
-  compareServedLedger,
   runStagingDeployContinuitySelfTest,
+  verifyServedContinuity,
 } from './lib/staging-deploy-continuity.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -24,6 +24,7 @@ const HISTORY = path.join(ROOT, 'data', 'staging-deploy-history.ndjson');
 const CONTINUITY = path.join(ROOT, 'api', 'staging-deploy-continuity.json');
 const REMOTE_RECEIPT = 'https://website.staging.vaultsparkstudios.com/api/staging-deploy-receipt.json';
 const REMOTE_HISTORY = 'https://website.staging.vaultsparkstudios.com/data/staging-deploy-history.ndjson';
+const REMOTE_CONTINUITY = 'https://website.staging.vaultsparkstudios.com/api/staging-deploy-continuity.json';
 const isolatedArgs = runtimeContextArgs(process.argv.slice(2));
 if (isolatedArgs) {
   try {
@@ -44,13 +45,13 @@ function readHttpsText(url, timeoutMs = 15_000) {
       response.on('data', (chunk) => chunks.push(chunk));
       response.on('end', () => {
         if (response.statusCode < 200 || response.statusCode >= 300) {
-          reject(new Error(`served receipt returned HTTP ${response.statusCode}`));
+          reject(new Error(`served ${new URL(url).pathname} returned HTTP ${response.statusCode}`));
           return;
         }
         resolve(Buffer.concat(chunks).toString('utf8'));
       });
     });
-    request.setTimeout(timeoutMs, () => request.destroy(new Error('served receipt request timed out')));
+    request.setTimeout(timeoutMs, () => request.destroy(new Error(`served ${new URL(url).pathname} request timed out`)));
     request.on('error', reject);
   });
 }
@@ -92,10 +93,12 @@ try {
     const remoteText = await readHttpsText(REMOTE_RECEIPT);
     validateStagingDeployReceipt(JSON.parse(remoteText), { requireVerifiedRemote: true });
     if (remoteText !== localText) throw new Error('served receipt bytes do not match the local attestation');
-    // Independently fetch + compare the served chronology ledger itself.
-    const remoteHistory = await readHttpsText(REMOTE_HISTORY);
-    const verdict = compareServedLedger(remoteHistory, summary, { strict: true });
-    servedLedger = `served ledger verified (depth ${verdict.servedDepth} · ${verdict.servedSha.slice(0, 12)})`;
+    const [remoteHistory, remoteContinuity] = await Promise.all([
+      readHttpsText(REMOTE_HISTORY),
+      readHttpsText(REMOTE_CONTINUITY),
+    ]);
+    const verdict = verifyServedContinuity(remoteHistory, remoteContinuity, summary);
+    servedLedger = `served ledger and summary verified (depth ${verdict.servedDepth} · ${verdict.servedSha.slice(0, 12)})`;
   }
   const remoteNote = process.argv.includes('--remote') ? ` · served receipt verified · ${servedLedger}` : '';
   console.log(`check-staging-deploy-receipt: ${receipt.state} · ${receipt.deploy.manifestFileCount} files · chain ${history.length} · continuity ${summary.summaryId} · ${receipt.receiptId}${remoteNote}`);

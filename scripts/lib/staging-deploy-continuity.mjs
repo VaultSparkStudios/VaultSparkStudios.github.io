@@ -196,6 +196,14 @@ export function compareServedLedger(servedText, summary, { strict = false } = {}
   return verdict;
 }
 
+export function verifyServedContinuity(servedHistoryText, servedSummaryText, expectedSummary) {
+  const servedSummary = validateContinuitySummary(JSON.parse(servedSummaryText));
+  if (servedSummary.summaryId !== expectedSummary.summaryId) {
+    throw new Error('served continuity summary does not match the local attestation');
+  }
+  return compareServedLedger(servedHistoryText, servedSummary, { strict: true });
+}
+
 export function runStagingDeployContinuitySelfTest(receipt) {
   const valid = validateStagingDeployReceipt(receipt, { requireVerifiedRemote: true });
   const rows = appendStagingDeployHistory([], valid);
@@ -215,6 +223,7 @@ export function runStagingDeployContinuitySelfTest(receipt) {
   secondReceipt.receiptId = receiptIdFor((({ receiptId, ...rest }) => rest)(secondReceipt));
   const twoRows = appendStagingDeployHistory(rows, secondReceipt);
   const twoText = renderStagingDeployHistory(twoRows);
+  const twoSummary = buildContinuitySummary(twoText, secondReceipt);
 
   const rejects = (fn) => { try { fn(); return false; } catch { return true; } };
   const supersetText = twoText; // served ledger one row ahead of a single-row summary
@@ -226,6 +235,9 @@ export function runStagingDeployContinuitySelfTest(receipt) {
     ['genesis == head for a single-row ledger', summary.ledger.depth === 1 && summary.ledger.head.receiptId === summary.ledger.genesis.receiptId],
     ['digest is canonical sha of the served bytes', summary.bytes.sha256 === crypto.createHash('sha256').update(historyText, 'utf8').digest('hex')],
     ['exact served ledger passes comparison', compareServedLedger(historyText, summary).ok === true],
+    ['served receipt, ledger and summary agree', verifyServedContinuity(twoText, JSON.stringify(twoSummary), twoSummary).ok === true],
+    ['valid previous summary is rejected even with the current ledger', rejects(() => verifyServedContinuity(twoText, JSON.stringify(summary), twoSummary))],
+    ['valid current summary does not hide a truncated served ledger', rejects(() => verifyServedContinuity(historyText, JSON.stringify(twoSummary), twoSummary))],
     ['superset served ledger (extra head) is rejected', compareServedLedger(supersetText, summary).ok === false],
     ['truncated served ledger is rejected', compareServedLedger(renderStagingDeployHistory([]), summary).ok === false || compareServedLedger(truncatedServed, summary).ok === false],
     ['garbage served ledger is rejected without throwing', compareServedLedger('{"not":"ndjson"', summary).ok === false],

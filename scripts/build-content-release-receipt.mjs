@@ -5,9 +5,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readPathList } from './lib/path-list.mjs';
 import { loadDeskVariant, deskVariantAssociation } from './lib/desk-baseline-variant.mjs';
-import { validateRetainedContent, verifyRetainedCandidate, retainedContentAssociation, validateReceiptRetention } from './retain-content-overlay.mjs';
+import {
+  CONTENT_HISTORY_MAX_BYTES, preparedArtifactDigest, retainedContentAssociation,
+  validateReceiptRetention, validateRetainedContent, verifyPriorHistory, verifyRetainedCandidate,
+} from './retain-content-overlay.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Pages publishes the candidate before appending its compact verification row.
+const HISTORY_FINALIZATION_RESERVE_BYTES = 64 * 1024;
 const sha256 = (value) => crypto.createHash('sha256').update(value).digest('hex');
 const stable = (value) => {
   if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`;
@@ -25,10 +30,14 @@ export function appendRow(historyText, row) {
   return { rows: [...rows, { ...body, receiptId }], row: { ...body, receiptId } };
 }
 
-function writeArtifacts({ receipt, rows, output, historyOutput, continuityOutput }) {
+function writeArtifacts({ receipt, rows, output, historyOutput, continuityOutput, historyReserveBytes = 0 }) {
+  const history = `${rows.map((row) => JSON.stringify(row)).join('\n')}\n`;
+  if (Buffer.byteLength(history) + historyReserveBytes > CONTENT_HISTORY_MAX_BYTES) {
+    throw Error('content release history lacks space within the Pages asset limit');
+  }
   for (const target of [output, historyOutput, continuityOutput]) fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(output, `${JSON.stringify(receipt, null, 2)}\n`);
-  fs.writeFileSync(historyOutput, `${rows.map((row) => JSON.stringify(row)).join('\n')}\n`);
+  fs.writeFileSync(historyOutput, history);
   fs.writeFileSync(continuityOutput, `${JSON.stringify({ schemaVersion: '1.0', generatedAt: receipt.generatedAt, head: rows.at(-1).receiptId, depth: rows.length, current: receipt }, null, 2)}\n`);
 }
 
@@ -47,6 +56,7 @@ const leavesRoot = leaves => sha256(Buffer.from(leaves.map(leaf => `${leaf.path}
 
 function initial() {
   const prepared = preparedMode(), requestedPaths = readPathList(argv, {}).sort();
+  const preparedArtifact = prepared ? deskVariantAssociation(prepared.plan) : null;
   const paths = prepared ? prepared.plan.rows.map(row => row.file) : requestedPaths;
   if (prepared && requestedPaths.length && JSON.stringify(requestedPaths) !== JSON.stringify(paths)) throw Error('prepared Desk promoted path set differs from plan');
   if (!paths.length) throw new Error('--paths must include at least one promoted path');
@@ -76,7 +86,7 @@ function initial() {
     baselineSha, contentLaneHead, promotedCount: leaves.length, pathSetSha256, manifestRoot,
     workflowUrl: arg('--workflow-url') || null, promotionReceiptSha256,
     discoveryManifestRoot: discovery?.discoverySelected ? discovery.bundle?.manifestRoot || null : null,
-    ...(prepared ? {preparedArtifact: deskVariantAssociation(prepared.plan)} : {}),
+    ...(preparedArtifact ? {preparedArtifactSha256: preparedArtifactDigest(preparedArtifact)} : {}),
     ...(retainedContent ? retainedContentAssociation(retainedContent) : {}),
     contentVerdict: prepared ? 'candidate-prepared-exact' : 'candidate-exact', edgeVerdict: 'pending-post-deploy-verification', publicSafe: true,
   };
@@ -87,10 +97,15 @@ function initial() {
     if (historyHead !== retainedContent.priorReceiptId) throw Error('retained content history head differs');
   }
   const appended = appendRow(historyText, row);
-  const receipt = { ...appended.row, leaves, ...(retainedContent ? {retainedContent} : {}) };
+  const receipt = {
+    ...appended.row, leaves,
+    ...(preparedArtifact ? { preparedArtifact } : {}),
+    ...(retainedContent ? { retainedContent } : {}),
+  };
   prepared?.revalidate();
   writeArtifacts({
     receipt, rows: appended.rows,
+    historyReserveBytes: HISTORY_FINALIZATION_RESERVE_BYTES,
     output: path.resolve(arg('--output', path.join(ROOT, 'api', 'content-deploy-receipt.json'))),
     historyOutput: path.resolve(arg('--history-output', path.join(ROOT, 'data', 'content-deploy-history.ndjson'))),
     continuityOutput: path.resolve(arg('--continuity-output', path.join(ROOT, 'api', 'content-release-continuity.json'))),
@@ -136,11 +151,12 @@ function finalize() {
     for (const asset of prepared.plan.assets) if (!verification.assets?.some(row => row.path === asset.path && row.sha256 === asset.sha256 && row.bytes === asset.bytes)) throw Error('prepared Desk baseline asset verification missing');
   } else if (current.preparedArtifact || verification.preparedArtifact) throw Error('prepared Desk finalization requires plan and candidate root');
   const historyText = fs.existsSync(historyOutput) ? fs.readFileSync(historyOutput, 'utf8') : '';
+  if (prepared) verifyPriorHistory(current, historyText);
   const appended = appendRow(historyText, {
     schemaVersion: '1.0', type: 'content-release-verification', generatedAt: verification.verifiedAt,
     candidateReceiptId: current.receiptId, baselineSha: current.baselineSha, contentLaneHead: current.contentLaneHead,
     manifestRoot: current.manifestRoot, pathSetSha256: current.pathSetSha256,
-    ...(prepared ? {preparedArtifact: deskVariantAssociation(prepared.plan)} : {}),
+    ...(prepared ? {preparedArtifactSha256: preparedArtifactDigest(current.preparedArtifact)} : {}),
     ...(current.retainedContent ? retainedContentAssociation(current.retainedContent) : {}),
     ...(retainedVerification ? {retainedVerificationPhase:retainedVerification.phase,retainedVerificationSha256:sha256(Buffer.from(stable(retainedVerification)))} : {}),
     contentVerdict: verification.contentVerdict, edgeVerdict: verification.edgeVerdict,

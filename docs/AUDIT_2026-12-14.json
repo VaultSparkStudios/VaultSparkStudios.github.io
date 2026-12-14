@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "2.1",
+  "session": 426,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "mode": "supported-release",
+    "readiness": false,
+    "stageSource": "registry",
+    "statusSource": "project-status"
+  },
+  "scope": "Recover the stalled public Desk release and verify immutable staging continuity, then promote the qualified release. Full application promotion retains its native sign-in acceptance requirement.",
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 2.5,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "desk-index-missing",
+          "premise": "The current checkout lacks the December 14 edition.",
+          "evidence": "Source f9357f097a and the current feed include the edition."
+        },
+        {
+          "slug": "replace-baseline-shell",
+          "premise": "The prepared Desk lane requires a new site shell.",
+          "evidence": "Hosted staging preparation and parity passed on the existing shell."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "article-layout",
+          "premise": "A reader-visible layout defect caused the missing article.",
+          "evidence": "The same route returned HTTP 200 on staging and HTTP 404 at both production origins. The production upload step was skipped."
+        },
+        {
+          "slug": "new-feedback-flow",
+          "premise": "Restoring the edition depends on a new feedback path.",
+          "evidence": "The failed workflow shows a deployment history read error before any upload."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "membership-ranks",
+          "premise": "Rank or reward state controls whether the public edition resolves.",
+          "evidence": "The unauthenticated article is live on staging, and the failed build never reached Pages."
+        },
+        {
+          "slug": "reader-unlock",
+          "premise": "An engagement gate is required for the continuity API.",
+          "evidence": "The API is existing public read-only deployment evidence."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "rebuild-agent-index",
+          "premise": "The complete public agent discovery index is unhealthy.",
+          "evidence": "The discovery generator check passes for 22 projects. The verified publication regression is in the Desk."
+        },
+        {
+          "slug": "regenerate-article-copy",
+          "premise": "The Desk model needs to regenerate the existing edition.",
+          "evidence": "The hosted writer passed the publication copy gate and validated the exact artifact."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "lift-identity-hold",
+          "premise": "A public Desk promotion requires changing the Obelisk production hold.",
+          "evidence": "The repository declares a separate Desk content lane. Full application promotion still requires positive native identity evidence."
+        },
+        {
+          "slug": "weaken-retention-verification",
+          "premise": "The retention check requires dropping historical integrity checks.",
+          "evidence": "The failure occurs at the byte bound before receipt/ledger integrity checks."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "desk-release-history-budget"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "rewrite-desk-workflow",
+          "premise": "A new publisher is needed to recover the edition.",
+          "evidence": "Current writer, preparation, and staging parity succeeded."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "change-model",
+          "premise": "Model configuration explains the production failure.",
+          "evidence": "The production failure came from a deterministic static artifact byte bound."
+        },
+        {
+          "slug": "generate-new-corpus",
+          "premise": "A fresh model run is required before the released feed can catch up.",
+          "evidence": "The corpus already exists and passed scheduled pre-publication checks."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "staging-served-continuity"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "trust-staging-receipt-alone",
+          "premise": "A matching staging receipt and history always imply current public continuity.",
+          "evidence": "The observed receipt/history head was at depth 218 while the served summary was at 217."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "blind-retry",
+          "premise": "The failed Pages run is a transient network failure.",
+          "evidence": "Multiple runs failed on the same byte bound, and the live body exceeds it."
+        },
+        {
+          "slug": "repeat-s425",
+          "premise": "The S425 copy-gate implementation remains missing.",
+          "evidence": "The normal scheduled run executed that gate successfully."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "slug": "desk-release-history-budget",
+      "axis": "speed-organization-efficiency",
+      "impact": 9,
+      "innovation": 5,
+      "effortHours": 1.5,
+      "title": "Restore Desk promotion while preserving deployment history",
+      "why": "Pages runs rejected the 10,820,768-byte live ledger before upload. New prepared releases repeat the full artifact association in two history rows.",
+      "recipe": "Share the ledger size bound between publisher and reader. Record the digest of the complete Desk association in new history rows, retain the full association in the public receipt, and verify the digest when reading the deployed head.",
+      "acceptance": "The public Desk article and feed from the failed scheduled release reach production through the existing staging-first path. Retention verifies the same live history before and after replay, new rows bind the full association by digest, and historical rows and IDs remain readable.",
+      "infoFindingOutcome": "Readers can open the latest published Desk edition from the production feed.",
+      "premises": [
+        {
+          "claim": "Both ledger reads use the old ten MiB bound",
+          "adapter": "grep",
+          "target": "scripts/retain-content-overlay.mjs",
+          "pattern": "10 \\* 1024 \\* 1024",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The builder stores the full prepared artifact on history rows",
+          "adapter": "grep",
+          "target": "scripts/build-content-release-receipt.mjs",
+          "pattern": "preparedArtifact: deskVariantAssociation",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "priority": 24.9,
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Reproduce the release failure against the existing verifier."
+        },
+        "L2": {
+          "effortHours": 1.5,
+          "recipe": "Share the ledger size bound between publisher and reader. Record the digest of the complete Desk association in new history rows, retain the full association in the public receipt, and verify the digest when reading the deployed head."
+        },
+        "L3": {
+          "effortHours": 3.5,
+          "recipe": "Assess wider historical evidence migration in a separately selected audit."
+        }
+      },
+      "executionLog": []
+    },
+    {
+      "id": 2,
+      "slug": "staging-served-continuity",
+      "axis": "observability-honesty",
+      "impact": 7,
+      "innovation": 4,
+      "effortHours": 1,
+      "title": "Verify the served staging continuity summary",
+      "why": "The served receipt and history matched at depth 218 while the public summary still described depth 217.",
+      "recipe": "Read the summary independently with the current remote receipt and history, verify it against the same locally attested summary, and add a stale-summary fixture.",
+      "acceptance": "The legacy remote check rejects a stale or missing served summary and passes a matching triplet. After immutable staging installation the served receipt, full history, and summary independently agree.",
+      "infoFindingOutcome": "Release operators can use the staging continuity endpoint to verify the installation that is actually served.",
+      "premises": [
+        {
+          "claim": "The remote check fetches the deployed history",
+          "adapter": "grep",
+          "target": "scripts/check-staging-deploy-receipt.mjs",
+          "pattern": "readHttpsText\\(REMOTE_HISTORY\\)",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The remote check does not check the served summary",
+          "adapter": "grep",
+          "target": "scripts/check-staging-deploy-receipt.mjs",
+          "pattern": "readHttpsText\\(REMOTE_CONTINUITY\\)",
+          "operator": "eq",
+          "expected": false
+        }
+      ],
+      "tier": "⚡",
+      "selectedRung": "L2",
+      "status": "pending",
+      "priority": 17.67,
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Reproduce the release failure against the existing verifier."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Read the summary independently with the current remote receipt and history, verify it against the same locally attested summary, and add a stale-summary fixture."
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Assess wider historical evidence migration in a separately selected audit."
+        }
+      },
+      "executionLog": []
+    }
+  ],
+  "totals": {
+    "count": 2,
+    "priority": 42.57,
+    "top3": [
+      "desk-release-history-budget",
+      "staging-served-continuity"
+    ]
+  },
+  "premiseGate": {
+    "schema": "premise-gate/v1",
+    "at": "2026-12-14T07:02:28.455Z",
+    "head": "2d0da2df0822fdff3bb74355c7522a566b6e4976",
+    "sidecar": "docs/AUDIT_2026-12-14.json",
+    "selectionMode": "explicit",
+    "recordPathPolicy": "project",
+    "strict": true,
+    "exit": 0,
+    "verified": 4,
+    "contradicted": 0,
+    "unverified": 0,
+    "premiseDigest": "3496acaebb1fea834a7385696ca2a499f0a47ae07f5220b0633306547b3dbc35",
+    "implementationDirty": [
+      "api/obelisk-redirect-readiness.json",
+      "docs/archive/audits/AUDIT_2026-11-09.json",
+      "docs/archive/audits/AUDIT_2026-11-09.md",
+      "docs/archive/audits/AUDIT_2026-11-11.json",
+      "docs/archive/audits/AUDIT_2026-11-11.md"
+    ]
+  },
+  "premiseReplay": {
+    "reason": "Startup-generated audit archive moves and a redirect-probe timestamp were visible during the pre-edit strict check. The clean start commit was verified again in a sparse checkout. No selected runtime path was dirty during the original check.",
+    "record": {
+      "schema": "premise-gate/v1",
+      "at": "2026-12-14T07:07:45.820Z",
+      "head": "2d0da2df0822fdff3bb74355c7522a566b6e4976",
+      "sidecar": "docs/AUDIT_2026-12-14.json",
+      "selectionMode": "explicit",
+      "recordPathPolicy": "project",
+      "strict": true,
+      "exit": 0,
+      "verified": 4,
+      "contradicted": 0,
+      "unverified": 0,
+      "premiseDigest": "3496acaebb1fea834a7385696ca2a499f0a47ae07f5220b0633306547b3dbc35",
+      "implementationDirty": []
+    }
+  }
+}

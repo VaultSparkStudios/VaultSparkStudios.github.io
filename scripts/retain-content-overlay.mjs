@@ -13,14 +13,18 @@ import { parsePagesRedirects, matchPagesRedirect, redirectLocation } from '../cl
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://vaultsparkstudios-website.pages.dev';
+export const CONTENT_HISTORY_PATH = 'data/content-deploy-history.ndjson';
+// Cloudflare Pages caps each served asset at 25 MiB.
+export const CONTENT_HISTORY_MAX_BYTES = 25 * 1024 * 1024;
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const sha = value => /^[a-f0-9]{40}$/.test(value || '');
 const digest = value => /^[a-f0-9]{64}$/.test(value || '');
-const workflowOwned = new Set(['api/build-sha.json', 'api/content-deploy-receipt.json', 'api/content-release-continuity.json', 'data/content-deploy-history.ndjson']);
+const workflowOwned = new Set(['api/build-sha.json', 'api/content-deploy-receipt.json', 'api/content-release-continuity.json', CONTENT_HISTORY_PATH]);
 const leafRoot = rows => hash(rows.map(row => `${row.path}\0${row.sha256}\0${row.bytes}`).join('\n'));
 const stable = value => Array.isArray(value) ? `[${value.map(stable).join(',')}]` : value && typeof value === 'object' ? `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${stable(value[key])}`).join(',')}}` : JSON.stringify(value);
 const validPath = value => typeof value === 'string' && /^[a-zA-Z0-9_./-]+$/.test(value) && !value.split('/').some(v => !v || v === '.' || v === '..') && !value.startsWith('/') && value !== 'assets/shell-manifest.json' && classifyPath(value) === 'content';
 export const retainedContentAssociation = value => ({retainedContentSha256:hash(stable(value)),retainedContentManifestRoot:value.manifestRoot,retainedContentCount:value.rows.length});
+export const preparedArtifactDigest = artifact => hash(stable(artifact));
 export const retainedRoute = file => `/${file.replace(/index\.html$/, '').replace(/\.html$/, '')}`;
 
 export function validateReceiptRetention(receipt, {required = false} = {}) {
@@ -39,6 +43,14 @@ export function verifyPriorHistory(receipt, text) {
   if (!row || row.receiptId !== receipt.receiptId) throw Error('prior receipt is not deployed history head');
   const { receiptId, ...body } = row;
   if (hash(stable(body)) !== receiptId || Object.keys(body).some(key => stable(body[key]) !== stable(receipt[key]))) throw Error('prior receipt differs from hash-bound history');
+  if (Object.hasOwn(body, 'preparedArtifactSha256')) {
+    if (Object.hasOwn(body, 'preparedArtifact') || !receipt.preparedArtifact
+      || preparedArtifactDigest(receipt.preparedArtifact) !== body.preparedArtifactSha256) {
+      throw Error('prior prepared artifact differs from hash-bound history');
+    }
+  } else if (receipt.preparedArtifact && !Object.hasOwn(body, 'preparedArtifact')) {
+    throw Error('prior prepared artifact is missing from hash-bound history');
+  }
   if (receipt.retainedContent || row.retainedContentSha256) {
     if (!receipt.retainedContent || Object.entries(retainedContentAssociation(receipt.retainedContent)).some(([key,value]) => row[key] !== value)) throw Error('prior retained content differs from hash-bound history');
   }
@@ -202,7 +214,8 @@ async function main() {
   const baselineOnly = stamp.sha === baseline && stamp.baselineSha == null && stamp.contentLaneHead == null;
   const receiptBytes = baselineOnly ? null : await fetchBytes('api/content-deploy-receipt.json');
   const receipt = receiptBytes ? JSON.parse(receiptBytes) : null;
-  const historyBytes = baselineOnly ? null : await fetchBytes('data/content-deploy-history.ndjson', 10 * 1024 * 1024);
+  const readHistory = () => fetchBytes(CONTENT_HISTORY_PATH, CONTENT_HISTORY_MAX_BYTES);
+  const historyBytes = baselineOnly ? null : await readHistory();
   if (historyBytes) verifyPriorHistory(receipt, historyBytes.toString('utf8'));
   const ledger = retainedRows(receipt, stamp, baseline, paths);
   for (const commit of new Set(ledger.rows.map(row => row.sourceCommit))) {
@@ -216,7 +229,7 @@ async function main() {
   checkRedirects();
   const bytes = await verifyRetainedBytes(ledger, { readSource: (commit,file) => {const value=blobs.get(`${commit}:${file}`);if(!value)throw Error(`retained Git source missing: ${file}`);return value;}, readBaseline: file => blobs.get(`${baseline}:${file}`), fetchBytes, redirectRules:parsePagesRedirects(baselineRedirects.toString('utf8')),baselineRedirectSha256:hash(baselineRedirects) }).catch(error=>{cancel();throw error;});
   if (!(await fetchBytes('api/build-sha.json')).equals(stampBytes) || receiptBytes && !(await fetchBytes('api/content-deploy-receipt.json')).equals(receiptBytes)
-    || historyBytes && !(await fetchBytes('data/content-deploy-history.ndjson', 10 * 1024 * 1024)).equals(historyBytes)) throw Error('production changed during retained content verification');
+    || historyBytes && !(await readHistory()).equals(historyBytes)) throw Error('production changed during retained content verification');
   for (const row of ledger.rows) {
     const target = path.join(dist, row.path);
     let current = dist;

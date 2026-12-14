@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { retainedRows, verifyRetainedBytes, verifyRetainedCandidate, validateRetainedContent, verifyPriorHistory, retainedContentAssociation, validateReceiptRetention, verifyLiveRetainedContent } from '../scripts/retain-content-overlay.mjs';
+import {
+  CONTENT_HISTORY_MAX_BYTES, preparedArtifactDigest, retainedRows, verifyRetainedBytes,
+  verifyRetainedCandidate, validateRetainedContent, verifyPriorHistory, retainedContentAssociation,
+  validateReceiptRetention, verifyLiveRetainedContent,
+} from '../scripts/retain-content-overlay.mjs';
 import { appendRow } from '../scripts/build-content-release-receipt.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -80,6 +84,55 @@ test('prior carried ledger cannot be altered or omitted under a stale deployed r
   assert.throws(()=>verifyPriorHistory(row,text),/hash-bound history/);
   assert.throws(()=>verifyPriorHistory({...row,retainedContent:{...ledger,rows:[]}},text),/hash-bound history/);
   assert.throws(()=>verifyPriorHistory(row,JSON.stringify({...row,retainedContent:{...ledger,rows:[]}})),/hash-bound history/);
+});
+
+test('a long legacy history accepts a compact head that binds the full Desk association', () => {
+  const type = 'content-release-verification';
+  const preparedArtifact = { sourceRows: [{ body: 'x'.repeat(256 * 1024) }] };
+  let history = '';
+  for (let index = 0; index < 40; index++) {
+    const { row } = appendRow(history, { type, preparedArtifact });
+    history += JSON.stringify(row) + '\n';
+  }
+  const legacyHead = JSON.parse(history.trimEnd().split('\n').at(-1));
+  verifyPriorHistory(legacyHead, history);
+  assert.ok(Buffer.byteLength(history) > 10 * 1024 * 1024);
+  assert.ok(Buffer.byteLength(history) < CONTENT_HISTORY_MAX_BYTES);
+
+  const { row } = appendRow(history, { type, preparedArtifactSha256: preparedArtifactDigest(preparedArtifact) });
+  assert.equal(row.previousReceiptId, legacyHead.receiptId);
+  assert.ok(Buffer.byteLength(JSON.stringify(row)) < 1024);
+  const compactHistory = history + JSON.stringify(row) + '\n';
+  verifyPriorHistory({ ...row, preparedArtifact }, compactHistory);
+  assert.throws(() => verifyPriorHistory(row, compactHistory), /prepared artifact differs/);
+  assert.throws(() => verifyPriorHistory({ ...row, preparedArtifact: {} }, compactHistory), /prepared artifact differs/);
+  const unboundRow = appendRow(history, { type }).row;
+  assert.throws(() => verifyPriorHistory({ ...unboundRow, preparedArtifact }, history + JSON.stringify(unboundRow)), /prepared artifact is missing/);
+});
+
+test('candidate generation refuses an upload before the ledger consumes finalization space', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'content-history-limit-'));
+  try {
+    const priorHistory = path.join(dir, 'prior.ndjson');
+    const output = path.join(dir, 'receipt.json');
+    const historyOutput = path.join(dir, 'history.ndjson');
+    const continuityOutput = path.join(dir, 'continuity.json');
+    fs.writeFileSync(priorHistory, JSON.stringify({ padding: 'x'.repeat(CONTENT_HISTORY_MAX_BYTES - 8192) }) + '\n');
+    const args = [
+      'scripts/build-content-release-receipt.mjs', '--paths', 'index.html',
+      '--baseline', baseline, '--head', next, '--history-source', priorHistory,
+      '--output', output, '--history-output', historyOutput, '--continuity-output', continuityOutput,
+    ];
+    assert.throws(
+      () => execFileSync(process.execPath, args, { stdio: ['ignore', 'pipe', 'pipe'] }),
+      error => /history lacks space within the Pages asset limit/.test(error.stderr.toString()),
+    );
+    assert.equal(fs.existsSync(output), false);
+    assert.equal(fs.existsSync(historyOutput), false);
+    assert.equal(fs.existsSync(continuityOutput), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('candidate recheck rejects an equal-byte hard link', () => {
