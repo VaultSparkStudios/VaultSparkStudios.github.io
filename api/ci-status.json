@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T08:39:53.790Z",
+  "generatedAt": "2026-12-14T08:52:58.511Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -15,9 +15,9 @@
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "in_progress",
+  "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 6 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 6 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 151.4,
+    "newestAgeHours": 151.7,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -37,10 +37,10 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-14T08:32:53Z",
+      "status": "failure",
+      "rawStatus": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-14T08:49:31Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49245149120",
       "headSha": "d790563b57bbc11ae28237c5cfe2c12925a31631",
       "event": "push"
@@ -60,7 +60,7 @@
       "status": "in_progress",
       "rawStatus": "in_progress",
       "conclusion": null,
-      "updatedAt": "2026-12-14T08:32:52Z",
+      "updatedAt": "2026-12-14T08:43:46Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49245149160",
       "headSha": "d790563b57bbc11ae28237c5cfe2c12925a31631",
       "event": "push"
@@ -89,7 +89,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.06,
+      "ageHours": 0.27,
       "staleAfterHours": 48
     },
     {
@@ -113,7 +113,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.54,
+      "ageHours": 1.76,
       "staleAfterHours": 48
     },
     {
@@ -148,7 +148,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.24,
+      "ageHours": 1.46,
       "staleAfterHours": 48
     },
     {
@@ -172,7 +172,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.83,
+      "ageHours": 2.04,
       "staleAfterHours": 48
     },
     {
@@ -196,7 +196,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.88,
+      "ageHours": 2.1,
       "staleAfterHours": 48
     },
     {
@@ -210,7 +210,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.51,
+      "ageHours": 1.73,
       "staleAfterHours": 48
     },
     {
@@ -223,13 +223,13 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.02,
+      "ageHours": 0.24,
       "staleAfterHours": 48
     },
     {
       "name": "Refresh Live Data",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-14T08:36:10Z",
+      "lastUpdatedAt": "2026-12-14T08:41:42Z",
       "recentConclusions": [
         "success",
         "success"
@@ -237,7 +237,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.06,
+      "ageHours": 0.19,
       "staleAfterHours": 48
     },
     {
@@ -250,22 +250,22 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.81,
+      "ageHours": 2.03,
       "staleAfterHours": 48
     },
     {
       "name": "uptime-probe",
-      "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-14T08:38:40Z",
+      "lastConclusion": "cancelled",
+      "lastUpdatedAt": "2026-12-14T08:43:46Z",
       "recentConclusions": [
-        "success",
+        "cancelled",
         "success",
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.02,
+      "ageHours": 0.15,
       "staleAfterHours": 48
     },
     {
@@ -289,7 +289,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.39,
+      "ageHours": 2.61,
       "staleAfterHours": 48
     }
   ]
