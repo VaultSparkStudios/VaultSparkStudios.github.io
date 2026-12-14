@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-14T00:00:00.000Z",
+  "generatedBy": "scripts/build-news-critique-packets.mjs",
+  "generatedFrom": "published Desk claim receipts and hash-bound visual review evidence; no runtime model call",
+  "story": {
+    "id": "2026-12-14/openai-says-gpt-6-3-astra-now-natively-understands",
+    "url": "https://vaultsparkstudios.com/news/2026-12-14/openai-says-gpt-6-3-astra-now-natively-understands/",
+    "claimsFeed": "https://vaultsparkstudios.com/api/news-desk-claims.ndjson"
+  },
+  "facts": [
+    {
+      "id": "fact-2026-12-14-openai-says-gpt-6-3-astra-now-natively-understands-01-9cb2946e0ed2",
+      "hash": "9cb2946e0ed2979bcde7ff2622794828b2c96e0bcd67723557d16b0fdde6da63",
+      "text": "Now, instead of using tools that broke motion and sound into still images and text transcripts first, GPT-6.3 Astra can process this information directly.",
+      "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+      "sourceHost": "theverge.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-14/openai-says-gpt-6-3-astra-now-natively-understands/#fact-2026-12-14-openai-says-gpt-6-3-astra-now-natively-understands-01-9cb2946e0ed2"
+    },
+    {
+      "id": "fact-2026-12-14-openai-says-gpt-6-3-astra-now-natively-understands-02-db541d233fc8",
+      "hash": "db541d233fc885f9da8782cea99824b2716536e96180634771dfdf903abbedcd",
+      "text": "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time.",
+      "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+      "sourceHost": "theverge.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-14/openai-says-gpt-6-3-astra-now-natively-understands/#fact-2026-12-14-openai-says-gpt-6-3-astra-now-natively-understands-02-db541d233fc8"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "stance",
+      "id": "vera:fair",
+      "persona": "vera",
+      "text": "Native video and audio processing is a significant technical achievement",
+      "confidence": 0.8,
+      "verdict": "fair",
+      "direction": 0,
+      "factRefs": [
+        "fact-2026-12-14-openai-says-gpt-6-3-astra-now-natively-understands-01-9cb2946e0ed2",
+        "fact-2026-12-14-openai-says-gpt-6-3-astra-now-natively-understands-02-db541d233fc8"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "stance",
+      "id": "rex:underhyped",
+      "persona": "rex",
+      "text": "GPT-6.3 Astra will revolutionize content creation",
+      "confidence": 0.9,
+      "verdict": "underhyped",
+      "direction": 2,
+      "factRefs": [
+        "fact-2026-12-14-openai-says-gpt-6-3-astra-now-natively-understands-01-9cb2946e0ed2",
+        "fact-2026-12-14-openai-says-gpt-6-3-astra-now-natively-understands-02-db541d233fc8"
+      ],
+      "evidenceStatus": "linked"
+    }
+  ],
+  "visualEvidence": {
+    "art": "data/news-desk/art/2026-12-14--openai-says-gpt-6-3-astra-now-natively-understands.png",
+    "artSha256": "a4ff570fec66db0dd01bf16a34262083074d9295325eb99829146147135e1a9b",
+    "pageSha256": "827d9852e4fcab842b56a4fdfbbc44459b1c764233a57a36635e3a2f20b1e783",
+    "safeZone": {
+      "xPct": 5,
+      "yPct": 8,
+      "widthPct": 90,
+      "heightPct": 84,
+      "contract": "editorial focal content and legible text stay inside this inset"
+    },
+    "review": {
+      "pixelsReviewed": false,
+      "semanticVerified": false,
+      "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)"
+    },
+    "sceneFingerprint": "c2c31c976d2a1fe9d017c5fd010643ed42730651aadbadd985ece1fe46687f20",
+    "promotionEligible": false
+  },
+  "critiqueProtocol": {
+    "posture": "Treat facts as sourced evidence, stances as arguments, predictions as falsifiable claims, and unlinked claims as unsupported by this packet.",
+    "questions": [
+      "Do the cited facts entail the linked claim, merely support it, or leave a gap?",
+      "Which material counterevidence or alternative explanation is absent?",
+      "Is the stated confidence calibrated to the evidence and uncertainty?",
+      "Does the visual framing clarify the argument or bias interpretation?",
+      "What observation would falsify each prediction by its resolve-by date?"
+    ]
+  }
+}

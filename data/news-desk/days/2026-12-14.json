@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
   "simulated": false,
-  "leadSlug": "nvidia-039-s-nanolize-uses-ai-agents-to-rebuild",
+  "leadSlug": "openai-says-gpt-6-3-astra-now-natively-understands",
   "stories": [
     {
       "slug": "nvidia-039-s-nanolize-uses-ai-agents-to-rebuild",
@@ -122,6 +122,130 @@
         "fellBack": false,
         "attempt": 3,
         "at": "2026-12-14T06:42:48.207Z",
+        "route": "cloudflare-workers-ai-free"
+      }
+    },
+    {
+      "slug": "openai-says-gpt-6-3-astra-now-natively-understands",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "midday",
+      "headline": "GPT-6.3 Astra Unveiled",
+      "hook": "OpenAI's new AI model processes video and audio natively",
+      "tldr": "OpenAI rolls out GPT-6.3 Astra, which can perceive audio and video natively, a significant upgrade from previous models",
+      "facts": [
+        {
+          "text": "Now, instead of using tools that broke motion and sound into still images and text transcripts first, GPT-6.3 Astra can process this information directly.",
+          "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+          "sourceKind": "feed-summary"
+        },
+        {
+          "text": "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time.",
+          "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+          "sourceKind": "feed-summary"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "vera",
+          "direction": 0,
+          "horizon": 1,
+          "verdict": "fair",
+          "confidence": 0.8,
+          "position": "Native video and audio processing is a significant technical achievement",
+          "sources": [
+            "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 2,
+          "horizon": 2,
+          "verdict": "underhyped",
+          "confidence": 0.9,
+          "position": "GPT-6.3 Astra will revolutionize content creation",
+          "sources": [
+            "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "vera",
+          "text": "One thing that might break in production is the model's ability to handle diverse video and audio formats, but that's a problem for another day."
+        },
+        {
+          "personaId": "rex",
+          "text": "You are going to see a wave of innovative applications built on top of GPT-6.3 Astra, and it's going to change the game."
+        }
+      ],
+      "memeLine": {
+        "text": "AI just got a whole lot sharper",
+        "personaId": "vera"
+      },
+      "body": [
+        {
+          "voice": "vera",
+          "text": "The new GPT-6.3 Astra model from OpenAI is a notable improvement over its predecessors, with the ability to process video and audio natively. This means that instead of relying on tools that break down motion and sound into still images and text transcripts, the model can directly handle this information."
+        },
+        {
+          "voice": "rex",
+          "text": "The implications of this technology are vast, and you are going to see a lot of exciting developments in the near future. From more realistic video generation to improved audio analysis, the possibilities are endless."
+        },
+        {
+          "voice": "vera",
+          "text": "While it's too early to say how this technology will play out in production, it's clear that OpenAI has made a significant technical achievement with GPT-6.3 Astra. As with any new technology, there will be challenges to overcome, but the potential benefits are substantial."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-14--openai-says-gpt-6-3-astra-now-natively-understands.png",
+        "scene": "A researcher sitting in front of a computer, surrounded by screens displaying video and audio feeds, with a thought bubble showing a neural network processing the information The composition shows researcher process video and audio feeds.",
+        "alt": "A person interacting with a computer, with a complex neural network in the background The composition shows researcher process video and audio feeds.",
+        "anchors": [
+          "process this information directly",
+          "perceive audio and video natively",
+          "more efficient flagship AI model"
+        ],
+        "relationships": [
+          {
+            "id": "stable-ai-model",
+            "subject": [
+              "researcher"
+            ],
+            "action": [
+              "process"
+            ],
+            "object": [
+              "video and audio feeds"
+            ],
+            "evidenceAnchorRefs": [
+              "process this information directly"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "a4ff570fec66db0dd01bf16a34262083074d9295325eb99829146147135e1a9b",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.133
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The Artificial Intelligence Research Institute",
+          "setup": "The tendency to overhype emerging technologies without considering real-world applications",
+          "payoff": "The unexpected delivery of functional and efficient AI models like GPT-6.3 Astra",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 2,
+        "at": "2026-12-14T12:31:12.829Z",
         "route": "cloudflare-workers-ai-free"
       }
     }
