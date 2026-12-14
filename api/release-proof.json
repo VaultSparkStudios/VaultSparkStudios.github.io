@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-14T08:05:54.262Z",
+  "generatedAt": "2026-12-14T09:06:52.558Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
@@ -21,7 +21,6 @@
     ],
     "candidateReady": false,
     "candidateFindings": [
-      "staging-build-sha-mismatch",
       "staging-artifact-root-mismatch",
       "/:stagingCanonicalCsp",
       "/:localShellParity",
@@ -30,11 +29,11 @@
       "/membership/:stagingCanonicalCsp",
       "/membership/:localShellParity"
     ],
-    "candidateBuildSha": "97445addc5df80a3886483c81b015b696bb57c2f",
+    "candidateBuildSha": "f7b2ee2d181e6ecc07433eb3fcd2d9b962e458ad",
     "deployedBuildSha": "f7b2ee2d181e6ecc07433eb3fcd2d9b962e458ad",
-    "candidateShaBound": false,
+    "candidateShaBound": true,
     "artifactManifest": {
-      "candidateRoot": "549eea3af643ace4be85fb36fd5f5214fb580222eebca498e5f7f67c282f5d0d",
+      "candidateRoot": "31a619b1239fc9f5c290011d9fa4ebc43f918647a4e544ee4000c65b294965e6",
       "candidateLeafCount": 89,
       "stagingRoot": "0d29a9147f2d735eaeadc96cb56a24731fb436b3fe985f5ac3c7d19097f8b14e",
       "stagingLeafCount": 89,
@@ -77,14 +76,14 @@
     "sourceContractSha256": "78b400726c9cfcf7163a28792fbcdb507a3d619e5e2672cf3563bc1c901a237e"
   },
   "productionDeploy": {
-    "state": "content-current",
-    "commitsBehind": 1949,
-    "ageHours": 623.2,
-    "observedAt": "2026-12-14T08:05:54.262Z",
+    "state": "stale",
+    "commitsBehind": 1958,
+    "ageHours": 624.3,
+    "observedAt": "2026-12-14T09:06:52.558Z",
     "shellParity": {
-      "state": "matched",
+      "state": "drift",
       "route": "/",
-      "observedAt": "2026-12-14T08:05:54.262Z",
+      "observedAt": "2026-12-14T09:06:52.558Z",
       "expectedFrom": "2e4f759a0b722bfcf150b8711d0bdaedac2de4b352a980fe4c483b780bdf8d3b",
       "supersededBy": null,
       "ageHours": 0,
@@ -112,11 +111,11 @@
       ],
       "actual": [
         "assets/after-paint.shell-0392b76d45.js",
-        "assets/ambient-core.shell-c98bd9ed3b.js",
+        "assets/ambient-core.shell-bc969274be.js",
         "assets/ambient-feature.shell-dbfd95a4bb.js",
         "assets/hero-choice-tracking.shell-8dd57eb3a3.js",
         "assets/hero-ticker.shell-550971e267.js",
-        "assets/home-idle-loader.shell-9b7ed059c9.js",
+        "assets/home-idle-loader.shell-7b976ad580.js",
         "assets/nav-sheet.shell-c0fddc0c73.js",
         "assets/nav-toggle.shell-8c1f2155b5.js",
         "assets/public-intelligence.shell-c86a6ecc39.js",
@@ -126,12 +125,20 @@
         "assets/sentry-init.shell-64fc9a90a4.js",
         "assets/shell-health.shell-0995bd7945.js",
         "assets/stats-surface.shell-b33242e1cc.js",
-        "assets/style.shell-aa42c09b0c.css",
+        "assets/style.shell-56ae8098ff.css",
         "assets/theme-toggle.shell-c2c9a3a78c.js",
         "assets/vault-door.shell-20bb2584bc.js"
       ],
-      "missing": [],
-      "unexpected": [],
+      "missing": [
+        "assets/ambient-core.shell-c98bd9ed3b.js",
+        "assets/home-idle-loader.shell-9b7ed059c9.js",
+        "assets/style.shell-aa42c09b0c.css"
+      ],
+      "unexpected": [
+        "assets/ambient-core.shell-bc969274be.js",
+        "assets/home-idle-loader.shell-7b976ad580.js",
+        "assets/style.shell-56ae8098ff.css"
+      ],
       "challengedAt": null,
       "challengeError": null
     }
@@ -185,13 +192,13 @@
     "canonicalFavicon": true,
     "stagingReachable": true,
     "stagingCandidateReady": false,
-    "stagingCandidateShaBound": false,
+    "stagingCandidateShaBound": true,
     "stagingArtifactManifestBound": false,
     "stagingDeployAttested": false,
     "stagingDeployHistoryBound": true,
     "automaticWorkerRollback": true,
     "productionWorkerRoutesMatched": true,
-    "productionShellParityMatched": true,
+    "productionShellParityMatched": false,
     "shellManifestPresent": true,
     "deployPointerPresent": true,
     "identityMigrationVerified": false,
@@ -201,9 +208,9 @@
   },
   "blockers": [
     "stagingCandidateReady",
-    "stagingCandidateShaBound",
     "stagingArtifactManifestBound",
     "stagingDeployAttested",
+    "productionShellParityMatched",
     "identityMigrationVerified",
     "productionPromotionReady",
     "promotion:real-provider-e2e-pending",
