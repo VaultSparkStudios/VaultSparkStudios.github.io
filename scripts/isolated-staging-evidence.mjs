@@ -19,19 +19,22 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
       const match=arg.match(/^--([a-z][a-z0-9-]*)=([^\r\n]+)$/); need(match && !flags[match[1]],'broker-argument'); flags[match[1]]=match[2];
     }
     const allowed=['source-commit','installation-deployment-id','installation-payload-sha256','request-deployment-id',
-      'request-payload-sha256','runtime-bindings','runtime-bindings-sha256','output','workflow-run-id','workflow-run-attempt','workflow-path','native-runtime','native-runtime-sha256','original-public-asset-id','original-public-asset-sha256','original-public-asset-bytes','channel','actor-ready','isolated-staging-context','isolated-staging-context-sha256','worker-upload-deployment-id','worker-upload-payload-sha256','phase'];
+      'request-payload-sha256','runtime-bindings','runtime-bindings-sha256','output','workflow-run-id','workflow-run-attempt','workflow-path','native-runtime','native-runtime-sha256','original-public-asset-id','original-public-asset-sha256','original-public-asset-bytes','channel','actor-ready','isolated-staging-context','isolated-staging-context-sha256','worker-upload-deployment-id','worker-upload-payload-sha256','phase','candidate-artifact'];
     need(Object.keys(flags).every(k=>allowed.includes(k)),'unknown-broker-argument');
+    const localArtifact = Object.hasOwn(flags, 'candidate-artifact');
+    if (localArtifact) need(flags['candidate-artifact'] === 'compiled-build', 'candidate-artifact-view');
+    const optionalLocalArtifact = localArtifact ? ['candidate-artifact'] : [];
     const perMode={
       '--restore-staged-build-view':['source-commit','isolated-staging-context','isolated-staging-context-sha256','original-public-asset-id','original-public-asset-sha256','original-public-asset-bytes'],
       '--request':['source-commit','installation-deployment-id','installation-payload-sha256',...((Object.hasOwn(flags,'worker-upload-deployment-id')||Object.hasOwn(flags,'worker-upload-payload-sha256'))?['worker-upload-deployment-id','worker-upload-payload-sha256']:[])],
       '--receive':['source-commit','installation-deployment-id','installation-payload-sha256','request-deployment-id','request-payload-sha256','output'],
-      '--observe':['source-commit','installation-deployment-id','installation-payload-sha256','request-deployment-id','request-payload-sha256','runtime-bindings','runtime-bindings-sha256'],
+      '--observe':['source-commit','installation-deployment-id','installation-payload-sha256','request-deployment-id','request-payload-sha256','runtime-bindings','runtime-bindings-sha256',...optionalLocalArtifact],
       '--project-install':['source-commit','runtime-bindings','runtime-bindings-sha256','output'],
       '--publish-install':['source-commit','runtime-bindings','runtime-bindings-sha256'],
       '--publish-install-native':['source-commit','runtime-bindings','runtime-bindings-sha256','native-runtime','native-runtime-sha256','channel','actor-ready'],
       '--publish-install-native-s418':['source-commit','runtime-bindings','runtime-bindings-sha256','native-runtime','native-runtime-sha256','channel','actor-ready'],
       '--publish-install-native-current':['source-commit','runtime-bindings','runtime-bindings-sha256','channel','actor-ready'],
-      '--find-request':['source-commit','workflow-run-id','workflow-run-attempt','workflow-path','installation-deployment-id','installation-payload-sha256',...(flags.phase?['phase']:[])],
+      '--find-request':['source-commit','workflow-run-id','workflow-run-attempt','workflow-path','installation-deployment-id','installation-payload-sha256',...(flags.phase?['phase']:[]),...optionalLocalArtifact],
       '--publish-worker-upload':['source-commit','isolated-staging-context','isolated-staging-context-sha256'],
       '--check-worker-upload':['source-commit','installation-deployment-id','installation-payload-sha256','worker-upload-deployment-id','worker-upload-payload-sha256'],
       '--request-production-postflight':['source-commit','installation-deployment-id','installation-payload-sha256','worker-upload-deployment-id','worker-upload-payload-sha256','isolated-staging-context','isolated-staging-context-sha256'],
@@ -47,8 +50,9 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
     }
     if(flags.output)need(/^\.cache\/[A-Za-z0-9_/-]+[.]json$/.test(flags.output)&&!flags.output.includes('..'),'runtime-output');
     const compiledModes=['--restore-staged-build-view','--request','--receive','--publish-worker-upload','--check-worker-upload','--request-production-postflight','--receive-production-postflight','--observe-production-postflight','--publish-finalization','--publish-install-native-current'];
-    const frozen=verifyFrozenSource(ROOT,flags['source-commit'],compiledModes.includes(args[0])?{candidateArtifact:'compiled-build'}:{});
+    const frozen=verifyFrozenSource(ROOT,flags['source-commit'],localArtifact||compiledModes.includes(args[0])?{candidateArtifact:'compiled-build'}:{});
     const policy=validatePublisherPolicy(JSON.parse(readOwned(ROOT,'config/isolated-staging-admission.json')));
+    if (args[0] === '--publish-install-native-current') validateSelectedProtectedBroker(ROOT, policy);
     async function localGithub(action, callback) {
       validateSelectedProtectedBroker(ROOT,policy);
       const {withGithubToken}=await import(pathToFileURL(path.resolve(ROOT,'../vaultspark-studio-ops/scripts/lib/github-broker.mjs')).href);

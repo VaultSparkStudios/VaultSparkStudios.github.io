@@ -16,7 +16,7 @@ test('actual read-only SSH bootstrap preserves binary stdin for the bounded Pyth
  assert.equal(r.status,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout),request);
 });
 import{ROOT,WORKER_VERSION,BRACKET_KEYS,assertBracket,readOwned,readRef,hash,assertSourceRows,validateDescriptor,tarToolLinksAllowed,assertCurrentInstallLock}from'../scripts/lib/current-stage-install-contract.mjs';
-import{installationPreservation,normalizeCurrentCsp,currentManifest,assertPredecessorNative}from'../scripts/lib/current-stage-install-producer.mjs';
+import{installationPreservation,normalizeCurrentCsp,currentManifest,assertPredecessorNative,installedServedProjection}from'../scripts/lib/current-stage-install-producer.mjs';
 import{bracketFor,assertBackendAssociation,assertCurrentBackendSourceRows,assertWebsiteDependencies,websiteDependencyDigest,WEBSITE_NETWORK,assertInstallPreservation,scopeCurrentHostReadback}from'../scripts/lib/current-stage-install-readback.mjs';
 test('successor installation requires the independently admitted session and exact lock bytes', () => {
   const raw = Buffer.from('session_id: 427\r\nagent: codex\r\n');
@@ -41,6 +41,25 @@ test('successor host readback limits both static inventory reads to exact owned 
     assert.throws(() => scopeCurrentHostReadback(Buffer.from(guard), roots), /reviewed-owned-static-roots/);
   }
   assert.throws(() => scopeCurrentHostReadback(Buffer.from(guard + guard), [current]), /exact-historical-static-root-guard/);
+});
+
+test('physical serving projection binds uploaded paths and final observed bytes', () => {
+  const history = 'data/staging-deploy-history.ndjson';
+  const manifest = Buffer.from(`${history}\0index.html`);
+  const native = { deploy: { id: '20261214073823' }, archive: { inventory: { fileCount: 2, inventorySha256: hash(Buffer.concat([manifest, Buffer.from('\0')])) } } };
+  const row = (file, value) => ({ file, bytes: Buffer.byteLength(value), sha256: hash(Buffer.from(value)) });
+  const servedRows = [row(history, 'old'), row('ignis/output/ignored.json', 'ignored'), row('index.html', 'same')];
+  const preparation = { servedRows, servedInventorySha256: hash(Buffer.from(JSON.stringify(servedRows))) };
+  const observed = [row(history, 'new'), row('index.html', 'same'), row('api/staging-deploy-receipt.json', 'receipt'), row('.rollback/20261214073823/immutable-state.json', 'rollback')];
+  const readFinalFile = file => Buffer.from(file === history ? 'new' : 'same');
+  const projection = installedServedProjection(native, manifest, preparation, observed, readFinalFile);
+  assert.deepEqual(projection.rows, observed.slice(0,2));
+  assert.equal(projection.sha256, hash(Buffer.from(JSON.stringify(projection.rows))));
+  assert.throws(() => installedServedProjection(native, Buffer.from('index.html\0index.html\0'), preparation, observed, readFinalFile), /native-manifest-inventory/);
+  assert.throws(() => installedServedProjection(native, manifest, preparation, [...observed,{...observed[0],file:'extra.html'}], readFinalFile), /unexpected-installed-served-paths/);
+  assert.throws(() => installedServedProjection(native, manifest, preparation, observed, () => Buffer.from('inserted')), /installed-served-file-drift/);
+  const changed = observed.map(value => value.file === 'index.html' ? row('index.html', 'changed') : value);
+  assert.throws(() => installedServedProjection(native, manifest, preparation, changed, file => Buffer.from(file === history ? 'new' : 'changed')), /installed-served-file-drift/);
 });
 
 test('backend tree preorder and sorted transport preserve every exact path, byte hash, count and mode',()=>{
