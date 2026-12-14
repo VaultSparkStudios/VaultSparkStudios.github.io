@@ -5,7 +5,7 @@
 
 ```
 ╔══ SESSION CLOSEOUT · VaultSparkStudios.github.io · S426 ═══════╗
-║  Date: 2026-12-14  ·  SIL: 829/1000  ·  Velocity: 7 down         ║
+║  Date: 2026-12-14  ·  SIL: 829/1000  ·  Velocity: 2 down         ║
 ║  Mode: FOUNDER  ·  Agent: codex                                  ║
 ║  Autopilot: BYPASSED (S426) — no receipt; run node scripts/clos  ║
 ║  Live:  🌐 LIVE  →  https://vaultsparkstudios.com/               ║
@@ -29,19 +29,19 @@
 ║    Automation         90   █████████░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
-║  ✓ context/CURRENT_STATE.md                                      ║
-║  ✓ context/TASK_BOARD.md                                         ║
-║  ✓ context/LATEST_HANDOFF.md                                     ║
-║  ✓ logs/WORK_LOG.md                                              ║
-║  ✓ context/DECISIONS.md                                          ║
-║  ✓ context/SELF_IMPROVEMENT_LOOP.md                              ║
+║  · context/CURRENT_STATE.md                                      ║
+║  · context/TASK_BOARD.md                                         ║
+║  · context/LATEST_HANDOFF.md                                     ║
+║  · logs/WORK_LOG.md                                              ║
+║  · context/DECISIONS.md                                          ║
+║  · context/SELF_IMPROVEMENT_LOOP.md                              ║
 ║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
-║  ✓ context/TRUTH_AUDIT.md                                        ║
+║  · context/TRUTH_AUDIT.md                                        ║
 ║  ✓ context/PROJECT_STATUS.json                                   ║
 ║  · Codex agent memory                                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 46 files  ·  M:43 A:0 D:0 ?:3                          ║
+║  Changes: 10 files  ·  M:10 A:0 D:0 ?:0                          ║
 ║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -52,12 +52,12 @@
 ╔══ POST-SESSION SIGNALS ════════════════════════════════════════╗
 ║  Doctor:        13/17                                            ║
 ║  Compliance:    —                                                ║
-║  Tests:         565/565                                          ║
-║  Validation:    full-fresh                                       ║
+║  Tests:         ⚠ no test run recorded — run: node scripts/run-  ║
+║  Validation:    unknown                                          ║
 ║  IGNIS:         7d ago                                           ║
 ║  Truth:         yellow                                           ║
 ║  Sanitization:  —                                                ║
-║  shells:        26 started · 26 closed · 0 running               ║
+║  shells:        30 started · 30 closed · 0 running               ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗
 ║  (no genius cache — run `node scripts/cache-genius-list.mjs`)    ║

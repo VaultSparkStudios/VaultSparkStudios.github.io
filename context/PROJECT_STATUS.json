@@ -32,7 +32,7 @@
   "truthAuditLastRun": "2026-12-14",
   "silScore": 829,
   "silAvg3": 821,
-  "silVelocity": 7,
+  "silVelocity": 2,
   "silDebt": "down",
   "silLastSession": 426,
   "stagingUrl": "https://website.staging.vaultsparkstudios.com",
@@ -312,14 +312,6 @@
     "fullApplicationReleaseAccepted": false,
     "resultReceipt": "audits/2026-12-14-S426.json"
   },
-  "testsTotal": 565,
-  "testsPassing": 565,
-  "testsFailed": 0,
-  "testsLastRun": "2026-12-08",
-  "testsLabel": "measured build:check steps",
-  "testsEvidence": "api/build-check-diagnostics.json",
-  "testsPlanFingerprint": "ae078f8f8dfa6034cfadaa8c",
-  "testsSourceFingerprint": "6643a7afde39af80b39f6b47",
   "deskRecovery": {
     "session": 419,
     "status": "verified",
@@ -422,5 +414,15 @@
       }
     ],
     "pushRecovery": "Normal merge preserves incoming uptime commits and named local observation stash; no force push"
+  },
+  "priorMeasuredBuildCheck": {
+    "testsTotal": 565,
+    "testsPassing": 565,
+    "testsFailed": 0,
+    "testsLastRun": "2026-12-08",
+    "testsLabel": "measured build:check steps",
+    "testsEvidence": "api/build-check-diagnostics.json",
+    "testsPlanFingerprint": "ae078f8f8dfa6034cfadaa8c",
+    "testsSourceFingerprint": "6643a7afde39af80b39f6b47"
   }
 }
