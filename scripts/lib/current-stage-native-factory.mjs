@@ -5,7 +5,7 @@ import {execFileSync} from './safe-spawn.mjs';
 import {compareShellHtml} from './shell-parity.mjs';
 import {readOwned,verifyFrozenSource,validateInstallation,canonical,assertProductionPostflightContext} from './isolated-staging-evidence.mjs';
 import {launchCurrentBrowser} from './current-stage-native-launcher.mjs';
-import {ceremonyMode,launchManualPasskeyBrowser,waitForManualPasskey} from './current-stage-native-manual.mjs';
+import {ceremonyMode,launchManualSigninBrowser,waitForManualPasskey,waitForManualTotp} from './current-stage-native-manual.mjs';
 import {TARGET,PRODUCTION_TARGET,plan,attachSelectedObserver,attachProductionObserver,createPairCapability,assertPairComplete,discardPairCapability} from './current-stage-native-observer.mjs';
 import {checkControlsAndProbe,observeAccountChoice,dropdownLogout,checkProductionControlsAndProbe,observeProductionAccountChoice,productionDropdownLogout} from './current-stage-native-controls.mjs';
 import {probeCallbackContext} from './current-stage-native-callback-boundaries.mjs';
@@ -87,7 +87,7 @@ async function clickOrdinarySignin(page,audience,site){
  await entry.click();
 }
 async function runCase(runtime,installer,audience,pair,directory,channel,phase='stage',actorReadiness){
- const mode=ceremonyMode(actorReadiness),manual=mode==='headed-manual-passkey';const production=phase==='production';need(production||phase==='stage','fixed-phase');const site=production?PRODUCTION_TARGET:TARGET;
+ const mode=ceremonyMode(actorReadiness);const production=phase==='production';need(production||phase==='stage','fixed-phase');const site=production?PRODUCTION_TARGET:TARGET;
  const attach=production?attachProductionObserver:attachSelectedObserver,check=production?checkProductionControlsAndProbe:checkControlsAndProbe,choose=production?observeProductionAccountChoice:observeAccountChoice,signout=production?productionDropdownLogout:dropdownLogout,enter=production?continueOrdinaryProductionSignin:continueOrdinaryProviderSignin;
  const startedAt=new Date().toISOString(),report={schemaVersion:1,scope:production?'s419-current-production-postflight-v1':CURRENT_NATIVE_SCOPE,...runtime.frozen,audience,intent:'signin',startedAt,ceremonyMode:mode,completed:false,rawAuthMaterialPersisted:false};
  let live,observer,logout,positive,controls,choice,boundaries,finished=false,stageActorId=null;
@@ -95,22 +95,28 @@ async function runCase(runtime,installer,audience,pair,directory,channel,phase='
  try{
   await bracket();if(!production){boundaries=await probeCallbackContext({execute:true,includeAnonymous:true});
   need(boundaries.passed===true&&boundaries.authenticatedAcceptance===false&&boundaries.ownedCallbackCleanupVerified===6&&boundaries.providerRedirectsFollowed===0,'callback-boundary-probe');}
-  live=manual?await launchManualPasskeyBrowser(ROOT,runtime.browserRuntime,channel,actorReadiness):await launchCurrentBrowser(ROOT,runtime.browserRuntime,channel);const page=await live.context.newPage();page.setDefaultTimeout(20000);
+  live=mode==='headless-totp'?await launchCurrentBrowser(ROOT,runtime.browserRuntime,channel):await launchManualSigninBrowser(ROOT,runtime.browserRuntime,channel,actorReadiness);const page=await live.context.newPage();page.setDefaultTimeout(20000);
   observer=attach(page,plan(audience,'signin'),pair);
+  const completeSignin = async phase => {
+   if (mode === 'headed-manual-passkey') await waitForManualPasskey(page,observer,audience,phase);
+   else if (mode === 'headed-manual-totp') await waitForManualTotp(page,observer,audience,phase);
+   else { await enter(page); await observer.waitIdentity(120000); }
+   await observer.validateNativeLifecycle();
+  };
   await page.goto(site.stage+plan(audience,'signin').entry,{waitUntil:'domcontentloaded',timeout:30000});
   await clickOrdinarySignin(page,audience,site);
   await observer.drain();need(observer.project().holdReasons.length===0,'provider-authorization-held');
   // A real provider-owned sign-in must complete this normal PKCE/callback flow.
   // Both modes use a fresh context with no imported session or credentials.
-  if(manual)await waitForManualPasskey(page,observer,audience,'initial');else{await enter(page);await observer.waitIdentity(120000);}await observer.validateNativeLifecycle();
+  await completeSignin('initial');
   const profile=audience==='investor'?'/investor-portal/updates/':'/vault-member/';
   await page.goto(site.stage+profile,{waitUntil:'domcontentloaded',timeout:30000});
   positive=await observePositiveSurface(runtime,observer,page,audience,production,report);
   controls=await check(page);
-  choice=await choose(page,observer,manual?'headed-manual-passkey':'headless-totp');
+  choice=await choose(page,observer,mode);
   // Chooser visibility is insufficient: complete ordinary reauthentication as
   // the SAME original actor, verify its SDK bridge/private UI again, then logout.
-  if(manual)await waitForManualPasskey(page,observer,audience,'account-choice');else{await enter(page);await observer.waitIdentity(120000);}await observer.validateNativeLifecycle();
+  await completeSignin('account-choice');
   await page.goto(site.stage+profile,{waitUntil:'domcontentloaded',timeout:30000});
   positive=await observePositiveSurface(runtime,observer,page,audience,production,report);
   controls=await check(page);logout=await signout(page,observer,live.context);

@@ -13,6 +13,7 @@ import { receiptIdFor } from './build-check-evidence.mjs';
 import { validateStagingDeployReceipt } from './staging-deploy-receipt.mjs';
 import { parseStagingDeployHistory, historyRowFor, renderStagingDeployHistory } from './staging-deploy-history.mjs';
 import { buildContinuitySummary } from './staging-deploy-continuity.mjs';
+import { CURRENT_AUTH_READINESS } from './current-stage-native-contract.mjs';
 import {CURRENT_NATIVE_SCOPE,CURRENT_PROTECTED_SCOPE,CURRENT_RUNTIME_PREFIX,validateCurrentPreservationProjection,validateCurrentAdmissionShape,validateCurrentProtectedDescriptorShape,verifyCurrentProducerSource} from './current-stage-admission.mjs';
 import { REPOSITORY, STAGING_ORIGIN, sha256, requireFact as need, exactKeys, hashFields, isHash,
   positiveInteger, parseBoundedJson, validatePublisherPolicy, publisherCommitment, validatePreservationProjection, validateStageNative, validateNativeSuccessorRecord, nativeDescriptorFor, NATIVE_S418_PREFIX, validateProtectedSuccessorShape } from './isolated-staging-contract.mjs';
@@ -565,7 +566,7 @@ export function validateProductionProducerDescriptor(root,d){
 export async function invokeProductionPostflight(root,policy,context,channel,actorReadiness){
  assertProductionPostflightContext(context);
  const current=context.installation.stageNative?.scope===CURRENT_NATIVE_SCOPE;
- need(actorReadiness===undefined||current&&['existing-authorized-actor','existing-authorized-manual-passkey'].includes(actorReadiness),'current-production-readiness');
+ need(actorReadiness===undefined||current&&CURRENT_AUTH_READINESS.includes(actorReadiness),'current-production-readiness');
  if(current)bindCurrentProductionInstallation(root,context);
  const d=current?verifyCurrentProducerSource(root,validateCurrentAdmissionShape(policy.currentStage).productionPostflightProducer):validateProductionProducerDescriptor(root,policy.productionPostflightProducer);
  const factory=await import(pathToFileURL(path.resolve(root,d.file)).href);
@@ -1135,7 +1136,7 @@ function currentRuntimeGuards(root,frozen,policy){
  return section;
 }
 export async function invokeNativeInstallProjectionCurrent(root,policy,frozen,runtimeBindings,channel,actorReadiness){
- need(channel==='chrome'&&['existing-authorized-actor','existing-authorized-manual-passkey'].includes(actorReadiness),'current-native-readiness');
+ need(channel==='chrome'&&CURRENT_AUTH_READINESS.includes(actorReadiness),'current-native-readiness');
  const section=currentRuntimeGuards(root,frozen,policy);validateCurrentRuntimeBindings(root,runtimeBindings);
  const observer=await import(pathToFileURL(path.join(root,'scripts/lib/current-stage-install-observer.mjs')).href);
  const envelope=await observer.projectCurrentInstallation({root,frozen,runtimeBindings,descriptor:section.protectedObserver});
