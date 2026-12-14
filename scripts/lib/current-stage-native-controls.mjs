@@ -1,7 +1,7 @@
 // Current source-owned supplement to the S416-derived real-session observer.
 // Imports/calls do not launch a browser. Caller-provided Page is not native proof;
 // only a future source-pinned factory may admit execution of these observations.
-import {followProviderAccountSwitch} from './current-stage-native-entry.mjs';
+import {followProviderAccountSwitch,openManualTotpSignin} from './current-stage-native-entry.mjs';
 const need=(v,c)=>{if(!v)throw Error('current-controls:'+c);};
 export const STAGE='https://website.staging.vaultsparkstudios.com';
 export const PRODUCTION='https://vaultsparkstudios.com';
@@ -81,23 +81,25 @@ async function dropdownLogoutAt(page,observer,context,origin){
  return {newDropdownSignoutUsed:true,providerAndNativeCleanupObserved:true,edgeProviderLogoutObserved:true,nativeLocalLogoutObserved:true,stageCookieAbsent:true,meNullObserved:true,session401Observed:true};
 }
 export function assertAccountChoice(s,mode='headless-totp'){
- need(['headless-totp','headed-manual-passkey'].includes(mode),'account-choice-ceremony-mode');
+ need(['headless-totp','headed-manual-passkey','headed-manual-totp'].includes(mode),'account-choice-ceremony-mode');
  need(s?.providerOrigin==='https://obeliskgate.com'&&s.normalSigninIntent===true,'provider-signin-contract');
  need(s.explicitAccountChoiceVisible===true,'actual-account-choice-unproved');
  if(mode==='headed-manual-passkey')need(s.visiblePasskeyChoice===true&&s.editableProviderIdentifier===true,'manual-passkey-account-choice-unproved');
+ if(mode==='headed-manual-totp')need(s.visibleTotpChoice===true&&s.editableProviderIdentifier===true,'manual-totp-account-choice-unproved');
  return {providerJourneyObserved:true,accountChoiceObserved:true,rememberedSwitcherClaimed:false,universalGameProfileClaimed:false};
 }
 export function providerChoiceDom(){
  const visible=e=>!!e&&!e.disabled&&!e.readOnly&&!e.hidden&&e.getAttribute?.('aria-disabled')!=='true'&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&e.getClientRects().length>0;
  const editableProviderIdentifier=visible(document.querySelector('[data-user]'));
  const visiblePasskeyChoice=[...document.querySelectorAll('[data-action="login-discoverable"],[data-action="login-passkey"],[data-action="login-otherdevice"]')].some(visible);
+ const visibleTotpChoice=visible(document.querySelector('[data-totp]'))&&visible(document.querySelector('[data-action="totp-signin"]'));
  const knownProviderForm=editableProviderIdentifier&&[...document.querySelectorAll('[data-action="totp-signin"],[data-action="login-passkey"]')].some(visible);
  const identifier=knownProviderForm||[...document.querySelectorAll('input[autocomplete="username"],input[type="email"]')].some(e=>visible(e)&&!!e.form&&[...e.form.querySelectorAll('button,input[type="submit"]')].some(b=>visible(b)&&/^(Sign in|Log in|Continue|Next)$/i.test((b.textContent||b.value||'').trim())));
  // A switch LINK is navigation, not proof that the account can be selected.
- return {providerOrigin:location.origin,explicitAccountChoiceVisible:identifier,editableProviderIdentifier,visiblePasskeyChoice,kind:identifier?'editable-provider-identifier':null};
+ return {providerOrigin:location.origin,explicitAccountChoiceVisible:identifier,editableProviderIdentifier,visiblePasskeyChoice,visibleTotpChoice,kind:identifier?'editable-provider-identifier':null};
 }
 async function observeAccountChoiceAt(page,observer,origin,mode='headless-totp'){
- need(['headless-totp','headed-manual-passkey'].includes(mode),'account-choice-ceremony-mode');
+ need(['headless-totp','headed-manual-passkey','headed-manual-totp'].includes(mode),'account-choice-ceremony-mode');
  need(new URL(page.url()).origin===origin,'fixed-origin');
  if(await page.locator('.vs-account-chip').getAttribute('aria-expanded')!=='true')await page.locator('.vs-account-chip').click();
  const link=page.locator('.vs-account-menu a').filter({hasText:'Use another Obelisk account'});
@@ -107,12 +109,15 @@ async function observeAccountChoiceAt(page,observer,origin,mode='headless-totp')
  // the original actor and rejects a changed subject. No remembered account list.
  await observer.prepareAccountChoice();await link.click();
  await page.waitForURL(u=>u.origin==='https://obeliskgate.com',{timeout:20000});
- await followProviderAccountSwitch(page);
- const methods=page.locator('details.obx-more-methods');if(await methods.count()&&await methods.getAttribute('open')===null)await methods.locator('summary').click();
- await page.waitForFunction(()=>{
-  const visible=e=>!!e&&!e.disabled&&!e.readOnly&&getComputedStyle(e).display!=='none'&&e.getClientRects().length>0;
-  return [...document.querySelectorAll('input[autocomplete="username"],input[type="email"]')].some(visible);
- },null,{timeout:15000});
+ if(mode==='headed-manual-totp')await openManualTotpSignin(page);
+ else{
+  await followProviderAccountSwitch(page);
+  const methods=page.locator('details.obx-more-methods');if(await methods.count()&&await methods.getAttribute('open')===null)await methods.locator('summary').click();
+  await page.waitForFunction(()=>{
+   const visible=e=>!!e&&!e.disabled&&!e.readOnly&&getComputedStyle(e).display!=='none'&&e.getClientRects().length>0;
+   return [...document.querySelectorAll('input[autocomplete="username"],input[type="email"]')].some(visible);
+  },null,{timeout:15000});
+ }
  const observed=await page.evaluate(providerChoiceDom);await observer.drain();
  need(observer.project().holdReasons.length===0,'provider-authorization-held');
  return {...assertAccountChoice({...observed,normalSigninIntent:true},mode),kind:observed.kind};

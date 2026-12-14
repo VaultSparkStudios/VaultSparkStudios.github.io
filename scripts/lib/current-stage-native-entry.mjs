@@ -48,27 +48,38 @@ async function readProtectedInput(validate,stream=process.stdin){
  });}finally{pending=false;}
 }
 export async function readOneTimeTotp(stream=process.stdin){return readProtectedInput(validateTotpEnvelope,stream);}
-export async function continueOrdinaryTotp(page){
- // Auto-completed real provider SSO may already have returned to the exact RP;
- // its identity is still verified independently by the native observer.
- if(new URL(page.url()).origin==='https://website.staging.vaultsparkstudios.com')return {inputSubmitted:false};
+function isTotpSigninPage(url){
+ return url.origin==='https://obeliskgate.com'&&(url.pathname==='/auth/totp-signin'||url.pathname==='/auth'&&url.searchParams.get('screen')==='totp-signin');
+}
+export function isOrdinaryTotpSubmit(response){
+ const url=new URL(response.url());
+ return url.origin==='https://obeliskgate.com'&&url.pathname==='/auth/totp/signin'&&response.request().method()==='POST';
+}
+async function openOrdinaryTotpForm(page){
  const binding=providerReturnBinding(page.url());
  const method=page.locator('[data-action="goto-totp"]');
- if(await method.count()){
+ if(!isTotpSigninPage(new URL(page.url()))&&await method.count()){
   const details=page.locator('details.obx-more-methods');if(await details.count()&&await details.getAttribute('open')===null)await details.locator('summary').click();
   await method.waitFor({state:'visible',timeout:15000});
-  await Promise.all([page.waitForURL(u=>u.origin==='https://obeliskgate.com'&&(u.pathname==='/auth/totp-signin'||u.pathname==='/auth'&&u.searchParams.get('screen')==='totp-signin'),{waitUntil:'domcontentloaded',timeout:30000}),method.click()]);
+  await Promise.all([page.waitForURL(isTotpSigninPage,{waitUntil:'domcontentloaded',timeout:30000}),method.click()]);
  }
  await page.locator('[data-user]').waitFor({state:'visible',timeout:15000});
  await page.locator('[data-totp]').waitFor({state:'visible',timeout:15000});
  await page.locator('[data-action="totp-signin"]').waitFor({state:'visible',timeout:15000});
  need(providerReturnBinding(page.url())===binding,'provider-return-drift');
- const u=new URL(page.url());need(u.pathname==='/auth/totp-signin'||u.pathname==='/auth'&&u.searchParams.get('screen')==='totp-signin','trusted-totp-form-required');
+ need(isTotpSigninPage(new URL(page.url())),'trusted-totp-form-required');
+ return binding;
+}
+export async function continueOrdinaryTotp(page){
+ // Auto-completed real provider SSO may already have returned to the exact RP;
+ // its identity is still verified independently by the native observer.
+ if(new URL(page.url()).origin==='https://website.staging.vaultsparkstudios.com')return {inputSubmitted:false};
+ const binding=await openOrdinaryTotpForm(page);
  let input;try{
   process.stdout.write(JSON.stringify({scope:'current-stage-provider-totp',ready:true,oneUse:true,rawAuthMaterialLogged:false})+'\n');
   input=await readOneTimeTotp();need(providerReturnBinding(page.url())===binding,'provider-return-drift');
   await page.locator('[data-user]').fill(input.accountName);await page.locator('[data-totp]').fill(input.code);
-  const [response]=await Promise.all([page.waitForResponse(r=>new URL(r.url()).origin==='https://obeliskgate.com'&&new URL(r.url()).pathname==='/auth/totp/signin'&&r.request().method()==='POST',{timeout:30000}),page.locator('[data-action="totp-signin"]').click()]);
+  const [response]=await Promise.all([page.waitForResponse(isOrdinaryTotpSubmit,{timeout:30000}),page.locator('[data-action="totp-signin"]').click()]);
   // Only status leaves the provider page; its returned provider session token
   // stays browser-owned and is never copied into this Node process.
   need(response.status()===200,'provider-totp-http-'+response.status());return {inputSubmitted:true};
@@ -102,20 +113,40 @@ export async function continueOrdinaryEmail(page){
   await page.goto(validateMagicLink(delivered.emailLink,binding,project),{waitUntil:'domcontentloaded',timeout:30000});return {inputSubmitted:true};
  }finally{if(input)input.email='';if(delivered)delivered.emailLink='';}
 }
-async function continueProviderSigninAt(page,rp){
+async function prepareProviderSigninAt(page,rp){
  // A click can finish before its cross-origin document commits. Wait for the
  // real provider document and its rendered screen before inspecting controls.
  await page.waitForFunction(async expectedRp=>location.origin==='https://obeliskgate.com'||location.origin===expectedRp&&!!(await window.VSSupabase?.auth?.getSession())?.data?.session?.user?.id,rp,{timeout:30000});
  await page.waitForLoadState('domcontentloaded',{timeout:30000});
- if(new URL(page.url()).origin===rp)return {inputSubmitted:false};
+ if(new URL(page.url()).origin===rp)return false;
  await page.waitForFunction(()=>!!document.querySelector('[data-user], [data-action="goto-totp"], form[action*="/auth/authorize/complete"]'),null,{timeout:30000});
  await followProviderAccountSwitch(page);providerReturnBinding(page.url());
  await page.waitForLoadState('domcontentloaded',{timeout:30000});
  await page.locator('[data-user], [data-action="goto-totp"]').first().waitFor({state:'attached',timeout:15000});
+ return true;
+}
+async function continueProviderSigninAt(page,rp){
+ if(!await prepareProviderSigninAt(page,rp))return {inputSubmitted:false};
  const methods=page.locator('details.obx-more-methods');if(await methods.count()&&await methods.getAttribute('open')===null)await methods.locator('summary').click();
  // Founder selected existing authenticator for this execution scope. Email
  // support is not selected and no message is sent by either native factory.
  return continueOrdinaryTotp(page);
+}
+
+export async function openManualTotpSignin(page){
+ if(!isTotpSigninPage(new URL(page.url()))){
+  await page.waitForURL(url=>url.origin==='https://obeliskgate.com'&&['/authorize','/auth/authorize','/auth','/auth/signin','/auth/totp-signin'].includes(url.pathname),{waitUntil:'domcontentloaded',timeout:30000});
+  if(!isTotpSigninPage(new URL(page.url())))await prepareProviderSigninAt(page,null);
+ }
+ const start=new URL(page.url());
+ need(start.pathname==='/auth/signin'||start.pathname==='/auth'&&start.searchParams.get('screen')==='signin'||isTotpSigninPage(start),'trusted-manual-signin-screen-required');
+ need(start.searchParams.getAll('return').length===1,'manual-totp-single-return-required');
+ const binding=await openOrdinaryTotpForm(page);
+ const current=new URL(page.url());
+ need(current.searchParams.getAll('return').length===1,'manual-totp-single-return-required');
+ need(await page.locator('[data-user]').isEditable()&&await page.locator('[data-totp]').isEditable()&&await page.locator('[data-action="totp-signin"]').isEnabled(),'editable-manual-totp-form-required');
+ need(page.url()===current.href&&providerReturnBinding(current.href)===binding,'provider-return-drift');
+ return current.href;
 }
 
 export const continueOrdinaryProviderSignin=page=>continueProviderSigninAt(page,'https://website.staging.vaultsparkstudios.com');

@@ -50,7 +50,7 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
     }
     if(flags.output)need(/^\.cache\/[A-Za-z0-9_/-]+[.]json$/.test(flags.output)&&!flags.output.includes('..'),'runtime-output');
     const compiledModes=['--restore-staged-build-view','--request','--receive','--publish-worker-upload','--check-worker-upload','--request-production-postflight','--receive-production-postflight','--observe-production-postflight','--publish-finalization','--publish-install-native-current'];
-    const frozen=verifyFrozenSource(ROOT,flags['source-commit'],localArtifact||compiledModes.includes(args[0])?{candidateArtifact:'compiled-build'}:{});
+    const frozen=verifyFrozenSource(ROOT,flags['source-commit'],flags['candidate-artifact']==='compiled-build'||compiledModes.includes(args[0])?{candidateArtifact:'compiled-build'}:{});
     const policy=validatePublisherPolicy(JSON.parse(readOwned(ROOT,'config/isolated-staging-admission.json')));
     if (args[0] === '--publish-install-native-current') validateSelectedProtectedBroker(ROOT, policy);
     async function localGithub(action, callback) {
