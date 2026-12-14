@@ -32,7 +32,7 @@ import { prepareIsolatedData } from './lib/staging-isolated-data.mjs';
 import {finishLocalStagingArchive} from './lib/staging-archive-retention.mjs';
 
 import { admitDeployment } from './lib/deploy-argv.mjs';
-const admitted = admitDeployment({"name":"deploy-staging","boolFlags":["--self-test","--probe","--immutable","--isolated-data","--retain-archive"],"modes":["--self-test","--probe","--immutable"],"usage":"node scripts/deploy-staging.mjs [--probe | --self-test | --immutable [--isolated-data [--retain-archive]]]"});
+const admitted = admitDeployment({"name":"deploy-staging","boolFlags":["--self-test","--probe","--immutable","--isolated-data","--retain-archive"],"valueFlags":["--session-lock-sha256","--expected-predecessor"],"modes":["--self-test","--probe","--immutable"],"usage":"node scripts/deploy-staging.mjs [--probe | --self-test | --immutable [--isolated-data [--retain-archive]] [--session-lock-sha256=<SHA256> --expected-predecessor=<root>:<SHA256>]]"});
 const { getSecret, redact } = await import('./lib/secrets.mjs');
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -42,8 +42,13 @@ const PROBE = args.has('--probe');
 const IMMUTABLE = args.has('--immutable');
 const ISOLATED_DATA = args.has('--isolated-data');
 const RETAIN_ARCHIVE = args.has('--retain-archive');
+const SESSION_LOCK_SHA256 = admitted.values['--session-lock-sha256'];
+const EXPECTED_PREDECESSOR = admitted.values['--expected-predecessor'];
 if (ISOLATED_DATA && !IMMUTABLE) throw new Error('--isolated-data requires --immutable');
 if (RETAIN_ARCHIVE && (!IMMUTABLE || !ISOLATED_DATA)) throw new Error('--retain-archive requires --immutable --isolated-data');
+if (SESSION_LOCK_SHA256 !== undefined && (!IMMUTABLE || !/^[a-f0-9]{64}$/.test(SESSION_LOCK_SHA256))) throw new Error('--session-lock-sha256 requires --immutable and an explicit SHA-256');
+if (EXPECTED_PREDECESSOR !== undefined && (!SESSION_LOCK_SHA256 || !/^\/opt\/studio\/staging\/website-variant-S[1-9]\d*-[a-f0-9]{24}:[a-f0-9]{64}$/.test(EXPECTED_PREDECESSOR))) throw new Error('--expected-predecessor requires an immutable root, vhost SHA-256 and session lock SHA-256');
+if (SESSION_LOCK_SHA256 && !EXPECTED_PREDECESSOR) throw new Error('--session-lock-sha256 requires the reviewed predecessor');
 const ZOMBIE = 'scripts/fetch-studio-feed.mjs';
 const RECEIPT_REL = 'api/staging-deploy-receipt.json';
 const HISTORY_REL = 'data/staging-deploy-history.ndjson';
@@ -81,6 +86,14 @@ export function immutableRoot(lock, inventorySha256) {
   const matches = [...String(lock).matchAll(/^session_id:\s*([1-9]\d*)\s*$/gm)];
   if (matches.length !== 1 || !Number.isSafeInteger(Number(matches[0][1])) || !/^[a-f0-9]{64}$/.test(inventorySha256)) throw new Error('immutable staging requires a numeric session lock and exact inventory SHA-256');
   return `/opt/studio/staging/website-variant-S${matches[0][1]}-${inventorySha256.slice(0, 24)}`;
+}
+
+function readDeploymentLock() {
+  const raw = fs.readFileSync(path.join(ROOT, 'context/.session-lock'));
+  if (SESSION_LOCK_SHA256 && crypto.createHash('sha256').update(raw).digest('hex') !== SESSION_LOCK_SHA256) {
+    throw new Error('immutable staging refused a changed session lock');
+  }
+  return raw.toString('utf8');
 }
 
 // S421 — the archive inventory hashes the path list only, so a second release
@@ -188,6 +201,7 @@ if (!PROBE && !ISOLATED_DATA) {
 
 let key;
 let host;
+if (SESSION_LOCK_SHA256) readDeploymentLock();
 let immutableTransaction = null;
 let immutableRequest = null;
 function immutableHost(request) {
@@ -228,6 +242,7 @@ try {
     if (vhost !== '/etc/caddy/conf.d/website-origin-staging.caddy' || !/^\/opt\/studio\/staging\/(?:website|website-variant-S\d+-[a-f0-9]{24})$/.test(previousRoot)) throw new Error('immutable staging requires the existing dedicated website vhost/root');
     vhostSha256 = checked(run('ssh', [...sshBase, `sha256sum '${vhost}'`]), 'vhost preimage hash').stdout.trim().split(/\s+/)[0];
     if (!/^[a-f0-9]{64}$/.test(vhostSha256)) throw new Error('invalid vhost preimage hash');
+    if (EXPECTED_PREDECESSOR && EXPECTED_PREDECESSOR !== `${previousRoot}:${vhostSha256}`) throw new Error('immutable staging refused a changed predecessor');
   }
 
   const prepared = ISOLATED_DATA ? await prepareIsolatedData({ root: ROOT, getSecret }) : null;
@@ -273,7 +288,7 @@ try {
   checked(run('tar', ['-czf', packageArchive, '--null', '-T', packageList], { cwd: packageRoot, timeout: 1_800_000 }), 'release archive');
   const archiveInventory = await verifyStagingArchive(packageRoot, packageArchive, manifest);
   prepared?.assertSourceUnchanged();
-  if (IMMUTABLE) remoteRoot = immutableRoot(fs.readFileSync(path.join(ROOT, 'context/.session-lock'), 'utf8'), contentBoundRootSha256(archiveInventory.inventorySha256, packageRoot, manifest));
+  if (IMMUTABLE) remoteRoot = immutableRoot(readDeploymentLock(), contentBoundRootSha256(archiveInventory.inventorySha256, packageRoot, manifest));
   console.log(`deploy-staging: verified exact archive inventory · ${archiveInventory.fileCount} regular files · ${archiveInventory.inventorySha256}`);
   const archiveBytes = fs.statSync(archivePath).size;
   const archiveSha256 = await fileSha256(archivePath);
@@ -314,6 +329,7 @@ try {
   ].join('; ');
   let deployed;
   if (IMMUTABLE) {
+    if (SESSION_LOCK_SHA256) readDeploymentLock();
     immutableRequest = { mode: 'activate', oldRoot: previousRoot, newRoot: remoteRoot, stamp, archive: remoteArchive, archiveSha256, vhostSha256, count: manifest.length };
     // Remember the transaction before invocation: uncertain SSH completion must
     // still attempt a compare-and-swap rollback using the persisted host state.

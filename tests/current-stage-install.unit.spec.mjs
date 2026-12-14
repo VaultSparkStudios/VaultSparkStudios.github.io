@@ -15,9 +15,34 @@ test('actual read-only SSH bootstrap preserves binary stdin for the bounded Pyth
  const r=spawnSync('python',['-B','-c',command.slice(prefix.length,-1)],{input:JSON.stringify({request,code:payload.toString('base64')}),encoding:'utf8',windowsHide:true,timeout:15000});
  assert.equal(r.status,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout),request);
 });
-import{ROOT,WORKER_VERSION,BRACKET_KEYS,assertBracket,readOwned,readRef,hash,assertSourceRows,validateDescriptor,tarToolLinksAllowed}from'../scripts/lib/current-stage-install-contract.mjs';
+import{ROOT,WORKER_VERSION,BRACKET_KEYS,assertBracket,readOwned,readRef,hash,assertSourceRows,validateDescriptor,tarToolLinksAllowed,assertCurrentInstallLock}from'../scripts/lib/current-stage-install-contract.mjs';
 import{installationPreservation,normalizeCurrentCsp,currentManifest,assertPredecessorNative}from'../scripts/lib/current-stage-install-producer.mjs';
-import{bracketFor,assertBackendAssociation,assertCurrentBackendSourceRows,assertWebsiteDependencies,websiteDependencyDigest,WEBSITE_NETWORK,assertInstallPreservation}from'../scripts/lib/current-stage-install-readback.mjs';
+import{bracketFor,assertBackendAssociation,assertCurrentBackendSourceRows,assertWebsiteDependencies,websiteDependencyDigest,WEBSITE_NETWORK,assertInstallPreservation,scopeCurrentHostReadback}from'../scripts/lib/current-stage-install-readback.mjs';
+test('successor installation requires the independently admitted session and exact lock bytes', () => {
+  const raw = Buffer.from('session_id: 427\r\nagent: codex\r\n');
+  const operationalLock = { sessionId: 427, sha256: hash(raw) };
+  const descriptor = { schemaVersion: 2, operationalLock };
+  assert.deepEqual(assertCurrentInstallLock(descriptor, raw), operationalLock);
+  for (const changed of ['session_id: 428\r\nagent: codex\r\n', 'session_id: 427\nagent: codex\n', 'session_id: 427\nsession_id: 427\n', 'session_id:\n427\n']) {
+    assert.throws(() => assertCurrentInstallLock(descriptor, Buffer.from(changed)), /operational-lock-drift/);
+  }
+  assert.throws(() => assertCurrentInstallLock({ schemaVersion: 2, operationalLock: { ...operationalLock, sessionId: 420 } }, raw), /successor-session/);
+  assert.throws(() => assertCurrentInstallLock({ schemaVersion: 2 }, raw), /operational-lock-fields/);
+  assert.throws(() => assertCurrentInstallLock({ schemaVersion: 1 }, raw), /operational-lock-S420/);
+  assert.equal(assertCurrentInstallLock({ schemaVersion: 1 }, Buffer.from('session_id: 420\n')).sessionId, 420);
+});
+
+test('successor host readback limits both static inventory reads to exact owned roots', () => {
+  const guard = "re.fullmatch(r'/opt/studio/staging/website-variant-S420-[a-f0-9]{24}',root)";
+  const prior = '/opt/studio/staging/website-variant-S426-' + 'a'.repeat(24);
+  const current = '/opt/studio/staging/website-variant-S427-' + 'b'.repeat(24);
+  assert.equal(scopeCurrentHostReadback(Buffer.from(`need(${guard},'owned-static-root')`), [current, prior]).toString(), `need(root in ${JSON.stringify([current, prior])},'owned-static-root')`);
+  for (const roots of [[], [current, '/srv/private'], [current + '/..'], [current, prior, prior.replace('426', '428')]]) {
+    assert.throws(() => scopeCurrentHostReadback(Buffer.from(guard), roots), /reviewed-owned-static-roots/);
+  }
+  assert.throws(() => scopeCurrentHostReadback(Buffer.from(guard + guard), [current]), /exact-historical-static-root-guard/);
+});
+
 test('backend tree preorder and sorted transport preserve every exact path, byte hash, count and mode',()=>{
  const rows=[{file:'a/root.ts',bytes:7,mode:0o444,sha256:'a'.repeat(64)},{file:'a.ts',bytes:9,mode:0o444,sha256:'b'.repeat(64)}];
  assert.equal(assertCurrentBackendSourceRows([...rows].reverse(),rows),true);
@@ -105,14 +130,15 @@ test('new typed predecessor seal/post bind actual native raw receipt and disting
 // children below are inert local Node programs, never the deployment script.
 function nativeTransportFixture(program,override={}){
  const source=fs.readFileSync(new URL('../scripts/lib/current-stage-install-producer.mjs',import.meta.url),'utf8');
- const start=source.indexOf('async function nativeInstallTransport(){'),end=source.indexOf('function safeFailureCauseCode(',start);
+ const start=source.indexOf('async function nativeInstallTransport('),end=source.indexOf('function safeFailureCauseCode(',start);
  assert.ok(start>=0&&end>start);let calls=0;
+ const predecessor = {root:'/opt/studio/staging/website-variant-S426-'+'a'.repeat(24), vhostSha256:'b'.repeat(64)};
  const runner=vm.runInNewContext('('+source.slice(start,end).trim()+')',{ROOT,path,process,execFileAsync:async(file,args,options)=>{
-  calls++;assert.equal(file,process.execPath);assert.deepEqual(Array.from(args),[path.join(ROOT,'scripts/deploy-staging.mjs'),'--immutable','--isolated-data','--retain-archive']);
+  calls++;assert.equal(file,process.execPath);assert.deepEqual(Array.from(args),[path.join(ROOT,'scripts/deploy-staging.mjs'),'--immutable','--isolated-data','--retain-archive',`--session-lock-sha256=${H}`,`--expected-predecessor=${predecessor.root}:${predecessor.vhostSha256}`]);
   assert.deepEqual(JSON.parse(JSON.stringify(options)),{cwd:ROOT,windowsHide:true,encoding:'utf8',timeout:1800000,maxBuffer:4194304});
   return installTestExecFile(process.execPath,['-e',program],{...options,...override});
  }});
- return{runner,calls:()=>calls};
+ return{runner:()=>runner(H,predecessor),calls:()=>calls};
 }
 test('native install runner keeps event loop alive and preserves output with one fixed invocation',async()=>{
  const x=nativeTransportFixture('setTimeout(()=>{process.stdout.write("out");process.stderr.write("err")},150)');let ticks=0;const timer=setInterval(()=>ticks++,5);
