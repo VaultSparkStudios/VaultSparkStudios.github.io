@@ -2626,3 +2626,7 @@ Velocity: 2. Visitor engagement remains unmeasured. Release health and momentum 
 | Automation Coverage | 90 |
 
 **Brainstorm:** Report ledger headroom before the scheduled upload, and evaluate evidence that can be reused for data-backed page states. The headroom check is on the task board.
+
+### Session 426 addendum — Closeout signal reconciliation
+
+The closeout shows the two delivered outcomes. The December 8 build diagnostic is preserved as historical evidence, and the December 14 exact-candidate checks and unit results are recorded in the session audit.
