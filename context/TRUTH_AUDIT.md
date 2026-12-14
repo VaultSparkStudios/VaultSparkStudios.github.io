@@ -1,3 +1,9 @@
+## Session 426 truth refresh — December 14, 2026
+
+Immutable staging installed 4579 files. The served receipt facbe75d9315cac3c8783b1a, ledger depth 220, and continuity summary 2dd2bdb8c037f2fffd0e9eb0 agree for source f7b2ee2d1. Cloudflare Pages run 49241409668 restored the Desk edition. The feed matched on both origins, and the article matched after accounting for the public domain's Cloudflare response additions. Final receipt 76bc3de2254d7e2c719f7cc6514c7f728e6545c49b1cd6a2d4b902a1d854804b retained 249 previous content paths and all original deployment history bytes.
+
+The required checks execute on the pinned release commit. The landing merge preserves later automated public analytics updates. The written content receipt and independent readback establish actual production publication. Full application promotion requires current-source native staging qualification and genuine Windows Hello member and investor sign-in and sign-out.
+
 ## Session 425 truth refresh — 2026-12-13
 
 Source bb424dede was read back on staging. Release 155490640 passed required E2E, Lighthouse and Accessibility before the verified production content release in run 49068057333. Seven discovery artifacts matched their expected bytes in both environments, including the isolated staging copy of the agent manifest. The recovered Discovery edition remained available.

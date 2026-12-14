@@ -12,7 +12,7 @@
   "localPath": null,
   "github": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io",
   "liveUrl": "https://vaultsparkstudios.com/",
-  "currentFocus": "Qualify the current full-application release and genuine staging account journeys",
+  "currentFocus": "Qualify the current native staging installer and complete genuine account journeys",
   "cardRelease": {
     "status": "verified",
     "sourceCommit": "62b04b592f5e682180197ea28da2d5c8c3cf7827",
@@ -22,19 +22,19 @@
     "remainingArcComplete": false
   },
   "publicNote": "See the membership page for current plans, benefits and account-access availability.",
-  "nextMilestone": "Complete verified member and investor journeys and qualify full production promotion.",
+  "nextMilestone": "Complete member and investor passkey journeys and qualify full production promotion.",
   "blockers": [
-    "Founder-reserved identity hold: member/investor/auth scripts, headers, redirects and the Worker stay at the 69b4772b production baseline until genuine passkey acceptance completes"
+    "Full application promotion requires current-source native staging qualification and genuine Windows Hello member and investor sign-in and sign-out."
   ],
-  "lastUpdated": "2026-12-13",
-  "currentSession": 425,
+  "lastUpdated": "2026-12-14",
+  "currentSession": 426,
   "truthAuditStatus": "yellow",
-  "truthAuditLastRun": "2026-12-10",
-  "silScore": 824,
-  "silAvg3": 808.3,
+  "truthAuditLastRun": "2026-12-14",
+  "silScore": 829,
+  "silAvg3": 821,
   "silVelocity": 7,
-  "silDebt": "stable",
-  "silLastSession": 425,
+  "silDebt": "down",
+  "silLastSession": 426,
   "stagingUrl": "https://website.staging.vaultsparkstudios.com",
   "stagingType": "hetzner",
   "testingSurfaces": [
@@ -42,7 +42,7 @@
       "url": "https://vaultsparkstudios.com/",
       "type": "production",
       "status": "green",
-      "note": "S421 content-lane release 45ff5b8 (run 48592599116) byte-verified: 0 content-lane differences; identity-held code and the Worker stay at the 69b4772b baseline."
+      "note": "Cloudflare Pages run 49241409668 restored the Desk edition. The feed matched on both origins, and the article matched after accounting for the public domain's Cloudflare response additions. Final receipt 76bc3de2254d7e2c719f7cc6514c7f728e6545c49b1cd6a2d4b902a1d854804b retained 249 previous content paths and all original deployment history bytes."
     },
     {
       "url": "https://website.staging.vaultsparkstudios.com/",
@@ -84,146 +84,35 @@
   "ignisScoreDelta": 33,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-07",
-  "entropyScore": 0.209,
-  "entropyLastComputed": "2026-12-13",
+  "entropyScore": 0.198,
+  "entropyLastComputed": "2026-12-14",
   "sessionMode": "founder",
   "sessionModeAutoShiftedAt": "2026-11-11T00:21:30.193Z",
   "silRubricVersion": "3.0",
   "silMax": 1000,
   "silCategoriesV3": {
-    "devHealth": 89,
+    "devHealth": 91,
     "creativeAlignment": 85,
-    "momentum": 86,
+    "momentum": 87,
     "engagement": 71,
-    "processQuality": 72,
+    "processQuality": 74,
     "crossRepoCoherence": 84,
     "securityPosture": 86,
     "ecosystemIntegration": 86,
     "capitalEfficiency": 75,
     "automationCoverage": 90
   },
-  "silCategoriesUpdatedSession": 425,
+  "silCategoriesUpdatedSession": 426,
   "silScoreV3MigratedAt": "2026-04-21",
   "doctorScore": {
-    "date": "2026-12-13",
-    "passing": 14,
-    "warning": 2,
-    "failing": 1,
+    "date": "2026-12-14",
+    "passing": 13,
+    "warning": 4,
+    "failing": 0,
     "blockingFailing": 0,
-    "advisoryFailing": 1,
+    "advisoryFailing": 0,
     "total": 17,
-    "score": 82,
-    "checks": [
-      {
-        "id": "manifest",
-        "pass": true,
-        "driftClass": "local-broken",
-        "blocking": false
-      },
-      {
-        "id": "validate",
-        "pass": true,
-        "warn": true,
-        "driftClass": "portfolio-outdated",
-        "blocking": false
-      },
-      {
-        "id": "canon",
-        "pass": true,
-        "driftClass": "portfolio-outdated",
-        "blocking": false
-      },
-      {
-        "id": "compliance-velocity",
-        "pass": true,
-        "warn": true,
-        "driftClass": "portfolio-outdated",
-        "blocking": false
-      },
-      {
-        "id": "sanitize",
-        "pass": true,
-        "driftClass": "portfolio-outdated",
-        "blocking": false
-      },
-      {
-        "id": "launch",
-        "pass": true,
-        "warn": true,
-        "driftClass": "expected-external",
-        "blocking": false
-      },
-      {
-        "id": "feedback",
-        "pass": true,
-        "driftClass": "derived-stale",
-        "blocking": false
-      },
-      {
-        "id": "entropy",
-        "pass": true,
-        "driftClass": "local-broken",
-        "blocking": false
-      },
-      {
-        "id": "revenue",
-        "pass": true,
-        "driftClass": "derived-stale",
-        "blocking": false
-      },
-      {
-        "id": "sibling-locks",
-        "pass": false,
-        "warn": true,
-        "driftClass": "derived-stale",
-        "blocking": false
-      },
-      {
-        "id": "ignis",
-        "pass": true,
-        "warn": false,
-        "driftClass": "derived-stale",
-        "blocking": false
-      },
-      {
-        "id": "genome",
-        "pass": true,
-        "driftClass": "local-broken",
-        "blocking": false
-      },
-      {
-        "id": "prompt-ver",
-        "pass": true,
-        "driftClass": "local-broken",
-        "blocking": false
-      },
-      {
-        "id": "propagated-doc",
-        "pass": true,
-        "driftClass": "expected-external",
-        "blocking": false
-      },
-      {
-        "id": "sched-staleness",
-        "pass": false,
-        "driftClass": "derived-stale",
-        "blocking": false
-      },
-      {
-        "id": "desk-model-servability",
-        "pass": false,
-        "warn": true,
-        "driftClass": "expected-external",
-        "blocking": false
-      },
-      {
-        "id": "deploy-currency-live",
-        "pass": true,
-        "warn": true,
-        "driftClass": "local-broken",
-        "blocking": false
-      }
-    ]
+    "score": 76
   },
   "modelTier": "T3_opus",
   "modelTierDefault": "opus[1m]",
@@ -234,7 +123,7 @@
   "silScoreReconciledFrom": 978,
   "publicNextStep": "Complete account sign-in acceptance before promoting member and investor features.",
   "doctorBlockingFailing": 0,
-  "lastAgent": "claude-code",
+  "lastAgent": "codex",
   "mobileParity": true,
   "mobileParityAttestedAt": "2026-10-06",
   "mobileParityEvidence": [
@@ -245,14 +134,14 @@
     "docs/visual-qa/SPARK_HELD_MEMBERSHIP.json"
   ],
   "truthGenome": "23/25",
-  "lastSessionSummary": "Published S425 discovery candidate 155490640 after staging and three required workflows. The Desk publishing checks are on main.",
+  "lastSessionSummary": "Restored The Desk in production run 49241409668. Verified current immutable staging and the exact candidate checks.",
   "runtimeUrl": "https://vaultsparkstudios.com/",
   "sessionShellHygiene": {
-    "session": 425,
-    "started": 56,
-    "closed": 56,
+    "session": 426,
+    "started": 30,
+    "closed": 30,
     "running": 0,
-    "enumeratedAt": "2026-12-13T04:57:01.461Z"
+    "enumeratedAt": "2026-12-14T08:25:55.009Z"
   },
   "closeoutFollowthrough": {
     "session": 395,
@@ -262,13 +151,13 @@
     "validation": "S395 served-text parity requires complete nonempty exactly-once coverage, committed redirect status/destination and strict CLI admission. Focused fixtures3/3, self-test19/19, existing regressions9/9 and independent review pass. The earlier actual npm full build/postbuild26/26 is retained as preintegration evidence. Fresh integrated36-node native-owner closure, declared news checks and two complete 545/545 runs plus current staging11/11 pass;84 manually inspected news captures across7themes at1440/390px and215 automated device probes retain their stated limits. Retired8442f8f4 failed hosted compliance atstep143 because WORK_LOG measured251KB against the250KB cap; native rotation moved0 for session-first headings, so older history was archived verbatim before corrected candidate16f6938f. Normal full production candidate c931cc736f70b524509378c1e35e1a69e8b3927d (run 39650067973) is verified by hosted checks, provider identity, both build stamps, complete served text,65 critical leaves on Pages/apex and exactly12 incoming news-image variants on both origins. This does not certify all binary assets. Original premise timing remains nonpassing; original baseline trace/context usage is unmeasured. Existing identity and field-vitals holds remain separate; no measured visitor or performance gain is claimed.",
     "releaseEvidence": "docs/RELEASE_S395.json"
   },
-  "lastSession": 425,
+  "lastSession": 426,
   "sessionState": {
     "version": 1,
-    "durableSession": 425,
-    "currentFocus": "Qualify the current full-application release and genuine staging account journeys",
-    "nextMilestone": "Complete verified member and investor journeys and qualify full production promotion.",
-    "lastSessionSummary": "Published S425 discovery candidate 155490640 after staging and three required workflows. The Desk publishing checks are on main."
+    "durableSession": 426,
+    "currentFocus": "Qualify the current native staging installer and complete genuine account journeys",
+    "nextMilestone": "Complete member and investor passkey journeys and qualify full production promotion.",
+    "lastSessionSummary": "Restored The Desk in production run 49241409668. Verified current immutable staging and the exact candidate checks."
   },
   "s378RecordRecovery": {
     "date": "2026-10-14",
@@ -279,11 +168,11 @@
     "evidence": "docs/RELEASE_S378.json",
     "behaviorChanged": false
   },
-  "currentBuildState": "passed",
-  "currentBuildNote": "Candidate 155490640b passed the exact hosted browser, build, Lighthouse and accessibility gates, including 567 build checks and 215 mobile cases.",
-  "lastDeploySession": 425,
-  "lastDeployStatus": "S425 public discovery content verified on staging and production run 49068057333. Full identity acceptance remains open.",
-  "silAvg5": 804.8,
+  "currentBuildState": "verified-release-candidate",
+  "currentBuildNote": "1826 local unit cases passed with zero failures (5 skipped and 1 known TODO). Doctor found zero blocking findings. Fourteen stats renders across seven themes were visually inspected. Exact release E2E, Lighthouse and Accessibility passed in runs 49236843685, 49236842989, 49236842846.",
+  "lastDeploySession": 426,
+  "lastDeployStatus": "Restored The Desk in production run 49241409668. Verified current immutable staging and the exact candidate checks. Full application promotion remains held.",
+  "silAvg5": 810.8,
   "lastReleaseAcceptance": {
     "session": 408,
     "candidate": "0105e464678997b2e3f180448e6bcef5a46d4ce1",
@@ -293,14 +182,12 @@
     "ogWorkerVersion": "e4b3070a-1090-49aa-b99d-d7ef44f6c192",
     "verifiedAt": "2026-11-03T03:38:48.399Z"
   },
-  "truthAuditSummary": "Catalog content verified; original account/provider outcomes and new native arc remain incomplete",
+  "truthAuditSummary": "Immutable staging installed 4579 files. The served receipt facbe75d9315cac3c8783b1a, ledger depth 220, and continuity summary 2dd2bdb8c037f2fffd0e9eb0 agree for source f7b2ee2d1.",
   "currentVerification": {
-    "session": 408,
-    "state": "accepted-full-production",
-    "candidate": "0105e464678997b2e3f180448e6bcef5a46d4ce1",
-    "sourceEvidence": "docs/S408_source-acceptance.json",
-    "sourceFingerprint": "a84ce55dc4501e1191a1001b",
-    "finalParity": "docs/S408_served-parity.json"
+    "session": 426,
+    "state": "staging-and-desk-production-verified",
+    "candidate": "f7b2ee2d181e6ecc07433eb3fcd2d9b962e458ad",
+    "evidence": "audits/2026-12-14-S426.json"
   },
   "metadataPublication": {
     "session": 408,
@@ -326,15 +213,13 @@
     "completedAt": "2026-11-03T03:46:51.947Z",
     "detail": "This invocation completed fresh startup/audit, five selected outcomes, native closeout, exact candidate checks, full Pages and OG deployment, complete served parity and publisher restoration. Native goal completion follows final record reachability."
   },
-  "velocity": 3,
+  "velocity": 2,
   "arcProgress": {
-    "session": 408,
-    "phase": "complete",
-    "binding": "ignored .cache/arc-goals",
-    "goalThreadId": "01a19ead-e025-7e52-8475-e71416abe95d",
-    "audit": "docs/AUDIT_2026-11-02.json",
-    "releaseEvidence": "docs/RELEASE_S408.json",
-    "candidate": "0105e464678997b2e3f180448e6bcef5a46d4ce1"
+    "session": 426,
+    "phase": "full-application-promotion-held",
+    "audit": "docs/AUDIT_2026-12-14.json",
+    "releaseEvidence": "audits/2026-12-14-S426.json",
+    "candidate": "f7b2ee2d181e6ecc07433eb3fcd2d9b962e458ad"
   },
   "ignisLastScored": "2026-12-07",
   "historicalTests": {
@@ -392,12 +277,12 @@
   "silSparkline": [
     835,
     802,
-    802,
     799,
     800,
     791,
     810,
-    824
+    824,
+    829
   ],
   "recoveryHistoricalFullSuite": {
     "testsSession": 407,
@@ -418,14 +303,14 @@
     "failed": 0,
     "scope": "unit command only; not full build or release acceptance"
   },
-  "silAvg10": 834.1,
+  "silAvg10": 836.8,
   "closeoutDisposition": {
-    "session": 425,
-    "date": "2026-12-13",
-    "state": "public release verified; full application acceptance open",
+    "session": 426,
+    "date": "2026-12-14",
+    "state": "Desk production verified; full application acceptance open",
     "contentReleaseAccepted": true,
     "fullApplicationReleaseAccepted": false,
-    "resultReceipt": "audits/2026-12-13-S425.json"
+    "resultReceipt": "audits/2026-12-14-S426.json"
   },
   "testsTotal": 565,
   "testsPassing": 565,

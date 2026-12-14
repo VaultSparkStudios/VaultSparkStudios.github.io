@@ -8,12 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 8 totals): 835 · 802 · 802 · 799 · 800 · 791 · 810 · 824 █▃▃▂▂▁▄▆ (↑)
-Avgs — 3: 808.3 | 5: 804.8 | 10: 834.1 | 25: 896.9 | v3 all: 918.6
-Velocity trend: → | Protocol velocity: → | Debt: →
+Sparkline (last 8 totals): 835 · 802 · 799 · 800 · 791 · 810 · 824 · 829 (↑)
+Avgs — 3: 821 | 5: 810.8 | 10: 836.8 | 25: 897.8 | v3 all: 927
+Velocity trend: → | Protocol velocity: → | Debt: ↓
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-13 | Session 425 | Total: 824/1000 | Velocity: 3
-  └ S425 arc: The Desk publisher checks and public discovery updates are verified. Full identity promotion remains open.
+Last session: 2026-12-14 | Session 426 | Total: 829/1000 | Velocity: 2
+  └ S426 arc: The Desk recovered in production. The immutable staging receipt and summary agree. Full account acceptance remains open.
 ─────────────────────────────────────────────────────────────────────
 <!-- rolling-status-end -->
 
@@ -2605,3 +2605,24 @@ The publisher catches copy failures before publishing. Independent review resolv
 ### S425 addendum — Staging continuity publication
 
 Staging readback found that the summary lagged the verified history by one entry. Correction `43af48a458` moves the final receipt after the history and summary checks. The tested failure path retains the pending receipt. Live readback of the repair is still due at the next immutable staging installation.
+
+## Session 426 — December 14, 2026 — publication continuity
+
+**Total:** 829/1000
+
+Velocity: 2. Visitor engagement remains unmeasured. Release health and momentum improved after a delayed edition reached readers. Staging evidence now checks all three public artifacts. The first staging install attempt stopped before activation on source drift and a clean retry passed.
+
+| Category | Score |
+|---|---|
+| Dev Health | 91 |
+| Creative Alignment | 85 |
+| Momentum | 87 |
+| Engagement | 71 |
+| Process Quality | 74 |
+| Cross-Repo Coherence | 84 |
+| Security Posture | 86 |
+| Ecosystem Integration | 86 |
+| Capital Efficiency | 75 |
+| Automation Coverage | 90 |
+
+**Brainstorm:** Report ledger headroom before the scheduled upload, and evaluate evidence that can be reused for data-backed page states. The headroom check is on the task board.

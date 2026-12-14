@@ -917,3 +917,14 @@ S422 ended without a push when usage ran out and the PC restarted. S423 rebased 
 ### Session 425 addendum — staging continuity
 
 The live staging receipt and its ledger agreed at depth 218 while the served summary described depth 217. The deployer now builds and verifies the summary from the new history and receipt, then publishes the final receipt. The regression test covers matching served and local output and refusal to publish a final receipt after a continuity failure. All 21 focused tests, 22 deployer self-tests, 13 continuity self-tests, and independent review passed. Live verification of the summary remains part of the next authorized immutable staging installation.
+
+### Session 426 — December 14, 2026 — Desk production recovery
+
+- Conducted a fresh supported-release audit. Two selected defects were verified before edits. The first timing observer counted audit archive moves and a redirect probe timestamp as implementation paths. A sparse checkout of the session's start commit reproduced all four premises with zero dirty implementation paths.
+- Recovered the Pages retention reader's ledger capacity and compacted new prepared artifact associations. The historical chain and complete current public receipt passed readback.
+- The verified ledger grew by only 2,647 bytes across the release and final verification rows.
+- 1826 local unit cases passed with zero failures (5 skipped and 1 known TODO). Doctor found zero blocking findings. Fourteen stats renders across seven themes were visually inspected. Exact release E2E, Lighthouse and Accessibility passed in runs 49236843685, 49236842989, 49236842846.
+- Initial hosted compliance run 49233389538 identified stale proof for two public data files. The rerun candidate includes newly reviewed pixels and retained the earlier failed run.
+- Immutable staging installed 4579 files. The served receipt facbe75d9315cac3c8783b1a, ledger depth 220, and continuity summary 2dd2bdb8c037f2fffd0e9eb0 agree for source f7b2ee2d1.
+- Cloudflare Pages run 49241409668 restored the Desk edition. The feed matched on both origins, and the article matched after accounting for the public domain's Cloudflare response additions. Final receipt 76bc3de2254d7e2c719f7cc6514c7f728e6545c49b1cd6a2d4b902a1d854804b retained 249 previous content paths and all original deployment history bytes.
+- Full release status remains partial. Full application promotion requires current-source native staging qualification and genuine Windows Hello member and investor sign-in and sign-out.

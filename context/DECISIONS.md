@@ -1597,3 +1597,17 @@ Verify Desk report bytes at the declared observation date. Current cadence is an
 ## D-S425.2 — Staging receipt completes the continuity publication — 2026-12-13
 
 Keep the receipt pending until the deployment history and its derived continuity summary pass exact remote readback. A failed summary upload leaves the receipt pending.
+
+## D-S426.1 — Preserve Desk release history within the Pages asset limit — December 14, 2026
+
+The live ledger exceeded 10 MiB. Both reads now share the Pages per-asset limit. The initial writer reserves room for verification before upload. New rows bind the full prepared artifact by digest, which the current receipt still publishes. Prior rows and their identities remain compatible.
+
+## D-S426.2 — Verify served staging continuity separately — December 14, 2026
+
+The staging receipt and history had advanced while the summary lagged. The checker independently reads the public summary and verifies it against the same expected receipt and ledger. The immutable rollout verified the complete triplet.
+
+Offline conformance found zero Absolute gaps. CANON-045 remains open for the native provider journey. This release supplies the user-facing follow-through for CANON-055. The local agent settings flagged by CANON-057 were outside the release changes. The American English finding concerns historical site copy. The local suite ran sequentially in one shell while hosted workflows handled the candidate checks.
+
+## D-S426.3 — Keep release qualification bound to the tested tag — December 14, 2026
+
+The release tag carries the reviewed stats receipt and passed all three required workflows. Main includes subsequent automated feeds and the closeout records. The closeout follows D-S421.4 and D-S423.3 with direct write-back and the normal Git hooks. The executed suite and release evidence apply to the tested tag.

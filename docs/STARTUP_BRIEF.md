@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-14 (last closed Session 425; active/next Session 426) -->
-<!-- semantic-freshness: hash=c330e631db995285 next=426 silSession=425 silScore=824 handoff=425 tests=- -->
+<!-- generated-at: 2026-12-14 (last closed Session 426; active/next Session 427) -->
+<!-- semantic-freshness: hash=84581015f6f3c9ce next=427 silSession=426 silScore=829 handoff=426 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 425 · active/next Session 426 · generated 2026-12-14.
+> **Fast-boot brief** — last closed Session 426 · active/next Session 427 · generated 2026-12-14.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,12 +15,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 426 · 2026-12-14 · FOUNDER MODE                         ║
+║  Session 427 · 2026-12-14 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S425) - WHAT SHIPPED ══════════════════════════╗
-║  Published S425 discovery candidate 155490640 after staging and  ║
+╔══ LAST SESSION (S?) - WHAT SHIPPED ════════════════════════════╗
+║  Restored The Desk in production run 49241409668. Verified curr  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -41,18 +41,18 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    824/1000   ███████████████████░░░░░   82%                     ║
-║    SIL v3.0  ·  Avg3: 808.3  ·  Velocity 3→                      ║
-║    Last active: 1d  ·  Last closeout: 1d  ·  (active = newest…   ║
+║    829/1000   ███████████████████░░░░░   83%                     ║
+║    SIL v3.0  ·  Avg3: 821  ·  Velocity 2→                        ║
+║    Last active: 0d  ·  Last closeout: 0d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
-║    Dev Health        89    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Alignment         85    █████████░  ▇▇▇▇▆▆▆▆ →                ║
-║    Momentum          86    █████████░  ▇▇▅▅▆▆▇▇ →                ║
-║    Engagement        71    ███████░░░  ▇▇▆▆▅▅▅▅ →                ║
-║    Process Qual      72    ███████░░░  ▇▇▅▃▅▅▅▆ →                ║
+║    Dev Health        91    █████████░  ▇▇▇▇▇▇▇▇ →                ║
+║    Alignment         85    █████████░  ▇▇▇▆▆▆▆▆ →                ║
+║    Momentum          87    █████████░  ▇▅▅▆▆▇▇▇ →                ║
+║    Engagement        71    ███████░░░  ▇▆▆▅▅▅▅▅ →                ║
+║    Process Qual      74    ███████░░░  ▇▅▃▅▅▅▆▆ →                ║
 ║    Coherence         84    ████████░░  ········ →                ║
 ║    Security          86    █████████░  ········ →                ║
 ║    Ecosystem         86    █████████░  ········ →                ║
@@ -61,35 +61,35 @@
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 425 ═══════════════════════════╗
-║  Shipped:  The scheduled Desk publisher checks reader-facing co  ║
+╔══ WHERE WE LEFT OFF  ·  Session 426 ═══════════════════════════╗
+║  Shipped:  The Desk release ledger now compacts future artifact  ║
 ║  Tests:    Source UNVERIFIED: 147/566 steps; partial (changed…   ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no session lock — agent identity unavailable, so there is…   ║
+║     no ledger measurement yet this session — a byte estimate…    ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠  Tests         Source UNVERIFIED: 147/566 steps; partial…     ║
-║  ✓  Velocity      3 →  ·  Debt: →                                ║
+║  ✓  Velocity      2 →  ·  Debt: ↓                                ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   50d                                            ║
 ║  ⚠  IGNIS         45695 FORGE  ·  7d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
+║  ⛔  Compliance   30/38 (79%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.209  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
+║  ✓  Revenue sig.  5d old (2026-12-09)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
-║  ⛔  Doctor        13/17 (76%)  ·  1 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ⚠  Doctor        13/17 (76%)  ·  4 warn                         ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  8/59 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -109,29 +109,29 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
-║  Velocity:   ▂▂▂▄  3→  (last 5 sessions)                         ║
+║  Velocity:   ▂▂▂▄  2→  (last 5 sessions)                         ║
 ║  Intent:     ?% achieved last 5                                  ║
 ║  Streak:     — (last intent not achieved)                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  791/1000  (↓33 vs current 824)                      ║
-║  At-risk:    Security Posture Δ-6 · Capital Efficiency Δ-3       ║
+║  Projected:  845/1000  (↑16 vs current 829)                      ║
+║  All categories forecast stable or rising.                       ║
 ║  Calibration: MAE 266.4 over last 10 forecasts                   ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
+║   96  [PRODUCT]      Qualify the current native staging install  ║
+║        Qualify the current native staging installer and complet  ║
+║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Confirm the immutable staging receipt, his  ║
-║        Confirm the immutable staging receipt, history, and cont  ║
+║   93  [PRODUCT]      Measure ledger size headroom during schedu  ║
+║        Measure ledger size headroom during scheduled release pr  ║
 ║                                                                  ║
 ║   87  [PRODUCT]      Investigate a reusable exact-source releas  ║
 ║        Investigate a reusable exact-source release receipt for   ║
-║                                                                  ║
-║   86  [VERIFY]       Qualify current staging identity installat  ║
-║        Qualify current staging identity installation and verify  ║
 ║                                                                  ║
 ║   84  [PRODUCT]      Genuine staging passkey, account, and logo  ║
 ║        Genuine staging passkey, account, and logout evidence fo  ║
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 425 · active/next Session 426 · 2026-12-14*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 426 · active/next Session 427 · 2026-12-14*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

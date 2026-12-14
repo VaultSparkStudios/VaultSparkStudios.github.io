@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.3",
+  "session": 426,
+  "date": "2026-12-14",
+  "agent": "codex",
+  "scope": "Fresh supported-release arc. Immutable staging and Desk production acceptance passed. Full application promotion remains held.",
+  "stages": {
+    "start": "verified",
+    "audit": "docs/AUDIT_2026-12-14.json",
+    "implementation": "d9ba0643795995dc01e6990757d9c7b9b6374145",
+    "visualSeal": "f7b2ee2d181e6ecc07433eb3fcd2d9b962e458ad",
+    "closeout": "content-only; application hold recorded"
+  },
+  "staging": {
+    "state": "verified",
+    "source": "f7b2ee2d181e6ecc07433eb3fcd2d9b962e458ad",
+    "deployId": "20261214073823",
+    "receipt": "facbe75d9315cac3c8783b1a",
+    "summary": "2dd2bdb8c037f2fffd0e9eb0",
+    "historyDepth": 220,
+    "fileCount": 4579
+  },
+  "requiredWorkflows": {
+    "e2e": 49236843685,
+    "lighthouse": 49236842989,
+    "accessibility": 49236842846
+  },
+  "mainLanding": "ddbe82257f20f5ae43d9a10ad82dbfbfffaba306",
+  "production": {
+    "candidate": "f7b2ee2d181e6ecc07433eb3fcd2d9b962e458ad",
+    "workflowRunId": "49241409668",
+    "historyRows": 92,
+    "receiptId": "76bc3de2254d7e2c719f7cc6514c7f728e6545c49b1cd6a2d4b902a1d854804b",
+    "article": "https://vaultsparkstudios.com/news/2026-12-14/nvidia-039-s-nanolize-uses-ai-agents-to-rebuild/",
+    "articleSha256": "5a7d9f95d6688d6296df7369fe8c5d70eb943869b28654fc5b69aebb93377622",
+    "feedSha256": "0c8380155df5cf7193396c407dc51b22376ffd3bfec3f5203cb5e91703d3c04d",
+    "retainedPaths": 249
+  },
+  "unit": {
+    "total": 1832,
+    "passed": 1826,
+    "failed": 0,
+    "skipped": 5,
+    "todo": 1
+  },
+  "fullApplicationReleaseAccepted": false,
+  "blocker": "Full application promotion requires current-source native staging qualification and genuine Windows Hello member and investor sign-in and sign-out.",
+  "historicalNonpassing": [
+    49233389538,
+    49230655980
+  ],
+  "lighthouse": {
+    "runId": 49236842989,
+    "passingAttempt": 2
+  }
+}

@@ -1,3 +1,13 @@
+## Session 426 — Desk production recovery and staging evidence — December 14, 2026
+
+The Desk release reader accepts the Pages asset limit and reads the full ledger twice. New history rows bind the prepared Desk artifact by digest. The current public receipt carries the complete artifact, and historical rows and receipt IDs were preserved.
+
+Immutable staging installed 4579 files. The served receipt facbe75d9315cac3c8783b1a, ledger depth 220, and continuity summary 2dd2bdb8c037f2fffd0e9eb0 agree for source f7b2ee2d1.
+
+Cloudflare Pages run 49241409668 restored the Desk edition. The feed matched on both origins, and the article matched after accounting for the public domain's Cloudflare response additions. Final receipt 76bc3de2254d7e2c719f7cc6514c7f728e6545c49b1cd6a2d4b902a1d854804b retained 249 previous content paths and all original deployment history bytes.
+
+Full application promotion requires current-source native staging qualification and genuine Windows Hello member and investor sign-in and sign-out.
+
 ## Session 425 — Desk and public discovery reliability — 2026-12-13
 
 The scheduled Desk publisher checks reader-facing copy before capturing an edition. Cadence validation checks the dated report and the current cadence independently. Public discovery and the ecosystem card no longer advertise the Voidfall companion testing URL.

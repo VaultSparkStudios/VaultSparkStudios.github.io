@@ -1,11 +1,19 @@
+## Session 426 — Desk production recovery and staging evidence
+
+- [x] Restore the Desk release while retaining the complete production history.
+- [x] Check the live staging receipt, history, and continuity summary for the same immutable candidate.
+- [x] Verify the pinned candidate checks, direct main push, and Desk production readback.
+- [ ] Qualify the current native staging installer and complete genuine member and investor journeys before full-application promotion.
+- [ ] [SIL] Measure ledger size headroom during scheduled release preflight so growth is visible before the write limit.
+
 ## Session 425 — Supported release reliability
 
 - [x] Check Desk copy before capturing a publishable edition.
 - [x] Separate dated cadence validation and current cadence.
 - [x] Remove the companion testing link and verify both public corpus aliases.
 - [ ] Qualify current staging identity installation and verify positive account acceptance.
-- [ ] Confirm the immutable staging receipt, history, and continuity summary agree after the publisher correction.
-- [ ] [SIL] Verify one normal scheduled edition traverses the new pre-publication check and reaches the production feed.
+- [x] Confirm the immutable staging receipt, history, and continuity summary agree after the publisher correction. Verified in S426.
+- [x] [SIL] Verify one normal scheduled edition traverses the new pre-publication check and reaches the production feed. The December 14 edition passed the scheduled writer, then reached production through the repaired staging-first workflow in S426.
 - [ ] [SIL] Investigate a reusable exact-source release receipt for data-backed page states.
 
 
