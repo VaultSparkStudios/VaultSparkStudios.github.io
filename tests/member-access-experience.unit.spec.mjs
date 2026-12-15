@@ -1,7 +1,7 @@
 import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {launchBrowser,openFixture,waitFor} from './fixtures/browser-harness.mjs';
+import {ORIGIN,launchBrowser,openFixture,waitFor} from './fixtures/browser-harness.mjs';
 let browser;before(async()=>{browser=await launchBrowser();});after(async()=>{await browser?.close();});
 function fixtureSupabase(){
  function q(){const x={};for(const k of ['select','eq','gte','lt','lte','order','limit','in','is'])x[k]=()=>x;x.then=(a,b)=>Promise.resolve({data:[],error:null}).then(a,b);x.single=x.maybeSingle=()=>Promise.resolve({data:null,error:null});return x;}
@@ -25,10 +25,12 @@ function fixtureSealLoader(){
  window.addEventListener('load',scan);
 }
 const sealStub='('+fixtureSealLoader.toString()+')();';
-async function fixture(run,{denied=false,seal=false,slowEntry=false,pages={}}={}){
+async function fixture(run,{denied=false,seal=false,slowEntry=false,identityAvailable=true,pages={}}={}){
  const f=await openFixture(browser,{
   pages:{'/vault-member/':fs.readFileSync('vault-member/index.html','utf8'),'/sign-in/':fs.readFileSync('sign-in/index.html','utf8'),'/investor-portal/login/':fs.readFileSync('investor-portal/login/index.html','utf8'),...pages},
   handlers:[
+   {match:u=>u.origin===ORIGIN&&u.pathname==='/api/auth/me',handle:r=>identityAvailable
+     ? r.fulfill({json:{ok:true,identity:null}}) : r.fulfill({status:503,json:{ok:false}})},
    {match:u=>/^\/assets\/obelisk-seal-entry(?:\.shell-[^/]+)?\.js$/.test(u.pathname),handle:r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('assets/obelisk-seal-entry.js')})},
    {match:u=>/^\/assets\/member-access(?:\.shell-[^/]+)?\.css$/.test(u.pathname),handle:r=>r.fulfill({contentType:'text/css',body:fs.readFileSync('assets/member-access.css')})},
    {match:u=>seal&&u.origin==='https://obeliskgate.com'&&u.pathname==='/embed/seal.js',handle:r=>r.fulfill({contentType:'application/javascript',body:sealStub})},
@@ -37,6 +39,13 @@ async function fixture(run,{denied=false,seal=false,slowEntry=false,pages={}}={}
    {match:u=>u.pathname.startsWith('/assets/supabase-client'),handle:r=>r.fulfill({contentType:'application/javascript',body:stub})},
    {match:u=>/^\/vault-member\/[a-zA-Z0-9.-]+\.(?:js|css)$/.test(u.pathname),handle:(r,req)=>{const p=new URL(req.url()).pathname.slice(1);return r.fulfill({contentType:p.endsWith('.css')?'text/css':'application/javascript',body:fs.readFileSync(p)});}}
   ],initScripts:denied?[()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Denied','SecurityError')}});}]:[]});
+ const goto=f.goto;
+ f.goto=async url=>{
+  await goto(url);
+  if(identityAvailable&&new URL(url,ORIGIN).pathname==='/vault-member/') {
+   await f.page.locator('#auth-view[data-access="guest"]').waitFor({state:'visible'});
+  }
+ };
  try{await run(f);}finally{await f.close();}
 }
 test('member entrance defaults to returning members; shared identity creation keeps website enrollment separate',async()=>{
@@ -54,6 +63,15 @@ test('member entrance defaults to returning members; shared identity creation ke
   assert.equal(await f.page.locator('#auth-view input[type="password"]').count(),0);
   assert.equal(new URL(await f.page.locator('#obelisk-create-account').getAttribute('href'),'https://unit.fixture.test').searchParams.get('intent'),'signup');
  });
+});
+
+test('an unavailable Studio identity check offers Vault retry without opening guest signup',async()=>{
+ await fixture(async f=>{
+  await f.goto('/vault-member/#register');
+  await f.page.locator('#panel-membership-unavailable').waitFor({state:'visible'});
+  assert.equal(await f.page.locator('#obelisk-sign-in').isVisible(),false);
+  assert.equal(await f.page.locator('#obelisk-create-account').isVisible(),false);
+ },{identityAvailable:false});
 });
 
 test('member entrance has one sign-in action and passive provider identity with safe late-bound context',async()=>{

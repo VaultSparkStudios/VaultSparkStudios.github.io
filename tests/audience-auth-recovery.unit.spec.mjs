@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { handleObeliskAuthRequest, safeReturnPath, __test } from '../cloudflare/obelisk-auth.js';
 import { portalGateRedirect } from '../cloudflare/worker-lib.mjs';
 import { PublicFormRateLimiter } from '../cloudflare/public-form-rate-limit.mjs';
-import { launchBrowser, openFixture, html, waitFor } from './fixtures/browser-harness.mjs';
+import { ORIGIN, launchBrowser, openFixture, html, waitFor } from './fixtures/browser-harness.mjs';
 
 const origin = 'https://vaultsparkstudios.com';
 let browser;
@@ -275,6 +275,9 @@ async function entryComposition(run, { member = true, intent = 'signin', account
       '/investor-portal/documents/': html({ body: '<h1>Investor destination fixture</h1>' }),
     },
     handlers: [
+      { match: u => u.origin === ORIGIN && u.pathname === '/api/auth/me', handle: route => route.fulfill({
+        json: { ok: true, identity: authenticated ? { sub: 'subject', supabaseUserId: '11111111-1111-4111-8111-111111111111' } : null },
+      }) },
       { match: u => u.pathname === '/fixture/account-data', handle: (route, request) => {
         assert.equal(authenticated, true, 'account status requires an authenticated provider fixture');
         assert.equal(request.headers().authorization, 'Bearer fixture-compatibility-access');
@@ -305,6 +308,7 @@ for (const audience of ['member', 'investor']) for (const intent of ['signin', '
       await f.goto(entry + '?' + new URLSearchParams({ next: leaf, ...(member ? { ref: 'VaultFriend' } : {}) }) + (member ? (intent === 'signup' ? '#register' : '#login') : ''));
       const selector = member ? (intent === 'signup' ? '#obelisk-create-account' : '#obelisk-sign-in')
         : (intent === 'signup' ? '#investorCreateIdentity' : '#investorObeliskSignIn');
+      if (member) await f.page.locator(selector).waitFor({ state: 'visible' });
       const first = new URL(await f.page.locator(selector).getAttribute('href'), origin);
       assert.equal(first.searchParams.get('intent'), intent);
       const originalReturn = first.searchParams.get('return');
@@ -322,7 +326,7 @@ for (const audience of ['member', 'investor']) for (const intent of ['signin', '
       }
       await f.goto(recovery.pathname + recovery.search + recovery.hash);
       assert.equal(provider.statusCalls.length, 0, 'signed denial must not issue authenticated account-status requests');
-      if (member) assert.equal(await f.page.locator(intent === 'signup' ? '#panel-register' : '#panel-login').isVisible(), true);
+      if (member) await f.page.locator(intent === 'signup' ? '#panel-register' : '#panel-login').waitFor({ state: 'visible' });
       const retry = new URL(await f.page.locator(selector).getAttribute('href'), origin);
       assert.equal(retry.searchParams.get('intent'), intent);
       const retryReturn = retry.searchParams.get('return');
