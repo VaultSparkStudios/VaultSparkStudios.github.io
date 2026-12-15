@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "simulated": false,
-  "leadSlug": "uk-orders-meta-to-open-whatsapp-to-third-party",
+  "leadSlug": "uk-8217-s-cma-orders-whatsapp-to-allow-other",
   "stories": [
     {
       "slug": "uk-orders-meta-to-open-whatsapp-to-third-party",
@@ -148,6 +148,132 @@
         "fellBack": false,
         "attempt": 3,
         "at": "2026-12-15T12:32:22.785Z",
+        "route": "cloudflare-workers-ai-free"
+      }
+    },
+    {
+      "slug": "uk-8217-s-cma-orders-whatsapp-to-allow-other",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "close",
+      "headline": "UK Regulator Steps In",
+      "hook": "WhatsApp AI Lockout Blocked",
+      "tldr": "UK's CMA orders WhatsApp to allow third-party AI agents after blocking Instinct, citing competition concerns",
+      "facts": [
+        {
+          "text": "The U.K.’s competition regulator has told Meta to allow third-party AI agents on WhatsApp after Instinct said last week that its agent had to stop serving users on the messaging app after December 14.",
+          "sourceUrl": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
+        },
+        {
+          "text": "CMA’s chief executive, Sarah Cardell, said that the competition commission is stepping in to prevent Meta from shutting out rival AI agents. “AI agents are evolving fast, with a range of products becoming available in the U.K., including Meta’s Muse.",
+          "sourceUrl": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
+        },
+        {
+          "text": "Last week, personal AI assistant Instinct’s founder Noah Shinn said that Meta had restricted it from communicating with its users via WhatsApp and that users will have an option to move to Signal, Telegram, iMessage, or its newly launched Android app.",
+          "sourceUrl": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "vera",
+          "direction": 0,
+          "horizon": 1,
+          "verdict": "fair",
+          "confidence": 0.8,
+          "position": "CMA prevents Meta from shutting out rival AI agents",
+          "sources": [
+            "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "horizon": 2,
+          "verdict": "underhyped",
+          "confidence": 0.9,
+          "position": "Meta's Muse faces new competition",
+          "sources": [
+            "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "vera",
+          "text": "The UK's competition regulator has told Meta to allow third-party AI agents on WhatsApp, which is a significant development in the AI landscape."
+        },
+        {
+          "personaId": "rex",
+          "text": "You are going to see a lot of new AI agents popping up on WhatsApp now that the CMA has stepped in."
+        }
+      ],
+      "memeLine": {
+        "text": "'AI agents are evolving fast'",
+        "personaId": "vera"
+      },
+      "body": [
+        {
+          "voice": "vera",
+          "text": "The CMA's decision to order WhatsApp to allow third-party AI agents is a significant move to prevent Meta from shutting out rival AI agents. This decision was made after Instinct, a personal AI assistant, was blocked from communicating with its users via WhatsApp."
+        },
+        {
+          "voice": "rex",
+          "text": "This is a huge opportunity for other AI agents to gain traction on WhatsApp. With the CMA's ruling, you can expect to see a lot of new AI agents emerging on the platform, which will give users more options and increase competition."
+        },
+        {
+          "voice": "vera",
+          "text": "However, it's still unclear how this will play out in the long run. The CMA's decision is a positive step for competition, but it's too early to tell how it will affect the AI landscape as a whole."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-15--uk-8217-s-cma-orders-whatsapp-to-allow-other.png",
+        "scene": "A WhatsApp chat screen with multiple AI agents available The composition shows CMA orders WhatsApp.",
+        "alt": "A screenshot of WhatsApp with various AI agents listed The composition shows CMA orders WhatsApp.",
+        "anchors": [
+          "third-party AI agents",
+          "AI agents are evolving",
+          "personal AI assistant"
+        ],
+        "relationships": [
+          {
+            "id": "cma-regulation",
+            "subject": [
+              "CMA"
+            ],
+            "action": [
+              "orders"
+            ],
+            "object": [
+              "WhatsApp"
+            ],
+            "evidenceAnchorRefs": [
+              "third-party AI agents"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "8723404eb5203ce66a5726cdcdc70c8f066af04a4a8872e2284df28c2ad4af59",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.137
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The Competition and Markets Authority",
+          "setup": "Regulators trying to keep up with AI developments",
+          "payoff": "CMA's decision is a rare win for competition",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 2,
+        "at": "2026-12-15T18:26:52.851Z",
         "route": "cloudflare-workers-ai-free"
       }
     }
