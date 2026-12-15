@@ -165,7 +165,7 @@ function membershipFailures(membershipSource, shellManifest, readAsset) {
 function extractCriticalShell(source) {
   const match = source.match(/const CRITICAL_SHELL_CSS = '([\s\S]*?)';/);
   const brand = source.match(/const DESKTOP_BRAND_CSS = '([^']*)';/);
-  const consumesBrand = /const RESPONSIVE_CRITICAL_SHELL_CSS = \(CRITICAL_SHELL_CSS \+ RANK_THEME_CSS \+ DESKTOP_BRAND_CSS\)/.test(source);
+  const consumesBrand = /const RESPONSIVE_CRITICAL_SHELL_CSS = \(CRITICAL_SHELL_CSS \+ RANK_THEME_CSS \+ DESKTOP_BRAND_CSS(?: \+ DISCOVERY_NAV_CSS)?\)/.test(source);
   return match ? (match[1] + (brand && consumesBrand ? brand[1] : ''))
     .replace('.brand{display:inline-flex;align-items:center;gap:.85rem;font-weight:700;flex-shrink:0}', '.brand{display:inline-flex;align-items:center;gap:.85rem;font-weight:700;flex-shrink:0;min-height:44px}')
     .replace('.hamburger{display:none}', '.hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;border:0;background:transparent;padding:0}')

@@ -157,6 +157,7 @@
           var a = document.createElement('a');
           a.href = bHref;
           a.textContent = bLabel;
+          if (link.classList.contains('nav-discovery')) a.classList.add('nav-discovery');
           body.appendChild(a);
           seen[bHref] = true;
         }
