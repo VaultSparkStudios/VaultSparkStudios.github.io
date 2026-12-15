@@ -1,6 +1,7 @@
 // Synthetic Page/HTTP unit fixtures only; no browser, network or native proof.
 import test from 'node:test';import assert from 'node:assert/strict';
-import {TARGET,plan,eligibleInvestor,attachSelectedObserver,memberDom,investorDom,nativeBridgeDom,publishedBodyDom,createPairCapability,assertPairComplete} from '../scripts/lib/current-stage-native-observer.mjs';
+import {EventEmitter} from 'node:events';
+import {TARGET,plan,eligibleInvestor,attachSelectedObserver,memberDom,investorDom,nativeBridgeDom,publishedBodyDom,createPairCapability,assertPairComplete,prepareDurableLogoutCapture} from '../scripts/lib/current-stage-native-observer.mjs';
 const ID='11111111-1111-4111-8111-111111111111',OTHER='22222222-2222-4222-8222-222222222222',SUB='private-synthetic-provider-sub',STATE='s'.repeat(43),TOKEN='e30.'+Buffer.from(JSON.stringify({sub:ID})).toString('base64url')+'.private-synthetic-signature';
 const MEMBER_BOOTSTRAP=TARGET.data+'/rest/v1/rpc/get_member_bootstrap';
 const BOOTSTRAP={member:{id:ID,username:'PrivateFixtureHandle'},events:[]};
@@ -114,6 +115,31 @@ test('logout captures edge and SDK network evidence before the signed-out naviga
  await f.observer.finalize();
  assert.deepEqual(f.observer.project().holdReasons,[]);
  f.observer.dispose();
+});
+test('durable logout capture reads the exact response even when navigation suppresses loadingFinished', async () => {
+ const client = new EventEmitter();
+ const calls = [];
+ client.send = async (method, options) => {
+  calls.push([method, options]);
+  if (method === 'Page.getFrameTree') return {frameTree:{frame:{id:'main'}}};
+  if (method === 'Network.getResponseBody') return {body:'{"ok":true}',base64Encoded:false};
+ };
+ client.detach = async () => { calls.push(['detach']); };
+ const endpoint = TARGET.stage+'/api/auth/logout';
+ const monitor = await prepareDurableLogoutCapture({newCDPSession:async()=>client},{},endpoint);
+ const request = requestId => ({requestId,frameId:'main',request:{url:endpoint,method:'POST'}});
+ client.emit('Network.requestWillBeSent',request('before-arm'));
+ monitor.arm();
+ client.emit('Network.requestWillBeSent',{...request('foreign-frame'),frameId:'iframe'});
+ client.emit('Network.requestWillBeSent',request('actual'));
+ client.emit('Network.responseReceived',{requestId:'actual',frameId:'main',response:{url:endpoint,status:200}});
+ assert.deepEqual(await monitor.body(200),{ok:true});
+ assert.deepEqual(calls.at(-1),['Network.getResponseBody',{requestId:'actual'}]);
+ await assert.rejects(monitor.body(403),/durable-logout-response-mismatch/);
+ client.emit('Network.requestWillBeSent',request('duplicate'));
+ await assert.rejects(monitor.body(200),/durable-logout-response-unavailable/);
+ await monitor.close();
+ assert.deepEqual(calls.at(-1),['detach']);
 });
 test('logout only accepts the armed same-page action with a successful provider response', async () => {
  const f = fixture();
