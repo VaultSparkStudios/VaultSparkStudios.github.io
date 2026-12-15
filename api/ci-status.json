@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:14:04.845Z",
+  "generatedAt": "2026-12-15T09:22:53.424Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -9,9 +9,9 @@
   "hasScheduledStale": false,
   "scheduledCoverage": {
     "total": 17,
-    "observed": 3,
-    "healthy": 3,
-    "unknown": 14,
+    "observed": 4,
+    "healthy": 4,
+    "unknown": 13,
     "stale": 0,
     "dead": 0
   },
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 176,
+    "newestAgeHours": 176.2,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -47,10 +47,10 @@
     },
     {
       "name": "Accessibility Audit",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-15T09:08:56Z",
+      "status": "success",
+      "rawStatus": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T09:17:01Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49504543018",
       "headSha": "bae00aa627dd2682b9b470bca321e87569e9555c",
       "event": "push"
@@ -60,7 +60,7 @@
       "status": "in_progress",
       "rawStatus": "in_progress",
       "conclusion": null,
-      "updatedAt": "2026-12-15T09:08:57Z",
+      "updatedAt": "2026-12-15T09:20:34Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49504543039",
       "headSha": "bae00aa627dd2682b9b470bca321e87569e9555c",
       "event": "push"
@@ -88,18 +88,20 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.63,
+      "ageHours": 0.78,
       "staleAfterHours": 48
     },
     {
       "name": "CI Health Monitor",
-      "lastConclusion": "unknown",
-      "lastUpdatedAt": null,
-      "recentConclusions": [],
+      "lastConclusion": "failure",
+      "lastUpdatedAt": "2026-12-15T09:17:56Z",
+      "recentConclusions": [
+        "failure"
+      ],
       "dead": false,
-      "streak": 0,
-      "state": "unknown",
-      "ageHours": null,
+      "streak": 1,
+      "state": "healthy",
+      "ageHours": 0.08,
       "staleAfterHours": 48
     },
     {
@@ -222,7 +224,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.56,
+      "ageHours": 0.71,
       "staleAfterHours": 48
     },
     {
@@ -248,7 +250,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.13,
+      "ageHours": 0.28,
       "staleAfterHours": 48
     },
     {
