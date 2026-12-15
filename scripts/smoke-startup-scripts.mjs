@@ -189,7 +189,7 @@ try {
     fs.mkdirSync(smokeDir, { recursive: true });
     fs.rmSync(docsDir, { recursive: true, force: true });
     fs.writeFileSync(fixture, JSON.stringify({
-      session: 'S246SMOKE',
+      session: 'S246',
       date: '2026-07-01',
       agent: 'smoke',
       repo: 'VaultSparkStudios.github.io',
@@ -213,7 +213,7 @@ try {
     encoding: 'utf8',
     windowsHide: true,
   });
-  const archived = resolve(docsDir, 'CLOSEOUT_BRIEF_S246SMOKE_2026-07-01.md');
+  const archived = resolve(docsDir, 'CLOSEOUT_BRIEF_S246_2026-07-01.md');
   if (closeoutRun.status !== 0 || !existsSync(archived)) {
     results.push({
       status: 'FAIL',
