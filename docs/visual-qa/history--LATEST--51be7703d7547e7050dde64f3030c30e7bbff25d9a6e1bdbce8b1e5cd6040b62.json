@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "inspectionSchemaVersion": 2,
+  "capturedAt": "2026-12-15T07:57:30.740Z",
+  "captureProvenance": {
+    "version": 1,
+    "runId": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd",
+    "producer": "Discovery menu order and typography",
+    "startedAt": "2026-12-15T07:57:01.536Z",
+    "source": {
+      "algorithm": "sha256",
+      "sha256": "705907c32fd39bd56902418592fd9f934941078e6ecd24dd06dfef379ac37303",
+      "files": [
+        "assets/style.css",
+        "index.html",
+        "news/index.html",
+        "scripts/build-shell-assets.mjs",
+        "scripts/propagate-nav.mjs"
+      ],
+      "entries": [
+        {
+          "path": "assets/style.css",
+          "sha256": "0ab12f60a381491286b83e091fd7886ef1fb410ab299baa9982913e9253481e7"
+        },
+        {
+          "path": "index.html",
+          "sha256": "2245dd3786c05e9c9f52b7ffe9b22a7d0da602cbea889532055ecb8c891efc9f"
+        },
+        {
+          "path": "news/index.html",
+          "sha256": "766b07947204632b3822f18de6f654b181179eaf87b3c2c5611c3e5c0b6ff0ec"
+        },
+        {
+          "path": "scripts/build-shell-assets.mjs",
+          "sha256": "360d0ff8aaa66d7ba4036a18305c96b9092ac69e9901d844c381b88e1ec0b421"
+        },
+        {
+          "path": "scripts/propagate-nav.mjs",
+          "sha256": "f61d5e47db134b6ba3bb2e218ed59a87aafe3c240292ce4ca480ec22895c10f0"
+        }
+      ]
+    },
+    "candidate": {
+      "manifest": "api/candidate-artifact-manifest.json",
+      "manifestSha256": "8a76eb81c3af4bea05a058e2793c5b97656831b286959ddd46cba1ee77115d11",
+      "candidateSha": "e08aa1f1d68d62ab402dafaf7c4353f4abf3abd2",
+      "root": "c3af176c4dcea92af8faa6b85b67b4b0d077e68d7b0b61984d0a21564407a8da"
+    }
+  },
+  "generatedBy": "Discovery header review",
+  "themes": [
+    "dark",
+    "light",
+    "ambient",
+    "warm",
+    "cool",
+    "lava",
+    "high-contrast"
+  ],
+  "source": {
+    "algorithm": "sha256",
+    "sha256": "705907c32fd39bd56902418592fd9f934941078e6ecd24dd06dfef379ac37303",
+    "files": [
+      "assets/style.css",
+      "index.html",
+      "news/index.html",
+      "scripts/build-shell-assets.mjs",
+      "scripts/propagate-nav.mjs"
+    ],
+    "entries": [
+      {
+        "path": "assets/style.css",
+        "sha256": "0ab12f60a381491286b83e091fd7886ef1fb410ab299baa9982913e9253481e7"
+      },
+      {
+        "path": "index.html",
+        "sha256": "2245dd3786c05e9c9f52b7ffe9b22a7d0da602cbea889532055ecb8c891efc9f"
+      },
+      {
+        "path": "news/index.html",
+        "sha256": "766b07947204632b3822f18de6f654b181179eaf87b3c2c5611c3e5c0b6ff0ec"
+      },
+      {
+        "path": "scripts/build-shell-assets.mjs",
+        "sha256": "360d0ff8aaa66d7ba4036a18305c96b9092ac69e9901d844c381b88e1ec0b421"
+      },
+      {
+        "path": "scripts/propagate-nav.mjs",
+        "sha256": "f61d5e47db134b6ba3bb2e218ed59a87aafe3c240292ce4ca480ec22895c10f0"
+      }
+    ]
+  },
+  "candidate": {
+    "manifest": "api/candidate-artifact-manifest.json",
+    "manifestSha256": "8a76eb81c3af4bea05a058e2793c5b97656831b286959ddd46cba1ee77115d11",
+    "candidateSha": "e08aa1f1d68d62ab402dafaf7c4353f4abf3abd2",
+    "root": "c3af176c4dcea92af8faa6b85b67b4b0d077e68d7b0b61984d0a21564407a8da"
+  },
+  "matrix": {
+    "routes": [
+      "/"
+    ],
+    "themes": [
+      "dark",
+      "light",
+      "ambient",
+      "warm",
+      "cool",
+      "lava",
+      "high-contrast"
+    ],
+    "viewports": [
+      {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "states": [
+      "navigation"
+    ],
+    "expectedCaptures": 14,
+    "completedCaptures": 14
+  },
+  "inspection": {
+    "renderedPixelsReviewed": true,
+    "reviewer": "Codex rendered browser review",
+    "coverage": {
+      "totalCaptures": 14,
+      "manuallyReviewed": 14,
+      "automatedOnly": 0,
+      "complete": true
+    },
+    "findings": [
+      "The previous header showed Discovery immediately after Home. Several viewport widths used the same font size as the other links."
+    ],
+    "fixesApplied": [
+      "Moved Discovery immediately after Resources. Reduced the Discovery label size and kept its cyan glow and existing link destination."
+    ],
+    "blockingDefectsOpen": 0,
+    "limitation": "The homepage represents the shared header. Browser checks also verified the ordering on The Desk, the agent guide, the member entry page, and the project catalog."
+  },
+  "captures": [
+    {
+      "page": "/",
+      "theme": "dark",
+      "observedTheme": {
+        "stored": "dark",
+        "root": "dark",
+        "body": "dark"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-desktop-dark.png",
+      "sha256": "1b9b4e99c242c3d9c579564f4264a8429d5538060527039a5967310622888cdf",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "light",
+      "observedTheme": {
+        "stored": "light",
+        "root": "light",
+        "body": "light"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-desktop-light.png",
+      "sha256": "8d2f9c823804198b33512b8bb2e949e15893a555caf6883e649790baf8086ef7",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "ambient",
+      "observedTheme": {
+        "stored": "ambient",
+        "root": "ambient",
+        "body": "ambient"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-desktop-ambient.png",
+      "sha256": "fcf3e488a69bc88fe3141d26330a615296da7e5904249b1f95e75775b5f39629",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "warm",
+      "observedTheme": {
+        "stored": "warm",
+        "root": "warm",
+        "body": "warm"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-desktop-warm.png",
+      "sha256": "bcd3522b13d03ace13618fcf40cc33d3041160156e21a29cc1a778b4de368aaf",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "cool",
+      "observedTheme": {
+        "stored": "cool",
+        "root": "cool",
+        "body": "cool"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-desktop-cool.png",
+      "sha256": "3accc865c016402a72fe2ab12f33770419ebcc078f2723ed6937f40b0692f4ff",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "lava",
+      "observedTheme": {
+        "stored": "lava",
+        "root": "lava",
+        "body": "lava"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-desktop-lava.png",
+      "sha256": "b17915fbc88d4266813216045cbefb2a5f157d5f77aadd5f5c70d8bb8fa13544",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "high-contrast",
+      "observedTheme": {
+        "stored": "high-contrast",
+        "root": "high-contrast",
+        "body": "high-contrast"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-desktop-high-contrast.png",
+      "sha256": "c219cc2e4aeba28b45eeca3e9ac12c57867222ecee42957b0ac06ce3dfb564b1",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "dark",
+      "observedTheme": {
+        "stored": "dark",
+        "root": "dark",
+        "body": "dark"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-mobile-dark.png",
+      "sha256": "a8f4583e1fac999c8c897b931f75baf1332361c5c1ca4811ebded6b9da2fc473",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "light",
+      "observedTheme": {
+        "stored": "light",
+        "root": "light",
+        "body": "light"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-mobile-light.png",
+      "sha256": "9d2ec803cc789058785568015470202c51e5ad113e1678e86a207d55b5cda4a2",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "ambient",
+      "observedTheme": {
+        "stored": "ambient",
+        "root": "ambient",
+        "body": "ambient"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-mobile-ambient.png",
+      "sha256": "01a6c709b6e4c055423ba2b2b1db0d8c3dc13b88cc3052b25cc1ea2e4c7d5e0d",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "warm",
+      "observedTheme": {
+        "stored": "warm",
+        "root": "warm",
+        "body": "warm"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-mobile-warm.png",
+      "sha256": "4d3180c0b916a7082382a8d385b6862de3cfcb2f9e4a97b66baa7452b4a8d609",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "cool",
+      "observedTheme": {
+        "stored": "cool",
+        "root": "cool",
+        "body": "cool"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-mobile-cool.png",
+      "sha256": "ff2a4b0c912c4a19b52d2d9599205624ba5d369f8df043d5a1e0ce97a295c047",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "lava",
+      "observedTheme": {
+        "stored": "lava",
+        "root": "lava",
+        "body": "lava"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-mobile-lava.png",
+      "sha256": "227e983168c9d9990342e890702d74d0b1a6628401f8f7dc93bb62032f375e72",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    },
+    {
+      "page": "/",
+      "theme": "high-contrast",
+      "observedTheme": {
+        "stored": "high-contrast",
+        "root": "high-contrast",
+        "body": "high-contrast"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "navigation",
+      "file": "2026-12-15T07-57-01-536Z-f50e4e90ba5ad6dd--discovery-nav-mobile-high-contrast.png",
+      "sha256": "255bdc19a2925e3df963ac050377226b71de82c917835d3cd914a1f5af5bdbf7",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex rendered browser review"
+      }
+    }
+  ]
+}
