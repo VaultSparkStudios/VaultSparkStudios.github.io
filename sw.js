@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-d39e8b4da34e94f3';
+const CACHE_NAME = 'vaultspark-shell-718fbcaf9accf5ac';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -55,7 +55,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/member-access.shell-f81ea08d87.css',
   '/assets/account-entry.shell-c3ddf1fcd0.js',
   '/vault-member/portal-settings.shell-2c3287eca5.js',
-  '/vault-member/portal-auth.shell-682e646a7d.js',
+  '/vault-member/portal-auth.shell-5e4132cb54.js',
   '/assets/obelisk-seal-entry.shell-c3c93433c8.js',
   '/assets/investor-auth.shell-19fe6f9313.js',
   '/assets/investor-ui.shell-bd0d41782d.js',

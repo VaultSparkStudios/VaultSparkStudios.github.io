@@ -281,7 +281,12 @@ test('S368 portal: fan-art file paths and archive/challenge titles are escaped; 
   assert.match(challenges, /rpc\('record_challenge_streak'\)/);
   const auth = read('vault-member/portal-auth.js');
   assert.match(auth, /rpc\('is_vault_admin'\)/);
-  assert.match(auth, /data !== true\) return;/);
+  assert.match(auth, /if \(_currentMember\?\._id !== member\._id \|\| !window\.VSPortalLoop\) return;/);
+  const denied = auth.match(/if \(error \|\| data !== true\) \{([\s\S]*?)\n\s*\}/);
+  assert.ok(denied, 'only a successful server approval reaches Vault Command');
+  assert.match(denied[1], /resetVaultCommand\(\)/);
+  assert.match(denied[1], /\breturn;/);
+  assert.doesNotMatch(denied[1], /mountVaultCommand\(/);
 });
 
 // ── csp-tightening ──────────────────────────────────────────────────────────

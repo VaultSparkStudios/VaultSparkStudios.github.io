@@ -412,7 +412,7 @@
           .then(({ data, error }) => {
             if (_currentMember?._id !== member._id || !window.VSPortalLoop) return;
             if (error || data !== true) {
-              const wasOpen = document.getElementById('dash-pane-admin')?.classList.contains('active');
+              const wasOpen = document.getElementById('dash-pane-admin')?.matches('.active');
               VSPortalLoop.resetVaultCommand();
               if (wasOpen) switchDashTab('dashboard', { scroll: false });
               return;

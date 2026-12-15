@@ -1,33 +1,48 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T02:56:27.927Z",
+  "generatedAt": "2026-12-15T02:33:12.868Z",
   "generatedBy": "scripts/check-rum-strict-ladder.mjs",
   "minSamples": 50,
-  "totalSamples": 8,
+  "totalSamples": 13,
   "sufficientRoutes": 0,
   "siteState": "accumulating",
   "nextRoute": {
     "route": "/games/gridiron-gm/",
-    "samples": 5,
+    "samples": 7,
     "minSamples": 50,
     "state": "accumulating",
-    "remaining": 45,
+    "remaining": 43,
     "p75": {
-      "lcp": 2368,
-      "cls": 0.0121,
-      "inp": 392,
-      "fcp": 2368,
-      "ttfb": 388
+      "lcp": 1280,
+      "cls": 0.0031,
+      "inp": 200,
+      "fcp": 1280,
+      "ttfb": 376
     },
     "overBudget": false
   },
   "routes": [
     {
-      "route": "/games/franchise-architect/",
-      "samples": 3,
+      "route": "/games/",
+      "samples": 1,
       "minSamples": 50,
       "state": "accumulating",
-      "remaining": 47,
+      "remaining": 49,
+      "p75": {
+        "lcp": 277,
+        "cls": 0,
+        "inp": 0,
+        "fcp": 241,
+        "ttfb": 29
+      },
+      "overBudget": false
+    },
+    {
+      "route": "/games/franchise-architect/",
+      "samples": 4,
+      "minSamples": 50,
+      "state": "accumulating",
+      "remaining": 46,
       "p75": {
         "lcp": 692,
         "cls": 0.0025,
@@ -39,16 +54,31 @@
     },
     {
       "route": "/games/gridiron-gm/",
-      "samples": 5,
+      "samples": 7,
       "minSamples": 50,
       "state": "accumulating",
-      "remaining": 45,
+      "remaining": 43,
       "p75": {
-        "lcp": 2368,
-        "cls": 0.0121,
-        "inp": 392,
-        "fcp": 2368,
-        "ttfb": 388
+        "lcp": 1280,
+        "cls": 0.0031,
+        "inp": 200,
+        "fcp": 1280,
+        "ttfb": 376
+      },
+      "overBudget": false
+    },
+    {
+      "route": "/membership/",
+      "samples": 1,
+      "minSamples": 50,
+      "state": "accumulating",
+      "remaining": 49,
+      "p75": {
+        "lcp": 0,
+        "cls": 0,
+        "inp": 56,
+        "fcp": 191,
+        "ttfb": 88
       },
       "overBudget": false
     }
