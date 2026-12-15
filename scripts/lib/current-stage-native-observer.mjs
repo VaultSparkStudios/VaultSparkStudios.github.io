@@ -31,11 +31,16 @@ export function publishedBodyDom({id,html}){
 function flags(rows,name){const v=rows.find(r=>r.name.toLowerCase()==='set-cookie'&&r.value.startsWith(name+'='))?.value;return{value:v?.split(';')[0].slice(name.length+1)||null,secure:!!v&&/;\s*Secure/i.test(v),httpOnly:!!v&&/;\s*HttpOnly/i.test(v),sameSite:!!v&&/;\s*SameSite=Lax/i.test(v)};}
 function safeReason(e){return typeof e?.message==='string'&&/^[a-z0-9:-]{1,110}$/.test(e.message)?e.message:'selected-observation-incomplete';}
 async function body(r){const length=Number(r.headers()['content-length']||0);need(!length||length<=262144,'response-size-bound');let timer;let bytes;try{bytes=await Promise.race([r.body(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('response-time-bound')),15000);})]);}finally{clearTimeout(timer);}need(bytes.length<=262144,'response-size-bound');try{return JSON.parse(bytes.toString());}catch{throw Error('response-json-invalid');}}
-function captureLogoutRead(read, failure) {
+function captureRead(read, failure) {
  return read.then(value=>({value}), error=>{
   const code=safeReason(error);
   return {failure:code==='selected-observation-incomplete'?failure:code};
  });
+}
+async function capturedBody(captured) {
+ const {value,failure}=await captured;
+ need(!failure,failure);
+ return value;
 }
 
 // Keep one logout response available if Chrome replaces the document before
@@ -86,15 +91,15 @@ export function discardPairCapability(capability){const p=pairCapabilities.get(c
 function attachFixedObserver(page,selected,pairCapability,TARGET){
  const production=TARGET===PRODUCTION_TARGET;
  const salt=crypto.randomBytes(32),hash=s=>crypto.createHmac('sha256',salt).update(s).digest('hex');
+ const dataPaths=['/auth/v1/logout','/rest/v1/vault_members','/rest/v1/rpc/get_my_investor_profile','/rest/v1/investor_updates',...(production?['/rest/v1/rpc/is_vault_admin','/rest/v1/rpc/admin_get_all_investors']:[])];
  const logoutRequests=new WeakMap();
  let durableLogout=null;
  let flow=null,callback=false,actor=null,compat=null,ownMember=null,investor=null,updates=null,nativeUser=false,uiPassed=false,contentPassed=false,logoutArmed=false,logout=null,nativeLogout=false,meNull=false,sessionDenied=false,stopped=false,seen=0,tail=Promise.resolve();let finalized=false,accountChoiceReauths=0,adminRpc=false,adminName=false,adminRosterCount=null,adminUiVerified=false,adminEmptyObserved=false;const holds=[];
  const hold=e=>{const c=safeReason(e);if(!holds.includes(c))holds.push(c);};
- async function observe(r, captured){
+ async function observe(r, captured, responseBody){
   if(stopped)return;const u=new URL(r.url()),req=r.request();if(![TARGET.stage,TARGET.data].includes(u.origin))return;
   const stage=u.origin===TARGET.stage,authPaths=['/login','/login/','/auth/callback','/auth/callback/','/api/auth/me','/api/auth/session','/api/auth/logout'];
   const memberBootstrap=!stage&&selected.audience==='member'&&u.pathname===MEMBER_BOOTSTRAP_PATH;
-  const dataPaths=['/auth/v1/logout','/rest/v1/vault_members','/rest/v1/rpc/get_my_investor_profile','/rest/v1/investor_updates',...(production?['/rest/v1/rpc/is_vault_admin','/rest/v1/rpc/admin_get_all_investors']:[])];
   if(!memberBootstrap&&!(stage?authPaths:dataPaths).includes(u.pathname))return;need(++seen<=160,'response-count-bound');
   if(stage&&['/login','/login/'].includes(u.pathname)&&r.status()===302){
    need(typeof req.isNavigationRequest==='function','login-navigation-classification-required');const navigation=req.isNavigationRequest();need(typeof navigation==='boolean','login-navigation-classification-required');
@@ -119,7 +124,7 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
    // After the ordinary click, use the explicit cookie and anonymous endpoint
    // checks. Navigation can cancel the new page's incidental auth fetches.
    if(logoutArmed)return;
-   const b=await body(r);
+   const b=await (responseBody?capturedBody(responseBody):body(r));
    if(b.identity){need(callback&&b.identity.provider==='obelisk'&&typeof b.identity.sub==='string'&&uuid(b.identity.supabaseUserId),'native-identity-contract');const next={sub:b.identity.sub,id:b.identity.supabaseUserId};need(!actor||(actor.sub===next.sub&&actor.id===next.id),'native-actor-changed');actor=next;}
    if(u.pathname==='/api/auth/session'&&r.status()===200){need(b.ok===true&&typeof b.supabase?.access_token==='string'&&b.supabase.access_token.length<=8192&&uuid(b.supabase.user?.id),'compatibility-shape');let claims;try{claims=JSON.parse(Buffer.from(b.supabase.access_token.split('.')[1],'base64url'));}catch{throw Error('compatibility-shape');}need(claims.sub===b.supabase.user.id,'compatibility-user-mismatch');compat={token:b.supabase.access_token,id:b.supabase.user.id};}
    return;
@@ -132,11 +137,12 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   if(logoutArmed)return;
   const bearer=await req.headerValue('authorization');if(bearer!=='Bearer '+compat.token)return;
   if(memberBootstrap&&(logout!==null||u.href!==TARGET.data+MEMBER_BOOTSTRAP_PATH||req.method()!=='POST'||r.frame()!==page.mainFrame()))return;
-  // Controls verify this username-only read in the SDK. It carries neither the
-  // owned row ID nor the administrator marker required by this observer.
-  if(u.pathname==='/rest/v1/vault_members'&&req.method()==='GET'
-   &&u.searchParams.size===2&&u.searchParams.get('select')==='username'&&u.searchParams.get('id')==='eq.'+compat.id)return;
-  if(r.status()!==200)return;const b=await body(r);
+  // Only a read of the current member can supply the owned profile. The
+  // separate username-only check in controls supplies no owned row evidence.
+  if(u.pathname==='/rest/v1/vault_members'&&(req.method()!=='GET'
+   ||u.searchParams.get('id')!=='eq.'+compat.id||u.searchParams.get('select')==='username'))return;
+  if(r.status()!==200)return;
+  const b=await (responseBody?capturedBody(responseBody):body(r));
   if(memberBootstrap){
    const row=b?.member;
    if(!b?.error&&row?.id===compat.id&&typeof row.username==='string'&&row.username.trim())ownMember={id:row.id,username:row.username};
@@ -156,17 +162,29 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   if(kind&&request.frame()===page.mainFrame())logoutRequests.set(request,kind);
  };
  const handler=r=>{
-  const request=r.request(),kind=logoutRequests.get(request);let captured;
+  const request=r.request(),kind=logoutRequests.get(request);let captured,responseBody;
   if(kind){
    // Start these reads on the response event. Chrome can evict the response
    // from the outgoing page while an earlier observation is still queued.
-   captured=kind==='edge'?captureLogoutRead(body(r).catch(error=>{
+   captured=kind==='edge'?captureRead(body(r).catch(error=>{
     if(!durableLogout||!['selected-observation-incomplete','response-time-bound'].includes(safeReason(error)))throw error;
     return durableLogout.body(r.status());
    }),'edge-logout-response-unavailable'):
-    captureLogoutRead(request.headerValue('authorization'),'native-logout-request-unavailable');
+    captureRead(request.headerValue('authorization'),'native-logout-request-unavailable');
+  }else if(!logoutArmed){
+   const url=new URL(r.url());
+   if(url.origin===TARGET.stage&&['/api/auth/me','/api/auth/session'].includes(url.pathname)){
+    responseBody=captureRead(body(r),'stage-auth-response-unavailable');
+   }
+   if(url.origin===TARGET.data&&r.status()===200){
+    const memberBootstrap=selected.audience==='member'&&url.href===TARGET.data+MEMBER_BOOTSTRAP_PATH&&request.method()==='POST';
+    const memberRead=url.pathname==='/rest/v1/vault_members'&&request.method()==='GET'&&url.searchParams.has('id')&&url.searchParams.get('select')!=='username';
+    if(memberBootstrap||memberRead||(dataPaths.includes(url.pathname)&&!['/auth/v1/logout','/rest/v1/vault_members'].includes(url.pathname))){
+     responseBody=captureRead(body(r),memberBootstrap?'member-bootstrap-response-unavailable':'portal-data-response-unavailable');
+    }
+   }
   }
-  tail=tail.then(()=>observe(r,captured)).catch(hold);
+  tail=tail.then(()=>observe(r,captured,responseBody)).catch(hold);
  };
  page.on('request',requestHandler);
  page.on('response',handler);
