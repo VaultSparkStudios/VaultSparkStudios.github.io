@@ -146,6 +146,7 @@ test('signed-in workspace shows identity and gives every ordinary section an acc
       assert.equal(await panel(name).getAttribute('aria-labelledby'), 'tab-dash-' + name);
       assert.equal(await f.page.locator('#dashboard-view [role="tabpanel"]:visible').count(), 1);
       assert.equal(await panel(name).isVisible(), true, name + ' is visible at ' + width + 'px');
+      if (name === 'seasonpass') await panel(name).getByText(/100 distinct Vault Members/).waitFor({ state:'visible' });
       const unobstructed = await f.page.evaluate(() => {
         const header = document.querySelector('.site-header')?.getBoundingClientRect();
         const nav = document.querySelector('.member-nav')?.getBoundingClientRect();
