@@ -2651,3 +2651,7 @@ Velocity: 2. The ten category scores carry forward. Release checks passed and st
 | Automation Coverage | 90 |
 
 **Brainstorm:** Keep the exact candidate, hosted checks and physical install ID in one checkpoint before the manual verification window. Capture the initial handshake state separately from the subsequent sign-out test. The checkpoint task is on the task board.
+
+### Explicit closeout confirmation, December 15, 2026
+
+The S427 score remains 829/1000. Rechecked candidate, hosted workflows, staging continuity and the production Desk ledger head. The eligibility aggregate confirms the Ignition threshold remains unmet. Signup conversion before the provider return remains unmeasured. The new preflight headroom and signup conversion follow-ups are on the task board.

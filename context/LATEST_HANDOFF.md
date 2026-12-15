@@ -1,12 +1,26 @@
 # Latest Handoff — Session 427
 
+## Impact Summary (Session 427)
+
+**Headline.** Discovery, The Desk, and the Vault are verified on staging while live account checks remain open for production.
+
+**What changed.**
+- Verified the exact staged build in all three hosted release checks.
+- Measured Ignition participation against the approved threshold.
+- Verified the deployed Desk history and remaining capacity.
+
+**Synopsis.** The latest sign-in test ended before the provider callback. The next release check needs real member and investor access, while new-account onboarding has its own verification task.
+
 ## Where We Left Off (Session 427)
 
 - Shipped to staging · Staging served 2c8b24dbc after immutable install 20261215084526. Discovery is a first-level link immediately after Resources in the desktop header and mobile menu. Its label is smaller than Resources. The cyan treatment and footer link are visible on staging. Staging shows separate newsroom and Science, Research and Discovery coverage, with verified research links, six restored story illustrations and source notes beneath The Desk’s Take. The studio agent files and their aliases reflect the current homepage feature list.
 - Tests · All three hosted release checks passed for 2c8b24dbc in runs 49499287774, 49499280278, 49499272997. The same candidate passed live smoke checks for the header, footer, illustrated articles and agent aliases.
 - Source · Candidate 2c8b24dbc is on main.
-- Deploy · Production serves 69b4772b1. The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production.
-The account check still needs a live sign-in and sign-out for each portal.
+- Deploy · Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging.
+- Membership · A production aggregate confirmed that Ignition is below its 100-member threshold. The signup funnel before the provider return remains unmeasured.
+- Release integrity · The served Desk history matches its receipt and has 14.7 MiB of room under the Pages asset cap. The staging continuity digest matches the served history for the installed candidate.
+
+The release remains partial at explicit closeout. The local closeout suite stopped at the visual and mobile receipt-ordering check. Staging QA evidence remains bound to the exact staged candidate. Resume from the verified staging candidate and complete the real account checks before promoting to production. The new-member journey is a separate coverage item.
 
 Session Intent: Continue the bound Session 426 arc through staging, exact verification and full production. Production remains open.
 

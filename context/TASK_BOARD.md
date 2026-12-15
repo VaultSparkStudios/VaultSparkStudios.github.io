@@ -4,10 +4,15 @@
 
 - [x] Install and verify the Discovery links and redesigned Vault on staging.
 - [x] Move Discovery after Resources, balance the label size, and verify the exact staged candidate and its hosted checks.
-- [ ] [BLOCKER] Production serves 69b4772b1. The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production.
-- [ ] [SIL] Record candidate and physical-root evidence together so a retry starts from the installed source.
-- [ ] Verify 100 eligible members before scheduling Ignition. See D-S426.4.
-- [ ] [SIL] Check ledger headroom and reusable exact-source receipts.
+- [ ] [BLOCKER] Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging. Verify sign-in, account switching and sign-out for both portals before production promotion.
+- [ ] Coordinate an approved dedicated Obelisk test identity with the access needed for repeatable member and investor checks.
+- [ ] Verify a new member through account creation, Vault Handle selection, saved profile, sign-out, and sign-in. Record where the path fails if the check stops before profile creation.
+- [ ] Measure how many visitors start account creation and how many complete a Vault profile using aggregate events.
+- [x] [SIL] Bound the exact staged candidate, installation, hosted checks and served continuity in the closeout audit.
+- [x] Measured eligible production members in a read-only aggregate. The threshold remains unmet.
+- [ ] Schedule Ignition after a fresh count verifies 100 eligible production members with completed profiles. See D-S426.4.
+- [x] [SIL] Verify deployed Desk history headroom and the exact staging continuity receipt.
+- [ ] [SIL] Make the ledger headroom check visible during scheduled release preflight.
 ## Session 426 — Desk release recovery
 
 - [x] Restore complete Desk history, verify staging continuity, push main, and read back production.

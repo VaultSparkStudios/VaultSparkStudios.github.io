@@ -46,5 +46,42 @@
     "promotionAttempted": false
   },
   "fullApplicationReleaseAccepted": false,
-  "blocker": "The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production."
+  "blocker": "The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production.",
+  "explicitCloseout": {
+    "date": "2026-12-15",
+    "state": "partial",
+    "hostedExactCandidateRechecked": true,
+    "staging": {
+      "installId": "20261215084526",
+      "historyDepth": 223,
+      "continuityHashVerified": true
+    },
+    "production": {
+      "observedSource": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
+      "promotionGate": "real-provider-e2e-pending",
+      "productionPromotionAttempted": false
+    },
+    "ignition": {
+      "threshold": 100,
+      "thresholdMet": false
+    },
+    "accountCreation": {
+      "preCallbackSignupConversionMeasured": false,
+      "newAccountJourneyVerified": false
+    },
+    "deskLedger": {
+      "servedBytes": 10828709,
+      "assetLimitBytes": 26214400,
+      "remainingBytes": 15385691,
+      "receiptHeadVerified": true
+    },
+    "localSuite": {
+      "status": "partial",
+      "verifiedStepsBeforeStop": 173,
+      "scheduledSteps": 567,
+      "stoppedAt": "check-proof-surface / check-receipt-ordering",
+      "reason": "The closeout tree does not match the source and candidate associated with its visual and mobile receipts.",
+      "exactStagingHostedEvidenceRemainsVerified": true
+    }
+  }
 }

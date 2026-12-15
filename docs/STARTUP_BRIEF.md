@@ -82,7 +82,7 @@
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
 ║  ⛔  Compliance   31/38 (82%) ↑ ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
-║  ✓  Entropy       0.198  (healthy)                               ║
+║  ✓  Entropy       0.202  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
@@ -124,17 +124,17 @@
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Record candidate and physical-root evidenc  ║
-║        Record candidate and physical-root evidence together so   ║
+║   93  [PRODUCT]      Coordinate an approved dedicated Obelisk t  ║
+║        Coordinate an approved dedicated Obelisk test identity w  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Check ledger headroom and reusable exact-s  ║
-║        Check ledger headroom and reusable exact-source receipts  ║
+║   87  [PRODUCT]      Measure how many visitors start account cr  ║
+║        Measure how many visitors start account creation and how  ║
 ║                                                                  ║
-║   86  [VERIFY]       Production serves 69b4772b1. The latest st  ║
-║        Production serves 69b4772b1. The latest staging authenti  ║
+║   86  [VERIFY]       Production serves 69b4772b1. The current r  ║
+║        Production serves 69b4772b1. The current release gate re  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Run the real content gate (check-content-h  ║
-║        Run the real content gate (check-content-hotfix-gate.mjs  ║
+║   84  [PRODUCT]      Schedule Ignition after a fresh count veri  ║
+║        Schedule Ignition after a fresh count verifies 100 eligi  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

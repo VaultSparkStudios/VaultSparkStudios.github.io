@@ -935,3 +935,12 @@ The live staging receipt and its ledger agreed at depth 218 while the served sum
 - All three hosted release checks passed for 2c8b24dbc in runs 49499287774, 49499280278, 49499272997. Earlier hosted runs hit temporary leaderboard service failures. Candidate builds now retain only a validated same-month rank report within its existing freshness window during request failures. The report keeps its original timestamp.
 - Obelisk accepted the first member sign-in and the browser reached the application session. Dashboard confirmation failed afterward. The release checker now starts reading selected responses immediately and ignores unrelated directory queries. All 92 native verification unit cases passed. Obelisk received a signed Ark report on discovering the authenticator option from an isolated browser. Recipient application remains unverified.
 - Production serves 69b4772b1. The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production.
+
+### Session 427 explicit closeout — December 15, 2026
+
+- Rechecked hosted E2E, Accessibility, and Lighthouse for 2c8b24dbc in runs 49499287774, 49499280278, 49499272997. Verified physical staging install 20261215084526 and the served history digest.
+- The served Desk history matches its receipt and has 14.7 MiB of room under the Pages asset cap. The staging continuity digest matches the served history for the installed candidate.
+- Production eligibility was measured using aggregate reads. Ignition remains below the approved threshold. Identity-link and Worker records do not establish the cause of signup attrition before the provider return.
+- Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging. The early authenticated handoff showed that a previous member attempt reached the application session. The checkout preserves the reviewed source, and the exact staging evidence is available for the next verification.
+
+- The closeout suite moved past the disk-space retry and stopped at the visual and mobile receipt-ordering check. The pinned staging candidate retains its successful hosted evidence. The closeout tree is recorded as partially verified.

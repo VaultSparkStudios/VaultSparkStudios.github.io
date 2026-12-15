@@ -1619,3 +1619,7 @@ The founder selected a minimum of 100 distinct production members with completed
 ## D-S427.1 — Keep a validated rank report during build-time service failures — December 15, 2026
 
 The public build may retain an existing report during a network failure, timeout, rate limit or upstream server failure. The report must pass the existing freshness, schema and current-month checks. The retained file keeps its original bytes and date. Invalid responses and other client errors still stop the build. A standalone refresh reports request failure directly.
+
+## D-S427.2 — Verify account creation separately from returning sign-in — December 15, 2026
+
+The founder identified historical account creation and sign-in friction as a possible contributor to low eligible membership. The production aggregate confirms that the Ignition threshold remains unmet. A dedicated approved Obelisk test identity would make recurring live portal checks repeatable. Verify a fresh signup through the saved Vault profile and retain the existing required member and investor acceptance for production promotion. Any claim about attrition before the provider return needs measurable coverage of that part of the journey.

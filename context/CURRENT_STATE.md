@@ -6,6 +6,14 @@ The Vault has a redesigned dashboard and tabs. A new Ignition window requires 10
 
 All three hosted release checks passed for 2c8b24dbc in runs 49499287774, 49499280278, 49499272997. Production continues to serve 69b4772b1. The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production.
 
+### Explicit closeout, December 15, 2026
+
+Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging.
+
+The production participation check is below the Ignition threshold. The available records begin after the provider return or on a recorded failure and cannot measure people who stop before returning to the site. Validate the complete new-member journey separately from the returning-member and investor acceptance required for the current release.
+
+The served Desk history matches its receipt and has 14.7 MiB of room under the Pages asset cap. The staging continuity digest matches the served history for the installed candidate.
+
 ## Session 426 — Desk production recovery and staging evidence — December 14, 2026
 
 The Desk release reader accepts the Pages asset limit and reads the full ledger twice. New history rows bind the prepared Desk artifact by digest. The current public receipt carries the complete artifact, and historical rows and receipt IDs were preserved.

@@ -2187,3 +2187,11 @@ Final closing source, required CI, actual main push, staging/production deployme
 
 
 S419 closing check update: two complete565/565 local suites passed. Final push/release remains governed by the linked closing receipt; full application remains held.
+
+### S427 explicit closeout verification — December 15, 2026
+
+The served Desk history matches its receipt and has 14.7 MiB of room under the Pages asset cap. The staging continuity digest matches the served history for the installed candidate. Hosted checks passed for staging candidate 2c8b24dbc.
+
+The production participation check is below the Ignition threshold. The available records begin after the provider return or on a recorded failure and cannot measure people who stop before returning to the site. The requested rollout remains partial. Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging.
+
+The full local closeout check stopped at visual and mobile receipt ordering. Staging QA evidence remains bound to its own candidate.
