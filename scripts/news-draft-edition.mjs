@@ -768,7 +768,7 @@ export function indexPublishedStories(daysWithDates) {
         headline: story.headline || prev?.headline || null,
         facts,
         sourceUrls: new Set(facts.map((f) => f?.sourceUrl).filter(Boolean)),
-        ...(isDiscoveryStory(story) ? { section: story.section, discovery: story.discovery, supersededBy: story.supersededBy } : {}),
+        ...(isDiscoveryStory(story) ? { section: story.section, discovery: story.discovery, edition: story.edition, supersededBy: story.supersededBy } : {}),
       });
     }
   }
@@ -1052,17 +1052,22 @@ export function writePreparedDraft(draft,{directory=DRAFT_DIR,scoped=false}={}) 
   return out;
 }
 
+export const DISCOVERY_SLOT_ALREADY_PUBLISHED = Symbol('discovery-slot-already-published');
+const hasPublishedDiscoverySlot = (stories, date, edition) => stories.some((story) => isDiscoveryStory(story)
+  && !story.supersededBy && story.date === date && story.edition === edition);
+
 /**
  * Science, Research and Discovery. Dark until config/discovery-desk.json says
  * launched. The launch story runs in the next edition of any kind; after that
  * Late Night carries one catalog record a day. Returns true when it wrote a draft;
- * false hands the slot back to the ordinary queue, so a catalog outage never
- * costs the Desk an edition.
+ * false hands the slot back to the ordinary queue. A completed scoped Discovery
+ * slot ends preparation before either drafting path runs.
  */
 export async function prepareDiscovery({ date, edition, scoped, fetchImpl = fetch, config = readDiscoveryConfig(), stories = null, directory = DRAFT_DIR }) {
   if (config.launched !== true) return false;
   const published = stories || fs.readdirSync(DAYS_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
     .flatMap((f) => (readJson(path.join(DAYS_DIR, f))?.stories || []).filter(isDiscoveryStory).map((story) => ({ ...story, date: f.slice(0, 10) })));
+  if (scoped && hasPublishedDiscoverySlot(published, date, edition)) return DISCOVERY_SLOT_ALREADY_PUBLISHED;
   const launching = !published.some((s) => s.slug === DISCOVERY_LAUNCH_SLUG);
   if (!launching && edition !== 'latenight') return false;
   let feeds;
@@ -1109,7 +1114,15 @@ export async function prepareDiscovery({ date, edition, scoped, fetchImpl = fetc
 
 async function prepare(argv) {
   const arg = (n, d = null) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
-  if (!arg('--topic') && arg('--edition') && await prepareDiscovery({ date: arg('--date') || new Date().toISOString().slice(0, 10), edition: arg('--edition'), scoped: argv.includes('--scoped-draft') })) return;
+  if (!arg('--topic') && arg('--edition')) {
+    const result = await prepareDiscovery({ date: arg('--date') || new Date().toISOString().slice(0, 10), edition: arg('--edition'), scoped: argv.includes('--scoped-draft') });
+    if (result === DISCOVERY_SLOT_ALREADY_PUBLISHED) {
+      console.log('Discovery already published for this edition and date.');
+      process.exitCode = 3;
+      return;
+    }
+    if (result) return;
+  }
   const queue = readJson(QUEUE_PATH);
   if (!queue?.topics?.length) {
     console.error('✗ no topic queue — run: node scripts/news-trend-radar.mjs --scan');
@@ -1255,13 +1268,16 @@ export function mergeDayArtifact(existingDay, incomingStories, date) {
 }
 
 /** Recheck deterministic Discovery facts and the actual latest linked article before promotion. */
-export async function verifyDiscoveryPromotion(stories, storyIndex, date, { fetchImpl = fetch } = {}) {
+export async function verifyDiscoveryPromotion(stories, storyIndex, date, { fetchImpl = fetch, scopedEdition = null } = {}) {
+  const histories = [...storyIndex.values()].filter((story) => isDiscoveryStory(story) && !story.supersededBy);
+  if (scopedEdition && stories.some(isDiscoveryStory) && hasPublishedDiscoverySlot(histories, date, scopedEdition)) {
+    return ['this scoped edition already has a published Discovery story'];
+  }
   const reports = stories.filter((story) => isDiscoveryStory(story) && !story.discovery?.launch);
   if (!reports.length) return [];
   let feeds;
   try { feeds = await fetchDiscoveryFeeds({ fetchImpl }); }
   catch { return ['Discovery catalog and activity could not be verified together']; }
-  const histories = [...storyIndex.values()].filter((story) => isDiscoveryStory(story) && !story.supersededBy);
   const seen = new Set();
   const errors = [];
   for (const story of reports) {
@@ -1335,7 +1351,7 @@ async function promote(argv) {
   // under an occupied follow-up slug is refused instead of merged over.
   const sameDayPublished = new Map((existingDay?.stories || []).filter((s) => s?.slug).map((s) => [s.slug, s]));
   const storyIndex = indexPublishedStories(indexDays);
-  const discoveryErrors = await verifyDiscoveryPromotion(stories, storyIndex, date);
+  const discoveryErrors = await verifyDiscoveryPromotion(stories, storyIndex, date, { scopedEdition: edition });
   if (discoveryErrors.length) {
     console.error(`✗ Discovery verification refused the edition:\n    ${discoveryErrors.join('\n    ')}`);
     process.exitCode = 1;

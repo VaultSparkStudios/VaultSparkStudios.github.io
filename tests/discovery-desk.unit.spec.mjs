@@ -6,7 +6,7 @@ import path from 'node:path';
 import { extractFigures, runStandards, validateDay, EDITIONS, followUpVerdict } from '../scripts/lib/news-desk.mjs';
 import { DISCOVERY_ACTIVITY_URL, DISCOVERY_LAUNCH_SLUG, DISCOVERY_ORIGIN, buildLaunchStory, chooseDiscoveryStory, fetchDiscoveryFeeds, selfTestDiscoveryDesk, storyDiscovery } from '../scripts/lib/discovery-desk.mjs';
 import { authorDraft, buildPrompt } from '../scripts/author-news-edition.mjs';
-import { prepareDiscovery, blankFields, indexPublishedStories, isRepromotion, resolveFollowUps, verifyDiscoveryPromotion } from '../scripts/news-draft-edition.mjs';
+import { DISCOVERY_SLOT_ALREADY_PUBLISHED, prepareDiscovery, blankFields, indexPublishedStories, isRepromotion, resolveFollowUps, verifyDiscoveryPromotion } from '../scripts/news-draft-edition.mjs';
 
 const plain = { 'What we looked at': 'We read 120 public logs from a buoy network.', 'How we checked it': 'We compared them with storms and ships.', 'What we found': 'One steady tone stayed after every ordinary cause was removed.', 'What it could mean': 'A shifting ice shelf is the leading ordinary idea.', 'Why it matters': 'It shows how quiet signals hide in old data.' };
 const entry = (n, over = {}) => ({ id: `VS-ANOM-000${n}`, nickname: `The Quiet Tone ${n}`, url: `${DISCOVERY_ORIGIN}/a/vs-anom-000${n}/`, field: 'ocean', claimLevel: 'candidate', release: 'full', updated: '2026-12-10', publicWording: 'Unexplained, natural explanations not ruled out.', plainLanguage: plain, ...over });
@@ -180,4 +180,26 @@ test('a generic update is news only when the revision contains changed public ev
   assert.equal(chooseDiscoveryStory(next, changes, [first], '2026-12-14'), null);
   next.entries[0] = { ...current, measurements: [{ observed: 'seasonal shift' }] };
   assert.equal(chooseDiscoveryStory(next, changes, [first], '2026-12-14').event.kind, 'updated');
+});
+
+test('a published Discovery slot stops scoped preparation before fetch, while other dates and manually prepared stories remain possible', async (t) => {
+  const launch = { slug: DISCOVERY_LAUNCH_SLUG, section: 'discovery', discovery: { launch: true } };
+  const catalog = { ...feed, entries: [entry(1), entry(2)] };
+  const date = '2026-12-13';
+  const first = { slug: 'existing-discovery', date, edition: 'latenight', section: 'discovery', discovery: storyDiscovery(entry(1), catalog) };
+  const directory = setup(t);
+  const args = { date, edition: 'latenight', scoped: true, config: launched, stories: [launch, first], directory };
+  let requests = 0;
+  const countedFetch = async (url) => { requests += 1; return feedsFrom(catalog)(url); };
+  assert.equal(await prepareDiscovery({ ...args, fetchImpl: countedFetch }), DISCOVERY_SLOT_ALREADY_PUBLISHED);
+  assert.equal(requests, 0);
+  assert.deepEqual(fs.readdirSync(directory), []);
+  const index = indexPublishedStories([{ date, day: { stories: [first] } }]);
+  const incoming = { ...first, slug: 'other-discovery', discovery: storyDiscovery(entry(2), catalog) };
+  assert.deepEqual(await verifyDiscoveryPromotion([incoming], index, date, { scopedEdition: 'latenight', fetchImpl: countedFetch }), ['this scoped edition already has a published Discovery story']);
+  assert.equal(requests, 0);
+  assert.deepEqual(await verifyDiscoveryPromotion([{ ...incoming, section: 'general' }], index, date, { scopedEdition: 'latenight', fetchImpl: countedFetch }), []);
+  assert.equal(await prepareDiscovery({ ...args, date: '2026-12-14', fetchImpl: countedFetch, directory: setup(t) }), true);
+  assert.equal(await prepareDiscovery({ ...args, scoped: false, fetchImpl: countedFetch, directory: setup(t) }), true);
+  assert.equal(await prepareDiscovery({ ...args, stories: [launch, { ...first, edition: 'close' }], fetchImpl: countedFetch, directory: setup(t) }), true);
 });
