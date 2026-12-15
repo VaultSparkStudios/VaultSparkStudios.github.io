@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-c698645c3fdc5f29';
+const CACHE_NAME = 'vaultspark-shell-ab0c28d2f668db4a';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -33,7 +33,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/spark-compass.shell-1220404832.js',
   '/assets/spark-compass.shell-59bed42877.css',
   '/assets/pwa-install.shell-30b48f0ae6.js',
-  '/assets/style.shell-f1c050b6bd.css',
+  '/assets/style.shell-6301283126.css',
   '/assets/news-desk.shell-cceac47735.css',
   '/assets/news-article.shell-04db2fa975.css',
   '/assets/theme-toggle.shell-c2c9a3a78c.js',
@@ -199,7 +199,7 @@ const NON_CACHEABLE_SHELL_SOURCES = [
 ];
 const STATIC_ASSETS = [
   '/',
-  '/assets/style.shell-f1c050b6bd.css',
+  '/assets/style.shell-6301283126.css',
   '/assets/shell-health.shell-0995bd7945.js',
   '/assets/ambient-core.shell-c98bd9ed3b.js',
   '/assets/ambient-feature.shell-dbfd95a4bb.js',
