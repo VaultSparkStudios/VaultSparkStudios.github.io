@@ -540,15 +540,29 @@
       return { tab, panel };
     }
 
+    let memberScrollFrame = 0;
     function scrollMemberWorkspace(target) {
       if (!target) return;
       const header = document.querySelector('.site-header');
       const margin = Number.parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
       const spacing = Number.parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
-      const clearance = Math.max(margin, (header?.getBoundingClientRect().bottom || 0) + spacing);
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - clearance,
-        behavior: reduceMotion ? 'instant' : 'smooth' });
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      const scrollPosition = () => {
+        const bounds = header?.getBoundingClientRect();
+        const clearance = Math.max(margin, Math.max(bounds?.height || 0, bounds?.bottom || 0) + spacing);
+        return window.scrollY + target.getBoundingClientRect().top - clearance;
+      };
+      cancelAnimationFrame(memberScrollFrame);
+      const top = scrollPosition();
+      window.scrollTo({ top, behavior });
+      // Tab content and the sticky header can reflow as the navigation click paints.
+      memberScrollFrame = requestAnimationFrame(() => {
+        memberScrollFrame = requestAnimationFrame(() => {
+          if (!target.getClientRects().length) return;
+          const settledTop = scrollPosition();
+          if (Math.abs(settledTop - top) >= 1) window.scrollTo({ top: settledTop, behavior });
+        });
+      });
     }
 
     function switchDashTab(which, { scroll = true, focusPanel = false, remember = true } = {}) {
