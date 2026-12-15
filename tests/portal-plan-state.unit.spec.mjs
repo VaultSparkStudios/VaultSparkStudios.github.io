@@ -144,6 +144,8 @@ test('signed-in workspace shows identity and gives every ordinary section an acc
     await f.page.locator('.site-header .nav').evaluate((nav, width) => {
       nav.style.minHeight = width === 320 ? '180px' : '';
     }, width);
+    if (width === 320) await f.page.waitForFunction(() =>
+      document.querySelector('.site-header').getBoundingClientRect().height >= 180);
     for (const name of names) {
       await leaf(name).click();
       assert.equal(await leaf(name).getAttribute('aria-controls'), 'dash-pane-' + name);
@@ -170,6 +172,44 @@ test('signed-in workspace shows identity and gives every ordinary section an acc
   assert.equal(await f.page.evaluate(() => switchDashTab('settings')), false);
 }));
 
+
+test('member tabs remain below the sticky header when the profile reflows after scrolling', { timeout:12000 }, async () => vaultHomeFixture('no-member', async f => {
+  await f.page.setViewportSize({ width:320, height:820 });
+  await f.page.emulateMedia({ reducedMotion:'reduce' });
+  await f.page.locator('#panel-oauth-complete').waitFor({ state:'visible' });
+  await f.page.evaluate(() => {
+    showDashboard(buildMember({ id:'local-one', email:'local@example.test' }, {
+      username:'Local member', points:60, plan_key:'free', created_at:'2026-10-01',
+      onboarding_completed:true, prefs:{}, achievements:[],
+    }));
+    document.querySelector('.site-header .nav').style.minHeight = '180px';
+    document.documentElement.style.overflowAnchor = 'none';
+    const masthead = document.querySelector('.dashboard-header');
+    masthead.style.paddingBottom = '5rem';
+    window.__memberReflow = new Promise(resolve => {
+      document.getElementById('tab-dash-dashboard').addEventListener('click', () => {
+        const scrollTo = window.scrollTo;
+        window.scrollTo = function (...args) {
+          window.scrollTo = scrollTo;
+          scrollTo.apply(window, args);
+          requestAnimationFrame(() => {
+            masthead.style.paddingBottom = '0px';
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              const header = document.querySelector('.site-header').getBoundingClientRect();
+              const memberNav = document.querySelector('.member-nav').getBoundingClientRect();
+              resolve({ headerBottom:header.bottom, tabsTop:memberNav.top, viewportHeight:innerHeight });
+            }));
+          });
+        };
+      }, { once:true });
+    });
+  });
+  await f.page.locator('#tab-dash-dashboard').click();
+  const geometry = await f.page.evaluate(() => window.__memberReflow);
+  assert.ok(geometry.headerBottom >= 180);
+  assert.ok(geometry.tabsTop >= geometry.headerBottom && geometry.tabsTop < geometry.viewportHeight,
+    'Tab clearance after the profile reflow: ' + JSON.stringify(geometry));
+}));
 
 test('signed-in workspace keeps Vault Command bound to the locally approved member', async () => vaultHomeFixture('no-member', async f => {
   await f.page.locator('#panel-oauth-complete').waitFor({ state:'visible' });
