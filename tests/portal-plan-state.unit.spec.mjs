@@ -137,6 +137,7 @@ test('signed-in workspace shows identity and gives every ordinary section an acc
   await f.page.evaluate(() => { location.hash = 'admin'; });
   assert.equal(await f.page.locator('#tab-dash-admin').count(), 0);
   assert.equal(await panel('treasury').isVisible(), true);
+  await f.page.emulateMedia({ reducedMotion:'reduce' });
   for (const width of [320, 430, 1280]) {
     await f.page.setViewportSize({ width, height:820 });
     for (const name of names) {
@@ -145,6 +146,12 @@ test('signed-in workspace shows identity and gives every ordinary section an acc
       assert.equal(await panel(name).getAttribute('aria-labelledby'), 'tab-dash-' + name);
       assert.equal(await f.page.locator('#dashboard-view [role="tabpanel"]:visible').count(), 1);
       assert.equal(await panel(name).isVisible(), true, name + ' is visible at ' + width + 'px');
+      const unobstructed = await f.page.evaluate(() => {
+        const header = document.querySelector('.site-header')?.getBoundingClientRect();
+        const nav = document.querySelector('.member-nav')?.getBoundingClientRect();
+        return header && nav && nav.top >= header.bottom - 1;
+      });
+      assert.ok(unobstructed, 'the selected tabs stay below the sticky header at ' + width + 'px');
     }
     const overflow = await f.page.locator('.member-nav').evaluate(nav => nav.scrollWidth - nav.clientWidth);
     assert.ok(overflow <= 1, 'all member sections fit at ' + width + 'px');
