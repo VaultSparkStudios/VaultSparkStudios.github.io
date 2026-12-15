@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-newsroom-run.mjs",
-  "generatedAt": "2026-12-15T20:52:57.181Z",
+  "generatedAt": "2026-12-15T20:56:39.822Z",
   "publicSafe": true,
-  "state": "observed",
+  "state": "abstained",
   "workflow": {
     "name": "The Desk — Scheduled Publish",
     "path": ".github/workflows/news-publish.yml",
@@ -14,9 +14,9 @@
       "22:07"
     ]
   },
-  "lastRunAt": "2026-12-15T18:31:49.000Z",
-  "lastConclusion": "success",
-  "lastSuccessfulStage": "scheduled-run-complete",
+  "lastRunAt": null,
+  "lastConclusion": null,
+  "lastSuccessfulStage": null,
   "latestEditionDate": "2026-12-15",
   "nextExpectedRunAt": "2026-12-15T22:07:00.000Z",
   "rebuildEvidence": {
@@ -25,7 +25,7 @@
     "latestDayStories": 2,
     "feedAndCorpusAgree": true
   },
-  "abstentionReason": null,
+  "abstentionReason": "The committed CI beacon has not observed a completed scheduled newsroom run; no partial stage is inferred.",
   "privacy": {
     "excludes": [
       "reader identifiers",
@@ -36,7 +36,7 @@
     "note": "This receipt reports run-level workflow evidence and public corpus counts only."
   },
   "sourceHashes": {
-    "ciStatusSha256": "32931cd209e05d54f25dea1813321cbd947950652d000c1e9d0ec17f327ea382",
+    "ciStatusSha256": "67d68c5a8857e02bb4164d44858e1a3329b230677a3a42445928f988df1c3d28",
     "newsFeedSha256": "f3d2fa6ef9512f8fba10f0f7cdbe3b02b5d29099c24f51e830c779487b80debf",
     "workflowSha256": "128c35f3616338a71ccad2cf4b42ac8ebf13a3eabcf1e0baec965b60b3a755a7"
   }
