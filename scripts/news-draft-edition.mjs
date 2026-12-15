@@ -48,7 +48,7 @@ import {
 } from './lib/news-desk.mjs';
 import { isPaywalledUrl, isOwnPublisherFeed } from './lib/news-trends.mjs';
 
-import { DISCOVERY_SECTION, DISCOVERY_LAUNCH_SLUG, DISCOVERY_BLOCKS, buildLaunchStory, chooseDiscoveryStory, entryFacts, entryTopic, recordParagraphs, recordSummary, fetchDiscoveryFeeds, isDiscoveryStory, readDiscoveryConfig, storyDiscovery, verifyDiscoveryEvidence } from './lib/discovery-desk.mjs';
+import { DISCOVERY_SECTION, DISCOVERY_LAUNCH_SLUG, DISCOVERY_BLOCKS, buildLaunchStory, chooseDiscoveryStory, entryFacts, entryTopic, recordParagraphs, recordSummary, fetchDiscoveryFeeds, isDiscoveryStory, readDiscoveryConfig, storyDiscovery, verifyDiscoveryEvidence, verifyDiscoveryLaunch } from './lib/discovery-desk.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QUEUE_PATH = path.join(ROOT, 'data', 'news-desk', 'topic-queue.json');
@@ -1268,18 +1268,30 @@ export function mergeDayArtifact(existingDay, incomingStories, date) {
 }
 
 /** Recheck deterministic Discovery facts and the actual latest linked article before promotion. */
-export async function verifyDiscoveryPromotion(stories, storyIndex, date, { fetchImpl = fetch, scopedEdition = null } = {}) {
+export async function verifyDiscoveryPromotion(stories, storyIndex, date, { fetchImpl = fetch, scopedEdition = null, sameDayPublished = new Map(), readConfig = readDiscoveryConfig } = {}) {
+  const isLaunch = (story) => story.slug === DISCOVERY_LAUNCH_SLUG || Object.hasOwn(story.discovery || {}, 'launch');
+  const launches = stories.filter(isLaunch);
+  if (launches.length && (launches.length !== 1 || [...storyIndex.values(), ...sameDayPublished.values()].some(isLaunch))) {
+    return ['the Discovery launch is already published or appears more than once'];
+  }
+  if (launches.length) {
+    try { if (readConfig().launched !== true) return ['the Discovery launch is not enabled']; }
+    catch { return ['the Discovery launch configuration could not be verified']; }
+  }
   const histories = [...storyIndex.values()].filter((story) => isDiscoveryStory(story) && !story.supersededBy);
   if (scopedEdition && stories.some(isDiscoveryStory) && hasPublishedDiscoverySlot(histories, date, scopedEdition)) {
     return ['this scoped edition already has a published Discovery story'];
   }
-  const reports = stories.filter((story) => isDiscoveryStory(story) && !story.discovery?.launch);
-  if (!reports.length) return [];
+  const reports = stories.filter((story) => isDiscoveryStory(story) && !isLaunch(story));
+  if (!launches.length && !reports.length) return [];
   let feeds;
-  try { feeds = await fetchDiscoveryFeeds({ fetchImpl }); }
-  catch { return ['Discovery catalog and activity could not be verified together']; }
+  try { feeds = await fetchDiscoveryFeeds({ fetchImpl, includeActivity: reports.length > 0 }); }
+  catch { return [reports.length ? 'Discovery catalog and activity could not be verified together' : 'Discovery launch catalog could not be verified']; }
   const seen = new Set();
   const errors = [];
+  if (launches.length && !verifyDiscoveryLaunch(launches[0], feeds.catalog, date)) {
+    errors.push('the launch did not match the fixed Discovery launch story and current public catalog');
+  }
   for (const story of reports) {
     const id = story.discovery?.id;
     const prior = histories.filter((row) => row.discovery?.id === id).sort((a, b) => b.date.localeCompare(a.date))[0];
@@ -1351,7 +1363,7 @@ async function promote(argv) {
   // under an occupied follow-up slug is refused instead of merged over.
   const sameDayPublished = new Map((existingDay?.stories || []).filter((s) => s?.slug).map((s) => [s.slug, s]));
   const storyIndex = indexPublishedStories(indexDays);
-  const discoveryErrors = await verifyDiscoveryPromotion(stories, storyIndex, date, { scopedEdition: edition });
+  const discoveryErrors = await verifyDiscoveryPromotion(stories, storyIndex, date, { scopedEdition: edition, sameDayPublished });
   if (discoveryErrors.length) {
     console.error(`✗ Discovery verification refused the edition:\n    ${discoveryErrors.join('\n    ')}`);
     process.exitCode = 1;

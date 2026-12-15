@@ -48,6 +48,45 @@ test('the launch story also passes with the size of the real catalog', () => {
   assert.deepEqual(runStandards(story).filter((f) => f.severity === 'block'), []);
 });
 
+test('promotion binds the first launch to the live catalog and fixed editorial template', async () => {
+  const date = '2026-12-12';
+  const canonical = { ...buildLaunchStory(feed, { date }), edition: 'wire' };
+  const artReviewed = { ...canonical, visual: { ...canonical.visual, generatedArt: false, pixelInspection: { sha256: 'a'.repeat(64) } } };
+  const asked = [];
+  const fetchCatalog = async (url) => { asked.push(url); return fetchImpl(url); };
+  const verify = (story, fetcher = fetchCatalog) => verifyDiscoveryPromotion([story], new Map(), date, { fetchImpl: fetcher, scopedEdition: 'wire' });
+  assert.deepEqual(await verify(artReviewed), []);
+  assert.deepEqual(asked, [`${DISCOVERY_ORIGIN}/discoveries.json`]);
+  for (const story of [
+    { ...canonical, slug: 'a-second-launch' },
+    { ...canonical, section: 'general' },
+    { ...canonical, discovery: { ...canonical.discovery, launch: 'true' } },
+    { ...canonical, headline: 'Unsupported announcement' },
+    { ...canonical, body: [{ text: 'Unreviewed replacement copy.' }] },
+    { ...canonical, facts: [{ text: 'Orphan claim', sourceUrl: `${DISCOVERY_ORIGIN}/catalog/` }] },
+    { ...canonical, visual: { ...canonical.visual, scene: 'Unbound illustration.' } },
+  ]) assert.match((await verify(story))[0], /did not match the fixed/);
+  const changedCatalog = { ...feed, entries: [...feed.entries, entry(3, { release: 'teaser', claimLevel: 'confirmed' })] };
+  assert.match((await verify(canonical, feedsFrom(changedCatalog)))[0], /did not match the fixed/);
+  assert.match((await verify(canonical, async () => ({ ok: false, status: 503 })))[0], /catalog could not be verified/);
+});
+
+test('a held or previously published Discovery launch is refused before catalog access', async () => {
+  const date = '2026-12-12';
+  const story = buildLaunchStory(feed, { date });
+  let requests = 0;
+  const fetchCatalog = async (url) => { requests += 1; return fetchImpl(url); };
+  const historic = { ...story, visual: { ...story.visual, satireCartoon: { kind: 'historical-art' } } };
+  const historicalIndex = indexPublishedStories([{ date: '2026-12-11', day: { stories: [historic] } }]);
+  const sameDayPublished = new Map([[story.slug, historic]]);
+  assert.match((await verifyDiscoveryPromotion([story], new Map(), date, { fetchImpl: fetchCatalog, readConfig: () => ({ launched: false }) }))[0], /launch is not enabled/);
+  assert.match((await verifyDiscoveryPromotion([story], historicalIndex, date, { fetchImpl: fetchCatalog }))[0], /already published/);
+  assert.match((await verifyDiscoveryPromotion([story], new Map(), date, { fetchImpl: fetchCatalog, sameDayPublished }))[0], /already published/);
+  assert.match((await verifyDiscoveryPromotion([story, story], new Map(), date, { fetchImpl: fetchCatalog }))[0], /more than once/);
+  assert.deepEqual(await verifyDiscoveryPromotion([{ section: 'general', slug: 'ordinary' }], historicalIndex, date, { fetchImpl: fetchCatalog }), []);
+  assert.equal(requests, 0);
+});
+
 test('after launch only Late Night carries a record, with its claim level; teasers and repeats never run', async (t) => {
   const launchStory = { slug: DISCOVERY_LAUNCH_SLUG, section: 'discovery', discovery: { launch: true } };
   const directory = setup(t), base = { date: '2026-12-13', scoped: true, config: launched, directory, fetchImpl };

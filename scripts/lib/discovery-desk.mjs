@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -391,6 +392,19 @@ export function buildLaunchStory(feed, { date, template = JSON.parse(fs.readFile
   const story = JSON.parse(text);
   story.discovery = { launch: true, url: `${DISCOVERY_ORIGIN}/`, claimLevel: 'launch', asOf: feed.asOf };
   return story;
+}
+
+/** Rebuild the one launch from today's public catalog. The art gate owns its raster receipt. */
+export function verifyDiscoveryLaunch(story, catalog, date) {
+  if (!isDiscoveryStory(story) || story.slug !== DISCOVERY_LAUNCH_SLUG || story.discovery?.launch !== true
+    || !isDay(date) || !isDay(catalog.asOf) || catalog.asOf > date || !catalog.entries.length) return false;
+  const canonical = { ...buildLaunchStory(catalog, { date }), edition: story.edition };
+  const editorialContent = (value) => {
+    const { visual, ...text } = value;
+    const { pixelInspection, generatedArt, ...artDirection } = visual || {};
+    return { ...text, visual: artDirection };
+  };
+  return isDeepStrictEqual(editorialContent(story), editorialContent(canonical));
 }
 
 export function selfTestDiscoveryDesk({ extractFigures }) {
