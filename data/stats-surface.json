@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-15T06:46:39.888Z",
+  "generatedAt": "2026-12-15T06:52:09.284Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -178,7 +178,7 @@
       "value": 83,
       "unitOrDenominator": "percent of proof feeds fresh",
       "period": "current proof snapshot",
-      "computedAt": "2026-12-15T06:46:39.888Z",
+      "computedAt": "2026-12-15T06:52:07.538Z",
       "source": "/api/status-proof.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/status-proof.json",
@@ -187,7 +187,7 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-15T06:46:39.888Z",
+      "observedThrough": "2026-12-15T06:52:07.538Z",
       "freshnessState": "fresh",
       "category": "trust",
       "format": "percent",
@@ -196,10 +196,10 @@
     {
       "id": "performance-samples-7d",
       "label": "Performance samples",
-      "value": 12,
+      "value": 10,
       "unitOrDenominator": "accepted anonymous route-performance observations",
       "period": "7 complete UTC days",
-      "computedAt": "2026-12-14T07:07:23.419Z",
+      "computedAt": "2026-12-15T06:52:09.284Z",
       "source": "/api/analytics-summary.json",
       "sourceType": "vaultspark-rum",
       "sourceDataset": "data/rum-history.ndjson",
@@ -208,14 +208,14 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-14",
+      "observedThrough": "2026-12-15",
       "freshnessState": "fresh",
       "category": "performance",
       "format": "integer",
       "privacySafe": true,
       "window": {
-        "start": "2026-12-07",
-        "endExclusive": "2026-12-14",
+        "start": "2026-12-08",
+        "endExclusive": "2026-12-15",
         "days": 7,
         "timezone": "UTC"
       },
@@ -234,7 +234,7 @@
     },
     "proofFreshness": {
       "source": "/api/status-proof.json",
-      "computedAt": "2026-12-15T06:46:39.888Z",
+      "computedAt": "2026-12-15T06:52:07.538Z",
       "values": {
         "fresh": 15,
         "stale": 3,
@@ -254,10 +254,6 @@
   },
   "history": {
     "performanceSamplesDaily": [
-      {
-        "day": "2026-11-14",
-        "samples": 8
-      },
       {
         "day": "2026-11-15",
         "samples": 21
@@ -344,7 +340,7 @@
       }
     ],
     "source": "/api/analytics-summary.json",
-    "computedAt": "2026-12-14T07:07:23.419Z",
+    "computedAt": "2026-12-15T06:52:09.284Z",
     "warning": "Performance samples are not an audience trend."
   },
   "reconciliation": {
