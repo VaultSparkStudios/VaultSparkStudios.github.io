@@ -2,6 +2,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {TARGET,plan,eligibleInvestor,attachSelectedObserver,memberDom,investorDom,nativeBridgeDom,publishedBodyDom,createPairCapability,assertPairComplete} from '../scripts/lib/current-stage-native-observer.mjs';
 const ID='11111111-1111-4111-8111-111111111111',OTHER='22222222-2222-4222-8222-222222222222',SUB='private-synthetic-provider-sub',STATE='s'.repeat(43),TOKEN='e30.'+Buffer.from(JSON.stringify({sub:ID})).toString('base64url')+'.private-synthetic-signature';
+const MEMBER_BOOTSTRAP=TARGET.data+'/rest/v1/rpc/get_member_bootstrap';
+const BOOTSTRAP={member:{id:ID,username:'PrivateFixtureHandle'},events:[]};
 function fixture({emptyMember=false,badState=false,wrongActor=false,audience="member",wrongBody=false,hiddenBody=false,pairCapability=null,subject=SUB}={}){
  const frame={},handlers=new Map();let memberName='PrivateFixtureHandle';
  const page={locator:()=>({filter(){return this;},first(){return this;},getAttribute:async()=> 'fixture-update',locator:()=>({click:async()=>{},waitFor:async()=>{if(hiddenBody)throw Error('hidden-body');}})}),mainFrame:()=>frame,on:(n,f)=>handlers.set(n,f),off:n=>handlers.delete(n),evaluate:async(fn,arg)=>{const before={document:globalThis.document,getComputedStyle:globalThis.getComputedStyle,window:globalThis.window};const b={innerHTML:wrongBody?'<p>Wrong nonempty body</p>':'<p>Published fixture body</p>',innerText:'Visible fixture text',hidden:hiddenBody,closest:()=>hiddenBody?{}:null,getClientRects:()=>hiddenBody?[]:[{}],style:{display:'block',visibility:'visible'}};globalThis.window={VSSupabase:{auth:{getSession:async()=>({data:{session:{access_token:TOKEN,user:{id:ID}}}})}},VSAuthReady:Promise.resolve({authenticated:true}),VSCompatibilitySession:{access_token:TOKEN,refresh_token:'private-synthetic-refresh',user:{id:ID}},VSObeliskIdentity:{supabaseUserId:ID,sub:subject},VSInvestorProfile:{status:'active',tier:'lead',is_admin:false}};globalThis.document={querySelectorAll:()=>[{getAttribute:()=> 'fixture-update',querySelector:()=>b}],createElement:()=>({innerHTML:''}),querySelector:s=>s==='#investor-main'?{style:{display:'block'}}:s==='#dashboard-view'?{style:{display:'block'}}:s==='#auth-view'?{style:{display:'none'}}:s==='#profile-username'?{textContent:memberName}:null};globalThis.getComputedStyle=e=>e.style;try{return await fn(arg);}finally{for(const[k,v]of Object.entries(before))if(v===undefined)delete globalThis[k];else globalThis[k]=v;}}};
@@ -15,6 +17,42 @@ function fixture({emptyMember=false,badState=false,wrongActor=false,audience="me
 test('real observer expressions correlate callback, compatibility and owned visible member',async()=>{const f=fixture();await f.login();await f.observer.waitIdentity(10);await f.observer.validateNativeLifecycle();assert.equal((await f.observer.assertUi()).memberProfilePassed,true);f.observer.dispose();});
 test('successful-looking UI cannot replace actual app SDK bridge',async()=>{const f=fixture();await f.login();await assert.rejects(f.observer.assertUi(),/native-correlated-session/);f.observer.dispose();});
 test('member200 empty response cannot replace existing owned profile',async()=>{const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();await assert.rejects(f.observer.assertUi(),/positive-owned-member/);f.observer.dispose();});
+test('returning member bootstrap must match the actual visible dashboard username',async()=>{
+ const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();
+ await f.emit(f.response(MEMBER_BOOTSTRAP,200,BOOTSTRAP,{},'POST',TOKEN));
+ f.changeUiName('ForeignVisibleHandle');await assert.rejects(f.observer.assertUi(),/positive-owned-member/);
+ f.changeUiName(BOOTSTRAP.member.username);assert.equal((await f.observer.assertUi()).memberProfilePassed,true);
+ assert.equal(JSON.stringify(f.observer.project()).includes(BOOTSTRAP.member.username),false);f.observer.dispose();
+});
+test('unowned or unsuccessful bootstrap cannot prove a member dashboard',async()=>{
+ const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();
+ const cases=[
+  {data:{member:{...BOOTSTRAP.member,id:OTHER}}},
+  {data:{member:{...BOOTSTRAP.member,username:'  '}}},
+  {data:{...BOOTSTRAP,error:'no_member'}},
+  {data:{error:'no_member'}},
+  {status:401},
+  {method:'GET'},
+  {bearer:'private-different-token'},
+  {url:TARGET.stage+'/rest/v1/rpc/get_member_bootstrap'},
+  {url:MEMBER_BOOTSTRAP+'?select=member'},
+  {shape:{frame:{}}},
+ ];
+ for(const {url=MEMBER_BOOTSTRAP,status=200,data=BOOTSTRAP,method='POST',bearer=TOKEN,shape={}} of cases){
+  await f.emit(f.response(url,status,data,{},method,bearer,shape));
+  await assert.rejects(f.observer.assertUi(),/positive-owned-member/);
+ }
+ assert.deepEqual(f.observer.project().holdReasons,[]);f.observer.dispose();
+});
+test('chooser reauthentication waits for a fresh bootstrap even with the dashboard already visible',async()=>{
+ const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();
+ await f.emit(f.response(MEMBER_BOOTSTRAP,200,BOOTSTRAP,{},'POST',TOKEN));await f.observer.assertUi();
+ await f.observer.prepareAccountChoice();await f.login();await f.observer.validateNativeLifecycle();
+ await assert.rejects(f.observer.assertUi(),/positive-owned-member/);
+ const ready=f.observer.assertUi(1000);
+ await f.emit(f.response(MEMBER_BOOTSTRAP,200,BOOTSTRAP,{},'POST',TOKEN));
+ assert.equal((await ready).memberProfilePassed,true);f.observer.dispose();
+});
 test('different displayed member cannot pass',async()=>{const f=fixture();await f.login();await f.observer.validateNativeLifecycle();f.changeUiName('ForeignVisibleHandle');await assert.rejects(f.observer.assertUi(),/positive-owned-member/);f.observer.dispose();});
 test('wrong callback state remains held',async()=>{const f=fixture({badState:true});await f.login();assert.ok(f.observer.project().holdReasons.includes('same-page-native-callback'));await assert.rejects(f.observer.waitIdentity(10),/held/);f.observer.dispose();});
 test('cross-joined provider/compatibility identities refuse',async()=>{const f=fixture({wrongActor:true});await f.login();await assert.rejects(f.observer.waitIdentity(10),/edge-compatibility-user-mismatch/);f.observer.dispose();});

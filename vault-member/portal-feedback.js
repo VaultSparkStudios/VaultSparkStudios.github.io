@@ -14,7 +14,7 @@
       reaction: answer === 'mixed' ? 'ok' : answer
     }]);
     if (result.error) throw result.error;
-    status.textContent = 'Signal received. This fixed-choice vote is anonymous and contains no account identifier.';
+    status.textContent = 'Thanks for your feedback. No member ID was submitted.';
   }
   function mount() {
     var root = document.getElementById('member-studio-feedback');
@@ -25,7 +25,7 @@
           var parts = entry.split(':');
           return '<button type="button" class="button button-sm" data-member-studio-vote="' + esc(parts[0]) + '">' + esc(parts[1]) + '</button>';
         }).join('')
-      + '</div><p id="member-studio-feedback-status" role="status" aria-live="polite" style="min-height:1.35rem;margin:.65rem 0 0;color:var(--dim);font-size:.78rem;">Anonymous fixed-choice signal; no free text or member ID is stored.</p>';
+      + '</div><p id="member-studio-feedback-status" role="status" aria-live="polite" style="min-height:1.35rem;margin:.65rem 0 0;color:var(--dim);font-size:.78rem;">Choose one response. The studio stores your selection without your member ID.</p>';
     var status = document.getElementById('member-studio-feedback-status');
     root.addEventListener('click', async function (event) {
       var button = event.target.closest('[data-member-studio-vote]');
@@ -35,7 +35,7 @@
       try { await submit(button.dataset.memberStudioVote, status); }
       catch (_) {
         root.querySelectorAll('button').forEach(function (b) { b.disabled = false; });
-        status.textContent = 'Could not send that signal. Nothing was stored.';
+        status.textContent = 'Could not send your feedback. Try again.';
       }
     });
   }

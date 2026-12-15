@@ -7,6 +7,7 @@
  */
 
 import { renderSpeculationBlock } from './lib/speculation-rules.mjs';
+import { DISCOVERY_ORIGIN } from './lib/discovery-desk.mjs';
 import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
 import { join, relative, dirname } from 'path';
 
@@ -66,6 +67,8 @@ const SKIP_FILES = new Set([
   '404.html', 'offline.html',
   // S135: noindex utility pages — share preview + site-verification placeholder
   'share/index.html',
+  // Browser fixture exercises Desk comments, outside the public shell contract.
+  'tests/fixtures/desk-comments.html',
   // S409: noindex audience chooser owns its branded account header and legal footer.
   'sign-in/index.html',
   // Project-email confirmation utility: minimal branded, no-referrer layout.
@@ -89,6 +92,7 @@ function getActiveLink(relPath) {
   if (p.startsWith('projects')) return '/projects/';
   if (p.startsWith('universe')) return '/universe/';
   if (p.startsWith('studio')) return '/studio/';
+  if (p === 'evidence') return '/evidence/';
   if (p.startsWith('contact')) return '/contact/';
   if (p.startsWith('news')) return '/news/';
   if (p.startsWith('leaderboards')) return '/leaderboards/';
@@ -269,6 +273,7 @@ function buildNav(assetPrefix, activeHref) {
       </a>
       <nav class="nav-center" id="nav-menu" aria-label="Primary navigation">
         ${a('/', 'Home')}
+        <a class="nav-discovery" href="${DISCOVERY_ORIGIN}/">Discovery</a>
         <div class="nav-item has-dropdown"><a href="/games/"${gamesActive}>Games <span class="caret" aria-hidden="true">&#9660;</span></a><div class="nav-dropdown"><span class="dropdown-label">Games</span><a href="/games/">All Games</a><a href="/play/"${activeAttr(activeHref === '/play/')}>Where to play</a>${buildStatusSections(NAV_GAMES)}</div></div>
         <div class="nav-item has-dropdown"><a href="/projects/"${projectsActive}>Projects <span class="caret" aria-hidden="true">&#9660;</span></a><div class="nav-dropdown"><span class="dropdown-label">Projects</span><a href="/projects/">All Projects</a>${buildStatusSections(NAV_PROJECTS)}</div></div>
         <div class="nav-item has-dropdown"><a href="/membership/"${membershipActive}>Membership <span class="caret" aria-hidden="true">&#9660;</span></a><div class="nav-dropdown"><span class="dropdown-label">Vault Membership</span><a href="/membership/#overview">Membership overview</a><a href="/membership/#tiers">Compare tiers</a><a href="/membership/#benefits">Member value</a><div class="dropdown-divider"></div><span class="dropdown-label dropdown-status-intel">Enter the Vault</span><a href="/vault-member/">Vault Member portal</a><a href="/investor-portal/" class="dropdown-link-investor">Investor portal</a><div class="dropdown-divider"></div><span class="dropdown-label">Member Area</span><a href="/community/#wall">Vault Wall</a><a href="/leaderboards/">Leaderboard &amp; ranks</a><a href="/invite/">Refer a Friend</a></div></div>
@@ -370,6 +375,7 @@ function buildFooter(assetPrefix) {
           <a href="/studio/">About</a>
           ${footerIntelligenceLinks()}
           <a href="/news/">The Desk · News</a>
+          <a href="${DISCOVERY_ORIGIN}/">VaultSpark Discovery</a>
           <a href="/changelog/#stories">Stories</a>
           <a href="/dispatch/">Studio Dispatch</a>
           <a href="/press/">Press Kit</a>

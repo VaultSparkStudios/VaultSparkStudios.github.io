@@ -369,7 +369,7 @@
       + '</li>';
   }
 
-  function renderStandings(member, season, phase) {
+  function renderStandings(member, season, phase, pending) {
     var panel = $('season-standings-panel');
     if (!panel) return;
     if (!season || phase === 'none' || phase === 'upcoming') { panel.hidden = true; return; }
@@ -412,7 +412,8 @@
                 return '<li><span>' + esc(r.label) + '</span><strong>+' + Number(r.vaultPoints || 0).toLocaleString('en-US') + ' pts</strong></li>';
               }).join('') + '</ul>' : '')
             + '</div>'
-            + '<div class="ss-next"><span class="ss-next-eyebrow">Season 2</span><span>Announced soon. We announce a season before it starts.</span></div>';
+            + (pending ? '<div class="ss-next"><span class="ss-next-eyebrow">'
+                + esc(pending.label) + '</span><span>' + esc(pending.requirement) + '</span></div>' : '');
           results.hidden = false;
         }
         panel.hidden = false;
@@ -463,8 +464,9 @@
       if (!window.VSSeasons) return;
       var season = VSSeasons.pickSeason(feed);
       var phase = VSSeasons.seasonPhase(season, Date.now());
+      var pending = typeof VSSeasons.pendingSeason === 'function' ? VSSeasons.pendingSeason(feed) : null;
       renderSeasonStrip(season, phase);
-      renderStandings(member, season, phase);
+      renderStandings(member, season, phase, pending);
     });
   }
 
@@ -564,7 +566,7 @@
       var row = document.createElement('div');
       row.className = 'pf-row';
       if (votes[key]) {
-        row.innerHTML = '<span class="pf-thanks">Thanks for the signal.</span>';
+        row.innerHTML = '<span class="pf-thanks">Thanks for the feedback.</span>';
       } else {
         row.innerHTML = '<span class="pf-q" id="pf-q-' + esc(key) + '">Was this useful?</span>'
           + '<button type="button" class="pf-btn" data-pf="useful" aria-describedby="pf-q-' + esc(key) + '" aria-label="Yes, useful">👍</button>'
@@ -584,7 +586,7 @@
           }
           var all = readVotes(); all[key] = reaction;
           try { localStorage.setItem(FEEDBACK_KEY, JSON.stringify(all)); } catch (_) {}
-          row.innerHTML = '<span class="pf-thanks" role="status">Thanks for the signal.</span>';
+          row.innerHTML = '<span class="pf-thanks" role="status">Thanks for the feedback.</span>';
         });
       });
       panel.appendChild(row);
@@ -597,6 +599,17 @@
   // server-side is_vault_admin() RPC confirms. View-source of the public
   // portal carries no admin controls. Admin data stays protected server-side.
   var commandMounted = null;
+  var commandOwner = null;
+  var commandGeneration = 0;
+  var commandReady = false;
+  function resetVaultCommand() {
+    commandGeneration += 1;
+    commandOwner = null;
+    commandMounted = null;
+    commandReady = false;
+    $('tab-dash-admin')?.remove();
+    $('dash-pane-admin')?.remove();
+  }
   function wireVaultCommand() {
     function on(id, fn) { var el = $(id); if (el) el.addEventListener('click', fn); }
     function call(name, args) { return function () { if (typeof window[name] === 'function') window[name].apply(window, args || []); }; }
@@ -610,17 +623,26 @@
     on('fanart-approved-btn', call('loadFanArtQueue', ['approved']));
     on('fanart-rejected-btn', call('loadFanArtQueue', ['rejected']));
   }
-  function mountVaultCommand() {
-    if (commandMounted) return commandMounted;
+  function mountVaultCommand(owner) {
+    if (!owner || currentMember()?._id !== owner) return Promise.resolve(false);
+    if (commandMounted && commandOwner === owner) return commandMounted;
+    resetVaultCommand();
+    commandOwner = owner;
+    const generation = commandGeneration;
     commandMounted = fetch('/vault-member/admin/vault-command.tpl', { credentials: 'same-origin', cache: 'no-store' })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (html) {
-        if (!html || html.indexOf('data-vault-command') === -1) return false;
+        if (commandGeneration !== generation || currentMember()?._id !== owner
+          || !html || html.indexOf('data-vault-command') === -1) return false;
         var pane = $('dash-pane-admin');
         if (!pane) {
           pane = document.createElement('div');
           pane.className = 'dash-pane';
           pane.id = 'dash-pane-admin';
+          pane.setAttribute('role', 'tabpanel');
+          pane.setAttribute('aria-labelledby', 'tab-dash-admin');
+          pane.tabIndex = 0;
+          pane.hidden = true;
           var anchor = $('dash-pane-seasonpass');
           if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(pane, anchor);
           else return false;
@@ -632,11 +654,15 @@
           tab.type = 'button';
           tab.className = 'dash-tab';
           tab.id = 'tab-dash-admin';
-          tab.textContent = '⚡ Vault Command';
-          tab.addEventListener('click', function () { if (typeof switchDashTab === 'function') switchDashTab('admin'); });
+          tab.textContent = 'Vault Command';
+          tab.setAttribute('role', 'tab');
+          tab.setAttribute('aria-controls', pane.id);
+          tab.setAttribute('aria-selected', 'false');
+          tab.tabIndex = -1;
           tabs.appendChild(tab);
         }
         wireVaultCommand();
+        commandReady = true;
         return true;
       })
       .catch(function () { return false; });
@@ -686,6 +712,8 @@
     onDashboard: onDashboard,
     renderYourGames: renderYourGames,
     mountVaultCommand: mountVaultCommand,
+    resetVaultCommand: resetVaultCommand,
+    hasVaultCommand: function (owner) { return commandReady && commandOwner === owner; },
     refreshInitiation: function () { var m = currentMember(); if (m) renderInitiation(m); },
     rpc: rpc,
   };

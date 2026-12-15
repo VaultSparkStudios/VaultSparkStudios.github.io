@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-b1e9095c2d848f95';
+const CACHE_NAME = 'vaultspark-shell-287728643d3c5b41';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -33,23 +33,29 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/spark-compass.shell-1220404832.js',
   '/assets/spark-compass.shell-59bed42877.css',
   '/assets/pwa-install.shell-30b48f0ae6.js',
-  '/assets/style.shell-aa42c09b0c.css',
+  '/assets/style.shell-cc3cc2aee9.css',
   '/assets/news-desk.shell-6bea3d432e.css',
   '/assets/news-article.shell-04db2fa975.css',
   '/assets/theme-toggle.shell-c2c9a3a78c.js',
   '/assets/nav-toggle.shell-8c1f2155b5.js',
   '/assets/shell-health.shell-0995bd7945.js',
-  '/assets/nav-sheet.shell-c0fddc0c73.js',
+  '/assets/nav-sheet.shell-4c66388a8b.js',
   '/assets/supabase-client.shell-bd7ccf3b3d.js',
   '/vault-member/portal-logic.shell-7928261818.js',
-  '/vault-member/portal-dashboard.shell-410a4fc467.js',
-  '/vault-member/portal.shell-13c69a605e.css',
+  '/vault-member/portal-core.shell-db10d1d580.js',
+  '/vault-member/portal-loop.shell-4c8fb6da27.js',
+  '/vault-member/portal-challenges.shell-35f19e2761.js',
+  '/vault-member/portal-features.shell-010f7b8be1.js',
+  '/vault-member/portal-feedback.shell-3d82ee43f6.js',
+  '/vault-member/portal-dashboard.shell-a8aba4149c.js',
+  '/vault-member/portal.shell-f7d73ff59d.css',
+  '/assets/seasons-rivals.shell-b2374e4aef.js',
   '/assets/investor-theme.shell-683305d12f.css',
   '/assets/investor-experience.shell-8bfcc878e1.js',
   '/assets/member-access.shell-f81ea08d87.css',
   '/assets/account-entry.shell-c3ddf1fcd0.js',
   '/vault-member/portal-settings.shell-2c3287eca5.js',
-  '/vault-member/portal-auth.shell-9adb334e13.js',
+  '/vault-member/portal-auth.shell-682e646a7d.js',
   '/assets/obelisk-seal-entry.shell-c3c93433c8.js',
   '/assets/investor-auth.shell-19fe6f9313.js',
   '/assets/investor-ui.shell-bd0d41782d.js',
@@ -125,8 +131,14 @@ const NON_CACHEABLE_SHELL_SOURCES = [
   '/assets/nav-sheet.js',
   '/assets/supabase-client.js',
   '/vault-member/portal-logic.js',
+  '/vault-member/portal-core.js',
+  '/vault-member/portal-loop.js',
+  '/vault-member/portal-challenges.js',
+  '/vault-member/portal-features.js',
+  '/vault-member/portal-feedback.js',
   '/vault-member/portal-dashboard.js',
   '/vault-member/portal.css',
+  '/assets/seasons-rivals.js',
   '/assets/investor-theme.css',
   '/assets/investor-experience.js',
   '/assets/member-access.css',
@@ -187,7 +199,7 @@ const NON_CACHEABLE_SHELL_SOURCES = [
 ];
 const STATIC_ASSETS = [
   '/',
-  '/assets/style.shell-aa42c09b0c.css',
+  '/assets/style.shell-cc3cc2aee9.css',
   '/assets/shell-health.shell-0995bd7945.js',
   '/assets/ambient-core.shell-c98bd9ed3b.js',
   '/assets/ambient-feature.shell-dbfd95a4bb.js',

@@ -24,6 +24,7 @@ async function vaultHomeFixture(mode, run) {
   window.VSSupabase={removeChannel:()=>{},from:query,rpc:async name=>{if(name!=='get_member_bootstrap')return{data:null,error:null};if(mode==='throw')throw Error('Local unavailable');if(mode==='transport')return{data:null,error:{message:'Local unavailable'}};return{data:mode==='null'?null:{error:mode==='no-member'?'no_member':'not_authenticated'},error:null};},functions:{invoke:async()=>({data:{job:null},error:null})},auth:{getSession:async()=>({data:{session:mode==='guest'?null:{user:user()}},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},channel:()=>({on(){return this},subscribe(){return this}})};
  }}],handlers:[
   {match:u=>/\/assets\/(?:supabase-client(?:\.shell-[^/]+)?|identity)\.js$/.test(u.pathname),handle:r=>r.fulfill({contentType:'application/javascript',body:'/* isolated fixture adapters */'})},
+  {match:u=>u.origin===ORIGIN&&u.pathname==='/api/changelog-narrative.json',handle:r=>r.fulfill({json:{entries:[]}})},
   {match:(u,r)=>u.origin===ORIGIN&&r.method()==='GET'&&/^\/(vault-member|api|data)\//.test(u.pathname)&&!u.pathname.endsWith('/'),handle:r=>{const pathname=new URL(r.request().url()).pathname.replace(/\.shell-[a-f0-9]+(?=\.(js|css)$)/,'');const file=path.resolve(ROOT,'.'+pathname);if(!file.startsWith(ROOT+path.sep)||!fs.existsSync(file))return r.fulfill({status:404,body:''});return r.fulfill({contentType:pathname.endsWith('.css')?'text/css':pathname.endsWith('.json')?'application/json':'application/javascript',body:fs.readFileSync(file)});}}
  ]});try{await f.goto('/vault-member/');await f.page.waitForFunction(()=>typeof showDashboard==='function');await run(f);}finally{await f.close();await browser.close();}
 }
@@ -104,6 +105,88 @@ test('member home saves bounded favorites through account preferences and truthf
  await f.page.evaluate(()=>showDashboard(buildMember({id:'local-two',email:'second@example.test'},{username:'Second local member',points:10,plan_key:'free',created_at:'2026-10-01',prefs:{vault_favorites:['area:news']},achievements:[]})));
  assert.equal(await f.page.locator('#vault-saved [data-vault-save="area:news"]').count(),1,'account preferences restore favorites without a device backup');
 }));
+
+test('signed-in workspace shows identity and gives every ordinary section an accessible destination', async () => vaultHomeFixture('no-member', async f => {
+  await f.page.locator('#panel-oauth-complete').waitFor({ state: 'visible' });
+  await f.page.emulateMedia({ reducedMotion: 'reduce' });
+  await f.page.evaluate(() => {
+    localStorage.setItem('vs_active_tab_local-one', 'retired-section');
+    showDashboard(buildMember({ id:'local-one', email:'local@example.test' }, {
+      username:'A very long local member name for responsive review', points:60, plan_key:'free',
+      created_at:'2026-10-01', onboarding_completed:true, prefs:{}, achievements:[],
+    }));
+  });
+  const leaf = name => f.page.locator('#tab-dash-' + name);
+  const panel = name => f.page.locator('#dash-pane-' + name);
+  assert.equal(await f.page.locator('#profile-username').isVisible(), true);
+  assert.equal(await f.page.locator('#profile-rank-badge').isVisible(), true);
+  assert.equal(await f.page.locator('[aria-labelledby="rank-progress-label"]').isVisible(), true);
+  assert.equal(await leaf('dashboard').getAttribute('aria-selected'), 'true');
+  const names = ['dashboard','archive','challenges','earlyaccess','polls','following','seasonpass','treasury','chronicle','settings'];
+  assert.equal(await f.page.getByRole('tablist', { name:'Member workspace' }).getByRole('tab').count(), names.length);
+  await leaf('dashboard').focus();
+  await f.page.keyboard.press('ArrowRight');
+  assert.equal(await leaf('archive').getAttribute('aria-selected'), 'true');
+  assert.equal(await f.page.evaluate(() => document.activeElement.id), 'tab-dash-archive');
+  await f.page.keyboard.press('End');
+  assert.equal(await leaf('settings').getAttribute('aria-selected'), 'true');
+  await f.page.keyboard.press('Home');
+  assert.equal(await leaf('dashboard').getAttribute('aria-selected'), 'true');
+  await f.page.evaluate(() => { location.hash = 'treasury'; });
+  await panel('treasury').waitFor({ state:'visible' });
+  await f.page.evaluate(() => { location.hash = 'admin'; });
+  assert.equal(await f.page.locator('#tab-dash-admin').count(), 0);
+  assert.equal(await panel('treasury').isVisible(), true);
+  await f.page.emulateMedia({ reducedMotion:'reduce' });
+  for (const width of [320, 430, 1280]) {
+    await f.page.setViewportSize({ width, height:820 });
+    for (const name of names) {
+      await leaf(name).click();
+      assert.equal(await leaf(name).getAttribute('aria-controls'), 'dash-pane-' + name);
+      assert.equal(await panel(name).getAttribute('aria-labelledby'), 'tab-dash-' + name);
+      assert.equal(await f.page.locator('#dashboard-view [role="tabpanel"]:visible').count(), 1);
+      assert.equal(await panel(name).isVisible(), true, name + ' is visible at ' + width + 'px');
+      if (name === 'seasonpass') await panel(name).getByText(/100 distinct Vault Members/).waitFor({ state:'visible' });
+      const unobstructed = await f.page.evaluate(() => {
+        const header = document.querySelector('.site-header')?.getBoundingClientRect();
+        const nav = document.querySelector('.member-nav')?.getBoundingClientRect();
+        return header && nav && nav.top >= header.bottom - 1;
+      });
+      assert.ok(unobstructed, 'the selected tabs stay below the sticky header at ' + width + 'px');
+    }
+    const overflow = await f.page.locator('.member-nav').evaluate(nav => nav.scrollWidth - nav.clientWidth);
+    assert.ok(overflow <= 1, 'all member sections fit at ' + width + 'px');
+  }
+  await f.page.locator('.member-actions').getByRole('button', { name:'Saved destinations' }).click();
+  assert.equal(await panel('dashboard').isVisible(), true);
+  assert.equal(await f.page.evaluate(() => document.activeElement.id), 'vault-saved-heading');
+  await f.page.evaluate(() => showAuth('guest'));
+  assert.equal(await f.page.locator('#dashboard-view').isVisible(), false);
+  assert.equal(await f.page.evaluate(() => switchDashTab('settings')), false);
+}));
+
+
+test('signed-in workspace keeps Vault Command bound to the locally approved member', async () => vaultHomeFixture('no-member', async f => {
+  await f.page.locator('#panel-oauth-complete').waitFor({ state:'visible' });
+  await f.page.evaluate(() => {
+    const rpc = VSSupabase.rpc;
+    VSSupabase.rpc = name => name === 'is_vault_admin'
+      ? Promise.resolve({ data:true, error:null }) : rpc(name);
+    const account = id => ({ id, email:'local@example.test' });
+    const profile = username => ({ username, points:60, plan_key:'free', created_at:'2026-10-01', prefs:{}, achievements:[] });
+    window.__localMember = (id, username) => showDashboard(buildMember(account(id), profile(username)));
+    window.__localMember('local-one', 'vaultspark');
+  });
+  const admin = f.page.getByRole('tab', { name:'Vault Command' });
+  await admin.waitFor({ state:'visible' });
+  await admin.click();
+  assert.equal(await f.page.locator('#dash-pane-admin').isVisible(), true);
+  await f.page.evaluate(() => window.__localMember('local-two', 'Another member'));
+  assert.equal(await admin.count(), 0);
+  assert.equal(await f.page.locator('#dash-pane-admin').count(), 0);
+  assert.equal(await f.page.evaluate(() => switchDashTab('admin')), false);
+}));
+
 for(const entry of cases)test(`portal plan display: ${entry.name}`,async()=>{
  const browser=await launchBrowser();
  const f=await openFixture(browser,{pages:{'/vault-member/':fs.readFileSync('vault-member/index.html','utf8')},initScripts:[{arg:entry,fn:entry=>{

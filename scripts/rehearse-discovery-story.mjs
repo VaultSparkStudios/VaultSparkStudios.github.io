@@ -21,12 +21,13 @@ let passed = 0;
 for (let n = 0; n < count; n += 1) {
   const date = new Date(Date.parse(start) + n * 86_400_000).toISOString().slice(0, 10);
   const directory = path.resolve('.cache/discovery-rehearsal', `${Date.now()}-${n}`);
-  if (!await prepareDiscovery({ date, edition: 'latenight', scoped: true, config: { launched: true }, stories, directory })) { console.error(`${date}: no Discovery draft was prepared`); continue; }
+  const prepared = await prepareDiscovery({ date, edition: 'latenight', scoped: true, config: { launched: true }, stories, directory });
+  if (prepared !== true) { console.error(`${date}: no Discovery draft was prepared`); continue; }
   const draft = JSON.parse(fs.readFileSync(path.join(directory, fs.readdirSync(directory)[0]), 'utf8'));
   const result = await authorDraft(draft, { attempts: 3, dryRun: true, infer: selectedAuthoringInference(['--workers-ai']) });
   if (!result.ok) { console.error(`${date} NOT PUBLISHABLE (${result.state}): ${result.reason}`); continue; }
   const { story } = result.draft;
-  passed += 1; stories.push(story);
+  passed += 1; stories.push({ ...story, date });
   console.log(`${date} PUBLISHABLE on attempt ${result.attempt} · ${result.model}\n${JSON.stringify({ discovery: story.discovery, headline: story.headline, hook: story.hook, tldr: story.tldr, body: story.body, stances: story.stances.map((s) => `${s.personaId}: ${s.position}`), memeLine: story.memeLine.text }, null, 2)}`);
 }
 console.log(`Discovery rehearsal: ${passed} of ${count} publishable`);

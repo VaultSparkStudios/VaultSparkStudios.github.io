@@ -1,17 +1,16 @@
 {
   "schemaVersion": 1,
   "inspectionSchemaVersion": 2,
-  "capturedAt": "2026-12-14T22:50:49.731Z",
+  "capturedAt": "2026-12-15T00:57:30.588Z",
   "captureProvenance": {
     "version": 1,
-    "runId": "2026-12-14T22-50-30-579Z-0d10f381e4c43822",
+    "runId": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057",
     "producer": "scripts/capture-theme-matrix.mjs",
-    "startedAt": "2026-12-14T22:50:30.579Z",
+    "startedAt": "2026-12-15T00:57:10.787Z",
     "source": {
       "algorithm": "sha256",
-      "sha256": "25b9f0260b5d734168b8ab20c1b4b3b5cd2e2734e03bb9aac0cb765648c6757c",
+      "sha256": "b1fe41e8503765226406498e4ddecf1902ec14c1917ae13af2bf67cb3c3ca3c5",
       "files": [
-        "api/ecosystem-stats.json",
         "api/membership-tiers.json",
         "api/public-intelligence.json",
         "assets/adaptive-cta.js",
@@ -28,15 +27,18 @@
         "assets/desk-personas/rex.webp",
         "assets/desk-personas/vera.webp",
         "assets/desk-presence.js",
-        "assets/ecosystem-stats.js",
         "assets/exit-intent.js",
+        "assets/home-idle-loader.js",
+        "assets/home-intelligence.js",
         "assets/honest-traction-scoreboard.js",
+        "assets/ignis-live.js",
         "assets/journey-conductor.js",
         "assets/live-proof.js",
         "assets/member-voices.js",
         "assets/membership-access.js",
         "assets/membership-idle-loader.js",
         "assets/membership-proof-loop.js",
+        "assets/micro-feedback.js",
         "assets/nav-sheet.js",
         "assets/nav-toggle.js",
         "assets/news-desk.css",
@@ -754,26 +756,34 @@
         "assets/rank-economy-simulator.js",
         "assets/rank-orb.js",
         "assets/rank-projector.js",
+        "assets/recent-ships.js",
+        "assets/related-content.js",
         "assets/report-content.js",
         "assets/returning-visitor-digest.js",
         "assets/sealed-vault-row.js",
         "assets/showcase-spine.js",
+        "assets/studio-milestones.js",
         "assets/studio-pages.css",
         "assets/studio-pulse-live.js",
+        "assets/studio-stats.js",
         "assets/style.css",
         "assets/supabase-public.js",
         "assets/telemetry-matrix.js",
         "assets/theme-toggle.js",
+        "assets/trust-depth.js",
         "assets/turnstile.js",
         "assets/vault-cta.js",
         "assets/vault-genome-strip.js",
+        "assets/vault-pulse.js",
         "assets/vault-rank-bar.js",
+        "assets/vault-resonance.js",
         "assets/visit-depth.js",
         "data/member-voices.json",
         "data/news-desk/days/2026-08-21.json",
         "data/news-desk/days/2026-08-22.json",
         "data/news-desk/days/2026-08-23.json",
         "data/rank-economy.json",
+        "index.html",
         "scripts/build-deploy-currency.mjs",
         "scripts/build-news-desk.mjs",
         "scripts/capture-theme-matrix.mjs",
@@ -785,7 +795,6 @@
         "scripts/lib/news-desk.mjs",
         "scripts/lib/news-memes.mjs",
         "scripts/lib/visual-capture-provenance.mjs",
-        "stats/ecosystem/index.html",
         "tests/attention-surfaces.spec.js",
         "vault-member/account-data.css",
         "vault-member/account-data.js",
@@ -797,10 +806,6 @@
         "vault-member/portal.css"
       ],
       "entries": [
-        {
-          "path": "api/ecosystem-stats.json",
-          "sha256": "ff474f6311aed62f33434b040296ea2ae53ad9553b3fffdebc67eae25b1ae62a"
-        },
         {
           "path": "api/membership-tiers.json",
           "sha256": "d73ea242b643cd1c1a5e1ff0a5e56943373371a4e4f01a4d32a66f6122dc7ee8"
@@ -866,16 +871,24 @@
           "sha256": "b33c76422eb4766b100aa9a890932464027ca5977850ba74f9cd582b3e20b083"
         },
         {
-          "path": "assets/ecosystem-stats.js",
-          "sha256": "e6b0b21c7771d9a96072bea251c4c62d9d2b8c551a232b5803b6bc403d629505"
-        },
-        {
           "path": "assets/exit-intent.js",
           "sha256": "91a127bb4af5366a5cd153ef72f9e9fc7b4ba8c936d1928530c71e6bd8b75f9c"
         },
         {
+          "path": "assets/home-idle-loader.js",
+          "sha256": "1fd6873773b3af593937daa2425e1a1c78267473feacdcf2f36b3f9cf3f2864a"
+        },
+        {
+          "path": "assets/home-intelligence.js",
+          "sha256": "21bca32423ad67ad2c131d3782705e006eae529345b24ad6fefeaa8dac8ddd13"
+        },
+        {
           "path": "assets/honest-traction-scoreboard.js",
           "sha256": "5bafed982d6c7c8e6ca51e36f2733f4e12d89df7bd80adb36958f3e3716376d7"
+        },
+        {
+          "path": "assets/ignis-live.js",
+          "sha256": "02e10a54cd47ee23bf21e3cecd5f5c5a4038e2ebfe325d6e43169aee7fe5af82"
         },
         {
           "path": "assets/journey-conductor.js",
@@ -902,8 +915,12 @@
           "sha256": "2e833b7c3ba24620f4e7b160043d6b1a27327b3b6bb6540b0df5cc72ef9b3e73"
         },
         {
+          "path": "assets/micro-feedback.js",
+          "sha256": "8cb6f5a81cc38917bcae0813c59e8228016d0fec4c05ec1320bfa7fee9de6295"
+        },
+        {
           "path": "assets/nav-sheet.js",
-          "sha256": "c0fddc0c73ad96c3945fa955fcf355d8516e8942f6fa1a3e9cc66439b8bd5d8d"
+          "sha256": "4c66388a8be60f94a9475ed391dc70fa168920774876e2748431b26d8abc0e39"
         },
         {
           "path": "assets/nav-toggle.js",
@@ -3770,6 +3787,14 @@
           "sha256": "b8155e3863185760f31bc6aa44a13025809dcfdda7ff29e93f707293de6429ca"
         },
         {
+          "path": "assets/recent-ships.js",
+          "sha256": "001af71d313db9fad6313619abfa5ed4b589bbd2962e574efbe763505b69bb49"
+        },
+        {
+          "path": "assets/related-content.js",
+          "sha256": "925da609c78e83929355f964d5d6870214f39187b62c608d5231544ba15fc1cf"
+        },
+        {
           "path": "assets/report-content.js",
           "sha256": "b74c6d5d2a0809c31dcf04868eb491e094d7692b61bed8a1425264c2ae15b8a5"
         },
@@ -3786,6 +3811,10 @@
           "sha256": "741a394978180dcf00028dbfc0a4cbf3c26fd136155bb29929f04d3eeb4183ad"
         },
         {
+          "path": "assets/studio-milestones.js",
+          "sha256": "de748cffed939fd307b78dfc37fac1947391c8b8b6259c9bebca7c8d27687a74"
+        },
+        {
           "path": "assets/studio-pages.css",
           "sha256": "a86ff646594876119b1d11a82b4ff3fdd6e4b0beb50d3c0e2e4e6c4a5d28c4b4"
         },
@@ -3794,8 +3823,12 @@
           "sha256": "7d6ed865a80f54979ddc7b1e501e373ca5362689373bad2b45b1fb57738c3226"
         },
         {
+          "path": "assets/studio-stats.js",
+          "sha256": "2b2823021715919ba95fdb9fa62b2894b8a6952ecfdd0b79202137c3624bef93"
+        },
+        {
           "path": "assets/style.css",
-          "sha256": "7bd2d947ac2a45439937351e9f52814eca9612417d2c5dc76efdfd0a30ee6781"
+          "sha256": "82215b49c2adc5d1c4e3671e835d3dfe40e725122789c6f65ec4ab9929a01334"
         },
         {
           "path": "assets/supabase-public.js",
@@ -3810,6 +3843,10 @@
           "sha256": "c2c9a3a78cf844976647bbd979d93ef94f69e63fdddda7b5f4d76a1ebd8678ac"
         },
         {
+          "path": "assets/trust-depth.js",
+          "sha256": "51863ec14a8099d0177f06b1b32e759185191523c873b6a32be680f11089a0b3"
+        },
+        {
           "path": "assets/turnstile.js",
           "sha256": "73dd11dddec39685a9a755e8d6659b5510305f72599eaba1e528a31678a40899"
         },
@@ -3822,8 +3859,16 @@
           "sha256": "43cdc30b472445fe06291f88b696b0496ebdc6d622d473a25b6c2515e37c1719"
         },
         {
+          "path": "assets/vault-pulse.js",
+          "sha256": "baa35696d285c10c4209615f8b106ac3a0fc4d56fa79e8bf8ab1e86e7c1dc348"
+        },
+        {
           "path": "assets/vault-rank-bar.js",
           "sha256": "f1d2a31f2e9775c60d4e004f37cccd2a3d32e67424cdcc8efd1c2a686362dbb4"
+        },
+        {
+          "path": "assets/vault-resonance.js",
+          "sha256": "a97b5b98781aa5483c1e2f14bbe6d13d18fbcef9800a7bb6d0dd6a268a47e5d2"
         },
         {
           "path": "assets/visit-depth.js",
@@ -3850,12 +3895,16 @@
           "sha256": "8ed0d75ca658a155a87089e10f70fb993e2d444bb3eb5e77ca92cc88aa4224ad"
         },
         {
+          "path": "index.html",
+          "sha256": "e0d1824d75e2f7a2cd4d64a7f9f6a9d24e47958a133df111c286207e1c322e8c"
+        },
+        {
           "path": "scripts/build-deploy-currency.mjs",
           "sha256": "1cc92480da453a272d4e8804f5bb941a175250d373075989a474707fbf9bd1d7"
         },
         {
           "path": "scripts/build-news-desk.mjs",
-          "sha256": "969f3b123092d995f0f54c6d3deb959e5254048f80e495037782178e70a6ff2d"
+          "sha256": "43801457803b56871e7dc9071ea21be63610831d2645e45d1afcf26d952f7ec6"
         },
         {
           "path": "scripts/capture-theme-matrix.mjs",
@@ -3875,7 +3924,7 @@
         },
         {
           "path": "scripts/generate-news-pages.mjs",
-          "sha256": "cbd7d040cd37e18e5296cbb35b0f1d277c96c7ead8e22b8acf7fd3a1df38d05c"
+          "sha256": "c25b0d1e349fb8409873c30af68af469416a0df1c77e3d4620eb0096a46b8b9a"
         },
         {
           "path": "scripts/lib/capture-animation-state.mjs",
@@ -3883,7 +3932,7 @@
         },
         {
           "path": "scripts/lib/news-desk.mjs",
-          "sha256": "ecbb08d4191ef1aa4a3935c25e51a004871705b79828edab8c2b1cc0b32db166"
+          "sha256": "240a5bb8f7d1007c84b75932fac0db40eb0cefd4be6ab6bdc77e3274d0a18991"
         },
         {
           "path": "scripts/lib/news-memes.mjs",
@@ -3892,10 +3941,6 @@
         {
           "path": "scripts/lib/visual-capture-provenance.mjs",
           "sha256": "0d9f70df0d3e0583eda1fe50d5f939a89782ee6fd382296812bd2f6bd0beb822"
-        },
-        {
-          "path": "stats/ecosystem/index.html",
-          "sha256": "98997fdce5965f4a734c23862f369b11bbb7a5f0ee5aa95f201585281f1be271"
         },
         {
           "path": "tests/attention-surfaces.spec.js",
@@ -3915,11 +3960,11 @@
         },
         {
           "path": "vault-member/portal-auth.js",
-          "sha256": "9adb334e132628bcd84d0818000f56f4dd78ed40554c381019de721cf578c5c9"
+          "sha256": "682e646a7d2eb8da02d6a1bce68c5b28ce6ed02d7b92e3383fac4a85619dc843"
         },
         {
           "path": "vault-member/portal-dashboard.js",
-          "sha256": "410a4fc46717165c7cfcf6109d49de53424d34228c30c5a992969a103f2711a5"
+          "sha256": "a8aba4149cdecdd0e02299157892aeed682924a7102c99330021a84410acc381"
         },
         {
           "path": "vault-member/portal-init.js",
@@ -3931,15 +3976,15 @@
         },
         {
           "path": "vault-member/portal.css",
-          "sha256": "273a5160a37fd687eb006b8c728d3eb273bb790de3f755edd11e01169ee4b58e"
+          "sha256": "e4840c44aad51e50814256908ebaedaee87be5a56f7473181b20da319c1c7c4f"
         }
       ]
     },
     "candidate": {
       "manifest": "api/candidate-artifact-manifest.json",
-      "manifestSha256": "dc26763628705318920059970db9ea28dcf0893d5c9bf443c26b42fe49ab65ff",
-      "candidateSha": "1082223491d8e9c1fddc12cd371244be25630571",
-      "root": "bed02d06d54c5980f71caa46fdd4d63aecdea843ee7a2a2f24393f5be69bf622"
+      "manifestSha256": "d3b3b99e79ee090c12e1e43364636c259e00ba5608ccbff42ba69903292610da",
+      "candidateSha": "1c8c96bb4021b936f4a0b5dadada8d611704f5b4",
+      "root": "a367be4534a71d98d81bfe1d89d2eb9dae06158399217a437f0bf004e9ff97ab"
     }
   },
   "generatedBy": "scripts/capture-theme-matrix.mjs --receipt",
@@ -3954,9 +3999,8 @@
   ],
   "source": {
     "algorithm": "sha256",
-    "sha256": "25b9f0260b5d734168b8ab20c1b4b3b5cd2e2734e03bb9aac0cb765648c6757c",
+    "sha256": "b1fe41e8503765226406498e4ddecf1902ec14c1917ae13af2bf67cb3c3ca3c5",
     "files": [
-      "api/ecosystem-stats.json",
       "api/membership-tiers.json",
       "api/public-intelligence.json",
       "assets/adaptive-cta.js",
@@ -3973,15 +4017,18 @@
       "assets/desk-personas/rex.webp",
       "assets/desk-personas/vera.webp",
       "assets/desk-presence.js",
-      "assets/ecosystem-stats.js",
       "assets/exit-intent.js",
+      "assets/home-idle-loader.js",
+      "assets/home-intelligence.js",
       "assets/honest-traction-scoreboard.js",
+      "assets/ignis-live.js",
       "assets/journey-conductor.js",
       "assets/live-proof.js",
       "assets/member-voices.js",
       "assets/membership-access.js",
       "assets/membership-idle-loader.js",
       "assets/membership-proof-loop.js",
+      "assets/micro-feedback.js",
       "assets/nav-sheet.js",
       "assets/nav-toggle.js",
       "assets/news-desk.css",
@@ -4699,26 +4746,34 @@
       "assets/rank-economy-simulator.js",
       "assets/rank-orb.js",
       "assets/rank-projector.js",
+      "assets/recent-ships.js",
+      "assets/related-content.js",
       "assets/report-content.js",
       "assets/returning-visitor-digest.js",
       "assets/sealed-vault-row.js",
       "assets/showcase-spine.js",
+      "assets/studio-milestones.js",
       "assets/studio-pages.css",
       "assets/studio-pulse-live.js",
+      "assets/studio-stats.js",
       "assets/style.css",
       "assets/supabase-public.js",
       "assets/telemetry-matrix.js",
       "assets/theme-toggle.js",
+      "assets/trust-depth.js",
       "assets/turnstile.js",
       "assets/vault-cta.js",
       "assets/vault-genome-strip.js",
+      "assets/vault-pulse.js",
       "assets/vault-rank-bar.js",
+      "assets/vault-resonance.js",
       "assets/visit-depth.js",
       "data/member-voices.json",
       "data/news-desk/days/2026-08-21.json",
       "data/news-desk/days/2026-08-22.json",
       "data/news-desk/days/2026-08-23.json",
       "data/rank-economy.json",
+      "index.html",
       "scripts/build-deploy-currency.mjs",
       "scripts/build-news-desk.mjs",
       "scripts/capture-theme-matrix.mjs",
@@ -4730,7 +4785,6 @@
       "scripts/lib/news-desk.mjs",
       "scripts/lib/news-memes.mjs",
       "scripts/lib/visual-capture-provenance.mjs",
-      "stats/ecosystem/index.html",
       "tests/attention-surfaces.spec.js",
       "vault-member/account-data.css",
       "vault-member/account-data.js",
@@ -4742,10 +4796,6 @@
       "vault-member/portal.css"
     ],
     "entries": [
-      {
-        "path": "api/ecosystem-stats.json",
-        "sha256": "ff474f6311aed62f33434b040296ea2ae53ad9553b3fffdebc67eae25b1ae62a"
-      },
       {
         "path": "api/membership-tiers.json",
         "sha256": "d73ea242b643cd1c1a5e1ff0a5e56943373371a4e4f01a4d32a66f6122dc7ee8"
@@ -4811,16 +4861,24 @@
         "sha256": "b33c76422eb4766b100aa9a890932464027ca5977850ba74f9cd582b3e20b083"
       },
       {
-        "path": "assets/ecosystem-stats.js",
-        "sha256": "e6b0b21c7771d9a96072bea251c4c62d9d2b8c551a232b5803b6bc403d629505"
-      },
-      {
         "path": "assets/exit-intent.js",
         "sha256": "91a127bb4af5366a5cd153ef72f9e9fc7b4ba8c936d1928530c71e6bd8b75f9c"
       },
       {
+        "path": "assets/home-idle-loader.js",
+        "sha256": "1fd6873773b3af593937daa2425e1a1c78267473feacdcf2f36b3f9cf3f2864a"
+      },
+      {
+        "path": "assets/home-intelligence.js",
+        "sha256": "21bca32423ad67ad2c131d3782705e006eae529345b24ad6fefeaa8dac8ddd13"
+      },
+      {
         "path": "assets/honest-traction-scoreboard.js",
         "sha256": "5bafed982d6c7c8e6ca51e36f2733f4e12d89df7bd80adb36958f3e3716376d7"
+      },
+      {
+        "path": "assets/ignis-live.js",
+        "sha256": "02e10a54cd47ee23bf21e3cecd5f5c5a4038e2ebfe325d6e43169aee7fe5af82"
       },
       {
         "path": "assets/journey-conductor.js",
@@ -4847,8 +4905,12 @@
         "sha256": "2e833b7c3ba24620f4e7b160043d6b1a27327b3b6bb6540b0df5cc72ef9b3e73"
       },
       {
+        "path": "assets/micro-feedback.js",
+        "sha256": "8cb6f5a81cc38917bcae0813c59e8228016d0fec4c05ec1320bfa7fee9de6295"
+      },
+      {
         "path": "assets/nav-sheet.js",
-        "sha256": "c0fddc0c73ad96c3945fa955fcf355d8516e8942f6fa1a3e9cc66439b8bd5d8d"
+        "sha256": "4c66388a8be60f94a9475ed391dc70fa168920774876e2748431b26d8abc0e39"
       },
       {
         "path": "assets/nav-toggle.js",
@@ -7715,6 +7777,14 @@
         "sha256": "b8155e3863185760f31bc6aa44a13025809dcfdda7ff29e93f707293de6429ca"
       },
       {
+        "path": "assets/recent-ships.js",
+        "sha256": "001af71d313db9fad6313619abfa5ed4b589bbd2962e574efbe763505b69bb49"
+      },
+      {
+        "path": "assets/related-content.js",
+        "sha256": "925da609c78e83929355f964d5d6870214f39187b62c608d5231544ba15fc1cf"
+      },
+      {
         "path": "assets/report-content.js",
         "sha256": "b74c6d5d2a0809c31dcf04868eb491e094d7692b61bed8a1425264c2ae15b8a5"
       },
@@ -7731,6 +7801,10 @@
         "sha256": "741a394978180dcf00028dbfc0a4cbf3c26fd136155bb29929f04d3eeb4183ad"
       },
       {
+        "path": "assets/studio-milestones.js",
+        "sha256": "de748cffed939fd307b78dfc37fac1947391c8b8b6259c9bebca7c8d27687a74"
+      },
+      {
         "path": "assets/studio-pages.css",
         "sha256": "a86ff646594876119b1d11a82b4ff3fdd6e4b0beb50d3c0e2e4e6c4a5d28c4b4"
       },
@@ -7739,8 +7813,12 @@
         "sha256": "7d6ed865a80f54979ddc7b1e501e373ca5362689373bad2b45b1fb57738c3226"
       },
       {
+        "path": "assets/studio-stats.js",
+        "sha256": "2b2823021715919ba95fdb9fa62b2894b8a6952ecfdd0b79202137c3624bef93"
+      },
+      {
         "path": "assets/style.css",
-        "sha256": "7bd2d947ac2a45439937351e9f52814eca9612417d2c5dc76efdfd0a30ee6781"
+        "sha256": "82215b49c2adc5d1c4e3671e835d3dfe40e725122789c6f65ec4ab9929a01334"
       },
       {
         "path": "assets/supabase-public.js",
@@ -7755,6 +7833,10 @@
         "sha256": "c2c9a3a78cf844976647bbd979d93ef94f69e63fdddda7b5f4d76a1ebd8678ac"
       },
       {
+        "path": "assets/trust-depth.js",
+        "sha256": "51863ec14a8099d0177f06b1b32e759185191523c873b6a32be680f11089a0b3"
+      },
+      {
         "path": "assets/turnstile.js",
         "sha256": "73dd11dddec39685a9a755e8d6659b5510305f72599eaba1e528a31678a40899"
       },
@@ -7767,8 +7849,16 @@
         "sha256": "43cdc30b472445fe06291f88b696b0496ebdc6d622d473a25b6c2515e37c1719"
       },
       {
+        "path": "assets/vault-pulse.js",
+        "sha256": "baa35696d285c10c4209615f8b106ac3a0fc4d56fa79e8bf8ab1e86e7c1dc348"
+      },
+      {
         "path": "assets/vault-rank-bar.js",
         "sha256": "f1d2a31f2e9775c60d4e004f37cccd2a3d32e67424cdcc8efd1c2a686362dbb4"
+      },
+      {
+        "path": "assets/vault-resonance.js",
+        "sha256": "a97b5b98781aa5483c1e2f14bbe6d13d18fbcef9800a7bb6d0dd6a268a47e5d2"
       },
       {
         "path": "assets/visit-depth.js",
@@ -7795,12 +7885,16 @@
         "sha256": "8ed0d75ca658a155a87089e10f70fb993e2d444bb3eb5e77ca92cc88aa4224ad"
       },
       {
+        "path": "index.html",
+        "sha256": "e0d1824d75e2f7a2cd4d64a7f9f6a9d24e47958a133df111c286207e1c322e8c"
+      },
+      {
         "path": "scripts/build-deploy-currency.mjs",
         "sha256": "1cc92480da453a272d4e8804f5bb941a175250d373075989a474707fbf9bd1d7"
       },
       {
         "path": "scripts/build-news-desk.mjs",
-        "sha256": "969f3b123092d995f0f54c6d3deb959e5254048f80e495037782178e70a6ff2d"
+        "sha256": "43801457803b56871e7dc9071ea21be63610831d2645e45d1afcf26d952f7ec6"
       },
       {
         "path": "scripts/capture-theme-matrix.mjs",
@@ -7820,7 +7914,7 @@
       },
       {
         "path": "scripts/generate-news-pages.mjs",
-        "sha256": "cbd7d040cd37e18e5296cbb35b0f1d277c96c7ead8e22b8acf7fd3a1df38d05c"
+        "sha256": "c25b0d1e349fb8409873c30af68af469416a0df1c77e3d4620eb0096a46b8b9a"
       },
       {
         "path": "scripts/lib/capture-animation-state.mjs",
@@ -7828,7 +7922,7 @@
       },
       {
         "path": "scripts/lib/news-desk.mjs",
-        "sha256": "ecbb08d4191ef1aa4a3935c25e51a004871705b79828edab8c2b1cc0b32db166"
+        "sha256": "240a5bb8f7d1007c84b75932fac0db40eb0cefd4be6ab6bdc77e3274d0a18991"
       },
       {
         "path": "scripts/lib/news-memes.mjs",
@@ -7837,10 +7931,6 @@
       {
         "path": "scripts/lib/visual-capture-provenance.mjs",
         "sha256": "0d9f70df0d3e0583eda1fe50d5f939a89782ee6fd382296812bd2f6bd0beb822"
-      },
-      {
-        "path": "stats/ecosystem/index.html",
-        "sha256": "98997fdce5965f4a734c23862f369b11bbb7a5f0ee5aa95f201585281f1be271"
       },
       {
         "path": "tests/attention-surfaces.spec.js",
@@ -7860,11 +7950,11 @@
       },
       {
         "path": "vault-member/portal-auth.js",
-        "sha256": "9adb334e132628bcd84d0818000f56f4dd78ed40554c381019de721cf578c5c9"
+        "sha256": "682e646a7d2eb8da02d6a1bce68c5b28ce6ed02d7b92e3383fac4a85619dc843"
       },
       {
         "path": "vault-member/portal-dashboard.js",
-        "sha256": "410a4fc46717165c7cfcf6109d49de53424d34228c30c5a992969a103f2711a5"
+        "sha256": "a8aba4149cdecdd0e02299157892aeed682924a7102c99330021a84410acc381"
       },
       {
         "path": "vault-member/portal-init.js",
@@ -7876,19 +7966,19 @@
       },
       {
         "path": "vault-member/portal.css",
-        "sha256": "273a5160a37fd687eb006b8c728d3eb273bb790de3f755edd11e01169ee4b58e"
+        "sha256": "e4840c44aad51e50814256908ebaedaee87be5a56f7473181b20da319c1c7c4f"
       }
     ]
   },
   "candidate": {
     "manifest": "api/candidate-artifact-manifest.json",
-    "manifestSha256": "dc26763628705318920059970db9ea28dcf0893d5c9bf443c26b42fe49ab65ff",
-    "candidateSha": "1082223491d8e9c1fddc12cd371244be25630571",
-    "root": "bed02d06d54c5980f71caa46fdd4d63aecdea843ee7a2a2f24393f5be69bf622"
+    "manifestSha256": "d3b3b99e79ee090c12e1e43364636c259e00ba5608ccbff42ba69903292610da",
+    "candidateSha": "1c8c96bb4021b936f4a0b5dadada8d611704f5b4",
+    "root": "a367be4534a71d98d81bfe1d89d2eb9dae06158399217a437f0bf004e9ff97ab"
   },
   "matrix": {
     "routes": [
-      "/stats/ecosystem/"
+      "/"
     ],
     "themes": [
       "dark",
@@ -7912,7 +8002,7 @@
       }
     ],
     "states": [
-      "page"
+      "changed-surface"
     ],
     "expectedCaptures": 14,
     "completedCaptures": 14
@@ -7925,7 +8015,7 @@
       "automatedOnly": 0,
       "complete": true
     },
-    "reviewer": "Codex desktop and mobile rendered review",
+    "reviewer": "image-capable agent",
     "findings": [],
     "fixesApplied": [],
     "blockingDefectsOpen": 0,
@@ -7945,13 +8035,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--dark--desktop.png",
-      "sha256": "831252084df2b0bdcb666ddf431ad0626f7495daa564379dc9049d204ebafca6",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--dark--desktop--changed-surface.png",
+      "sha256": "5595f5a4bc1e2a8f7cd83d13c1c8fea7d0151d69a511233f3a369b51fff94a63",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -7967,13 +8057,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--light--desktop.png",
-      "sha256": "43d0e5be95793015772039e67c815088b87b30c470524143beace4576254a5da",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--light--desktop--changed-surface.png",
+      "sha256": "b4ba2dc3b63df086b706ccc33ae646c2137e0d4b5108f085e95a83e15957f330",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -7989,13 +8079,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--ambient--desktop.png",
-      "sha256": "1acc09184f633e06ce5edffe121caa1ad20da38cb76b5afa3bec025b25ada0c4",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--ambient--desktop--changed-surface.png",
+      "sha256": "b6710ada96019ce4303a02133a778a026efb5f23a681ba99e5757cfc3ab31e28",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -8011,13 +8101,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--warm--desktop.png",
-      "sha256": "4e8acbbc8ad3dafff028dccf380c6e30648ffdffa8da55ed7bd78235bf4d9705",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--warm--desktop--changed-surface.png",
+      "sha256": "e36028ec64474b6ef71d31e9e4dcc496f64869d5282daf5cd3f54e9a4322b223",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -8033,13 +8123,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--cool--desktop.png",
-      "sha256": "8d0902f878c56577b814131e8d55ba6cc5c96ea7bc628f9c69bdf3d8749a5343",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--cool--desktop--changed-surface.png",
+      "sha256": "77ff09c90d1a0d4d80bf5e339e1afdb0a2acf1d646fd6d452cbd5bd3ca225b2b",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -8055,13 +8145,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--lava--desktop.png",
-      "sha256": "a8bbee0d1461ae4e8c4436214c2bf16e31cdf81b86d20b48e8fd79c9c11638da",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--lava--desktop--changed-surface.png",
+      "sha256": "be570732c54962de5ecf5e4c8ea569e6cf5af9c5c49f99148035e7a21e470227",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -8077,13 +8167,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--high-contrast--desktop.png",
-      "sha256": "61b4b17f00f68de4e7a94ee5859ad39e82fecfd6bd8f8393a804079e85353af8",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--high-contrast--desktop--changed-surface.png",
+      "sha256": "490dc7a9374485e58aca3b3399566c6609bf8ade5df89f79af0a0c62d0db472a",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -8099,13 +8189,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--dark--mobile.png",
-      "sha256": "5ace5d8210c65f7577d7c5ddbb8aaca3295c334768464eedcbd38c0731cc237e",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--dark--mobile--changed-surface.png",
+      "sha256": "247fa227cd7582c6aeab196917e2aeff26748d4e80e9eda9bd6a7732f3ef20fb",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -8121,13 +8211,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--light--mobile.png",
-      "sha256": "79a5b264d86479402cf799cbeb6779fc064499cd91f5a76d5cc859cb867ddfd3",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--light--mobile--changed-surface.png",
+      "sha256": "d3d8b1eb1e437e47895a4d972d3b6788cc7107075cd01b546d72dc09a03e96bc",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -8143,13 +8233,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--ambient--mobile.png",
-      "sha256": "749d812f960f9246395ad89c96111817fbc0a4083db78869748cf99206f46b30",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--ambient--mobile--changed-surface.png",
+      "sha256": "2f009a657c70e5ccaecd1bb4f4bc5af3c96915473f422184720ba050feb09f34",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -8165,13 +8255,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--warm--mobile.png",
-      "sha256": "ad85650b8968ca58ad3842a06dcb6569253bf875427eb535de7cfbd2e62006e7",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--warm--mobile--changed-surface.png",
+      "sha256": "d55e3c0c2d798647abe4729d8bb2832277ceaf7301a2c812303660905692ee89",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -8187,13 +8277,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--cool--mobile.png",
-      "sha256": "a0d8b04ec008ce4baffcaf915349a1d82b67893fe8b724aa719fff473695b14c",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--cool--mobile--changed-surface.png",
+      "sha256": "fd17ed6876e6392da901f0c5c0f2e2a256816c3acf5a8d880c4d0a919b5cf1c7",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -8209,13 +8299,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--lava--mobile.png",
-      "sha256": "5fb19332ddc53a0b305abf95ee5f7b599e70f5faff04e59b7bcfe9cd913959a1",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--lava--mobile--changed-surface.png",
+      "sha256": "5f00934eb646595d197ffa667b037bc7c48ffae0bf21f3910bfd2883614f61a0",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     },
     {
@@ -8231,13 +8321,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-14T22-50-30-579Z-0d10f381e4c43822--stats-ecosystem--high-contrast--mobile.png",
-      "sha256": "fc391a13ba578e672fb9a0c30f57f09f283cc773ccde1827f0c9d95d89660440",
-      "page": "/stats/ecosystem/",
-      "state": "page",
+      "file": "2026-12-15T00-57-10-787Z-e3a1e69978a0b057--home--high-contrast--mobile--changed-surface.png",
+      "sha256": "01f901dd3d43e14aeb764498adae7e21ef37055f4bba1763b17e4ef84c5d59e5",
+      "page": "/",
+      "state": "changed-surface",
       "inspection": {
         "mode": "manual",
-        "reviewer": "Codex desktop and mobile rendered review"
+        "reviewer": "image-capable agent"
       }
     }
   ]

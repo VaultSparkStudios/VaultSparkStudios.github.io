@@ -26,7 +26,7 @@ for (const [choice, reaction] of [['useful','useful'],['mixed','ok'],['not_usefu
   test('browser submits schema-compatible '+choice+' without identifiers', async ({ page }) => {
     await fixture(page);
       await page.locator('[data-member-studio-vote="'+choice+'"]').click();
-      await page.waitForFunction(() => document.querySelector('[role="status"]').textContent.startsWith('Signal received.'));
+      await page.waitForFunction(() => document.querySelector('[role="status"]').textContent.startsWith('Thanks for your feedback.'));
       assert.deepEqual(await page.evaluate(() => window.calls), [[{path:'/vault-member/',reaction}]]);
       assert.equal(await page.locator('button:disabled').count(),3);
   });
@@ -46,7 +46,7 @@ test('failed request permits retry and success disables duplicate votes',async({
   await page.waitForFunction(()=>document.querySelector('[role="status"]').textContent.startsWith('Could not send'));
   assert.equal(await page.locator('button:enabled').count(),3);
   await page.locator('[data-member-studio-vote="mixed"]').click();
-  await page.waitForFunction(()=>document.querySelector('[role="status"]').textContent.startsWith('Signal received.'));
+  await page.waitForFunction(()=>document.querySelector('[role="status"]').textContent.startsWith('Thanks for your feedback.'));
   assert.equal(await page.evaluate(()=>window.calls.length),2);
   assert.equal(await page.locator('button:disabled').count(),3);
 });

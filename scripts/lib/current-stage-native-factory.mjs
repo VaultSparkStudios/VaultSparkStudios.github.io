@@ -67,7 +67,7 @@ export async function assertAuthenticatedAdminResponse(response,pageUrl,sourceCo
  return {route:'/investor-portal/admin/',authenticatedCustomOriginParityVerified:true,rawHtmlEqualityClaimed:false};
 }
 async function observePositiveSurface(runtime,observer,page,audience,production,report){
- if(audience==='member'){await page.locator('#dashboard-view').waitFor({state:'visible',timeout:20000});return observer.assertUi();}
+ if(audience==='member'){await page.locator('#dashboard-view').waitFor({state:'visible',timeout:20000});return observer.assertUi(20000);}
  await page.locator('#investor-main').waitFor({state:'visible',timeout:20000});await observer.drain();
  if(production&&observer.accessKind()==='admin'){
   const response=await page.goto(PRODUCTION_TARGET.stage+'/investor-portal/admin/',{waitUntil:'domcontentloaded',timeout:30000});
@@ -96,6 +96,14 @@ async function runCase(runtime,installer,audience,pair,directory,channel,phase='
   await bracket();if(!production){boundaries=await probeCallbackContext({execute:true,includeAnonymous:true});
   need(boundaries.passed===true&&boundaries.authenticatedAcceptance===false&&boundaries.ownedCallbackCleanupVerified===6&&boundaries.providerRedirectsFollowed===0,'callback-boundary-probe');}
   live=mode==='headless-totp'?await launchCurrentBrowser(ROOT,runtime.browserRuntime,channel):await launchManualSigninBrowser(ROOT,runtime.browserRuntime,channel,actorReadiness);const page=await live.context.newPage();page.setDefaultTimeout(20000);
+  if(audience==='member'){
+   const releaseNotice=page.locator('#whats-new-modal #whats-new-close-btn');
+   await page.addLocatorHandler(releaseNotice,async close=>{
+    const current=new URL(page.url());
+    need(current.origin===site.stage&&current.pathname==='/vault-member/','release-notice-member-origin');
+    await close.click({timeout:5000});
+   },{times:2});
+  }
   observer=attach(page,plan(audience,'signin'),pair);
   const completeSignin = async phase => {
    if (mode === 'headed-manual-passkey') await waitForManualPasskey(page,observer,audience,phase);
@@ -103,22 +111,24 @@ async function runCase(runtime,installer,audience,pair,directory,channel,phase='
    else { await enter(page); await observer.waitIdentity(120000); }
    await observer.validateNativeLifecycle();
   };
+  const profileUrl=site.stage+(audience==='investor'?'/investor-portal/updates/':plan(audience,'signin').profile);
+  const observeProfile=async()=>{
+   if(audience==='investor'||page.url()!==profileUrl)await page.goto(profileUrl,{waitUntil:'domcontentloaded',timeout:30000});
+   return observePositiveSurface(runtime,observer,page,audience,production,report);
+  };
   await page.goto(site.stage+plan(audience,'signin').entry,{waitUntil:'domcontentloaded',timeout:30000});
   await clickOrdinarySignin(page,audience,site);
   await observer.drain();need(observer.project().holdReasons.length===0,'provider-authorization-held');
   // A real provider-owned sign-in must complete this normal PKCE/callback flow.
   // Both modes use a fresh context with no imported session or credentials.
   await completeSignin('initial');
-  const profile=audience==='investor'?'/investor-portal/updates/':'/vault-member/';
-  await page.goto(site.stage+profile,{waitUntil:'domcontentloaded',timeout:30000});
-  positive=await observePositiveSurface(runtime,observer,page,audience,production,report);
+  positive=await observeProfile();
   controls=await check(page);
   choice=await choose(page,observer,mode);
   // Chooser visibility is insufficient: complete ordinary reauthentication as
   // the SAME original actor, verify its SDK bridge/private UI again, then logout.
   await completeSignin('account-choice');
-  await page.goto(site.stage+profile,{waitUntil:'domcontentloaded',timeout:30000});
-  positive=await observePositiveSurface(runtime,observer,page,audience,production,report);
+  positive=await observeProfile();
   controls=await check(page);logout=await signout(page,observer,live.context);
   await observer.finalize();live.verifyRuntime();await bracket();finished=true;
   if(!production&&audience==='member')stageActorId=observer.stageFixtureUserId();

@@ -37,8 +37,14 @@ const SHELL_ASSETS = [
   // Portal releases must reach browsers that still cache the mutable source
   // URLs for a week. Keep their existing execution order and publish new keys.
   { key: 'memberPortalLogic', source: 'vault-member/portal-logic.js', stem: 'portal-logic.shell', attribute: 'src' },
+  { key: 'memberPortalCore', source: 'vault-member/portal-core.js', stem: 'portal-core.shell', attribute: 'src' },
+  { key: 'memberPortalLoop', source: 'vault-member/portal-loop.js', stem: 'portal-loop.shell', attribute: 'src' },
+  { key: 'memberPortalChallenges', source: 'vault-member/portal-challenges.js', stem: 'portal-challenges.shell', attribute: 'src' },
+  { key: 'memberPortalFeatures', source: 'vault-member/portal-features.js', stem: 'portal-features.shell', attribute: 'src' },
+  { key: 'memberPortalFeedback', source: 'vault-member/portal-feedback.js', stem: 'portal-feedback.shell', attribute: 'src' },
   { key: 'memberPortalDashboard', source: 'vault-member/portal-dashboard.js', stem: 'portal-dashboard.shell', attribute: 'src' },
   { key: 'memberPortalStyle', source: 'vault-member/portal.css', stem: 'portal.shell', attribute: 'href' },
+  { key: 'seasonsRivals', source: 'assets/seasons-rivals.js', stem: 'seasons-rivals.shell', attribute: 'src' },
   { key: 'investorTheme', source: 'assets/investor-theme.css', stem: 'investor-theme.shell', attribute: 'href' },
   { key: 'investorExperience', source: 'assets/investor-experience.js', stem: 'investor-experience.shell', attribute: 'src' },
   // Account journeys must update for returning browsers as one consistent release.
@@ -271,7 +277,13 @@ const RANK_THEME_CSS = '.site-header .vs-rank-orb-anon::before{border-color:var(
 
 const DESKTOP_BRAND_CSS = '@media(min-width:1025px){.site-header .brand small,.site-header .brand .brand-suffix{display:none}}@media(min-width:1025px) and (max-width:1450px){.site-header .brand{gap:.45rem}.site-header .brand img{width:36px;height:36px}.site-header .brand>span{font-size:.9rem}.site-header .brand small{font-size:.6rem;letter-spacing:.04em}.site-header .nav{gap:.4rem}.site-header .nav-center a{font-size:.82rem;padding-inline:.25rem}.site-header .nav-right{gap:.35rem}.site-header .nav-signin{padding-inline:.35rem}}@media(min-width:1451px){.site-header .container{width:min(calc(100% - 2rem),1360px)}.site-header .brand small{display:block}.site-header .brand .brand-suffix{display:inline}}';
 
-const RESPONSIVE_CRITICAL_SHELL_CSS = (CRITICAL_SHELL_CSS + RANK_THEME_CSS + DESKTOP_BRAND_CSS)
+const DISCOVERY_NAV_CSS =
+  '#nav-menu>a.nav-discovery{display:inline-flex;align-items:center;justify-content:center;gap:.42rem;min-height:44px;padding:0 .56rem;border:1px solid #59b7b0;border-radius:10px;background:#10282c;color:#e7fffb;font-weight:750;letter-spacing:.045em;text-transform:uppercase}' +
+  '#nav-menu>a.nav-discovery::before{content:"";width:.42rem;height:.42rem;flex:none;background:currentColor;transform:rotate(45deg)}' +
+  '@media(min-width:1025px) and (max-width:1231px){:root{--nav-height:110px}.site-header .nav{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:58px 44px;align-content:center;gap:.25rem .8rem}.site-header .brand{grid-area:1/1}.site-header .nav-right{grid-area:1/2}#nav-menu{grid-area:2/1/3/-1}}' +
+  '@media(min-width:1232px) and (max-width:1450px){#nav-menu>a.nav-discovery{gap:.32rem;padding-inline:.4rem;font-size:.77rem;letter-spacing:.02em}.site-header .nav-right .button.button-sm{padding-inline:.7rem}}';
+
+const RESPONSIVE_CRITICAL_SHELL_CSS = (CRITICAL_SHELL_CSS + RANK_THEME_CSS + DESKTOP_BRAND_CSS + DISCOVERY_NAV_CSS)
   .replace('.brand{display:inline-flex;align-items:center;gap:.85rem;font-weight:700;flex-shrink:0}', '.brand{display:inline-flex;align-items:center;gap:.85rem;font-weight:700;flex-shrink:0;min-height:44px}')
   .replace('.hamburger{display:none}', '.hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;border:0;background:transparent;padding:0}')
   .replace('.hero-ticker{min-height:42px;', '.hero-ticker{min-height:44px;')

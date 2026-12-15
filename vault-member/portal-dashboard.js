@@ -41,7 +41,7 @@
       const focused=document.activeElement, focusedId=focused?.dataset?.vaultSave, focusedRoot=focused?.closest('#vault-saved')?saved:directory;
       const selected = _vaultDestinations.filter(item => favorites.includes(item.id));
       saved.replaceChildren(...selected.map(item => vaultDestinationNode(item, true)));
-      if (!selected.length) { const p = document.createElement('p'); p.className='vault-home-empty'; p.textContent='Star the areas, games and projects you love. They’ll be waiting here next time.'; saved.append(p); }
+      if (!selected.length) { const p = document.createElement('p'); p.className='vault-home-empty'; p.textContent='Save a game, project, or studio page to find it here next time.'; saved.append(p); }
       document.getElementById('vault-saved-count').textContent = selected.length ? '· '+selected.length : '';
       const query = document.getElementById('vault-destination-search').value.trim().toLocaleLowerCase();
       const visible = _vaultDestinations.filter(item => (_vaultHomeFilter === 'all' || item.kind === _vaultHomeFilter) && (item.name+' '+item.detail).toLocaleLowerCase().includes(query));
@@ -433,7 +433,7 @@
               const c = challenges[0];
               titleEl.textContent = c.title + (c.points ? ' (+' + c.points + ' pts)' : '');
             } else {
-              titleEl.textContent = 'No active challenges right now — check back soon.';
+              titleEl.textContent = 'No challenges are open right now.';
               const btn = document.getElementById('dlw-challenge-btn');
               if (btn) btn.style.display = 'none';
             }
@@ -1114,7 +1114,7 @@
         container.appendChild(strip);
       }
       const header = '<div class="chronicle-day-header">Your feedback that shipped</div>';
-      const quiet = header + '<div class="pulse-empty">No shipped changes tied to your feedback yet — keep the signals coming.</div>';
+      const quiet = header + '<div class="pulse-empty">No published release notes are linked to your feedback yet.</div>';
 
       const own = readOwnPageFeedback();
       let receipts = [];
@@ -1974,7 +1974,7 @@
         const sectionHtml = sections.map(function (section) {
           return '<div style="padding:0.85rem 0.95rem;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">'
             + '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--text);margin-bottom:0.38rem;">' + escHtml(section.heading || 'Dispatch') + '</div>'
-            + '<div style="font-size:0.86rem;line-height:1.65;color:var(--muted);">' + escHtml(section.body || 'No signal yet.') + '</div>'
+            + '<div style="font-size:0.86rem;line-height:1.65;color:var(--muted);">' + escHtml(section.body || 'No briefing details have been published.') + '</div>'
             + '</div>';
         }).join('');
 
@@ -1984,8 +1984,8 @@
               return '<a href="' + escHtml(reveal.href || '/studio-pulse/') + '" style="display:block;padding:0.85rem 0.95rem;border-radius:14px;background:rgba(31,162,255,0.06);border:1px solid rgba(31,162,255,0.18);text-decoration:none;">'
                 + '<div style="display:flex;justify-content:space-between;gap:0.75rem;align-items:flex-start;">'
                 + '<div>'
-                + '<div style="font-size:0.86rem;font-weight:700;color:var(--text);">' + escHtml(reveal.title || 'Sealed Signal') + '</div>'
-                + '<div style="font-size:0.79rem;line-height:1.6;color:var(--muted);margin-top:0.2rem;">' + escHtml(reveal.description || 'No signal on that reveal yet.') + '</div>'
+                + '<div style="font-size:0.86rem;font-weight:700;color:var(--text);">' + escHtml(reveal.title || 'Studio reveal') + '</div>'
+                + '<div style="font-size:0.79rem;line-height:1.6;color:var(--muted);margin-top:0.2rem;">' + escHtml(reveal.description || 'No reveal details have been published.') + '</div>'
                 + '</div>'
                 + '<div style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--text);white-space:nowrap;">Reveals ' + escHtml(revealDate) + '</div>'
                 + '</div>'

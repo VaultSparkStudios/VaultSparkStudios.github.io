@@ -25,7 +25,7 @@
  *    can be re-verified, not merely claimed.
  */
 
-import { discoveryClaimFindings } from './discovery-desk.mjs';
+import { discoveryClaimFindings, hasVerifiedDiscoveryUpdate } from './discovery-desk.mjs';
 import crypto from 'node:crypto';
 import { escapeXml, wrapTitle } from './og-template.mjs';
 import { motifKeys, SATIRE_CARTOON_KIND, SATIRE_CARTOON_STYLES, satireCartoonArtSource } from './news-memes.mjs';
@@ -1166,11 +1166,11 @@ export function followUpVerdict(story, prior) {
   const priorUrls = new Set((prior.facts || []).map((f) => f?.sourceUrl).filter(Boolean));
   const newSources = [...new Set((story?.facts || []).map((f) => f?.sourceUrl).filter(Boolean))]
     .filter((u) => !priorUrls.has(u));
-  if (!newSources.length) {
-    return { ok: false, reason: `cites no source that "${prior.slug}" did not already cite`, newSources };
-  }
   if (normalizedHeadline(story?.headline) && normalizedHeadline(story?.headline) === normalizedHeadline(prior.headline)) {
     return { ok: false, reason: `repeats the headline of "${prior.slug}" exactly — a follow-up must read as a new piece`, newSources };
+  }
+  if (!newSources.length && !hasVerifiedDiscoveryUpdate(story, prior)) {
+    return { ok: false, reason: `cites no source that "${prior.slug}" did not already cite`, newSources };
   }
   return { ok: true, newSources };
 }

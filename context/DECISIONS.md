@@ -1611,3 +1611,7 @@ Offline conformance found zero Absolute gaps. CANON-045 remains open for the nat
 ## D-S426.3 — Keep release qualification bound to the tested tag — December 14, 2026
 
 The release tag carries the reviewed stats receipt and passed all three required workflows. Main includes subsequent automated feeds and the closeout records. The closeout follows D-S421.4 and D-S423.3 with direct write-back and the normal Git hooks. The executed suite and release evidence apply to the tested tag.
+
+## D-S426.4 — Ignition participation threshold — December 14, 2026
+
+The founder selected a minimum of 100 distinct production members with completed profiles, excluding founder, staff, and test accounts. Verify that count before scheduling a new Ignition competitive window. The new window has its own standings and retains the original season results and earned Vault Points. A launch date is pending.

@@ -15,21 +15,28 @@
         const { data, error } = await VSSupabase.rpc('get_season_pass');
         if (error) throw new Error(error.message);
 
-        if (!data || !data.season) {
-          el.innerHTML = '<p class="season-no-data">No active season right now. The next season is announced before it starts.</p>';
+        const season = data?.season;
+        const ended = season?.end_at && Date.parse(season.end_at) <= Date.now();
+        const pending = (!season || ended)
+          ? window.VSSeasons?.pendingSeason?.(await window.VSSeasons?.loadSeasons?.())
+          : null;
+        const pendingCard = pending
+          ? `<div class="ss-next"><span class="ss-next-eyebrow">${escHtml(pending.label)} · pending</span><span>${escHtml(pending.requirement)}</span></div>`
+          : '';
+
+        if (!season) {
+          el.innerHTML = pendingCard || '<p class="season-no-data">No active season right now. The next season is announced before it starts.</p>';
           return;
         }
 
         // get_season_pass() returns { season, user_xp, tiers }. The client read
         // a field the RPC never sent, so season XP always showed 0.
-        const { season, tiers } = data;
+        const { tiers } = data;
         const xp = Number(data.user_xp ?? (_currentMember && _currentMember.season_xp) ?? 0) || 0;
         const tierList = Array.isArray(tiers) ? tiers.slice().sort((a, b) => a.xp_required - b.xp_required) : [];
         const maxXp = tierList.length ? tierList[tierList.length - 1].xp_required : 1;
         const barPct = Math.min(100, Math.round((xp / Math.max(1, maxXp)) * 100));
         const nextTier = tierList.find(t => xp < t.xp_required) || null;
-        const ended = season.end_at && Date.parse(season.end_at) <= Date.now();
-
         const endDate = season.end_at ? new Date(season.end_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
 
         const tiersHtml = tierList.map(tier => {
@@ -67,7 +74,8 @@
 
           <div class="season-tier-label">Season tiers · recognition</div>
           <p class="season-tier-note">Tiers are season recognition: a badge, a title and a permanent record. Vault Point rewards for the season are shown on your dashboard standings.</p>
-          ${tiersHtml || '<p class="season-no-data">Tiers for this season are not published yet.</p>'}`;
+          ${tiersHtml || '<p class="season-no-data">Tiers for this season are not published yet.</p>'}
+          ${pendingCard}`;
       } catch (err) {
         if (el) el.innerHTML = `<p class="season-error">Could not load the season pass. Try again later.</p>`;
       }
@@ -404,7 +412,7 @@
           .limit(10);
 
         if (!items || items.length === 0) {
-          el.innerHTML = '<div class="pulse-empty">No transmissions yet. Stand by.</div>';
+          el.innerHTML = '<div class="pulse-empty">No studio announcements yet.</div>';
         } else {
           el.innerHTML = '<div class="pulse-feed">' + items.map(renderPulseItem).join('') + '</div>';
         }
@@ -871,7 +879,7 @@
       const btn      = document.getElementById('admin-pulse-btn');
       const schedOn  = document.getElementById('admin-pulse-schedule-toggle').checked;
       const schedVal = document.getElementById('admin-pulse-schedule-time').value;
-      if (!msg) { showAdminFeedback(fb, 'Signal text required', false); return; }
+      if (!msg) { showAdminFeedback(fb, 'Enter announcement text', false); return; }
       if (schedOn && !schedVal) { showAdminFeedback(fb, 'Pick a schedule time', false); return; }
       if (schedOn && new Date(schedVal) <= new Date()) { showAdminFeedback(fb, 'Schedule time must be in the future', false); return; }
       btn.disabled = true; fb.className = 'admin-feedback show'; fb.textContent = schedOn ? 'Scheduling…' : 'Broadcasting…';
@@ -884,7 +892,7 @@
         document.getElementById('admin-pulse-schedule-toggle').checked = false;
         document.getElementById('admin-pulse-schedule-time').value = '';
         document.getElementById('admin-pulse-schedule-wrap').style.display = 'none';
-        showAdminFeedback(fb, schedOn ? 'Signal scheduled ✓' : 'Signal broadcast ✓', true);
+        showAdminFeedback(fb, schedOn ? 'Announcement scheduled ✓' : 'Announcement published ✓', true);
       } catch (err) {
         showAdminFeedback(fb, 'Error: ' + (err.message || 'unknown'), false);
       } finally {

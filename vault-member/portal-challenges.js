@@ -329,7 +329,7 @@
         if (error || !polls || polls.length === 0) {
           el.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--dim);">
             <div style="font-size:2.5rem;margin-bottom:0.75rem;">🗳️</div>
-            <div style="font-size:0.9rem;line-height:1.6;">No active polls right now. Check back soon — the studio posts polls regularly to get your input on game decisions and community direction.</div>
+            <div style="font-size:0.9rem;line-height:1.6;">No polls are open right now. Open votes will appear here.</div>
           </div>`;
           return;
         }
