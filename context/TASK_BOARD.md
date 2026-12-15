@@ -1,34 +1,19 @@
-## Session 426 — Desk production recovery and staging evidence
 
-- [x] Restore the Desk release while retaining the complete production history.
-- [x] Check the live staging receipt, history, and continuity summary for the same immutable candidate.
-- [x] Verify the pinned candidate checks, direct main push, and Desk production readback.
-- [ ] Qualify the current native staging installer and complete genuine member and investor journeys before full-application promotion.
-- [x] Set the Ignition relaunch threshold at 100 distinct production members with completed profiles, excluding founder, staff, and test accounts.
-- [ ] Verify the eligible count and prepare a new Ignition window with its own standings. Retain completed results and earned Vault Points.
-- [ ] Cover notable Discovery research updates in The Desk. Prioritize substantive changes, explain the evidence, and link every story to its public record.
-- [ ] Redesign the signed-in Vault dashboard and every member tab. Give members clear next actions and replace generic signal copy with specific VaultSpark language.
-- [ ] [SIL] Measure ledger size headroom during scheduled release preflight so growth is visible before the write limit.
 
+## Session 427 — Application release
+
+- [x] Install and verify the Discovery links and redesigned Vault on staging.
+- [ ] Complete member and investor Obelisk journeys, then verify production.
+- [ ] Verify 100 eligible members before scheduling Ignition. See D-S426.4.
+- [ ] [SIL] Check ledger headroom and reusable exact-source receipts.
+## Session 426 — Desk release recovery
+
+- [x] Restore complete Desk history, verify staging continuity, push main, and read back production.
+- [x] Add Discovery reporting on substantive findings and redesign the Vault dashboard and tabs.
 ## Session 425 — Supported release reliability
 
-- [x] Check Desk copy before capturing a publishable edition.
-- [x] Separate dated cadence validation and current cadence.
-- [x] Remove the companion testing link and verify both public corpus aliases.
-- [ ] Qualify current staging identity installation and verify positive account acceptance.
-- [x] Confirm the immutable staging receipt, history, and continuity summary agree after the publisher correction. Verified in S426.
-- [x] [SIL] Verify one normal scheduled edition traverses the new pre-publication check and reaches the production feed. The December 14 edition passed the scheduled writer, then reached production through the repaired staging-first workflow in S426.
-- [ ] [SIL] Investigate a reusable exact-source release receipt for data-backed page states.
-
-
-
-## Session 424 — Desk recovery
-
-- [x] Confirm previous release and closeout on main and sample the S423 public changes.
-- [x] Recover and verify the delayed Discovery edition on staging and production.
-- [x] Exercise the scheduled publication copy gate before the corpus leaves the writer job. Shipped in S425.
-- [x] Separate the dated freshness report check from the current daily cadence check. Shipped in S425.
-- [ ] Genuine staging passkey, account, and logout evidence for full application promotion.
+- [x] Gate Desk copy, separate dated checks from live cadence, and verify both public corpus aliases.
+- [x] Verify staging continuity and the scheduled December 14 edition through production in S426.
 ## Sessions 422-423 — page readiness release — December 12, 2026
 
 - [x] Release the S422 page work: CI, staging and production content lane (release-s423-3031be7, live readback).
@@ -847,7 +832,6 @@ Verification, S281 (do not re-derive):
 - [x] **[GENIUS][COHESION] Extend gravity onto the `/games/` and `/universe/` hubs** — **DONE S92**: `/games/` and `/universe/` now mount `pathways-router.js` with context-specific four-card intent routing before their existing related rails; `pathways-router.js` understands `games` and `universe` contexts. Verification: `npm run build:check`, `npm run smoke:http`, `node scripts/csp-audit.mjs`, and `node --check assets/pathways-router.js`.
 - [ ] **[OPS] Annual Stripe activation once keys exist** — replace the annual placeholder path only after the real Stripe annual plan keys are created.
 - [ ] **[OPS] CF Worker automation unblock** — add `CF_WORKER_API_TOKEN` so Worker deploys stop depending on local Wrangler auth.
-
 ## Next (prior)
 
 - [ ] **Per-form Web3Forms keys** — create 3 separate keys in Web3Forms dashboard (join/, contact/, data-deletion/) for per-form lead tracking; update access_key values in each HTML [low priority]
