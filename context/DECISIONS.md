@@ -1615,3 +1615,7 @@ The release tag carries the reviewed stats receipt and passed all three required
 ## D-S426.4 — Ignition participation threshold — December 14, 2026
 
 The founder selected a minimum of 100 distinct production members with completed profiles, excluding founder, staff, and test accounts. Verify that count before scheduling a new Ignition competitive window. The new window has its own standings and retains the original season results and earned Vault Points. A launch date is pending.
+
+## D-S427.1 — Keep a validated rank report during build-time service failures — December 15, 2026
+
+The public build may retain an existing report during a network failure, timeout, rate limit or upstream server failure. The report must pass the existing freshness, schema and current-month checks. The retained file keeps its original bytes and date. Invalid responses and other client errors still stop the build. A standalone refresh reports request failure directly.

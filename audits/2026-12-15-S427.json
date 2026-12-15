@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.3",
+  "session": 427,
+  "date": "2026-12-15",
+  "agent": "codex",
+  "candidate": "2c8b24dbc88eaea01744ea128e5ed3e4ab1f0d85",
+  "releaseTag": "release-s427-website-2c8b24d",
+  "mainLanding": "00a1663c131baa626450d3a730c27d9071001dca",
+  "scope": "Discovery navigation, Desk discovery reporting, member dashboard, agent files and staged application release",
+  "staging": {
+    "installId": "20261215084526",
+    "publicSmoke": {
+      "environment": "stage",
+      "source": "2c8b24dbc88eaea01744ea128e5ed3e4ab1f0d85",
+      "featured": [
+        "StatVault",
+        "MindFrame",
+        "VEILOS",
+        "Vorn",
+        "Franchise Architect"
+      ],
+      "discoveryArticles": 3,
+      "reviewedArtAndSourceOrder": 6,
+      "menu": "desktop + mobile + footer"
+    }
+  },
+  "requiredWorkflows": [
+    {
+      "name": "Lighthouse CI",
+      "id": 49499287774,
+      "conclusion": "success"
+    },
+    {
+      "name": "Accessibility Audit",
+      "id": 49499280278,
+      "conclusion": "success"
+    },
+    {
+      "name": "E2E Test Suite",
+      "id": 49499272997,
+      "conclusion": "success"
+    }
+  ],
+  "production": {
+    "observedSource": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
+    "promotionAttempted": false
+  },
+  "fullApplicationReleaseAccepted": false,
+  "blocker": "The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production."
+}

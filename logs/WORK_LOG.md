@@ -928,3 +928,10 @@ The live staging receipt and its ledger agreed at depth 218 while the served sum
 - Immutable staging installed 4579 files. The served receipt facbe75d9315cac3c8783b1a, ledger depth 220, and continuity summary 2dd2bdb8c037f2fffd0e9eb0 agree for source f7b2ee2d1.
 - Cloudflare Pages run 49241409668 restored the Desk edition. The feed matched on both origins, and the article matched after accounting for the public domain's Cloudflare response additions. Final receipt 76bc3de2254d7e2c719f7cc6514c7f728e6545c49b1cd6a2d4b902a1d854804b retained 249 previous content paths and all original deployment history bytes.
 - Full release status remains partial. Full application promotion requires current-source native staging qualification and genuine Windows Hello member and investor sign-in and sign-out.
+
+### Session 427 — December 15, 2026 — Discovery and Vault release verification
+
+- Staging served 2c8b24dbc after immutable install 20261215084526. Verified the desktop and mobile navigation in seven themes, followed by a live smoke check of Discovery links, The Desk coverage and the agent files.
+- All three hosted release checks passed for 2c8b24dbc in runs 49499287774, 49499280278, 49499272997. Earlier hosted runs hit temporary leaderboard service failures. Candidate builds now retain only a validated same-month rank report within its existing freshness window during request failures. The report keeps its original timestamp.
+- Obelisk accepted the first member sign-in and the browser reached the application session. Dashboard confirmation failed afterward. The release checker now starts reading selected responses immediately and ignores unrelated directory queries. All 92 native verification unit cases passed. Obelisk received a signed Ark report on discovering the authenticator option from an isolated browser. Recipient application remains unverified.
+- Production serves 69b4772b1. The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production.

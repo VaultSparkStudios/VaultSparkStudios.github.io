@@ -8,12 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 8 totals): 835 · 802 · 799 · 800 · 791 · 810 · 824 · 829 (↑)
-Avgs — 3: 821 | 5: 810.8 | 10: 836.8 | 25: 897.8 | v3 all: 927
-Velocity trend: → | Protocol velocity: → | Debt: ↓
+Sparkline (last 8 totals): 802 · 799 · 800 · 791 · 810 · 824 · 829 · 829
+Avgs — 3: 827.3 | 5: 816.6 | 10: 825.8 | 25: 893.6 | v3 all: 925.2
+Velocity trend: → | Protocol velocity: → | Debt: →
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-14 | Session 426 | Total: 829/1000 | Velocity: 2
-  └ S426 arc: The Desk recovered in production. The immutable staging receipt and summary agree. Full account acceptance remains open.
+Last session: 2026-12-15 | Session 427 | Total: 829/1000 | Velocity: 2
+  └ S427 arc continuation. Main and public staging are verified. Production acceptance is open.
 ─────────────────────────────────────────────────────────────────────
 <!-- rolling-status-end -->
 
@@ -2630,3 +2630,24 @@ Velocity: 2. Visitor engagement remains unmeasured. Release health and momentum 
 ### Session 426 addendum — Closeout signal reconciliation
 
 The closeout shows the two delivered outcomes. The December 8 build diagnostic is preserved as historical evidence, and the December 14 exact-candidate checks and unit results are recorded in the session audit.
+
+## Session 427 — December 15, 2026 — staged application and public content
+
+**Total:** 829/1000
+
+Velocity: 2. The ten category scores carry forward. Release checks passed and staging was verified, while full account and production evidence remains open. Engagement measurement remains open.
+
+| Category | Score |
+|---|---|
+| Dev Health | 91 |
+| Creative Alignment | 85 |
+| Momentum | 87 |
+| Engagement | 71 |
+| Process Quality | 74 |
+| Cross-Repo Coherence | 84 |
+| Security Posture | 86 |
+| Ecosystem Integration | 86 |
+| Capital Efficiency | 75 |
+| Automation Coverage | 90 |
+
+**Brainstorm:** Keep the exact candidate, hosted checks and physical install ID in one checkpoint before the manual verification window. Capture the initial handshake state separately from the subsequent sign-out test. The checkpoint task is on the task board.

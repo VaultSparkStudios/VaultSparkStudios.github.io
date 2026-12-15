@@ -1,3 +1,7 @@
+## Session 427 truth refresh — December 15, 2026
+
+Staging served 2c8b24dbc after immutable install 20261215084526. All three hosted release checks passed for 2c8b24dbc in runs 49499287774, 49499280278, 49499272997. Public stage readback confirms Discovery placement, footer, six illustrated Desk stories and agent corpus aliases. Production served 69b4772b1 on independent readback. The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production.
+
 ## Session 426 truth refresh — December 14, 2026
 
 Immutable staging installed 4579 files. The served receipt facbe75d9315cac3c8783b1a, ledger depth 220, and continuity summary 2dd2bdb8c037f2fffd0e9eb0 agree for source f7b2ee2d1. Cloudflare Pages run 49241409668 restored the Desk edition. The feed matched on both origins, and the article matched after accounting for the public domain's Cloudflare response additions. Final receipt 76bc3de2254d7e2c719f7cc6514c7f728e6545c49b1cd6a2d4b902a1d854804b retained 249 previous content paths and all original deployment history bytes.

@@ -1,3 +1,11 @@
+## Session 427 — Discovery, The Desk and the Vault — December 15, 2026
+
+Staging served 2c8b24dbc after immutable install 20261215084526. Discovery is a first-level link immediately after Resources in the desktop header and mobile menu. Its label is smaller than Resources. The cyan treatment and footer link are visible on staging. Staging shows separate newsroom and Science, Research and Discovery coverage, with verified research links, six restored story illustrations and source notes beneath The Desk’s Take. The studio agent files and their aliases reflect the current homepage feature list.
+
+The Vault has a redesigned dashboard and tabs. A new Ignition window requires 100 eligible production members with completed profiles. Founder, staff and test accounts are excluded, and historical results are retained.
+
+All three hosted release checks passed for 2c8b24dbc in runs 49499287774, 49499280278, 49499272997. Production continues to serve 69b4772b1. The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production.
+
 ## Session 426 — Desk production recovery and staging evidence — December 14, 2026
 
 The Desk release reader accepts the Pages asset limit and reads the full ledger twice. New history rows bind the prepared Desk artifact by digest. The current public receipt carries the complete artifact, and historical rows and receipt IDs were preserved.

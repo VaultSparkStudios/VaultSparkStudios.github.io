@@ -3,7 +3,9 @@
 ## Session 427 — Application release
 
 - [x] Install and verify the Discovery links and redesigned Vault on staging.
-- [ ] Complete member and investor Obelisk journeys, then verify production.
+- [x] Move Discovery after Resources, balance the label size, and verify the exact staged candidate and its hosted checks.
+- [ ] [BLOCKER] Production serves 69b4772b1. The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production.
+- [ ] [SIL] Record candidate and physical-root evidence together so a retry starts from the installed source.
 - [ ] Verify 100 eligible members before scheduling Ignition. See D-S426.4.
 - [ ] [SIL] Check ledger headroom and reusable exact-source receipts.
 ## Session 426 — Desk release recovery
