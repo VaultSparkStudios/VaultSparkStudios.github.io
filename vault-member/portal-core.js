@@ -831,4 +831,3 @@
       on('card-copy-link-btn', 'click', function () { VS.copyInviteLink(); });
       on('card-modal-close-btn','click',function () { if (typeof dismissCardModal === 'function') dismissCardModal(); });
     })();
-
