@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-51e960fb7ef00ceb';
+const CACHE_NAME = 'vaultspark-shell-d39e8b4da34e94f3';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -33,7 +33,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/spark-compass.shell-1220404832.js',
   '/assets/spark-compass.shell-59bed42877.css',
   '/assets/pwa-install.shell-30b48f0ae6.js',
-  '/assets/style.shell-cc3cc2aee9.css',
+  '/assets/style.shell-f1c050b6bd.css',
   '/assets/news-desk.shell-6bea3d432e.css',
   '/assets/news-article.shell-04db2fa975.css',
   '/assets/theme-toggle.shell-c2c9a3a78c.js',
@@ -42,7 +42,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/nav-sheet.shell-4c66388a8b.js',
   '/assets/supabase-client.shell-bd7ccf3b3d.js',
   '/vault-member/portal-logic.shell-7928261818.js',
-  '/vault-member/portal-core.shell-db10d1d580.js',
+  '/vault-member/portal-core.shell-94cf966fda.js',
   '/vault-member/portal-loop.shell-4c8fb6da27.js',
   '/vault-member/portal-challenges.shell-35f19e2761.js',
   '/vault-member/portal-features.shell-4cca23d682.js',
@@ -199,7 +199,7 @@ const NON_CACHEABLE_SHELL_SOURCES = [
 ];
 const STATIC_ASSETS = [
   '/',
-  '/assets/style.shell-cc3cc2aee9.css',
+  '/assets/style.shell-f1c050b6bd.css',
   '/assets/shell-health.shell-0995bd7945.js',
   '/assets/ambient-core.shell-c98bd9ed3b.js',
   '/assets/ambient-feature.shell-dbfd95a4bb.js',

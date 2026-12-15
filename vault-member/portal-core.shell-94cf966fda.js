@@ -542,8 +542,13 @@
 
     function scrollMemberWorkspace(target) {
       if (!target) return;
+      const header = document.querySelector('.site-header');
+      const margin = Number.parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+      const spacing = Number.parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+      const clearance = Math.max(margin, (header?.getBoundingClientRect().bottom || 0) + spacing);
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+      window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - clearance,
+        behavior: reduceMotion ? 'instant' : 'smooth' });
     }
 
     function switchDashTab(which, { scroll = true, focusPanel = false, remember = true } = {}) {

@@ -140,6 +140,10 @@ test('signed-in workspace shows identity and gives every ordinary section an acc
   await f.page.emulateMedia({ reducedMotion:'reduce' });
   for (const width of [320, 430, 1280]) {
     await f.page.setViewportSize({ width, height:820 });
+    // Simulate a narrow header that grows beyond its nominal height after text wraps.
+    await f.page.locator('.site-header .nav').evaluate((nav, width) => {
+      nav.style.minHeight = width === 320 ? '180px' : '';
+    }, width);
     for (const name of names) {
       await leaf(name).click();
       assert.equal(await leaf(name).getAttribute('aria-controls'), 'dash-pane-' + name);
@@ -147,12 +151,13 @@ test('signed-in workspace shows identity and gives every ordinary section an acc
       assert.equal(await f.page.locator('#dashboard-view [role="tabpanel"]:visible').count(), 1);
       assert.equal(await panel(name).isVisible(), true, name + ' is visible at ' + width + 'px');
       if (name === 'seasonpass') await panel(name).getByText(/100 distinct Vault Members/).waitFor({ state:'visible' });
-      const unobstructed = await f.page.evaluate(() => {
+      await f.page.waitForFunction(() => {
         const header = document.querySelector('.site-header')?.getBoundingClientRect();
         const nav = document.querySelector('.member-nav')?.getBoundingClientRect();
-        return header && nav && nav.top >= header.bottom - 1;
+        return header && nav && nav.top >= header.bottom - 1 && nav.top < window.innerHeight;
+      }, null, { timeout:2500 }).catch(error => {
+        throw new Error('The ' + name + ' tab did not clear the sticky header at ' + width + 'px', { cause:error });
       });
-      assert.ok(unobstructed, 'the selected tabs stay below the sticky header at ' + width + 'px');
     }
     const overflow = await f.page.locator('.member-nav').evaluate(nav => nav.scrollWidth - nav.clientWidth);
     assert.ok(overflow <= 1, 'all member sections fit at ' + width + 'px');

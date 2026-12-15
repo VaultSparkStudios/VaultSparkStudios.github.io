@@ -1754,3 +1754,11 @@ Historical checkpoint preserved in [handoff archive](../HANDOFF_ARCHIVE.md#s420-
 
 ---
 Completed S47–S61 tasks: [verbatim history](archive/TASK_BOARD_ARCHIVE.md#s418-recovery--completed-historical-taskboard-blocks--2026-12-02). All unfinished tasks remain on this board.
+
+
+<!-- rotated 2026-12-15 · sessions < 425 · 1 block(s) -->
+
+## Session 424 — Desk recovery
+
+- [x] Verify S423 changes on main and recover the delayed Discovery edition through production.
+- [x] Ship the copy and cadence gates in S425. The native identity carry is tracked in S427.

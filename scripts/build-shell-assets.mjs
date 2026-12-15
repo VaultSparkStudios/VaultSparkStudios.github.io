@@ -281,6 +281,7 @@ const DISCOVERY_NAV_CSS =
   '#nav-menu>a.nav-discovery{display:inline-flex;align-items:center;justify-content:center;gap:.42rem;min-height:44px;padding:0 .56rem;border:1px solid #59b7b0;border-radius:10px;background:#10282c;color:#e7fffb;font-weight:750;letter-spacing:.045em;text-transform:uppercase}' +
   '#nav-menu>a.nav-discovery::before{content:"";width:.42rem;height:.42rem;flex:none;background:currentColor;transform:rotate(45deg)}' +
   '@media(min-width:1025px) and (max-width:1231px){:root{--nav-height:110px}.site-header .nav{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:58px 44px;align-content:center;gap:.25rem .8rem}.site-header .brand{grid-area:1/1}.site-header .nav-right{grid-area:1/2}#nav-menu{grid-area:2/1/3/-1}}' +
+  '@media(min-width:1232px){.site-header .nav-center{min-width:0;flex-wrap:wrap}}' +
   '@media(min-width:1232px) and (max-width:1450px){#nav-menu>a.nav-discovery{gap:.32rem;padding-inline:.4rem;font-size:.77rem;letter-spacing:.02em}.site-header .nav-right .button.button-sm{padding-inline:.7rem}}';
 
 const RESPONSIVE_CRITICAL_SHELL_CSS = (CRITICAL_SHELL_CSS + RANK_THEME_CSS + DESKTOP_BRAND_CSS + DISCOVERY_NAV_CSS)
