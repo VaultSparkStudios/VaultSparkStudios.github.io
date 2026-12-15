@@ -278,7 +278,7 @@ function discoverySources(story) {
     ];
   return `<section class="desk-panel desk-facts" aria-labelledby="desk-discovery-sources-title">
     <h3 id="desk-discovery-sources-title">Research and archive links</h3>
-    <ul>${links.map(({ label, url }) => `<li><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></li>`).join('')}</ul>
+    <ul>${links.map(({ label, url }) => `<li><a class="desk-source" href="${escapeHtml(url)}">${escapeHtml(label)} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul>
   </section>`;
 }
 
