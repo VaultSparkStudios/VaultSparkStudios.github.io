@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { renderEditorialOverlaySvg, EDITORIAL_PANEL_ENCODINGS, EDITORIAL_PANEL_BUDGETS, storyMemeOverlayOptions, SATIRE_CARTOON_BUDGETS, SATIRE_CARTOON_DERIVATIVES, SATIRE_CARTOON_STYLES, satireCartoonAssetBase, satireCartoonBrief } from './lib/news-memes.mjs';
 import { renderArticleArt } from './lib/desk-article-art.mjs';
 import { loadPublishTimeLedger, resolveStoryTime } from './lib/news-publish-time.mjs';
-import { isDiscoveryStory } from './lib/discovery-desk.mjs';
+import { DISCOVERY_SECTION, isDiscoveryStory, publicDiscoveryReferences } from './lib/discovery-desk.mjs';
 import {
   PERSONAS,
   personaById,
@@ -422,13 +422,15 @@ export function buildNewsFeed(days = loadPublicDays()) {
       // S317: one vocabulary across surfaces. The feed used to tag this
       // 'The Quiet Story' while the hub card said 'Quiet signal' and the
       // article kicker said something else again — three names for one concept.
-      tags: ['AI-generated', 'AI news', story.slug === day.leadSlug ? 'Today’s lead' : story.kind === 'quiet' ? 'The quiet story' : 'AI signal'],
+      tags: ['AI-generated', isDiscoveryStory(story) ? DISCOVERY_SECTION.name : 'AI news', story.slug === day.leadSlug ? 'Today’s lead' : story.kind === 'quiet' ? 'The quiet story' : 'AI signal'],
       _vaultspark: {
         engagement_key: `${day.date}/${story.slug}`,
         panel_reaction_key: `${day.date}/${story.slug}/panel/editorial-illustration-1`,
         ...(story.visual?.satireCartoon ? { satire_reaction_key: `${day.date}/${story.slug}/panel/satire-cartoon` } : {}),
         source_urls: [...new Set(story.facts.map((fact) => fact.sourceUrl))],
-        ...(isDiscoveryStory(story) && story.discovery?.revision ? { discovery: story.discovery } : {}),
+        ...(isDiscoveryStory(story) ? {
+          discovery: { ...story.discovery, references: publicDiscoveryReferences(story.discovery) },
+        } : {}),
         heat: computeHeat(story.stances),
         prediction_count: story.predictions.length,
         ...(story.visual ? {

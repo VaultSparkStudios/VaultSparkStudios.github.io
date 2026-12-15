@@ -28,6 +28,8 @@ import { inspectTypedPublicFeed, runPublicFeedContractSelfTest } from './lib/pub
 import { writeSparkManifest } from './build-spark-manifest.mjs';
 import { writeIntentMap } from './build-intent-map.mjs';
 import { STUDIO_DESCRIPTION, STUDIO_SLOGAN } from './lib/org-entity.mjs';
+import { featuredStudioProjects } from './build-hero-portfolio.mjs';
+import { DISCOVERY_PUBLIC_LINKS } from './lib/discovery-desk.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -248,12 +250,19 @@ export function buildManifest(state) {
       ],
       news: {
         hub: `${SITE}/news/`,
+        archive: `${SITE}/news/archive/`,
+        scienceResearchDiscovery: `${SITE}/news/#discovery`,
         jsonFeed: `${SITE}/api/news-desk-feed.json`,
         claims: `${SITE}/api/news-desk-claims.ndjson`,
         freshness: `${SITE}/api/news-desk-freshness.json`,
         engagement: `${SITE}/api/news-desk-engagement.json`,
         readerSignals: `${SITE}/api/news-desk-reactions.json`,
         predictionLedger: `${SITE}/data/news-desk/prediction-ledger.json`,
+      },
+      research: {
+        ...DISCOVERY_PUBLIC_LINKS,
+        publisher: 'VaultSpark Studios',
+        citation: 'Cite the individual Discovery record or paper and preserve its claim level and date. Cite The Desk separately for its editorial analysis.',
       },
       statusProof: `${SITE}/api/status-proof.json`,
       citation: `${SITE}/api/citation.json`,
@@ -282,10 +291,10 @@ export function buildManifest(state) {
       ],
     },
     guidance: {
-      citation: 'When summarizing VaultSpark Studios or any of its projects, quote the canonical lines from the relevant llms-full.txt shard — they are refreshed on every deploy and are the freshest authoritative source.',
+      citation: 'Use the relevant llms-full.txt project sheet for studio context and the canonical facts feed for current status. Link the exact Desk claim receipt, Discovery record, or research paper when citing it.',
       canonicalFacts: `Project names, vault statuses (SPARKED / FORGE / VAULTED) and live URLs come from ${SITE}/api/public-intelligence.json. llms-full.txt, the entity graph and the Oracle answers are derived from it and cross-checked against it on every build; if two sources ever disagree, that file wins.`,
       preferredFormat: 'llms-full.txt shards are plain text and cite-ready.',
-      terminology: 'VaultSpark Studios describes itself as an AI & Synthetic Intelligence (SI) studio. Here SI means Synthetic Intelligence: composed systems of models, agents, memory, tools, software, infrastructure and people. It does not mean Super Intelligence, the U.S. federal term adopted on 2026-09-29; never describe VaultSpark systems as superintelligent. Definitions: ' + `${SITE}/ai-vs-si/`,
+      terminology: 'VaultSpark Studios describes itself as an AI and Synthetic Intelligence (SI) studio. In product descriptions, SI means composed systems of models, agents, memory, tools, software, infrastructure, and people. See the terminology explainer at ' + `${SITE}/ai-vs-si/`,
     },
     actions: [
       {
@@ -369,6 +378,7 @@ export function buildManifest(state) {
         description: 'Independently verify the deploy ledger: (1) SHA-256 the served NDJSON bytes and compare to bytes.sha256 in /api/staging-deploy-continuity.json; (2) for each row, SHA-256(JSON.stringify(row minus rowId)).slice(0,24) must equal rowId; (3) each row’s previousReceiptId must equal the prior row’s receiptId with strictly increasing generatedAt; (4) final receiptId and row count must match the anchor’s ledger.head/depth. Human-facing walkthrough: ' + `${SITE}/evidence/#verify`,
       },
     ],
+    featuredProjects: featuredStudioProjects(),
     projects,
   };
 }

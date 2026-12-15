@@ -17,11 +17,20 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const DISCOVERY_ORIGIN = 'https://discovery.vaultsparkstudios.com';
+export const DISCOVERY_PUBLIC_LINKS = Object.freeze({
+  homepage: DISCOVERY_ORIGIN + '/',
+  catalog: DISCOVERY_ORIGIN + '/catalog/',
+  papers: DISCOVERY_ORIGIN + '/papers/',
+  library: DISCOVERY_ORIGIN + '/library/',
+  archive: DISCOVERY_ORIGIN + '/ruled-out/',
+  data: DISCOVERY_ORIGIN + '/discoveries.json',
+  activity: DISCOVERY_ORIGIN + '/api/activity.json',
+});
 /** The public address answers hosted runners with a bot check (HTTP 403), so the same deployment's Pages address is the fallback. Links always use the public one. */
 const FEED_ORIGINS = [DISCOVERY_ORIGIN, 'https://vaultspark-discovery.pages.dev'];
 export const DISCOVERY_FEEDS = FEED_ORIGINS.map((origin) => `${origin}/discoveries.json`);
 const ACTIVITY_PATH = '/api/activity.json';
-export const DISCOVERY_ACTIVITY_URL = DISCOVERY_ORIGIN + ACTIVITY_PATH;
+export const DISCOVERY_ACTIVITY_URL = DISCOVERY_PUBLIC_LINKS.activity;
 export const DISCOVERY_SECTION = Object.freeze({ id: 'discovery', name: 'Science, Research and Discovery', motto: 'Open results, closed engine' });
 export const DISCOVERY_LAUNCH_SLUG = 'vaultspark-discovery-opens-its-catalog';
 const MAX_FEED_BYTES = 8 * 1024 * 1024;

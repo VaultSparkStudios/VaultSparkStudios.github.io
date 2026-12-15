@@ -53,9 +53,9 @@ export const ORG_SAME_AS = Object.freeze([
  * the llms-full shards and the entity graph all read these constants, so the
  * description changes in one place.
  */
-export const STUDIO_DESCRIPTION = 'Independent AI & Synthetic Intelligence (SI) studio building browser games, intelligence tools, and worlds. The Vault is sparked.';
-export const STUDIO_CONTEXT_LINE = 'an independent AI & Synthetic Intelligence (SI) studio building browser games, intelligence tools, and worlds';
-export const STUDIO_SLOGAN = 'From Artificial Intelligence to Synthetic Intelligence.';
+export const STUDIO_DESCRIPTION = 'Independent AI and Synthetic Intelligence (SI) studio building browser games, intelligence tools, and cinematic worlds. VaultSpark Studios also publishes research through VaultSpark Discovery and evidence-linked reporting through The Desk.';
+export const STUDIO_CONTEXT_LINE = 'an independent AI and Synthetic Intelligence (SI) studio building browser games, intelligence tools, and cinematic worlds';
+export const STUDIO_SLOGAN = 'The Vault Is Sparked.';
 export const STUDIO_KNOWS_ABOUT = Object.freeze([
   'Artificial Intelligence',
   'Agentic AI',

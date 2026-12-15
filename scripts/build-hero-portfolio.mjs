@@ -162,6 +162,21 @@ export function planPortfolio(catalog) {
   };
 }
 
+/** The public projects shown in the homepage showcase, in the same order. */
+export function featuredStudioProjects() {
+  const { catalog } = JSON.parse(readFileSync(FEED, 'utf8'));
+  const { tiles } = planPortfolio(catalog);
+  const fileExists = (rel) => existsSync(path.join(ROOT, rel));
+  return tiles.map((item) => ({
+    id: item.id,
+    name: item.name,
+    status: item.status,
+    category: item.category,
+    description: item.note || item.category,
+    url: new URL(resolveHref(item, fileExists), 'https://vaultsparkstudios.com').href,
+  }));
+}
+
 function renderTile(item, fileExists, featured) {
   const page = resolveHref(item, fileExists);   // studio landing page
   const live = liveHref(item);                  // live/deployed site, or null
@@ -367,7 +382,8 @@ function build({ write }) {
   console.log(`build-hero-portfolio → ${tiles.length} tiles · ${counts.live} live · ${counts.forge} forge · ${counts.total} total`);
 }
 
-if (SELF_TEST) {
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === url.fileURLToPath(import.meta.url);
+if (isMain && SELF_TEST) {
   let passed = 0;
   const assert = (ok, m) => { if (!ok) { console.error('✗ ' + m); process.exit(1); } console.log('  ✓ ' + m); passed++; };
   const cat = [
@@ -434,4 +450,4 @@ if (SELF_TEST) {
   process.exit(0);
 }
 
-build({ write: true });
+if (isMain) build({ write: true });
