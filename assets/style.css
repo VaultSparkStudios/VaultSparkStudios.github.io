@@ -721,6 +721,12 @@ p { margin: 0; }
   box-shadow: 0 0 16px var(--discovery-glow, #57e5d738), inset 0 0 12px var(--discovery-glow, #57e5d738);
 }
 
+#nav-menu > a.nav-discovery:focus-visible,
+.vs-nav-sheet-body > a.nav-discovery:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 3px;
+}
+
 body.light-mode {
   --discovery-ink: #154940;
   --discovery-edge: #3b786f;
