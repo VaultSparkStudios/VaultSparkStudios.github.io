@@ -60,6 +60,10 @@ const hash64=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 function readAuthDependencySuccessor(descriptor){
  const row=descriptor.sourceRows.find(item=>item.file===AUTH_DEPENDENCY_SUCCESSOR_FILE);
  if(!row)return null;
+ const policy=JSON.parse(readOwned('config/isolated-staging-admission.json')).currentStage;
+ for(const role of ['nativeProducer','protectedObserver','productionPostflightProducer']){
+  need(policy[role]?.dependencyRows?.some(item=>item.file===row.file&&item.sha256===row.sha256),'auth-successor-canonical-source-pin');
+ }
  const proof=JSON.parse(readRef(row));
  const repair=JSON.parse(readRef(proof.issuerRepair)),issuer=JSON.parse(readRef(proof.independentIssuerRead));
  const previous=JSON.parse(readRef(proof.previousReadback)),successor=JSON.parse(readRef(proof.exactSuccessorReadback));
