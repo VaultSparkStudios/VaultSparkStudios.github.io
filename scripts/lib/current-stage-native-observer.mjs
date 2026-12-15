@@ -4,6 +4,7 @@ export const TARGET=Object.freeze({stage:'https://website.staging.vaultsparkstud
 export const PRODUCTION_TARGET=Object.freeze({stage:'https://vaultsparkstudios.com',data:'https://fjnpzjjyhnpmunfoycrp.supabase.co',issuer:'https://obeliskgate.com',client:'vaultsparkstudios-website',callback:'https://vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow',sessionCookie:'vs_portal_session'});
 const need=(v,c)=>{if(!v)throw Error(c);},uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
 const ranks=Object.freeze({standard:0,lead:1,strategic:2});
+const MEMBER_BOOTSTRAP_PATH='/rest/v1/rpc/get_member_bootstrap';
 export function plan(audience,intent){need(['member','investor'].includes(audience)&&intent==='signin','selected-case-invalid');need(audience==='member'||intent==='signin','investor-signup-has-no-existing-entry-ui');return{audience,intent,entry:audience==='member'?'/vault-member/#'+(intent==='signup'?'register':'login'):'/investor-portal/login/',profile:audience==='member'?'/vault-member/':'/investor-portal/',signout:audience==='member'?'#signout-btn':'#signOutBtn'};}
 export function eligibleInvestor(profile,updates){return!!profile&&profile.is_admin!==true&&profile.status==='active'&&Object.hasOwn(ranks,profile.tier)&&Array.isArray(updates)&&updates.length>0&&updates.every(u=>typeof u.id==='string'&&typeof u.body_html==='string'&&u.body_html.trim()&&Object.hasOwn(ranks,u.visibility_tier)&&ranks[u.visibility_tier]<=ranks[profile.tier]);}
 export function memberDom(){const d=document.querySelector('#dashboard-view'),u=document.querySelector('#profile-username'),a=document.querySelector('#auth-view');return{dashboardVisible:!!d&&getComputedStyle(d).display!=='none',authHidden:!!a&&getComputedStyle(a).display==='none',username:typeof u?.textContent==='string'?u.textContent.trim():''};}
@@ -43,8 +44,9 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
  async function observe(r){
   if(stopped)return;const u=new URL(r.url()),req=r.request();if(![TARGET.stage,TARGET.data].includes(u.origin))return;
   const stage=u.origin===TARGET.stage,authPaths=['/login','/login/','/auth/callback','/auth/callback/','/api/auth/me','/api/auth/session','/api/auth/logout'];
+  const memberBootstrap=!stage&&selected.audience==='member'&&u.pathname===MEMBER_BOOTSTRAP_PATH;
   const dataPaths=['/auth/v1/logout','/rest/v1/vault_members','/rest/v1/rpc/get_my_investor_profile','/rest/v1/investor_updates',...(production?['/rest/v1/rpc/is_vault_admin','/rest/v1/rpc/admin_get_all_investors']:[])];
-  if(!(stage?authPaths:dataPaths).includes(u.pathname))return;need(++seen<=160,'response-count-bound');
+  if(!memberBootstrap&&!(stage?authPaths:dataPaths).includes(u.pathname))return;need(++seen<=160,'response-count-bound');
   if(stage&&['/login','/login/'].includes(u.pathname)&&r.status()===302){
    need(typeof req.isNavigationRequest==='function','login-navigation-classification-required');const navigation=req.isNavigationRequest();need(typeof navigation==='boolean','login-navigation-classification-required');
    // A speculative prefetch can receive a flow cookie, but is never login authority.
@@ -69,7 +71,13 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   }
   if(!compat)return;const bearer=await req.headerValue('authorization');if(bearer!=='Bearer '+compat.token)return;
   if(u.pathname==='/auth/v1/logout'){nativeLogout=req.method()==='POST'&&[200,204].includes(r.status());return;}
+  if(memberBootstrap&&(logout!==null||u.href!==TARGET.data+MEMBER_BOOTSTRAP_PATH||req.method()!=='POST'||r.frame()!==page.mainFrame()))return;
   if(r.status()!==200)return;const b=await body(r);
+  if(memberBootstrap){
+   const row=b?.member;
+   if(!b?.error&&row?.id===compat.id&&typeof row.username==='string'&&row.username.trim())ownMember={id:row.id,username:row.username};
+   return;
+  }
   if(production&&u.pathname==='/rest/v1/rpc/is_vault_admin'&&req.method()==='POST'&&b===true)adminRpc=true;
   if(production&&u.pathname==='/rest/v1/vault_members'&&u.searchParams.get('id')==='eq.'+compat.id){const rows=Array.isArray(b)?b:[b];if(rows.some(x=>x?.username_lower==='vaultspark'&&(x.id==null||x.id===compat.id)))adminName=true;}
   if(production&&u.pathname==='/rest/v1/rpc/admin_get_all_investors'&&req.method()==='POST'&&Array.isArray(b)&&b.every(x=>x&&typeof x==='object'&&typeof x.id==='string'))adminRosterCount=b.length;
@@ -78,6 +86,22 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   if(u.pathname==='/rest/v1/investor_updates'&&u.searchParams.get('is_published')==='eq.true'&&Array.isArray(b))updates=b.map(x=>({id:x.id,body_html:x.body_html,visibility_tier:x.visibility_tier}));
  }
  const handler=r=>{tail=tail.then(()=>observe(r)).catch(hold);};page.on('response',handler);
+ const requireCorrelatedSession=()=>need(callback&&actor&&compat&&actor.id===compat.id&&nativeUser&&!holds.length,'native-correlated-session-required');
+ async function assertMemberUi(timeoutMs){
+  const until=Date.now()+timeoutMs;
+  for(;;){
+   await tail;requireCorrelatedSession();
+   // Reauthentication can render the cached dashboard before the fresh owned row arrives.
+   const member=ownMember;
+   if(member?.id===actor.id){
+    const d=await page.evaluate(memberDom);
+    requireCorrelatedSession();
+    if(member===ownMember&&d.dashboardVisible&&d.authHidden&&d.username===member.username){uiPassed=true;return{memberProfilePassed:true,approvedInvestorUiPassed:false};}
+   }
+   if(Date.now()>=until)throw Error('positive-owned-member-ui-required');
+   await new Promise(r=>setTimeout(r,100));
+  }
+ }
  return{
   async drain(){await tail;},
   async prepareAccountChoice(){await tail;need(uiPassed&&nativeUser&&actor&&compat&&callback&&!holds.length&&accountChoiceReauths===0&&logout===null,'account-choice-current-session-required');accountChoiceReauths++;adminRpc=false;adminName=false;adminRosterCount=null;adminUiVerified=false;adminEmptyObserved=false;flow=null;callback=false;compat=null;ownMember=null;investor=null;updates=null;nativeUser=false;uiPassed=false;contentPassed=false;},
@@ -87,7 +111,7 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   stageFixtureUserId(){need(!production&&selected.audience==='member'&&finalized&&uiPassed&&nativeUser&&actor&&compat&&actor.id===compat.id&&!holds.length&&logout===true&&nativeLogout&&meNull&&sessionDenied,'stage-handoff-not-authorized');return actor.id;},
   accessKind(){return production&&(adminRpc||adminName)?'admin':eligibleInvestor(investor,updates)?'approved-investor':null;},
   async verifyAdminUi(timeoutMs=20000){need(production&&selected.audience==='investor'&&(adminRpc||adminName),'actual-admin-role-required');const until=Date.now()+timeoutMs;while(Date.now()<until){await tail;need(!holds.length,'native-observation-held');if(adminRosterCount!==null){const d=await page.evaluate(adminDom);if(d.adminProfile&&d.mainVisible&&d.heading&&d.rosterVisible&&(adminRosterCount===0?d.empty&&d.rows===0:d.rows===adminRosterCount)){adminUiVerified=true;return{investorAccessKind:'admin',adminPrivateUiVerified:true,rosterRowCountMatched:true};}}await new Promise(r=>setTimeout(r,100));}throw Error('actual-private-admin-ui-required');},
-  async assertUi(){await tail;need(callback&&actor&&compat&&actor.id===compat.id&&nativeUser&&!holds.length,'native-correlated-session-required');if(selected.audience==='member'){const d=await page.evaluate(memberDom);need(ownMember&&ownMember.id===actor.id&&d.dashboardVisible&&d.authHidden&&d.username===ownMember.username,'positive-owned-member-ui-required');uiPassed=true;return{memberProfilePassed:true,approvedInvestorUiPassed:false};}const d=await page.evaluate(investorDom);if(production&&(adminRpc||adminName)){need(adminUiVerified&&d.profileReady&&d.mainVisible&&d.isAdmin&&d.status==='active','actual-private-admin-ui-required');uiPassed=true;return{memberProfilePassed:false,approvedInvestorUiPassed:false,investorPrivateUiPassed:true,investorAccessKind:'admin'};}need(d.profileReady&&d.mainVisible&&!d.isAdmin&&eligibleInvestor(investor,updates)&&d.status===investor.status&&d.tier===investor.tier,'positive-approved-investor-required');uiPassed=true;return{memberProfilePassed:false,approvedInvestorUiPassed:true,...(production?{investorPrivateUiPassed:true,investorAccessKind:'approved-investor'}:{})};},
+  async assertUi(memberTimeoutMs=0){if(selected.audience==='member')return assertMemberUi(memberTimeoutMs);await tail;requireCorrelatedSession();const d=await page.evaluate(investorDom);if(production&&(adminRpc||adminName)){need(adminUiVerified&&d.profileReady&&d.mainVisible&&d.isAdmin&&d.status==='active','actual-private-admin-ui-required');uiPassed=true;return{memberProfilePassed:false,approvedInvestorUiPassed:false,investorPrivateUiPassed:true,investorAccessKind:'admin'};}need(d.profileReady&&d.mainVisible&&!d.isAdmin&&eligibleInvestor(investor,updates)&&d.status===investor.status&&d.tier===investor.tier,'positive-approved-investor-required');uiPassed=true;return{memberProfilePassed:false,approvedInvestorUiPassed:true,...(production?{investorPrivateUiPassed:true,investorAccessKind:'approved-investor'}:{})};},
   async readPositiveUpdate(){await tail;const admin=production&&(adminRpc||adminName);if(admin&&Array.isArray(updates)&&updates.length===0){need(adminUiVerified&&await page.evaluate(publishedEmptyDom),'actual-empty-published-ui-required');adminEmptyObserved=true;return{publishedApiReadVerified:true,publishedBodyVerified:false,publishedEmptyStateVerified:true,exactReturnedPublishedBodyMatched:false,nonadminTierBoundaryClaimed:false};}need(admin?adminUiVerified&&Array.isArray(updates)&&updates.length>0&&updates.every(u=>typeof u.id==='string'&&typeof u.body_html==='string'&&u.body_html.trim()&&Object.hasOwn(ranks,u.visibility_tier)):eligibleInvestor(investor,updates),'positive-investor-content-required');const row=page.locator('.inv-update-row').filter({has:page.locator('.inv-update-expand-btn')}).first();await row.locator('.inv-update-expand-btn').click({timeout:15000});const actual=await row.getAttribute('data-id'),expected=updates.find(u=>u.id===actual);need(expected,'positive-update-row-mismatch');await row.locator('.inv-update-body').waitFor({state:'visible',timeout:15000});const d=await page.evaluate(publishedBodyDom,{id:actual,html:expected.body_html});need(d.sameRow&&d.exactRenderedHtml&&d.visible&&d.nonemptyVisibleText,'published-update-exact-visible-body-required');contentPassed=true;return{publishedUpdateVisible:true,exactReturnedPublishedBodyMatched:true,returnedContentWithinObservedTier:!admin,...(admin?{publishedApiReadVerified:true,publishedBodyVerified:true,nonadminTierBoundaryClaimed:false}:{}),crossTierDenial:'unverified'};},
   async logoutEvidence(context){await tail;const cookies=await context.cookies(TARGET.stage);return{edgeProviderLogoutObserved:logout===true,nativeLocalLogoutObserved:nativeLogout,meNullObserved:meNull,session401Observed:sessionDenied,stageCookieAbsent:!cookies.some(c=>c.name===TARGET.sessionCookie),durableIdentityDisposition:'retain-normal-provisioning-and-owned-activity',nativeDatabaseSessionDeletion:'not-observed-by-this-ui-harness'};},
   async confirmLoggedOut(request,context){await tail;need(logout===true&&nativeLogout&&!(await context.cookies(TARGET.stage)).some(c=>c.name===TARGET.sessionCookie),'normal-logout-before-anonymous-probes');const m=await request.get(TARGET.stage+'/api/auth/me',{timeout:10000,failOnStatusCode:false}),s=await request.get(TARGET.stage+'/api/auth/session',{timeout:10000,failOnStatusCode:false});const mb=await m.body(),sb=await s.body();need(mb.length<=131072&&sb.length<=131072,'logout-read-size-bound');let mj,sj;try{mj=JSON.parse(mb);sj=JSON.parse(sb);}catch{throw Error('logout-read-json');}meNull=m.status()===200&&mj.identity===null;sessionDenied=s.status()===401&&sj.code==='not_authenticated';need(meNull&&sessionDenied,'anonymous-after-logout-required');},
