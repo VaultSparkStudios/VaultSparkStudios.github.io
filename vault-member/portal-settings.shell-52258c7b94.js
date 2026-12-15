@@ -413,21 +413,27 @@
 
     // ── Init: restore session ────────────────────────────────────
     (async function init() {
-      const hash      = window.location.hash;
       const urlParams = new URLSearchParams(window.location.search);
+      let sessionResolved = false;
+      let signedOut = false;
+      if (!window.VSSupabase?.auth) {
+        showAuth('session-unavailable');
+        switchTab('membership-unavailable');
+        return;
+      }
 
       // Obelisk is authoritative. Supabase auth events below describe only the
       // compatibility data-plane session established by /api/auth/session.
       VSSupabase.auth.onAuthStateChange(function(event, session) {
-        if (event === 'SIGNED_OUT' && !session) {
+        if (event === 'SIGNED_OUT' && !session && sessionResolved) {
+          signedOut = true;
           showAuth('guest');
           switchTab('login');
         }
       });
 
       const authError = urlParams.get('auth_error');
-      if (authError) {
-        showAuth();
+      function showSigninError() {
         let authIntent = urlParams.get('auth_intent');
         if (authIntent !== 'signup' && authIntent !== 'signin') {
           try { authIntent = sessionStorage.getItem('vs_member_auth_intent'); } catch (_) {}
@@ -469,10 +475,6 @@
         }
       }
 
-      // Switch to the correct auth tab immediately (before the async session
-      // check) so visiting /vault-member/#login never flashes Create Account first.
-      if (!authError && hash === '#login') switchTab('login');
-
       // Handle nav Sign In / Join clicks when the user is already on this page
       // (same-page hash changes don't re-run init).
       window.addEventListener('hashchange', function() {
@@ -481,22 +483,26 @@
         else if (h === '#register') switchTab('register');
       });
 
-      const { data: { session } } = await VSSupabase.auth.getSession();
+      let authority;
+      try { authority = await VSSupabase.auth.getSession(); } catch (error) { authority = { error }; }
+      sessionResolved = true;
+      const session = authority?.data?.session;
 
       if (session) {
         // Consult the authoritative website tombstone before cached progress,
         // bootstrap side effects or profile completion can recreate a membership.
         if (!window.VSAccountData || !await window.VSAccountData.allowEnrollment()) {
           if (!window.VSAccountData) {
-            showAuth();
-            const error = document.getElementById('login-error');
-            if (error) { error.textContent = 'Your membership status controls could not load. Please reload and try again.'; error.classList.add('show'); }
+            showAuth('unavailable');
+            switchTab('membership-unavailable');
           }
           return;
         }
+        if (signedOut) return;
         // Instant pre-render: show cached member immediately while fresh data loads
         if (typeof VSMemberCache !== 'undefined') {
           const cached = await VSMemberCache.get(session.user.id);
+          if (signedOut) return;
           if (cached) showDashboard(cached);
         }
 
@@ -507,6 +513,7 @@
           boot = result && result.data;
           bootstrapError = !result || result.error || !boot || (boot.error && boot.error !== 'no_member');
         } catch (_) { bootstrapError = true; }
+        if (signedOut) return;
         if (bootstrapError || (!boot.member && boot.error !== 'no_member')) {
           showAuth('unavailable');
           switchTab('membership-unavailable');
@@ -536,6 +543,7 @@
           if (localStorage.getItem('vs_link_discord') === '1') {
             localStorage.removeItem('vs_link_discord');
           }
+          if (signedOut) return;
           const freshMember = buildMember(session.user, row);
           showDashboard(freshMember);
           if (typeof VSMemberCache !== 'undefined') VSMemberCache.put(freshMember);
@@ -576,10 +584,19 @@
         return;
       }
 
-      showAuth();
-      if (!authError) {
-        if (hash === '#register') switchTab('register');
-        else if (hash === '#login') switchTab('login');
+      const headerSession = await window.VSSignedInState?.whenReady?.();
+      if (signedOut) return;
+      if (headerSession || (authority?.error && !authError)) {
+        showAuth(headerSession ? 'unavailable' : 'session-unavailable');
+        switchTab('membership-unavailable');
+        return;
+      }
+      showAuth('guest');
+      const entryTab = window.location.hash.slice(1);
+      if (authError) showSigninError();
+      else switchTab(['login', 'register', 'forgot'].includes(entryTab) ? entryTab : 'login');
+      if (['login', 'register', 'forgot'].includes(entryTab)) {
+        document.querySelector('.auth-card')?.scrollIntoView({ block: 'center' });
       }
 
       // Show app name in subtitle if redirected from a gated tool
