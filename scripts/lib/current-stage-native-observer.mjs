@@ -30,7 +30,13 @@ export function publishedBodyDom({id,html}){
 
 function flags(rows,name){const v=rows.find(r=>r.name.toLowerCase()==='set-cookie'&&r.value.startsWith(name+'='))?.value;return{value:v?.split(';')[0].slice(name.length+1)||null,secure:!!v&&/;\s*Secure/i.test(v),httpOnly:!!v&&/;\s*HttpOnly/i.test(v),sameSite:!!v&&/;\s*SameSite=Lax/i.test(v)};}
 function safeReason(e){return typeof e?.message==='string'&&/^[a-z0-9:-]{1,110}$/.test(e.message)?e.message:'selected-observation-incomplete';}
-async function body(r){const length=Number(await r.headerValue('content-length')||0);need(!length||length<=262144,'response-size-bound');let timer;let bytes;try{bytes=await Promise.race([r.body(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('response-time-bound')),15000);})]);}finally{clearTimeout(timer);}need(bytes.length<=262144,'response-size-bound');try{return JSON.parse(bytes.toString());}catch{throw Error('response-json-invalid');}}
+async function body(r){const length=Number(r.headers()['content-length']||0);need(!length||length<=262144,'response-size-bound');let timer;let bytes;try{bytes=await Promise.race([r.body(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('response-time-bound')),15000);})]);}finally{clearTimeout(timer);}need(bytes.length<=262144,'response-size-bound');try{return JSON.parse(bytes.toString());}catch{throw Error('response-json-invalid');}}
+function captureLogoutRead(read, failure) {
+ return read.then(value=>({value}), error=>{
+  const code=safeReason(error);
+  return {failure:code==='selected-observation-incomplete'?failure:code};
+ });
+}
 // Source-owned current successor; historical producer remains byte-identical.
 const pairCapabilities=new WeakMap();
 export function createPairCapability(){const capability=Object.freeze({});pairCapabilities.set(capability,{first:null,cases:[]});return capability;}
@@ -39,9 +45,9 @@ export function discardPairCapability(capability){const p=pairCapabilities.get(c
 function attachFixedObserver(page,selected,pairCapability,TARGET){
  const production=TARGET===PRODUCTION_TARGET;
  const salt=crypto.randomBytes(32),hash=s=>crypto.createHmac('sha256',salt).update(s).digest('hex');
- let flow=null,callback=false,actor=null,compat=null,ownMember=null,investor=null,updates=null,nativeUser=false,uiPassed=false,contentPassed=false,logout=null,nativeLogout=false,meNull=false,sessionDenied=false,stopped=false,seen=0,tail=Promise.resolve();let finalized=false,accountChoiceReauths=0,adminRpc=false,adminName=false,adminRosterCount=null,adminUiVerified=false,adminEmptyObserved=false;const holds=[];
+ let flow=null,callback=false,actor=null,compat=null,ownMember=null,investor=null,updates=null,nativeUser=false,uiPassed=false,contentPassed=false,logoutArmed=false,logout=null,nativeLogout=false,meNull=false,sessionDenied=false,stopped=false,seen=0,tail=Promise.resolve();let finalized=false,accountChoiceReauths=0,adminRpc=false,adminName=false,adminRosterCount=null,adminUiVerified=false,adminEmptyObserved=false;const holds=[];
  const hold=e=>{const c=safeReason(e);if(!holds.includes(c))holds.push(c);};
- async function observe(r){
+ async function observe(r, captured){
   if(stopped)return;const u=new URL(r.url()),req=r.request();if(![TARGET.stage,TARGET.data].includes(u.origin))return;
   const stage=u.origin===TARGET.stage,authPaths=['/login','/login/','/auth/callback','/auth/callback/','/api/auth/me','/api/auth/session','/api/auth/logout'];
   const memberBootstrap=!stage&&selected.audience==='member'&&u.pathname===MEMBER_BOOTSTRAP_PATH;
@@ -62,15 +68,26 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   if(stage&&['/auth/callback','/auth/callback/'].includes(u.pathname)){
    need(flow&&r.frame()===page.mainFrame()&&u.searchParams.get('state')===flow.state&&!!u.searchParams.get('code')&&!u.searchParams.has('error')&&r.status()===302,'same-page-native-callback');const to=new URL(await r.headerValue('location'),TARGET.stage),c=flags(await r.headersArray(),TARGET.sessionCookie);need(to.origin===TARGET.stage&&to.pathname+to.search+to.hash===flow.returnTo&&c.secure&&c.httpOnly&&c.sameSite,'callback-return-cookie-contract');callback=true;flow.state=null;return;
   }
-  if(stage){const b=await body(r);
-   if(u.pathname==='/api/auth/logout'&&req.method()==='POST'){logout=r.status()===200&&b.ok===true&&b.providerLogout?.attempted===true&&b.providerLogout?.revoked?.includes('refresh_token')&&b.providerLogout?.failed?.length===0&&b.storeCleared===true;return;}
-   if(logout!==null){if(u.pathname==='/api/auth/me')meNull=r.status()===200&&b.identity===null;if(u.pathname==='/api/auth/session')sessionDenied=r.status()===401&&b.code==='not_authenticated';return;}
+  if(stage){
+   if(u.pathname==='/api/auth/logout'){
+    if(captured){const {value:b,failure}=await captured;need(!failure,failure);logout=r.status()===200&&b.ok===true&&b.providerLogout?.attempted===true&&b.providerLogout?.revoked?.includes('refresh_token')&&b.providerLogout?.failed?.length===0&&b.storeCleared===true;}
+    return;
+   }
+   // After the ordinary click, use the explicit cookie and anonymous endpoint
+   // checks. Navigation can cancel the new page's incidental auth fetches.
+   if(logoutArmed)return;
+   const b=await body(r);
    if(b.identity){need(callback&&b.identity.provider==='obelisk'&&typeof b.identity.sub==='string'&&uuid(b.identity.supabaseUserId),'native-identity-contract');const next={sub:b.identity.sub,id:b.identity.supabaseUserId};need(!actor||(actor.sub===next.sub&&actor.id===next.id),'native-actor-changed');actor=next;}
    if(u.pathname==='/api/auth/session'&&r.status()===200){need(b.ok===true&&typeof b.supabase?.access_token==='string'&&b.supabase.access_token.length<=8192&&uuid(b.supabase.user?.id),'compatibility-shape');let claims;try{claims=JSON.parse(Buffer.from(b.supabase.access_token.split('.')[1],'base64url'));}catch{throw Error('compatibility-shape');}need(claims.sub===b.supabase.user.id,'compatibility-user-mismatch');compat={token:b.supabase.access_token,id:b.supabase.user.id};}
    return;
   }
-  if(!compat)return;const bearer=await req.headerValue('authorization');if(bearer!=='Bearer '+compat.token)return;
-  if(u.pathname==='/auth/v1/logout'){nativeLogout=req.method()==='POST'&&[200,204].includes(r.status());return;}
+  if(!compat)return;
+  if(u.pathname==='/auth/v1/logout'){
+   if(captured){const {value:bearer,failure}=await captured;need(!failure,failure);nativeLogout=bearer==='Bearer '+compat.token&&[200,204].includes(r.status());}
+   return;
+  }
+  if(logoutArmed)return;
+  const bearer=await req.headerValue('authorization');if(bearer!=='Bearer '+compat.token)return;
   if(memberBootstrap&&(logout!==null||u.href!==TARGET.data+MEMBER_BOOTSTRAP_PATH||req.method()!=='POST'||r.frame()!==page.mainFrame()))return;
   // Controls verify this username-only read in the SDK. It carries neither the
   // owned row ID nor the administrator marker required by this observer.
@@ -89,7 +106,18 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   if(u.pathname==='/rest/v1/rpc/get_my_investor_profile'&&req.method()==='POST'&&b&&!Array.isArray(b)&&!b.error)investor={status:b.status,tier:b.tier,is_admin:b.is_admin===true};
   if(u.pathname==='/rest/v1/investor_updates'&&u.searchParams.get('is_published')==='eq.true'&&Array.isArray(b))updates=b.map(x=>({id:x.id,body_html:x.body_html,visibility_tier:x.visibility_tier}));
  }
- const handler=r=>{tail=tail.then(()=>observe(r)).catch(hold);};page.on('response',handler);
+ const handler=r=>{
+  const url=new URL(r.url()),request=r.request();let captured;
+  const edge=url.href===TARGET.stage+'/api/auth/logout';
+  const native=url.origin===TARGET.data&&url.pathname==='/auth/v1/logout';
+  if(logoutArmed&&(edge||native)&&request.method()==='POST'&&r.frame()===page.mainFrame()){
+   // Start these reads on the response event. Chrome can evict the response
+   // from the outgoing page while an earlier observation is still queued.
+   captured=edge?captureLogoutRead(body(r),'edge-logout-response-unavailable'):
+    captureLogoutRead(request.headerValue('authorization'),'native-logout-request-unavailable');
+  }
+  tail=tail.then(()=>observe(r,captured)).catch(hold);
+ };page.on('response',handler);
  const requireCorrelatedSession=()=>need(callback&&actor&&compat&&actor.id===compat.id&&nativeUser&&!holds.length,'native-correlated-session-required');
  async function assertMemberUi(timeoutMs){
   const until=Date.now()+timeoutMs;
@@ -108,7 +136,8 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
  }
  return{
   async drain(){await tail;},
-  async prepareAccountChoice(){await tail;need(uiPassed&&nativeUser&&actor&&compat&&callback&&!holds.length&&accountChoiceReauths===0&&logout===null,'account-choice-current-session-required');accountChoiceReauths++;adminRpc=false;adminName=false;adminRosterCount=null;adminUiVerified=false;adminEmptyObserved=false;flow=null;callback=false;compat=null;ownMember=null;investor=null;updates=null;nativeUser=false;uiPassed=false;contentPassed=false;},
+  async prepareAccountChoice(){await tail;need(uiPassed&&nativeUser&&actor&&compat&&callback&&!holds.length&&accountChoiceReauths===0&&!logoutArmed,'account-choice-current-session-required');accountChoiceReauths++;adminRpc=false;adminName=false;adminRosterCount=null;adminUiVerified=false;adminEmptyObserved=false;flow=null;callback=false;compat=null;ownMember=null;investor=null;updates=null;nativeUser=false;uiPassed=false;contentPassed=false;},
+  async prepareLogout(){await tail;need(callback&&actor&&compat&&actor.id===compat.id&&!holds.length&&!logoutArmed,'logout-current-observed-session-required');logoutArmed=true;},
   async waitIdentity(timeoutMs=600000){const until=Date.now()+timeoutMs;while(Date.now()<until){await tail;need(!holds.length,'native-observation-held');if(callback&&actor&&compat){need(actor.id===compat.id,'edge-compatibility-user-mismatch');return;}await new Promise(r=>setTimeout(r,250));}throw Error('manual-native-ceremony-timeout');},
   async waitLogout(timeoutMs=20000){const until=Date.now()+timeoutMs;while(Date.now()<until){await tail;if(logout===true&&nativeLogout)return;await new Promise(r=>setTimeout(r,200));}throw Error('ordinary-ui-logout-timeout');},
   async validateNativeLifecycle(){await tail;need(actor&&compat&&actor.id===compat.id&&!holds.length,'native-session-required');const d=await page.evaluate(nativeBridgeDom,{token:compat.token,id:actor.id,sub:actor.sub});nativeUser=d.ready&&d.tokenMatched&&d.userMatched&&d.refreshPresent;need(nativeUser,'actual-native-sdk-bridge-required');},
