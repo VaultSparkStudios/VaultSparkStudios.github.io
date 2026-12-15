@@ -6,6 +6,7 @@
  * reading order and the contracts other agents build against:
  *   - first screen order: h1 → deck → byline (+ AI-written line) → illustration
  *     → News Brief, with reader-activity numbers after the story body
+ *   - Where This Came From follows The Desk's Take in the article and contents
  *   - S375: the satire cartoon sits directly below the illustration, before
  *     the News Brief, and carries its own reaction scope and comment thread
  *   - every fact <li> keeps id + data-fact-hash and folds its receipt into a
@@ -21,6 +22,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PERSONAS } from './lib/news-desk.mjs';
+import { isDiscoveryStory } from './lib/discovery-desk.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DAYS_DIR = join(ROOT, 'data', 'news-desk', 'days');
@@ -61,8 +63,8 @@ for (const day of days) {
       ['id="editorial-illustration-1"', 'illustration'],
       ['id="desk-short-title"', 'News Brief'],
       ['id="story"', 'story body'],
-      ['id="sources"', 'sources'],
       ['id="positions"', "The Desk's Take"],
+      ['id="sources"', 'sources'],
       ['data-story-signals', 'reader views summary'],
       ['data-desk-engagement=', 'reader activity panel'],
       ['id="community"', 'community'],
@@ -78,6 +80,13 @@ for (const day of days) {
     if (!article.includes('class="desk-ai-banner"')) errors.push(`${rel}: full AI banner copy missing`);
     if (!article.includes('>News Brief</h2>')) errors.push(`${rel}: News Brief heading missing`);
     if (!article.includes('The Desk’s Take')) errors.push(`${rel}: updated persona-analysis heading missing`);
+    if (!article.includes('>Where This Came From</h2>')) errors.push(`${rel}: source heading missing`);
+    const nextSection = article.slice(at('id="positions"')).match(/<section class="desk-section"[^>]*>/)?.[0];
+    if (!nextSection?.includes('id="sources"')) errors.push(`${rel}: sources must immediately follow The Desk’s Take`);
+    const contents = article.match(/<nav class="desk-toc"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
+    const takeLink = contents.indexOf('href="#positions"');
+    const sourcesLink = contents.indexOf('href="#sources"');
+    if (takeLink < 0 || sourcesLink < takeLink) errors.push(`${rel}: contents must list The Desk’s Take before sources`);
     if (at('id="satire-cartoon"') >= 0) {
       const cartoon = at('id="satire-cartoon"');
       if (cartoon < at('id="editorial-illustration-1"')) errors.push(`${rel}: satire precedes the illustration`);
@@ -135,12 +144,27 @@ const hub = readFileSync(join(ROOT, 'news', 'index.html'), 'utf8');
 if ((hub.match(/class="desk-panel desk-story-card desk-lead"/g) || []).length !== 1) errors.push('news/index.html: expected exactly one lead card');
 if (!hub.includes('class="desk-story-grid"')) errors.push('news/index.html: story grid missing');
 const publishedDays = [...days].filter((day) => day.stories?.some((story) => !story.supersededBy)).sort((a, b) => b.date.localeCompare(a.date));
-const recentDays = publishedDays.slice(0, 7);
-if ((hub.match(/class="desk-edition"/g) || []).length !== recentDays.length) errors.push('news/index.html: expected the latest seven full editions');
-for (const day of recentDays) {
-  for (const story of day.stories.filter((entry) => !entry.supersededBy)) {
-    if (!hub.includes(`href="/news/${day.date}/${story.slug}/"`)) errors.push(`news/index.html: recent story ${day.date}/${story.slug} missing`);
+const newsroomDays = publishedDays.map((day) => ({
+  date: day.date,
+  stories: day.stories.filter((story) => !story.supersededBy && !isDiscoveryStory(story)),
+})).filter((day) => day.stories.length).slice(0, 7);
+const expectedEditions = newsroomDays.filter((day, index) => index > 0 || day.stories.length > 1).length;
+if ((hub.match(/class="desk-edition"/g) || []).length !== expectedEditions) errors.push('news/index.html: expected the recent newsroom editions below the lead');
+const discoveryBlock = hub.match(/<section class="desk-discovery" id="discovery"[\s\S]*?<\/section>/)?.[0] || '';
+const newsroom = hub.replace(discoveryBlock, '');
+for (const day of newsroomDays) {
+  for (const story of day.stories) {
+    if (!newsroom.includes(`href="/news/${day.date}/${story.slug}/"`)) errors.push(`news/index.html: recent newsroom story ${day.date}/${story.slug} missing`);
   }
+}
+const publishedDiscovery = new Set(publishedDays.flatMap((day) => day.stories
+  .filter((story) => !story.supersededBy && isDiscoveryStory(story))
+  .map((story) => `/news/${day.date}/${story.slug}/`)));
+const recentDiscovery = [...discoveryBlock.matchAll(/<h3><a href="([^"]+)">/g)].map(([, href]) => href);
+if (new Set(recentDiscovery).size !== Math.min(publishedDiscovery.size, 6)
+  || recentDiscovery.length !== new Set(recentDiscovery).size
+  || recentDiscovery.some((href) => !publishedDiscovery.has(href) || newsroom.includes(`href="${href}"`))) {
+  errors.push('news/index.html: Discovery must have its own list of published stories');
 }
 const archiveIndexPath = join(ROOT, 'news', 'archive', 'index.html');
 if (!existsSync(archiveIndexPath)) errors.push('news/archive/index.html: missing');
