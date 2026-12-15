@@ -24,6 +24,7 @@ async function vaultHomeFixture(mode, run) {
   const member = { username:'Local member', points:60, plan_key:'free', created_at:'2026-10-01',
     onboarding_completed:true, prefs:{}, achievements:[] };
   const query=table=>{const q={};for(const k of ['select','order','limit','gte','lt','lte','in','is','range','or','not','match','contains'])q[k]=()=>q;q.eq=(key,value)=>{q.filter={key,value};return q;};q.update=payload=>{q.writing=true;q.payload=payload;window.__homeWrites.push({table,payload});return q;};q.then=(a,b)=>(q.writing&&q.payload.prefs?.vault_favorites&&window.__homeHold?new Promise(resolve=>{window.__homePendingWrite=q.payload;window.__homeResolve=()=>resolve({data:[{id:q.filter.value}],error:null});}):Promise.resolve({data:q.writing&&!window.__homeZeroRows?[{id:window.__homeWrongId?'wrong-member':q.filter.value}]:[],error:window.__homeWriteError?{message:'Local unavailable'}:null})).then(a,b);q.single=q.maybeSingle=async()=>({data:delayed && table==='vault_members' ? member : null,error:null});return q;};
+  if (mode.startsWith('no-sdk')) return;
   window.VSSupabase={
    removeChannel:()=>{},from:query,
    rpc:async name=>{
@@ -39,11 +40,16 @@ async function vaultHomeFixture(mode, run) {
     }
     return {data:{job:null},error:null};
    }},
-   auth:{getSession:async()=>({data:{session:mode==='guest'?null:{user:user()}},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},
+   auth:{
+    getSession:async()=>({data:{session:['guest','missing-data-session'].includes(mode)?null:{user:user()}},error:null}),
+    onAuthStateChange:callback=>{window.__portalSdkEvent=callback;return {data:{subscription:{unsubscribe(){}}}};},
+   },
    channel:()=>({on(){return this},subscribe(){return this}}),
   };
  }}],handlers:[
   {match:u=>/\/assets\/(?:supabase-client(?:\.shell-[^/]+)?|identity)\.js$/.test(u.pathname),handle:r=>r.fulfill({contentType:'application/javascript',body:'/* isolated fixture adapters */'})},
+  {match:u=>u.origin===ORIGIN&&u.pathname==='/api/auth/me',handle:r=>r.fulfill({json:{ok:true,identity:
+    ['guest','no-sdk-guest'].includes(mode)?null:{sub:'local-studio',supabaseUserId:'local-one'}}})},
   {match:u=>u.origin===ORIGIN&&u.pathname==='/api/changelog-narrative.json',handle:r=>r.fulfill({json:{entries:[]}})},
   {match:(u,r)=>u.origin===ORIGIN&&r.method()==='GET'&&/^\/(vault-member|api|data)\//.test(u.pathname)&&!u.pathname.endsWith('/'),handle:r=>{const pathname=new URL(r.request().url()).pathname.replace(/\.shell-[a-f0-9]+(?=\.(js|css)$)/,'');const file=path.resolve(ROOT,'.'+pathname);if(!file.startsWith(ROOT+path.sep)||!fs.existsSync(file))return r.fulfill({status:404,body:''});return r.fulfill({contentType:pathname.endsWith('.css')?'text/css':pathname.endsWith('.json')?'application/json':'application/javascript',body:fs.readFileSync(file)});}}
  ]});try{await f.goto('/vault-member/');await f.page.waitForFunction(()=>typeof showDashboard==='function');await run(f);}finally{await f.close();await browser.close();}
@@ -76,6 +82,33 @@ test('guest entry reveals sign in and honors the create-account link after resol
   assert.equal(await f.page.locator('#panel-membership-checking').isVisible(), false);
   await f.page.locator('#switch-to-register-link').click();
   await f.page.locator('#obelisk-create-account').waitFor({ state:'visible' });
+}));
+
+test('a confirmed guest can reach delegated signup with the data SDK unavailable', async () => vaultHomeFixture('no-sdk-guest', async f => {
+  await f.page.locator('#obelisk-sign-in').waitFor({ state:'visible' });
+  await f.page.locator('#switch-to-register-link').click();
+  await f.page.locator('#obelisk-create-account').waitFor({ state:'visible' });
+}));
+
+for (const mode of ['missing-data-session', 'no-sdk-signed-in']) {
+  test(`an active Studio identity gets a Vault retry with ${mode}`, async () => vaultHomeFixture(mode, async f => {
+    await f.page.locator('#panel-membership-unavailable').waitFor({ state:'visible' });
+    assert.equal(await f.page.locator('#auth-view').getAttribute('data-access'), 'unavailable');
+    assert.equal(await f.page.locator('#obelisk-sign-in').isVisible(), false);
+    assert.equal(await f.page.locator('#obelisk-create-account').isVisible(), false);
+  }));
+}
+
+test('losing the data session after the dashboard opens never shows the guest form while Studio sign-in persists', async () => vaultHomeFixture('delayed-member', async f => {
+  await f.page.waitForFunction(() => typeof window.__finishMembershipStatus === 'function');
+  await f.page.evaluate(() => window.__finishMembershipStatus());
+  await f.page.waitForFunction(() => typeof window.__finishMemberBootstrap === 'function');
+  await f.page.evaluate(() => window.__finishMemberBootstrap());
+  await f.page.locator('#dashboard-view').waitFor({ state:'visible' });
+  await f.page.evaluate(() => window.__portalSdkEvent('SIGNED_OUT', null));
+  await f.page.locator('#panel-membership-unavailable').waitFor({ state:'visible' });
+  assert.equal(await f.page.locator('#dashboard-view').isVisible(), false);
+  assert.equal(await f.page.locator('#obelisk-sign-in').isVisible(), false);
 }));
 
 test('verified profile setup hides all guest credentials and hash links cannot bring them back',async()=>vaultHomeFixture('no-member',async f=>{

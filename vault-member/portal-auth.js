@@ -45,7 +45,7 @@
       memberDetailsOwner = null;
       _currentMember = null;
       const verified = mode === 'verified' || mode === 'unavailable';
-      const entryLocked = verified || mode === 'session-unavailable';
+      const entryLocked = verified || mode === 'session-unavailable' || mode === 'checking';
       // Retry only the member handoff context, never stale OAuth response parameters.
       const retry = document.querySelector('#panel-membership-unavailable .auth-submit');
       if (retry) {

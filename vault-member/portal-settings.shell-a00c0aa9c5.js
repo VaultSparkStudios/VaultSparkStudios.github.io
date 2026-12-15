@@ -416,22 +416,6 @@
       const urlParams = new URLSearchParams(window.location.search);
       let sessionResolved = false;
       let signedOut = false;
-      if (!window.VSSupabase?.auth) {
-        showAuth('session-unavailable');
-        switchTab('membership-unavailable');
-        return;
-      }
-
-      // Obelisk is authoritative. Supabase auth events below describe only the
-      // compatibility data-plane session established by /api/auth/session.
-      VSSupabase.auth.onAuthStateChange(function(event, session) {
-        if (event === 'SIGNED_OUT' && !session && sessionResolved) {
-          signedOut = true;
-          showAuth('guest');
-          switchTab('login');
-        }
-      });
-
       const authError = urlParams.get('auth_error');
       function showSigninError() {
         let authIntent = urlParams.get('auth_intent');
@@ -483,8 +467,62 @@
         else if (h === '#register') switchTab('register');
       });
 
+      function showGuestEntry() {
+        showAuth('guest');
+        const entryTab = window.location.hash.slice(1);
+        if (authError) showSigninError();
+        else switchTab(['login', 'register', 'forgot'].includes(entryTab) ? entryTab : 'login');
+        if (['login', 'register', 'forgot'].includes(entryTab)) {
+          document.querySelector('.auth-card')?.scrollIntoView({ block: 'center' });
+        }
+        const appName = window.VSGate?.getNextAppName();
+        const heroP = document.querySelector('.member-page-hero p');
+        if (appName && heroP) heroP.textContent = `Sign in or create your Vault Member account to access ${appName}.`;
+      }
+
+      async function showEntryWithoutDataSession() {
+        // A missing or cleared compatibility session says nothing about the
+        // Obelisk cookie. Only the edge can confirm this is a guest visit.
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+        let identity;
+        try {
+          const response = await fetch('/api/auth/me', {
+            credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: controller.signal,
+          });
+          const payload = response.ok ? await response.json() : null;
+          if (payload?.ok === true) identity = payload.identity;
+        } catch (_) {
+          // An unavailable projection leaves the portal in a retryable state.
+        } finally { clearTimeout(timeout); }
+
+        const headerSession = window.VSSignedInState?.getSession?.();
+        if (identity === null && !headerSession) {
+          showGuestEntry();
+          return;
+        }
+        const verified = headerSession || (identity?.sub && identity?.supabaseUserId);
+        showAuth(verified ? 'unavailable' : 'session-unavailable');
+        switchTab('membership-unavailable');
+      }
+
+      if (!window.VSSupabase?.auth) {
+        await showEntryWithoutDataSession();
+        return;
+      }
+
+      VSSupabase.auth.onAuthStateChange(function(event, session) {
+        if (event === 'SIGNED_OUT' && !session && sessionResolved && !signedOut) {
+          signedOut = true;
+          showAuth('checking');
+          switchTab('membership-checking');
+          // Run after the SDK releases its auth callback lock.
+          setTimeout(showEntryWithoutDataSession, 0);
+        }
+      });
+
       let authority;
-      try { authority = await VSSupabase.auth.getSession(); } catch (error) { authority = { error }; }
+      try { authority = await VSSupabase.auth.getSession(); } catch (_) { /* The edge projection determines the entry state. */ }
       sessionResolved = true;
       const session = authority?.data?.session;
 
@@ -584,29 +622,7 @@
         return;
       }
 
-      const headerSession = await window.VSSignedInState?.whenReady?.();
-      if (signedOut) return;
-      if (headerSession || (authority?.error && !authError)) {
-        showAuth(headerSession ? 'unavailable' : 'session-unavailable');
-        switchTab('membership-unavailable');
-        return;
-      }
-      showAuth('guest');
-      const entryTab = window.location.hash.slice(1);
-      if (authError) showSigninError();
-      else switchTab(['login', 'register', 'forgot'].includes(entryTab) ? entryTab : 'login');
-      if (['login', 'register', 'forgot'].includes(entryTab)) {
-        document.querySelector('.auth-card')?.scrollIntoView({ block: 'center' });
-      }
-
-      // Show app name in subtitle if redirected from a gated tool
-      const appName = VSGate.getNextAppName();
-      if (appName) {
-        const heroP = document.querySelector('.member-page-hero p');
-        if (heroP) {
-          heroP.textContent = `Sign in or create your Vault Member account to access ${appName}.`;
-        }
-      }
+      await showEntryWithoutDataSession();
     })();
 
     // ── Vault Wall public profile toggle ─────────────────────────────────────
