@@ -336,7 +336,11 @@ function readChrome() {
   };
   const navStart = sample.indexOf('<nav class="nav-center"');
   const navEnd = sample.indexOf('</nav>', navStart) + '</nav>'.length;
-  const nav = navStart >= 0 && navEnd > navStart ? sample.slice(navStart, navEnd) : '';
+  const nav = navStart >= 0 && navEnd > navStart
+    ? sample.slice(navStart, navEnd)
+      .replace('<a href="/studio/" class="active" aria-current="page">', '<a href="/studio/">')
+      .replace('<a href="/evidence/" class="dropdown-link-intel">', '<a href="/evidence/" class="active" aria-current="page">')
+    : '';
   if (!nav.includes('nav-item')) {
     console.error('[generate-evidence-hub] nav harvest failed — refusing to write a page without a primary nav');
     process.exit(1);

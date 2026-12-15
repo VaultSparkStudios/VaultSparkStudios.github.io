@@ -92,6 +92,7 @@ function getActiveLink(relPath) {
   if (p.startsWith('projects')) return '/projects/';
   if (p.startsWith('universe')) return '/universe/';
   if (p.startsWith('studio')) return '/studio/';
+  if (p === 'evidence') return '/evidence/';
   if (p.startsWith('contact')) return '/contact/';
   if (p.startsWith('news')) return '/news/';
   if (p.startsWith('leaderboards')) return '/leaderboards/';
