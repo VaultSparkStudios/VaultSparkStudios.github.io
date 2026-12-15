@@ -12,6 +12,22 @@ test('guest controls, wrong identity, pending tier, missing new actions refuse',
 test('anonymous403, paid cap0 and backend/UI mismatch are not genuine tier proof',()=>{assert.throws(()=>assertProbe({...free(),access:{...free().access,authenticated:false}},'MEMBER'),/authentication-unproved/);assert.throws(()=>assertProbe({status:503,code:'cap_exceeded'},'SPARKED'),/incomplete/);assert.throws(()=>assertProbe(free(),'ETERNAL'),/tier-mismatch/);assert.throws(()=>assertProbe({...free(),access:{...free().access,planKey:null}},'MEMBER'),/tier-unresolved/);});
 test('SDK probe uses existing real-session API shape, only probe body and no token return',async()=>{const prior=globalThis.window;let invocation;globalThis.window={VSSupabase:{auth:{getSession:async()=>({data:{session:{access_token:'UNIT-ONLY-NOT-A-CREDENTIAL',user:{id:'UNIT-USER'}}}})},functions:{invoke:async(...args)=>(invocation=args,{data:free(),error:{context:{status:403,text:async()=>JSON.stringify(free())}}})}}};try{const r=await sdkProbeDom();assert.deepEqual(invocation,['ask-ignis',{body:{probe:true}}]);assert.equal(r.access.authenticated,true);assert.ok(!JSON.stringify(r).includes('UNIT-ONLY'));}finally{globalThis.window=prior;}});
 test('missing SDK session refuses without issuing probe',async()=>{const prior=globalThis.window;let calls=0;globalThis.window={VSSupabase:{auth:{getSession:async()=>({data:{}})},functions:{invoke:async()=>{calls++;}}}};try{await assert.rejects(sdkProbeDom,/actual-sdk-session/);assert.equal(calls,0);}finally{globalThis.window=prior;}});
+test('probe diagnostics distinguish a gateway response from a transport failure without retaining raw data', async () => {
+ const prior=globalThis.window;
+ const invoke=async () => ({
+  error:{name:'FunctionsHttpError',context:new Response(JSON.stringify({code:'auth_required',message:'UNIT-PRIVATE'}),{status:401,headers:{'X-Vss-Stage-Worker':'UNIT-RAW-HEADER'}})},
+ });
+ globalThis.window = {VSSupabase:{auth:{getSession:async()=>({data:{session:{user:{id:'UNIT-ACTOR'},access_token:'UNIT-TOKEN'}}})},functions:{invoke}}};
+ try {
+  const response=await sdkProbeDom();
+  assert.deepEqual(response,{status:401,sdkError:'FunctionsHttpError',stageDispatcherHeaderVisible:true,code:'auth_required',probe:false,access:null});
+  assert.throws(()=>assertProbe(response,'MEMBER'),/backend-authentication-unproved/);
+  window.VSSupabase.functions.invoke=async()=>({error:{name:'FunctionsFetchError',context:new TypeError('UNIT-PRIVATE')}});
+  const transport=await sdkProbeDom();
+  assert.deepEqual(transport,{status:null,sdkError:'FunctionsFetchError',stageDispatcherHeaderVisible:false,code:null,probe:false,access:null});
+  assert.throws(()=>assertProbe(transport,'MEMBER'),/backend-authentication-unproved/);
+ } finally {globalThis.window=prior;}
+});
 test('new dropdown signout is used and every cleanup dimension is required',async()=>{const seen=[],page={url:()=> 'https://website.staging.vaultsparkstudios.com/vault-member/',locator:s=>({getAttribute:async()=> 'false',click:async()=>seen.push(s)})};const context={request:{}},e={edgeProviderLogoutObserved:true,nativeLocalLogoutObserved:true,stageCookieAbsent:true,meNullObserved:true,session401Observed:true},observer={waitLogout:async()=>{},confirmLoggedOut:async()=>{},logoutEvidence:async()=>e};assert.ok((await dropdownLogout(page,observer,context)).newDropdownSignoutUsed);assert.deepEqual(seen,['.vs-account-chip','.vs-account-menu [data-vs-signout]']);for(const k of Object.keys(e)){e[k]=false;await assert.rejects(()=>dropdownLogout(page,observer,context));e[k]=true;}});
 test('provider href/redirect alone never proves actual account choice',()=>{assert.throws(()=>assertAccountChoice({providerOrigin:'https://obeliskgate.com',normalSigninIntent:true,explicitAccountChoiceVisible:false}),/choice-unproved/);assert.throws(()=>assertAccountChoice({providerOrigin:'https://example.invalid',normalSigninIntent:true,explicitAccountChoiceVisible:true}));assert.equal(assertAccountChoice({providerOrigin:'https://obeliskgate.com',normalSigninIntent:true,explicitAccountChoiceVisible:true}).rememberedSwitcherClaimed,false);});
 

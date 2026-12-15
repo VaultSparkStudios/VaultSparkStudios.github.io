@@ -147,7 +147,10 @@ async function runCase(runtime,installer,audience,pair,directory,channel,phase='
   controls=await check(page);logout=await signout(page,observer,live.context);
   await observer.finalize();live.verifyRuntime();await bracket();finished=true;
   if(!production&&audience==='member')stageActorId=observer.stageFixtureUserId();
- }catch(error){report.failure=safeFailure(error);}
+ }catch(error){
+  report.failure=safeFailure(error);
+  if(error.probeDiagnostics)report.probeDiagnostics=error.probeDiagnostics;
+ }
  finally{
   if(observer&&live&&!logout){try{
    await observer.drain();const p=observer.project();const page=live.context.pages()[0];
