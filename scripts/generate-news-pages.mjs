@@ -1798,10 +1798,14 @@ if (searchEntries.length) {
 }
 
 const { newsPageMatches } = await import('./lib/news-page-comparison.mjs');
+const { checkDeskPictures } = await import('./lib/desk-picture-refs.mjs');
 let stale = 0;
 let updated = 0;
 for (const t of targets) {
   const outPath = join(ROOT, t.path);
+  if (CHECK && t.path.endsWith('.html')) {
+    checkDeskPictures(t.html, t.path, file => existsSync(join(ROOT, file)));
+  }
   const existing = existsSync(outPath) ? readFileSync(outPath, 'utf8') : null;
   // Persona markup is normalized above; shared-shell propagation can restore
   // its indentation without changing rendered content. Keep other artifacts
