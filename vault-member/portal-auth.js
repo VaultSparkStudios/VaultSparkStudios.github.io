@@ -45,6 +45,7 @@
       memberDetailsOwner = null;
       _currentMember = null;
       const verified = mode === 'verified' || mode === 'unavailable';
+      const entryLocked = verified || mode === 'session-unavailable';
       // Retry only the member handoff context, never stale OAuth response parameters.
       const retry = document.querySelector('#panel-membership-unavailable .auth-submit');
       if (retry) {
@@ -63,8 +64,8 @@
         retry.href = target.pathname + target.search;
       }
       const authView = document.getElementById('auth-view');
-      authView.dataset.access = verified ? mode : 'guest';
-      document.querySelectorAll('#auth-view .auth-tabs').forEach(el => { el.hidden = verified; });
+      authView.dataset.access = entryLocked ? mode : 'guest';
+      document.querySelectorAll('#auth-view .auth-tabs').forEach(el => { el.hidden = entryLocked; });
       document.body.classList.toggle('vault-identity-ready', verified);
       const heading = document.getElementById('member-heading');
       if (heading) heading.innerHTML = verified ? 'Welcome<br />to <em>your Vault.</em>' : 'Your place<br />in <em>the Vault.</em>';
@@ -81,9 +82,9 @@
       const bellWrap = document.getElementById('notif-bell-wrap');
       if (bellWrap) bellWrap.style.display = 'none';
       const _navSignIn = document.getElementById('nav-signin-link');
-      if (_navSignIn) _navSignIn.style.display = verified ? 'none' : '';
+      if (_navSignIn) _navSignIn.style.display = entryLocked ? 'none' : '';
       const _navJoin = document.getElementById('nav-join-btn');
-      if (_navJoin) _navJoin.style.display = verified ? 'none' : '';
+      if (_navJoin) _navJoin.style.display = entryLocked ? 'none' : '';
     }
 
     function showDashboard(member) {

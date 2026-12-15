@@ -208,8 +208,8 @@
 
   <main id="main-content"><aside class="vs-spine" data-vs-spine aria-label="What this page is"><div class="container vs-spine-in"><p class="vs-spine-self">This is your account — everything you do once you are signed in.</p><ul class="vs-spine-kin"><li><a href="/membership/">Not sure what membership gives you?</a></li><li><a href="/community/">Looking for other members?</a></li></ul></div></aside>
 
-    <!-- ── Auth View (shown when logged out) ─── -->
-    <div id="auth-view">
+    <!-- ── Account entry and profile loading ─── -->
+    <div id="auth-view" data-access="checking">
       <div id="referral-banner" role="status" style="display:none;"></div>
       <section class="member-access" aria-labelledby="member-heading">
         <div class="container">
@@ -298,11 +298,16 @@
                   <a href="/login?intent=signin&amp;return=/vault-member/">Sign in to check your request</a>
                 </div>
               </section>
-              <div class="auth-tabs" role="tablist" aria-label="Member account">
-                <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login">Sign in</button>
+              <div class="auth-panel active" id="panel-membership-checking" role="status">
+                <p class="access-card-kicker">Vault access</p><h2>Opening your Vault.</h2>
+                <p class="access-card-copy">Checking your Studio account and member profile.</p>
+                <noscript><p>Enable JavaScript and reload to open the Vault.</p></noscript>
+              </div>
+              <div class="auth-tabs" role="tablist" aria-label="Member account" hidden>
+                <button type="button" class="auth-tab" id="tab-login" role="tab" aria-selected="false" aria-controls="panel-login">Sign in</button>
                 <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register">Create account</button>
               </div>
-              <div class="auth-panel active" id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+              <div class="auth-panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login">
                 <p class="access-card-kicker">Welcome back</p><h2>Return to your Vault.</h2>
                 <p class="access-card-copy">Sign in with your existing Obelisk account. Your member profile and progress will be here when you return.</p>
                 <div class="form-error" id="login-error" role="alert"></div>
@@ -321,10 +326,10 @@
                 <p class="form-sub-text">Already have an Obelisk account? <a href="#login" id="switch-to-login-link">Sign in instead</a></p>
                 <div class="access-support"><span>Member access is separate from investor approval.</span><a href="/privacy/">Privacy</a></div>
               </div>
-              <div class="auth-panel" id="panel-membership-unavailable" role="tabpanel" aria-label="Member profile unavailable">
-                <p class="access-card-kicker">You’re signed in</p><h2>Your Vault is taking a moment.</h2>
-                <p class="access-card-copy">We couldn’t check your member profile. Your Studio account is still signed in. Retry before creating or changing a profile.</p>
-                <a class="button auth-submit" href="/vault-member/">Retry profile check <span aria-hidden="true">↻</span></a>
+              <div class="auth-panel" id="panel-membership-unavailable" role="tabpanel" aria-label="Vault access unavailable">
+                <p class="access-card-kicker">Vault access</p><h2>We couldn’t open your Vault.</h2>
+                <p class="access-card-copy">Retry to check your Studio account and member profile.</p>
+                <a class="button auth-submit" href="/vault-member/">Retry Vault access <span aria-hidden="true">↻</span></a>
                 <div class="access-support"><a href="/api/auth/account">Manage your Studio account</a><a href="/contact/?topic=account">Get help</a></div>
               </div>
               <div class="auth-panel" id="panel-oauth-complete" role="tabpanel" aria-label="Finish your member profile">
@@ -1465,15 +1470,15 @@
   <script src="/assets/seasons-rivals.shell-b2374e4aef.js" defer></script>
   <script src="/vault-member/portal-logic.shell-7928261818.js" defer></script>
   <script src="portal-cache.js" defer></script>
-  <script src="/vault-member/portal-core.shell-cfa5a97880.js" defer></script>
+  <script src="/vault-member/portal-core.shell-e18d812d5d.js" defer></script>
   <script src="age-screen.js" defer></script>
   <script src="/vault-member/account-data.shell-054011fd5a.js" defer></script>
-  <script src="/vault-member/portal-auth.shell-5e4132cb54.js" defer></script>
+  <script src="/vault-member/portal-auth.shell-0c6349a941.js" defer></script>
   <script src="/vault-member/portal-loop.shell-4c8fb6da27.js" defer></script>
   <script src="/vault-member/portal-dashboard.shell-a8aba4149c.js" defer></script>
   <script src="/vault-member/portal-features.shell-4cca23d682.js" defer></script>
   <script src="/vault-member/portal-challenges.shell-35f19e2761.js" defer></script>
-  <script src="/vault-member/portal-settings.shell-2c3287eca5.js" defer></script>
+  <script src="/vault-member/portal-settings.shell-52258c7b94.js" defer></script>
   <script src="portal-init.js" defer></script>
   <script src="portal-share.js" defer></script>
   <script src="/vault-member/portal-feedback.shell-3d82ee43f6.js" defer></script>

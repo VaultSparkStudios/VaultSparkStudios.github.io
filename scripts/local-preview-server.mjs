@@ -155,6 +155,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Public browser checks use the same anonymous response as the Obelisk edge.
+  if (req.method === 'GET' && requested.pathname === '/api/auth/me') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ ok: true, identity: null }));
+    return;
+  }
+
   const filePath = resolvePath(req.url || '/');
   if (!filePath || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     const custom404 = path.join(root, '404.html');

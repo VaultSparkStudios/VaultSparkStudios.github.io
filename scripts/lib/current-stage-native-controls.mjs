@@ -51,9 +51,12 @@ export async function sdkProbeDom(){
  // The installed SDK supplies its actual current session. No token argument,
  // token injection, refresh setter, fabricated JWT or returned credential.
  const {data,error}=await bounded(sb.functions.invoke('ask-ignis',{body:{probe:true}}));
- let status=error?.context?.status||200,b=data;
- if(error?.context){const raw=await bounded(error.context.text());if(raw.length>65536)throw Error('probe-response-bound');try{b=JSON.parse(raw);}catch{throw Error('probe-json');}}
- return {status,code:['membership_required','global_pause','cap_exceeded'].includes(b?.code)?b.code:null,probe:b?.probe===true,access:b?.access?{authenticated:b.access.authenticated===true,planKey:['free','vault_member','vault_sparked','vault_sparked_pro'].includes(b.access.planKey)?b.access.planKey:null,isSparked:b.access.isSparked===true}:null};
+ const response=error?.context;
+ const received=Number.isInteger(response?.status)&&typeof response?.text==='function';
+ const status=received?response.status:error?null:200;
+ let sdkError=['FunctionsHttpError','FunctionsFetchError','FunctionsRelayError'].includes(error?.name)?error.name:null,b=data;
+ if(received){const raw=await bounded(response.text());if(raw.length>65536)throw Error('probe-response-bound');try{b=JSON.parse(raw);}catch{sdkError='invalid-json';b=null;}}
+ return {status,sdkError,stageDispatcherHeaderVisible:!!response?.headers?.get?.('x-vss-stage-worker'),code:['membership_required','global_pause','cap_exceeded','auth_required','membership_unavailable','rate_limited'].includes(b?.code)?b.code:null,probe:b?.probe===true,access:b?.access?{authenticated:b.access.authenticated===true,planKey:['free','vault_member','vault_sparked','vault_sparked_pro'].includes(b.access.planKey)?b.access.planKey:null,isSparked:b.access.isSparked===true}:null};
 }
 export async function eternalProbeDom(){
  const bounded=async p=>{let t;try{return await Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>reject(Error('eternal-probe-timeout')),15000);})]);}finally{clearTimeout(t);}};
@@ -69,7 +72,11 @@ async function checkControlsAndProbeAt(page,origin){
  const controls=assertControls(await page.evaluate(controlsDom));
  const ask=await page.evaluate(sdkProbeDom),fallback=['SPARKED','ETERNAL'].includes(controls.badge)&&ask.status===503&&['global_pause','cap_exceeded'].includes(ask.code);
  const eternal=fallback?await page.evaluate(eternalProbeDom):null;
- return {controls,probe:assertBackendRecognition(ask,eternal,controls.badge)};
+ try{return {controls,probe:assertBackendRecognition(ask,eternal,controls.badge)};}
+ catch(error){
+  error.probeDiagnostics={ask,eternal};
+  throw error;
+ }
 }
 async function dropdownLogoutAt(page,observer,context,origin){
  need(new URL(page.url()).origin===origin,'fixed-origin');

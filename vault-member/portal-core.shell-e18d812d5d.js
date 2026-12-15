@@ -35,9 +35,10 @@
     // 'forgot' and 'reset' are overlay panels with no tab button
     function switchTab(which) {
       const access = document.getElementById('auth-view')?.dataset.access;
-      if (access === 'unavailable') which = 'membership-unavailable';
+      if (access === 'checking') which = 'membership-checking';
+      else if (access === 'unavailable' || access === 'session-unavailable') which = 'membership-unavailable';
       else if (access === 'verified' && ['login', 'register', 'forgot'].includes(which)) which = 'oauth-complete';
-      document.querySelectorAll('#auth-view .auth-tabs').forEach(el => { el.hidden = access === 'verified' || access === 'unavailable'; });
+      document.querySelectorAll('#auth-view .auth-tabs').forEach(el => { el.hidden = ['checking', 'verified', 'unavailable', 'session-unavailable'].includes(access); });
       const noTab = which === 'forgot' || which === 'reset';
       document.querySelectorAll('.auth-tab').forEach(t => {
         t.classList.toggle('active', !noTab && t.id === 'tab-' + which);
@@ -53,17 +54,6 @@
         el.style = '';
       });
     }
-
-    // ── Hash routing — honour #login / #register from external links ──
-    (function () {
-      var h = window.location.hash.replace('#', '');
-      if (h === 'login' || h === 'register' || h === 'forgot') {
-        switchTab(h);
-        // Smooth-scroll to the auth card
-        var card = document.querySelector('.auth-card');
-        if (card) setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
-      }
-    })();
 
     // ── Offer codes + #upgrade deep link (D-S368.1) ─────────────────────────
     // Offer links arrive as /vault-member/?promo=CODE#upgrade (or the older
