@@ -96,6 +96,14 @@ async function runCase(runtime,installer,audience,pair,directory,channel,phase='
   await bracket();if(!production){boundaries=await probeCallbackContext({execute:true,includeAnonymous:true});
   need(boundaries.passed===true&&boundaries.authenticatedAcceptance===false&&boundaries.ownedCallbackCleanupVerified===6&&boundaries.providerRedirectsFollowed===0,'callback-boundary-probe');}
   live=mode==='headless-totp'?await launchCurrentBrowser(ROOT,runtime.browserRuntime,channel):await launchManualSigninBrowser(ROOT,runtime.browserRuntime,channel,actorReadiness);const page=await live.context.newPage();page.setDefaultTimeout(20000);
+  if(audience==='member'){
+   const releaseNotice=page.locator('#whats-new-modal #whats-new-close-btn');
+   await page.addLocatorHandler(releaseNotice,async close=>{
+    const current=new URL(page.url());
+    need(current.origin===site.stage&&current.pathname==='/vault-member/','release-notice-member-origin');
+    await close.click({timeout:5000});
+   },{times:2});
+  }
   observer=attach(page,plan(audience,'signin'),pair);
   const completeSignin = async phase => {
    if (mode === 'headed-manual-passkey') await waitForManualPasskey(page,observer,audience,phase);
