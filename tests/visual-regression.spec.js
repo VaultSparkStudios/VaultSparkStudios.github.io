@@ -412,9 +412,11 @@ async function waitForVisualReadiness(page, surface) {
       const anchorShellReady = !rankExpected || !!document.querySelector('.nav-right .vs-rank-orb');
       const missingStylesheets = [...document.querySelectorAll('link[rel="stylesheet"]')]
         .filter(link => !link.sheet && !link.disabled).map(link => link.getAttribute('href'));
+      const planGuideReady = location.pathname !== '/membership/' ||
+        !!document.querySelector('#mem-interview-mount [data-action="start"]');
       const ready = document.fonts.status === 'loaded' && missingStylesheets.length === 0 &&
         (!wireExpected || wireState === 'live' || wireState === 'latest') &&
-        anchorShellReady &&
+        anchorShellReady && planGuideReady &&
         (!window.VSAfterPaint || window.VSAfterPaint.done);
       const visible = [];
       for (const element of document.querySelectorAll('body *')) {
