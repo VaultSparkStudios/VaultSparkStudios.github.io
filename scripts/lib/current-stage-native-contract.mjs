@@ -5,7 +5,7 @@ export const CURRENT_NATIVE_SCOPE='s419-current-existing-actor-pair-v1';
 export const CURRENT_PRODUCTION_SCOPE='s419-current-production-postflight-v1';
 export const CURRENT_AUTH_READINESS = Object.freeze(['existing-authorized-actor','existing-authorized-manual-passkey','existing-authorized-manual-totp']);
 export const CURRENT_AUTH_CEREMONIES = Object.freeze(['headless-totp','headed-manual-passkey','headed-manual-totp']);
-const W='d7429155-5f3a-4041-9d30-5ec2b3f1d419',REPO='VaultSparkStudios/VaultSparkStudios.github.io';
+const W='cc3708c2-4748-4059-a52b-450d9968cc05',REPO='VaultSparkStudios/VaultSparkStudios.github.io';
 const need=(v,c)=>{if(!v)throw Error('current-native:'+c);};
 const hash=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const sha=v=>crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');

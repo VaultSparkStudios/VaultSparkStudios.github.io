@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 export const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 export const PREFIX='.cache/S419/current-stage-install/';
 export const DESCRIPTOR=PREFIX+'EXECUTION_DESCRIPTOR.json';
-export const WORKER_VERSION='d7429155-5f3a-4041-9d30-5ec2b3f1d419';
+export const WORKER_VERSION='cc3708c2-4748-4059-a52b-450d9968cc05';
 export const WORKER='vaultspark-security-headers-staging';
 export const ROUTES=Object.freeze(['/','/studio/','/membership/']);
 export const BRACKET_KEYS=Object.freeze(['sourceCommit','workerVersionId','workerResourcesSha256','stageManifestSha256','fullInventorySha256','backendSourceClosureSha256','migrationReceiptSha256','stableBracketSha256']);
@@ -51,7 +51,7 @@ export function validateDescriptor(d) {
   for (const key of refs) readRef(d[key]);
   need(d.migrationReceipt.file === '.cache/S419/stage-admission-migration/PLAN-1796734188642.json.RESULT.json' && d.migrationReceipt.sha256 === '5ffac65132fe4303330f6c46cbd4f06ffb63d04d2e057d098aa28369f68b9d8e', 'actual-canonical-stage-migration');
   need(d.roleReceipt.file === '.cache/S419/PORTAL_STAGE_DATA_ROLE_CUTOVER_VERIFIED.json' && d.roleReceipt.sha256 === '6fb5e038c923fcb6f4add36e148ed9757170e7c50417a769f716a7edbbd62462', 'actual-stage-role-plane');
-  need(d.workerActivation.file === '.cache/S419/auth-worker-successor-v2/ACTIVATION_RESULT.json' && d.workerActivation.sha256 === '1649ab0301fe2fce55fa00153a4efe7a73529b77e34337342b31843e89c33998', 'actual-worker-activation');
+  need(d.workerActivation.file === '.cache/S419/stage-logout-origin-s427/ACTIVATION_RESULT.json' && d.workerActivation.sha256 === '952c272d180fc7950eae40c483549522fed7475e0e5631d8a2da1283e34ba698', 'actual-worker-activation');
   const roles = JSON.parse(readRef(d.roleReceipt));
   const minimumExpiry = Date.now() + 600000;
   need(roles.inputs.anon.role === 'anon' && roles.inputs.service.role === 'service_role' && Date.parse(roles.inputs.anon.expiresAt) > minimumExpiry && Date.parse(roles.inputs.service.expiresAt) > minimumExpiry, 'actual-stage-roles-unexpired');
