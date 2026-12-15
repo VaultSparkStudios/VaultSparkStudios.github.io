@@ -23,6 +23,8 @@ const DEFAULTS = Object.freeze({
 const FLOW_TTL_SECONDS = 10 * 60;
 const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 const REFRESH_SKEW_MS = 2 * 60 * 1000;
+const STAGING_WORKER_ORIGIN = 'https://vaultspark-security-headers-staging.founder-d73.workers.dev';
+const STAGING_PUBLIC_ORIGIN = 'https://website.staging.vaultsparkstudios.com';
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 let discoveryCache = null;
@@ -1085,9 +1087,14 @@ function publicIdentity(record) {
   };
 }
 
-function sameOriginMutation(request) {
+function sameOriginMutation(request, requestUrl, env) {
   const origin = request.headers.get('Origin');
-  return !!origin && origin === new URL(request.url).origin;
+  if (requestUrl.origin === STAGING_WORKER_ORIGIN) {
+    // Caddy selects the isolated Worker by its upstream host. Compare against
+    // staging's configured public origin without trusting forwarded headers.
+    return env.PUBLIC_ORIGIN === STAGING_PUBLIC_ORIGIN && origin === env.PUBLIC_ORIGIN;
+  }
+  return origin === requestUrl.origin;
 }
 
 export async function handleObeliskAuthRequest(request, env, _ctx, { fetchImpl = fetch } = {}) {
@@ -1110,7 +1117,7 @@ export async function handleObeliskAuthRequest(request, env, _ctx, { fetchImpl =
   if (!['/api/auth/session', '/api/auth/me', '/api/auth/logout', '/api/auth/progression'].includes(url.pathname)) return null;
 
   if (url.pathname === '/api/auth/logout') {
-    if (request.method !== 'POST' || !sameOriginMutation(request)) return json({ ok: false, code: 'invalid_logout_request' }, 403);
+    if (request.method !== 'POST' || !sameOriginMutation(request, url, env)) return json({ ok: false, code: 'invalid_logout_request' }, 403);
     const config = authConfig(env);
     let loaded, storeReadFailed = false;
     try { loaded = await loadSession(request, env); } catch { storeReadFailed = true; }

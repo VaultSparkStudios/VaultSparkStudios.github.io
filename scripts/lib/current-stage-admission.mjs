@@ -25,7 +25,7 @@ export function validateCurrentPreservationProjection(p){
 export function validateCurrentProtectedDescriptorShape(d){
  keys(d,['file','sha256','dependencyRows','scope','protocol','actualRelationCount','actualRelationManifestSha256','backendSourceClosureSha256','workerVersionId','workerResourcesSha256'],'protected-fields');
  need(d.file==='scripts/lib/current-stage-install-observer.mjs'&&d.scope===CURRENT_PROTECTED_SCOPE&&d.protocol==='isolated-staging-current-protected-observer-v1','protected-fixed-producer');
- need(d.workerVersionId==='d7429155-5f3a-4041-9d30-5ec2b3f1d419'&&[d.sha256,d.actualRelationManifestSha256,d.backendSourceClosureSha256,d.workerResourcesSha256].every(hash),'protected-bindings');
+ need(d.workerVersionId==='cc3708c2-4748-4059-a52b-450d9968cc05'&&[d.sha256,d.actualRelationManifestSha256,d.backendSourceClosureSha256,d.workerResourcesSha256].every(hash),'protected-bindings');
  need(Number.isInteger(d.actualRelationCount)&&d.actualRelationCount>0&&d.actualRelationCount<=512,'protected-relation-bound');
  validateRows(d);return d;
 }

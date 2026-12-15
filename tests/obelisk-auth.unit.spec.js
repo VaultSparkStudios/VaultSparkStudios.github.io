@@ -982,6 +982,37 @@ test('callback durable claim outage yields a named 503 without any KV authority'
   assert.equal((await callback.json()).code, 'auth_store_unavailable');
 });
 
+test('the isolated staging Worker validates logout against its public origin', async () => {
+  const stage = 'https://website.staging.vaultsparkstudios.com';
+  const worker = 'https://vaultspark-security-headers-staging.founder-d73.workers.dev';
+  const production = 'https://vaultsparkstudios.com';
+  const unrelatedWorker = 'https://unrelated.workers.dev';
+  const env = { PUBLIC_ORIGIN: stage, PORTAL_GATE_COOKIE: 'vs_portal_session_staging' };
+
+  const requestLogout = (destination, origin, bindings = env, method = 'POST') => {
+    const headers = new Headers({ 'X-Forwarded-Host': new URL(stage).host, 'X-Forwarded-Proto': 'https' });
+    if (origin !== undefined) headers.set('Origin', origin);
+    return handleObeliskAuthRequest(new Request(`${destination}/api/auth/logout`, { method, headers }), bindings);
+  };
+
+  const allowed = await requestLogout(worker, stage);
+  assert.equal(allowed.status, 200);
+  assert.equal((await allowed.json()).providerLogout.reason, 'no_session');
+  assert.match(allowed.headers.get('Set-Cookie'), /^vs_portal_session_staging=;.*Max-Age=0$/);
+  assert.equal((await requestLogout(stage, stage)).status, 200);
+  assert.equal((await requestLogout(production, production, { PUBLIC_ORIGIN: production })).status, 200);
+  assert.equal((await requestLogout(worker, stage, env, 'GET')).status, 403);
+  for (const origin of [undefined, 'null', worker, production, `${stage}.example.com`, `${stage}, ${stage}`]) {
+    const rejected = await requestLogout(worker, origin);
+    assert.equal(rejected.status, 403, `unexpected acceptance for ${origin}`);
+    assert.equal(rejected.headers.has('Set-Cookie'), false);
+  }
+  assert.equal((await requestLogout(worker, stage, {})).status, 403);
+  assert.equal((await requestLogout(worker, production, { PUBLIC_ORIGIN: production })).status, 403);
+  assert.equal((await requestLogout(unrelatedWorker, stage)).status, 403);
+  assert.equal((await requestLogout(production, stage, { PUBLIC_ORIGIN: production })).status, 403);
+});
+
 test('S321: logout still ends the browser session when the store delete fails, and reports it', async () => {
   // The third instance of the same class — but this one must NOT 503. Clearing the
   // signed cookie is what actually ends the member's session, and it succeeds
