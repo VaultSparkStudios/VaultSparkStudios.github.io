@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// @verification-scope release
+// Requires the installed staging receipt and pinned operator browser. Both
+// standard test suites exercise the comparison logic with local fixtures.
 // Advisory only. No sign-in windows, provider requests, receipt writes or publishing.
 import fs from 'node:fs';
 import path from 'node:path';
