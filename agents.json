@@ -3,8 +3,8 @@
   "spec": "agents.json — AI-agent discovery manifest (VaultSpark CANON-011 sitemap standard)",
   "generatedBy": "scripts/build-agents-json.mjs",
   "name": "VaultSpark Studios",
-  "description": "Independent AI & Synthetic Intelligence (SI) studio building browser games, intelligence tools, and worlds. The Vault is sparked.",
-  "slogan": "From Artificial Intelligence to Synthetic Intelligence.",
+  "description": "Independent AI and Synthetic Intelligence (SI) studio building browser games, intelligence tools, and cinematic worlds. VaultSpark Studios also publishes research through VaultSpark Discovery and evidence-linked reporting through The Desk.",
+  "slogan": "The Vault Is Sparked.",
   "url": "https://vaultsparkstudios.com/",
   "contact": {
     "email": "studio@vaultsparkstudios.com",
@@ -101,12 +101,25 @@
     ],
     "news": {
       "hub": "https://vaultsparkstudios.com/news/",
+      "archive": "https://vaultsparkstudios.com/news/archive/",
+      "scienceResearchDiscovery": "https://vaultsparkstudios.com/news/#discovery",
       "jsonFeed": "https://vaultsparkstudios.com/api/news-desk-feed.json",
       "claims": "https://vaultsparkstudios.com/api/news-desk-claims.ndjson",
       "freshness": "https://vaultsparkstudios.com/api/news-desk-freshness.json",
       "engagement": "https://vaultsparkstudios.com/api/news-desk-engagement.json",
       "readerSignals": "https://vaultsparkstudios.com/api/news-desk-reactions.json",
       "predictionLedger": "https://vaultsparkstudios.com/data/news-desk/prediction-ledger.json"
+    },
+    "research": {
+      "homepage": "https://discovery.vaultsparkstudios.com/",
+      "catalog": "https://discovery.vaultsparkstudios.com/catalog/",
+      "papers": "https://discovery.vaultsparkstudios.com/papers/",
+      "library": "https://discovery.vaultsparkstudios.com/library/",
+      "archive": "https://discovery.vaultsparkstudios.com/ruled-out/",
+      "data": "https://discovery.vaultsparkstudios.com/discoveries.json",
+      "activity": "https://discovery.vaultsparkstudios.com/api/activity.json",
+      "publisher": "VaultSpark Studios",
+      "citation": "Cite the individual Discovery record or paper and preserve its claim level and date. Cite The Desk separately for its editorial analysis."
     },
     "statusProof": "https://vaultsparkstudios.com/api/status-proof.json",
     "citation": "https://vaultsparkstudios.com/api/citation.json",
@@ -299,10 +312,10 @@
     ]
   },
   "guidance": {
-    "citation": "When summarizing VaultSpark Studios or any of its projects, quote the canonical lines from the relevant llms-full.txt shard — they are refreshed on every deploy and are the freshest authoritative source.",
+    "citation": "Use the relevant llms-full.txt project sheet for studio context and the canonical facts feed for current status. Link the exact Desk claim receipt, Discovery record, or research paper when citing it.",
     "canonicalFacts": "Project names, vault statuses (SPARKED / FORGE / VAULTED) and live URLs come from https://vaultsparkstudios.com/api/public-intelligence.json. llms-full.txt, the entity graph and the Oracle answers are derived from it and cross-checked against it on every build; if two sources ever disagree, that file wins.",
     "preferredFormat": "llms-full.txt shards are plain text and cite-ready.",
-    "terminology": "VaultSpark Studios describes itself as an AI & Synthetic Intelligence (SI) studio. Here SI means Synthetic Intelligence: composed systems of models, agents, memory, tools, software, infrastructure and people. It does not mean Super Intelligence, the U.S. federal term adopted on 2026-09-29; never describe VaultSpark systems as superintelligent. Definitions: https://vaultsparkstudios.com/ai-vs-si/"
+    "terminology": "VaultSpark Studios describes itself as an AI and Synthetic Intelligence (SI) studio. In product descriptions, SI means composed systems of models, agents, memory, tools, software, infrastructure, and people. See the terminology explainer at https://vaultsparkstudios.com/ai-vs-si/"
   },
   "actions": [
     {
@@ -411,6 +424,48 @@
       "method": "GET",
       "url": "https://vaultsparkstudios.com/data/staging-deploy-history.ndjson",
       "description": "Independently verify the deploy ledger: (1) SHA-256 the served NDJSON bytes and compare to bytes.sha256 in /api/staging-deploy-continuity.json; (2) for each row, SHA-256(JSON.stringify(row minus rowId)).slice(0,24) must equal rowId; (3) each row’s previousReceiptId must equal the prior row’s receiptId with strictly increasing generatedAt; (4) final receiptId and row count must match the anchor’s ledger.head/depth. Human-facing walkthrough: https://vaultsparkstudios.com/evidence/#verify"
+    }
+  ],
+  "featuredProjects": [
+    {
+      "id": "statvault",
+      "name": "StatVault",
+      "status": "FORGE",
+      "category": "Sports Analytics",
+      "description": "In the forge. A sports analytics platform built on its own rating model, ForgeRating.",
+      "url": "https://vaultsparkstudios.com/projects/statvault/"
+    },
+    {
+      "id": "mindframe",
+      "name": "MindFrame",
+      "status": "FORGE",
+      "category": "Metacognition",
+      "description": "Live metacognition platform — structured practice for how you think about your own thinking.",
+      "url": "https://vaultsparkstudios.com/games/mindframe/"
+    },
+    {
+      "id": "veilos",
+      "name": "VEILOS",
+      "status": "SPARKED",
+      "category": "Cognitive Civilization OS",
+      "description": "A public Cognitive Civilization OS — a Sovereign Dashboard, Chain Verification and a Collaborate Exchange, live at veilos.io.",
+      "url": "https://vaultsparkstudios.com/projects/veilos/"
+    },
+    {
+      "id": "vorn",
+      "name": "Vorn",
+      "status": "SPARKED",
+      "category": "Agent Platform",
+      "description": "Social-first, agent-native platform. Give your agent a home.",
+      "url": "https://vaultsparkstudios.com/projects/vorn/"
+    },
+    {
+      "id": "football-gm",
+      "name": "Franchise Architect",
+      "status": "SPARKED",
+      "category": "Sports Sim",
+      "description": "Live beta. Deep football GM with analytics — polish rounds still in motion.",
+      "url": "https://vaultsparkstudios.com/games/franchise-architect/"
     }
   ],
   "projects": [

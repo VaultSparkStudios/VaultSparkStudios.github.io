@@ -81,6 +81,7 @@ async function checkControlsAndProbeAt(page,origin){
 async function dropdownLogoutAt(page,observer,context,origin){
  need(new URL(page.url()).origin===origin,'fixed-origin');
  if(await page.locator('.vs-account-chip').getAttribute('aria-expanded')!=='true')await page.locator('.vs-account-chip').click();
+ await observer.prepareLogout(context);
  await page.locator('.vs-account-menu [data-vs-signout]').click();
  await observer.waitLogout();await observer.confirmLoggedOut(context.request,context);
  const r=await observer.logoutEvidence(context);

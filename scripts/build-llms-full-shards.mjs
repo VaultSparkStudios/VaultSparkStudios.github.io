@@ -23,6 +23,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STUDIO_DESCRIPTION, STUDIO_CONTEXT_LINE, STUDIO_SLOGAN } from './lib/org-entity.mjs';
+import { featuredStudioProjects } from './build-hero-portfolio.mjs';
+import { DISCOVERY_PUBLIC_LINKS } from './lib/discovery-desk.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -125,11 +127,24 @@ function indexFor(projects) {
   lines.push('');
   lines.push(STUDIO_SLOGAN);
   lines.push('');
+  lines.push('## Featured on the studio homepage');
+  for (const project of featuredStudioProjects()) {
+    lines.push(`- [${project.name}](${project.url}) (${project.status}, ${project.category}): ${project.description}`);
+  }
+  lines.push('');
+  lines.push('SPARKED projects are live. FORGE projects are in development; their individual pages describe availability, including any public beta. VAULTED projects are paused or archived.');
+  lines.push('');
+  lines.push('## The Desk and VaultSpark Discovery');
+  lines.push(`- [The Desk](${SITE}/news/) publishes evidence-linked news and attributed commentary from fictional AI editorial personas. [Archive](${SITE}/news/archive/) · [JSON Feed](${SITE}/api/news-desk-feed.json) · [claim receipts](${SITE}/api/news-desk-claims.ndjson).`);
+  lines.push(`- [Science, Research and Discovery](${SITE}/news/#discovery) is The Desk’s editorial coverage of public research, updates, and notable findings from [VaultSpark Discovery](${DISCOVERY_PUBLIC_LINKS.homepage}). VaultSpark Studios publishes both.`);
+  lines.push(`- [Discovery catalog](${DISCOVERY_PUBLIC_LINKS.catalog}) · [research papers](${DISCOVERY_PUBLIC_LINKS.papers}) · [research library](${DISCOVERY_PUBLIC_LINKS.library}) · [ruled-out archive](${DISCOVERY_PUBLIC_LINKS.archive}) · [catalog JSON](${DISCOVERY_PUBLIC_LINKS.data}) · [activity JSON](${DISCOVERY_PUBLIC_LINKS.activity}).`);
+  lines.push('- Cite the exact Discovery record or paper and preserve the published claim level and date. Cite The Desk separately for its analysis and follow its linked receipts for source claims.');
+  lines.push('');
   lines.push('## Terminology');
   lines.push('- AI (Artificial Intelligence): models and established AI technology.');
   lines.push('- Agentic AI: models operating through agents and tools.');
   lines.push('- Synthetic Intelligence (SI): composed systems that integrate models, agents, memory, tools, software, infrastructure and people. This is what VaultSpark Studios builds.');
-  lines.push('- Super Intelligence (SI): the term U.S. federal executive agencies use for AI since the 2026-09-29 executive order, and a future capability category. VaultSpark Studios does not claim its systems are superintelligent.');
+  lines.push('- Super Intelligence (SI): a distinct term discussed in the studio’s AI vs. SI explainer. The studio uses SI to mean Synthetic Intelligence in its product descriptions.');
   lines.push(`- Explainers: ${SITE}/synthetic-intelligence/ · ${SITE}/ai-vs-si/`);
   lines.push('');
   lines.push('## Canonical surfaces');
