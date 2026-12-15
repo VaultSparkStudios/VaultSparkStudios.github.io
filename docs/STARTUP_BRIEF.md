@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Qualify the current native staging install  ║
-║        Qualify the current native staging installer and complet  ║
-║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Measure ledger size headroom during schedu  ║
-║        Measure ledger size headroom during scheduled release pr  ║
+║   90  [PRODUCT]      Check ledger headroom and reusable exact-s  ║
+║        Check ledger headroom and reusable exact-source receipts  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Investigate a reusable exact-source releas  ║
-║        Investigate a reusable exact-source release receipt for   ║
+║   87  [PRODUCT]      Run the real content gate (check-content-h  ║
+║        Run the real content gate (check-content-hotfix-gate.mjs  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Genuine staging passkey, account, and logo  ║
-║        Genuine staging passkey, account, and logout evidence fo  ║
+║   86  [VERIFY]       Complete member and investor Obelisk journ  ║
+║        Complete member and investor Obelisk journeys, then veri  ║
+║                                                                  ║
+║   85  [AI]           Founder: passkey account check on staging;  ║
+║        Founder: passkey account check on staging; admin allowli  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
