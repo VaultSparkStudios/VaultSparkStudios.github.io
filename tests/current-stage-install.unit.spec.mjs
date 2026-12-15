@@ -107,6 +107,36 @@ test('required workload scope is derived from V6 predecessor plus independent cr
  const f=dependencyFixture();assert.equal(f.host.workloads.required.participants.length,6);assert.equal(f.host.workloads.required.participants.filter(r=>!r.running).length,1);
  for(const mutate of [x=>x.host.workloads.all.pop(),x=>x.host.workloads.all[0].configSha256='drift',x=>x.host.workloads.all[0].image='drift',x=>x.host.workloads.all[0].running=false,x=>x.result.operation='foreign',x=>x.host.websiteNetwork.definition.Internal=false,x=>x.host.websiteNetwork.definition.Id='foreign']){const x=structuredClone(f);mutate(x);assert.throws(()=>assertWebsiteDependencies(x.host,x.plan,x.result,x.independent));}
 });
+test('a reviewed stage Auth replacement preserves the exact checks on every other participant',()=>{
+ const fixture=dependencyFixture();
+ const {host,plan,result,independent}=fixture;
+ host.gateway={sha256:H};
+ const original=host.workloads.owned.auth;
+ const id='a'.repeat(64);
+ const replacement={...structuredClone(original),id,configSha256:'b'.repeat(64)};
+ host.workloads.all[1]=replacement;
+ host.workloads.owned.auth=replacement;
+ host.websiteNetwork.containers[id]=host.websiteNetwork.containers[original.id];
+ delete host.websiteNetwork.containers[original.id];
+ const authority={schemaVersion:1,scope:'s427-website-owned-auth-dependency-successor-v1',backendOperation:plan.operation,gatewaySha256:H,networkId:H,
+  before:{id:original.id,configSha256:original.configSha256},
+  after:{id,name:replacement.name,image:replacement.image,configSha256:replacement.configSha256,running:true,rowSha256:digest(replacement)}};
+ assert.throws(()=>assertWebsiteDependencies(host,plan,result,independent),/website-exact-participant-set/);
+ assert.equal(assertWebsiteDependencies(host,plan,result,independent,authority),websiteDependencyDigest(host));
+ for(const mutate of [
+  (x,a)=>{a.before.id=x.host.workloads.owned.db.id;},
+  (x,a)=>{a.gatewaySha256='c'.repeat(64);},
+  (x,a)=>{a.backendOperation='c'.repeat(64);},
+  x=>{x.host.workloads.owned.auth.networks[WEBSITE_NETWORK].Aliases.push('foreign');},
+  x=>{x.host.workloads.all[2].configSha256='rolled-forward-unrelated-service';},
+  x=>{x.host.websiteNetwork.containers[id].EndpointID='wrong-attachment';},
+  x=>{x.host.workloads.all.push(original);},
+ ]) {
+  const x=structuredClone(fixture),a=structuredClone(authority);
+  mutate(x,a);
+  assert.throws(()=>assertWebsiteDependencies(x.host,x.plan,x.result,x.independent,a));
+ }
+});
 test('unknown attach, detach, endpoint and alias drift cannot be hidden as foreign churn',()=>{
  const original=dependencyFixture();
  for(const mutate of [x=>x.host.workloads.all.push({...structuredClone(x.host.workloads.all[0]),id:'f'.repeat(64)}),x=>delete x.host.workloads.all[0].networks[WEBSITE_NETWORK],x=>x.host.websiteNetwork.containers.extra={},x=>x.host.websiteNetwork.containers[x.host.workloads.all[0].id].EndpointID='foreign',x=>x.host.workloads.all[0].networks[WEBSITE_NETWORK].Aliases.push('foreign'),x=>x.host.workloads.all[0].mounts.push({Source:'/foreign',RW:true}),x=>x.host.websiteNetwork.definition.Options.changed=true]){

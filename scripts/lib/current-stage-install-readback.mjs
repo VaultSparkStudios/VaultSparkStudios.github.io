@@ -39,7 +39,9 @@ export async function readCurrentHost(descriptor,retainedRoot=null,expectedRoot=
  const {hetznerSsh}=await import(pathToFileURL(path.resolve(ROOT,'../vaultspark-studio-ops/scripts/lib/hetzner-ssh.mjs')).href);
  const command="python3 -B -c 'import json,base64,sys,io;raw=sys.stdin.buffer.read(16777217);assert len(raw)<=16777216;p=json.loads(raw.decode(\"utf-8\"));sys.stdin=io.TextIOWrapper(io.BytesIO(json.dumps(p[\"request\"]).encode(\"utf-8\")),encoding=\"utf-8\");exec(compile(base64.b64decode(p[\"code\"],validate=True),\"<current-owned-install-readback>\",\"exec\"))'";
  const response=hetznerSsh(command,{input:JSON.stringify({code:code.toString('base64'),request:{action:'current-read-only-owned-host-snapshot',backendContainerId:backend.value.createdId,retainedRoot}}),timeoutMs:180000});need(response.ok,'current-host-read-only-transport');const envelope=JSON.parse(response.out);need(envelope.kind==='current-stage-install-host-metadata-v1'&&envelope.bytes>0&&envelope.bytes<=16777216,'host-metadata-envelope');const bytes=Buffer.from(envelope.base64,'base64');need(bytes.length===envelope.bytes&&hash(bytes)===envelope.sha256,'exact-host-metadata-envelope');const host=JSON.parse(bytes);need(host.rawUserDataReturned===false&&host.providerChangesIssued===false&&host.applicationHttpRequests===0,'host-read-only');
- const actual=host.backend.sourceRows,expected=backend.value.sourceRows;assertCurrentBackendSourceRows(actual,expected);const plan=JSON.parse(readRef(descriptor.backendPlan)),independentRaw=readRef(descriptor.backendIndependent),independent=JSON.parse(independentRaw);need(independent.planSha256===descriptor.backendPlan.sha256&&independent.resultSha256===descriptor.backendProof.sha256,'actual-independent-backend-result-plan');assertBackendAssociation(host,backend.value,plan,independent.value);for(const slug of['ask-ignis','semantic-search','eternal-intelligence'])need(plan.compiled[slug].sourceSha256===hash(readOwned('supabase/functions/'+slug+'/index.ts')),'current-G-backend-original-source-bytes');for(const slug of ['ask-ignis','semantic-search','eternal-intelligence'])need(actual.some(r=>r.file===slug+'/index.ts'&&r.sha256===plan.compiled[slug].sha256),'current-three-compiled-source');assertWebsiteDependencies(host,plan,backend.value,independent.value);return host;
+ const actual=host.backend.sourceRows,expected=backend.value.sourceRows;assertCurrentBackendSourceRows(actual,expected);const plan=JSON.parse(readRef(descriptor.backendPlan)),independentRaw=readRef(descriptor.backendIndependent),independent=JSON.parse(independentRaw);need(independent.planSha256===descriptor.backendPlan.sha256&&independent.resultSha256===descriptor.backendProof.sha256,'actual-independent-backend-result-plan');assertBackendAssociation(host,backend.value,plan,independent.value);for(const slug of['ask-ignis','semantic-search','eternal-intelligence'])need(plan.compiled[slug].sourceSha256===hash(readOwned('supabase/functions/'+slug+'/index.ts')),'current-G-backend-original-source-bytes');for(const slug of ['ask-ignis','semantic-search','eternal-intelligence'])need(actual.some(r=>r.file===slug+'/index.ts'&&r.sha256===plan.compiled[slug].sha256),'current-three-compiled-source');
+ assertWebsiteDependencies(host,plan,backend.value,independent.value,readAuthDependencySuccessor(descriptor));
+ return host;
 }
 export function assertCurrentBackendSourceRows(actual,expected){
  const sorted=rows=>{need(Array.isArray(rows)&&rows.length>0&&rows.length<256,'backend-source-row-bound');const seen=new Set();
@@ -52,12 +54,39 @@ export function assertBackendAssociation(host,result,plan,independent){need(inde
 export async function currentReadback(descriptor,{expectedRoot=null,retainedRoot=null}={}){assertSourceRows(descriptor.sourceRows);const workerBefore=await readCurrentWorker(descriptor),host=await readCurrentHost(descriptor,retainedRoot,expectedRoot),workerAfter=await readCurrentWorker(descriptor);need(canonical({...workerBefore,observedAt:null})===canonical({...workerAfter,observedAt:null}),'outer-worker-bracket');if(expectedRoot)need(host.origin.root===expectedRoot,'actual-native-installed-root');assertSourceRows(descriptor.sourceRows);return{capturedAt:new Date().toISOString(),host,worker:workerAfter};}
 export const WEBSITE_NETWORK='website-stage-data-private';
 export const WEBSITE_PRESERVATION_SCOPE='s419-website-owned-preservation-v1';
+export const AUTH_DEPENDENCY_SUCCESSOR_FILE=PREFIX+'AUTH_DEPENDENCY_SUCCESSOR.json';
 const hash64=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
-/** Expected identities come only from the source-pinned actual V6 operation and independent postimage. */
-export function assertWebsiteDependencies(host,plan,result,independent){
+
+function readAuthDependencySuccessor(descriptor){
+ const row=descriptor.sourceRows.find(item=>item.file===AUTH_DEPENDENCY_SUCCESSOR_FILE);
+ if(!row)return null;
+ const proof=JSON.parse(readRef(row));
+ const repair=JSON.parse(readRef(proof.issuerRepair)),issuer=JSON.parse(readRef(proof.independentIssuerRead));
+ const previous=JSON.parse(readRef(proof.previousReadback)),successor=JSON.parse(readRef(proof.exactSuccessorReadback));
+ need(repair.applied===true&&repair.stageAuthHealthy===true&&repair.anonymousAskDenied===true&&repair.newIssuerMatchesExistingVerifier===true,'auth-successor-approved-repair-evidence');
+ need(issuer.mutation===false&&issuer.explicitIssuerMatchesConfiguredHs256Consumer===true&&issuer.gatewayRequiresExpiry===true&&issuer.gatewayUsesIssuerClaim===true,'auth-successor-independent-issuer-evidence');
+ need(repair.authBefore===proof.before?.id&&repair.authAfter===proof.after?.id&&issuer.authId===repair.authAfter&&repair.composeAfterSha256===issuer.authComposeSha256&&repair.gatewaySha256===proof.gatewaySha256&&issuer.gatewaySha256===proof.gatewaySha256,'auth-successor-repair-correlation');
+ need(previous.host?.workloads?.owned?.auth?.id===proof.before.id&&previous.host.workloads.owned.auth.configSha256===proof.before.configSha256,'auth-successor-recorded-preimage');
+ need(successor.host?.rawUserDataReturned===false&&successor.host.providerChangesIssued===false&&successor.host.workloads.owned.auth.id===proof.after.id&&digest(successor.host.workloads.owned.auth)===proof.after.rowSha256,'auth-successor-recorded-postimage');
+ return proof;
+}
+
+/** Require the original participant set, with one exact reviewed Auth successor when present. */
+export function assertWebsiteDependencies(host,plan,result,independent,authSuccessor=null){
  need(plan.operation===result.operation&&result.createdId===independent.createdId&&independent.result==='independent-installed-preservation-pass','website-dependency-owned-operation');
  const expected=new Map(plan.predecessor.snapshot.containers.filter(r=>r.networks.includes(WEBSITE_NETWORK)).map(r=>[r.id,r]));
  need(!expected.has(result.createdId),'new-owned-backend-identity');expected.set(result.createdId,independent.container);
+ if(authSuccessor){
+  const {before,after}=authSuccessor;
+  need(authSuccessor.schemaVersion===1&&authSuccessor.scope==='s427-website-owned-auth-dependency-successor-v1'&&authSuccessor.backendOperation===plan.operation&&authSuccessor.networkId===plan.predecessor.snapshot.networkId&&authSuccessor.gatewaySha256===host.gateway?.sha256,'auth-successor-stage-binding');
+  need(hash64(before?.id)&&hash64(before.configSha256)&&hash64(after?.id)&&hash64(after.configSha256)&&hash64(after.rowSha256),'auth-successor-identity-rows');
+  const original=expected.get(before.id),auth=host.workloads.owned.auth;
+  need(original?.name==='/website-stage-data-auth-1'&&original.configSha256===before.configSha256&&original.running===true,'auth-successor-exact-original-service');
+  need(after.name===original.name&&after.image===original.image&&after.running===true&&!expected.has(after.id),'auth-successor-exact-replacement-service');
+  need(auth?.id===after.id&&digest(auth)===after.rowSha256,'auth-successor-exact-runtime-row');
+  expected.delete(before.id);
+  expected.set(after.id,after);
+ }
  const all=host.workloads.all;need(Array.isArray(all)&&new Set(all.map(r=>r.id)).size===all.length,'website-all-observation-unique');
  const participants=all.filter(r=>Object.hasOwn(r.networks,WEBSITE_NETWORK)).sort((a,b)=>a.id.localeCompare(b.id));
  need(canonical(participants.map(r=>r.id))===canonical([...expected.keys()].sort()),'website-exact-participant-set');
