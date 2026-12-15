@@ -69,9 +69,11 @@ async function resolveServiceKey() {
 }
 
 const CHECK = process.argv.includes('--check');
-const RETAIN_ON_TIMEOUT = process.argv.includes('--retain-on-timeout');
+const RETAIN_ON_UNAVAILABLE = process.argv.includes('--retain-on-unavailable');
 
 const MAX_REPORT_AGE_MS = 48 * 3600 * 1000;
+
+class RankServiceUnavailable extends Error {}
 
 export function validateRankReport(data, now = Date.now()) {
   if (!data || data.schemaVersion !== '1.0') throw new Error('INVALID rank report schema');
@@ -103,9 +105,21 @@ export async function fetchClimbers({ fetchImpl = fetch, resolveKey = resolveSer
   const headers = { apikey: key, Accept: 'application/json' };
   if (isServiceRole) headers['Authorization'] = `Bearer ${key}`;
 
-  const res = await fetchImpl(url, { headers, signal: AbortSignal.timeout(20_000) });
+  let res;
+  try {
+    res = await fetchImpl(url, { headers, signal: AbortSignal.timeout(20_000) });
+  } catch (error) {
+    if (error instanceof TypeError || (error instanceof DOMException && error.name === 'TimeoutError')) {
+      throw new RankServiceUnavailable(error.message, { cause: error });
+    }
+    throw error;
+  }
   if (!res.ok) {
-    throw new Error(`Supabase HTTP ${res.status}; previous rank report preserved`);
+    const message = `Supabase HTTP ${res.status}; previous rank report preserved`;
+    if (res.status === 429 || (res.status >= 500 && res.status < 600)) {
+      throw new RankServiceUnavailable(message);
+    }
+    throw new Error(message);
   }
   const rows = await res.json();
   if (!Array.isArray(rows)) throw new Error('Supabase rank response is not an array; previous report preserved');
@@ -128,8 +142,8 @@ const periodLabel = (function () {
   return now.toLocaleString('en-US', { month: 'long', year: 'numeric' });
 }());
 
-function reportAfterTimeout(error, readPrevious, period) {
-  if (!(error instanceof DOMException) || error.name !== 'TimeoutError') throw error;
+function reportAfterUnavailable(error, readPrevious, period) {
+  if (!(error instanceof RankServiceUnavailable)) throw error;
   const previous = validateRankReport(readPrevious());
   if (previous.period !== period) throw new Error('Previous rank report belongs to a different calendar month');
   return previous;
@@ -140,9 +154,9 @@ async function build() {
   try {
     climbers = await fetchClimbers();
   } catch (error) {
-    if (!RETAIN_ON_TIMEOUT) throw error;
-    const previous = reportAfterTimeout(error, () => JSON.parse(readFileSync(OUT, 'utf8')), periodLabel);
-    console.warn(`[build-rank-climbers] Live request timed out. Keeping the verified rank report from ${previous.generatedAt}.`);
+    if (!RETAIN_ON_UNAVAILABLE) throw error;
+    const previous = reportAfterUnavailable(error, () => JSON.parse(readFileSync(OUT, 'utf8')), periodLabel);
+    console.warn(`[build-rank-climbers] Live request unavailable (${error.message}). Keeping the verified rank report from ${previous.generatedAt}.`);
     return;
   }
 
@@ -171,24 +185,39 @@ async function selfTest() {
     return { ok: true, json: async () => [] };
   } });
   assert.deepEqual(rows, []);
-  await assert.rejects(fetchClimbers({ resolveKey, fetchImpl: async () => ({ ok: false, status: 401 }) }), /HTTP 401/);
-  await assert.rejects(fetchClimbers({ resolveKey, fetchImpl: async () => ({ ok: true, json: async () => ({}) }) }), /not an array/);
-  await assert.rejects(fetchClimbers({ resolveKey, fetchImpl: async () => { throw new Error('offline'); } }), /offline/);
   const timeout = new DOMException('The live request timed out', 'TimeoutError');
   const previous = { schemaVersion: '1.0', generatedAt: new Date().toISOString(), period: periodLabel, climbers: [], totalClimbers: 0 };
-  assert.equal(reportAfterTimeout(timeout, () => previous, periodLabel), previous);
+  const retainPrevious = error => reportAfterUnavailable(error, () => previous, periodLabel);
+  for (const failure of [timeout, new TypeError('fetch failed')]) {
+    await assert.rejects(fetchClimbers({ resolveKey, fetchImpl: async () => { throw failure; } }), error => (
+      error.cause === failure && retainPrevious(error) === previous
+    ));
+  }
+  for (const status of [429, 521, 525]) {
+    await assert.rejects(fetchClimbers({ resolveKey, fetchImpl: async () => new Response(null, { status }) }), error => (
+      error.message.includes(`HTTP ${status}`) && retainPrevious(error) === previous
+    ));
+  }
+  await assert.rejects(fetchClimbers({ resolveKey, fetchImpl: async () => new Response(null, { status: 401 }) }), error => {
+    assert.throws(() => retainPrevious(error), /HTTP 401/);
+    return true;
+  });
+  await assert.rejects(fetchClimbers({ resolveKey, fetchImpl: async () => Response.json({}) }), error => {
+    assert.throws(() => retainPrevious(error), /not an array/);
+    return true;
+  });
+  const unavailable = new RankServiceUnavailable('Upstream unavailable');
   const expired = new Date(Date.now() - MAX_REPORT_AGE_MS - 1).toISOString();
-  assert.throws(() => reportAfterTimeout(timeout, () => ({ ...previous, generatedAt: expired }), periodLabel), /STALE rank report/);
-  assert.throws(() => reportAfterTimeout(timeout, () => previous, 'Other month'), /different calendar month/);
-  assert.throws(() => reportAfterTimeout(new Error('Supabase HTTP 401'), () => previous, periodLabel), /HTTP 401/);
-  console.log('build-rank-climbers --self-test: passed (public reads, report validation, and timeout handling)');
+  assert.throws(() => reportAfterUnavailable(unavailable, () => ({ ...previous, generatedAt: expired }), periodLabel), /STALE rank report/);
+  assert.throws(() => reportAfterUnavailable(unavailable, () => previous, 'Other month'), /different calendar month/);
+  console.log('build-rank-climbers --self-test: passed (public reads, report validation, and service failure handling)');
 }
 
 const direct = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (direct && process.argv.includes('--self-test')) {
   selfTest().catch(error => { console.error(error.message); process.exitCode = 1; });
 } else if (direct && process.argv.includes('--help')) {
-  console.log('build-rank-climbers [--check|--self-test|--retain-on-timeout]: refresh public opt-in rankings.');
+  console.log('build-rank-climbers [--check|--self-test|--retain-on-unavailable]: refresh public opt-in rankings.');
 } else if (direct && CHECK) {
   if (!existsSync(OUT)) { console.error('[build-rank-climbers] MISSING api/rank-climbers.json'); process.exit(1); }
   try {
