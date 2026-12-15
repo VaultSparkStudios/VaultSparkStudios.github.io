@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:25:02.144Z",
+  "generatedAt": "2026-12-15T04:50:23.176Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -9,15 +9,15 @@
   "hasScheduledStale": false,
   "scheduledCoverage": {
     "total": 17,
-    "observed": 2,
-    "healthy": 2,
-    "unknown": 15,
+    "observed": 3,
+    "healthy": 3,
+    "unknown": 14,
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "failing",
+  "terminalState": "in_progress",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 7 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 7 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 171.2,
+    "newestAgeHours": 171.6,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -37,32 +37,32 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "failure",
-      "rawStatus": "completed",
-      "conclusion": "failure",
-      "updatedAt": "2026-12-15T04:15:31Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49459319245",
-      "headSha": "64a8fd0138627851eb4cec70df58464a18abd991",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
+      "conclusion": null,
+      "updatedAt": "2026-12-15T04:41:06Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49464967569",
+      "headSha": "75f698226dfc7fdf982152a2b74e0e96c6b279ff",
       "event": "push"
     },
     {
       "name": "Accessibility Audit",
-      "status": "failure",
+      "status": "success",
       "rawStatus": "completed",
-      "conclusion": "failure",
-      "updatedAt": "2026-12-15T04:04:24Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49459319332",
-      "headSha": "64a8fd0138627851eb4cec70df58464a18abd991",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T04:46:18Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49464967645",
+      "headSha": "75f698226dfc7fdf982152a2b74e0e96c6b279ff",
       "event": "push"
     },
     {
       "name": "Lighthouse CI",
-      "status": "success",
-      "rawStatus": "completed",
-      "conclusion": "success",
-      "updatedAt": "2026-12-15T04:20:30Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49459319227",
-      "headSha": "64a8fd0138627851eb4cec70df58464a18abd991",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
+      "conclusion": null,
+      "updatedAt": "2026-12-15T04:41:06Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49464967565",
+      "headSha": "75f698226dfc7fdf982152a2b74e0e96c6b279ff",
       "event": "push"
     },
     {
@@ -80,7 +80,7 @@
     {
       "name": "Website Membership Deletion Retry",
       "lastConclusion": "skipped",
-      "lastUpdatedAt": "2026-12-15T03:35:47Z",
+      "lastUpdatedAt": "2026-12-15T04:34:51Z",
       "recentConclusions": [
         "skipped",
         "skipped"
@@ -88,7 +88,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.82,
+      "ageHours": 0.26,
       "staleAfterHours": 48
     },
     {
@@ -214,13 +214,15 @@
     },
     {
       "name": "Refresh Live Data",
-      "lastConclusion": "unknown",
-      "lastUpdatedAt": null,
-      "recentConclusions": [],
+      "lastConclusion": "success",
+      "lastUpdatedAt": "2026-12-15T04:38:04Z",
+      "recentConclusions": [
+        "success"
+      ],
       "dead": false,
       "streak": 0,
-      "state": "unknown",
-      "ageHours": null,
+      "state": "healthy",
+      "ageHours": 0.21,
       "staleAfterHours": 48
     },
     {
@@ -237,7 +239,7 @@
     {
       "name": "uptime-probe",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-15T04:06:08Z",
+      "lastUpdatedAt": "2026-12-15T04:41:49Z",
       "recentConclusions": [
         "success",
         "success",
@@ -246,7 +248,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.32,
+      "ageHours": 0.14,
       "staleAfterHours": 48
     },
     {
