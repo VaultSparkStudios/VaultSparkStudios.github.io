@@ -63,6 +63,7 @@ test('mobile artwork fits; the cartoon sits directly below the illustration with
  await expect(page.getByRole('heading',{name:'News Brief',exact:true})).toBeVisible();
  expect(await page.locator('.desk-news-brief li').count()).toBe(await page.locator('.desk-facts>li').count());
  await expect(page.getByRole('heading',{name:'The Desk’s Take',exact:true})).toBeVisible();
+ await expect(page.locator('#positions + #sources').getByRole('heading',{name:'Where This Came From',exact:true})).toBeVisible();
  await expect(page.locator('.desk-art-feedback').first()).toBeVisible();
 });
 

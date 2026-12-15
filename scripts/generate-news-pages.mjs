@@ -1038,8 +1038,8 @@ function buildStoryPage(day, story) {
   const argumentLabel = (story.stances || []).length === 1 ? 'More from the desk' : 'The rest of the argument';
   const tocSections = [
     ['story', 'The story'],
-    ['sources', 'Where this came from'],
     ['positions', 'The Desk’s Take'],
+    ['sources', 'Where This Came From'],
     ...(hasPredictions ? [['predictions', 'What they are betting on']] : []),
     ...(hasTranscript ? [['argument', argumentLabel]] : []),
   ];
@@ -1062,17 +1062,17 @@ ${supersededUrl ? `  <div class="desk-superseded"><strong>Superseded edition.</s
   ${newsBrief(story, day)}
   ${storyToc(tocSections)}
   <section class="desk-body" id="story" aria-label="The story" data-untrusted-content>${bodyHtml(story)}</section>
+  <section class="desk-section" id="positions" aria-labelledby="desk-positions-title">
+  <h2 class="desk-h2" id="desk-positions-title">The Desk’s Take</h2>
+  <p class="desk-section-note">What deserves your attention? The personas argue the practical impact, the evidence and the gaps. Their positions are opinions. See the source record below.</p>
+  ${pulseBar(story, day, heat, stats)}
+  ${story.stances.map(stanceCard).join('\n')}
+  </section>
   <section class="desk-section" id="sources" aria-labelledby="desk-sources-title">
-  <h2 class="desk-h2" id="desk-sources-title">Where this came from</h2>
+  <h2 class="desk-h2" id="desk-sources-title">Where This Came From</h2>
   <p class="desk-section-note">Every factual claim in the piece, linked to the source it came from. Open a receipt to copy its verifiable id and hash.</p>
   <ol class="desk-panel desk-facts">${facts}</ol>
   <p class="desk-critique-link"><a href="/news/${escapeHtml(day.date)}/${escapeHtml(story.slug)}/critique.json">Open the claim/evidence critique packet →</a> <span>Facts, arguments, predictions, and visual provenance; generated without a runtime model call.</span></p>
-  </section>
-  <section class="desk-section" id="positions" aria-labelledby="desk-positions-title">
-  <h2 class="desk-h2" id="desk-positions-title">The Desk’s Take</h2>
-  <p class="desk-section-note">What deserves your attention? The personas argue the practical impact, the evidence and the gaps. Their positions are opinions; the source record is above.</p>
-  ${pulseBar(story, day, heat, stats)}
-  ${story.stances.map(stanceCard).join('\n')}
   </section>
   ${reactionBar(story, day)}
 ${/* Only the formats that make a claim about the future carry this section. A
