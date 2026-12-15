@@ -1,6 +1,7 @@
 /* ─── Page layout ─── */
 /* Vault welcome/home: all ink and surfaces inherit the seven-theme palette. */
 #auth-view .auth-tabs[hidden], .vault-home [hidden] { display: none !important; }
+body:has(#auth-view[data-access="guest"]) .vs-account-control { display: none; }
 .access-provider-attribution { margin: 1rem 0; color: var(--muted); font-size: .78rem; }
 .vault-home-eyebrow { color: var(--gold); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; margin: 0 0 .7rem; }
 .vault-home { margin-bottom: 2rem; }
