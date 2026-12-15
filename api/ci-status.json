@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T22:32:06.720Z",
+  "generatedAt": "2026-12-15T23:15:40.330Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -15,9 +15,9 @@
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "failing",
+  "terminalState": "in_progress",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 7 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 7 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 189.3,
+    "newestAgeHours": 190,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -37,12 +37,12 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "failure",
-      "rawStatus": "completed",
-      "conclusion": "failure",
-      "updatedAt": "2026-12-15T22:26:23Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49660367317",
-      "headSha": "29b4ec5af4563a83c2af5d1788b43414c4b82937",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
+      "conclusion": null,
+      "updatedAt": "2026-12-15T23:07:03Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49670379963",
+      "headSha": "88c518bfc0a4064d4d70291ab532809c02065c02",
       "event": "push"
     },
     {
@@ -50,19 +50,19 @@
       "status": "success",
       "rawStatus": "completed",
       "conclusion": "success",
-      "updatedAt": "2026-12-15T22:17:43Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49660367570",
-      "headSha": "29b4ec5af4563a83c2af5d1788b43414c4b82937",
+      "updatedAt": "2026-12-15T23:12:19Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49670380005",
+      "headSha": "88c518bfc0a4064d4d70291ab532809c02065c02",
       "event": "push"
     },
     {
       "name": "Lighthouse CI",
-      "status": "failure",
-      "rawStatus": "completed",
-      "conclusion": "failure",
-      "updatedAt": "2026-12-15T22:24:02Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49660367445",
-      "headSha": "29b4ec5af4563a83c2af5d1788b43414c4b82937",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
+      "conclusion": null,
+      "updatedAt": "2026-12-15T23:07:02Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49670380122",
+      "headSha": "88c518bfc0a4064d4d70291ab532809c02065c02",
       "event": "push"
     },
     {
@@ -83,13 +83,12 @@
       "lastUpdatedAt": "2026-12-15T22:31:25Z",
       "recentConclusions": [
         "skipped",
-        "skipped",
         "skipped"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.01,
+      "ageHours": 0.74,
       "staleAfterHours": 48
     },
     {
@@ -190,7 +189,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 0.16,
+      "ageHours": 0.89,
       "staleAfterHours": 48
     },
     {
@@ -239,17 +238,17 @@
     },
     {
       "name": "uptime-probe",
-      "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-15T22:06:13Z",
+      "lastConclusion": "cancelled",
+      "lastUpdatedAt": "2026-12-15T23:07:47Z",
       "recentConclusions": [
+        "cancelled",
         "success",
-        "success",
-        "cancelled"
+        "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.43,
+      "ageHours": 0.13,
       "staleAfterHours": 48
     },
     {
