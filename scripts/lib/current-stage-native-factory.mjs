@@ -50,7 +50,15 @@ export function assertNativeExecutionEnvironment(){
 function writeCase(directory,report){
  const file=path.join(directory,report.audience+'-RECEIPT.json');const bytes=Buffer.from(JSON.stringify(report,null,2)+'\n');need(bytes.length<=131072,'safe-receipt-bound');fs.writeFileSync(file,bytes,{flag:'wx',mode:0o600});return sha(bytes);
 }
-function safeFailure(error){return /^current-stage-native:[a-z0-9-]+$/.test(error?.message||'')?error.message:'current-stage-native:ordinary-journey-incomplete';}
+function safeFailure(error){
+ const message=typeof error?.message==='string'?error.message:'';
+ if(/^current-stage-native:[a-z0-9-]+$/.test(message))return message;
+ const controls=message.match(/^current-controls:([a-z0-9-]+)$/);
+ if(controls)return 'current-stage-native:controls-'+controls[1];
+ const browser=message.match(/^page\.evaluate: Error: (account-observation-timeout|sdk-probe-timeout|eternal-probe-timeout|actual-sdk-session-required|probe-response-bound|probe-json|eternal-probe-json)(?:\r?\n|$)/);
+ if(browser)return 'current-stage-native:'+browser[1];
+ return error?.name==='TimeoutError'?'current-stage-native:ordinary-browser-timeout':'current-stage-native:ordinary-journey-incomplete';
+}
 function ownedRunDirectory(sourceCommit){
  let current=ROOT;
  for(const segment of ['.cache','current-stage-native',sourceCommit]){current=path.join(current,segment);if(!fs.existsSync(current))fs.mkdirSync(current,{mode:0o700});const s=fs.lstatSync(current);need(s.isDirectory()&&!s.isSymbolicLink()&&!(s.fileAttributes&1024),'owned-output-directory');}
@@ -96,6 +104,13 @@ async function runCase(runtime,installer,audience,pair,directory,channel,phase='
   await bracket();if(!production){boundaries=await probeCallbackContext({execute:true,includeAnonymous:true});
   need(boundaries.passed===true&&boundaries.authenticatedAcceptance===false&&boundaries.ownedCallbackCleanupVerified===6&&boundaries.providerRedirectsFollowed===0,'callback-boundary-probe');}
   live=mode==='headless-totp'?await launchCurrentBrowser(ROOT,runtime.browserRuntime,channel):await launchManualSigninBrowser(ROOT,runtime.browserRuntime,channel,actorReadiness);const page=await live.context.newPage();page.setDefaultTimeout(20000);
+  const consent=page.locator('.vs-cookie-banner #cookieDecline');
+  await page.addLocatorHandler(consent,async decline=>{
+   const current=new URL(page.url());
+   const ownPortal=audience==='member'?current.pathname==='/vault-member/':current.pathname.startsWith('/investor-portal/');
+   need(current.origin===site.stage&&ownPortal,'analytics-notice-portal-origin');
+   await decline.click({timeout:5000});
+  },{times:1});
   if(audience==='member'){
    const releaseNotice=page.locator('#whats-new-modal #whats-new-close-btn');
    await page.addLocatorHandler(releaseNotice,async close=>{
@@ -134,7 +149,13 @@ async function runCase(runtime,installer,audience,pair,directory,channel,phase='
   if(!production&&audience==='member')stageActorId=observer.stageFixtureUserId();
  }catch(error){report.failure=safeFailure(error);}
  finally{
-  if(observer&&live&&!logout){try{const p=observer.project();if(p.edgeCompatibilityIdentityMatched&&!p.holdReasons.length){const page=live.context.pages()[0];await page.goto(site.stage+plan(audience,'signin').profile,{waitUntil:'domcontentloaded',timeout:15000});logout=await signout(page,observer,live.context);}}catch{report.failureCleanupUncertain=true;}}
+  if(observer&&live&&!logout){try{
+   await observer.drain();const p=observer.project();const page=live.context.pages()[0];
+   if(p.edgeCompatibilityIdentityMatched){
+    if(!p.holdReasons.length&&page&&new URL(page.url()).origin===site.stage)logout=await signout(page,observer,live.context);
+    if(!logout)report.failureCleanupUncertain=true;
+   }
+  }catch{report.failureCleanupUncertain=true;}}
   if(observer){try{await observer.drain();report.observations=observer.project();if(report.observations.holdReasons.length)finished=false;}catch{finished=false;}observer.dispose();}
   let closed=false;if(live){try{await live.context.close();await live.browser.close();live.verifyRuntime();closed=true;}catch{finished=false;try{await live.browser.close();}catch{}}}
   report.browserCleanupVerified=closed;report.cleanupComplete=closed&&!!logout;report.completed=finished&&report.cleanupComplete&&!report.failureCleanupUncertain;

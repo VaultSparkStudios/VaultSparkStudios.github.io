@@ -17,6 +17,16 @@ function fixture({emptyMember=false,badState=false,wrongActor=false,audience="me
 test('real observer expressions correlate callback, compatibility and owned visible member',async()=>{const f=fixture();await f.login();await f.observer.waitIdentity(10);await f.observer.validateNativeLifecycle();assert.equal((await f.observer.assertUi()).memberProfilePassed,true);f.observer.dispose();});
 test('successful-looking UI cannot replace actual app SDK bridge',async()=>{const f=fixture();await f.login();await assert.rejects(f.observer.assertUi(),/native-correlated-session/);f.observer.dispose();});
 test('member200 empty response cannot replace existing owned profile',async()=>{const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();await assert.rejects(f.observer.assertUi(),/positive-owned-member/);f.observer.dispose();});
+test('the controls username projection cannot block or supply owned profile evidence',async()=>{
+ const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();
+ const username=f.response(TARGET.data+'/rest/v1/vault_members?select=username&id=eq.'+ID,200,{}, {},'GET',TOKEN);
+ let reads=0;username.body=async()=>{reads++;throw Error('unneeded-username-body');};
+ await f.emit(username);
+ assert.equal(reads,0);assert.deepEqual(f.observer.project().holdReasons,[]);
+ await assert.rejects(f.observer.assertUi(),/positive-owned-member/);
+ await f.emit(f.response(MEMBER_BOOTSTRAP,200,BOOTSTRAP,{},'POST',TOKEN));
+ assert.equal((await f.observer.assertUi()).memberProfilePassed,true);f.observer.dispose();
+});
 test('returning member bootstrap must match the actual visible dashboard username',async()=>{
  const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();
  await f.emit(f.response(MEMBER_BOOTSTRAP,200,BOOTSTRAP,{},'POST',TOKEN));

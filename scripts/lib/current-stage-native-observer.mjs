@@ -72,6 +72,10 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   if(!compat)return;const bearer=await req.headerValue('authorization');if(bearer!=='Bearer '+compat.token)return;
   if(u.pathname==='/auth/v1/logout'){nativeLogout=req.method()==='POST'&&[200,204].includes(r.status());return;}
   if(memberBootstrap&&(logout!==null||u.href!==TARGET.data+MEMBER_BOOTSTRAP_PATH||req.method()!=='POST'||r.frame()!==page.mainFrame()))return;
+  // Controls verify this username-only read in the SDK. It carries neither the
+  // owned row ID nor the administrator marker required by this observer.
+  if(u.pathname==='/rest/v1/vault_members'&&req.method()==='GET'
+   &&u.searchParams.size===2&&u.searchParams.get('select')==='username'&&u.searchParams.get('id')==='eq.'+compat.id)return;
   if(r.status()!==200)return;const b=await body(r);
   if(memberBootstrap){
    const row=b?.member;
