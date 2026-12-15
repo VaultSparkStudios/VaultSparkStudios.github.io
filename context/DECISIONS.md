@@ -1623,3 +1623,7 @@ The public build may retain an existing report during a network failure, timeout
 ## D-S427.2 — Verify account creation separately from returning sign-in — December 15, 2026
 
 The founder identified historical account creation and sign-in friction as a possible contributor to low eligible membership. The production aggregate confirms that the Ignition threshold remains unmet. A dedicated approved Obelisk test identity would make recurring live portal checks repeatable. Verify a fresh signup through the saved Vault profile and retain the existing required member and investor acceptance for production promotion. Any claim about attrition before the provider return needs measurable coverage of that part of the journey.
+
+## Session 428 — December 15, 2026
+
+Keep staging role lifetimes and permissions unchanged. Require a matched release and installed services before asking an account holder to sign in. Keep independent checks for Desk updates and full application promotion. Existing identity migration, workstation settings, legacy spelling and shared capacity findings remain separate work under CANON-045, 057, 058 and 059. This release preserves existing identity policy and uses the shared capacity queue.

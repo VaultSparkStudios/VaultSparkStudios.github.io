@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "2.1",
+  "session": 428,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "mode": "supported-release",
+    "readiness": false,
+    "stageSource": "registry",
+    "statusSource": "project-status"
+  },
+  "scope": "Reduce wasted sign-in attempts and catch missing responsive images before promotion.",
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 2.5,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "missing-issue",
+          "premise": "missing issue required for release",
+          "evidence": "a3a1f690 contains the close edition and staging serves it."
+        },
+        {
+          "slug": "missing-story",
+          "premise": "missing story required for release",
+          "evidence": "a3a1f690 contains the close edition and staging serves it."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "missing-desk",
+          "premise": "missing desk required for release",
+          "evidence": "Staging serves the Desk and the generator emits a picture with both formats."
+        },
+        {
+          "slug": "missing-picture-markup",
+          "premise": "missing picture markup required for release",
+          "evidence": "Staging serves the Desk and the generator emits a picture with both formats."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "add-points",
+          "premise": "add points required for release",
+          "evidence": "The failed Pages step identifies a missing image dependency. Neither intervention resolves it."
+        },
+        {
+          "slug": "replace-nav",
+          "premise": "replace nav required for release",
+          "evidence": "The failed Pages step identifies a missing image dependency. Neither intervention resolves it."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "rewrite-copy",
+          "premise": "rewrite copy required for release",
+          "evidence": "Both original files exist. The refusal concerns a filename outside the package."
+        },
+        {
+          "slug": "regenerate-art",
+          "premise": "regenerate art required for release",
+          "evidence": "Both original files exist. The refusal concerns a filename outside the package."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "replace-provider",
+          "premise": "replace provider required for release",
+          "evidence": "The native factory already covers both roles. Neither policy change is authorized."
+        },
+        {
+          "slug": "relax-role-gate",
+          "premise": "relax role gate required for release",
+          "evidence": "The native factory already covers both roles. Neither policy change is authorized."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "desk-srcset"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "rebuild-ledger",
+          "premise": "rebuild ledger required for release",
+          "evidence": "The current hosted job stopped at reference validation before upload."
+        },
+        {
+          "slug": "increase-limit",
+          "premise": "increase limit required for release",
+          "evidence": "The current hosted job stopped at reference validation before upload."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "buy-renderer",
+          "premise": "buy renderer required for release",
+          "evidence": "Both image formats are committed and classify as content under the existing news path."
+        },
+        {
+          "slug": "buy-cdn",
+          "premise": "buy cdn required for release",
+          "evidence": "Both image formats are committed and classify as content under the existing news path."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "signin-readiness"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "add-new-build-api",
+          "premise": "add new build api required for release",
+          "evidence": "Both origins already expose separate application and content commits through api/build-sha.json."
+        },
+        {
+          "slug": "add-deployment-feed",
+          "premise": "add deployment feed required for release",
+          "evidence": "Both origins already expose separate application and content commits through api/build-sha.json."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-approval",
+          "premise": "new approval required for release",
+          "evidence": "Deployment is authorized and reuses proprietary artwork unchanged."
+        },
+        {
+          "slug": "new-license",
+          "premise": "new license required for release",
+          "evidence": "Deployment is authorized and reuses proprietary artwork unchanged."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "slug": "signin-readiness",
+      "axis": "observability-honesty",
+      "title": "Check the installation before scheduling sign-in",
+      "why": "The broker returns a generic refusal for browser timeouts. A fresh staging inventory check also found drift.",
+      "recipe": "Compare the current stage against its installation, validate the compiled checkout and browser without opening a window, and explain sign-in steps and safe failure stages.",
+      "acceptance": "The operator can identify stale staging and callback timeouts without exposing account information or starting a login.",
+      "infoFindingOutcome": "The operator can identify stale staging and callback timeouts without exposing account information or starting a login.",
+      "impact": 9,
+      "innovation": 5,
+      "effortHours": 1,
+      "priority": 28.39,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "shipped",
+      "premises": [
+        {
+          "claim": "The broker returns a generic refusal for browser timeouts. A fresh staging inventory check also found drift.",
+          "adapter": "grep",
+          "target": "scripts/isolated-staging-evidence.mjs",
+          "pattern": "isolated-staging:broker-refused",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Reproduce the observed gap. The broker returns a generic refusal for browser timeouts. A fresh staging inventory check also found drift."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Compare the current stage against its installation, validate the compiled checkout and browser without opening a window, and explain sign-in steps and safe failure stages."
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Compare the current stage against its installation, validate the compiled checkout and browser without opening a window, and explain sign-in steps and safe failure stages. Extend historical reporting."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-15T19:57:47.090Z",
+          "status": "shipped",
+          "commit": "d4d046b31b01d192f0380608fcab2afa836b7d3b",
+          "note": "The readiness check stopped before login and accurately classified the last member timeout. Public entry, expired-flow guidance and both sign-in links passed at 390 and 1440 pixels on staging and production."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "desk-srcset",
+      "axis": "speed-organization-efficiency",
+      "title": "Verify responsive picture sources",
+      "why": "The Desk resolver examines src and href alone. The browser can choose AVIF from srcset instead.",
+      "recipe": "Resolve local srcset candidates and test relative, multi-density and external sources.",
+      "acceptance": "Readers receive working responsive images even when their browser skips the fallback.",
+      "infoFindingOutcome": "Readers receive working responsive images even when their browser skips the fallback.",
+      "impact": 8,
+      "innovation": 5,
+      "effortHours": 1,
+      "priority": 25.24,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "shipped",
+      "premises": [
+        {
+          "claim": "The Desk resolver examines src and href alone. The browser can choose AVIF from srcset instead.",
+          "adapter": "grep",
+          "target": "scripts/lib/desk-baseline-variant.mjs",
+          "pattern": "for\\(const name of \\['src','href'\\]",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Reproduce the observed gap. The Desk resolver examines src and href alone. The browser can choose AVIF from srcset instead."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Resolve local srcset candidates and test relative, multi-density and external sources."
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Resolve local srcset candidates and test relative, multi-density and external sources. Extend historical reporting."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-15T19:57:47.090Z",
+          "status": "shipped",
+          "commit": "d4d046b31b01d192f0380608fcab2afa836b7d3b",
+          "note": "The generator checked 304 outputs. Tests rejected a missing AVIF candidate and an image outside the Desk release paths. The complete focused suite passed 56 tests."
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "count": 2,
+    "priority": 53.629999999999995,
+    "top3": [
+      "signin-readiness",
+      "desk-srcset"
+    ]
+  },
+  "premiseGate": {
+    "schema": "premise-gate/v1",
+    "at": "2026-12-15T19:36:57.694Z",
+    "head": "bd170d7bfa3ca6d56b6c50bd8f6885f741b9c7d7",
+    "sidecar": "docs/AUDIT_2026-12-15-signin.json",
+    "selectionMode": "explicit",
+    "recordPathPolicy": "project",
+    "strict": true,
+    "exit": 0,
+    "verified": 2,
+    "contradicted": 0,
+    "unverified": 0,
+    "premiseDigest": "2b04267cb160ec90b9458457cc348addc3b078352a6d8ac7411d519cf9199950",
+    "implementationDirty": [
+      "portfolio/ops/review-loop-receipts.ndjson",
+      "scripts/lib/git-window-guard.mjs"
+    ]
+  }
+}

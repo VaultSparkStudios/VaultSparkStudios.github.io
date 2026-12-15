@@ -12,7 +12,7 @@
   "localPath": null,
   "github": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io",
   "liveUrl": "https://vaultsparkstudios.com/",
-  "currentFocus": "Complete the live portal checks and verify new-member onboarding",
+  "currentFocus": "Verify member and investor access on staging",
   "cardRelease": {
     "status": "verified",
     "sourceCommit": "62b04b592f5e682180197ea28da2d5c8c3cf7827",
@@ -22,19 +22,19 @@
     "remainingArcComplete": false
   },
   "publicNote": "See the membership page for current plans, benefits and account-access availability.",
-  "nextMilestone": "Verify live member and investor sign-in and sign-out, then promote and verify the reviewed staging candidate.",
+  "nextMilestone": "Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
   "blockers": [
-    "Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging."
+    "Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion."
   ],
   "lastUpdated": "2026-12-15",
-  "currentSession": 427,
+  "currentSession": 428,
   "truthAuditStatus": "yellow",
   "truthAuditLastRun": "2026-12-15",
   "silScore": 829,
-  "silAvg3": 827.3,
+  "silAvg3": 829,
   "silVelocity": 2,
   "silDebt": "flat",
-  "silLastSession": 427,
+  "silLastSession": 428,
   "stagingUrl": "https://website.staging.vaultsparkstudios.com",
   "stagingType": "hetzner",
   "testingSurfaces": [
@@ -102,7 +102,7 @@
     "capitalEfficiency": 75,
     "automationCoverage": 90
   },
-  "silCategoriesUpdatedSession": 427,
+  "silCategoriesUpdatedSession": 428,
   "silScoreV3MigratedAt": "2026-04-21",
   "doctorScore": {
     "date": "2026-12-14",
@@ -121,7 +121,7 @@
   "modelPlanModeSlash": null,
   "silScoreReconciledAt": "2026-05-18",
   "silScoreReconciledFrom": 978,
-  "publicNextStep": "Complete account sign-in acceptance before promoting member and investor features.",
+  "publicNextStep": "Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
   "doctorBlockingFailing": 0,
   "lastAgent": "codex",
   "mobileParity": true,
@@ -134,7 +134,7 @@
     "docs/visual-qa/SPARK_HELD_MEMBERSHIP.json"
   ],
   "truthGenome": "23/25",
-  "lastSessionSummary": "Staging served 2c8b24dbc after immutable install 20261215084526. All three hosted release checks passed for 2c8b24dbc in runs 49499287774, 49499280278, 49499272997.",
+  "lastSessionSummary": "The Desk article and both Discovery image formats reached staging and production. The generator now checks responsive image references against the release paths. The sign-in readiness check verifies the installed build, browser and live services before opening a login window. Staging access was renewed with unchanged permissions. Staging serves 311ebba18 from install 20261215215211. End-to-end, accessibility and Lighthouse checks passed. Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion.",
   "runtimeUrl": "https://vaultsparkstudios.com/",
   "sessionShellHygiene": {
     "session": 426,
@@ -151,13 +151,13 @@
     "validation": "S395 served-text parity requires complete nonempty exactly-once coverage, committed redirect status/destination and strict CLI admission. Focused fixtures3/3, self-test19/19, existing regressions9/9 and independent review pass. The earlier actual npm full build/postbuild26/26 is retained as preintegration evidence. Fresh integrated36-node native-owner closure, declared news checks and two complete 545/545 runs plus current staging11/11 pass;84 manually inspected news captures across7themes at1440/390px and215 automated device probes retain their stated limits. Retired8442f8f4 failed hosted compliance atstep143 because WORK_LOG measured251KB against the250KB cap; native rotation moved0 for session-first headings, so older history was archived verbatim before corrected candidate16f6938f. Normal full production candidate c931cc736f70b524509378c1e35e1a69e8b3927d (run 39650067973) is verified by hosted checks, provider identity, both build stamps, complete served text,65 critical leaves on Pages/apex and exactly12 incoming news-image variants on both origins. This does not certify all binary assets. Original premise timing remains nonpassing; original baseline trace/context usage is unmeasured. Existing identity and field-vitals holds remain separate; no measured visitor or performance gain is claimed.",
     "releaseEvidence": "docs/RELEASE_S395.json"
   },
-  "lastSession": 427,
+  "lastSession": 428,
   "sessionState": {
     "version": 1,
-    "durableSession": 427,
-    "currentFocus": "Complete the live portal checks and verify new-member onboarding",
-    "nextMilestone": "Verify live member and investor sign-in and sign-out, then promote and verify the reviewed staging candidate.",
-    "lastSessionSummary": "Staging served 2c8b24dbc after immutable install 20261215084526. All three hosted release checks passed for 2c8b24dbc in runs 49499287774, 49499280278, 49499272997."
+    "durableSession": 428,
+    "currentFocus": "Verify member and investor access on staging",
+    "nextMilestone": "Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
+    "lastSessionSummary": "The Desk article and both Discovery image formats reached staging and production. The generator now checks responsive image references against the release paths. The sign-in readiness check verifies the installed build, browser and live services before opening a login window. Staging access was renewed with unchanged permissions. Staging serves 311ebba18 from install 20261215215211. End-to-end, accessibility and Lighthouse checks passed. Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion."
   },
   "s378RecordRecovery": {
     "date": "2026-10-14",
@@ -168,11 +168,11 @@
     "evidence": "docs/RELEASE_S378.json",
     "behaviorChanged": false
   },
-  "currentBuildState": "verified-release-candidate",
-  "currentBuildNote": "Hosted candidate checks and public staging verification passed. Live account acceptance remains open.",
-  "lastDeploySession": 427,
-  "lastDeployStatus": "Staging served 2c8b24dbc after immutable install 20261215084526. Production serves 69b4772b1.",
-  "silAvg5": 816.6,
+  "currentBuildState": "staging verification pending account checks",
+  "currentBuildNote": "End-to-end, accessibility and Lighthouse checks passed.",
+  "lastDeploySession": 428,
+  "lastDeployStatus": "Staging serves 311ebba18 from install 20261215215211. Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion.",
+  "silAvg5": 824.2,
   "lastReleaseAcceptance": {
     "session": 408,
     "candidate": "0105e464678997b2e3f180448e6bcef5a46d4ce1",
@@ -182,12 +182,12 @@
     "ogWorkerVersion": "e4b3070a-1090-49aa-b99d-d7ef44f6c192",
     "verifiedAt": "2026-11-03T03:38:48.399Z"
   },
-  "truthAuditSummary": "The served Desk history matches its receipt and has 14.7 MiB of room under the Pages asset cap. The staging continuity digest matches the served history for the installed candidate. Production account verification remains open.",
+  "truthAuditSummary": "Staging serves 311ebba18 from install 20261215215211. Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion.",
   "currentVerification": {
-    "session": 427,
+    "session": 428,
     "state": "public-staging-verified",
-    "candidate": "2c8b24dbc88eaea01744ea128e5ed3e4ab1f0d85",
-    "evidence": "audits/2026-12-15-S427.json"
+    "candidate": "311ebba18691032656f864ba173db36eed831d5b",
+    "evidence": "audits/2026-12-15-S428.json"
   },
   "metadataPublication": {
     "session": 408,
@@ -215,10 +215,10 @@
   },
   "velocity": 2,
   "arcProgress": {
-    "session": 427,
+    "session": 428,
     "phase": "native-staging-acceptance-pending",
-    "releaseEvidence": "audits/2026-12-15-S427.json",
-    "candidate": "2c8b24dbc88eaea01744ea128e5ed3e4ab1f0d85"
+    "releaseEvidence": "audits/2026-12-15-S428.json",
+    "candidate": "311ebba18691032656f864ba173db36eed831d5b"
   },
   "ignisLastScored": "2026-12-07",
   "historicalTests": {
@@ -274,12 +274,12 @@
   "silProtocolVelocity": 3,
   "protocolVelocity": 3,
   "silSparkline": [
-    802,
     799,
     800,
     791,
     810,
     824,
+    829,
     829,
     829
   ],
@@ -304,12 +304,9 @@
   },
   "silAvg10": 825.8,
   "closeoutDisposition": {
-    "session": 427,
+    "session": 428,
     "date": "2026-12-15",
-    "state": "explicit closeout recorded; staging verified and production promotion pending",
-    "contentReleaseAccepted": false,
-    "fullApplicationReleaseAccepted": false,
-    "resultReceipt": "audits/2026-12-15-S427.json"
+    "state": "Partial release pending account checks"
   },
   "deskRecovery": {
     "session": 419,

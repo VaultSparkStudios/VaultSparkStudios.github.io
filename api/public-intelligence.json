@@ -132,17 +132,17 @@
       "config/project-waitlists.json"
     ]
   },
-  "generatedAt": "2026-12-15T20:36:10.154Z",
+  "generatedAt": "2026-12-15T22:10:03.531Z",
   "project": {
     "name": "VaultSparkStudios.github.io",
     "slug": "vaultsparkstudios-website",
     "status": "live",
     "health": "yellow",
     "vaultStatus": "SPARKED",
-    "currentSession": 427,
+    "currentSession": 428,
     "lastUpdated": "2026-12-15",
-    "currentFocus": "Complete the live portal checks and verify new-member onboarding",
-    "nextMilestone": "Verify live member and investor sign-in and sign-out, then promote and verify the reviewed staging candidate.",
+    "currentFocus": "Verify member and investor access on staging",
+    "nextMilestone": "Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
     "ignis": {
       "score": 45695,
       "grade": "FORGE",
@@ -152,14 +152,7 @@
   "pulse": {
     "now": [],
     "next": [],
-    "shipped": [
-      "Shipped to staging · Staging served 2c8b24dbc after immutable install 20261215084526. Discovery is a first-level link immediately after Resources in the desktop header and mobile menu. Its label is smaller than Resources. The cyan treatment and footer link are visible on staging. Staging shows separate newsroom and Science, Research and Discovery coverage, with verified research links, six restored story illustrations and source notes beneath The Desk’s Take. The studio agent files and their aliases reflect the current homepage feature list.",
-      "Tests · All three hosted release checks passed for 2c8b24dbc in runs 49499287774, 49499280278, 49499272997. The same candidate passed live smoke checks for the header, footer, illustrated articles and agent aliases.",
-      "Source · Candidate 2c8b24dbc is on main.",
-      "Deploy · Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging.",
-      "Membership · A production aggregate confirmed that Ignition is below its 100-member threshold. The signup funnel before the provider return remains unmeasured.",
-      "Release integrity · The served Desk history matches its receipt and has 14.7 MiB of room under the Pages asset cap. The staging continuity digest matches the served history for the installed candidate."
-    ]
+    "shipped": []
   },
   "consumerChangelog": [
     {
@@ -284,7 +277,7 @@
     }
   ],
   "stats": {
-    "sessionsCompleted": 427,
+    "sessionsCompleted": 428,
     "liveProjects": 3,
     "projectsInForge": 18,
     "activeEdgeFunctions": 16,
@@ -310,7 +303,7 @@
       "capital": 75,
       "automation": 90,
       "total": 829,
-      "updatedSession": 427
+      "updatedSession": 428
     },
     "sealedNextRevealAt": null
   },
@@ -995,7 +988,7 @@
   "ciHealth": {
     "allGreen": false,
     "summary": "Deployment reconciliation ledger is stale (newest receipt 7 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
-    "checkedAt": "2026-12-15T20:25:46.486Z",
+    "checkedAt": "2026-12-15T21:58:20.344Z",
     "workflows": [
       {
         "name": "E2E Test Suite",

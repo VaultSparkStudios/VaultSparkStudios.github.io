@@ -944,3 +944,7 @@ The live staging receipt and its ledger agreed at depth 218 while the served sum
 - Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging. The early authenticated handoff showed that a previous member attempt reached the application session. The checkout preserves the reviewed source, and the exact staging evidence is available for the next verification.
 
 - The closeout suite moved past the disk-space retry and stopped at the visual and mobile receipt-ordering check. The pinned staging candidate retains its successful hosted evidence. The closeout tree is recorded as partially verified.
+
+## Session 428 — December 15, 2026
+
+The Desk article and both Discovery image formats reached staging and production. The generator now checks responsive image references against the release paths. The sign-in readiness check verifies the installed build, browser and live services before opening a login window. Staging access was renewed with unchanged permissions. Staging serves 311ebba18 from install 20261215215211. End-to-end, accessibility and Lighthouse checks passed. Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion. See audits/2026-12-15-S428.json.

@@ -1,3 +1,7 @@
+## Session 428 — December 15, 2026
+
+Staging serves 311ebba18 from install 20261215215211. Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion.
+
 ## S427 explicit closeout — December 15, 2026
 
 Exact source 2c8b24dbc is staged and passed hosted E2E, Accessibility and Lighthouse. Production still serves 69b4772b1, and the live account evidence required for promotion is pending. Preserve the immutable staging proof independently from automated main updates. For signup diagnosis, separate provider initiation and return from successful website profile creation. The current receipt coverage cannot measure exits before the callback. Keep the approved 100-member Ignition threshold and verify it with an aggregate before scheduling. The Desk history matches its receipt and has 14.7 MiB of asset headroom.

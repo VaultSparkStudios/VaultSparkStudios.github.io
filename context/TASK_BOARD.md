@@ -1,4 +1,10 @@
+## Session 428 — December 15, 2026
 
+- [x] Restore Desk image publication and validate responsive image references.
+- [x] Add a sign-in readiness check and verify staging access.
+- [ ] Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
+- [ ] Warn when staging access will expire before the next verification window.
+- [ ] Check the secondary homepage action with mobile consent controls visible.
 
 ## Session 427 — Application release
 

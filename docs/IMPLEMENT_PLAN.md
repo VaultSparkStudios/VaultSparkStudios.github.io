@@ -1,8 +1,15 @@
-<!-- source: docs/AUDIT_2026-12-14.json · Session 426 -->
-# S426 supported release implementation
+<!-- source: docs/AUDIT_2026-12-15.json · Session 428 -->
+# Website release
 
-1. Restore production Desk promotion by fixing the history reader and writer together. Verify existing history and the compact format before staging the scheduled edition with the existing variant gate.
-2. Verify the complete served continuity triplet with the canonical staging checker. Test a stale summary, then run it against the immutable installation.
-3. Verify candidate-specific required checks, staging isolation and public smoke. Promote with the existing release workflow, inspect production receipts and independently read the current article and feed. Inspect the full application gate independently.
+1. Package both unchanged image formats under the existing news asset rule and test generated picture references. Run the staging-first release and compare both origins. Readers can open the current edition and load both Discovery formats on staging and production.
 
-The results must show both the public article and the staging evidence for the release readers actually receive.
+2. Verify staged source and hosted checks, complete the native member and investor journeys, then promote the signed application and verify both roles again. Visitors see Discovery and both account types can sign in and sign out on the verified production application.
+
+<!-- source: docs/AUDIT_2026-12-15-signin.json · Session 428 -->
+## Sign-in readiness and Desk checks
+
+1. Compare the current stage against its installation, validate the compiled checkout and browser without opening a window, and explain sign-in steps and safe failure stages. The operator can identify stale staging and callback timeouts without exposing account information or starting a login.
+
+2. Resolve local srcset candidates and test relative, multi-density and external sources. Readers receive working responsive images even when their browser skips the fallback.
+
+The original full release remains open. The verified staging installation is ready for live account checks.

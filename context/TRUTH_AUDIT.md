@@ -1,3 +1,7 @@
+## Session 428 — December 15, 2026
+
+Staging serves 311ebba18 from install 20261215215211. End-to-end, accessibility and Lighthouse checks passed. Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion. The Desk article and both Discovery image formats reached staging and production. The generator now checks responsive image references against the release paths.
+
 ## Session 427 truth refresh — December 15, 2026
 
 Staging served 2c8b24dbc after immutable install 20261215084526. All three hosted release checks passed for 2c8b24dbc in runs 49499287774, 49499280278, 49499272997. Public stage readback confirms Discovery placement, footer, six illustrated Desk stories and agent corpus aliases. Production served 69b4772b1 on independent readback. The latest staging authenticator window expired before completing the member sign-in. Complete the member and investor journeys and verify production.

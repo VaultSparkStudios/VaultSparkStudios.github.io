@@ -8,12 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 8 totals): 802 · 799 · 800 · 791 · 810 · 824 · 829 · 829
-Avgs — 3: 827.3 | 5: 816.6 | 10: 825.8 | 25: 893.6 | v3 all: 925.2
+Sparkline (last 8 totals): 799 · 800 · 791 · 810 · 824 · 829 · 829 · 829
+Avgs — 3: 829 | 5: 824.2 | Longer windows unmeasured
 Velocity trend: → | Protocol velocity: → | Debt: →
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-15 | Session 427 | Total: 829/1000 | Velocity: 2
-  └ S427 arc continuation. Main and public staging are verified. Production acceptance is open.
+Last session: 2026-12-15 | Session 428 | Total: 829/1000
+  └ Staging checked. Production application verification remains open.
 ─────────────────────────────────────────────────────────────────────
 <!-- rolling-status-end -->
 
@@ -2655,3 +2655,24 @@ Velocity: 2. The ten category scores carry forward. Release checks passed and st
 ### Explicit closeout confirmation, December 15, 2026
 
 The S427 score remains 829/1000. Rechecked candidate, hosted workflows, staging continuity and the production Desk ledger head. The eligibility aggregate confirms the Ignition threshold remains unmet. Signup conversion before the provider return remains unmeasured. The new preflight headroom and signup conversion follow-ups are on the task board.
+
+## Session 428 — December 15, 2026
+
+Score 829/1000. Publication recovered and sign-in diagnostics improved. Full production verification remains open, so the prior category scores stand.
+
+| Category | Score |
+|---|---:|
+| devHealth | 91 |
+| creativeAlignment | 85 |
+| momentum | 87 |
+| engagement | 71 |
+| processQuality | 74 |
+| crossRepoCoherence | 84 |
+| securityPosture | 86 |
+| ecosystemIntegration | 86 |
+| capitalEfficiency | 75 |
+| automationCoverage | 90 |
+
+**Brainstorm**
+
+Add an expiry warning ahead of account checks and test initial mobile actions with the consent banner visible. Both items are on the task board.

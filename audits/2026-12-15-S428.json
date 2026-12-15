@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.3",
+  "session": 428,
+  "date": "2026-12-15",
+  "agent": "codex",
+  "candidate": "311ebba18691032656f864ba173db36eed831d5b",
+  "releaseTag": "release-s428-website-311ebba",
+  "mainLanding": "1353d5ad582eef71a4815cfc0894390e7cb9051e",
+  "scope": "Desk publication, sign-in readiness and staging release",
+  "staging": {
+    "installId": "20261215215211",
+    "checks": [
+      {
+        "conclusion": "success",
+        "databaseId": 49652573156,
+        "headSha": "311ebba18691032656f864ba173db36eed831d5b",
+        "name": "Accessibility Audit",
+        "status": "completed",
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49652573156"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49652566846,
+        "headSha": "311ebba18691032656f864ba173db36eed831d5b",
+        "name": "Lighthouse CI",
+        "status": "completed",
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49652566846"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49652552423,
+        "headSha": "311ebba18691032656f864ba173db36eed831d5b",
+        "name": "E2E Test Suite",
+        "status": "completed",
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49652552423"
+      }
+    ]
+  },
+  "production": {
+    "application": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
+    "deskRun": 49627947271,
+    "pagesRun": 49628920715
+  },
+  "mobilePassed": 215,
+  "visualReview": 28,
+  "accountJourneysVerified": false,
+  "applicationPromoted": false,
+  "remaining": "Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production."
+}

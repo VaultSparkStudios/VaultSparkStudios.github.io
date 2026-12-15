@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "2.1",
+  "session": 428,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "mode": "supported-release",
+    "readiness": false,
+    "stageSource": "registry",
+    "statusSource": "project-status"
+  },
+  "scope": "Restore the December 15 Desk edition and complete the full website rollout through staging, hosted checks and production readback.",
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 2.5,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "missing-issue",
+          "premise": "missing issue required for release",
+          "evidence": "a3a1f690 contains the close edition and staging serves it."
+        },
+        {
+          "slug": "missing-story",
+          "premise": "missing story required for release",
+          "evidence": "a3a1f690 contains the close edition and staging serves it."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "missing-desk",
+          "premise": "missing desk required for release",
+          "evidence": "Staging serves the Desk and the generator emits a picture with both formats."
+        },
+        {
+          "slug": "missing-picture-markup",
+          "premise": "missing picture markup required for release",
+          "evidence": "Staging serves the Desk and the generator emits a picture with both formats."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "add-points",
+          "premise": "add points required for release",
+          "evidence": "The failed Pages step identifies a missing image dependency. Neither intervention resolves it."
+        },
+        {
+          "slug": "replace-nav",
+          "premise": "replace nav required for release",
+          "evidence": "The failed Pages step identifies a missing image dependency. Neither intervention resolves it."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "rewrite-copy",
+          "premise": "rewrite copy required for release",
+          "evidence": "Both original files exist. The refusal concerns a filename outside the package."
+        },
+        {
+          "slug": "regenerate-art",
+          "premise": "regenerate art required for release",
+          "evidence": "Both original files exist. The refusal concerns a filename outside the package."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [
+        "website-application-rollout"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "replace-provider",
+          "premise": "replace provider required for release",
+          "evidence": "The native factory already covers both roles. Neither policy change is authorized."
+        },
+        {
+          "slug": "relax-role-gate",
+          "premise": "relax role gate required for release",
+          "evidence": "The native factory already covers both roles. Neither policy change is authorized."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "desk-picture-coverage"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "rebuild-ledger",
+          "premise": "rebuild ledger required for release",
+          "evidence": "The current hosted job stopped at reference validation before upload."
+        },
+        {
+          "slug": "increase-limit",
+          "premise": "increase limit required for release",
+          "evidence": "The current hosted job stopped at reference validation before upload."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "buy-renderer",
+          "premise": "buy renderer required for release",
+          "evidence": "Both image formats are committed and classify as content under the existing news path."
+        },
+        {
+          "slug": "buy-cdn",
+          "premise": "buy cdn required for release",
+          "evidence": "Both image formats are committed and classify as content under the existing news path."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "add-new-build-api",
+          "premise": "add new build api required for release",
+          "evidence": "Both origins already expose separate application and content commits through api/build-sha.json."
+        },
+        {
+          "slug": "add-deployment-feed",
+          "premise": "add deployment feed required for release",
+          "evidence": "Both origins already expose separate application and content commits through api/build-sha.json."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-approval",
+          "premise": "new approval required for release",
+          "evidence": "Deployment is authorized and reuses proprietary artwork unchanged."
+        },
+        {
+          "slug": "new-license",
+          "premise": "new license required for release",
+          "evidence": "Deployment is authorized and reuses proprietary artwork unchanged."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "slug": "desk-picture-coverage",
+      "axis": "speed-organization-efficiency",
+      "title": "Restore the December 15 edition",
+      "why": "The Desk generator points to the Discovery picture outside the published news image paths. Pages run 49617410235 refused the missing WebP.",
+      "recipe": "Package both unchanged image formats under the existing news asset rule and test generated picture references. Run the staging-first release and compare both origins.",
+      "acceptance": "Readers can open the current edition and load both Discovery formats on staging and production.",
+      "infoFindingOutcome": "Readers can open the current edition and load both Discovery formats on staging and production.",
+      "impact": 10,
+      "innovation": 5,
+      "effortHours": 1,
+      "priority": 31.55,
+      "tier": "🔥",
+      "status": "shipped",
+      "selectedRung": "L2",
+      "premises": [
+        {
+          "claim": "The Desk generator points to the Discovery picture outside the published news image paths. Pages run 49617410235 refused the missing WebP.",
+          "adapter": "grep",
+          "target": "scripts/generate-news-pages.mjs",
+          "pattern": "assets/desk/science-research-discovery",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Reproduce and isolate the failed check. The Desk generator points to the Discovery picture outside the published news image paths. Pages run 49617410235 refused the missing WebP."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Package both unchanged image formats under the existing news asset rule and test generated picture references. Run the staging-first release and compare both origins."
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Package both unchanged image formats under the existing news asset rule and test generated picture references. Run the staging-first release and compare both origins. Extend coverage to historical releases."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-15T19:57:47.090Z",
+          "status": "shipped",
+          "commit": "bd170d7bfa3ca6d56b6c50bd8f6885f741b9c7d7",
+          "note": "The staging-first release 49627947271 and Pages deployment 49628920715 passed. Both origins served the same December 15 feed and Discovery assets. The UK regulator story opened and Chrome decoded the AVIF at 390 and 1440 pixels."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "website-application-rollout",
+      "axis": "security",
+      "title": "Verify account access and deploy the full site",
+      "why": "The production gate records a pending real provider check. The live application is still on 69b4772b1.",
+      "recipe": "Verify staged source and hosted checks, complete the native member and investor journeys, then promote the signed application and verify both roles again.",
+      "acceptance": "Visitors see Discovery and both account types can sign in and sign out on the verified production application.",
+      "infoFindingOutcome": "Visitors see Discovery and both account types can sign in and sign out on the verified production application.",
+      "impact": 10,
+      "innovation": 4,
+      "effortHours": 2,
+      "priority": 20,
+      "tier": "🔥",
+      "status": "blocked",
+      "selectedRung": "L2",
+      "premises": [
+        {
+          "claim": "The production gate records a pending real provider check. The live application is still on 69b4772b1.",
+          "adapter": "grep",
+          "target": "context/PRODUCTION_PROMOTION.json",
+          "pattern": "real-provider-e2e-pending",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Reproduce and isolate the failed check. The production gate records a pending real provider check. The live application is still on 69b4772b1."
+        },
+        "L2": {
+          "effortHours": 2,
+          "recipe": "Verify staged source and hosted checks, complete the native member and investor journeys, then promote the signed application and verify both roles again."
+        },
+        "L3": {
+          "effortHours": 4,
+          "recipe": "Verify staged source and hosted checks, complete the native member and investor journeys, then promote the signed application and verify both roles again. Extend coverage to historical releases."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-15T19:57:47.090Z",
+          "status": "blocked",
+          "commit": "bd170d7bfa3ca6d56b6c50bd8f6885f741b9c7d7",
+          "note": "Content reached production. The application still serves 69b4772b1. Staging must be requalified before live member and investor sign-in and sign-out. No authenticated release claim."
+        },
+        {
+          "at": "2026-12-15T20:41:39.779Z",
+          "status": "blocked",
+          "commit": "17cff0830958e090fa499ad48d872d9247aa1d36",
+          "note": "Staging install 20261215203408 passed public browser checks and live readiness. Full production promotion requires member and investor verification."
+        },
+        {
+          "at": "2026-12-15T22:08:30.992Z",
+          "status": "blocked",
+          "commit": "311ebba18691032656f864ba173db36eed831d5b",
+          "note": "Staging install 20261215215211 passed live readiness and public checks. Hosted checks 49652552423, 49652566846 and 49652573156 passed. The member check timed out before callback. Investor verification and application promotion are pending."
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "count": 2,
+    "priority": 51.55,
+    "top3": [
+      "desk-picture-coverage",
+      "website-application-rollout"
+    ]
+  },
+  "premiseGate": {
+    "schema": "premise-gate/v1",
+    "at": "2026-12-15T19:25:55.858Z",
+    "head": "fd1968e7ce352520936a8d1c17e903b1d1501893",
+    "sidecar": "docs/AUDIT_2026-12-15.json",
+    "selectionMode": "explicit",
+    "recordPathPolicy": "project",
+    "strict": true,
+    "exit": 0,
+    "verified": 2,
+    "contradicted": 0,
+    "unverified": 0,
+    "premiseDigest": "31ba830c5ca0675c44cf82c5c300e0ebf712cf36e74acfffd0cac58585607991",
+    "implementationDirty": []
+  }
+}

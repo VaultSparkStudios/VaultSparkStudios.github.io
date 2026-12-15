@@ -1,3 +1,7 @@
+## Session 428 — December 15, 2026
+
+The Desk article and both Discovery image formats reached staging and production. The generator now checks responsive image references against the release paths. The sign-in readiness check verifies the installed build, browser and live services before opening a login window. Staging access was renewed with unchanged permissions. Staging serves 311ebba18 from install 20261215215211. End-to-end, accessibility and Lighthouse checks passed. Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion.
+
 ## Session 427 — Discovery, The Desk and the Vault — December 15, 2026
 
 Staging served 2c8b24dbc after immutable install 20261215084526. Discovery is a first-level link immediately after Resources in the desktop header and mobile menu. Its label is smaller than Resources. The cyan treatment and footer link are visible on staging. Staging shows separate newsroom and Science, Research and Discovery coverage, with verified research links, six restored story illustrations and source notes beneath The Desk’s Take. The studio agent files and their aliases reflect the current homepage feature list.
