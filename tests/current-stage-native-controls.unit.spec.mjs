@@ -3,10 +3,30 @@ import test from 'node:test';import assert from 'node:assert/strict';import {Pas
 import {assertControls,assertProbe,sdkProbeDom,dropdownLogout,assertAccountChoice,providerChoiceDom,controlsDom,assertBackendRecognition,eternalProbeDom} from '../scripts/lib/current-stage-native-controls.mjs';
 import {launchOptions} from '../scripts/lib/current-stage-native-launcher.mjs';
 import {ceremonyMode,manualPasskeyLaunchOptions,manualSigninLaunchOptions,waitForManualPasskey,waitForManualTotp,MANUAL_PASSKEY_READINESS,MANUAL_PASSKEY_TIMEOUT_MS,MANUAL_TOTP_READINESS} from '../scripts/lib/current-stage-native-manual.mjs';
-import {executeCurrentStageNativePair} from '../scripts/lib/current-stage-native-factory.mjs';
+import {executeCurrentStageNativePair,openInvestorUpdates} from '../scripts/lib/current-stage-native-factory.mjs';
 import {validateTotpEnvelope,providerReturnBinding,readOneTimeTotp,validateProviderSwitch,providerSwitchDom,followProviderAccountSwitch,validateMethodEnvelope,validateEmailEnvelope,validateMagicLink,openManualTotpSignin} from '../scripts/lib/current-stage-native-entry.mjs';
 const controls=()=>({sdkSessionPresent:true,identityMatches:true,chipVisible:true,menuVisible:true,guestControlsVisible:false,badge:'MEMBER',dropdownSignoutVisible:true,anotherAccountLinkValid:true});
 const free=()=>({status:403,code:'membership_required',access:{authenticated:true,planKey:'free',isSparked:false}});
+test('investor verification finishes dashboard reads before leaving and keeps the reauthenticated updates page',async()=>{
+ const origin='https://portal.example',events=[];
+ let url=origin+'/investor-portal/';
+ const observer={async drain(){events.push('drain');}};
+ const page={url:()=>url,locator(selector){
+  assert.match(selector,/#latestUpdateArea \.inv-update-row/);
+  assert.match(selector,/#latestUpdateArea \.inv-empty/);
+  return {first:()=>({async waitFor(options){assert.equal(options.state,'attached');events.push('rendered');}})};
+ },async goto(next){events.push('navigate');url=next;}};
+ await openInvestorUpdates(page,observer,origin);
+ assert.equal(url,origin+'/investor-portal/updates/');
+ url+='?returning=1';
+ await openInvestorUpdates(page,observer,origin);
+ assert.deepEqual(events,['rendered','drain','navigate']);
+ url=origin+'/investor-portal/';
+ await assert.rejects(openInvestorUpdates(page,{async drain(){throw Error('unavailable');}},origin),/unavailable/);
+ assert.equal(url,origin+'/investor-portal/');
+ url='https://elsewhere.example/investor-portal/';
+ await assert.rejects(openInvestorUpdates(page,observer,origin),/investor-return-origin/);
+});
 test('synthetic changed controls and actual-tier probe shapes pass',()=>{assert.equal(assertControls(controls()).badge,'MEMBER');assert.equal(assertProbe(free(),'MEMBER').modelGenerationRequested,false);assert.ok(assertProbe({status:200,probe:true,access:{authenticated:true,planKey:'vault_sparked',isSparked:true}},'SPARKED'));});
 test('guest controls, wrong identity, pending tier, missing new actions refuse',()=>{for(const k of ['sdkSessionPresent','identityMatches','chipVisible','menuVisible','dropdownSignoutVisible','anotherAccountLinkValid']){const s=controls();s[k]=false;assert.throws(()=>assertControls(s));}for(const changes of [{guestControlsVisible:true},{badge:'ACCOUNT'},{badge:'UNKNOWN'}])assert.throws(()=>assertControls({...controls(),...changes}));});
 test('anonymous403, paid cap0 and backend/UI mismatch are not genuine tier proof',()=>{assert.throws(()=>assertProbe({...free(),access:{...free().access,authenticated:false}},'MEMBER'),/authentication-unproved/);assert.throws(()=>assertProbe({status:503,code:'cap_exceeded'},'SPARKED'),/incomplete/);assert.throws(()=>assertProbe(free(),'ETERNAL'),/tier-mismatch/);assert.throws(()=>assertProbe({...free(),access:{...free().access,planKey:null}},'MEMBER'),/tier-unresolved/);});
