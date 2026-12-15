@@ -8,11 +8,12 @@ function fixture({emptyMember=false,badState=false,wrongActor=false,audience="me
  const frame={},handlers=new Map();let memberName='PrivateFixtureHandle';
  const page={locator:()=>({filter(){return this;},first(){return this;},getAttribute:async()=> 'fixture-update',locator:()=>({click:async()=>{},waitFor:async()=>{if(hiddenBody)throw Error('hidden-body');}})}),mainFrame:()=>frame,on:(n,f)=>handlers.set(n,f),off:n=>handlers.delete(n),evaluate:async(fn,arg)=>{const before={document:globalThis.document,getComputedStyle:globalThis.getComputedStyle,window:globalThis.window};const b={innerHTML:wrongBody?'<p>Wrong nonempty body</p>':'<p>Published fixture body</p>',innerText:'Visible fixture text',hidden:hiddenBody,closest:()=>hiddenBody?{}:null,getClientRects:()=>hiddenBody?[]:[{}],style:{display:'block',visibility:'visible'}};globalThis.window={VSSupabase:{auth:{getSession:async()=>({data:{session:{access_token:TOKEN,user:{id:ID}}}})}},VSAuthReady:Promise.resolve({authenticated:true}),VSCompatibilitySession:{access_token:TOKEN,refresh_token:'private-synthetic-refresh',user:{id:ID}},VSObeliskIdentity:{supabaseUserId:ID,sub:subject},VSInvestorProfile:{status:'active',tier:'lead',is_admin:false}};globalThis.document={querySelectorAll:()=>[{getAttribute:()=> 'fixture-update',querySelector:()=>b}],createElement:()=>({innerHTML:''}),querySelector:s=>s==='#investor-main'?{style:{display:'block'}}:s==='#dashboard-view'?{style:{display:'block'}}:s==='#auth-view'?{style:{display:'none'}}:s==='#profile-username'?{textContent:memberName}:null};globalThis.getComputedStyle=e=>e.style;try{return await fn(arg);}finally{for(const[k,v]of Object.entries(before))if(v===undefined)delete globalThis[k];else globalThis[k]=v;}}};
  const observer=attachSelectedObserver(page,plan(audience,'signin'),pairCapability);
- const response=(url,status,b={},headers={},method='GET',bearer=null,requestShape={})=>({url:()=>url,status:()=>status,frame:()=>requestShape.frame||frame,headerValue:async n=>headers[n.toLowerCase()]||null,headers:()=>headers,headersArray:async()=>Object.entries(headers).map(([name,value])=>({name,value})),body:async()=>Buffer.from(JSON.stringify(b)),request:()=>({method:()=>method,isNavigationRequest:()=>requestShape.navigation??['/login','/login/','/auth/callback','/auth/callback/'].includes(new URL(url).pathname),resourceType:()=>requestShape.resourceType??(['/login','/login/','/auth/callback','/auth/callback/'].includes(new URL(url).pathname)?'document':'fetch'),headerValue:async n=>n==='authorization'&&bearer?'Bearer '+bearer:null})});
- async function emit(r){handlers.get('response')(r);await observer.drain();}
+ const response=(url,status,b={},headers={},method='GET',bearer=null,requestShape={})=>{const result={url:()=>url,status:()=>status,frame:()=>requestShape.frame||frame,headerValue:async n=>headers[n.toLowerCase()]||null,headers:()=>headers,headersArray:async()=>Object.entries(headers).map(([name,value])=>({name,value})),body:async()=>Buffer.from(JSON.stringify(b)),request:()=>({url:()=>url,frame:()=>requestShape.frame||frame,method:()=>method,isNavigationRequest:()=>requestShape.navigation??['/login','/login/','/auth/callback','/auth/callback/'].includes(new URL(url).pathname),resourceType:()=>requestShape.resourceType??(['/login','/login/','/auth/callback','/auth/callback/'].includes(new URL(url).pathname)?'document':'fetch'),headerValue:async n=>n==='authorization'&&bearer?'Bearer '+bearer:null})};const request=result.request();result.request=()=>request;return result;};
+ function begin(r){handlers.get('request')(r.request());}
+ async function emit(r){begin(r);handlers.get('response')(r);await observer.drain();}
  async function login(){const auth=new URL('/authorize',TARGET.issuer);for(const[k,v]of Object.entries({client_id:TARGET.client,redirect_uri:TARGET.callback,response_type:'code',scope:'openid email profile offline_access',login_hint:'signin',code_challenge_method:'S256',code_challenge:'c'.repeat(43),nonce:'n'.repeat(43),state:STATE}))auth.searchParams.set(k,v);const cookie=Buffer.from(JSON.stringify({version:2,state:STATE,createdAt:Date.now(),returnTo:audience==='member'?'/vault-member/':'/investor-portal/',audience,intent:'signin'})).toString('base64url')+'.signature';await emit(response(TARGET.stage+'/login?intent=signin&return=%2Fvault-member%2F',302,{}, {location:auth.href,'set-cookie':TARGET.flowCookie+'='+cookie+'; Secure; HttpOnly; SameSite=Lax'}));await emit(response(TARGET.callback+'?state='+(badState?'wrong':STATE)+'&code=private-synthetic-code',302,{}, {location:audience==='member'?'/vault-member/':'/investor-portal/','set-cookie':TARGET.sessionCookie+'=private-synthetic-session; Secure; HttpOnly; SameSite=Lax'}));await emit(response(TARGET.stage+'/api/auth/me',200,{identity:{provider:'obelisk',sub:subject,supabaseUserId:wrongActor?OTHER:ID}}));await emit(response(TARGET.stage+'/api/auth/session',200,{ok:true,supabase:{access_token:TOKEN,user:{id:ID}}}));await emit(response(TARGET.data+'/rest/v1/vault_members?select=*&id=eq.'+ID,200,emptyMember?[]:{id:ID,username:memberName},{},'GET',TOKEN));if(audience==='investor'){await emit(response(TARGET.data+'/rest/v1/rpc/get_my_investor_profile',200,{status:'active',tier:'lead',is_admin:false},{},'POST',TOKEN));await emit(response(TARGET.data+'/rest/v1/investor_updates?is_published=eq.true',200,[{id:'fixture-update',body_html:'<p>Published fixture body</p>',visibility_tier:'lead'}],{},'GET',TOKEN));}}
  const nativeRequest={get:async url=>{assert.equal(url,TARGET.data+'/auth/v1/user');return{status:()=>200,body:async()=>Buffer.from(JSON.stringify({id:ID}))};}};
- return{page,observer,emit,enqueue:r=>handlers.get('response')(r),response,login,nativeRequest,changeUiName:v=>{memberName=v;}};
+ return{page,observer,emit,begin,respond:r=>handlers.get('response')(r),enqueue:r=>{begin(r);handlers.get('response')(r);},response,login,nativeRequest,changeUiName:v=>{memberName=v;}};
 }
 test('real observer expressions correlate callback, compatibility and owned visible member',async()=>{const f=fixture();await f.login();await f.observer.waitIdentity(10);await f.observer.validateNativeLifecycle();assert.equal((await f.observer.assertUi()).memberProfilePassed,true);f.observer.dispose();});
 test('successful-looking UI cannot replace actual app SDK bridge',async()=>{const f=fixture();await f.login();await assert.rejects(f.observer.assertUi(),/native-correlated-session/);f.observer.dispose();});
@@ -76,7 +77,7 @@ async function finishPairCase(f,audience,dispose=true){
  await f.login();await f.observer.waitIdentity(10);await f.observer.validateNativeLifecycle();await f.observer.assertUi();if(audience==='investor')await f.observer.readPositiveUpdate();
  await f.observer.prepareLogout();
  await f.emit(f.response(TARGET.stage+'/api/auth/logout',200,{ok:true,providerLogout:{attempted:true,revoked:['refresh_token'],failed:[]},storeCleared:true},{},'POST'));
- await f.emit(f.response(TARGET.data+'/auth/v1/logout',204,{}, {},'POST',TOKEN));
+ await f.emit(f.response(TARGET.data+'/auth/v1/logout?scope=local',204,{}, {},'POST',TOKEN));
  await f.observer.waitLogout(10);await f.observer.confirmLoggedOut({get:async u=>f.response(u,u.endsWith('/me')?200:401,u.endsWith('/me')?{identity:null}:{code:'not_authenticated'})},{cookies:async()=>[]});
  await f.observer.finalize();if(dispose)f.observer.dispose();
 }
@@ -84,7 +85,7 @@ test('logout captures edge and SDK network evidence before the signed-out naviga
  const f = fixture();
  const edgeBody = {ok:true, providerLogout:{attempted:true,revoked:['refresh_token','access_token'],failed:[]},storeCleared:true};
  const edge = f.response(TARGET.stage+'/api/auth/logout',200,edgeBody,{},'POST');
- const native = f.response(TARGET.data+'/auth/v1/logout',204,{}, {},'POST',TOKEN);
+ const native = f.response(TARGET.data+'/auth/v1/logout?scope=local',204,{}, {},'POST',TOKEN);
  const request = native.request();
  let navigated = false;
  edge.body = async () => {
@@ -120,11 +121,16 @@ test('logout only accepts the armed same-page action with a successful provider 
  await f.login();
  await f.observer.validateNativeLifecycle();
  await f.observer.assertUi();
- await f.emit(f.response(TARGET.stage+'/api/auth/logout',200,body,{},'POST'));
- await f.emit(f.response(TARGET.data+'/auth/v1/logout',204,{}, {},'POST',TOKEN));
+ const old = f.response(TARGET.stage+'/api/auth/logout',200,body,{},'POST');
+ f.begin(old);
  await f.observer.prepareLogout();
+ f.respond(old);
+ await f.emit(f.response(TARGET.data+'/auth/v1/logout?scope=global',204,{}, {},'POST',TOKEN));
  const foreignFrame = f.response(TARGET.stage+'/api/auth/logout',200,body,{},'POST',null,{frame:{}});
  await f.emit(foreignFrame);
+ assert.equal((await f.observer.logoutEvidence({cookies:async()=>[]})).edgeProviderLogoutObserved,false);
+ await f.emit(f.response(TARGET.stage+'/api/auth/logout',200,{...body,providerLogout:{attempted:true,revoked:'refresh_token',failed:''}},{},'POST'));
+ assert.equal((await f.observer.logoutEvidence({cookies:async()=>[]})).edgeProviderLogoutObserved,false);
  await f.emit(f.response(TARGET.stage+'/api/auth/logout',200,{...body,providerLogout:{attempted:true,revoked:[],failed:['refresh_token']}},{},'POST'));
  const reads = await f.observer.logoutEvidence({cookies:async()=>[]});
  assert.equal(reads.edgeProviderLogoutObserved,false);

@@ -45,6 +45,7 @@ export function discardPairCapability(capability){const p=pairCapabilities.get(c
 function attachFixedObserver(page,selected,pairCapability,TARGET){
  const production=TARGET===PRODUCTION_TARGET;
  const salt=crypto.randomBytes(32),hash=s=>crypto.createHmac('sha256',salt).update(s).digest('hex');
+ const logoutRequests=new WeakMap();
  let flow=null,callback=false,actor=null,compat=null,ownMember=null,investor=null,updates=null,nativeUser=false,uiPassed=false,contentPassed=false,logoutArmed=false,logout=null,nativeLogout=false,meNull=false,sessionDenied=false,stopped=false,seen=0,tail=Promise.resolve();let finalized=false,accountChoiceReauths=0,adminRpc=false,adminName=false,adminRosterCount=null,adminUiVerified=false,adminEmptyObserved=false;const holds=[];
  const hold=e=>{const c=safeReason(e);if(!holds.includes(c))holds.push(c);};
  async function observe(r, captured){
@@ -70,7 +71,7 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   }
   if(stage){
    if(u.pathname==='/api/auth/logout'){
-    if(captured){const {value:b,failure}=await captured;need(!failure,failure);logout=r.status()===200&&b.ok===true&&b.providerLogout?.attempted===true&&b.providerLogout?.revoked?.includes('refresh_token')&&b.providerLogout?.failed?.length===0&&b.storeCleared===true;}
+    if(captured){const {value:b,failure}=await captured;need(!failure,failure);const revocation=b?.providerLogout;logout=r.status()===200&&b?.ok===true&&b.storeCleared===true&&revocation?.attempted===true&&Array.isArray(revocation.revoked)&&revocation.revoked.includes('refresh_token')&&Array.isArray(revocation.failed)&&revocation.failed.length===0;}
     return;
    }
    // After the ordinary click, use the explicit cookie and anonymous endpoint
@@ -106,18 +107,25 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   if(u.pathname==='/rest/v1/rpc/get_my_investor_profile'&&req.method()==='POST'&&b&&!Array.isArray(b)&&!b.error)investor={status:b.status,tier:b.tier,is_admin:b.is_admin===true};
   if(u.pathname==='/rest/v1/investor_updates'&&u.searchParams.get('is_published')==='eq.true'&&Array.isArray(b))updates=b.map(x=>({id:x.id,body_html:x.body_html,visibility_tier:x.visibility_tier}));
  }
+ const requestHandler=request=>{
+  if(!logoutArmed||request.method()!=='POST')return;
+  const url=request.url();
+  const kind=url===TARGET.stage+'/api/auth/logout'?'edge':url===TARGET.data+'/auth/v1/logout?scope=local'?'sdk':null;
+  if(kind&&request.frame()===page.mainFrame())logoutRequests.set(request,kind);
+ };
  const handler=r=>{
-  const url=new URL(r.url()),request=r.request();let captured;
-  const edge=url.href===TARGET.stage+'/api/auth/logout';
-  const native=url.origin===TARGET.data&&url.pathname==='/auth/v1/logout';
-  if(logoutArmed&&(edge||native)&&request.method()==='POST'&&r.frame()===page.mainFrame()){
+  const request=r.request(),kind=logoutRequests.get(request);let captured;
+  if(kind){
    // Start these reads on the response event. Chrome can evict the response
    // from the outgoing page while an earlier observation is still queued.
-   captured=edge?captureLogoutRead(body(r),'edge-logout-response-unavailable'):
+   captured=kind==='edge'?captureLogoutRead(body(r),'edge-logout-response-unavailable'):
     captureLogoutRead(request.headerValue('authorization'),'native-logout-request-unavailable');
   }
   tail=tail.then(()=>observe(r,captured)).catch(hold);
- };page.on('response',handler);
+ };
+ page.on('request',requestHandler);
+ page.on('response',handler);
+ const detach=()=>{page.off('request',requestHandler);page.off('response',handler);};
  const requireCorrelatedSession=()=>need(callback&&actor&&compat&&actor.id===compat.id&&nativeUser&&!holds.length,'native-correlated-session-required');
  async function assertMemberUi(timeoutMs){
   const until=Date.now()+timeoutMs;
@@ -149,8 +157,8 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   async logoutEvidence(context){await tail;const cookies=await context.cookies(TARGET.stage);return{edgeProviderLogoutObserved:logout===true,nativeLocalLogoutObserved:nativeLogout,meNullObserved:meNull,session401Observed:sessionDenied,stageCookieAbsent:!cookies.some(c=>c.name===TARGET.sessionCookie),durableIdentityDisposition:'retain-normal-provisioning-and-owned-activity',nativeDatabaseSessionDeletion:'not-observed-by-this-ui-harness'};},
   async confirmLoggedOut(request,context){await tail;need(logout===true&&nativeLogout&&!(await context.cookies(TARGET.stage)).some(c=>c.name===TARGET.sessionCookie),'normal-logout-before-anonymous-probes');const m=await request.get(TARGET.stage+'/api/auth/me',{timeout:10000,failOnStatusCode:false}),s=await request.get(TARGET.stage+'/api/auth/session',{timeout:10000,failOnStatusCode:false});const mb=await m.body(),sb=await s.body();need(mb.length<=131072&&sb.length<=131072,'logout-read-size-bound');let mj,sj;try{mj=JSON.parse(mb);sj=JSON.parse(sb);}catch{throw Error('logout-read-json');}meNull=m.status()===200&&mj.identity===null;sessionDenied=s.status()===401&&sj.code==='not_authenticated';need(meNull&&sessionDenied,'anonymous-after-logout-required');},
   project(){return{samePageCallbackObserved:callback,edgeCompatibilityIdentityMatched:!!actor&&!!compat&&actor.id===compat.id,nativeSdkBridgeObserved:nativeUser,accountChoiceReauths,nativeIssuanceServerRequestsObserved:false,subjectDigest:actor?hash(actor.sub):null,compatibilityUserDigest:actor?hash(actor.id):null,holdReasons:[...holds],observedResponses:seen,rawIdentifiersInProjection:false,signatureCryptographicallyVerifiedByHarness:false};},
-  async finalize(){page.off('response',handler);await tail;stopped=true;need(!holds.length&&callback&&actor&&compat&&actor.id===compat.id&&nativeUser&&uiPassed&&(selected.audience!=='investor'||contentPassed||production&&(adminRpc||adminName)&&adminUiVerified&&adminEmptyObserved)&&logout===true&&nativeLogout&&meNull&&sessionDenied,'final-selected-observation-incomplete');if(pairCapability){const p=pairCapabilities.get(pairCapability);need(p&&selected.intent==='signin'&&p.cases.length<2&&selected.audience===['member','investor'][p.cases.length],'native-pair-case-order');const identity={sub:actor.sub,id:actor.id};if(p.first)need(p.first.sub===identity.sub&&p.first.id===identity.id,'native-pair-different-account');else p.first=identity;p.cases.push(selected.audience);}finalized=true;return true;},
-  dispose(){stopped=true;page.off('response',handler);flow=null;actor=null;compat=null;ownMember=null;investor=null;updates=null;salt.fill(0);}
+  async finalize(){detach();await tail;stopped=true;need(!holds.length&&callback&&actor&&compat&&actor.id===compat.id&&nativeUser&&uiPassed&&(selected.audience!=='investor'||contentPassed||production&&(adminRpc||adminName)&&adminUiVerified&&adminEmptyObserved)&&logout===true&&nativeLogout&&meNull&&sessionDenied,'final-selected-observation-incomplete');if(pairCapability){const p=pairCapabilities.get(pairCapability);need(p&&selected.intent==='signin'&&p.cases.length<2&&selected.audience===['member','investor'][p.cases.length],'native-pair-case-order');const identity={sub:actor.sub,id:actor.id};if(p.first)need(p.first.sub===identity.sub&&p.first.id===identity.id,'native-pair-different-account');else p.first=identity;p.cases.push(selected.audience);}finalized=true;return true;},
+  dispose(){stopped=true;detach();flow=null;actor=null;compat=null;ownMember=null;investor=null;updates=null;salt.fill(0);}
  };
 }
 
