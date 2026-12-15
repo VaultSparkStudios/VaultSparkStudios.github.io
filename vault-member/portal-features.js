@@ -404,7 +404,7 @@
           .limit(10);
 
         if (!items || items.length === 0) {
-          el.innerHTML = '<div class="pulse-empty">No transmissions yet. Stand by.</div>';
+          el.innerHTML = '<div class="pulse-empty">No studio announcements yet.</div>';
         } else {
           el.innerHTML = '<div class="pulse-feed">' + items.map(renderPulseItem).join('') + '</div>';
         }
@@ -871,7 +871,7 @@
       const btn      = document.getElementById('admin-pulse-btn');
       const schedOn  = document.getElementById('admin-pulse-schedule-toggle').checked;
       const schedVal = document.getElementById('admin-pulse-schedule-time').value;
-      if (!msg) { showAdminFeedback(fb, 'Signal text required', false); return; }
+      if (!msg) { showAdminFeedback(fb, 'Enter announcement text', false); return; }
       if (schedOn && !schedVal) { showAdminFeedback(fb, 'Pick a schedule time', false); return; }
       if (schedOn && new Date(schedVal) <= new Date()) { showAdminFeedback(fb, 'Schedule time must be in the future', false); return; }
       btn.disabled = true; fb.className = 'admin-feedback show'; fb.textContent = schedOn ? 'Scheduling…' : 'Broadcasting…';
@@ -884,7 +884,7 @@
         document.getElementById('admin-pulse-schedule-toggle').checked = false;
         document.getElementById('admin-pulse-schedule-time').value = '';
         document.getElementById('admin-pulse-schedule-wrap').style.display = 'none';
-        showAdminFeedback(fb, schedOn ? 'Signal scheduled ✓' : 'Signal broadcast ✓', true);
+        showAdminFeedback(fb, schedOn ? 'Announcement scheduled ✓' : 'Announcement published ✓', true);
       } catch (err) {
         showAdminFeedback(fb, 'Error: ' + (err.message || 'unknown'), false);
       } finally {

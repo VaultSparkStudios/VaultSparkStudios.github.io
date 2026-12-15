@@ -35,10 +35,14 @@
       },
     };
 
+    let memberDetailsOwner = null;
+
     // ── UI helpers ──────────────────────────────────────────────
     function showAuth(mode) {
       if (!mode && window.VSSignedInState?.getSession()) mode = 'unavailable';
       if (typeof resetVaultHome === 'function') resetVaultHome();
+      window.VSPortalLoop?.resetVaultCommand?.();
+      memberDetailsOwner = null;
       _currentMember = null;
       const verified = mode === 'verified' || mode === 'unavailable';
       // Retry only the member handoff context, never stale OAuth response parameters.
@@ -83,6 +87,7 @@
     }
 
     function showDashboard(member) {
+      if (_currentMember?._id !== member._id) window.VSPortalLoop?.resetVaultCommand?.();
       _currentMember = member;
       document.body.classList.add('vault-identity-ready');
       document.getElementById('auth-view').dataset.access = 'member';
@@ -111,10 +116,13 @@
 
       const rank     = VS.getRank(member.points);
       const rankSummary = document.getElementById('vault-home-rank');
-      if (rankSummary) rankSummary.textContent = rank.name + ' · ' + member.points + ' pts';
       const profileDetails = document.getElementById('vault-profile-details');
-      if (profileDetails && !profileDetails.dataset.ready) { profileDetails.open = false; profileDetails.dataset.ready = 'true'; }
+      if (profileDetails && memberDetailsOwner !== member._id) {
+        profileDetails.open = false;
+        memberDetailsOwner = member._id;
+      }
       const nextRank = VS.getNextRank(member.points);
+      if (rankSummary) rankSummary.textContent = nextRank ? (nextRank.min - member.points).toLocaleString() + ' pts to ' + nextRank.name : 'Top rank earned';
       const progress = VS.getRankProgress(member.points);
       const createdDate = new Date(member.createdAt);
       const daysInVault = Math.floor((Date.now() - createdDate) / 86400000);
@@ -148,11 +156,13 @@
       const profileAvEl = document.getElementById('profile-avatar');
       if (profileAvEl) profileAvEl.classList.toggle('rank-elite', rankIdx >= 6);
 
-      document.getElementById('pb-current-rank').textContent = rank.name;
+      document.getElementById('pb-current-rank').textContent = rank.min.toLocaleString() + ' pts';
       document.getElementById('pb-next').textContent = nextRank
-        ? '→ ' + nextRank.name + ' at ' + nextRank.min + ' pts'
-        : '✦ Maximum rank achieved';
-      document.getElementById('progress-fill').style.width = progress + '%';
+        ? nextRank.min.toLocaleString() + ' pts'
+        : '';
+      const rankProgress = document.getElementById('progress-fill');
+      rankProgress.style.width = progress + '%';
+      rankProgress.parentElement.setAttribute('aria-valuenow', String(Math.max(0, Math.min(100, progress))));
 
       // Feature 1: show streak badge immediately from cached member data
       updateStreakBadge(member.streak_count || 0);
@@ -391,18 +401,24 @@
       // A #<tab> deep link (e.g. the account chip's #settings) wins over the
       // remembered tab; admin is never deep-linkable for non-admins.
       const hashTab = (window.location.hash || '').slice(1);
-      const deepTab = hashTab && hashTab !== 'admin' && document.getElementById('tab-dash-' + hashTab) ? hashTab : null;
-      const savedTab = localStorage.getItem('vs_active_tab_' + member._id);
-      if (deepTab) switchDashTab(deepTab);
-      else if (savedTab && savedTab !== 'dashboard' && savedTab !== 'admin') switchDashTab(savedTab);
+      const deepTab = hashTab !== 'admin' && dashboardTab(hashTab) ? hashTab : null;
+      let savedTab;
+      try { savedTab = localStorage.getItem('vs_active_tab_' + member._id); } catch (_) {}
+      const remembered = savedTab !== 'admin' && dashboardTab(savedTab) ? savedTab : null;
+      switchDashTab(deepTab || remembered || 'dashboard', { scroll: false, remember: !!(deepTab || remembered) });
 
       if (usernameClaimsAdmin) {
         Promise.resolve(VSSupabase.rpc('is_vault_admin'))
           .then(({ data, error }) => {
-            if (error || data !== true) return;
-            if (!window.VSPortalLoop) return;
-            return VSPortalLoop.mountVaultCommand().then((mounted) => {
-              if (!mounted) return;
+            if (_currentMember?._id !== member._id || !window.VSPortalLoop) return;
+            if (error || data !== true) {
+              const wasOpen = document.getElementById('dash-pane-admin')?.classList.contains('active');
+              VSPortalLoop.resetVaultCommand();
+              if (wasOpen) switchDashTab('dashboard', { scroll: false });
+              return;
+            }
+            return VSPortalLoop.mountVaultCommand(member._id).then((mounted) => {
+              if (!mounted || _currentMember?._id !== member._id) return;
               if (navAdminLink) navAdminLink.style.display = '';
               loadInvRequests('pending'); loadFanArtQueue('pending'); loadAdminPolls();
               if (hashTab === 'admin' && document.getElementById('tab-dash-admin')) switchDashTab('admin');
@@ -565,9 +581,9 @@
 
     // ── Rank-up ceremony ────────────────────────────────────────
     const RANK_FLAVOR = {
-      'Vault Runner':   'The signal grows stronger. The vault takes notice.',
+      'Vault Runner':   'Vault Runner earned. Take on another Vault Challenge to keep climbing.',
       'Rift Scout':     'You\'ve scouted beyond the threshold. The rift opens wider.',
-      'Vault Guard':    'The vault entrusts you to guard its signal. Stand firm.',
+      'Vault Guard':    'Vault Guard earned. See the archive files cleared for your rank.',
       'Vault Breacher': 'You go where others can\'t. The vault\'s inner layers are yours.',
       'Void Operative': 'Clearance level: deep. The void doesn\'t scare you anymore.',
       'Vault Keeper':   'The vault keeps no secrets from you now. You guard what most will never find.',
@@ -606,7 +622,7 @@
       document.getElementById('ceremony-emoji').textContent     = RANK_EMOJIS[rank.name] || '⚡';
       document.getElementById('ceremony-rank-name').textContent = rank.name;
       document.getElementById('ceremony-rank-name').style.color = rank.color;
-      document.getElementById('ceremony-flavor').textContent    = RANK_FLAVOR[rank.name] || 'The vault recognizes your signal.';
+      document.getElementById('ceremony-flavor').textContent    = RANK_FLAVOR[rank.name] || 'Your progress earned this Vault Rank.';
 
       // Spawn particles
       const container = document.getElementById('cer-particles');

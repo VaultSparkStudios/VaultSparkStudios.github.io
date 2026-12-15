@@ -1,8 +1,8 @@
 /*
  * seasons-rivals.js — Seasons countdown + nearest-rival callout (S83).
  *
- * Reads /data/seasons.json for the active season window. Renders:
- *   [data-season-countdown]  — live countdown to season end + season label
+ * Reads /data/seasons.json for the active window and pending season. Renders:
+ *   [data-season-countdown]  — live countdown or the pending season requirement
  *   [data-nearest-rival]     — "You're N points behind {rival}" callout
  *                              (only if VSPublic session + current-user
  *                              profile + leaderboard are available)
@@ -60,6 +60,18 @@
     var ended = list.filter(function (s) { return s && parseDate(s.startedAt) && parseDate(s.endsAt || s.endedAt); });
     ended.sort(function (a, b) { return parseDate(b.endsAt || b.endedAt) - parseDate(a.endsAt || a.endedAt); });
     return ended[0] || null;
+  }
+
+  // The undated policy is separate from the seasonal windows and results.
+  function pendingSeason(feed) {
+    var upcoming = feed && feed.upcoming;
+    if (!upcoming || typeof upcoming.label !== 'string' || !upcoming.label.trim()
+        || !Number.isSafeInteger(upcoming.minimumEligibleMembers) || upcoming.minimumEligibleMembers < 1) return null;
+    return {
+      label: upcoming.label.trim(),
+      requirement: 'The new window requires ' + upcoming.minimumEligibleMembers.toLocaleString('en-US')
+        + ' distinct Vault Members with completed profiles on the live site. Founder, staff, and test accounts do not count.'
+    };
   }
 
   // 'none' | 'upcoming' | 'active' | 'ended', judged by the clock and not by
@@ -132,6 +144,20 @@
     }
     tick();
     var handle = setInterval(tick, 60 * 1000); // minute ticks are plenty
+  }
+
+  function renderPendingSeason(root, pending) {
+    var card = document.createElement('div');
+    card.className = 'sc-inactive';
+    var label = document.createElement('span');
+    label.className = 'sc-eyebrow';
+    label.textContent = pending.label + ' · Pending';
+    var description = document.createElement('p');
+    description.className = 'sc-inactive-body';
+    description.textContent = pending.requirement;
+    card.append(label, description);
+    root.replaceChildren(card);
+    root.setAttribute('data-state', 'pending');
   }
 
   async function loadSeasons() {
@@ -207,7 +233,10 @@
       if (seasons && Array.isArray(seasons.seasons)) {
         active = seasons.seasons.find(function (s) { return s && s.active; }) || null;
       }
-      renderCountdown(cdRoot, active);
+      var pending = pendingSeason(seasons);
+      var phase = seasonPhase(active);
+      if (pending && (phase === 'none' || phase === 'ended')) renderPendingSeason(cdRoot, pending);
+      else renderCountdown(cdRoot, active);
     }
 
     if (rivalRoot) {
@@ -221,6 +250,7 @@
     fmtDuration: fmtDuration,
     findNearestRival: findNearestRival,
     pickSeason: pickSeason,
+    pendingSeason: pendingSeason,
     seasonPhase: seasonPhase,
     seasonReward: seasonReward,
     loadSeasons: loadSeasons,

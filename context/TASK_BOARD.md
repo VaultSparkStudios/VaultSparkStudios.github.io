@@ -4,7 +4,8 @@
 - [x] Check the live staging receipt, history, and continuity summary for the same immutable candidate.
 - [x] Verify the pinned candidate checks, direct main push, and Desk production readback.
 - [ ] Qualify the current native staging installer and complete genuine member and investor journeys before full-application promotion.
-- [ ] Confirm the number of eligible non-founder members required to restart Season 1 — Ignition. Plan a new competitive window that preserves completed results and earned Vault Points.
+- [x] Set the Ignition relaunch threshold at 100 distinct production members with completed profiles, excluding founder, staff, and test accounts.
+- [ ] Verify the eligible count and prepare a new Ignition window with its own standings. Retain completed results and earned Vault Points.
 - [ ] Cover notable Discovery research updates in The Desk. Prioritize substantive changes, explain the evidence, and link every story to its public record.
 - [ ] Redesign the signed-in Vault dashboard and every member tab. Give members clear next actions and replace generic signal copy with specific VaultSpark language.
 - [ ] [SIL] Measure ledger size headroom during scheduled release preflight so growth is visible before the write limit.

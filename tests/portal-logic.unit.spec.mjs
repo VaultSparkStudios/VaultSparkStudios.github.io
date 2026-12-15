@@ -307,7 +307,7 @@ test('public portal HTML ships no admin controls and no classified lore', () => 
     assert.ok(tpl.includes('id="' + id + '"'), id + ' lives in the gated template');
   }
   const auth = read('vault-member/portal-auth.js');
-  assert.match(auth, /rpc\('is_vault_admin'\)[\s\S]{0,200}data !== true\) return;[\s\S]{0,200}mountVaultCommand\(\)/);
+  assert.match(auth, /rpc\('is_vault_admin'\)[\s\S]{0,250}if \(error \|\| data !== true\) \{[\s\S]{0,350}return;[\s\S]{0,100}mountVaultCommand\(member\._id\)/);
 });
 
 test('dashboard duplicates are consolidated', () => {
@@ -333,7 +333,8 @@ test('dashboard duplicates are consolidated', () => {
 test('portal scripts load pure logic before the code that uses it', () => {
   const html = read('vault-member/index.html');
   const shell = JSON.parse(read('assets/shell-manifest.json'));
-  const order = ['/assets/seasons-rivals.js', '/' + shell.assets.memberPortalLogic.path, 'portal-core.js', '/' + shell.assets.memberPortalAuth.path, 'portal-loop.js', '/' + shell.assets.memberPortalDashboard.path, '/' + shell.assets.memberPortalSettings.path];
+  const keys = ['seasonsRivals', 'memberPortalLogic', 'memberPortalCore', 'memberPortalAuth', 'memberPortalLoop', 'memberPortalDashboard', 'memberPortalFeatures', 'memberPortalChallenges', 'memberPortalSettings', 'memberPortalFeedback'];
+  const order = keys.map((key) => '/' + shell.assets[key].path);
   const idx = order.map((src) => html.indexOf('src="' + src + '"'));
   idx.forEach((i, n) => assert.ok(i > 0, order[n] + ' is loaded'));
   for (let n = 1; n < idx.length; n += 1) assert.ok(idx[n] > idx[n - 1], order[n] + ' loads after ' + order[n - 1]);

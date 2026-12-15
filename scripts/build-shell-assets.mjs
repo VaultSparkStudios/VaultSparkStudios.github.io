@@ -37,8 +37,14 @@ const SHELL_ASSETS = [
   // Portal releases must reach browsers that still cache the mutable source
   // URLs for a week. Keep their existing execution order and publish new keys.
   { key: 'memberPortalLogic', source: 'vault-member/portal-logic.js', stem: 'portal-logic.shell', attribute: 'src' },
+  { key: 'memberPortalCore', source: 'vault-member/portal-core.js', stem: 'portal-core.shell', attribute: 'src' },
+  { key: 'memberPortalLoop', source: 'vault-member/portal-loop.js', stem: 'portal-loop.shell', attribute: 'src' },
+  { key: 'memberPortalChallenges', source: 'vault-member/portal-challenges.js', stem: 'portal-challenges.shell', attribute: 'src' },
+  { key: 'memberPortalFeatures', source: 'vault-member/portal-features.js', stem: 'portal-features.shell', attribute: 'src' },
+  { key: 'memberPortalFeedback', source: 'vault-member/portal-feedback.js', stem: 'portal-feedback.shell', attribute: 'src' },
   { key: 'memberPortalDashboard', source: 'vault-member/portal-dashboard.js', stem: 'portal-dashboard.shell', attribute: 'src' },
   { key: 'memberPortalStyle', source: 'vault-member/portal.css', stem: 'portal.shell', attribute: 'href' },
+  { key: 'seasonsRivals', source: 'assets/seasons-rivals.js', stem: 'seasons-rivals.shell', attribute: 'src' },
   { key: 'investorTheme', source: 'assets/investor-theme.css', stem: 'investor-theme.shell', attribute: 'href' },
   { key: 'investorExperience', source: 'assets/investor-experience.js', stem: 'investor-experience.shell', attribute: 'src' },
   // Account journeys must update for returning browsers as one consistent release.

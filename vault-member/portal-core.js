@@ -529,15 +529,43 @@
     }
 
     // ── Dashboard tab switcher ───────────────────────────────────
-    function switchDashTab(which) {
-      if (_currentMember?._id) localStorage.setItem('vs_active_tab_' + _currentMember._id, which);
-      document.querySelectorAll('.dash-tab').forEach(t => {
-        t.classList.toggle('active', t.id === 'tab-dash-' + which);
+    function dashboardTab(which) {
+      const owner = _currentMember?._id;
+      if (!owner || typeof which !== 'string') return null;
+      const tab = document.getElementById('tab-dash-' + which);
+      const panel = document.getElementById('dash-pane-' + which);
+      if (!tab?.matches('#dashboard-view .dash-tab[role="tab"]')
+        || !panel?.matches('#dashboard-view .dash-pane[role="tabpanel"]')
+        || tab.hidden || (which === 'admin' && !window.VSPortalLoop?.hasVaultCommand?.(owner))) return null;
+      return { tab, panel };
+    }
+
+    function scrollMemberWorkspace(target) {
+      if (!target) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+    }
+
+    function switchDashTab(which, { scroll = true, focusPanel = false, remember = true } = {}) {
+      const target = dashboardTab(which);
+      if (!target) return false;
+      const previouslyActive = target.tab.classList.contains('active');
+      if (remember) {
+        try { localStorage.setItem('vs_active_tab_' + _currentMember._id, which); } catch (_) {}
+      }
+      document.querySelectorAll('#dashboard-view .dash-tab').forEach(tab => {
+        const active = tab === target.tab;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
       });
-      document.querySelectorAll('.dash-pane').forEach(p => {
-        p.classList.toggle('active', p.id === 'dash-pane-' + which);
+      document.querySelectorAll('#dashboard-view .dash-pane').forEach(panel => {
+        const active = panel === target.panel;
+        panel.classList.toggle('active', active);
+        panel.hidden = !active;
       });
-      document.getElementById('dashboard-view')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (focusPanel) target.panel.focus({ preventScroll: true });
+      if (scroll) scrollMemberWorkspace(target.tab.closest('.member-nav'));
 
       // Lazy-load archive on first open; reload challenges each time (weekly resets); lazy-load chronicle
       if (which === 'archive' && !_archiveLoaded) {
@@ -546,7 +574,7 @@
       }
       if (which === 'challenges') loadChallenges();
       if (which === 'polls') loadPolls();
-      if (which === 'dashboard') loadReferralMilestones();
+      if (which === 'dashboard' && !previouslyActive) loadReferralMilestones();
       if (which === 'earlyaccess' && !_betaKeysLoaded) {
         _betaKeysLoaded = true;
         loadBetaKeys();
@@ -567,6 +595,7 @@
         _treasuryLoaded = true;
         loadTreasury();
       }
+      return true;
     }
 
     // ── Nav account dropdown ─────────────────────────────────────
@@ -652,7 +681,16 @@
       // ── Auth tabs ──────────────────────────────────────────────────────────
       on('tab-register', 'click', function () { switchTab('register'); });
       on('tab-login',    'click', function () { switchTab('login'); });
-      onQ('[data-vault-panel]', 'click', function (e) { e.preventDefault(); switchDashTab(this.dataset.vaultPanel); });
+      onQ('[data-vault-panel]', 'click', function (e) {
+        e.preventDefault();
+        const anchor = this.dataset.vaultAnchor;
+        if (!switchDashTab(this.dataset.vaultPanel, { scroll: !anchor, focusPanel: !anchor })) return;
+        if (anchor) {
+          const destination = document.getElementById(anchor);
+          destination?.focus({ preventScroll: true });
+          scrollMemberWorkspace(destination);
+        }
+      });
 
       // ── OAuth buttons ──────────────────────────────────────────────────────
 
@@ -675,10 +713,29 @@
       on('vault-card-btn', 'click', function () { VS.showCardModal(); });
       on('signout-btn',    'click', function () { VS.logout(); });
 
-      // ── Dashboard tabs (event delegation on .dash-tab) ─────────────────────
-      onQ('.dash-tab', 'click', function () {
-        var which = this.id.replace('tab-dash-', '');
-        if (which) switchDashTab(which);
+      const memberTabs = document.querySelector('#dashboard-view .dash-tabs');
+      memberTabs?.addEventListener('click', function (event) {
+        const tab = event.target.closest('.dash-tab');
+        if (tab && memberTabs.contains(tab)) switchDashTab(tab.id.slice('tab-dash-'.length));
+      });
+      memberTabs?.addEventListener('keydown', function (event) {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        const tabs = Array.from(memberTabs.querySelectorAll('.dash-tab')).filter(tab =>
+          dashboardTab(tab.id.slice('tab-dash-'.length)));
+        const current = tabs.indexOf(event.target);
+        if (current === -1) return;
+        event.preventDefault();
+        let next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        else if (event.key !== 'Home') {
+          next = (current + (event.key === 'ArrowLeft' ? -1 : 1) + tabs.length) % tabs.length;
+        }
+        tabs[next].focus({ preventScroll: true });
+        tabs[next].click();
+      });
+      window.addEventListener('hashchange', function () {
+        const which = window.location.hash.slice(1);
+        if (which !== 'admin' && dashboardTab(which)) switchDashTab(which, { focusPanel: true });
       });
 
       // ── Studio Pulse notice ────────────────────────────────────────────────
