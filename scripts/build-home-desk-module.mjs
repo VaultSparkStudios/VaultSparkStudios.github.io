@@ -102,7 +102,7 @@ export function cadenceLine(freshness) {
   const age = Number.isFinite(freshness?.ageDays) ? freshness.ageDays : null;
   if (!state || !latest) return { key: 'unverified', label: 'Unverified', detail: 'Cadence evidence is unavailable.' };
   if (state === 'daily') {
-    return { key: 'daily', label: 'Daily', detail: `Latest edition ${latest}${age === 0 ? ' — today' : age === 1 ? ' — yesterday' : ''}.` };
+    return { key: 'daily', label: 'Daily', detail: `Latest edition ${latest}.` };
   }
   if (state === 'periodic') {
     return { key: 'periodic', label: 'Periodic', detail: `Latest edition ${latest} · ${age} days ago. Not claiming a daily edition while overdue.` };
@@ -402,6 +402,10 @@ function selfTest() {
 
   // The honesty property: the module repeats measured cadence, never asserts one.
   add('daily cadence is stated only when measured daily', daily.includes('Daily cadence'));
+  const freshEdition = { state: 'daily', latestEditionDate: '2026-08-11' };
+  add('daily copy uses the publication date across a calendar rollover',
+    cadenceLine({ ...freshEdition, ageDays: 0 }).detail === 'Latest edition 2026-08-11.' &&
+    cadenceLine({ ...freshEdition, ageDays: 1 }).detail === cadenceLine({ ...freshEdition, ageDays: 0 }).detail);
   add('an overdue desk does not claim daily', !periodic.includes('Daily cadence') && periodic.includes('Periodic cadence'));
   add('a paused desk says paused', paused.includes('Paused cadence') && !paused.includes('Daily cadence'));
   add('overdue copy names the real age', periodic.includes('6 days ago'));
