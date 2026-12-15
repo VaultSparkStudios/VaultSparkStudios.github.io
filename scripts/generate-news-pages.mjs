@@ -289,7 +289,7 @@ function discoveryHubSection() {
   if (!rows.length) return '';
   return `<section class="desk-discovery" id="discovery" aria-labelledby="desk-discovery-title">
     <header class="desk-discovery-hero">
-      <picture><source srcset="/assets/desk/science-research-discovery.avif" type="image/avif"><img src="/assets/desk/science-research-discovery.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="/assets/og/news/science-research-discovery.avif" type="image/avif"><img src="/assets/og/news/science-research-discovery.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></picture>
       <div><h2 id="desk-discovery-title">${DISCOVERY_SECTION.name}</h2>
       <p>VaultSpark Discovery publishes the records. The Desk explains what the evidence supports and what researchers still need to test.</p>
       <a href="${DISCOVERY_PUBLIC_LINKS.homepage}">Visit VaultSpark Discovery <span aria-hidden="true">↗</span></a></div>

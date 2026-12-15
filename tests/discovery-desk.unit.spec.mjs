@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { isDeskContentPath } from '../scripts/lib/desk-content-paths.mjs';
 import { extractFigures, runStandards, validateDay, EDITIONS, followUpVerdict } from '../scripts/lib/news-desk.mjs';
 import { DISCOVERY_ACTIVITY_URL, DISCOVERY_LAUNCH_SLUG, DISCOVERY_ORIGIN, buildLaunchStory, chooseDiscoveryStory, fetchDiscoveryFeeds, selfTestDiscoveryDesk, storyDiscovery } from '../scripts/lib/discovery-desk.mjs';
 import { authorDraft, buildPrompt } from '../scripts/author-news-edition.mjs';
@@ -18,6 +19,18 @@ const fetchImpl = feedsFrom();
 const launched = { launched: true };
 const setup = (t) => { const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'discovery-desk-')); t.after(() => fs.rmSync(directory, { recursive: true, force: true })); return directory; };
 const only = (directory) => JSON.parse(fs.readFileSync(path.join(directory, fs.readdirSync(directory)[0]), 'utf8'));
+
+test('both Discovery picture formats exist on eligible Desk release paths', () => {
+  const html = fs.readFileSync(new URL('../news/index.html', import.meta.url), 'utf8');
+  const images = [...html.matchAll(/(?:src|srcset)="\/(.*?)"/g)]
+    .map(match => match[1])
+    .filter(file => file.includes('/science-research-discovery.'));
+  assert.deepEqual(images.map(file => path.extname(file)), ['.avif', '.webp']);
+  for (const file of images) {
+    assert.ok(isDeskContentPath(file), `Outside the Desk release: ${file}`);
+    assert.ok(fs.statSync(new URL('../' + file, import.meta.url)).isFile());
+  }
+});
 
 test('claim wording, rotation and link rules hold', () => { assert.equal(selfTestDiscoveryDesk({ extractFigures }), 13); });
 
