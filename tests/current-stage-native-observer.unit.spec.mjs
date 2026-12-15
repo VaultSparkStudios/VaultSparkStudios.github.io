@@ -36,6 +36,30 @@ test('returning member bootstrap must match the actual visible dashboard usernam
  f.changeUiName(BOOTSTRAP.member.username);assert.equal((await f.observer.assertUi()).memberProfilePassed,true);
  assert.equal(JSON.stringify(f.observer.project()).includes(BOOTSTRAP.member.username),false);f.observer.dispose();
 });
+test('bootstrap body is read before a prior response leaves the observation queue',async()=>{
+ const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();
+ let finish;
+ const pending=f.response(TARGET.stage+'/api/auth/me',200);
+ pending.body=()=>new Promise(resolve=>{finish=()=>resolve(Buffer.from('{}'));});
+ f.enqueue(pending);
+ const bootstrap=f.response(MEMBER_BOOTSTRAP,200,BOOTSTRAP,{},'POST',TOKEN);
+ const responseBody=bootstrap.body;
+ let released=false;
+ bootstrap.body=()=>{if(released)throw Error('Response body was evicted');return responseBody();};
+ f.enqueue(bootstrap);
+ released=true;finish();
+ await f.observer.drain();
+ assert.equal((await f.observer.assertUi()).memberProfilePassed,true);f.observer.dispose();
+});
+test('an unrelated directory response does not compete with the owned member bootstrap',async()=>{
+ const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();
+ const publicList=f.response(TARGET.data+'/rest/v1/vault_members?select=username,points&public_profile=eq.true',200,[],{},'GET',TOKEN);
+ let reads=0;publicList.body=async()=>{reads++;throw Error('Response body was evicted');};
+ await f.emit(publicList);
+ assert.equal(reads,0);
+ await f.emit(f.response(MEMBER_BOOTSTRAP,200,BOOTSTRAP,{},'POST',TOKEN));
+ assert.equal((await f.observer.assertUi()).memberProfilePassed,true);f.observer.dispose();
+});
 test('unowned or unsuccessful bootstrap cannot prove a member dashboard',async()=>{
  const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();
  const cases=[
