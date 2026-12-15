@@ -414,9 +414,11 @@ async function waitForVisualReadiness(page, surface) {
         .filter(link => !link.sheet && !link.disabled).map(link => link.getAttribute('href'));
       const planGuideReady = location.pathname !== '/membership/' ||
         !!document.querySelector('#mem-interview-mount [data-action="start"]');
+      const memberEntryReady = location.pathname !== '/vault-member/' ||
+        document.querySelector('#auth-view')?.dataset.access === 'guest';
       const ready = document.fonts.status === 'loaded' && missingStylesheets.length === 0 &&
         (!wireExpected || wireState === 'live' || wireState === 'latest') &&
-        anchorShellReady && planGuideReady &&
+        anchorShellReady && planGuideReady && memberEntryReady &&
         (!window.VSAfterPaint || window.VSAfterPaint.done);
       const visible = [];
       for (const element of document.querySelectorAll('body *')) {
