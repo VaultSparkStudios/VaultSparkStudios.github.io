@@ -78,6 +78,8 @@ async function observePositiveSurface(runtime,observer,page,audience,production,
  if(audience==='member'){await page.locator('#dashboard-view').waitFor({state:'visible',timeout:20000});return observer.assertUi(20000);}
  await page.locator('#investor-main').waitFor({state:'visible',timeout:20000});await observer.drain();
  if(production&&observer.accessKind()==='admin'){
+  await page.locator('#updatesList .inv-update-row,#updatesList .inv-empty').first().waitFor({state:'visible',timeout:20000});
+  await observer.drain();
   const response=await page.goto(PRODUCTION_TARGET.stage+'/investor-portal/admin/',{waitUntil:'domcontentloaded',timeout:30000});
   report.authenticatedAdminRoute=await assertAuthenticatedAdminResponse(response,page.url(),runtime.frozen.sourceCommit);
   await observer.verifyAdminUi();
@@ -93,6 +95,18 @@ async function clickOrdinarySignin(page,audience,site){
  const entryUrl=new URL(await entry.getAttribute('href'),site.stage);
  need(entryUrl.origin===site.stage&&entryUrl.pathname==='/login'&&entryUrl.searchParams.get('intent')==='signin'&&(entryUrl.searchParams.get('return')||'').startsWith(audience==='member'?'/vault-member/':'/investor-portal/'),'ordinary-signin-entry');
  await entry.click();
+}
+// The dashboard starts its own authenticated reads after the SDK is ready.
+// Navigating during those reads can evict their bodies from Chrome.
+export async function openInvestorUpdates(page,observer,origin){
+ const current=new URL(page.url());
+ need(current.origin===origin,'investor-return-origin');
+ if(current.pathname==='/investor-portal/updates/')return;
+ if(current.pathname==='/investor-portal/'){
+  await page.locator('#latestUpdateArea .inv-update-row, #latestUpdateArea .inv-empty').first().waitFor({state:'attached',timeout:20000});
+  await observer.drain();
+ }
+ await page.goto(origin+'/investor-portal/updates/',{waitUntil:'domcontentloaded',timeout:30000});
 }
 async function runCase(runtime,installer,audience,pair,directory,channel,phase='stage',actorReadiness){
  const mode=ceremonyMode(actorReadiness);const production=phase==='production';need(production||phase==='stage','fixed-phase');const site=production?PRODUCTION_TARGET:TARGET;
@@ -128,7 +142,8 @@ async function runCase(runtime,installer,audience,pair,directory,channel,phase='
   };
   const profileUrl=site.stage+(audience==='investor'?'/investor-portal/updates/':plan(audience,'signin').profile);
   const observeProfile=async()=>{
-   if(audience==='investor'||page.url()!==profileUrl)await page.goto(profileUrl,{waitUntil:'domcontentloaded',timeout:30000});
+   if(audience==='investor')await openInvestorUpdates(page,observer,site.stage);
+   else if(page.url()!==profileUrl)await page.goto(profileUrl,{waitUntil:'domcontentloaded',timeout:30000});
    return observePositiveSurface(runtime,observer,page,audience,production,report);
   };
   await page.goto(site.stage+plan(audience,'signin').entry,{waitUntil:'domcontentloaded',timeout:30000});
