@@ -29,7 +29,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { fileURLToPath } from 'url';
 import { join, dirname } from 'path';
 import sharp from 'sharp';
-import { DISCOVERY_SECTION, FIELD_NAMES, isDiscoveryStory } from './lib/discovery-desk.mjs';
+import { DISCOVERY_ACTIVITY_URL, DISCOVERY_SECTION, FIELD_NAMES, isDiscoveryStory, publicDiscoveryReferences } from './lib/discovery-desk.mjs';
 import { PERSONAS, DESK_ROLES, STORY_FORMATS, EDITIONS, formatFor, personaById, personaProfile, personaNotebook, roleById, computeHeat, personaTrackRecords, personaForm, deriveDeskPerformance, factReceiptFor } from './lib/news-desk.mjs';
 import { deriveStoryStats, deriveDeskStats } from './lib/news-stats.mjs';
 import { staticDeskEvidence, renderStaticDeskEvidence } from './lib/news-freshness.mjs';
@@ -255,7 +255,11 @@ function discoveryLine(story) {
   const own = 'VaultSpark Discovery is run by VaultSpark Studios, which also publishes The Desk.';
   if (d.launch) return `<p class="desk-followup"><a href="${href}" rel="noopener" target="_blank">Open the catalog ↗</a> · ${own}</p>`;
   const level = d.claimLevel[0].toUpperCase() + d.claimLevel.slice(1);
-  return `<p class="desk-followup"><strong>Claim level: ${escapeHtml(level)}</strong> as of ${escapeHtml(d.asOf)} · ${escapeHtml(FIELD_NAMES[d.field] || d.field)} · <a href="${href}" rel="noopener" target="_blank">Read record ${escapeHtml(d.id)} ↗</a> · ${own}</p>`;
+  const event = d.revision?.event;
+  const dated = event ? `<a href="${DISCOVERY_ACTIVITY_URL}" rel="noopener" target="_blank">Research activity from ${escapeHtml(event.date)} ↗</a> · `
+    : d.revision ? `Record updated ${escapeHtml(d.revision.recordUpdated)} · ` : '';
+  const references = publicDiscoveryReferences(d).slice(0, 5).map(({ label, url }) => `<a href="${escapeHtml(url)}" rel="noopener" target="_blank">${escapeHtml(label)} ↗</a>`);
+  return `<p class="desk-followup"><strong>Claim level: ${escapeHtml(level)}</strong> as of ${escapeHtml(d.asOf)} · ${escapeHtml(FIELD_NAMES[d.field] || d.field)} · ${dated}<a href="${href}" rel="noopener" target="_blank">Read record ${escapeHtml(d.id)} ↗</a> · ${own}</p>${references.length ? `<p class="desk-followup">Sources cited by the Discovery record ${references.join(' · ')}</p>` : ''}`;
 }
 
 /** Appears on its own once the section has a published story; nothing shows before launch. */

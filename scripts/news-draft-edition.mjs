@@ -48,7 +48,7 @@ import {
 } from './lib/news-desk.mjs';
 import { isPaywalledUrl, isOwnPublisherFeed } from './lib/news-trends.mjs';
 
-import { DISCOVERY_SECTION, DISCOVERY_LAUNCH_SLUG, DISCOVERY_BLOCKS, buildLaunchStory, chooseEntry, entryFacts, entryTopic, recordParagraphs, recordSummary, fetchDiscoveryFeed, isDiscoveryStory, readDiscoveryConfig, storyDiscovery } from './lib/discovery-desk.mjs';
+import { DISCOVERY_SECTION, DISCOVERY_LAUNCH_SLUG, DISCOVERY_BLOCKS, buildLaunchStory, chooseDiscoveryStory, entryFacts, entryTopic, recordParagraphs, recordSummary, fetchDiscoveryFeeds, isDiscoveryStory, readDiscoveryConfig, storyDiscovery, verifyDiscoveryEvidence } from './lib/discovery-desk.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QUEUE_PATH = path.join(ROOT, 'data', 'news-desk', 'topic-queue.json');
@@ -768,6 +768,7 @@ export function indexPublishedStories(daysWithDates) {
         headline: story.headline || prev?.headline || null,
         facts,
         sourceUrls: new Set(facts.map((f) => f?.sourceUrl).filter(Boolean)),
+        ...(isDiscoveryStory(story) ? { section: story.section, discovery: story.discovery, supersededBy: story.supersededBy } : {}),
       });
     }
   }
@@ -793,6 +794,11 @@ const normalizedHeadline = (value) => String(value || '').toLowerCase().replace(
 export function isRepromotion(published, incoming) {
   const before = normalizedHeadline(published?.headline);
   if (!before || before !== normalizedHeadline(incoming?.headline)) return false;
+  if (isDiscoveryStory(published) || isDiscoveryStory(incoming)) {
+    return JSON.stringify(published.discovery) === JSON.stringify(incoming.discovery)
+      && JSON.stringify(published.followUpOf) === JSON.stringify(incoming.followUpOf)
+      && JSON.stringify(published.facts) === JSON.stringify(incoming.facts);
+  }
   const after = citedSourceUrls(incoming);
   return [...citedSourceUrls(published)].every((url) => after.has(url));
 }
@@ -1056,33 +1062,43 @@ export function writePreparedDraft(draft,{directory=DRAFT_DIR,scoped=false}={}) 
 export async function prepareDiscovery({ date, edition, scoped, fetchImpl = fetch, config = readDiscoveryConfig(), stories = null, directory = DRAFT_DIR }) {
   if (config.launched !== true) return false;
   const published = stories || fs.readdirSync(DAYS_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
-    .flatMap((f) => readJson(path.join(DAYS_DIR, f))?.stories || []).filter(isDiscoveryStory);
+    .flatMap((f) => (readJson(path.join(DAYS_DIR, f))?.stories || []).filter(isDiscoveryStory).map((story) => ({ ...story, date: f.slice(0, 10) })));
   const launching = !published.some((s) => s.slug === DISCOVERY_LAUNCH_SLUG);
   if (!launching && edition !== 'latenight') return false;
-  let feed;
-  try { feed = await fetchDiscoveryFeed({ fetchImpl }); } catch (err) { console.warn(`  ⚠ Discovery catalog unavailable (${String(err.message || err).slice(0, 80)}) — using the ordinary queue`); return false; }
+  let feeds;
+  try { feeds = await fetchDiscoveryFeeds({ fetchImpl, includeActivity: !launching }); } catch (err) { console.warn(`  ⚠ Discovery sources unavailable (${String(err.message || err).slice(0, 80)}) — using the ordinary queue`); return false; }
+  const { catalog, activity } = feeds;
   let draft;
   if (launching) {
-    const story = { ...buildLaunchStory(feed, { date }), edition };
+    const story = { ...buildLaunchStory(catalog, { date }), edition };
     draft = { schemaVersion: '1.0', generatedBy: 'scripts/news-draft-edition.mjs --prepare', publicSafe: false, status: 'draft', date, edition, topic: { title: story.headline, slug: story.slug, score: 100, beats: ['research'], reasons: ['Discovery section launch'] }, story };
   } else {
-    const entry = chooseEntry(feed, published, date);
-    if (!entry) { console.log('  Discovery: every open record has been covered — using the ordinary queue'); return false; }
-    const facts = entryFacts(entry, feed), topic = entryTopic(entry);
-    draft = buildDraft(topic, { date, edition, standing: personaForm(readJson(LEDGER_PATH, { entries: [] })), sources: [{ url: entry.url, ok: true, facts }] });
-    Object.assign(draft.story, { section: DISCOVERY_SECTION.id, discovery: storyDiscovery(entry, feed), kind: 'trending', facts });
-    draft._authoring.editionBrief = `${DISCOVERY_SECTION.name} — one record from the VaultSpark Discovery catalog, explained plainly: what was looked at, how it was checked, what was left over, what it could mean.`;
-    const paragraphs = recordParagraphs(entry), quoted = paragraphs.map((b) => b.text).join(' ').split(/\s+/).length;
+    const assignment = chooseDiscoveryStory(catalog, activity, published, date);
+    if (!assignment) { console.log('  Discovery: no material updates or uncovered public records — using the ordinary queue'); return false; }
+    const { entry, prior, event } = assignment;
+    const facts = entryFacts(entry, catalog, event), topic = entryTopic(entry);
+    const sources = [...new Set(facts.map(({ sourceUrl }) => sourceUrl))].map((url) => ({ url, ok: true, facts: facts.filter((fact) => fact.sourceUrl === url) }));
+    const followUp = prior ? { slug: followUpSlug(prior.slug, date), priorSlug: prior.slug, priorDate: prior.date, priorHeadline: prior.headline, newSources: sources.map(({ url }) => url).filter((url) => !(prior.facts || []).some((fact) => fact.sourceUrl === url)) } : null;
+    draft = buildDraft(topic, { date, edition, standing: personaForm(readJson(LEDGER_PATH, { entries: [] })), sources, followUp });
+    Object.assign(draft.story, { section: DISCOVERY_SECTION.id, discovery: storyDiscovery(entry, catalog, assignment), kind: 'trending', facts });
+    draft._authoring.editionBrief = event
+      ? 'Discovery update. Open with the specific dated change. Explain what the current evidence changes for a reader and what it cannot establish.'
+      : 'Discovery record profile. Lead with the strongest evidence or an unresolved question. Explain why it matters today without turning the dated catalog entry into breaking news.';
+    if (prior) {
+      draft._authoring.followUp = `This follows “${prior.headline || prior.slug},” published ${prior.date}. Use a different headline that leads with the documented change. Cite the activity log for the change and the current record for the science. The earlier article's facts show what readers already knew. When they cannot identify the precise difference, describe what the public log establishes and distinguish it from the evidence now on the record.`;
+      draft._authoring.previouslyReported = (prior.facts || []).filter((fact) => fact.sourceUrl === entry.url).slice(0, 8);
+    }
+    const paragraphs = recordParagraphs(entry, event), quoted = paragraphs.map((b) => b.text).join(' ').split(/\s+/).length;
     // Match the form to the record. The Desk's free model comments briefly, so a
     // short record is a Quick Take; only a long one fills the explainer.
     const fmt = formatById(quoted <= 220 ? 'quick' : 'explainer'), each = fmt.id === 'quick' ? 25 : 45;
     draft.story.format = fmt.id;
-    draft.record = { paragraphs, summary: recordSummary(entry, fmt.tldrRange[0]), summaryWords: fmt.tldrRange[0] };
+    draft.record = { paragraphs, summary: recordSummary(entry, fmt.tldrRange[0], event), summaryWords: fmt.tldrRange[0] };
     draft._authoring.formatBrief = `${fmt.name} — ${fmt.brief}`;
     Object.assign(draft._authoring.constraints, {
       tldr: fmt.id === 'quick' ? '25–50 words, ONE paragraph, no URLs, no markdown' : '50–90 words, ONE paragraph, no URLs, no markdown',
-      headline: '≤90 chars; name the record and its open question in plain words, for example "What Keeps Pulling on the Serpens Anchor?"',
-      body: `exactly 3 prose blocks of ${each}–${each + (fmt.id === 'quick' ? 15 : 30)} words each, COMMENTARY ONLY. The page already quotes the record above them, so do not retell it. Say what is persuasive, which ordinary cause would settle it, and what a reader should watch for. Use only seated persona ids as voice; no markdown`,
+      headline: '≤90 chars; name the record and its specific change or open question in plain words',
+      body: `exactly 3 distinct prose blocks of ${each}–${each + (fmt.id === 'quick' ? 15 : 30)} words each. In order, explain what the evidence shows or what changed, why it matters against a documented alternative or limitation, and what observation could change the assessment. Build on the quoted record without retelling it. Say whose evidence it is, make proposed tests conditional, and use only seated persona ids as voice. No markdown.`,
     });
     draft._authoring.standardsWillBlock.push(...DISCOVERY_BLOCKS);
   }
@@ -1238,12 +1254,31 @@ export function mergeDayArtifact(existingDay, incomingStories, date) {
   };
 }
 
+/** Recheck deterministic Discovery facts and the actual latest linked article before promotion. */
+export async function verifyDiscoveryPromotion(stories, storyIndex, date, { fetchImpl = fetch } = {}) {
+  const reports = stories.filter((story) => isDiscoveryStory(story) && !story.discovery?.launch);
+  if (!reports.length) return [];
+  let feeds;
+  try { feeds = await fetchDiscoveryFeeds({ fetchImpl }); }
+  catch { return ['Discovery catalog and activity could not be verified together']; }
+  const histories = [...storyIndex.values()].filter((story) => isDiscoveryStory(story) && !story.supersededBy);
+  const seen = new Set();
+  const errors = [];
+  for (const story of reports) {
+    const id = story.discovery?.id;
+    const prior = histories.filter((row) => row.discovery?.id === id).sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (seen.has(id) || !verifyDiscoveryEvidence(story, prior, feeds, date)) errors.push(`${story.slug} — Discovery evidence or prior article did not match the public sources`);
+    seen.add(id);
+  }
+  return errors;
+}
+
 /**
  * Merge completed drafts into a real day artifact. Fails closed: a draft with
  * any blank authored field, or a day that does not pass validateDay(), is never
  * written to data/news-desk/days/.
  */
-function promote(argv) {
+async function promote(argv) {
   const arg = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; };
   const date = arg('--date');
   if (!date) { console.error('✗ --promote requires --date YYYY-MM-DD'); process.exitCode = 1; return; }
@@ -1299,7 +1334,14 @@ function promote(argv) {
   // S357: what is ALREADY committed for today, unfiltered — so a story arriving
   // under an occupied follow-up slug is refused instead of merged over.
   const sameDayPublished = new Map((existingDay?.stories || []).filter((s) => s?.slug).map((s) => [s.slug, s]));
-  const followUps = resolveFollowUps(stories, indexPublishedStories(indexDays), date, { sameDayPublished });
+  const storyIndex = indexPublishedStories(indexDays);
+  const discoveryErrors = await verifyDiscoveryPromotion(stories, storyIndex, date);
+  if (discoveryErrors.length) {
+    console.error(`✗ Discovery verification refused the edition:\n    ${discoveryErrors.join('\n    ')}`);
+    process.exitCode = 1;
+    return;
+  }
+  const followUps = resolveFollowUps(stories, storyIndex, date, { sameDayPublished });
   if (followUps.errors.length) {
     console.error(`✗ ${followUps.errors.length} follow-up(s) could not be verified — refusing to publish a duplicate:`);
     for (const e of followUps.errors) console.error(`    ${e}`);
@@ -1912,7 +1954,7 @@ if (RUN_DIRECT) {
   if (argv.includes('--self-test')) await selfTest();
   else if (argv.includes('--prepare')) await prepare(argv);
   else if (argv.includes('--status')) status(argv);
-  else if (argv.includes('--promote')) promote(argv);
+  else if (argv.includes('--promote')) await promote(argv);
   else {
     console.error('Usage: --prepare [--topic <slug>] [--edition <id>] [--date <YYYY-MM-DD>] | --status | --promote --date <YYYY-MM-DD> | --self-test');
     process.exitCode = 2;

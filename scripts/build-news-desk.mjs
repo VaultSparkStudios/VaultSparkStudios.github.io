@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { renderEditorialOverlaySvg, EDITORIAL_PANEL_ENCODINGS, EDITORIAL_PANEL_BUDGETS, storyMemeOverlayOptions, SATIRE_CARTOON_BUDGETS, SATIRE_CARTOON_DERIVATIVES, SATIRE_CARTOON_STYLES, satireCartoonAssetBase, satireCartoonBrief } from './lib/news-memes.mjs';
 import { renderArticleArt } from './lib/desk-article-art.mjs';
 import { loadPublishTimeLedger, resolveStoryTime } from './lib/news-publish-time.mjs';
+import { isDiscoveryStory } from './lib/discovery-desk.mjs';
 import {
   PERSONAS,
   personaById,
@@ -427,6 +428,7 @@ export function buildNewsFeed(days = loadPublicDays()) {
         panel_reaction_key: `${day.date}/${story.slug}/panel/editorial-illustration-1`,
         ...(story.visual?.satireCartoon ? { satire_reaction_key: `${day.date}/${story.slug}/panel/satire-cartoon` } : {}),
         source_urls: [...new Set(story.facts.map((fact) => fact.sourceUrl))],
+        ...(isDiscoveryStory(story) && story.discovery?.revision ? { discovery: story.discovery } : {}),
         heat: computeHeat(story.stances),
         prediction_count: story.predictions.length,
         ...(story.visual ? {

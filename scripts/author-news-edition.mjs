@@ -80,6 +80,7 @@ export function buildPrompt(draft) {
   const sourceData = JSON.stringify({
     topic: draft.topic?.title || s.slug || '',
     followUpProvenance: a.followUp || null,
+    ...(a.previouslyReported?.length ? { previouslyReported: a.previouslyReported } : {}),
     facts: (s.facts || []).map((f, i) => ({
       id: `F${i + 1}`, text: f.text, sourceUrl: f.sourceUrl,
       sourceKind: f.sourceKind === 'feed-summary' ? 'publisher feed summary' : 'article',
