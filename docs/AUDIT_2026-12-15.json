@@ -314,6 +314,12 @@
           "status": "blocked",
           "commit": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
           "note": "Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. The new staging build needs fresh member and investor checks before production."
+        },
+        {
+          "at": "2026-12-16T23:54:29.553Z",
+          "status": "blocked",
+          "commit": "d23d3d5fc89729152fef391647e4773f3bfc2ea0",
+          "note": "Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending."
         }
       ]
     }

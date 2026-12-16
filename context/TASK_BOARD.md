@@ -15,6 +15,9 @@
 - [x] Verify member sign-in, account choice, sign-out and temporary staging data cleanup on 37c7ccd.
 - [ ] Track hosted WebKit stability across releases.
 - [x] Verify both staging roles on 37c7ccd and run hosted browser checks before requesting another session.
+- [x] Refresh the staging search index and verify the published Desk articles.
+- [ ] Confirm isolated signup and account recovery with Obelisk and Studio Ops.
+- [ ] Check for scheduled content changes before requesting sign-in.
 - [ ] Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 - [ ] Warn when staging access will expire before the next verification window.
 - [ ] Check the secondary homepage action with mobile consent controls visible.

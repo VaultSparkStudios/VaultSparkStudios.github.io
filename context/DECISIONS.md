@@ -1651,3 +1651,7 @@ The verifier excludes known display-only reads from account evidence. Profile ow
 ### Session 428 staging preflight
 
 Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. Keep the existing deployment checks in force.
+
+### Session 428 staging preflight
+
+Recheck the installed content after scheduled Desk publications and confirm test account isolation before entering an identity. Keep the existing deployment checks in force.

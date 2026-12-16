@@ -31,16 +31,16 @@
 
   [3]  staging-release                                            PROJ 6  ·  ECOS 5
          ── execution-delivery-proof ────────────────────────────────────────────────────────
-         Staging serves 5cae95e7a from install 20261216105036.
+         Staging serves d23d3d5fc from install 20261216233928.
          → End-to-end, accessibility and Lighthouse checks passed. The archive check verified 4,690 public files.
 
   ───────────────────────────────────────────────────────────────────────────────────────────
 
   FOLLOW-UPS
-    • Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
+    • Confirm isolated sign-in with Obelisk and Studio Ops. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 
   BLOCKERS
-    • Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. The new staging build needs fresh member and investor checks before production.
+    • Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending.
 
   CLOSEOUT EVIDENCE
     Desk publication and staging verified. Application promotion remains pending.

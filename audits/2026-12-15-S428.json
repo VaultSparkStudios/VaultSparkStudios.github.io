@@ -3,39 +3,42 @@
   "session": 428,
   "date": "2026-12-15",
   "agent": "codex",
-  "candidate": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
-  "releaseTag": "release-s428-website-5cae95e",
-  "mainLanding": "1ca6d79d3c17907cdda077c7b935a69f87995517",
+  "candidate": "d23d3d5fc89729152fef391647e4773f3bfc2ea0",
+  "releaseTag": "release-s428-website-d23d3d5",
+  "mainLanding": "c3e4b2a265900e203af65038cbe6104a41097979",
   "scope": "Desk publication, sign-in readiness and staging release",
   "staging": {
-    "installId": "20261216105036",
+    "installId": "20261216233928",
     "checks": [
       {
         "conclusion": "success",
-        "databaseId": 49777166591,
-        "headSha": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
+        "databaseId": 49931497287,
+        "headSha": "d23d3d5fc89729152fef391647e4773f3bfc2ea0",
         "name": "Accessibility Audit",
         "status": "completed",
-        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49777166591"
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49931497287"
       },
       {
         "conclusion": "success",
-        "databaseId": 49777160430,
-        "headSha": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
+        "databaseId": 49931490430,
+        "headSha": "d23d3d5fc89729152fef391647e4773f3bfc2ea0",
         "name": "Lighthouse CI",
         "status": "completed",
-        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49777160430"
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49931490430"
       },
       {
         "conclusion": "success",
-        "databaseId": 49777154167,
-        "headSha": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
+        "databaseId": 49931484094,
+        "headSha": "d23d3d5fc89729152fef391647e4773f3bfc2ea0",
         "name": "E2E Test Suite",
         "status": "completed",
-        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49777154167"
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49931484094"
       }
     ],
-    "browserRun": 49779748517
+    "browserRun": 49934654278,
+    "localAuthTests": 90,
+    "manualSigninAttempted": false,
+    "signupIsolationVerified": false
   },
   "production": {
     "application": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
@@ -47,7 +50,7 @@
   "visualReview": 28,
   "accountJourneysVerified": false,
   "applicationPromoted": false,
-  "remaining": "Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
+  "remaining": "Confirm isolated sign-in with Obelisk and Studio Ops. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
   "previousPairedCheck": {
     "candidate": "37c7ccd5ead5405773c2ab934123db455b252e8d",
     "memberPassed": true,
@@ -257,6 +260,108 @@
         "workerRun": 49701717364,
         "workerUploaded": false
       }
+    },
+    {
+      "candidate": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
+      "staging": {
+        "installId": "20261216105036",
+        "checks": [
+          {
+            "conclusion": "success",
+            "databaseId": 49777166591,
+            "headSha": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
+            "name": "Accessibility Audit",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49777166591"
+          },
+          {
+            "conclusion": "success",
+            "databaseId": 49777160430,
+            "headSha": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
+            "name": "Lighthouse CI",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49777160430"
+          },
+          {
+            "conclusion": "success",
+            "databaseId": 49777154167,
+            "headSha": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
+            "name": "E2E Test Suite",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49777154167"
+          }
+        ],
+        "browserRun": 49779748517
+      },
+      "reason": "Scheduled publications changed the installed file inventory before account entry."
+    },
+    {
+      "candidate": "f6d77f243d79e59d025986b8502a0798d9a4816a",
+      "staging": {
+        "installId": "20261216223307",
+        "checks": [
+          {
+            "conclusion": "success",
+            "databaseId": 49919645473,
+            "headSha": "f6d77f243d79e59d025986b8502a0798d9a4816a",
+            "name": "Accessibility Audit",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49919645473"
+          },
+          {
+            "conclusion": "success",
+            "databaseId": 49919639053,
+            "headSha": "f6d77f243d79e59d025986b8502a0798d9a4816a",
+            "name": "Lighthouse CI",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49919639053"
+          },
+          {
+            "conclusion": "failure",
+            "databaseId": 49919632798,
+            "headSha": "f6d77f243d79e59d025986b8502a0798d9a4816a",
+            "name": "E2E Test Suite",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49919632798"
+          }
+        ],
+        "browserRun": 49922531310
+      },
+      "reason": "Public browser checks passed. The startup context check failed. Completed task history was archived while preserving open work."
+    },
+    {
+      "candidate": "e2728508592c910ac7c1b12097be76d482048791",
+      "staging": {
+        "installId": "20261216225616",
+        "checks": [
+          {
+            "conclusion": "success",
+            "databaseId": 49924198611,
+            "headSha": "e2728508592c910ac7c1b12097be76d482048791",
+            "name": "Accessibility Audit",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49924198611"
+          },
+          {
+            "conclusion": "success",
+            "databaseId": 49924192689,
+            "headSha": "e2728508592c910ac7c1b12097be76d482048791",
+            "name": "Lighthouse CI",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49924192689"
+          },
+          {
+            "conclusion": "failure",
+            "databaseId": 49924185656,
+            "headSha": "e2728508592c910ac7c1b12097be76d482048791",
+            "name": "E2E Test Suite",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49924185656"
+          }
+        ],
+        "browserRun": 49926576028
+      },
+      "reason": "Public browser checks passed. Session score labels needed reconciliation. All ten scores were preserved."
     }
   ],
   "memberVerifierTests": 95

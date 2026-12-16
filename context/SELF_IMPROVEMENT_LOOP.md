@@ -2720,3 +2720,7 @@ The first entry used internal category names. This entry records the same ten sc
 | Ecosystem Integration | 86 |
 | Capital Efficiency | 75 |
 | Automation Coverage | 90 |
+
+### Session 428 staging preflight
+
+Score remains 829/1000. Check scheduled publication timing and test account isolation before requesting sign-in.

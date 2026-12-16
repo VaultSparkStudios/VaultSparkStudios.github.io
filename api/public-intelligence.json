@@ -132,7 +132,7 @@
       "config/project-waitlists.json"
     ]
   },
-  "generatedAt": "2026-12-16T12:33:39.020Z",
+  "generatedAt": "2026-12-16T23:55:37.209Z",
   "project": {
     "name": "VaultSparkStudios.github.io",
     "slug": "vaultsparkstudios-website",
@@ -142,7 +142,7 @@
     "currentSession": 428,
     "lastUpdated": "2026-12-16",
     "currentFocus": "Verify member and investor access on staging",
-    "nextMilestone": "Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
+    "nextMilestone": "Confirm isolated sign-in with Obelisk and Studio Ops. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
     "ignis": {
       "score": 45695,
       "grade": "FORGE",
@@ -987,12 +987,12 @@
   ],
   "ciHealth": {
     "allGreen": false,
-    "summary": "Deployment reconciliation ledger is stale (newest receipt 8 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
-    "checkedAt": "2026-12-16T11:32:46.026Z",
+    "summary": "Deployment reconciliation ledger is stale (newest receipt 8 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
+    "checkedAt": "2026-12-16T23:46:00.772Z",
     "workflows": [
       {
         "name": "E2E Test Suite",
-        "status": "failure"
+        "status": "in_progress"
       },
       {
         "name": "Accessibility Audit",
@@ -1000,7 +1000,7 @@
       },
       {
         "name": "Lighthouse CI",
-        "status": "success"
+        "status": "in_progress"
       },
       {
         "name": "Deploy Cloudflare Worker",
