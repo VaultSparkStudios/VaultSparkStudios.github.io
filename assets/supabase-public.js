@@ -19,6 +19,10 @@
   const URL  = 'https://fjnpzjjyhnpmunfoycrp.supabase.co';
   const KEY  = 'sb_publishable_thM93D_GVKW5qzAiZpNl1w_AVGILCij';
   const BASE = `${URL}/rest/v1`;
+  // The isolated data service has no anonymous community activity feeds.
+  // Report unavailable data so callers can use public snapshots or empty states.
+  const unavailable = new Set(URL === 'https://website-data.staging.vaultsparkstudios.com'
+    ? ['public_leaderboard', 'challenge_submissions', 'game_sessions'] : []);
 
   function query(table) {
     const params = {};
@@ -38,6 +42,7 @@
       limit(n) { _limit = n; return q; },
       count() { _count = true; return q; },
       async get() {
+        if (unavailable.has(table)) return { data: null, count: null, error: 'feed_unavailable' };
         const qs = new URLSearchParams({ select: _select, ...params });
         if (_order) qs.set('order', _order);
         if (_limit) qs.set('limit', _limit);
@@ -63,6 +68,7 @@
       },
       /** Shorthand: just get the count, no rows */
       async headCount() {
+        if (unavailable.has(table)) return null;
         const qs = new URLSearchParams({ select: 'id', ...params });
         const headers = { apikey: KEY, Prefer: 'count=exact', Range: '0-0' };
         try {

@@ -4,12 +4,37 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { runInNewContext } from 'node:vm';
 import { spawnSync } from '../scripts/lib/safe-spawn.mjs';
 import { stagePublicAnon, transformStageSource, verifyStageEndpoints, prepareIsolatedData, staticRelativeImports, PRODUCTION_DATA_HOST, STAGING_DATA_ORIGIN } from '../scripts/lib/staging-isolated-data.mjs';
 
 const old = 'sb_publishable_unit_test_production_only';
 const anon = 'sb_publishable_unit_test_isolated_only';
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
+
+test('anonymous activity feeds follow the configured data service and never report missing data as zero', async () => {
+  const file = 'assets/supabase-public.js';
+  const source = fs.readFileSync(file);
+  for (const isolated of [true, false]) {
+    const requests = [];
+    const window = {};
+    const client = isolated ? transformStageSource(file, source, old, anon) : source;
+    runInNewContext(client.toString(), { window, URLSearchParams, fetch: async url => {
+      requests.push(new URL(url).origin);
+      return { ok: true, headers: { get: () => '0-0/9' }, json: async () => [] };
+    } });
+    for (const table of ['public_leaderboard', 'challenge_submissions', 'game_sessions']) {
+      const query = window.VSPublic.from(table).select('id').count();
+      const response = await query.get();
+      assert.equal(response.error, isolated ? 'feed_unavailable' : null);
+      assert.equal(response.count, isolated ? null : 9);
+      assert.equal(await query.headCount(), isolated ? null : 9);
+    }
+    assert.equal(requests.length, isolated ? 0 : 6);
+    await window.VSPublic.from('other_public_feed').get();
+    assert.deepEqual([...new Set(requests)], [isolated ? STAGING_DATA_ORIGIN : 'https://' + PRODUCTION_DATA_HOST]);
+  }
+});
 
 test('checker import closure ignores commented examples and generated template imports', () => {
   assert.deepEqual(staticRelativeImports(`/*\nimport { fake } from './lib/lib/missing.mjs';\n*/\nimport { real } from './real.mjs';\nconst generated = \`\nimport './not-an-input.mjs';\n\`;\n// import './comment.mjs';\nimport './side-effect.mjs';`), ['./real.mjs', './side-effect.mjs']);
