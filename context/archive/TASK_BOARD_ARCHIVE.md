@@ -1762,3 +1762,93 @@ Completed S47–S61 tasks: [verbatim history](archive/TASK_BOARD_ARCHIVE.md#s418
 
 - [x] Verify S423 changes on main and recover the delayed Discovery edition through production.
 - [x] Ship the copy and cadence gates in S425. The native identity carry is tracked in S427.
+
+
+<!-- rotated 2026-12-16 · sessions < 426 · 1 block(s) -->
+
+## Session 425 — Supported release reliability
+
+- [x] Gate Desk copy, separate dated checks from live cadence, and verify both public corpus aliases.
+- [x] Verify staging continuity and the scheduled December 14 edition through production in S426.
+
+
+## Completed work archived during session 428
+
+### S419 Desk recovery — delivered
+
+- [x] Fresh startup and audit for this native invocation; S419 binding preserved.
+- [x] Restore coherent staging and publish reviewed Desk content while retaining prior content.
+- [x] Restore zero-new-spend hosted scheduled authoring: actual Velox edition generated and deployed by normal schedule.
+- [x] Correct legacy model-availability reporting and verify exact-source required CI.
+- [x] Prepare canonical closeout write-back; actual commit/push/release acceptance is governed by [S419 closing evidence](../docs/visual-qa/S419-CLOSEOUT-RESULT.json), not this preparation checkbox.
+
+### S418 founder closeout — 2026-12-03
+
+- [x] Deliver all22 personalized catalog identities; staging, production and exact-candidate CI verified.
+- [x] Reconcile context, creative direction, memory and partial outcome records for explicit closeout, including append-only score revision ordering.
+
+### S418 recovery — current source acceptance pending — 2026-12-02
+
+- [x] Preserve all open tasks while repairing startup context and canonical source-byte drift.
+- [x] Identify the leftover automatic guide in actual images; retire its loader and retained cached URL under existing D-S369.1. Focused browser regression passes and rejects the old behavior.
+
+### S418 partial verification checkpoint — 2026-12-01T22:51:08.148Z
+
+- [x] Shared current E4 normal build, rendered/mobile evidence,full565 and normal main publication.
+- [x] Required primary E2E comparison passed for exact E7 on attempt1; historical E4 failure above is preserved.
+
+### S418 partial delivery — 2026-12-01
+
+- [x] Source repairs, current Worker staging, scoped pixels and evidence preservation.
+- [x] Obtain scoped authorization for the reviewed gateway and scanner repairs.
+- [x] Historical scoped gateway/backend13 boundary verification — 29 installation observations and four JWT probes passed; general credential/native/provider readiness remains separate.
+- [x] Current integrated E4 source/build, rendered/mobile and full565 proof (shared above).
+- [x] Primary E2E completed for exact E7; historical failures remain recorded.
+- [x] [SIL][S418] Bounded lossless Windows SSH transport verified by the actual G7 read-only probe; earlier command-length refusal preserved.
+- [x] [SIL][S418] Authoritative per-item shipped/blocked dispositions and dated execution evidence reconciled in the reviewed closeout records; no new-profile acceptance inferred.
+
+### S417 — recovery and selected outcomes
+
+- [x] Reconstruct partial record; point-award9/9 and source hardening.
+- [x] Current E4 full source and main push verified (shared proof; no retrospective release credit).
+
+### S416 selected outcomes
+
+- [x] Fresh startup, native binding, nine-axis audit and plan admission.
+- [x] Isolated Worker/static staging verified:22 private controls,4,185 files,42 HTTPS/TLS/data/policy checks.
+- [x] Current integrated E4 full source and normal main publication verified (shared proof).
+- [x] Required primary E2E passed for exact E7, shared evidence only.
+
+### S415 selected outcomes
+
+- [x] Current E4 full source, Lighthouse and accessibility passed (shared proof).
+- [x] Required primary E2E passed for exact source-qualified E7; no hosted/native/production credit.
+
+### S414 recovered acceptance boundary
+
+- [x] Current integrated E4 full source verification passed (shared proof).
+- [x] Current E4 normal main publication verified (shared proof).
+- [x] Exact E7 required primary E2E passed; historical S414 cause remains unproven.
+
+### S413 selected outcomes and acceptance
+
+- [x] Current E4 normal main publication verified (shared proof).
+
+### Current recovery checkpoint and authorized continuation
+
+- [x] Scrolled freshness-link interception repaired and verified.
+- [x] Quoted-question copy-gate false positives repaired;83/83 self-tests and actual corpus pass.
+- [x] Complete current549-step native source run, mobile215 and public visual532 verified.
+
+### S411 recovered outcomes and pending release
+
+- [x] Current E4 normal main publication verified (shared proof).
+
+### Session 402 selected outcome
+
+- [x] [S402] Recovered-route duration and method-scoped corroboration fully accepted; docs/RELEASE_S402.json.
+- [x] [SIL][S402] Add session-heading support to the existing ledger rotator; completed by S403 accepted outcome, docs/RELEASE_S403.json.
+
+### Session 401 selected outcome
+
+- [x] [S401] Archive membership and gzip integrity fully accepted: 10/10 fixtures, independent CRC correction,13934-file staging,547/547 source checks, hosted3/3 and normal full production. docs/RELEASE_S401.json.
