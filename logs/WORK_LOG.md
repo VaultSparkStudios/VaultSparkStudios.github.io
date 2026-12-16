@@ -956,3 +956,7 @@ Staging serves 66e2b656b from install 20261216010419. Both roles completed sign-
 ### Session 428 release follow-up
 
 Staging serves 37b5c41e1 from install 20261216035818. Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. The new staging build awaits member and investor sign-in before production promotion.
+
+### Session 428 staging preflight
+
+Staging serves cfa109c17 from install 20261216063529. Shared server configuration files were replaced with identical contents. The sign-in check now flags changed file identities before opening Chrome. All three hosted checks and the live preflight passed. Account verification and production promotion remain pending.

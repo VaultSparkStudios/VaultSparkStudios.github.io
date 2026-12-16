@@ -31,7 +31,7 @@
 
   [3]  staging-release                                            PROJ 6  ·  ECOS 5
          ── execution-delivery-proof ────────────────────────────────────────────────────────
-         Staging serves 37b5c41e1 from install 20261216035818.
+         Staging serves cfa109c17 from install 20261216063529.
          → End-to-end, accessibility and Lighthouse checks passed. The archive check verified 4,690 public files.
 
   ───────────────────────────────────────────────────────────────────────────────────────────

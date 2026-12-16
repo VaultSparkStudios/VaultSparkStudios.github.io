@@ -1639,3 +1639,7 @@ Wait for the investor dashboard to render and the observer to finish reading res
 ### Session 428 sitemap comparison
 
 Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Ordinary denials and content mismatches still stop the upload.
+
+### Session 428 staging preflight
+
+Shared server configuration files were replaced with identical contents. The sign-in check now flags changed file identities before opening Chrome. Keep the existing deployment checks in force.
