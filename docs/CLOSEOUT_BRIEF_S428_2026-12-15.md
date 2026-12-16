@@ -40,7 +40,7 @@
     • Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 
   BLOCKERS
-    • Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. The new staging build awaits member and investor sign-in before production promotion.
+    • Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. Member sign-in, account selection and sign-out passed on 37c7ccd. The investor prompt timed out before callback. Temporary records were removed and cleanup was verified. Both roles must complete in one run before promotion.
 
   CLOSEOUT EVIDENCE
     Desk publication and staging verified. Application promotion remains pending.

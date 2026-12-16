@@ -132,7 +132,7 @@
       "config/project-waitlists.json"
     ]
   },
-  "generatedAt": "2026-12-16T07:47:44.849Z",
+  "generatedAt": "2026-12-16T08:34:02.837Z",
   "project": {
     "name": "VaultSparkStudios.github.io",
     "slug": "vaultsparkstudios-website",
@@ -987,12 +987,12 @@
   ],
   "ciHealth": {
     "allGreen": false,
-    "summary": "Deployment reconciliation ledger is stale (newest receipt 8 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
-    "checkedAt": "2026-12-16T07:39:27.620Z",
+    "summary": "Deployment reconciliation ledger is stale (newest receipt 8 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
+    "checkedAt": "2026-12-16T07:54:53.721Z",
     "workflows": [
       {
         "name": "E2E Test Suite",
-        "status": "in_progress"
+        "status": "failure"
       },
       {
         "name": "Accessibility Audit",
@@ -1000,7 +1000,7 @@
       },
       {
         "name": "Lighthouse CI",
-        "status": "in_progress"
+        "status": "success"
       },
       {
         "name": "Deploy Cloudflare Worker",

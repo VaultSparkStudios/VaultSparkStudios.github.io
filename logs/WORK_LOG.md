@@ -964,3 +964,7 @@ Staging serves cfa109c17 from install 20261216063529. Shared server configuratio
 ### Session 428 staging preflight
 
 Staging serves 37c7ccd5e from install 20261216073428. The verifier excludes known display-only reads from account evidence. Profile ownership, identity, admin and logout checks remain required. All three hosted checks and the live preflight passed. Account verification and production promotion remain pending.
+
+### Session 428 paired check
+
+Member sign-in, account selection and sign-out passed on 37c7ccd. The investor prompt timed out before callback. Temporary records were removed and cleanup was verified. Both roles must complete in one run before promotion.

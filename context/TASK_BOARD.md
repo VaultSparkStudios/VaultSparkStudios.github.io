@@ -10,6 +10,7 @@
 - [ ] Coordinate shared server maintenance with the next sign-in window.
 - [ ] Distinguish failed response categories in redacted verifier reports.
 - [x] Separate display-only member reads from account evidence.
+- [x] Verify member sign-in, account choice, sign-out and temporary staging data cleanup on 37c7ccd.
 - [ ] Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 - [ ] Warn when staging access will expire before the next verification window.
 - [ ] Check the secondary homepage action with mobile consent controls visible.
