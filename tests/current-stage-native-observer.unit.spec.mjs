@@ -29,6 +29,33 @@ test('the controls username projection cannot block or supply owned profile evid
  await f.emit(f.response(MEMBER_BOOTSTRAP,200,BOOTSTRAP,{},'POST',TOKEN));
  assert.equal((await f.observer.assertUi()).memberProfilePassed,true);f.observer.dispose();
 });
+test('unavailable display reads neither supply nor invalidate a member profile',async()=>{
+ const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();
+ let reads=0;
+ for(const fields of ['points','created_at','points,created_at','plan_key,is_sparked,username','username,points,plan_key,achievements']){
+  const url=TARGET.data+'/rest/v1/vault_members?select='+encodeURIComponent(fields)+'&id=eq.'+ID;
+  const widget=f.response(url,200,[BOOTSTRAP.member],{},'GET',TOKEN);
+  widget.body=async()=>{reads++;throw Error('Unavailable display read');};
+  await f.emit(widget);
+  await f.emit(f.response(url,200,[BOOTSTRAP.member],{},'GET',TOKEN));
+ }
+ assert.equal(reads,0);assert.deepEqual(f.observer.project().holdReasons,[]);
+ await assert.rejects(f.observer.assertUi(),/positive-owned-member/);
+ await f.emit(f.response(MEMBER_BOOTSTRAP,200,BOOTSTRAP,{},'POST',TOKEN));
+ assert.equal((await f.observer.assertUi()).memberProfilePassed,true);f.observer.dispose();
+});
+test('unavailable profile, admin, unknown and ambiguous reads still stop verification',async()=>{
+ for(const query of ['', '&select=*','&select=id,username','&select=username_lower','&select=points&select=id,username','&select=other']){
+  const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();
+  await f.emit(f.response(MEMBER_BOOTSTRAP,200,BOOTSTRAP,{},'POST',TOKEN));
+  const row=f.response(TARGET.data+'/rest/v1/vault_members?id=eq.'+ID+query,200,{}, {},'GET',TOKEN);
+  row.body=async()=>{throw Error('Unavailable profile read');};
+  await f.emit(row);
+  assert.deepEqual(f.observer.project().holdReasons,['portal-data-response-unavailable']);
+  await assert.rejects(f.observer.assertUi(),/native-correlated-session-required/);
+  f.observer.dispose();
+ }
+});
 test('returning member bootstrap must match the actual visible dashboard username',async()=>{
  const f=fixture({emptyMember:true});await f.login();await f.observer.validateNativeLifecycle();
  await f.emit(f.response(MEMBER_BOOTSTRAP,200,BOOTSTRAP,{},'POST',TOKEN));
