@@ -19,6 +19,11 @@ test('sign-in hints report only the selected role and source, without account da
 test('stale installation fields remain separate and missing values fail closed', () => {
   const expected = {fullInventorySha256:'files', backendSourceClosureSha256:'backend', workerVersionId:'id', workerResourcesSha256:'resources'};
   const live = {host:{ staticInventory:{sha256:'files'},backend:{sourceClosureSha256:'backend'} },worker:{workerVersionId:'id',resourcesSha256:'resources'}};
+  assert.deepEqual(compareInstallation(expected, live), ['sourceGraphSha256']);
+  expected.sourceGraphSha256 = 'installed';
+  live.host.sourceGraphSha256 = 'replaced';
+  assert.deepEqual(compareInstallation(expected, live), ['sourceGraphSha256']);
+  live.host.sourceGraphSha256 = 'installed';
   assert.deepEqual(compareInstallation(expected, live), []);
   live.host.staticInventory.sha256 = 'other';
   delete live.worker.workerVersionId;
@@ -26,6 +31,7 @@ test('stale installation fields remain separate and missing values fail closed',
 });
 
 test('role expiry is actionable and unexpected diagnostics stay private', () => {
+  assert.match(describeBlocker(Error('current-stage-install:current-source-installation-runtime-bracket'), 'Check'), /Requalify staging/);
   assert.match(describeBlocker(Error('current-stage-install:actual-stage-roles-unexpired'), 'Check'), /Renew/);
   assert.equal(describeBlocker(Error('private'), 'Check'), 'Check.');
 });

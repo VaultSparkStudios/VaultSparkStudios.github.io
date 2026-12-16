@@ -57,6 +57,7 @@ function recentAttempt(source) {
 export function compareInstallation(expected, observed) {
   const missing = [];
   for (const [key, value] of [
+    ['sourceGraphSha256', observed.host.sourceGraphSha256],
     ['fullInventorySha256', observed.host.staticInventory.sha256],
     ['backendSourceClosureSha256', observed.host.backend.sourceClosureSha256],
     ['workerVersionId', observed.worker.workerVersionId],
@@ -69,6 +70,8 @@ export function compareInstallation(expected, observed) {
 
 export function describeBlocker(error, step) {
   switch (error?.message) {
+    case 'current-stage-install:current-source-installation-runtime-bracket':
+      return 'The server environment changed. Requalify staging before opening Chrome.';
     case 'current-stage-install:actual-stage-roles-unexpired':
       return 'Renew and verify staging access roles. Both must remain valid for more than ten minutes.';
     case 'current-stage-install:reference-drift':
@@ -103,7 +106,10 @@ async function check(live) {
       const observed = await currentReadback(descriptor, {
         expectedRoot: native.deploy.remoteRoot, retainedRoot: preimage.host.origin.root,
       });
-      report.drift = compareInstallation(result.expectedBracket, observed);
+      const installed = JSON.parse(readRef(result.post)).after.host;
+      report.drift = compareInstallation({
+        ...result.expectedBracket, sourceGraphSha256: installed.sourceGraphSha256,
+      }, observed);
       if (report.drift.length) report.blockers.push('Requalify the changed staging installation before sign-in.');
     }
     step = 'Restore the exact compiled checkout for the installed source';
