@@ -1,0 +1,47 @@
+name: Staging browser preflight
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Full Git commit currently deployed to staging
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  public-browser-check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CANDIDATE: ${{ inputs.candidate }}
+      STAGING_RELEASE_URL: https://website.staging.vaultsparkstudios.com
+      STAGING_RELEASE_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Check staging version before tests
+        run: |
+          [[ "$CANDIDATE" =~ ^[0-9a-f]{40}$ ]]
+          curl -fsS --max-time 25 "$STAGING_RELEASE_URL/api/build-sha.json?run=$GITHUB_RUN_ID-start" | jq -e --arg sha "$CANDIDATE" '.sha == $sha'
+      - name: Install the release browsers
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium firefox webkit
+      # Public diagnostics only. No signed receipts or release authorization.
+      - name: Exercise all anonymous staging contracts
+        run: |
+          node node_modules/@playwright/test/cli.js test tests/staging-release.spec.js --retries=0 --reporter=json > "$RUNNER_TEMP/preflight.json" || {
+            jq -r '.. | objects | select(.status == "failed" or .status == "timedOut") | [.status, .error.location.file, .error.location.line] | @tsv' "$RUNNER_TEMP/preflight.json"
+            exit 1
+          }
+          jq -e '.stats | .expected == 6 and .unexpected == 0 and .flaky == 0 and .skipped == 0' "$RUNNER_TEMP/preflight.json"
+      - name: Check staging version after tests
+        run: |
+          curl -fsS --max-time 25 "$STAGING_RELEASE_URL/api/build-sha.json?run=$GITHUB_RUN_ID-end" | jq -e --arg sha "$CANDIDATE" '.sha == $sha'
