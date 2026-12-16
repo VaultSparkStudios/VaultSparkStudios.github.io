@@ -315,7 +315,11 @@ async function exerciseParityEntrypoint(context,{cached=null,expectedExit=0}={})
   loadRuntimeContext:async()=>{assert(context,'ordinary parity must not load an isolated context');return context;},runtimeArtifactPath,variantReadiness,evaluateVariantRoutes,AbortSignal,URL,
   console:{log:()=>{},warn:()=>{},error:text=>errors.push(String(text))},process:{cwd:()=>root,argv,exit:status=>{throw{fixtureExit:true,status};}},
   fetch:async url=>{events.push('anonymous-get');const u=new URL(url);requests.push({origin:u.origin,path:u.pathname});
-   if(u.pathname==='/sitemap.xml')return new Response(expectedRoutes.map(r=>'<loc>https://vaultsparkstudios.com'+r+'</loc>').join(''),{status:200});
+   if(u.pathname==='/sitemap.xml'){
+    const entries=expectedRoutes.map(r=>'<url><loc>https://vaultsparkstudios.com'+r+'</loc></url>');
+    return new Response('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+entries.join('')+'</urlset>',
+     {status:200,headers:{'content-type':'application/xml'}});
+   }
    if(u.pathname==='/api/build-sha.json')return new Response(JSON.stringify({sha:build}),{status:200});
    if(u.pathname==='/api/candidate-artifact-manifest.json')return new Response(context?stageManifestRaw:JSON.stringify(manifest),{status:200});
    assert(expectedRoutes.includes(u.pathname),`unexpected route probe ${u.pathname}`);
