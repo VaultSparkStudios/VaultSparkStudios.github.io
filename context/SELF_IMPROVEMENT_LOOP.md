@@ -2700,3 +2700,23 @@ Member sign-in, account selection and sign-out passed on 37c7ccd. The investor p
 ### Session 428 staging preflight
 
 Score remains 829/1000. Review hosted WebKit results before requesting sign-in.
+
+
+## Session 428 — December 16, 2026 — score reconciliation
+
+**Total** 829/1000
+
+The first entry used internal category names. This entry records the same ten scores under their published labels so the ledger and project status agree. Production verification remains open.
+
+| Category | Score |
+|---|---|
+| Dev Health | 91 |
+| Creative Alignment | 85 |
+| Momentum | 87 |
+| Engagement | 71 |
+| Process Quality | 74 |
+| Cross-Repo Coherence | 84 |
+| Security Posture | 86 |
+| Ecosystem Integration | 86 |
+| Capital Efficiency | 75 |
+| Automation Coverage | 90 |
