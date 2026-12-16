@@ -15,6 +15,9 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 test('anonymous activity feeds follow the configured data service and never report missing data as zero', async () => {
   const file = 'assets/supabase-public.js';
   const source = fs.readFileSync(file);
+  const version = sha(Buffer.from(source.toString().replace(/\r\n/g, '\n'))).slice(0, 12);
+  assert.ok(fs.readFileSync('index.html', 'utf8').includes(`src="${file}?v=${version}"`),
+    'Update the homepage public client version when the client changes');
   for (const isolated of [true, false]) {
     const requests = [];
     const window = {};
