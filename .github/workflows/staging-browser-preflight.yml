@@ -38,7 +38,30 @@ jobs:
       - name: Exercise all anonymous staging contracts
         run: |
           node node_modules/@playwright/test/cli.js test tests/staging-release.spec.js --retries=0 --reporter=json > "$RUNNER_TEMP/preflight.json" || {
-            jq -r '.. | objects | select(.status == "failed" or .status == "timedOut") | [.status, .error.location.file, .error.location.line] | @tsv' "$RUNNER_TEMP/preflight.json"
+            node - "$RUNNER_TEMP/preflight.json" <<'NODE'
+          const report = JSON.parse(require('node:fs').readFileSync(process.argv[2], 'utf8'));
+          const { stripVTControlCharacters } = require('node:util');
+          function inspect(suite) {
+            for (const spec of suite.specs || []) {
+              for (const test of spec.tests) {
+                for (const result of test.results) {
+                  if (result.status === 'passed') continue;
+                  const line = result.error?.location?.line;
+                  // Restrict details to anonymous homepage console and page errors.
+                  // Do not emit request URLs, source frames or provider output.
+                  const summary = [126, 127].includes(line)
+                    ? stripVTControlCharacters(result.error.message).split('\n')
+                      .filter(s => /^\s*\+\s+"/.test(s)).slice(0, 5)
+                      .map(s => s.replace(/https?:\S+/g, '[url]').replace(/[\w-]{32,}/g, '[redacted]').slice(0, 180))
+                    : [];
+                  console.log(JSON.stringify({ browser: test.projectName, status: result.status, line, summary }));
+                }
+              }
+            }
+            for (const child of suite.suites || []) inspect(child);
+          }
+          inspect(report);
+          NODE
             exit 1
           }
           jq -e '.stats | .expected == 6 and .unexpected == 0 and .flaky == 0 and .skipped == 0' "$RUNNER_TEMP/preflight.json"
