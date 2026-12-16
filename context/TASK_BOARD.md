@@ -1,3 +1,5 @@
+
+
 ## Session 428 — December 15, 2026
 
 - [x] Restore Desk image publication and validate responsive image references.
@@ -16,7 +18,6 @@
 - [ ] Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 - [ ] Warn when staging access will expire before the next verification window.
 - [ ] Check the secondary homepage action with mobile consent controls visible.
-
 ## Session 427 — Application release
 
 - [x] Install and verify the Discovery links and redesigned Vault on staging.
@@ -34,10 +35,6 @@
 
 - [x] Restore complete Desk history, verify staging continuity, push main, and read back production.
 - [x] Add Discovery reporting on substantive findings and redesign the Vault dashboard and tabs.
-## Session 425 — Supported release reliability
-
-- [x] Gate Desk copy, separate dated checks from live cadence, and verify both public corpus aliases.
-- [x] Verify staging continuity and the scheduled December 14 edition through production in S426.
 ## Sessions 422-423 — page readiness release — December 12, 2026
 
 - [x] Release the S422 page work: CI, staging and production content lane (release-s423-3031be7, live readback).
@@ -120,11 +117,6 @@ Provider branding and owner-contract questions were delivered; delivery does not
 Durable419 / operational420 / historical SIL799 are preserved. No full deployment is claimed.
 ## S419 Desk recovery — delivered
 
-- [x] Fresh startup and audit for this native invocation; S419 binding preserved.
-- [x] Restore coherent staging and publish reviewed Desk content while retaining prior content.
-- [x] Restore zero-new-spend hosted scheduled authoring: actual Velox edition generated and deployed by normal schedule.
-- [x] Correct legacy model-availability reporting and verify exact-source required CI.
-- [x] Prepare canonical closeout write-back; actual commit/push/release acceptance is governed by [S419 closing evidence](../docs/visual-qa/S419-CLOSEOUT-RESULT.json), not this preparation checkbox.
 
 Next, separately scoped:
 
@@ -135,8 +127,6 @@ Next, separately scoped:
 Scaffold: three selected Delivery outcomes done; replacement-model experiments not adopted.
 ## S418 founder closeout — 2026-12-03
 
-- [x] Deliver all22 personalized catalog identities; staging, production and exact-candidate CI verified.
-- [x] Reconcile context, creative direction, memory and partial outcome records for explicit closeout, including append-only score revision ordering.
 - [ ] Preserve and resume original account/provider outcomes with a trusted existing staging actor; fixture authorization is already recorded.
 - [ ] Run the new native goal's full arc after recovery; no prior session is borrowed as completion.
 ## Landing-page card identities — 2026-12-02
@@ -144,38 +134,25 @@ Scaffold: three selected Delivery outcomes done; replacement-model experiments n
 Historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.md#s420-startup-budget-history-rotation--december-8-2026). Current release gates remain above.
 ## S418 recovery — current source acceptance pending — 2026-12-02
 
-- [x] Preserve all open tasks while repairing startup context and canonical source-byte drift.
-- [x] Identify the leftover automatic guide in actual images; retire its loader and retained cached URL under existing D-S369.1. Focused browser regression passes and rejects the old behavior.
 - [ ] Verify fresh rendered evidence for reopened outcome9, the complete source suite, current CI, staging and permitted production readback.
 - [ ] Complete remaining account/provider outcomes, including the authorized temporary isolated-staging fixtures; retain their separate scope and access gates.
 ## S418 partial verification checkpoint — 2026-12-01T22:51:08.148Z
 
 E4 `1197811b33dd4a72f898679ca0b0c2bb8af60539` passed normal build,350 original reviews,215 mobile cases,full565 and normal main push. Compliance/accessibility/Lighthouse passed; primary E2E failed the Membership iPhone SE light comparison. Static seal passed; fresh predecessor capture failed before mutation, so activation remains pending. Agent inventory refresh/new source cycle and authorized image review remain next; no full-release acceptance.
 
-- [x] Shared current E4 normal build, rendered/mobile evidence,full565 and normal main publication.
-- [x] Required primary E2E comparison passed for exact E7 on attempt1; historical E4 failure above is preserved.
 - [ ] Exact hosted acceptance/current frontend activation: E7 refused before mutation on concurrent shared-host peer drift; owner coordination remains.
 - [ ] Complete permitted native/provider and production outcomes; preserve existing holds and profile restrictions.
 ## S418 partial delivery — 2026-12-01
 
-- [x] Source repairs, current Worker staging, scoped pixels and evidence preservation.
-- [x] Obtain scoped authorization for the reviewed gateway and scanner repairs.
-- [x] Historical scoped gateway/backend13 boundary verification — 29 installation observations and four JWT probes passed; general credential/native/provider readiness remains separate.
-- [x] Current integrated E4 source/build, rendered/mobile and full565 proof (shared above).
-- [x] Primary E2E completed for exact E7; historical failures remain recorded.
 - [ ] Exact hosted acceptance: current shared-host predecessor refused E7 activation before mutation.
 - [ ] Existing-account/provider acceptance; no new profiles/accounts.
 - [ ] Kit access, Desk cloud repair and D-S434 production scope remain open.
-- [x] [SIL][S418] Bounded lossless Windows SSH transport verified by the actual G7 read-only probe; earlier command-length refusal preserved.
-- [x] [SIL][S418] Authoritative per-item shipped/blocked dispositions and dated execution evidence reconciled in the reviewed closeout records; no new-profile acceptance inferred.
 
 Twelve outcomes: [IMPLEMENT_PLAN](../docs/IMPLEMENT_PLAN.md). Partial record; no native/arc completion. The Desk keeps Brevo; Envolt remains design-only.
 
 <!-- S417-active-waves -->
 ## S417 — recovery and selected outcomes
 
-- [x] Reconstruct partial record; point-award9/9 and source hardening.
-- [x] Current E4 full source and main push verified (shared proof; no retrospective release credit).
 - [ ] S417 account/current staging/production acceptance and executable-baseline reconciliation; retain holds.
 
 S412–417 remain partial; recovery earns no release credit.
@@ -183,11 +160,7 @@ S412–417 remain partial; recovery earns no release credit.
 <!-- S416-active-waves -->
 ## S416 selected outcomes
 
-- [x] Fresh startup, native binding, nine-axis audit and plan admission.
-- [x] Isolated Worker/static staging verified:22 private controls,4,185 files,42 HTTPS/TLS/data/policy checks.
 - [ ] Verify affected signup/sign-in and real member/approved-investor journeys.
-- [x] Current integrated E4 full source and normal main publication verified (shared proof).
-- [x] Required primary E2E passed for exact E7, shared evidence only.
 - [ ] Current staging parity, permitted production and served readback remain blocked by recorded host/identity/provider dependencies.
 - [ ] Finish S415/S416 writeback and closeout, then native-completion audit.
 
@@ -196,8 +169,6 @@ Staging passed; auth/remaining waves pending. Evidence: docs/S416_VERIFICATION_L
 <!-- S415-active-waves -->
 ## S415 selected outcomes
 
-- [x] Current E4 full source, Lighthouse and accessibility passed (shared proof).
-- [x] Required primary E2E passed for exact source-qualified E7; no hosted/native/production credit.
 - [ ] Affected deployed authentication, current isolated staging parity, authorized production promotion/readback and full closeout.
 
 Waves1–3 locally verified;4 release acceptance in progress;5 full closeout pending. Evidence: docs/S415_IMPLEMENTATION_CHECKPOINT.json.
@@ -205,10 +176,7 @@ Waves1–3 locally verified;4 release acceptance in progress;5 full closeout pen
 <!-- S414-recovery-boundary -->
 ## S414 recovered acceptance boundary
 
-- [x] Current integrated E4 full source verification passed (shared proof).
 - [ ] Reproduce the historical S414 fixture-navigation timeout; current passing tests do not prove that reproduction.
-- [x] Current E4 normal main publication verified (shared proof).
-- [x] Exact E7 required primary E2E passed; historical S414 cause remains unproven.
 - [ ] Remaining authenticated/current-stage/production acceptance retains its original scope.
 - [ ] Verify affected authenticated journeys and current staging parity before authorized production promotion/readback.
 
@@ -220,7 +188,6 @@ Wave 1 recovery checkpoint complete; prior release and full closeout remain part
 - [ ] Verify the final publication candidate after public-documentation projections and final source freeze; intermediate worktree proof does not cover those changes.
 - [ ] Complete isolated access/security acceptance and affected member/investor journeys before data-route exposure.
 - [ ] Exact candidate native visual/required CI, current staging parity and rollback.
-- [x] Current E4 normal main publication verified (shared proof).
 - [ ] Permitted production promotion, served readback and full closeout.
 
 <!-- S412-active-waves -->
@@ -229,9 +196,6 @@ S412: startup and audit verified; two code repairs verified locally; reference/a
 <!-- S411-release-recovery-progress-2026-11-08 -->
 ## Current recovery checkpoint and authorized continuation
 
-- [x] Scrolled freshness-link interception repaired and verified.
-- [x] Quoted-question copy-gate false positives repaired;83/83 self-tests and actual corpus pass.
-- [x] Complete current549-step native source run, mobile215 and public visual532 verified.
 - [ ] Finalize this local recovery closeout and QA checkpoint; release stays pending.
 - [ ] Run this native invocation's fresh full arc after recovery; bind the new session by native identity.
 - [ ] Complete current hosted/staging and affected real member/investor acceptance, then authorized main/production/readback.
@@ -243,7 +207,6 @@ The isolated account target/adapter is agent-owned coordination work, not a requ
 
 - [ ] Exact current hosted checks and current staging verification.
 - [ ] Affected real new-member and approved-investor journeys.
-- [x] Current E4 normal main publication verified (shared proof).
 - [ ] Permitted production promotion/readback and final closeout.
 
 Wave1 prior implementation recovered; Wave2 local integration verified; Wave3 release acceptance pending. No release completion claimed.
@@ -323,14 +286,11 @@ Wave 2 complete locally: complete inventory, efficient binary hashing, real HTTP
 Wave 3 release and Wave 4 closeout/publication acceptance have their authoritative state in docs/RELEASE_S404.json. Local verification alone proves neither.
 ## Session 402 selected outcome
 
-- [x] [S402] Recovered-route duration and method-scoped corroboration fully accepted; docs/RELEASE_S402.json.
-- [x] [SIL][S402] Add session-heading support to the existing ledger rotator; completed by S403 accepted outcome, docs/RELEASE_S403.json.
 - [ ] [SIL][S402] Extend method-specific corroboration coverage if additional signals are introduced; future, unselected.
 
 Waves1–3 complete. Wave4 canonical closeout and publication have their authoritative state in docs/RELEASE_S402.json, waves[3]. S403 follow-up: session-heading support completed; additional method-specific corroboration remains future/unselected.
 ## Session 401 selected outcome
 
-- [x] [S401] Archive membership and gzip integrity fully accepted: 10/10 fixtures, independent CRC correction,13934-file staging,547/547 source checks, hosted3/3 and normal full production. docs/RELEASE_S401.json.
 - [ ] [SIL][S401] Consider per-member byte verification only if source mutation during packaging is observed; not selected in this arc.
 ## S400 — reference integrity and persona readability
 
