@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PAGE_CSP, WORKER_CSP } from '../config/csp-policy.mjs';
 import { shellPaths } from './lib/shell-parity.mjs';
-import { runtimeContextArgs, loadRuntimeContext, runtimeArtifactPath, variantReadiness, evaluateVariantRoutes } from './lib/isolated-staging-evidence.mjs';
+import { runtimeContextArgs, loadRuntimeContext, runtimeArtifactPath, variantReadiness, evaluateVariantRoutes, productionRollbackAuthorization } from './lib/isolated-staging-evidence.mjs';
 
 const ROOT = process.cwd();
 let OUT = path.join(ROOT, 'api', 'staging-health.json');
@@ -255,6 +255,29 @@ export function compareSurfaces(prodRoutes, stagingRoutes) {
   };
 }
 
+async function productionSitemap(rollback, fetchImpl=fetch) {
+  const options = { redirect: 'error', headers: { 'user-agent': 'VaultSpark staging parity checker' } };
+  const read = (origin) => fetchWithRetry(origin + '/sitemap.xml', options, async res => {
+    if (res.headers.get('cf-mitigated') === 'challenge') return { challenged: true, routes: null };
+    if (res.status !== 200) return { routes: null };
+    const xml = await res.text();
+    if (!/<urlset\s/.test(xml) || !xml.trimEnd().endsWith('</urlset>')) return { routes: null };
+    return { routes: parseSitemapRoutes(xml, [PROD]) };
+  }, { fetchImpl });
+  try {
+    const direct = await read(PROD);
+    if (!direct.challenged || !rollback) return { routes: direct.routes, source: 'public' };
+    // The protected observer compared these bytes before signing the rollback.
+    // Never select an origin from a redirect, command-line value or local file.
+    const origin = rollback().pages.pagesDeploymentUrl;
+    if (!/^https:\/\/[a-f0-9]{8,32}\.vaultsparkstudios-website\.pages\.dev$/.test(origin)) throw Error('Invalid Pages deployment');
+    const deployed = await read(origin);
+    return { routes: deployed.routes, source: 'verified-pages-after-challenge' };
+  } catch {
+    return { routes: null, source: 'unavailable' };
+  }
+}
+
 async function fetchSitemapRoutes(origin) {
   // Same never-throw contract as fetchRoute: an unreachable origin yields null,
   // which compareSurfaces() reports as `uncomparable` rather than as parity.
@@ -338,12 +361,33 @@ export function evaluateReleaseArtifact(parsed, now = Date.now(), maxAgeHours = 
   return { ok: findings.length === 0, findings };
 }
 if (SELF_TEST) {
+  const deployment = 'https://0123456789.vaultsparkstudios-website.pages.dev';
+  const signed = () => ({ pages: { pagesDeploymentUrl: deployment } });
+  const fixture = () => new Response('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+PROD+'/</loc></url></urlset>');
+  const challenge = () => new Response('', { status: 403, headers: { 'cf-mitigated': 'challenge' } });
+  const calls = [];
+  const challenged = async (url, options) => {
+    calls.push(url);
+    if (options.redirect !== 'error') throw Error('Redirect not refused');
+    return url === PROD+'/sitemap.xml' ? challenge() : fixture();
+  };
+  const recovered = await productionSitemap(signed, challenged);
+  const requestPair = calls.join('|') === PROD+'/sitemap.xml|'+deployment+'/sitemap.xml';
+  const unsigned = await productionSitemap(null, challenged);
+  const foreign = await productionSitemap(() => ({pages:{pagesDeploymentUrl:deployment+'.example.com'}}), challenged);
+  const forbidden = await productionSitemap(signed, async url => url.startsWith(PROD) ? new Response('', {status:403}) : fixture());
+  const direct = await productionSitemap(() => {throw Error('unexpected fallback');}, fixture);
   const a = { route: '/', status: 200, headers: { csp: 'x' }, html: '<script src="assets/ambient.shell-aaaaaaaaaa.js"></script>' };
   const b = { route: '/', status: 200, headers: { csp: 'x' }, html: '<script src="assets/ambient.shell-aaaaaaaaaa.js"></script>' };
   const c = { route: '/', status: 200, headers: { csp: 'y' }, html: '<script src="assets/ambient.shell-bbbbbbbbbb.js"></script>' };
   const reachable = { route: '/', status: 200, reachable: true, headers: { csp: 'x' }, html: '<script src="assets/ambient.shell-aaaaaaaaaa.js"></script>' };
   const unreachable = { route: '/', status: 0, reachable: false, headers: {}, html: '' };
   const cases = [
+    ['challenge can use only the signed deployment', requestPair && recovered.routes?.has('/') && recovered.source==='verified-pages-after-challenge'],
+    ['a real mismatch still holds', compareSurfaces(recovered.routes,new Set(['/other/'])).state==='staging-behind'],
+    ['unsigned or foreign origins stay unavailable', !unsigned.routes && !foreign.routes && calls.length===4],
+    ['ordinary forbidden response is not a challenge', !forbidden.routes],
+    ['a public sitemap takes precedence', direct.source==='public' && direct.routes?.has('/')],
     ['matching route passes shell parity', compareRoute(a, b).shellParity],
     ['different shell fails parity', !compareRoute(a, c).shellParity],
     ['different header fails parity', !compareRoute(a, c).headerParity],
@@ -458,7 +502,8 @@ if (CHECK || (REQUIRE_GREEN && !isolatedContext)) {
   process.exit(0);
 }
 
-const prodSitemapPromise = fetchSitemapRoutes(PROD);
+const currentRelease = isolatedContext?.installation?.stageNative?.scope === 's419-current-existing-actor-pair-v1';
+const prodSitemapPromise = productionSitemap(currentRelease ? () => productionRollbackAuthorization(isolatedContext) : null);
 const stagingSitemapPromise = fetchSitemapRoutes(STAGING);
 const stagingBuildPromise = fetchBuildSha(STAGING);
 const stagingManifestPromise = fetchArtifactManifest(STAGING);
@@ -468,7 +513,9 @@ for (const route of ROUTES) {
   routes.push(compareRoute(prod, staging));
 }
 
-const surfaceParityRaw = compareSurfaces(await prodSitemapPromise, await stagingSitemapPromise);
+const productionMap = await prodSitemapPromise;
+const surfaceParityRaw = compareSurfaces(productionMap.routes, await stagingSitemapPromise);
+if (isolatedContext) console.log('Sitemap comparison source:', productionMap.source, surfaceParityRaw.state);
 const status = classifyStatus(routes, surfaceParityRaw);
 const generatedAt = isolatedContext ? new Date(isolatedContext.observation.observedAtEpochMs).toISOString() : new Date().toISOString();
 const candidateBuildSha = isolatedContext?.receipt.productionSource.commitSha || localBuildSha();
@@ -516,6 +563,7 @@ const payload = {
   // should name the command that unblocks it.
   surfaceParity: {
     ...surfaceParity,
+    ...(isolatedContext ? { productionSitemapSource: productionMap.source } : {}),
     gating: true,
     gatingSince: 'S339',
     remedy: 'node scripts/deploy-staging-content.mjs --baseline <served-staging-build-sha>',

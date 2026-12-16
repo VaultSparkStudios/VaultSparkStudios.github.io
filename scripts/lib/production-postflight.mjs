@@ -223,10 +223,29 @@ export async function captureProductionPreflight(root,context){
 export function assertProductionRollbackPair(value){need(rollbackPairs.get(value)===postflightHash(canonical(value)),'unowned-rollback-pair');return value;}
 export function assertProductionPagesDeployment(value){need(pages.get(value)===postflightHash(canonical(value)),'unowned-pages-deployment');return value;}
 export async function readProductionPages(sourceCommit,{fetchImpl=fetch,getSecret,budget=null}={}){
- if(!getSecret)({getSecret}=await import('./secrets.mjs'));const token=await getSecret('CLOUDFLARE_API_TOKEN','cloudflare.deploy');need(token,'pages-provider-credential');
+ if(!getSecret)({getSecret}=await import('./secrets.mjs'));
+ // The hosted job supplies its Pages credential under the generic name.
+ // The local gateway keeps Workers and Pages credentials separate.
+ const token=await getSecret(process.env.GITHUB_ACTIONS==='true'?'CLOUDFLARE_API_TOKEN':'CLOUDFLARE_STUDIO_TOKEN','cloudflare.deploy');need(token,'pages-provider-credential');
  consumeRequest(budget);const r=await fetchImpl(`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/pages/projects/vaultsparkstudios-website`,{method:'GET',redirect:'error',headers:{Authorization:`Bearer ${token}`},signal:requestSignal(budget)}),j=JSON.parse(await bounded(r,1024*1024,budget)),p=j.result,d=p?.canonical_deployment;
  need(j.success===true&&p.name==='vaultsparkstudios-website'&&p.production_branch==='main'&&d?.environment==='production'&&d.deployment_trigger?.metadata?.branch==='main'&&/^[a-f0-9]{40}$/.test(d.deployment_trigger.metadata.commit_hash)&&(sourceCommit===null||d.deployment_trigger.metadata.commit_hash===sourceCommit)&&d.latest_stage?.status==='success'&&/^[a-f0-9-]{36}$/.test(d.id)&&/^https:\/\/[a-f0-9]{8,32}\.vaultsparkstudios-website\.pages\.dev$/.test(d.url),'pages-production-association');
  return {pagesDeploymentId:d.id,pagesDeploymentUrl:d.url,pagesMetadataSha256:postflightHash(canonical({id:d.id,url:d.url,environment:d.environment,deployment_trigger:d.deployment_trigger,latest_stage:d.latest_stage})),...(sourceCommit===null?{observedSourceCommit:d.deployment_trigger.metadata.commit_hash}:{})};
+}
+// Establish public/immutable equality inside the existing provider readback
+// bracket. Only the approved producer can issue the signed rollback record.
+export async function verifyRollbackSitemap(pagesUrl, budget, fetchImpl=fetch) {
+ need(/^https:\/\/[a-f0-9]{8,32}\.vaultsparkstudios-website\.pages\.dev$/.test(pagesUrl),'sitemap-origin');
+ const read=async origin=>{
+  consumeRequest(budget);
+  const response=await fetchImpl(origin+'/sitemap.xml',{redirect:'error',signal:requestSignal(budget)});
+  need(response.status===200&&!response.headers.get('cf-mitigated'),'sitemap-response');
+  const bytes=await bounded(response,2*1024*1024,budget);
+  const xml=bytes.toString('utf8');
+  need(/<urlset\s/.test(xml)&&xml.includes('<loc>'+PRODUCTION_ORIGIN+'/</loc>')&&xml.trimEnd().endsWith('</urlset>'),'sitemap-format');
+  return bytes;
+ };
+ const [served,immutable]=await Promise.all([read(PRODUCTION_ORIGIN),read(pagesUrl)]);
+ need(served.equals(immutable),'sitemap-drift');
 }
 /** Actual prior provider pair, captured before the FIRST Worker mutation, never relabelled G. */
 export async function captureProductionRollback(root,context){
@@ -234,7 +253,9 @@ export async function captureProductionRollback(root,context){
  // Only a broker-owned current installation uses the compiled manifest.
  const current=context.installation?.stageNative?.scope==='s419-current-existing-actor-pair-v1';
  e.verifyFrozenSource(root,a.sourceCommit,current?{candidateArtifact:'compiled-build'}:undefined);
- const budget=authReadbackBudget(),worker=await readProductionWorker({},{observePriorVersion:true,budget}),provider=await readProductionPages(null,{budget}),after=await readProductionWorker(worker,{budget}),pagesAfter=await readProductionPages(null,{budget});need(canonical(worker)===canonical(after)&&canonical(provider)===canonical(pagesAfter),'rollback-pair-bracket');
+ const budget=authReadbackBudget(),worker=await readProductionWorker({},{observePriorVersion:true,budget}),provider=await readProductionPages(null,{budget});
+ if(current)await verifyRollbackSitemap(provider.pagesDeploymentUrl,budget);
+ const after=await readProductionWorker(worker,{budget}),pagesAfter=await readProductionPages(null,{budget});need(canonical(worker)===canonical(after)&&canonical(provider)===canonical(pagesAfter),'rollback-pair-bracket');
  const value={schemaVersion:1,phase:'production-rollback-before-worker',sourceCommit:a.sourceCommit,installationPayloadSha256:a.installationPayloadSha256,workflowRunId:a.workflowRunId,workflowRunAttempt:a.workflowRunAttempt,requestNonce:a.requestNonce,requestPayloadSha256:a.requestPayloadSha256,capturedAt:new Date().toISOString(),worker,pages:provider,observedPriorPair:true};rollbackPairs.set(value,postflightHash(canonical(value)));return value;
 }
 export async function assertProductionRollbackCurrent(root,context,value,{workerOnly=false}={}){
