@@ -2680,3 +2680,7 @@ Add an expiry warning ahead of account checks and test initial mobile actions wi
 ### Session 428 follow-up
 
 Score remains 829/1000. A local Chrome test reproduced a lost response during navigation. Waiting for the dashboard preserved the response. Repeat the paired live check before promotion.
+
+### Session 428 release verification
+
+Score remains 829/1000. A complete XML fixture now exercises the same structure as live sitemaps. Review generated project descriptions with the next content update.

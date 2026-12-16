@@ -1635,3 +1635,7 @@ Use the compiled manifest when capturing the rollback target for an authenticate
 ### Session 428 verification timing
 
 Wait for the investor dashboard to render and the observer to finish reading responses before navigating. Keep the existing private content, identity and sign-out requirements. A completed member check alone cannot release the application.
+
+### Session 428 sitemap comparison
+
+Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Ordinary denials and content mismatches still stop the upload.

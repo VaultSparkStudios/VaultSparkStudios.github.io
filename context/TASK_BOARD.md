@@ -4,6 +4,8 @@
 - [x] Add a sign-in readiness check and verify staging access.
 - [x] Prevent investor verification from leaving the dashboard during active reads.
 - [ ] Verify Discovery structured data after the generator owner ships the correction.
+- [x] Validate challenge handling with signed production sitemap evidence.
+- [ ] Refresh StatVault descriptions in the next planned release. Verify the current term against the project source and replace outdated ForgeRating references across the homepage and generated project summaries.
 - [ ] Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 - [ ] Warn when staging access will expire before the next verification window.
 - [ ] Check the secondary homepage action with mobile consent controls visible.

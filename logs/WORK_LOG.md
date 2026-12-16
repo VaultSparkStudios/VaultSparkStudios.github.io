@@ -952,3 +952,7 @@ The Desk article and both Discovery image formats reached staging and production
 ### Session 428 follow-up
 
 Staging serves 66e2b656b from install 20261216010419. Both roles completed sign-in, account selection and sign-out on a62ab112. All temporary staging records were removed. Three production functions were deployed and checked. The Worker stopped before upload because rollback capture expected the original manifest. The corrected build needs its own paired check. Production still serves application 69b4772b1.
+
+### Session 428 release follow-up
+
+Staging serves 37b5c41e1 from install 20261216035818. Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. The new staging build awaits member and investor sign-in before production promotion.
