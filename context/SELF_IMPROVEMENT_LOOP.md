@@ -2688,3 +2688,7 @@ Score remains 829/1000. A complete XML fixture now exercises the same structure 
 ### Session 428 staging preflight
 
 Score remains 829/1000. Coordinate shared maintenance with verification windows to reduce repeated sign-in requests.
+
+### Session 428 staging preflight
+
+Score remains 829/1000. Record which category of response failed without capturing account data.

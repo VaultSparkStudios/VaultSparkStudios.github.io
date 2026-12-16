@@ -960,3 +960,7 @@ Staging serves 37b5c41e1 from install 20261216035818. Build 66e2b656 passed both
 ### Session 428 staging preflight
 
 Staging serves cfa109c17 from install 20261216063529. Shared server configuration files were replaced with identical contents. The sign-in check now flags changed file identities before opening Chrome. All three hosted checks and the live preflight passed. Account verification and production promotion remain pending.
+
+### Session 428 staging preflight
+
+Staging serves 37c7ccd5e from install 20261216073428. The verifier excludes known display-only reads from account evidence. Profile ownership, identity, admin and logout checks remain required. All three hosted checks and the live preflight passed. Account verification and production promotion remain pending.

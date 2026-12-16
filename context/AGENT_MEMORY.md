@@ -1,6 +1,6 @@
 ## Session 428 — December 15, 2026
 
-Staging serves cfa109c17 from install 20261216063529. Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. The new staging build awaits member and investor sign-in before production promotion.
+Staging serves 37c7ccd5e from install 20261216073428. Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. The new staging build awaits member and investor sign-in before production promotion.
 
 ## S427 explicit closeout — December 15, 2026
 

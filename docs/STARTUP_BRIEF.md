@@ -124,17 +124,17 @@
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
+║   87  [PRODUCT]      Distinguish failed response categories in   ║
+║        Distinguish failed response categories in redacted verif  ║
+║                                                                  ║
 ║   86  [VERIFY]       Verify Discovery structured data after the  ║
 ║        Verify Discovery structured data after the generator own  ║
-║                                                                  ║
-║   84  [PRODUCT]      Warn when staging access will expire befor  ║
-║        Warn when staging access will expire before the next ver  ║
 ║                                                                  ║
 ║   83  [VERIFY]       Refresh StatVault descriptions in the next  ║
 ║        Refresh StatVault descriptions in the next planned relea  ║
 ║                                                                  ║
-║   81  [PRODUCT]      Check the secondary homepage action with m  ║
-║        Check the secondary homepage action with mobile consent   ║
+║   81  [PRODUCT]      Warn when staging access will expire befor  ║
+║        Warn when staging access will expire before the next ver  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

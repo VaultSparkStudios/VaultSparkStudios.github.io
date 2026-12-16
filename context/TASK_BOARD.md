@@ -8,6 +8,8 @@
 - [ ] Refresh StatVault descriptions in the next planned release. Verify the current term against the project source and replace outdated ForgeRating references across the homepage and generated project summaries.
 - [x] Detect shared server configuration changes before requesting sign-in.
 - [ ] Coordinate shared server maintenance with the next sign-in window.
+- [ ] Distinguish failed response categories in redacted verifier reports.
+- [x] Separate display-only member reads from account evidence.
 - [ ] Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 - [ ] Warn when staging access will expire before the next verification window.
 - [ ] Check the secondary homepage action with mobile consent controls visible.

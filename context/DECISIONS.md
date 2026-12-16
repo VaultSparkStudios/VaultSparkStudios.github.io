@@ -1643,3 +1643,7 @@ Build 66e2b656 passed both staging account checks. Temporary records were remove
 ### Session 428 staging preflight
 
 Shared server configuration files were replaced with identical contents. The sign-in check now flags changed file identities before opening Chrome. Keep the existing deployment checks in force.
+
+### Session 428 staging preflight
+
+The verifier excludes known display-only reads from account evidence. Profile ownership, identity, admin and logout checks remain required. Keep the existing deployment checks in force.
