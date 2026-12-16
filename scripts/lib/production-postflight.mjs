@@ -230,7 +230,10 @@ export async function readProductionPages(sourceCommit,{fetchImpl=fetch,getSecre
 }
 /** Actual prior provider pair, captured before the FIRST Worker mutation, never relabelled G. */
 export async function captureProductionRollback(root,context){
- const e=await import('./isolated-staging-evidence.mjs');need(typeof e.assertProductionRollbackCaptureContext==='function'&&typeof e.productionRollbackCaptureAuthorization==='function','rollback-capture-capability-unavailable');e.assertProductionRollbackCaptureContext(context);const a=e.productionRollbackCaptureAuthorization(context);e.verifyFrozenSource(root,a.sourceCommit);
+ const e=await import('./isolated-staging-evidence.mjs');need(typeof e.assertProductionRollbackCaptureContext==='function'&&typeof e.productionRollbackCaptureAuthorization==='function','rollback-capture-capability-unavailable');e.assertProductionRollbackCaptureContext(context);const a=e.productionRollbackCaptureAuthorization(context);
+ // Only a broker-owned current installation uses the compiled manifest.
+ const current=context.installation?.stageNative?.scope==='s419-current-existing-actor-pair-v1';
+ e.verifyFrozenSource(root,a.sourceCommit,current?{candidateArtifact:'compiled-build'}:undefined);
  const budget=authReadbackBudget(),worker=await readProductionWorker({},{observePriorVersion:true,budget}),provider=await readProductionPages(null,{budget}),after=await readProductionWorker(worker,{budget}),pagesAfter=await readProductionPages(null,{budget});need(canonical(worker)===canonical(after)&&canonical(provider)===canonical(pagesAfter),'rollback-pair-bracket');
  const value={schemaVersion:1,phase:'production-rollback-before-worker',sourceCommit:a.sourceCommit,installationPayloadSha256:a.installationPayloadSha256,workflowRunId:a.workflowRunId,workflowRunAttempt:a.workflowRunAttempt,requestNonce:a.requestNonce,requestPayloadSha256:a.requestPayloadSha256,capturedAt:new Date().toISOString(),worker,pages:provider,observedPriorPair:true};rollbackPairs.set(value,postflightHash(canonical(value)));return value;
 }
