@@ -3,6 +3,25 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { verifyRollbackSitemap } from '../scripts/lib/production-postflight.mjs';
+
+test('protected rollback requires exact public and deployment sitemap equality', async () => {
+  const deployment = 'https://abcd1234.vaultsparkstudios-website.pages.dev';
+  const publicOrigin = 'https://vaultsparkstudios.com';
+  const xml = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+publicOrigin+'/</loc></url></urlset>';
+  const calls = [];
+  await verifyRollbackSitemap(deployment, null, async (url, init) => {
+    assert.equal(init.redirect, 'error');
+    calls.push(url);
+    return new Response(xml);
+  });
+  assert.deepEqual(calls, [publicOrigin+'/sitemap.xml', deployment+'/sitemap.xml']);
+  await assert.rejects(verifyRollbackSitemap(deployment, null, async url =>
+    new Response(url.startsWith(publicOrigin) ? xml : xml+'\n')), /sitemap-drift/);
+  await assert.rejects(verifyRollbackSitemap(deployment, null, async () => new Response('<html/>')), /sitemap-format/);
+  await assert.rejects(verifyRollbackSitemap(deployment, null, async () => new Response(xml,{headers:{'cf-mitigated':'challenge'}})), /sitemap-response/);
+  await assert.rejects(verifyRollbackSitemap(deployment+'.example.org', null, async () => new Response(xml)), /sitemap-origin/);
+});
 import {fileURLToPath} from 'node:url';
 import {POSTFLIGHT_PATHS,AUTH_INPUT_ROOTS,PREFLIGHT_CHECKS,deriveAuthInputClosure,productionAuthInputReport,authInputCutClassification,postflightOutputRoot,postflightHash,validateProductionDeployment,validateProductionPreflight,assertMetadataOnlyDelta,servedInventory,applyMetadataOverlay,readProductionWorker,readProductionInventory,assertProductionWorkerUpload,readProductionPages,authReadbackBudget,pauseAuthReadbackBudget,resumeAuthReadbackBudget} from '../scripts/lib/production-postflight.mjs';
 import {assertProductionPostflightResult,runProductionPostflight,deriveProductionJourney,deriveJourney,expectedInvestorAllow} from '../scripts/verify-provider-journey.mjs';
