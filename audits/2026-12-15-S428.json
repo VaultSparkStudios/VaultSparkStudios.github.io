@@ -3,45 +3,39 @@
   "session": 428,
   "date": "2026-12-15",
   "agent": "codex",
-  "candidate": "37c7ccd5ead5405773c2ab934123db455b252e8d",
-  "releaseTag": "release-s428-website-37c7ccd",
-  "mainLanding": "dffd8da972c037c767865e65a6730c421c0f83ff",
+  "candidate": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
+  "releaseTag": "release-s428-website-5cae95e",
+  "mainLanding": "1ca6d79d3c17907cdda077c7b935a69f87995517",
   "scope": "Desk publication, sign-in readiness and staging release",
   "staging": {
-    "installId": "20261216073428",
+    "installId": "20261216105036",
     "checks": [
       {
         "conclusion": "success",
-        "databaseId": 49742383957,
-        "headSha": "37c7ccd5ead5405773c2ab934123db455b252e8d",
+        "databaseId": 49777166591,
+        "headSha": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
         "name": "Accessibility Audit",
         "status": "completed",
-        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49742383957"
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49777166591"
       },
       {
         "conclusion": "success",
-        "databaseId": 49742378360,
-        "headSha": "37c7ccd5ead5405773c2ab934123db455b252e8d",
+        "databaseId": 49777160430,
+        "headSha": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
         "name": "Lighthouse CI",
         "status": "completed",
-        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49742378360"
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49777160430"
       },
       {
         "conclusion": "success",
-        "databaseId": 49742373701,
-        "headSha": "37c7ccd5ead5405773c2ab934123db455b252e8d",
+        "databaseId": 49777154167,
+        "headSha": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
         "name": "E2E Test Suite",
         "status": "completed",
-        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49742373701"
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49777154167"
       }
     ],
-    "pairedAttempt": {
-      "temporaryDataRemoved": true,
-      "investorPassed": false,
-      "candidate": "37c7ccd5ead5405773c2ab934123db455b252e8d",
-      "investorTimeoutBeforeCallback": true,
-      "memberPassed": true
-    }
+    "browserRun": 49779748517
   },
   "production": {
     "application": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
@@ -55,11 +49,12 @@
   "applicationPromoted": false,
   "remaining": "Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
   "previousPairedCheck": {
-    "candidate": "66e2b656b6e09f656aff2b6cc3147e17aa6a53fc",
+    "candidate": "37c7ccd5ead5405773c2ab934123db455b252e8d",
     "memberPassed": true,
     "investorPassed": true,
     "temporaryDataRemoved": true,
-    "workerRun": 49701717364,
+    "installation": 8594354509,
+    "workerRun": 49756961735,
     "workerUploaded": false
   },
   "previousCandidate": {
@@ -214,6 +209,54 @@
         ]
       },
       "reason": "Two first sign-ins matched identity but the verifier could not read a portal response. Browser closure was verified. Server logout was unconfirmed. No temporary investor data was created."
+    },
+    {
+      "candidate": "37c7ccd5ead5405773c2ab934123db455b252e8d",
+      "staging": {
+        "installId": "20261216073428",
+        "checks": [
+          {
+            "conclusion": "success",
+            "databaseId": 49742383957,
+            "headSha": "37c7ccd5ead5405773c2ab934123db455b252e8d",
+            "name": "Accessibility Audit",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49742383957"
+          },
+          {
+            "conclusion": "success",
+            "databaseId": 49742378360,
+            "headSha": "37c7ccd5ead5405773c2ab934123db455b252e8d",
+            "name": "Lighthouse CI",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49742378360"
+          },
+          {
+            "conclusion": "success",
+            "databaseId": 49742373701,
+            "headSha": "37c7ccd5ead5405773c2ab934123db455b252e8d",
+            "name": "E2E Test Suite",
+            "status": "completed",
+            "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49742373701"
+          }
+        ],
+        "pairedAttempt": {
+          "temporaryDataRemoved": true,
+          "investorPassed": false,
+          "candidate": "37c7ccd5ead5405773c2ab934123db455b252e8d",
+          "investorTimeoutBeforeCallback": true,
+          "memberPassed": true
+        }
+      },
+      "reason": "Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. The new staging build needs fresh member and investor checks before production.",
+      "priorPair": {
+        "candidate": "66e2b656b6e09f656aff2b6cc3147e17aa6a53fc",
+        "memberPassed": true,
+        "investorPassed": true,
+        "temporaryDataRemoved": true,
+        "workerRun": 49701717364,
+        "workerUploaded": false
+      }
     }
   ],
   "memberVerifierTests": 95

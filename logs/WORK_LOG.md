@@ -968,3 +968,7 @@ Staging serves 37c7ccd5e from install 20261216073428. The verifier excludes know
 ### Session 428 paired check
 
 Member sign-in, account selection and sign-out passed on 37c7ccd. The investor prompt timed out before callback. Temporary records were removed and cleanup was verified. Both roles must complete in one run before promotion.
+
+### Session 428 staging preflight
+
+Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. The new staging build needs fresh member and investor checks before production.

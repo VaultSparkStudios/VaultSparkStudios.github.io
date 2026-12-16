@@ -2696,3 +2696,7 @@ Score remains 829/1000. Record which category of response failed without capturi
 ### Session 428 paired check
 
 Member sign-in, account selection and sign-out passed on 37c7ccd. The investor prompt timed out before callback. Temporary records were removed and cleanup was verified. Both roles must complete in one run before promotion. Score remains 829/1000. Confirm availability for both prompts per role before opening the browser.
+
+### Session 428 staging preflight
+
+Score remains 829/1000. Review hosted WebKit results before requesting sign-in.

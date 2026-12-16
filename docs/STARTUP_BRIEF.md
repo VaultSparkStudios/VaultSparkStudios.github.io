@@ -130,11 +130,11 @@
 ║   86  [VERIFY]       Verify Discovery structured data after the  ║
 ║        Verify Discovery structured data after the generator own  ║
 ║                                                                  ║
+║   84  [PRODUCT]      Track hosted WebKit stability across relea  ║
+║        Track hosted WebKit stability across releases. is open,   ║
+║                                                                  ║
 ║   83  [VERIFY]       Refresh StatVault descriptions in the next  ║
 ║        Refresh StatVault descriptions in the next planned relea  ║
-║                                                                  ║
-║   81  [PRODUCT]      Warn when staging access will expire befor  ║
-║        Warn when staging access will expire before the next ver  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

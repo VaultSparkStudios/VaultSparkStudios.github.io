@@ -1647,3 +1647,7 @@ Shared server configuration files were replaced with identical contents. The sig
 ### Session 428 staging preflight
 
 The verifier excludes known display-only reads from account evidence. Profile ownership, identity, admin and logout checks remain required. Keep the existing deployment checks in force.
+
+### Session 428 staging preflight
+
+Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. Keep the existing deployment checks in force.

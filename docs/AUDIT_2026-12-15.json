@@ -308,6 +308,12 @@
           "status": "blocked",
           "commit": "37c7ccd5ead5405773c2ab934123db455b252e8d",
           "note": "Member sign-in, account selection and sign-out passed on 37c7ccd. The investor prompt timed out before callback. Temporary records were removed and cleanup was verified. Both roles must complete in one run before promotion."
+        },
+        {
+          "at": "2026-12-16T11:04:08.598Z",
+          "status": "blocked",
+          "commit": "5cae95e7a3f33ab47b683849c34eeafe142824c5",
+          "note": "Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. The new staging build needs fresh member and investor checks before production."
         }
       ]
     }
