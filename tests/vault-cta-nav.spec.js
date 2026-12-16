@@ -33,12 +33,17 @@ async function unobstructedFooter(page){
 }
 
 test('eligible Vault CTA yields to the primary drawer and stays dismissed after reopening',async({page,baseURL})=>{
+ const resizeErrors=[];
+ page.on('pageerror',error=>{if(error.message.includes('ResizeObserver'))resizeErrors.push(error.message);});
  await unsignedPublicPage(page,baseURL);
  const bar=page.locator('#vs-cta-bar');await expect(bar).toBeVisible({timeout:22000});
  await expect(bar.getByRole('link',{name:'See membership',exact:true})).toHaveAttribute('href','/membership/');
  await openDrawer(page);await expect(bar).toBeAttached();await expect(bar).toBeHidden();
+ await expect.poll(()=>page.locator('#vs-cta-spacer').evaluate(el=>el.offsetHeight)).toBe(0);
  await unobstructedFooter(page);
  await page.keyboard.press('Escape');await expect(page.locator('#hamburger')).toHaveAttribute('aria-expanded','false');await expect(bar).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>Math.abs(document.querySelector('#vs-cta-spacer').offsetHeight-document.querySelector('#vs-cta-bar').offsetHeight))).toBeLessThanOrEqual(1);
+ expect(resizeErrors).toEqual([]);
  await page.setViewportSize({width:1366,height:900});await expect(bar).toBeVisible();await expect(page.locator('#nav-menu')).not.toHaveClass(/\bopen\b/);
  await page.setViewportSize({width:390,height:844});await expect(bar).toBeVisible();
  await bar.getByRole('button',{name:'Dismiss',exact:true}).click();await expect(bar).toHaveCount(0);

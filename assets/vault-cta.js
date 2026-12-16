@@ -60,15 +60,26 @@
     function reserveHeight() {
       spacer.style.height = Math.ceil(bar.getBoundingClientRect().height) + 'px';
     }
-    var resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(reserveHeight) : null;
+    // The page also observes the body. Writing its spacer inside the bar's
+    // resize callback can trigger a second layout in the same delivery cycle.
+    var frame = null;
+    function scheduleHeight() {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(function () {
+        frame = null;
+        reserveHeight();
+      });
+    }
+    var resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(scheduleHeight) : null;
     if (resizeObserver) resizeObserver.observe(bar);
-    window.addEventListener('resize', reserveHeight);
+    window.addEventListener('resize', scheduleHeight);
     reserveHeight();
 
     document.getElementById('vs-cta-close').addEventListener('click', function () {
       localStorage.setItem(DISMISS_KEY, String(Date.now()));
       if (resizeObserver) resizeObserver.disconnect();
-      window.removeEventListener('resize', reserveHeight);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', scheduleHeight);
       spacer.remove();
       bar.remove();
     });
