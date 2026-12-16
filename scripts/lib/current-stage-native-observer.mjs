@@ -5,6 +5,17 @@ export const PRODUCTION_TARGET=Object.freeze({stage:'https://vaultsparkstudios.c
 const need=(v,c)=>{if(!v)throw Error(c);},uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
 const ranks=Object.freeze({standard:0,lead:1,strategic:2});
 const MEMBER_BOOTSTRAP_PATH='/rest/v1/rpc/get_member_bootstrap';
+// These exact widget projections cannot supply an owned profile or an admin
+// lookup. Use the same predicate at capture and consumption so a background
+// read is neither collected nor used as account evidence.
+const displayOnlyFields=new Set([
+ 'username','points','created_at','points,created_at',
+ 'plan_key,is_sparked,username','username,points,plan_key,achievements',
+]);
+function displayOnlyMemberRead(url){
+ const fields=url.searchParams.getAll('select');
+ return fields.length===1&&displayOnlyFields.has(fields[0]);
+}
 export function plan(audience,intent){need(['member','investor'].includes(audience)&&intent==='signin','selected-case-invalid');need(audience==='member'||intent==='signin','investor-signup-has-no-existing-entry-ui');return{audience,intent,entry:audience==='member'?'/vault-member/#'+(intent==='signup'?'register':'login'):'/investor-portal/login/',profile:audience==='member'?'/vault-member/':'/investor-portal/',signout:audience==='member'?'#signout-btn':'#signOutBtn'};}
 export function eligibleInvestor(profile,updates){return!!profile&&profile.is_admin!==true&&profile.status==='active'&&Object.hasOwn(ranks,profile.tier)&&Array.isArray(updates)&&updates.length>0&&updates.every(u=>typeof u.id==='string'&&typeof u.body_html==='string'&&u.body_html.trim()&&Object.hasOwn(ranks,u.visibility_tier)&&ranks[u.visibility_tier]<=ranks[profile.tier]);}
 export function memberDom(){const d=document.querySelector('#dashboard-view'),u=document.querySelector('#profile-username'),a=document.querySelector('#auth-view');return{dashboardVisible:!!d&&getComputedStyle(d).display!=='none',authHidden:!!a&&getComputedStyle(a).display==='none',username:typeof u?.textContent==='string'?u.textContent.trim():''};}
@@ -137,10 +148,9 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   if(logoutArmed)return;
   const bearer=await req.headerValue('authorization');if(bearer!=='Bearer '+compat.token)return;
   if(memberBootstrap&&(logout!==null||u.href!==TARGET.data+MEMBER_BOOTSTRAP_PATH||req.method()!=='POST'||r.frame()!==page.mainFrame()))return;
-  // Only a read of the current member can supply the owned profile. The
-  // separate username-only check in controls supplies no owned row evidence.
+  // Only a read of the current member can supply the owned profile.
   if(u.pathname==='/rest/v1/vault_members'&&(req.method()!=='GET'
-   ||u.searchParams.get('id')!=='eq.'+compat.id||u.searchParams.get('select')==='username'))return;
+   ||u.searchParams.get('id')!=='eq.'+compat.id||displayOnlyMemberRead(u)))return;
   if(r.status()!==200)return;
   const b=await (responseBody?capturedBody(responseBody):body(r));
   if(memberBootstrap){
@@ -178,7 +188,7 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
    }
    if(url.origin===TARGET.data&&r.status()===200){
     const memberBootstrap=selected.audience==='member'&&url.href===TARGET.data+MEMBER_BOOTSTRAP_PATH&&request.method()==='POST';
-    const memberRead=url.pathname==='/rest/v1/vault_members'&&request.method()==='GET'&&url.searchParams.has('id')&&url.searchParams.get('select')!=='username';
+    const memberRead=url.pathname==='/rest/v1/vault_members'&&request.method()==='GET'&&url.searchParams.has('id')&&!displayOnlyMemberRead(url);
     if(memberBootstrap||memberRead||(dataPaths.includes(url.pathname)&&!['/auth/v1/logout','/rest/v1/vault_members'].includes(url.pathname))){
      responseBody=captureRead(body(r),memberBootstrap?'member-bootstrap-response-unavailable':'portal-data-response-unavailable');
     }
