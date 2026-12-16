@@ -2,6 +2,8 @@
 
 - [x] Restore Desk image publication and validate responsive image references.
 - [x] Add a sign-in readiness check and verify staging access.
+- [x] Prevent investor verification from leaving the dashboard during active reads.
+- [ ] Verify Discovery structured data after the generator owner ships the correction.
 - [ ] Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 - [ ] Warn when staging access will expire before the next verification window.
 - [ ] Check the secondary homepage action with mobile consent controls visible.

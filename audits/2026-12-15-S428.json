@@ -3,47 +3,99 @@
   "session": 428,
   "date": "2026-12-15",
   "agent": "codex",
-  "candidate": "311ebba18691032656f864ba173db36eed831d5b",
-  "releaseTag": "release-s428-website-311ebba",
-  "mainLanding": "1353d5ad582eef71a4815cfc0894390e7cb9051e",
+  "candidate": "66e2b656b6e09f656aff2b6cc3147e17aa6a53fc",
+  "releaseTag": "release-s428-website-66e2b65",
+  "mainLanding": "1a6fbf29945939dad0e315f21c4f6545a34ae8d9",
   "scope": "Desk publication, sign-in readiness and staging release",
   "staging": {
-    "installId": "20261215215211",
+    "installId": "20261216010419",
     "checks": [
       {
         "conclusion": "success",
-        "databaseId": 49652573156,
-        "headSha": "311ebba18691032656f864ba173db36eed831d5b",
+        "databaseId": 49686808127,
+        "headSha": "66e2b656b6e09f656aff2b6cc3147e17aa6a53fc",
         "name": "Accessibility Audit",
         "status": "completed",
-        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49652573156"
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49686808127"
       },
       {
         "conclusion": "success",
-        "databaseId": 49652566846,
-        "headSha": "311ebba18691032656f864ba173db36eed831d5b",
+        "databaseId": 49686801931,
+        "headSha": "66e2b656b6e09f656aff2b6cc3147e17aa6a53fc",
         "name": "Lighthouse CI",
         "status": "completed",
-        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49652566846"
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49686801931"
       },
       {
         "conclusion": "success",
-        "databaseId": 49652552423,
-        "headSha": "311ebba18691032656f864ba173db36eed831d5b",
+        "databaseId": 49686794592,
+        "headSha": "66e2b656b6e09f656aff2b6cc3147e17aa6a53fc",
         "name": "E2E Test Suite",
         "status": "completed",
-        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49652552423"
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49686794592"
       }
     ]
   },
   "production": {
     "application": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
     "deskRun": 49627947271,
-    "pagesRun": 49628920715
+    "pagesRun": 49628920715,
+    "functionsVerified": 3
   },
   "mobilePassed": 215,
   "visualReview": 28,
   "accountJourneysVerified": false,
   "applicationPromoted": false,
-  "remaining": "Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production."
+  "remaining": "Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
+  "previousPairedCheck": {
+    "candidate": "a62ab112ae2b89568a340c3a63cf8918af9dd3dd",
+    "memberPassed": true,
+    "investorPassed": true,
+    "temporaryDataRemoved": true,
+    "workerRun": 49679211990,
+    "workerUploaded": false
+  },
+  "previousCandidate": {
+    "candidate": "311ebba18691032656f864ba173db36eed831d5b",
+    "staging": {
+      "installId": "20261215215211",
+      "checks": [
+        {
+          "conclusion": "success",
+          "databaseId": 49652573156,
+          "headSha": "311ebba18691032656f864ba173db36eed831d5b",
+          "name": "Accessibility Audit",
+          "status": "completed",
+          "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49652573156"
+        },
+        {
+          "conclusion": "success",
+          "databaseId": 49652566846,
+          "headSha": "311ebba18691032656f864ba173db36eed831d5b",
+          "name": "Lighthouse CI",
+          "status": "completed",
+          "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49652566846"
+        },
+        {
+          "conclusion": "success",
+          "databaseId": 49652552423,
+          "headSha": "311ebba18691032656f864ba173db36eed831d5b",
+          "name": "E2E Test Suite",
+          "status": "completed",
+          "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/49652552423"
+        }
+      ]
+    },
+    "memberPassed": true,
+    "investorPassed": false,
+    "temporaryDataRemoved": true
+  },
+  "verifierTests": 240,
+  "discoveryAudit": {
+    "pagesChecked": 218,
+    "missingCatalogDescriptions": 103,
+    "missingCatalogCreators": 103,
+    "missingLicensesOnPrimaryDatasets": 104,
+    "correctionVerified": false
+  }
 }

@@ -1627,3 +1627,11 @@ The founder identified historical account creation and sign-in friction as a pos
 ## Session 428 — December 15, 2026
 
 Keep staging role lifetimes and permissions unchanged. Require a matched release and installed services before asking an account holder to sign in. Keep independent checks for Desk updates and full application promotion. Existing identity migration, workstation settings, legacy spelling and shared capacity findings remain separate work under CANON-045, 057, 058 and 059. This release preserves existing identity policy and uses the shared capacity queue.
+
+### Session 428 compiled rollback check
+
+Use the compiled manifest when capturing the rollback target for an authenticated current installation. Older installations retain the raw Git check. Both paths verify the source before any Worker change.
+
+### Session 428 verification timing
+
+Wait for the investor dashboard to render and the observer to finish reading responses before navigating. Keep the existing private content, identity and sign-out requirements. A completed member check alone cannot release the application.

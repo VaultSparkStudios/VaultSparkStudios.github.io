@@ -1,6 +1,6 @@
 ## Session 428 — December 15, 2026
 
-Staging serves 311ebba18 from install 20261215215211. Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion.
+Staging serves 66e2b656b from install 20261216010419. Production serves application 69b4772b1. Both roles completed sign-in, account selection and sign-out on a62ab112. All temporary staging records were removed. Three production functions were deployed and checked. The Worker stopped before upload because rollback capture expected the original manifest. The corrected build needs its own paired check.
 
 ## S427 explicit closeout — December 15, 2026
 

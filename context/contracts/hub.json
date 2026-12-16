@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-15T22:10:03.516Z",
+  "generatedAt": "2026-12-16T01:21:47.805Z",
   "consumer": "studio-hub",
   "listingMetadata": {
     "hubDescription": "Studio OS migration applied. VaultSparked Discord role live.",
@@ -27,7 +27,7 @@
     "currentFocus": "Verify member and investor access on staging",
     "nextMilestone": "Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
     "blockers": [
-      "Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion."
+      "Production serves application 69b4772b1. Both roles completed sign-in, account selection and sign-out on a62ab112. All temporary staging records were removed. Three production functions were deployed and checked. The Worker stopped before upload because rollback capture expected the original manifest. The corrected build needs its own paired check."
     ],
     "queues": {
       "now": [

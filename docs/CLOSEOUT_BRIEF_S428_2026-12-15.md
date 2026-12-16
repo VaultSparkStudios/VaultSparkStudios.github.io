@@ -31,7 +31,7 @@
 
   [3]  staging-release                                            PROJ 6  ·  ECOS 5
          ── execution-delivery-proof ────────────────────────────────────────────────────────
-         Staging serves 311ebba18 from install 20261215215211.
+         Staging serves 66e2b656b from install 20261216010419.
          → End-to-end, accessibility and Lighthouse checks passed. The archive check verified 4,690 public files.
 
   ───────────────────────────────────────────────────────────────────────────────────────────
@@ -40,7 +40,7 @@
     • Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 
   BLOCKERS
-    • Production serves application 69b4772b1. The member check timed out before returning to the site. Member and investor sign-in, account switching and sign-out still need live verification before application promotion.
+    • Production serves application 69b4772b1. Both roles completed sign-in, account selection and sign-out on a62ab112. All temporary staging records were removed. Three production functions were deployed and checked. The Worker stopped before upload because rollback capture expected the original manifest. The corrected build needs its own paired check.
 
   CLOSEOUT EVIDENCE
     Desk publication and staging verified. Application promotion remains pending.

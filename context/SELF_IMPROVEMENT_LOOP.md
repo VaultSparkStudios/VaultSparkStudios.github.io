@@ -2676,3 +2676,7 @@ Score 829/1000. Publication recovered and sign-in diagnostics improved. Full pro
 **Brainstorm**
 
 Add an expiry warning ahead of account checks and test initial mobile actions with the consent banner visible. Both items are on the task board.
+
+### Session 428 follow-up
+
+Score remains 829/1000. A local Chrome test reproduced a lost response during navigation. Waiting for the dashboard preserved the response. Repeat the paired live check before promotion.

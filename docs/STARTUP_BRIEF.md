@@ -80,16 +80,16 @@
 ║  ⛔  Context age   52d                                            ║
 ║  ⚠  IGNIS         45695 FORGE  ·  9d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
+║  ⛔  Compliance   31/38 (82%) ↑ ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.202  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
+║  ✓  Revenue sig.  6d old (2026-12-09)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        13/17 (76%)  ·  1 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  8/59 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -124,17 +124,17 @@
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Warn when staging access will expire befor  ║
+║   90  [PRODUCT]      Warn when staging access will expire befor  ║
 ║        Warn when staging access will expire before the next ver  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Check the secondary homepage action with m  ║
+║   87  [PRODUCT]      Check the secondary homepage action with m  ║
 ║        Check the secondary homepage action with mobile consent   ║
 ║                                                                  ║
-║   86  [VERIFY]       Verify both portal journeys on staging, pr  ║
-║        Verify both portal journeys on staging, promote the revi  ║
+║   86  [VERIFY]       Verify Discovery structured data after the  ║
+║        Verify Discovery structured data after the generator own  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Coordinate an approved dedicated Obelisk t  ║
-║        Coordinate an approved dedicated Obelisk test identity w  ║
+║   83  [VERIFY]       Verify both portal journeys on staging, pr  ║
+║        Verify both portal journeys on staging, promote the revi  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
