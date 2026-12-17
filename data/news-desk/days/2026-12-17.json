@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "simulated": false,
-  "leadSlug": "democratizing-point-of-care-ultrasound-with-artificial-intelligence-barriers",
+  "leadSlug": "introducing-embeddinggemma-for-biomedicine",
   "stories": [
     {
       "slug": "google-to-pay-1bn-and-allow-us-schools-to",
@@ -296,6 +296,132 @@
         "fellBack": false,
         "attempt": 3,
         "at": "2026-12-17T12:23:07.791Z",
+        "route": "cloudflare-workers-ai-free"
+      }
+    },
+    {
+      "slug": "introducing-embeddinggemma-for-biomedicine",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "close",
+      "headline": "Labs Roll Out EmbeddingGemma",
+      "hook": ">300M params for audio",
+      "tldr": "EmbeddingGemma for Biomedicine improves MedGemma 2 performance, but details are scarce",
+      "facts": [
+        {
+          "text": "Both come packaged in a 740-million-parameter unified checkpoint that retains EmbeddingGemma 2's 300-million-parameter audio encoder for tooling compatibility.",
+          "sourceUrl": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+        },
+        {
+          "text": "When paired with MedGemma 2, EmbeddingGemma for Biomedicine acts as a verifiable retrieval layer.",
+          "sourceUrl": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+        },
+        {
+          "text": "Across all 10 clinical and multimodal RAG benchmarks in the model card, retrieving with EmbeddingGemma for Biomedicine improved MedGemma 2 26B A4B over no retrieval.",
+          "sourceUrl": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "horizon": 1,
+          "verdict": "underhyped",
+          "confidence": 0.8,
+          "position": "Improved MedGemma 2 performance",
+          "sources": [
+            "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+          ]
+        },
+        {
+          "personaId": "dot",
+          "direction": -1,
+          "horizon": -1,
+          "verdict": "overhyped",
+          "confidence": 0.4,
+          "position": "740-million-parameter model",
+          "sources": [
+            "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "rex",
+          "text": "You are going to see EmbeddingGemma for Biomedicine make a big impact, watch what happens!"
+        },
+        {
+          "personaId": "dot",
+          "text": "Someone is paying for that 740-million-parameter model."
+        }
+      ],
+      "memeLine": {
+        "text": ">300M params, who's counting?",
+        "personaId": "rex"
+      },
+      "body": [
+        {
+          "voice": "rex",
+          "text": "EmbeddingGemma for Biomedicine is a significant development, with a 740-million-parameter unified checkpoint that retains EmbeddingGemma 2's 300-million-parameter audio encoder. This improvement enables MedGemma 2 to act as a verifiable retrieval layer when paired with EmbeddingGemma for Biomedicine. You are going to see this enhance performance across various clinical and multimodal RAG benchmarks."
+        },
+        {
+          "voice": "dot",
+          "text": "The cost of developing and training such large models is not specified in the available information."
+        },
+        {
+          "voice": "rex",
+          "text": "Across all 10 clinical and multimodal RAG benchmarks in the model card, retrieving with EmbeddingGemma for Biomedicine improved MedGemma 2 26B A4B over no retrieval. You are going to see this improvement have a notable impact on the field. If future research builds on this, it could lead to significant advancements in biomedicine."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-17--introducing-embeddinggemma-for-biomedicine.png",
+        "scene": "A researcher in a lab, surrounded by screens and equipment, with a giant model parameter count display in the background The composition shows researcher improve MedGemma 2 performance.",
+        "alt": "A person in a lab coat, looking at a screen with a surprised expression The composition shows researcher improve MedGemma 2 performance.",
+        "anchors": [
+          "unified checkpoint",
+          "verifiable retrieval layer",
+          "300-million-parameter audio encoder"
+        ],
+        "relationships": [
+          {
+            "id": "medgemma-relationship",
+            "subject": [
+              "researcher"
+            ],
+            "action": [
+              "improve"
+            ],
+            "object": [
+              "MedGemma 2 performance"
+            ],
+            "evidenceAnchorRefs": [
+              "unified checkpoint"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "189e92674c9a567b225eb54cf5e9e6c13a2fc9a7e89941a6c4c392f5df42bcc4",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.132
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The National Institutes of Health",
+          "setup": "Overhyping AI model parameter counts without considering practical applications",
+          "payoff": "Funding projects that prioritize theoretical advancements over real-world impact",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 3,
+        "at": "2026-12-17T18:20:24.572Z",
         "route": "cloudflare-workers-ai-free"
       }
     }
