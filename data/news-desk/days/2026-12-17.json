@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "simulated": false,
-  "leadSlug": "google-to-pay-1bn-and-allow-us-schools-to",
+  "leadSlug": "democratizing-point-of-care-ultrasound-with-artificial-intelligence-barriers",
   "stories": [
     {
       "slug": "google-to-pay-1bn-and-allow-us-schools-to",
@@ -148,6 +148,132 @@
         "fellBack": false,
         "attempt": 2,
         "at": "2026-12-17T06:39:06.081Z",
+        "route": "cloudflare-workers-ai-free"
+      }
+    },
+    {
+      "slug": "democratizing-point-of-care-ultrasound-with-artificial-intelligence-barriers",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "midday",
+      "headline": "Phone Control and Fees",
+      "hook": "Recruitment costs and phone control",
+      "tldr": "A company fee is charged per recruit, with operators able to remotely lock or wipe phones if Device Administrator permissions are granted",
+      "facts": [
+        {
+          "text": "Finally, the app monitors the phone’s motion sensors and sends a report to its backend server when the phone hasn’t moved for 90 minutes between 9 a.m. and 6 p.m. in the phone’s local time, possibly to identify when the user has left it behind.",
+          "sourceUrl": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        },
+        {
+          "text": "The first is a “company fee” of around 2.4-3.4 million RUB (approximately $29,000 to $41,500) per recruit.",
+          "sourceUrl": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        },
+        {
+          "text": "If the user grants Device Administrator permissions, the operators can also remotely lock or wipe the phone.",
+          "sourceUrl": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "juno",
+          "direction": 0,
+          "horizon": 0,
+          "verdict": "fair",
+          "confidence": 0.5,
+          "position": "Recruitment process involves a company fee",
+          "sources": [
+            "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+          ]
+        },
+        {
+          "personaId": "dot",
+          "direction": 1,
+          "horizon": 1,
+          "verdict": "underhyped",
+          "confidence": 0.8,
+          "position": "Costs are quoted in RUB",
+          "sources": [
+            "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "juno",
+          "text": "The recruitment process involves a company fee."
+        },
+        {
+          "personaId": "dot",
+          "text": "The cost is quoted in RUB."
+        }
+      ],
+      "memeLine": {
+        "text": "Who's paying the fee?",
+        "personaId": "juno"
+      },
+      "body": [
+        {
+          "voice": "juno",
+          "text": "The recruitment process involves a company fee, as well as the ability for operators to remotely lock or wipe phones if Device Administrator permissions are granted. This feature is likely to raise concerns among users, who may be worried about their privacy and security. The phone's motion sensors are also monitored, and a report is sent to the backend server if the phone hasn't moved for 90 minutes between 9 a.m. and 6 p.m."
+        },
+        {
+          "voice": "dot",
+          "text": "The cost is quoted in RUB, but the exact impact on users is unknown. It is unclear how this cost will affect the recruitment process or the users involved."
+        },
+        {
+          "voice": "juno",
+          "text": "The ability for operators to remotely control phones raises questions about user privacy and security. My bet: this could lead to increased scrutiny of recruitment processes in the future. As the use of technology in recruitment continues to grow, it will be important to consider the potential risks and benefits to users."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-17--democratizing-point-of-care-ultrasound-with-artificial-intelligence-barriers.png",
+        "scene": "A person holding a phone with a concerned expression, with a cityscape in the background The composition shows user grant phone.",
+        "alt": "A person looking worried while holding a phone The composition shows user grant phone.",
+        "anchors": [
+          "company fee",
+          "Device Administrator permissions",
+          "motion sensors"
+        ],
+        "relationships": [
+          {
+            "id": "recruitment-process",
+            "subject": [
+              "user"
+            ],
+            "action": [
+              "grant"
+            ],
+            "object": [
+              "phone"
+            ],
+            "evidenceAnchorRefs": [
+              "company fee"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "a8d6240ba0abbf9dc1090c439f52cf547af8f1c51da7410e2c33eb7746bd9833",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.132
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The Russian recruitment industry and its handling of personal data",
+          "setup": "Companies charging high fees and having extensive control over users' phones",
+          "payoff": "Users are left wondering if their privacy is being respected",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 3,
+        "at": "2026-12-17T12:23:07.791Z",
         "route": "cloudflare-workers-ai-free"
       }
     }
