@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-deploy-currency.mjs",
-  "generatedAt": "2026-12-17T04:35:23.233Z",
+  "generatedAt": "2026-12-17T05:06:23.087Z",
   "publicSafe": true,
   "privacy": {
     "responseBodiesRecorded": false,
@@ -14,17 +14,17 @@
     ]
   },
   "state": "stale",
-  "observedAt": "2026-12-17T04:35:23.233Z",
+  "observedAt": "2026-12-17T05:06:23.087Z",
   "observedOrigin": "multi-vantage-quorum",
   "deployedSha": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
   "deployedShaShort": "69b4772b1e4d",
-  "repoTipShaShort": "405ddda0d762",
-  "commitsBehind": 2454,
+  "repoTipShaShort": "7be6920de4da",
+  "commitsBehind": 2456,
   "deployedCommitAt": "2026-11-18T08:40:25.000Z",
-  "ageHours": 691.4,
+  "ageHours": 691.9,
   "undeployedContentCommits": 2,
   "oldestUndeployedContentAt": "2026-12-16T20:32:13Z",
-  "contentLagHours": 8.1,
+  "contentLagHours": 8.6,
   "ageDays": 28.8,
   "thresholds": {
     "warnHours": 12,
@@ -44,8 +44,8 @@
   "quorum": {
     "state": "overlay-agreed",
     "required": 2,
-    "agreementCount": 3,
-    "observedAt": "2026-12-17T04:35:23.233Z",
+    "agreementCount": 2,
+    "observedAt": "2026-12-17T05:06:23.087Z",
     "agreedShaShort": "69b4772b1e4d",
     "agreedSha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
     "contentLaneHeadShort": "e3a4afff7848",
@@ -57,7 +57,7 @@
         "id": "routed-apex",
         "evidenceClass": "routed-http",
         "state": "challenged",
-        "observedAt": "2026-12-17T04:35:23.233Z",
+        "observedAt": "2026-12-17T05:06:23.087Z",
         "shaShort": null,
         "sha256": null,
         "httpStatus": 403,
@@ -71,7 +71,7 @@
         "id": "provider-origin",
         "evidenceClass": "provider-origin-http",
         "state": "observed",
-        "observedAt": "2026-12-17T04:35:23.262Z",
+        "observedAt": "2026-12-17T05:06:23.115Z",
         "shaShort": "69b4772b1e4d",
         "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
         "httpStatus": 200,
@@ -85,7 +85,7 @@
         "id": "cloudflare-pages-api",
         "evidenceClass": "provider-metadata",
         "state": "observed",
-        "observedAt": "2026-12-17T04:35:23.264Z",
+        "observedAt": "2026-12-17T05:06:23.116Z",
         "shaShort": "e3a4afff7848",
         "sha256": "5886cef1c892e65118ad737111fe1988aa14edd810f5c3cb9bd47a8a4c1a5f72",
         "httpStatus": 200,
@@ -98,13 +98,13 @@
       {
         "id": "github-deploy-step",
         "evidenceClass": "workflow-attestation",
-        "state": "observed",
-        "observedAt": "2026-12-17T04:35:23.266Z",
-        "shaShort": "e3a4afff7848",
-        "sha256": "5886cef1c892e65118ad737111fe1988aa14edd810f5c3cb9bd47a8a4c1a5f72",
+        "state": "unobserved",
+        "observedAt": "2026-12-17T05:06:23.118Z",
+        "shaShort": null,
+        "sha256": null,
         "httpStatus": 200,
-        "reason": null,
-        "evidenceIdSha256": "9cdd17463b681d6073ff8a7813cc6df81534af9904815d5da3ea582e345c2bb8",
+        "reason": "no-successful-deploy-step",
+        "evidenceIdSha256": null,
         "contentLaneHeadShort": null,
         "contentLaneHeadSha256": null,
         "contentLanePathSetSha256": null
@@ -112,13 +112,13 @@
     ],
     "disagreements": [
       {
-        "shaShort": "e3a4afff7848",
-        "sha256": "5886cef1c892e65118ad737111fe1988aa14edd810f5c3cb9bd47a8a4c1a5f72",
-        "count": 2
-      },
-      {
         "shaShort": "69b4772b1e4d",
         "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
+        "count": 1
+      },
+      {
+        "shaShort": "e3a4afff7848",
+        "sha256": "5886cef1c892e65118ad737111fe1988aa14edd810f5c3cb9bd47a8a4c1a5f72",
         "count": 1
       }
     ]
@@ -126,7 +126,7 @@
   "shellParity": {
     "state": "drift",
     "route": "/",
-    "observedAt": "2026-12-17T04:35:23.233Z",
+    "observedAt": "2026-12-17T05:06:23.087Z",
     "expectedFrom": "e6aa71296bcd8ba3f24fffe9a604405d699f3bd13ec4efd2ca129d3281d874a6",
     "supersededBy": null,
     "ageHours": 0,
