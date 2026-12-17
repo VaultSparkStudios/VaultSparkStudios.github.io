@@ -46,6 +46,7 @@ import {
   suggestFormat, formatById, NOVELTY_WINDOW_DAYS, FOLLOW_UP_SLUG_RE, followUpSlug, followUpVerdict,
   followUpBase,
 } from './lib/news-desk.mjs';
+import { evidencePack } from './lib/desk-report-author.mjs';
 import { isPaywalledUrl, isOwnPublisherFeed } from './lib/news-trends.mjs';
 
 import { DISCOVERY_SECTION, DISCOVERY_LAUNCH_SLUG, DISCOVERY_BLOCKS, buildLaunchStory, chooseDiscoveryStory, entryFacts, entryTopic, recordParagraphs, recordSummary, fetchDiscoveryFeeds, isDiscoveryStory, readDiscoveryConfig, storyDiscovery, verifyDiscoveryEvidence, verifyDiscoveryLaunch } from './lib/discovery-desk.mjs';
@@ -300,7 +301,7 @@ export async function fetchSource(url, { topicTokens = null, feedSummary = null,
     const facts = factCandidates(text, { topicTokens });
     if (text.length < MIN_ARTICLE_CHARS) return refused(`thin body (${text.length} chars)`, { chars: text.length, facts });
     if (!facts.length) return { url, ok: false, reason: 'no extractable factual claims', chars: text.length, facts };
-    return { url, ok: true, chars: text.length, facts };
+    return { url, ok: true, chars: text.length, facts, text };
   } catch (err) {
     // S357: a TRANSPORT failure is exactly the case the publisher feed-summary
     // fallback exists for — a DNS failure, a reset connection or our own 15s
@@ -950,6 +951,10 @@ export function buildDraft(topic, { date, edition, standing, sources, followUp =
         satire: { target: '', setup: '', payoff: '', institutional: true },
       },
     },
+
+    // S429: numbered source sentences for the Studio report. Promotion publishes
+    // `story` alone, so these captured pages never reach the site.
+    evidence: evidencePack(sources, { facts, clean: stripPageChrome }),
 
     // Everything the authoring step needs, inline — so the session filling this
     // in never has to go hunting for a persona's voice rules or its standing.

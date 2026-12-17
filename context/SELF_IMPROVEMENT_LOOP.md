@@ -2724,3 +2724,26 @@ The first entry used internal category names. This entry records the same ten sc
 ### Session 428 staging preflight
 
 Score remains 829/1000. Check scheduled publication timing and test account isolation before requesting sign-in.
+
+## Session 429 — December 17, 2026
+
+**Total** 838/1000
+
+Desk stories gained a sourced main article, public corrections and a real vote. Footers, the consent sheet and stats freshness were fixed. Application promotion and staging identity separation remain open, so security, integration and cost scores stand.
+
+| Category | Score |
+|---|---|
+| Dev Health | 91 |
+| Creative Alignment | 87 |
+| Momentum | 88 |
+| Engagement | 74 |
+| Process Quality | 76 |
+| Cross-Repo Coherence | 84 |
+| Security Posture | 86 |
+| Ecosystem Integration | 86 |
+| Capital Efficiency | 75 |
+| Automation Coverage | 91 |
+
+**Brainstorm**
+
+The live-model rehearsal found two failures that every local test missed. Run it before any change to Desk writing rules. The stats feed went stale because it only ships with a release. Give it a schedule and fail the check when the served feed is overdue. Both items are on the task board.

@@ -121,7 +121,7 @@ function selfTest() {
   const live = build(loadDays(), loadLedger());
   t('live desk has at least one story', live.desk.stories > 0);
   t('every story row carries its date', live.stories.every((s) => Boolean(s.date)));
-  t('no story claims more sources than facts', live.stories.every((s) => s.sourceCount <= s.factCount));
+  t('no story claims more sources than cited facts and report passages', live.stories.every((s) => s.sourceCount <= s.factCount + (s.reportEvidenceCount || 0)));
   t('generatedAt is content-stable (no wall clock)', live.generatedAt === live.desk.latestDate);
   if (fs.existsSync(OUT)) {
     t('committed receipt matches a fresh derivation',

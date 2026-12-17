@@ -20,6 +20,7 @@
  *   node scripts/generate-news-pages.mjs --apply   # write files
  *   node scripts/generate-news-pages.mjs --check   # exit 1 on drift
  */
+import { REPORT_CSS, ARCHIVE_CSS } from './lib/desk-inline-styles.mjs';
 import { renderSpeculationBlock } from './lib/speculation-rules.mjs';
 import { createHash } from 'node:crypto';
 import { escapeNewsHtml } from './lib/news-html.mjs';
@@ -32,6 +33,7 @@ import sharp from 'sharp';
 import { DISCOVERY_ACTIVITY_URL, DISCOVERY_PUBLIC_LINKS, DISCOVERY_SECTION, FIELD_NAMES, isDiscoveryStory, publicDiscoveryReferences } from './lib/discovery-desk.mjs';
 import { PERSONAS, DESK_ROLES, STORY_FORMATS, EDITIONS, formatFor, personaById, personaProfile, personaNotebook, roleById, computeHeat, personaTrackRecords, personaForm, deriveDeskPerformance, factReceiptFor } from './lib/news-desk.mjs';
 import { deriveStoryStats, deriveDeskStats } from './lib/news-stats.mjs';
+import { REPORT_SECTIONS, reportDepth, reportWords, ballotSummary } from './lib/desk-report.mjs';
 import { staticDeskEvidence, renderStaticDeskEvidence } from './lib/news-freshness.mjs';
 import { ORG_REF, WEBSITE_REF } from './lib/org-entity.mjs';
 import { deskDispatchCta, DESK_DISPATCH_SCRIPT } from './lib/desk-dispatch-cta.mjs';
@@ -304,12 +306,12 @@ function discoveryHubSection() {
   </section>`;
 }
 
-function chromeHead({ title, description, canonical, ogImage, ogTitle = null, depth, noindex, breadcrumb, jsonLd, imagePreload = '' }) {
+function chromeHead({ title, description, canonical, ogImage, ogTitle = null, depth, noindex, breadcrumb, jsonLd, imagePreload = '', inlineCss = '' }) {
   const stylePath = styleHref.replace(/^(\.\.\/)+/, depth);
   const article=/\/news\/\d{4}-\d{2}-\d{2}\/[^/]+\/$/.test(canonical);
   const articleStyle=shellManifest.assets?.newsArticleStyle?.path||'assets/news-article.css';
   const deskStyle=shellManifest.assets?.newsDeskStyle?.path||'assets/news-desk.css';
-  const styles=`<link rel="stylesheet" href="${stylePath}"><link rel="stylesheet" href="${article?'/'+articleStyle:depth+deskStyle}">`;
+  const styles=`<link rel="stylesheet" href="${stylePath}"><link rel="stylesheet" href="${article?'/'+articleStyle:depth+deskStyle}">${inlineCss ? `<style data-desk-inline>${inlineCss}</style>` : ''}`;
   return `<!DOCTYPE html><html lang="en" class="dark-mode" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title>${ogTitle ? `<meta property="og:title" content="${escapeHtml(ogTitle)}">` : ''}<meta name="description" content="${escapeHtml(description)}">${noindex ? '<meta name="robots" content="noindex,follow">' : ''}<meta property="og:image" content="${escapeHtml(ogImage)}"><meta name="twitter:image" content="${escapeHtml(ogImage)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${escapeHtml(canonical)}"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" sizes="256x256" href="/assets/icon-256.png"><link rel="manifest" href="/manifest.json"><link rel="alternate" type="application/feed+json" title="The Desk JSON Feed" href="/api/news-desk-feed.json">${imagePreload}${styles}${speculationBlock}
 <script type="application/ld+json" data-vs-breadcrumb>${safeInlineJson(breadcrumb)}</script>
 ${jsonLd ? `<script type="application/ld+json">${safeInlineJson(jsonLd)}</script>\n` : ''}  <link rel="alternate" type="application/json" href="/agents.json" />
@@ -383,11 +385,12 @@ function storyJsonLd(day, story, url, image) {
     // A recorded instant when one exists; an edition-slot estimate stays a
     // plain date so structured data never asserts a time nobody recorded.
     datePublished: storyTime(day, story).precise ? storyTime(day, story).iso : day.date,
-    dateModified: storyTime(day, story).precise ? storyTime(day, story).iso : day.date,
+    dateModified: modifiedAt(story, storyTime(day, story).precise ? storyTime(day, story).iso : day.date),
     description: metaDescription(story),
     image: [image],
     mainEntityOfPage: url,
     isAccessibleForFree: true,
+    ...(story.report ? { wordCount: reportWords(story.report), abstract: story.report.recap } : {}),
     // schema.org has no first-class "AI wrote this" flag, so authorship is
     // asserted two ways: the author is explicitly a software/organization
     // entity named as AI personas (never a Person), and creditText spells it
@@ -662,9 +665,9 @@ function bylineRow(story, day, stats) {
   const names = listNames(personas.map((p) => personaNameLink(p)));
   return `<div class="desk-byline">
     ${avatars ? `<span class="desk-byline-avatars" aria-hidden="true">${avatars}</span>` : ''}
-    <p class="desk-byline-text"><span class="desk-byline-by">By ${names || '<strong>The Desk</strong>'} <a class="desk-ai-pill" href="#how-this-was-written">AI-written</a></span><span class="desk-byline-meta">${storyTimeHtml(day, story)} · ~${stats.minutes} min read</span></p>
+    <p class="desk-byline-text"><span class="desk-byline-by">${story.report ? `<strong>Studio report</strong>, with opinions from ${names}` : `By ${names || '<strong>The Desk</strong>'}`} <a class="desk-ai-pill" href="#how-this-was-written">AI-written</a></span><span class="desk-byline-meta">${storyTimeHtml(day, story)} · ~${stats.minutes} min read</span></p>
   </div>
-  <p class="desk-ai-line"><strong>Written by AI personas — no human wrote this.</strong> <a href="#how-this-was-written">How this story was made</a></p>`;
+  <p class="desk-ai-line"><strong>Written by AI${story.report ? '' : ' personas'} — no human wrote this.</strong> ${story.report ? 'Named AI personas add their opinions after the report. ' : ''}<a href="#how-this-was-written">How this story was made</a></p>`;
 }
 
 /** "In this story" — only when the piece has at least three sections. */
@@ -704,8 +707,99 @@ function satireStage(story, day) {
 }
 
 function storyOverview(story) {
+  if (story.report) return `<section class="desk-story-overview" aria-labelledby="desk-overview-title"><h2 id="desk-overview-title">Quick Recap</h2><p class="desk-overview-context">The main facts in under a minute. The full account follows.</p><p class="desk-overview-text">${escapeHtml(story.report.recap)}</p></section>`;
   const overview = typeof story.tldr === 'string' && story.tldr.trim() ? story.tldr.trim() : story.hook;
   return `<section class="desk-story-overview" aria-labelledby="desk-overview-title"><h2 id="desk-overview-title">Story Overview</h2><p class="desk-overview-context">What happened, what is being reported, and the context before The Desk’s take.</p><p class="desk-overview-text">${escapeHtml(overview || story.headline)}</p></section>`;
+}
+
+/**
+ * S429: the Studio report. No persona writes here, so the page still carries a
+ * complete article with every persona panel closed.
+ */
+function reportSourceNames(story) {
+  const names = new Map((story.facts || []).map((f) => [f.sourceUrl, publisherFor(f)]));
+  for (const e of story.report.evidence) names.set(e.url, e.publisher);
+  return names;
+}
+
+function studioReport(story, day) {
+  const { report } = story;
+  const names = reportSourceNames(story);
+  const cite = (urls) => {
+    const links = [...new Set(urls)].map((url) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(names.get(url) || publisherFor({ sourceUrl: url }))}</a>`);
+    return links.length ? `<span class="desk-report-cite"><span class="vs-visually-hidden">Sources: </span>${links.join(' · ')}</span>` : '';
+  };
+  const sections = report.sections.map((section) => `<section class="desk-report-part" id="report-${section.id}" aria-labelledby="report-${section.id}-title">
+    <h2 class="desk-h2" id="report-${section.id}-title">${escapeHtml(section.heading)}</h2>
+    ${section.paragraphs.map((p) => `<p>${linkStudioPages(escapeHtml(p.text))}${p.sources?.length ? ` ${cite(p.sources)}` : ''}</p>`).join('\n    ')}
+  </section>`);
+  if (report.timeline?.length) {
+    const at = report.sections.findIndex((s) => s.id === 'people');
+    sections.splice(at < 0 ? sections.length : at, 0, `<section class="desk-report-part" id="report-timeline" aria-labelledby="report-timeline-title">
+    <h2 class="desk-h2" id="report-timeline-title">Timeline</h2>
+    <ol class="desk-report-timeline">${report.timeline.map((t) => `<li><time datetime="${escapeHtml(t.date)}">${escapeHtml(reportDate(t.date))}</time><p>${escapeHtml(t.text)} ${cite([t.source])}</p></li>`).join('')}</ol>
+  </section>`);
+  }
+  const words = reportWords(report);
+  const note = reportDepth(story) === 'brief'
+    ? `This is a brief. The sources The Desk could read support ${words.toLocaleString('en-US')} words of reporting.`
+    : `${words.toLocaleString('en-US')} words from ${new Set(report.evidence.map((e) => e.url)).size} source${new Set(report.evidence.map((e) => e.url)).size === 1 ? '' : 's'}. The AI personas’ opinions are in their own section below.`;
+  const writtenOn = String(report.authoredBy?.at || '').slice(0, 10);
+  const added = writtenOn > day.date ? ` The Desk added this report on ${reportDate(writtenOn)}, after the original story.` : '';
+  return `<section class="desk-body desk-report" id="report" aria-label="Studio report" data-report-words="${words}" data-untrusted-content>
+  <p class="desk-report-note">${note}${added}</p>
+  ${sections.join('\n  ')}
+  </section>`;
+}
+
+/** S429: what changed after publication, dated and at the top, never a silent edit. */
+function correctionNotes(story) {
+  return (story.corrections || []).map((c) => `<p class="desk-correction"><strong>Correction, ${escapeHtml(reportDate(c.date))}:</strong> ${escapeHtml(c.text)}</p>`).join('\n  ');
+}
+
+/** Latest recorded change to the article: a report added later, or a correction. */
+function modifiedAt(story, published) {
+  return [published, story.report?.authoredBy?.at, ...(story.corrections || []).map((c) => c.date)].filter(Boolean).sort().at(-1);
+}
+
+/** The passages behind the report, quoted from the pages The Desk read. */
+function reportEvidence(story) {
+  const byUrl = new Map();
+  for (const e of story.report.evidence) byUrl.set(e.url, [...(byUrl.get(e.url) || []), e]);
+  return `<details class="desk-panel desk-transcript desk-report-evidence" id="report-evidence" data-untrusted-content><summary>Source passages behind the report</summary>
+  <ul>${[...byUrl].map(([url, rows]) => `<li><a class="desk-source" href="${escapeHtml(url)}" rel="noopener" target="_blank">${escapeHtml(rows[0].title ? `${rows[0].publisher}: ${rows[0].title}` : rows[0].publisher)} ↗</a>${rows.map((r) => `<blockquote><p>${escapeHtml(r.excerpt)}</p></blockquote>`).join('')}</li>`).join('')}</ul></details>`;
+}
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function reportDate(value) {
+  const [year, month, day] = value.split('-');
+  if (!month) return year;
+  return `${MONTH_NAMES[Number(month) - 1]}${day ? ` ${Number(day)},` : ''} ${year}`;
+}
+
+/** S429: one question to every persona, each answered in its own model call. */
+function ballotSection(story) {
+  const { ballot } = story;
+  if (!ballot) return '';
+  const sum = ballotSummary(ballot);
+  const NAMES = { yes: 'Yes', no: 'No', abstain: 'Abstained' };
+  const rebuttalsTo = (id) => (ballot.rebuttals || []).filter((r) => r.to === id);
+  const result = sum.majority ? `${NAMES[sum.majority]} leads ${Math.max(sum.yes, sum.no)} to ${Math.min(sum.yes, sum.no)}` : `Tied ${sum.yes} to ${sum.no}`;
+  const rows = ['yes', 'no', 'abstain'].flatMap((choice) => ballot.votes.filter((v) => v.choice === choice)).map((v) => {
+    const persona = personaById(v.personaId);
+    const replies = rebuttalsTo(v.personaId).map((r) => `<p class="desk-ballot-reply"><strong>${personaNameLink(personaById(r.personaId))} replies:</strong> ${escapeHtml(r.text)}</p>`).join('');
+    return `<li data-persona="${escapeHtml(persona.id)}" data-vote="${v.choice}"><p class="desk-ballot-who">${personaPortrait(persona)}${personaNameLink(persona)}<span class="desk-role-chip">AI persona</span><strong class="desk-ballot-choice">${NAMES[v.choice]}${sum.dissent.includes(v.personaId) ? ' · dissent' : ''}</strong></p>
+      <p>${escapeHtml(v.reason)}</p><p class="desk-ballot-doubt"><strong>Least sure about:</strong> ${escapeHtml(v.uncertainty)}</p>${replies}</li>`;
+  }).join('\n');
+  const silent = sum.noResponse.length ? ` No usable answer came back from ${listNames(sum.noResponse.map((id) => escapeHtml(personaById(id).name)))}.` : '';
+  const models = [...new Set(ballot.votes.map((v) => v.model))];
+  return `<section class="desk-section desk-ballot" id="persona-vote" aria-labelledby="desk-ballot-title" data-untrusted-content>
+  <h2 class="desk-h2" id="desk-ballot-title">The Persona Vote</h2>
+  <p class="desk-ballot-q">${escapeHtml(ballot.question)}</p>
+  <p class="desk-ballot-result"><strong>${result}</strong>${sum.abstain ? `, with ${sum.abstain} abstaining` : ''}. ${sum.voted} of ${sum.eligible} personas answered.${silent}</p>
+  <ul class="desk-ballot-votes">${rows}</ul>
+  <p class="desk-section-note">Each persona answered in a separate request and could not see the other votes. Replies were written afterward. All of them run on ${models.length === 1 ? 'the same AI model' : `${models.length} AI models`}, so agreement here is not independent confirmation. This vote is commentary and did not change the report.</p>
+  </section>`;
 }
 
 function newsBrief(story, day) {
@@ -1037,6 +1131,7 @@ function buildStoryPage(day, story) {
   const supersededUrl = story.supersededBy ? `${PROD}${story.supersededBy}` : null;
   const head = chromeHead({
     title: storyTitle(story.headline),
+    inlineCss: story.report || story.ballot || story.corrections ? REPORT_CSS : '',
     description: metaDescription(story),
     canonical: supersededUrl || url,
     ogImage: image,
@@ -1069,15 +1164,20 @@ function buildStoryPage(day, story) {
   const hasPredictions = (story.predictions || []).length > 0;
   const hasTranscript = (story.transcript || []).some((t) => t.text);
   const argumentLabel = (story.stances || []).length === 1 ? 'More from the desk' : 'The rest of the argument';
+  const { report } = story;
   const tocSections = [
-    ['story', 'The story'],
+    ...(report ? report.sections.map((s) => [`report-${s.id}`, REPORT_SECTIONS.find((r) => r.id === s.id).name]) : []),
+    ['story', report ? 'What the personas think' : 'The story'],
     ['positions', 'The Desk’s Take'],
+    ...(story.ballot ? [['persona-vote', 'The Persona Vote']] : []),
     ['sources', 'Where This Came From'],
     ...(hasPredictions ? [['predictions', 'What they are betting on']] : []),
     ...(hasTranscript ? [['argument', argumentLabel]] : []),
   ];
   const edition = story.edition ? (EDITIONS.find((e) => e.id === story.edition)?.name || story.edition) : '';
-  const kickerParts = [edition, day.date, formatFor(story).name, storyBadge(story, day)].filter(Boolean).map((part) => escapeHtml(part));
+  // A story with a report is named for the report. Otherwise the persona format names it.
+  const kind = { report: 'Full Report', brief: 'Brief', none: formatFor(story).name }[reportDepth(story)];
+  const kickerParts = [edition, day.date, kind, storyBadge(story, day)].filter(Boolean).map((part) => escapeHtml(part));
   const followUp = followUpLine(story);
   const researchLinks = discoverySources(story);
   return `${head}<main id="main-content" class="desk-shell"><article class="desk-article">
@@ -1087,22 +1187,26 @@ function buildStoryPage(day, story) {
   <p class="desk-article-deck">${escapeHtml(story.hook)}</p>
 ${followUp ? `  ${followUp}\n` : ''}${isDiscoveryStory(story) ? `  ${discoveryLine(story)}\n` : ''}
   ${bylineRow(story, day, stats)}
-  </header>
+${story.corrections?.length ? `  ${correctionNotes(story)}\n` : ''}  </header>
 ${day.simulated ? PREVIEW_BANNER : ''}
 ${supersededUrl ? `  <div class="desk-superseded"><strong>Superseded edition.</strong> This story first ran on the Desk — this page is a later re-run kept for the record. <a href="${escapeHtml(story.supersededBy)}">Read the canonical edition →</a></div>` : ''}
   ${storyOverview(story)}
   ${artworkStage(story, day)}
   ${satireStage(story, day)}
-  ${newsBrief(story, day)}
-  ${storyToc(tocSections)}
-  <section class="desk-body" id="story" aria-label="The story" data-untrusted-content>${bodyHtml(story)}</section>
+${report ? `  ${storyToc(tocSections)}
+  ${studioReport(story, day)}
+  ${reportEvidence(story)}
+  <details class="desk-personas" id="personas" open><summary><span>What the AI personas think</span><span class="desk-personas-state" aria-hidden="true"></span></summary>
+  <p class="desk-section-note">Opinion from fictional AI characters. Close this panel to read the report alone.</p>` : `  ${newsBrief(story, day)}
+  ${storyToc(tocSections)}`}
+  <section class="desk-body" id="story" aria-label="${report ? 'Persona discussion' : 'The story'}" data-untrusted-content>${bodyHtml(story)}</section>
   <section class="desk-section" id="positions" aria-labelledby="desk-positions-title">
   <h2 class="desk-h2" id="desk-positions-title">The Desk’s Take</h2>
   <p class="desk-section-note">What deserves your attention? The personas argue the practical impact, the evidence and the gaps. Their positions are opinions. See the source record below.</p>
   ${pulseBar(story, day, heat, stats)}
   ${story.stances.map(stanceCard).join('\n')}
   </section>
-  <section class="desk-section" id="sources" aria-labelledby="desk-sources-title">
+${story.ballot ? `  ${ballotSection(story)}\n` : ''}${report ? '  </details>\n' : ''}  <section class="desk-section" id="sources" aria-labelledby="desk-sources-title">
   <h2 class="desk-h2" id="desk-sources-title">Where This Came From</h2>
   <p class="desk-section-note">Every factual claim in the piece, linked to the source it came from. Open a receipt to copy its verifiable id and hash.</p>
   <ol class="desk-panel desk-facts">${facts}</ol>
@@ -1370,6 +1474,7 @@ function buildArchiveIndexPage() {
   const head = chromeHead({
     title: 'The Desk archive · VaultSpark Studios',
     ogTitle: 'The Desk archive',
+    inlineCss: ARCHIVE_CSS,
     description: 'Browse every published edition of The Desk by month, with direct links to the original sourced stories.',
     canonical: url,
     ogImage: `${PROD}/assets/og/og-news-archive.png`,
@@ -1383,12 +1488,21 @@ function buildArchiveIndexPage() {
     const stories = monthDays.reduce((sum, day) => sum + day.stories.filter((story) => !story.supersededBy).length, 0);
     return `<li><a class="desk-panel desk-archive-month" href="/news/archive/${month}/"><strong>${monthLabel(month)}</strong><span>${monthDays.length} edition${monthDays.length === 1 ? '' : 's'} · ${stories} stor${stories === 1 ? 'y' : 'ies'}</span><span aria-hidden="true">→</span></a></li>`;
   }).join('');
+  // S429 (CANON-042): one page that links every story, so the footer's archive
+  // link genuinely reaches all of them. Months stay closed to keep it scannable.
+  const headlines = archiveMonths.map((month, index) => {
+    const rows = publishedDays.filter((day) => day.date.startsWith(month)).flatMap((day) => day.stories.filter((story) => !story.supersededBy)
+      .map((story) => `<li><a href="/news/${day.date}/${story.slug}/">${escapeHtml(story.headline)}</a><span class="desk-archive-meta">${escapeHtml(reportDate(day.date))}</span></li>`));
+    return `<details class="desk-archive-headlines"${index === 0 ? ' open' : ''}><summary>${monthLabel(month)} <span>${rows.length} stor${rows.length === 1 ? 'y' : 'ies'}</span></summary><ol class="desk-archive-stories">${rows.join('')}</ol></details>`;
+  }).join('\n    ');
   return `${head}<main id="main-content" class="desk-shell"><section class="desk-wrap desk-archive">
     <p class="desk-kicker"><a href="/news/">The Desk</a> · Archive</p>
     <h1 class="desk-display">Every edition.<br><em>On the record.</em></h1>
     <p class="desk-deck">Read the original stories by publication month. The latest seven editions also appear on <a href="/news/">The Desk homepage</a>.</p>
     ${AI_BANNER}
     <ul class="desk-archive-months">${months}</ul>
+    <h2 class="desk-h2" id="all-headlines">Every headline</h2>
+    ${headlines}
     ${DISCLOSURE}
   </section></main>${chromeFoot('../../')}`;
 }

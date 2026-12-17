@@ -1,4 +1,4 @@
-# Canon Adoption — VaultSparkStudios.github.io
+# Canon Adoption — vaultsparkstudios.github.io
 
 > ACTIVELY CHECKED against the live `vaultspark-studio-ops/docs/STUDIO_CANON.md` (founder directive S183).
 > Refresh: `node ../vaultspark-studio-ops/scripts/check-canon-adoption.mjs --project . --write`.
@@ -49,7 +49,7 @@ Audience: public-live · Live ACTIVE canons: 59 · Pending review: 8
 | CANON-039 | Build-It-Ourselves, Internal-First, OSS-Research Discipline  | adopted | Own scripts/generators; internal-first; OSS researched before adopt. |
 | CANON-040 | Agent-Deployed Migrations (AI agents apply database/infra mi | adopted | Supabase migrations applied by agent behind safety gates. |
 | CANON-041 | Website Mobile Parity + Elite Visual Craft (full desktop↔mob | adopted | `check-mobile-contracts` gate; 100dvh sheet drawer; desktop↔mobile parity. |
-| CANON-042 | Studio Branding System: approved usages, DBA rule, and the e | adopted | Elite auto-updating footer; `update-footer.mjs` 96-page propagation; DBA rule observed. |
+| CANON-042 | Studio branding, legal credit and complete footer resources  | adopted | Elite auto-updating footer; `update-footer.mjs` 96-page propagation; DBA rule observed. |
 | CANON-043 | Baseline repository security hygiene (free-tier: Dependabot  | adopted | Dependabot ✓ (`.github/dependabot.yml`) + **`SECURITY.md` added S219** + GitHub secret scanning + supply-chain gate. |
 | CANON-044 | In-session task scaffolding (Phase/Wave lists), reconciled a | adopted | TaskCreate Phase/Wave lists, reconciled at closeout. |
 | CANON-045 | Obelisk is the unified studio identity + auth plane (one stu | review | `assets/identity.js` wrapper ready (one-line rollback); Obelisk signup/auth migration in flight (see CANON-021). |

@@ -8,9 +8,9 @@
       "format": "quick",
       "kind": "trending",
       "edition": "close",
-      "headline": "GPT-6.3 Astra Released",
-      "hook": "OpenAI's new flagship is here",
-      "tldr": "OpenAI releases GPT-6.3 Astra with 67.3% on Terminal-Bench 4.1, same price as before, but what does it mean for you?",
+      "headline": "GPT-6.3 Astra’s Benchmark Lead Is Narrow, and the Outside Tests Are Mixed",
+      "hook": "OpenAI reports 67.3% on Terminal-Bench 4.1. That puts it about one task ahead of its rivals.",
+      "tldr": "OpenAI reports that GPT-6.3 Astra scored 67.3% on Terminal-Bench 4.1 and keeps the same list price for ordinary requests. Its lead on that test is small. Outside evaluators confirm low costs, and they also found weak spots.",
       "facts": [
         {
           "text": "OpenAI released GPT-6.3 Astra, its new flagship for coding, design and professional work.",
@@ -30,7 +30,7 @@
           "horizon": 2,
           "verdict": "underhyped",
           "confidence": 0.8,
-          "position": "GPT-6.3 Astra unlocks new possibilities",
+          "position": "The long-running mode matters more than the benchmark score",
           "sources": [
             "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/"
           ]
@@ -41,7 +41,7 @@
           "horizon": 0,
           "verdict": "fair",
           "confidence": 0.5,
-          "position": "Same price, new features, but who's paying?",
+          "position": "The list price held, but long jobs can still run up a bill",
           "sources": [
             "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/"
           ]
@@ -51,29 +51,29 @@
       "transcript": [
         {
           "personaId": "rex",
-          "text": "You are going to see this new GPT-6.3 Astra change the game, it's a total paradigm shift!"
+          "text": "You are going to see people stop arguing over a point and start asking what it can finish overnight."
         },
         {
           "personaId": "dot",
-          "text": "$8/$40 API pricing, that's what matters."
+          "text": "$8/$40 for ordinary requests. Long ones cost more. Read that line first."
         }
       ],
       "memeLine": {
-        "text": "'Astra' is Greek for 'star', but will it shine?",
+        "text": "A photo finish is still a finish. Check the photo.",
         "personaId": "rex"
       },
       "body": [
         {
           "voice": "rex",
-          "text": "OpenAI's new flagship, GPT-6.3 Astra, is a major release, and you are going to see it make waves in the coding and design world. With a 24-hour persistent reasoning mode, it's a total game-changer. This new feature will allow for more complex tasks to be completed, and you are going to see a significant impact on professional work."
+          "text": "OpenAI reports 67.3% on Terminal-Bench 4.1, and I will take the win for what it is: a narrow one. The 24-hour persistent reasoning mode is the part I would watch. You are going to see people hand over whole jobs and come back the next day, and that changes how professional work gets planned."
         },
         {
           "voice": "dot",
-          "text": "The price remains the same, $8/$40 API pricing, but the new features are what's interesting. Who's going to pay for this, though? The cost of using GPT-6.3 Astra will be a major factor in its adoption."
+          "text": "The price stays at $8/$40 for ordinary requests. Very long requests cost more. Same price is not the same bill, because a model that works for 24 hours has 24 hours to spend. Set a limit before you start it."
         },
         {
           "voice": "rex",
-          "text": "The Overhang: this new release unlocks new possibilities for professional work, and you are going to see new applications and use cases emerge. It's not just about the tech, it's about what you can do with it. You are going to see developers and designers pushing the limits of what's possible with GPT-6.3 Astra."
+          "text": "The Overhang: for years the question was whether a model could finish a hard job at all. Now several can, and the gap between them is getting small. You are going to see the choice move from which model is smartest to which one you can afford to leave running."
         }
       ],
       "visual": {
@@ -125,7 +125,7 @@
           "artSource": "data/news-desk/art/2026-12-13--openai-releases-gpt-6-3-astra-67-3-on--satire.png",
           "kind": "satire-cartoon",
           "alt": "AI-generated satirical cartoon in REX’s big-declaration style. A bold cartoon shows an over-confident announcement in front of a steep rising curve: the tendency to overhype new releases with flashy press conferences and vague promises, and but what about the actual cost and real-world applications?.",
-          "caption": "'Astra' is Greek for 'star', but will it shine?",
+          "caption": "A photo finish is still a finish. Check the photo.",
           "persona": "rex",
           "register": "declare",
           "caricature": false,
@@ -147,7 +147,377 @@
         "attempt": 2,
         "at": "2026-12-13T18:26:40.162Z",
         "route": "cloudflare-workers-ai-free"
-      }
+      },
+      "report": {
+        "version": 1,
+        "recap": "OpenAI reports that GPT-6.3 Astra scored 67.3% on Terminal-Bench 4.1, a set of 66 difficult computer tasks, ahead of the 65.8% it lists for two Anthropic models. The lead is narrow. OpenAI published nine comparisons in all. Five use benchmarks run by two outside evaluators, Vals AI and Artificial Analysis, and one is OpenAI's internal test. Those evaluators place the model first and second on their own overall rankings. They also record weaknesses in factual reliability, tax research and some bug fixing.",
+        "sections": [
+          {
+            "id": "happened",
+            "heading": "What the 67.3% figure counts",
+            "paragraphs": [
+              {
+                "text": "Terminal-Bench 4.1 asks an artificial intelligence (AI) agent to finish long jobs on a computer using typed commands. Its 66 tasks cover software, science, machine learning, operations, hardware, security and media. A task earns credit only if the final result passes every check, with nothing for partial work. The median task is estimated to need 4 hours from a human expert.",
+                "sources": [
+                  "https://www.vals.ai/benchmarks/terminal-bench-4-1"
+                ]
+              },
+              {
+                "text": "OpenAI's launch table lists GPT-6.3 Astra at 67.3% and $4.40 per task. It shows 65.8% for both Claude Opus 5.5 and Claude Fable 5.2, at $14.30 and $49.98, and 61.2% for Google's Gemini 4 Neon at $5.82. The older GPT-6.2 Astra stands at 62.12% on the public leaderboard.",
+                "sources": [
+                  "https://openai.com/index/introducing-gpt-6-3-astra/",
+                  "https://capitalandcompute.net/blog/terminal-bench-4-1/"
+                ]
+              },
+              {
+                "text": "The new model's lead over the two Claude models is 1.5 points. On a test of 66 tasks, that is roughly the value of one task. The public leaderboard attaches a 95% confidence range of plus or minus 2.85 points to Fable's score, so the gap alone does not settle which model is better at this work.",
+                "sources": [
+                  "https://www.siliconreport.com/gpt-6-3-astra-vs-claude-fable-5-2-gemini-4",
+                  "https://capitalandcompute.net/blog/terminal-bench-4-1/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "background",
+            "heading": "Who ran which test",
+            "paragraphs": [
+              {
+                "text": "OpenAI's table mixes several kinds of evidence. Vals AI, an evaluation company, produces the Vals Index and the code migration test. Artificial Analysis, another evaluator, runs the AA Intelligence Index, FrontierCode-AA and the legal agent test, and says it conducts its evaluations independently. The data science row is labeled internal, which makes it OpenAI's own test.",
+                "sources": [
+                  "https://openai.com/index/introducing-gpt-6-3-astra/",
+                  "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+                  "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+                  "https://artificialanalysis.ai/models/gpt-6-3-astra"
+                ]
+              },
+              {
+                "text": "The Terminal-Bench row carries no note in the announcement saying who ran GPT-6.3 Astra, so this report treats it as a vendor-reported result. The benchmark itself is an open-source community project. Version 4.1 changed the grading code, partly to make cheating harder, and left the tasks alone.",
+                "sources": [
+                  "https://openai.com/index/introducing-gpt-6-3-astra/",
+                  "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+                  "https://capitalandcompute.net/blog/terminal-bench-4-1/"
+                ]
+              },
+              {
+                "text": "The table also leaves out a higher score. Capital & Compute's reading of the public leaderboard, which does not yet include GPT-6.3 Astra, puts GitHub's Copilot Fusion first at 71.21%.",
+                "sources": [
+                  "https://capitalandcompute.net/blog/terminal-bench-4-1/",
+                  "https://openai.com/index/introducing-gpt-6-3-astra/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "people",
+            "heading": "What developers and professionals can take from it",
+            "paragraphs": [
+              {
+                "text": "Developers who can test the output have the strongest case for using the model. Vals found that it beat the best previous score on nine of 23 benchmarks, and six of those nine are graded by tests or proof checks that let the model see whether its work is right. Its advice is to start at the High setting and move to Max for long builds or tasks where failure is costly.",
+                "sources": [
+                  "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation"
+                ]
+              },
+              {
+                "text": "Some jobs showed the opposite pattern. On bugs reported with screenshots, Vals measured 43.1%, far below the previous best of 70.2%. Tax professionals have reason for caution too: the model scored 31.0% on tax research against an earlier high of 54.9%.",
+                "sources": [
+                  "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation"
+                ]
+              },
+              {
+                "text": "For lawyers, the 17.5% legal score needs context. Artificial Analysis gives credit only when the work meets every item on a grading list and contains no material invented fact. The score beats the 7.2% listed for Fable 5.2, and it still means the model fell short of that standard on most of the assignments.",
+                "sources": [
+                  "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+                  "https://openai.com/index/introducing-gpt-6-3-astra/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "readings",
+            "heading": "Outside tests support the cost claim and complicate the rest",
+            "paragraphs": [
+              {
+                "text": "The favorable reading starts with efficiency. Artificial Analysis measured $6.13 per task on its general index, against $26.54 for Fable 5.2, with about one-sixth of the output tokens, the units of text a model writes. Vals ranked the model first on its own index at 71.74%, ahead of Fable 5.2 at 70.35%. Vals ran Fable at its High setting and Astra at Max, so the two settings were not the same.",
+                "sources": [
+                  "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+                  "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation"
+                ]
+              },
+              {
+                "text": "The cautious reading comes from the same evaluators. Artificial Analysis keeps Fable 5.2 in first place, 65 to 64. It also reports that the model abstains less often when it does not know, so more of its replies are confident guesses that prove wrong. OpenAI's Codex tool running GPT-6.3 Astra placed fifth on the firm's index of coding agents.",
+                "sources": [
+                  "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+                ]
+              },
+              {
+                "text": "Developer Flavio Copes offers a smaller, hands-on data point. His usual tasks could no longer separate the leading models, so he wrote harder ones. The new model passed all 64 hidden checks while using 1,031 reasoning tokens, compared with 2,136 for GPT-6.2 Astra. That is one person's test on four coding jobs.",
+                "sources": [
+                  "https://flaviocopes.com/gpt-6-3-astra/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "unknown",
+            "heading": "Scores that do not line up",
+            "paragraphs": [
+              {
+                "text": "Published results differ by setting and by tester. On Terminal-Bench-Science, OpenAI lists 78.9%, while Artificial Analysis reports 83% at maximum effort and 79% in the long-running persistent mode. Artificial Analysis also shows 63.6% on Terminal-Bench 4.1 for the persistent version. The sources do not fully explain why these numbers diverge from OpenAI's.",
+                "sources": [
+                  "https://openai.com/index/introducing-gpt-6-3-astra/",
+                  "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+                  "https://artificialanalysis.ai/models/gpt-6-3-astra"
+                ]
+              },
+              {
+                "text": "A separate OpenAI result happens to share the headline number. The company says the model scored 67.3% at maximum effort on a set of mathematical research problems, rising to 78.5% when given up to 24 hours for each one. Silicon Report notes that the announcement does not name the problems, which leaves outsiders without a way to check the claim.",
+                "sources": [
+                  "https://openai.com/index/introducing-gpt-6-3-astra/",
+                  "https://www.siliconreport.com/gpt-6-3-astra-persistent-mode-audio-video"
+                ]
+              },
+              {
+                "text": "Costs depend on the method as well. OpenAI's $49.98 for Fable on Terminal-Bench covers each attempt, whether or not it succeeded. Capital & Compute divides the public leaderboard's total spending by tasks solved and gets $76.00. Readers should check which method a chart uses before comparing models.",
+                "sources": [
+                  "https://openai.com/index/introducing-gpt-6-3-astra/",
+                  "https://capitalandcompute.net/blog/terminal-bench-4-1/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "heading": "More runs, and a harder test without a date",
+            "paragraphs": [
+              {
+                "text": "Vals says models it evaluates on Terminal-Bench 4.1 from now on will get fresh runs on the same 66 tasks. Earlier scores carried over to its page came from regrading work done for the previous version.",
+                "sources": [
+                  "https://www.vals.ai/benchmarks/terminal-bench-4-1"
+                ]
+              },
+              {
+                "text": "A fifth generation of the benchmark is planned. Capital & Compute, which tracks the leaderboard, says it has no release date.",
+                "sources": [
+                  "https://capitalandcompute.net/blog/terminal-bench-4-1/"
+                ]
+              }
+            ]
+          }
+        ],
+        "timeline": [
+          {
+            "date": "2026-11-03",
+            "text": "Terminal-Bench 4.1 is published with the same tasks and revised grading code.",
+            "source": "https://capitalandcompute.net/blog/terminal-bench-4-1/"
+          },
+          {
+            "date": "2026-12-11",
+            "text": "Artificial Analysis posts its own results on the day of the launch.",
+            "source": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+            "publisher": "OpenAI",
+            "title": "Introducing GPT-6.3 Astra",
+            "kind": "primary",
+            "excerpt": "Terminal-Bench 4.1 Agentic coding 67.3% $4.40 65.8% $14.30 65.8% $49.98 61.2% $5.82 FrontierCode-AA 2.0 Agentic coding 48.4% $7.78 46.9% $13.46 48.8% $43.37 44.4% $8.65"
+          },
+          {
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+            "publisher": "OpenAI",
+            "title": "Introducing GPT-6.3 Astra",
+            "kind": "primary",
+            "excerpt": "Terminal-Bench-Science 0.1 Scientific research 78.9% $10.28 63.3% $23.21 74.6% — 70.5% — Harvey Legal Agent Benchmark-AA v1.1 Multi-step legal tasks 17.5% $13.22 4.2% $17.93 7.2% $39.84 5.8% $7.57"
+          },
+          {
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+            "publisher": "OpenAI",
+            "title": "Introducing GPT-6.3 Astra",
+            "kind": "primary",
+            "excerpt": "Given up to 24 hours per problem, GPT‑6.3 Astra in persistent mode scored 78.5% on a set of difficult mathematical research problems that were open when first posed, up from 67.3% at max effort."
+          },
+          {
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+            "publisher": "OpenAI",
+            "title": "Introducing GPT-6.3 Astra",
+            "kind": "primary",
+            "excerpt": "Data Science (internal) Business data analysis 51.0% $13.83 38.9% $15.74 43.5% $42.31 45.7% $5.24"
+          },
+          {
+            "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+            "publisher": "Vals AI",
+            "title": "Terminal-Bench 4.1",
+            "kind": "primary",
+            "excerpt": "Version 4.1 keeps the 66 community-contributed, maintainer-reviewed tasks of Terminal-Bench 4.0 and updates their verifiers."
+          },
+          {
+            "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+            "publisher": "Vals AI",
+            "title": "Terminal-Bench 4.1",
+            "kind": "primary",
+            "excerpt": "the median task is estimated at 4 hours of expert work, and the range runs from under an hour to 60 hours"
+          },
+          {
+            "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+            "publisher": "Vals AI",
+            "title": "Terminal-Bench 4.1",
+            "kind": "primary",
+            "excerpt": "A model must pass the verifier’s full test suite to get any credit for a task — there is no partial credit."
+          },
+          {
+            "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+            "publisher": "Vals AI",
+            "title": "Terminal-Bench 4.1",
+            "kind": "primary",
+            "excerpt": "models we evaluate on 4.1 from now on get fresh agent runs on the same 66 tasks, graded by the 4.1 verifiers"
+          },
+          {
+            "url": "https://capitalandcompute.net/blog/terminal-bench-4-1/",
+            "publisher": "Capital & Compute",
+            "title": "Terminal-Bench 4.1: What Changed and Who Leads Now",
+            "kind": "reporting",
+            "excerpt": "Claude Opus 5.5 (max) Claude Code 65.76% 3.11 217/330 $4,718.65 $21.74 Claude Fable 5.2 (max) Claude Code 65.76% 2.85 217/330 $16,492.76 $76.00"
+          },
+          {
+            "url": "https://capitalandcompute.net/blog/terminal-bench-4-1/",
+            "publisher": "Capital & Compute",
+            "title": "Terminal-Bench 4.1: What Changed and Who Leads Now",
+            "kind": "reporting",
+            "excerpt": "GPT-6.2 Astra (max) Codex 62.12% 2.30 205/330 $1,409.14 $6.87"
+          },
+          {
+            "url": "https://capitalandcompute.net/blog/terminal-bench-4-1/",
+            "publisher": "Capital & Compute",
+            "title": "Terminal-Bench 4.1: What Changed and Who Leads Now",
+            "kind": "reporting",
+            "excerpt": "GitHub Copilot Fusion at max effort, at 71.21% with a 95% confidence half-width of 2.88 points."
+          },
+          {
+            "url": "https://capitalandcompute.net/blog/terminal-bench-4-1/",
+            "publisher": "Capital & Compute",
+            "title": "Terminal-Bench 4.1: What Changed and Who Leads Now",
+            "kind": "reporting",
+            "excerpt": "Is Terminal-Bench 5.0 coming? Eventually, but there is no date."
+          },
+          {
+            "url": "https://www.siliconreport.com/gpt-6-3-astra-vs-claude-fable-5-2-gemini-4",
+            "publisher": "Silicon Report",
+            "title": "GPT-6.3 Astra vs Claude Fable 5.2 vs Gemini 4 Neon: benchmarks compared test by test",
+            "kind": "reporting",
+            "excerpt": "Several of the new model's wins are also narrow: 1.3 points on the Vals Index, 1.5 on Terminal-Bench 4.1 and 2.7 on DeepFinance."
+          },
+          {
+            "url": "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+            "publisher": "Vals AI",
+            "title": "GPT-6.3 Astra tops the Vals Index. How should you use it?",
+            "kind": "primary",
+            "excerpt": "At Max, GPT-6.3 Astra scored 71.74% on the Vals Index . The previous leader, Claude Fable 5.2 at High, scored 70.35%."
+          },
+          {
+            "url": "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+            "publisher": "Vals AI",
+            "title": "GPT-6.3 Astra tops the Vals Index. How should you use it?",
+            "kind": "primary",
+            "excerpt": "At Max, Astra beat the previous best score on 9 of 23 benchmarks and tied it on one. Six of the nine are graded by tests or proof checks, where the model can run something to see whether it is right."
+          },
+          {
+            "url": "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+            "publisher": "Vals AI",
+            "title": "GPT-6.3 Astra tops the Vals Index. How should you use it?",
+            "kind": "primary",
+            "excerpt": "including tax research (31.0%, previous best 54.9%) and bugs reported with screenshots (43.1%, previous best 70.2%)"
+          },
+          {
+            "url": "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+            "publisher": "Vals AI",
+            "title": "GPT-6.3 Astra tops the Vals Index. How should you use it?",
+            "kind": "primary",
+            "excerpt": "Start at High, move to Max for builds that run for hours and for tasks where a failed attempt is costly, and use Low only for short tasks with a clear answer."
+          },
+          {
+            "url": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+            "publisher": "Artificial Analysis",
+            "title": "Harvey LAB-AA v1.1 Benchmark",
+            "kind": "primary",
+            "excerpt": "The headline score is the Hallucination-Gated All-Pass Rate, which credits a task only when the deliverables satisfy every rubric criterion and contain no material hallucination, averaged across the three judges."
+          },
+          {
+            "url": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+            "publisher": "Artificial Analysis",
+            "title": "Harvey LAB-AA v1.1 Benchmark",
+            "kind": "primary",
+            "excerpt": "All evaluations are conducted independently by Artificial Analysis."
+          },
+          {
+            "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+            "publisher": "Artificial Analysis",
+            "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task",
+            "kind": "primary",
+            "excerpt": "At max it costs $6.13 per Intelligence Index task against $26.54 for Claude Fable 5.2, and uses ~6x fewer output tokens"
+          },
+          {
+            "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+            "publisher": "Artificial Analysis",
+            "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task",
+            "kind": "primary",
+            "excerpt": "With max effort, GPT-6.3 Astra gains 2 points over GPT-6.2 Astra to 64, behind only Claude Fable 5.2 (65) and still ahead of Gemini 4 Neon (62)"
+          },
+          {
+            "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+            "publisher": "Artificial Analysis",
+            "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task",
+            "kind": "primary",
+            "excerpt": "GPT-6.3 Astra knows slightly less than GPT-6.2 Astra but abstains less often, so more of its answers are confident guesses that turn out to be wrong"
+          },
+          {
+            "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+            "publisher": "Artificial Analysis",
+            "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task",
+            "kind": "primary",
+            "excerpt": "It doesn't help everywhere: in Terminal-Bench-Science, GPT-6.3 Astra scores 79% in persistent reasoning, 4 points below max (83%), though still ahead of GPT-6.2 Astra (78%)"
+          },
+          {
+            "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+            "publisher": "Artificial Analysis",
+            "title": "GPT-6.3 Astra: Intelligence, Performance & Price Analysis",
+            "kind": "primary",
+            "excerpt": "Terminal-Bench 4.1 (63.6%) Terminal-Bench-Science 0.1 (79.0%)"
+          },
+          {
+            "url": "https://flaviocopes.com/gpt-6-3-astra/",
+            "publisher": "Flavio Copes",
+            "title": "A deep dive into GPT-6.3 Astra",
+            "kind": "reporting",
+            "excerpt": "Across my four hard coding tasks below, 6.3 Astra passed all 64 hidden tests while burning half as many reasoning tokens as 6.2 Astra ( 1,031 vs 2,136 )."
+          },
+          {
+            "url": "https://www.siliconreport.com/gpt-6-3-astra-persistent-mode-audio-video",
+            "publisher": "Silicon Report",
+            "title": "GPT-6.3 Astra persistent mode and audio and video understanding, explained",
+            "kind": "reporting",
+            "excerpt": "Both tests are OpenAI's, and the announcement does not name the math problems."
+          }
+        ],
+        "authoredBy": {
+          "model": "claude-fable-5-2",
+          "route": "studio-session",
+          "at": "2026-12-17T20:04:52.594Z"
+        }
+      },
+      "revisedBy": {
+        "model": "claude-fable-5-2",
+        "route": "studio-session",
+        "at": "2026-12-17T20:09:46.149Z"
+      },
+      "corrections": [
+        {
+          "date": "2026-12-17",
+          "text": "The original version did not say that the 67.3% score is OpenAI’s own reported result, or that very long requests cost more than the listed price."
+        }
+      ]
     },
     {
       "slug": "the-nantucket-gray-vs-anom-0048",

@@ -197,7 +197,7 @@ Use `docs/INTERNAL_TOOLS.md` before building, `ops.mjs cap "<intent>"` before de
 
 For a project-specific visual starting point, consult the scaffold `patterns.json` and `website-theme-tokens.css` referenced in **docs/AGENT_ACTION_REFERENCE.md**; adapt them to the project's SOUL.
 
-Load **docs/AGENT_ACTION_REFERENCE.md → Public-facing project requirements** before public UI, identity or release work. All applicable CANON-006/007/008/011/029/030/041/045/047/048/051/053/054/055/056 gates still apply: branding/legal/contact, free-tier cost, sitemap and agent access, Obelisk identity, staging, themes/mobile/performance, security and surface follow-through. SPARKED requires founder approval. CANON-053 is mandatory during UI work: real before/after images, desktop/mobile, every theme/touched state, inspect/fix/recapture and hash-bound visual receipt. Private media work uses its medium-specific checker; missing footage/rights/export review is nonpassing and proof is not publishing permission. Public pushes load the sanitization protocol; exclude secrets, CDR, private strategy/lore and local paths.
+Load **docs/AGENT_ACTION_REFERENCE.md → Public-facing project requirements** before public UI, identity or release work. All applicable CANON-006/007/008/011/029/030/041/042/045/047/048/051/053/054/055/056 gates still apply: branding/legal/contact, free-tier cost, sitemap and agent access, Obelisk identity, staging, themes/mobile/performance, security and surface follow-through. Include every public page in footer resources and repeat main header destinations directly on every footer. Verify `publicPages` against actual links with `check-footer-completeness.mjs`. SPARKED requires founder approval. CANON-053 is mandatory during UI work: real before/after images, desktop/mobile, every theme/touched state, inspect/fix/recapture and hash-bound visual receipt. Private media work uses its medium-specific checker; missing footage/rights/export review is nonpassing and proof is not publishing permission. Public pushes load the sanitization protocol; exclude secrets, CDR, private strategy/lore and local paths.
 
 ### Closeout — session owner
 
@@ -249,7 +249,7 @@ Follow SESSION_PROTOCOL §3 (Studio Ops also renders `render-closeout-checklist.
 - **CANON-039** · Build-It-Ourselves, Internal-First, OSS-Research Discipline
 - **CANON-040** · Agent-Deployed Migrations
 - **CANON-041** · Website Mobile Parity + Elite Visual Craft
-- **CANON-042** · Studio Branding System: approved usages, DBA rule, and the elite auto-updating footer
+- **CANON-042** · Studio branding, legal credit and complete footer resources on every page
 - **CANON-043** · Baseline repository security hygiene
 - **CANON-044** · In-session task scaffolding (Phase/Wave lists), reconciled at closeout
 - **CANON-045** · Obelisk is the unified studio identity + auth plane

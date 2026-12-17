@@ -1,26 +1,18 @@
 # Build Check Diagnostics
 
-Generated: 2026-12-12T03:20:19.629Z
-Receipt: `948a7976a064efad5673d2ec` · coverage 147/566 from step 420
+Generated: 2026-12-17T20:49:20.912Z
+Receipt: `ec864ff10ddd9dcf050e25bd` · coverage 2/569 from step 1
 
-Latest: **147/147** passed · failed 0 · total 375.8s
-Concentration: **21.9%** in step 561 · ratchet clear (>30% and ≥45s)
+Latest: **1/2** passed · failed 1 · total 395.6s
+Concentration: **90.3%** in step 1 · ratchet BREACHED (>30% and ≥45s)
 
 ## Slowest Steps
 
 | Step | Duration | Status | Command |
 |---:|---:|---:|---|
-| 561 | 82.4s | 0 | `node --test --test-concurrency=1 tests/provider-journey-credential.unit.spec.mjs tests/production-postflight.unit.spec.mjs tests/content-baseline.unit.spec.mjs tests/checkout-renewal-disclosure.unit.spec.mjs tests/desk-publication-boundary.unit.spec.mjs` |
-| 437 | 42.1s | 0 | `node scripts/check-build-gate-reachability.mjs` |
-| 556 | 34.4s | 0 | `node --test --test-concurrency=1 tests/desk-email-art.unit.spec.mjs tests/desk-workers-ai.unit.spec.mjs tests/desk-workers-ai-author.unit.spec.mjs tests/retained-content-overlay.unit.spec.mjs tests/news-source-budget.unit.spec.mjs` |
-| 526 | 22.1s | 0 | `node scripts/ingest-news-art.mjs --self-test` |
-| 566 | 20.4s | 0 | `node --test --test-concurrency=1 tests/account-chip-layout.unit.spec.mjs` |
-| 423 | 18.9s | 0 | `node scripts/check-postbuild-ordering.mjs --self-test` |
-| 557 | 14.2s | 0 | `node --test --test-concurrency=1 tests/visual-capture-source.unit.spec.mjs tests/theme-scroll-tiles.unit.spec.mjs tests/vault-pulse.unit.spec.mjs` |
-| 421 | 11.7s | 0 | `node scripts/check-workflow-git-depth.mjs --check` |
-| 447 | 9.9s | 0 | `node scripts/check-site-integrity.mjs` |
-| 432 | 8.2s | 0 | `node scripts/check-windows-hide.mjs` |
+| 1 | 357.3s | 0 | `node --test --test-concurrency=1 tests/staging-isolated-data.unit.spec.mjs tests/desk-report.unit.spec.mjs tests/staging-immutable.unit.spec.mjs tests/account-chip-authority.unit.spec.mjs tests/free-search-answers.unit.spec.mjs tests/portal-plan-state.unit.spec.mjs tests/portal-account-menu.unit.spec.mjs tests/free-plan-inference.unit.spec.mjs tests/membership-local-guide.unit.spec.mjs tests/ledger-rotation.unit.spec.mjs tests/staging-archive.unit.spec.mjs tests/offline-recovery.unit.spec.mjs tests/offline-navigation.unit.spec.mjs tests/deploy-parity.unit.spec.mjs tests/news-article-css.unit.spec.mjs tests/news-kicker-clearance.unit.spec.mjs tests/page-sigil-scroll.unit.spec.mjs tests/website-supabase-probe-credential.unit.spec.mjs tests/served-parity.unit.spec.mjs tests/account-data.unit.spec.mjs tests/account-data-browser.unit.spec.mjs tests/contact-report.unit.spec.mjs tests/edge-ai-rate-limit.unit.spec.mjs tests/eternal-inference-boundary.unit.spec.mjs tests/edge-remote-imports.unit.spec.mjs tests/public-mcp.unit.spec.mjs tests/account-kit-marketing.unit.spec.mjs tests/ignis-index-cache.unit.spec.mjs tests/account-data-transport.unit.spec.mjs tests/project-waitlist.unit.spec.mjs tests/project-waitlist-browser.unit.spec.mjs tests/inline-style-transaction.unit.spec.mjs tests/account-data-media.unit.spec.mjs tests/press-palette.unit.spec.mjs tests/availability-surfaces.unit.spec.mjs tests/active-availability.unit.spec.mjs tests/current-production-projection.unit.spec.mjs tests/current-production-result.unit.spec.mjs tests/current-stage-admission.unit.spec.mjs tests/current-stage-archive-owner.unit.spec.mjs tests/current-stage-install.unit.spec.mjs tests/current-stage-native-contract.unit.spec.mjs tests/current-stage-native-controls.unit.spec.mjs tests/current-stage-native-observer.unit.spec.mjs tests/current-stage-native-production.unit.spec.mjs tests/current-stage-manual-bridge.unit.spec.mjs tests/staging-archive-retention.unit.spec.mjs` |
+| 2 | 38.3s | 1 | `node --test --test-concurrency=1 tests/pathways-footer-roundtrip.unit.spec.mjs tests/news-footer-roundtrip.unit.spec.mjs tests/desk-picture-refs.unit.spec.mjs tests/signin-readiness.unit.spec.mjs tests/served-accessibility-audit.unit.spec.mjs tests/vault-cta-session.unit.spec.mjs tests/games-catalog-titles-browser.unit.spec.mjs tests/registry-style-roundtrip.unit.spec.mjs tests/publisher-cas-contract.unit.spec.mjs` |
 
 ## Failures
 
-- None.
+- Step 2: `node --test --test-concurrency=1 tests/pathways-footer-roundtrip.unit.spec.mjs tests/news-footer-roundtrip.unit.spec.mjs tests/desk-picture-refs.unit.spec.mjs tests/signin-readiness.unit.spec.mjs tests/served-accessibility-audit.unit.spec.mjs tests/vault-cta-session.unit.spec.mjs tests/games-catalog-titles-browser.unit.spec.mjs tests/registry-style-roundtrip.unit.spec.mjs tests/publisher-cas-contract.unit.spec.mjs` exited 1

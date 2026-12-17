@@ -1,15 +1,17 @@
-# Latest handoff — Session 428
+# Latest handoff — Session 429
 
-## Session 428 — December 15, 2026
+## Session 429 — December 17, 2026
 
-The Desk article and both Discovery image formats reached staging and production. The generator now checks responsive image references against the release paths. The sign-in readiness check verifies the installed build, browser and live services before opening a login window. Staging access was renewed with unchanged permissions. The verifier excludes known display-only reads from account evidence. Profile ownership, identity, admin and logout checks remain required. Shared server configuration files were replaced with identical contents. The sign-in check now flags changed file identities before opening Chrome. Staging serves d23d3d5fc from install 20261216233928. End-to-end, accessibility and Lighthouse checks passed. Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending.
+Desk stories now open with an independent Studio report: a short recap, then what happened, who it affects, how the sides read it, what is unknown and what comes next, each paragraph linked to the source passages behind it. Fifteen stories from December 11 to 17 carry full reports. Fourteen carry dated public corrections after a recheck against their sources. Two stories carry a persona vote taken with one separate model call per persona. Every footer now reaches every public page, and the phone consent sheet no longer covers the invite link.
 
-Both standard suites now include all 140 tracked unit test files. The release tag is release-s428-website-d23d3d5. Main includes the candidate at c3e4b2a26. The automated mobile suite passed 215 checks. Desktop and mobile reviews covered all seven themes. The first-visit consent banner partially covers the secondary homepage action on small screens.
+New stories get their report from the Desk’s free model in several small calls: one draft per half, one repair of failed paragraphs, one call per section that is still empty, and a separate recap. Two live rehearsals passed every check. The writing is plain and sometimes thin, so the page labels reports under 600 words as briefs. Run `gh workflow run desk-discovery-rehearsal.yml -f story=<date>/<slug>` before changing the writing rules. It publishes nothing.
 
-Confirm isolated sign-in with Obelisk and Studio Ops. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
+Story styles for reports, votes and corrections are embedded in each story page. The automated Desk release keeps the deployed stylesheet, so a rule added only to the stylesheet does not reach live stories.
 
-Evidence is recorded in audits/2026-12-15-S428.json.
+One satire cartoon was removed because it showed children’s records being sold. A new brief is in place for the art schedule to draw a replacement.
 
-Discovery has 103 incomplete catalog references and 104 primary datasets without license links. The Discovery project has a queued request to review the generator and existing rights terms. A live fix remains unverified.
+Staging sign-in uses the production identity service. Separating it changes the sign-in flow and needs the Studio Owner’s decision. Keep the paired sign-in rehearsal paused until then. Production application code stays at 69b4772b1.
 
-Refresh StatVault descriptions in the next planned release. Verify the current term against the project source and replace outdated ForgeRating references across the homepage and generated project summaries.
+Release results for this session are recorded in audits/2026-12-17-S429.json and docs/S429_CODEX_HANDOFF.md.
+
+Next: get the identity decision, verify both portal journeys on staging, then promote the application. Give the stats feed its own daily publication.

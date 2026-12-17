@@ -976,3 +976,13 @@ Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap
 ### Session 428 staging preflight
 
 Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending.
+
+## Session 429 — December 17, 2026
+
+Desk stories now open with an independent Studio report: a short recap, then what happened, who it affects, how the sides read it, what is unknown and what comes next, each paragraph linked to the source passages behind it. Fifteen stories from December 11 to 17 carry full reports. Fourteen carry dated public corrections after a recheck against their sources. Two stories carry a persona vote taken with one separate model call per persona. Every footer now reaches every public page, and the phone consent sheet no longer covers the invite link.
+
+The first full check run found 15 failures. Four were real: the report section lost the marker the edge uses to strip active content, the story statistics test did not count report sources, the new test file was untracked, and one allowlist entry had gone stale. The rest were receipts and feeds waiting for the final build. One archive test failed only under the Git Bash copy of tar and passed under the Windows one.
+
+The first two live-model rehearsals failed. The model answered an open list of paragraphs with an empty list, and a short recap discarded the whole report. The author now keeps every passage that passes, repairs failed paragraphs by name, asks for each empty section alone with required fields, and writes the recap in its own call. The checks were not loosened. The next two pairs of rehearsals passed.
+
+Release results for this session are recorded in audits/2026-12-17-S429.json and docs/S429_CODEX_HANDOFF.md.

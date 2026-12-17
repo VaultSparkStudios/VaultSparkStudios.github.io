@@ -252,7 +252,7 @@ export const PROJECTS = [
     statusLabel: "In Development",
     developmentPhase: "backend-dev",
     vaultStatus: "forge",
-    description: "Sports analytics platform. ForgeRating · ForgeAI · 500K+ programmatic SEO pages.",
+    description: "Sports analytics platform with rankings and its own player rating model.",
     githubRepo: "VaultSparkStudios/statsforge",
     supabaseGameSlug: null,
     deployedUrl: null,

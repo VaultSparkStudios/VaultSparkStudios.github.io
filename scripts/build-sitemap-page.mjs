@@ -6,9 +6,9 @@
  * still linked routes the edge now 301s away. It is now rendered from
  * sitemap.xml — which generate-sitemap.mjs already filters for noindex and for
  * redirected routes — so the human sitemap can only list what crawlers are told
- * is real. Machine-only layers are left out on purpose: the `.ai/` fact sheets
- * (indexed in /.well-known/llms.txt) and individual Desk articles (reachable
- * through the monthly archives, which ARE listed).
+ * is real. S429 (CANON-042): the `.ai/` fact sheets are listed in their own
+ * section. Only individual Desk articles are left out; /news/archive/ links
+ * every one of them.
  *
  * Usage:
  *   node scripts/build-sitemap-page.mjs            # write sitemap-page/index.html
@@ -43,10 +43,9 @@ export function parseLocs(xml) {
   return [...String(xml).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, '') || '/');
 }
 
-/** Human-sitemap membership: drop machine-only layers, keep everything else. */
+/** Human-sitemap membership: everything except individual Desk articles. */
 export function isHumanRoute(route) {
-  if (/\/\.ai\//.test(route)) return false;
-  if (/^\/news\/\d{4}-\d{2}-\d{2}\//.test(route)) return false; // articles: reached via monthly archives
+  if (/^\/news\/\d{4}-\d{2}-\d{2}\//.test(route)) return false; // articles: reached via /news/archive/
   return true;
 }
 
@@ -63,18 +62,20 @@ export function titleFor(route, read) {
 export function renderSitemapBody(routes, read) {
   const buckets = new Map(GROUPS.map(([id]) => [id, []]));
   buckets.set('more', []);
+  buckets.set('agents', []);
   for (const route of routes.filter(isHumanRoute)) {
     const seg = route.split('/')[1] || '';
+    if (/\/\.ai\//.test(route)) { buckets.get('agents').push(route); continue; }
     const group = GROUPS.find(([, , , segs]) => segs.includes(seg));
     buckets.get(group ? group[0] : 'more').push(route);
   }
-  const sections = [...GROUPS, ['more', '🗂️', 'More', []]].filter(([id]) => buckets.get(id).length).map(([id, icon, label]) => {
+  const sections = [...GROUPS, ['more', '🗂️', 'More', []], ['agents', '🤖', 'Fact sheets for AI agents', []]].filter(([id]) => buckets.get(id).length).map(([id, icon, label]) => {
     const links = buckets.get(id).sort((a, b) => (a.split('/').length - b.split('/').length) || a.localeCompare(b))
       .map((route) => `\n            <a href="${esc(route)}">${esc(titleFor(route, read))} <small>${esc(route)}</small></a>`).join('');
     return `\n          <h2 id="sm-${id}"><span class="sm-icon" aria-hidden="true">${icon}</span> ${esc(label)}</h2>\n          <div class="sitemap-grid">${links}\n          </div>`;
   });
   const total = [...buckets.values()].reduce((n, list) => n + list.length, 0);
-  return `\n          <p class="sitemap-meta">${total} pages, rendered from <a href="/sitemap.xml">sitemap.xml</a> — so this list only ever shows pages that are live and indexable. Fact sheets for AI agents are indexed in <a href="/.well-known/llms.txt">llms.txt</a>; every public feed is on the <a href="/api/">developer index</a>.</p>`
+  return `\n          <p class="sitemap-meta">${total} pages, rendered from <a href="/sitemap.xml">sitemap.xml</a> — so this list only ever shows pages that are live and indexable. Every news story is listed in <a href="/news/archive/">The Desk archive</a>. Fact sheets for AI agents are also indexed in <a href="/.well-known/llms.txt">llms.txt</a>; every public feed is on the <a href="/api/">developer index</a>.</p>`
     + sections.join('\n          <div class="sitemap-divider"></div>') + '\n        ';
 }
 
@@ -100,10 +101,11 @@ function selfTest() {
   const read = (r) => (r === '/games/solara/' ? '<title>Solara | VaultSpark Studios</title>' : null);
   const body = renderSitemapBody(routes, read);
   t('titles come from the page title with the brand suffix removed', body.includes('>Solara <small>/games/solara/</small>'));
-  t('.ai fact sheets and dated articles stay out of the human sitemap', !body.includes('/.ai/') && !body.includes('a-story'));
+  t('dated articles stay out of the human sitemap', !body.includes('a-story'));
+  t('.ai fact sheets get their own section', body.indexOf('/games/solara/.ai/') > body.indexOf('id="sm-agents"') && body.includes('id="sm-agents"'));
   t('monthly archives stay in', body.includes('/news/archive/2026-09/'));
   t('an unknown segment lands in More rather than vanishing', body.includes('id="sm-more"') && body.includes('/zeta/'));
-  t('the count matches the rendered links', body.includes('4 pages') && (body.match(/<a href="\/[^"]*"[^>]*>[^<]*<small>/g) || []).length === 4);
+  t('the count matches the rendered links', body.includes('5 pages') && (body.match(/<a href="\/[^"]*"[^>]*>[^<]*<small>/g) || []).length === 5);
   const page = `<main>${START}${END}</main>`;
   const once = inject(page, body);
   t('inject is idempotent', inject(once, body) === once);

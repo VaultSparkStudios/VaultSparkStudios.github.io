@@ -22,11 +22,11 @@ export const SUBSCRIPTION_PROPOSAL_SCHEMA = object({
     satire: object({ target: string, setup: string, payoff: string, institutional: { const: true } }) }),
 });
 
-export function subscriptionArgs() {
+export function subscriptionArgs(schema = SUBSCRIPTION_PROPOSAL_SCHEMA) {
   return ['--print', '--restricted', '--tools', '', '--setting-sources', '',
     '--settings', '{"disableAllHooks":true}', '--disable-slash-commands',
     '--strict-mcp-config', '--mcp-config', '{"mcpServers":{}}', '--no-session-persistence',
-    '--output-format', 'json', '--json-schema', JSON.stringify(SUBSCRIPTION_PROPOSAL_SCHEMA),
+    '--output-format', 'json', '--json-schema', JSON.stringify(schema),
     '--model', MODELS.sonnet];
 }
 
@@ -56,7 +56,7 @@ function matchesProposal(value, schema) {
     && (schema.exclusiveMaximum === undefined || value < schema.exclusiveMaximum);
 }
 
-export function decodeSubscriptionResult(result) {
+export function decodeSubscriptionResult(result, schema = SUBSCRIPTION_PROPOSAL_SCHEMA) {
   if (result.error || result.signal || result.status !== 0) throw Error('subscription process refused');
   const text = String(result.stdout || '');
   if (Buffer.byteLength(text) > 262144) throw Error('subscription output bound');
@@ -65,7 +65,7 @@ export function decodeSubscriptionResult(result) {
     (!Array.isArray(envelope.permission_denials) || envelope.permission_denials.length))) throw Error('subscription refused');
   if (!envelope.structured_output || typeof envelope.structured_output !== 'object' || Array.isArray(envelope.structured_output)) throw Error('structured proposal absent');
   const proposal = envelope.structured_output;
-  if (!matchesProposal(proposal, SUBSCRIPTION_PROPOSAL_SCHEMA)) throw Error('proposal shape refused');
+  if (!matchesProposal(proposal, schema)) throw Error('proposal shape refused');
   const models = Object.keys(envelope.modelUsage || {});
   if (models.length !== 1 || !new RegExp('^' + MODELS.sonnet + '(?:-[0-9]{8})?$').test(models[0])) throw Error('actual author model unverified');
   return { ok: true, content: JSON.stringify(proposal), model: models[0], advisory: true,
@@ -80,7 +80,7 @@ export function removeSubscriptionScratch(scratch, temporaryRoot) {
   fs.rmSync(target, { recursive: true, force: true });
 }
 
-export async function subscriptionChat({ messages, dryRun = false } = {}, dependencies = {}) {
+export async function subscriptionChat({ messages, schema = SUBSCRIPTION_PROPOSAL_SCHEMA, dryRun = false } = {}, dependencies = {}) {
   if (dryRun) return { ok: false, state: 'dry-run', reason: 'No process or model invoked' };
   const unavailable = state => ({ ok: false, state, reason: 'Local subscription author unavailable; no API fallback', advisory: true, authoritative: false });
   if (!Array.isArray(messages) || !messages.length) return unavailable('bad-response');
@@ -103,10 +103,10 @@ export async function subscriptionChat({ messages, dryRun = false } = {}, depend
     const state = JSON.parse(auth.stdout);
     if (!owner.subscriptionVerdict('claude', auth).ok || state.subscriptionType !== 'max') return unavailable('credential-missing');
     phase = 'authoring';
-    const result = run(command, subscriptionArgs(), { ...options, input });
+    const result = run(command, subscriptionArgs(schema), { ...options, input });
     if (result.error?.code === 'ETIMEDOUT') return { ...unavailable('timeout'), phase };
     phase = 'response-validation';
-    return decodeSubscriptionResult(result);
+    return decodeSubscriptionResult(result, schema);
   } catch (error) {
     const safe = new Set(['subscription process refused','subscription output bound','subscription refused','structured proposal absent','proposal shape refused','actual author model unverified','credential-bearing child environment']);
     return { ...unavailable('bad-response'), phase, detail: safe.has(error.message) ? error.message : 'subscription operation refused' };

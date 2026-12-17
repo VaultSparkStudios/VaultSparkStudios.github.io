@@ -12,7 +12,7 @@
   "localPath": null,
   "github": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io",
   "liveUrl": "https://vaultsparkstudios.com/",
-  "currentFocus": "Verify member and investor access on staging",
+  "currentFocus": "Decide staging identity separation, then verify member and investor access",
   "cardRelease": {
     "status": "verified",
     "sourceCommit": "62b04b592f5e682180197ea28da2d5c8c3cf7827",
@@ -22,19 +22,19 @@
     "remainingArcComplete": false
   },
   "publicNote": "See the membership page for current plans, benefits and account-access availability.",
-  "nextMilestone": "Confirm isolated sign-in with Obelisk and Studio Ops. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
+  "nextMilestone": "Get the Studio Owner’s decision on a separate staging identity service. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
   "blockers": [
-    "Production serves application 69b4772b1. All three production functions match the reviewed code. Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending."
+    "Production application code stays at 69b4772b1 until both account journeys pass on the exact candidate. Staging sign-in uses the production identity service; separating it needs the Studio Owner’s decision."
   ],
-  "lastUpdated": "2026-12-16",
-  "currentSession": 428,
+  "lastUpdated": "2026-12-17",
+  "currentSession": 429,
   "truthAuditStatus": "yellow",
-  "truthAuditLastRun": "2026-12-15",
-  "silScore": 829,
-  "silAvg3": 829,
+  "truthAuditLastRun": "2026-12-17",
+  "silScore": 838,
+  "silAvg3": 832,
   "silVelocity": 2,
   "silDebt": "flat",
-  "silLastSession": 428,
+  "silLastSession": 429,
   "stagingUrl": "https://website.staging.vaultsparkstudios.com",
   "stagingType": "hetzner",
   "testingSurfaces": [
@@ -92,17 +92,17 @@
   "silMax": 1000,
   "silCategoriesV3": {
     "devHealth": 91,
-    "creativeAlignment": 85,
-    "momentum": 87,
-    "engagement": 71,
-    "processQuality": 74,
+    "creativeAlignment": 87,
+    "momentum": 88,
+    "engagement": 74,
+    "processQuality": 76,
     "crossRepoCoherence": 84,
     "securityPosture": 86,
     "ecosystemIntegration": 86,
     "capitalEfficiency": 75,
-    "automationCoverage": 90
+    "automationCoverage": 91
   },
-  "silCategoriesUpdatedSession": 428,
+  "silCategoriesUpdatedSession": 429,
   "silScoreV3MigratedAt": "2026-04-21",
   "doctorScore": {
     "date": "2026-12-16",
@@ -242,9 +242,9 @@
   "modelPlanModeSlash": null,
   "silScoreReconciledAt": "2026-05-18",
   "silScoreReconciledFrom": 978,
-  "publicNextStep": "Confirm isolated sign-in with Obelisk and Studio Ops. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
+  "publicNextStep": "Get the Studio Owner’s decision on a separate staging identity service. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
   "doctorBlockingFailing": 0,
-  "lastAgent": "codex",
+  "lastAgent": "claude-code",
   "mobileParity": true,
   "mobileParityAttestedAt": "2026-10-06",
   "mobileParityEvidence": [
@@ -255,7 +255,7 @@
     "docs/visual-qa/SPARK_HELD_MEMBERSHIP.json"
   ],
   "truthGenome": "23/25",
-  "lastSessionSummary": "The Desk article and both Discovery image formats reached staging and production. The generator now checks responsive image references against the release paths. The sign-in readiness check verifies the installed build, browser and live services before opening a login window. Staging access was renewed with unchanged permissions. The verifier excludes known display-only reads from account evidence. Profile ownership, identity, admin and logout checks remain required. Shared server configuration files were replaced with identical contents. The sign-in check now flags changed file identities before opening Chrome. Staging serves d23d3d5fc from install 20261216233928. End-to-end, accessibility and Lighthouse checks passed. Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending.",
+  "lastSessionSummary": "Desk stories now open with an independent Studio report: a short recap, then what happened, who it affects, how the sides read it, what is unknown and what comes next, each paragraph linked to the source passages behind it. Fifteen stories from December 11 to 17 carry full reports. Fourteen carry dated public corrections after a recheck against their sources. Two stories carry a persona vote taken with one separate model call per persona. Every footer now reaches every public page, and the phone consent sheet no longer covers the invite link.",
   "runtimeUrl": "https://vaultsparkstudios.com/",
   "sessionShellHygiene": {
     "session": 426,
@@ -272,13 +272,13 @@
     "validation": "S395 served-text parity requires complete nonempty exactly-once coverage, committed redirect status/destination and strict CLI admission. Focused fixtures3/3, self-test19/19, existing regressions9/9 and independent review pass. The earlier actual npm full build/postbuild26/26 is retained as preintegration evidence. Fresh integrated36-node native-owner closure, declared news checks and two complete 545/545 runs plus current staging11/11 pass;84 manually inspected news captures across7themes at1440/390px and215 automated device probes retain their stated limits. Retired8442f8f4 failed hosted compliance atstep143 because WORK_LOG measured251KB against the250KB cap; native rotation moved0 for session-first headings, so older history was archived verbatim before corrected candidate16f6938f. Normal full production candidate c931cc736f70b524509378c1e35e1a69e8b3927d (run 39650067973) is verified by hosted checks, provider identity, both build stamps, complete served text,65 critical leaves on Pages/apex and exactly12 incoming news-image variants on both origins. This does not certify all binary assets. Original premise timing remains nonpassing; original baseline trace/context usage is unmeasured. Existing identity and field-vitals holds remain separate; no measured visitor or performance gain is claimed.",
     "releaseEvidence": "docs/RELEASE_S395.json"
   },
-  "lastSession": 428,
+  "lastSession": 429,
   "sessionState": {
     "version": 1,
-    "durableSession": 428,
-    "currentFocus": "Verify member and investor access on staging",
-    "nextMilestone": "Confirm isolated sign-in with Obelisk and Studio Ops. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
-    "lastSessionSummary": "The Desk article and both Discovery image formats reached staging and production. The generator now checks responsive image references against the release paths. The sign-in readiness check verifies the installed build, browser and live services before opening a login window. Staging access was renewed with unchanged permissions. The verifier excludes known display-only reads from account evidence. Profile ownership, identity, admin and logout checks remain required. Shared server configuration files were replaced with identical contents. The sign-in check now flags changed file identities before opening Chrome. Staging serves d23d3d5fc from install 20261216233928. End-to-end, accessibility and Lighthouse checks passed. Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending."
+    "durableSession": 429,
+    "currentFocus": "Decide staging identity separation, then verify member and investor access",
+    "nextMilestone": "Get the Studio Owner’s decision on a separate staging identity service. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
+    "lastSessionSummary": "Desk stories now open with an independent Studio report: a short recap, then what happened, who it affects, how the sides read it, what is unknown and what comes next, each paragraph linked to the source passages behind it. Fifteen stories from December 11 to 17 carry full reports. Fourteen carry dated public corrections after a recheck against their sources. Two stories carry a persona vote taken with one separate model call per persona. Every footer now reaches every public page, and the phone consent sheet no longer covers the invite link."
   },
   "s378RecordRecovery": {
     "date": "2026-10-14",
@@ -289,8 +289,8 @@
     "evidence": "docs/RELEASE_S378.json",
     "behaviorChanged": false
   },
-  "currentBuildState": "staging verification pending account checks",
-  "currentBuildNote": "End-to-end, accessibility and Lighthouse checks passed.",
+  "currentBuildState": "release candidate prepared",
+  "currentBuildNote": "Release results for this session are recorded in audits/2026-12-17-S429.json and docs/S429_CODEX_HANDOFF.md.",
   "lastDeploySession": 428,
   "lastDeployStatus": "Staging serves d23d3d5fc from install 20261216233928. Production serves application 69b4772b1. All three production functions match the reviewed code. Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending.",
   "silAvg5": 824.2,
@@ -395,14 +395,14 @@
   "silProtocolVelocity": 3,
   "protocolVelocity": 3,
   "silSparkline": [
-    799,
     800,
     791,
     810,
     824,
     829,
     829,
-    829
+    829,
+    838
   ],
   "recoveryHistoricalFullSuite": {
     "testsSession": 407,

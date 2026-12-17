@@ -30,9 +30,12 @@ export const MIN_GRADED_FOR_ACCURACY = 4;
 const WPM = 220;
 
 export function wordsIn(story) {
-  return (story?.body || []).reduce(
-    (n, b) => n + String(b?.text || '').split(/\s+/).filter(Boolean).length, 0,
-  );
+  const count = (text) => String(text || '').split(/\s+/).filter(Boolean).length;
+  // S429: the Studio report is the main article, so it counts toward length and read time.
+  const report = story?.report
+    ? count(story.report.recap) + (story.report.sections || []).reduce((n, s) => n + (s.paragraphs || []).reduce((m, p) => m + count(p?.text), 0), 0)
+    : 0;
+  return report + (story?.body || []).reduce((n, b) => n + count(b?.text), 0);
 }
 
 export function readMinutes(words) {
@@ -83,7 +86,7 @@ export function shapeLabel(shape, stances = []) {
 export function deriveStoryStats(story, day = {}, { ledger = { entries: [] } } = {}) {
   const words = wordsIn(story);
   const facts = (story?.facts || []).filter((f) => f?.sourceUrl);
-  const hosts = [...new Set(facts.map((f) => hostOf(f.sourceUrl)).filter(Boolean))];
+  const hosts = [...new Set([...facts.map((f) => f.sourceUrl), ...(story?.report?.evidence || []).map((e) => e.url)].map(hostOf).filter(Boolean))];
   const voices = [...new Set((story?.body || []).filter((b) => b?.voice).map((b) => b.voice))];
   const stances = story?.stances || [];
   const shape = stanceShape(stances);
@@ -105,6 +108,7 @@ export function deriveStoryStats(story, day = {}, { ledger = { entries: [] } } =
     sources: hosts,
     sourceCount: hosts.length,
     factCount: facts.length,
+    ...(story?.report ? { reportEvidenceCount: (story.report.evidence || []).length } : {}),
     panels: story?.memeLine?.text ? 1 : 0,
     panelBy: story?.memeLine?.personaId || null,
     format: story?.format || null,

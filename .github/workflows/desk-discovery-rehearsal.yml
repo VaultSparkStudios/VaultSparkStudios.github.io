@@ -1,8 +1,14 @@
-name: The Desk — Discovery Story Rehearsal
-# Writes one real catalog record with the Desk's model and prints it. Read-only: nothing
-# is committed, promoted or published.
+name: The Desk — Story Rehearsal
+# Writes with the Desk's real model and prints the result. Read-only: nothing is
+# committed, promoted or published. With no input it writes one Discovery record.
+# With a story it writes that story's Studio report.
 on:
   workflow_dispatch:
+    inputs:
+      story:
+        description: 'Published story as <date>/<slug>. Leave empty to rehearse a Discovery record.'
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
@@ -23,4 +29,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           DESK_WORKERS_AI_TOKEN: ${{ secrets.DESK_WORKERS_AI_TOKEN }}
           DESK_WORKERS_AI_FREE_CONFIRMED: Workers Free
-        run: node scripts/rehearse-discovery-story.mjs --count 3
+          STORY: ${{ inputs.story }}
+        run: |
+          if [ -n "$STORY" ]; then
+            node scripts/rehearse-desk-report.mjs --workers-ai --story "$STORY"
+          else
+            node scripts/rehearse-discovery-story.mjs --count 3
+          fi

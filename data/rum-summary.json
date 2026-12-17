@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T06:38:09.686Z",
+  "generatedAt": "2026-12-18T00:02:46.933Z",
   "generatedBy": "scripts/pull-rum-summary.mjs",
-  "source": "data/rum-history.ndjson",
+  "source": "data\\rum-history.ndjson",
   "windowDays": 7,
   "minSamples": 50,
   "fieldBudget": {
@@ -10,58 +10,58 @@
     "cls": 0.1,
     "inp": 200
   },
-  "totalSamples": 13,
+  "totalSamples": 4,
   "sufficientRoutes": 0,
   "cwvPassRate": null,
   "cwvPassRouteCount": 0,
   "cwvMeasuredRouteCount": 0,
   "routes": {
-    "/games/": {
+    "/": {
       "samples": 1,
       "sufficient": false,
       "cwvPass": true,
       "p75": {
-        "lcp": 277,
-        "cls": 0,
-        "inp": 0,
-        "fcp": 241,
-        "ttfb": 29
+        "lcp": 1668,
+        "cls": 0.0109,
+        "inp": 56,
+        "fcp": 1368,
+        "ttfb": 1122
       }
     },
     "/games/franchise-architect/": {
-      "samples": 4,
-      "sufficient": false,
-      "cwvPass": true,
-      "p75": {
-        "lcp": 692,
-        "cls": 0.0025,
-        "inp": 64,
-        "fcp": 692,
-        "ttfb": 124
-      }
-    },
-    "/games/gridiron-gm/": {
-      "samples": 7,
-      "sufficient": false,
-      "cwvPass": true,
-      "p75": {
-        "lcp": 1280,
-        "cls": 0.0031,
-        "inp": 200,
-        "fcp": 1280,
-        "ttfb": 376
-      }
-    },
-    "/membership/": {
       "samples": 1,
       "sufficient": false,
       "cwvPass": true,
       "p75": {
-        "lcp": 0,
+        "lcp": 1604,
         "cls": 0,
-        "inp": 56,
-        "fcp": 191,
-        "ttfb": 88
+        "inp": 0,
+        "fcp": 1604,
+        "ttfb": 120
+      }
+    },
+    "/games/gridiron-gm/": {
+      "samples": 1,
+      "sufficient": false,
+      "cwvPass": false,
+      "p75": {
+        "lcp": 2524,
+        "cls": 0.0062,
+        "inp": 440,
+        "fcp": 2524,
+        "ttfb": 505
+      }
+    },
+    "/play/": {
+      "samples": 1,
+      "sufficient": false,
+      "cwvPass": true,
+      "p75": {
+        "lcp": 424,
+        "cls": 0.0033,
+        "inp": 0,
+        "fcp": 424,
+        "ttfb": 228
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-17T12:37:01.937Z",
+  "generatedAt": "2026-12-18T00:02:55.402Z",
   "generatedBy": "scripts/build-ux-decision-ledger.mjs",
   "publicSafe": true,
   "decisions": [
@@ -13,13 +13,13 @@
     {
       "surface": "engagement-window",
       "verdict": "abstain-stale",
-      "evidence": "Last engagement event=2026-09-10 (98d old); 97 aggregate event(s)",
+      "evidence": "Last engagement event=2026-09-10 (99d old); 97 aggregate event(s)",
       "next": "Refresh RUM UX ingestion before treating zero or low conversion as visitor behaviour."
     },
     {
       "surface": "performance",
       "verdict": "hold",
-      "evidence": "Home RUM samples=0",
+      "evidence": "Home RUM samples=1",
       "next": "Flip strict only after field p75 is sufficient and healthy."
     },
     {

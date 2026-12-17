@@ -1,17 +1,25 @@
 # Compliance History
 
-Generated: 2026-12-16
+Generated: 2026-12-18
 
 Tracks Studio OS compliance validation pass rate so drift is visible before it becomes a hard blocker.
 
-Latest: **0/0** passed · **0%** · trend ↓ · ▄▄▄▄▄▄▄▁
+Latest: **31/38** passed · **82%** · trend → · ▄▄▄▄▄▁▄▄
 
 ## Current Failing Projects
 
-- None
+- **StatVault** — TRUTH_AUDIT.md missing v1.1 header
+- **The Living Protocol** — start.md not at v3.3 (is vunknown, behind canonical template); closeout.md not at v3.3 (is vunknown, behind canonical template)
+- **SparkFunnel** — TRUTH_AUDIT.md missing Overall status line
+- **VEILOS** — TRUTH_AUDIT.md missing v1.1 header; TRUTH_AUDIT.md missing Overall status line; TRUTH_AUDIT.md missing Last reviewed date
+- **Concurrent** — TRUTH_AUDIT.md missing Overall status line
+- **Analytica** — TRUTH_AUDIT.md missing v1.1 header
+- **Ouren** — TRUTH_AUDIT.md missing v1.1 header; PROJECT_STATUS.json missing truthAuditLastRun; TRUTH_AUDIT.md missing Overall status line
 
 | Date | Passed | Failed | Skipped | Issues | Score |
 |---|---:|---:|---:|---:|---:|
+| 2026-12-18 | 31 | 7 | 0 | 12 | 82% |
+| 2026-12-17 | 31 | 7 | 0 | 12 | 82% |
 | 2026-12-16 | 0 | 0 | 0 | 0 | 0% |
 | 2026-12-12 | 30 | 8 | 0 | 13 | 79% |
 | 2026-12-11 | 30 | 8 | 0 | 13 | 79% |
@@ -30,5 +38,3 @@ Latest: **0/0** passed · **0%** · trend ↓ · ▄▄▄▄▄▄▄▁
 | 2026-11-10 | 31 | 7 | 0 | 12 | 82% |
 | 2026-11-06 | 31 | 7 | 0 | 12 | 82% |
 | 2026-11-05 | 31 | 7 | 0 | 12 | 82% |
-| 2026-11-04 | 31 | 7 | 0 | 12 | 82% |
-| 2026-11-03 | 31 | 7 | 0 | 12 | 82% |

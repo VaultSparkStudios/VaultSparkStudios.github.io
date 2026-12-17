@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T23:55:37.201Z",
+  "generatedAt": "2026-12-18T00:05:12.714Z",
   "consumer": "studio-hub",
   "listingMetadata": {
     "hubDescription": "Studio OS migration applied. VaultSparked Discord role live.",
@@ -22,12 +22,12 @@
     }
   },
   "pulse": {
-    "currentSession": 428,
-    "lastUpdated": "2026-12-16",
-    "currentFocus": "Verify member and investor access on staging",
-    "nextMilestone": "Confirm isolated sign-in with Obelisk and Studio Ops. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
+    "currentSession": 429,
+    "lastUpdated": "2026-12-17",
+    "currentFocus": "Decide staging identity separation, then verify member and investor access",
+    "nextMilestone": "Get the Studio Owner’s decision on a separate staging identity service. Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.",
     "blockers": [
-      "Production serves application 69b4772b1. All three production functions match the reviewed code. Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending."
+      "Production application code stays at 69b4772b1 until both account journeys pass on the exact candidate. Staging sign-in uses the production identity service; separating it needs the Studio Owner’s decision."
     ],
     "queues": {
       "now": [

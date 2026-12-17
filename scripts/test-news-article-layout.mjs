@@ -54,6 +54,9 @@ for (const day of days) {
     if (hints.length > 1 || hints.some(h => !h.includes('media="(min-width: 601px)"'))) errors.push(rel + ': image preload competes with mobile overview');
     if (leadPicture && !leadPicture.includes('loading="lazy" fetchpriority="auto"')) errors.push(rel + ': illustration discovery competes with overview first paint');
     const at = (needle) => article.indexOf(needle);
+    // S429: a story with a Studio report leads with it. The report replaces the News Brief.
+    const report = story.report;
+    const afterArt = report ? 'id="report"' : 'id="desk-short-title"';
     const order = [
       ['<h1>', 'headline'],
       ['class="desk-article-deck"', 'deck'],
@@ -61,7 +64,7 @@ for (const day of days) {
       ['class="desk-ai-line"', 'AI-written line'],
       ['id="desk-overview-title"', 'Story Overview'],
       ['id="editorial-illustration-1"', 'illustration'],
-      ['id="desk-short-title"', 'News Brief'],
+      ...(report ? [['id="report"', 'Studio report'], ['id="personas"', 'persona panel']] : [['id="desk-short-title"', 'News Brief']]),
       ['id="story"', 'story body'],
       ['id="positions"', "The Desk's Take"],
       ['id="sources"', 'sources'],
@@ -76,9 +79,9 @@ for (const day of days) {
       if (pos < prev) errors.push(`${rel}: ${label} renders out of reading order`);
       prev = Math.max(prev, pos);
     }
-    if (!/Written by AI personas — no human wrote this\./.test(article)) errors.push(`${rel}: short AI authorship line missing`);
+    if (!(report ? /Written by AI — no human wrote this\./ : /Written by AI personas — no human wrote this\./).test(article)) errors.push(`${rel}: short AI authorship line missing`);
     if (!article.includes('class="desk-ai-banner"')) errors.push(`${rel}: full AI banner copy missing`);
-    if (!article.includes('>News Brief</h2>')) errors.push(`${rel}: News Brief heading missing`);
+    if (!report && !article.includes('>News Brief</h2>')) errors.push(`${rel}: News Brief heading missing`);
     if (!article.includes('The Desk’s Take')) errors.push(`${rel}: updated persona-analysis heading missing`);
     if (!article.includes('>Where This Came From</h2>')) errors.push(`${rel}: source heading missing`);
     const nextSection = article.slice(at('id="positions"')).match(/<section class="desk-section"[^>]*>/)?.[0];
@@ -90,15 +93,23 @@ for (const day of days) {
     if (at('id="satire-cartoon"') >= 0) {
       const cartoon = at('id="satire-cartoon"');
       if (cartoon < at('id="editorial-illustration-1"')) errors.push(`${rel}: satire precedes the illustration`);
-      if (cartoon > at('id="desk-short-title"')) errors.push(`${rel}: satire is not directly below the illustration`);
+      if (cartoon > at(afterArt)) errors.push(`${rel}: satire is not directly below the illustration`);
       const between = article.slice(at('id="editorial-illustration-1"'), cartoon);
       if ((between.match(/<section class="desk-art-stage/g) || []).length !== 1) errors.push(`${rel}: another section sits between the illustration and the cartoon`);
       const scope = `data-desk-reactions="${day.date}/${story.slug}/panel/satire-cartoon"`;
       if (article.split(scope).length !== 2) errors.push(`${rel}: cartoon reaction scope missing or duplicated`);
       const thread = at('data-comment-target="satire-cartoon"');
-      if (thread < cartoon || thread > at('id="desk-short-title"')) errors.push(`${rel}: cartoon comment thread is not attached to the cartoon`);
+      if (thread < cartoon || thread > at(afterArt)) errors.push(`${rel}: cartoon comment thread is not attached to the cartoon`);
     } else if (article.includes('/panel/satire-cartoon')) {
       errors.push(`${rel}: cartoon reaction scope rendered without a cartoon`);
+    }
+
+    if (report) {
+      const independent = article.slice(at('id="report"'), at('id="personas"'));
+      if (/desk-said|desk-persona-link|AI persona</.test(independent)) errors.push(`${rel}: a persona speaks inside the Studio report`);
+      for (const section of report.sections) if (!independent.includes(`id="report-${section.id}"`)) errors.push(`${rel}: report section ${section.id} missing`);
+      const panel = article.slice(at('id="personas"'), article.indexOf('id="sources"'));
+      if (!panel.includes('id="story"') || !panel.includes('id="positions"') || !panel.includes('</details>')) errors.push(`${rel}: persona commentary is outside the panel a reader can close`);
     }
 
     const community = `<section class="desk-comments" id="community" data-desk-comments data-slug="${day.date}/${story.slug}" aria-labelledby="desk-comments-title"><h2 id="desk-comments-title">Community</h2><p class="desk-comments-fallback">Comments are loading…</p></section>`;
