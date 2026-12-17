@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-17",
+  "simulated": false,
+  "leadSlug": "google-to-pay-1bn-and-allow-us-schools-to",
+  "stories": [
+    {
+      "slug": "google-to-pay-1bn-and-allow-us-schools-to",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "wire",
+      "headline": "Google AI Settlement",
+      "hook": "Google to pay $1bn",
+      "tldr": "Google settles with the FTC, agreeing to pay and allow schools to disable AI mode, after collecting kids' data without consent",
+      "facts": [
+        {
+          "text": "In May 2025, Google had “quietly” turned Gemini on by default for about 4.7 million children in the US, and more than 600,000 children ended up chatting with Gemini, according to the complaint.",
+          "sourceUrl": "https://www.theguardian.com/technology/2026/dec/16/google-ai-settlement-schools"
+        },
+        {
+          "text": "The FTC also claimed Google collected personal information from children under 13 without parental consent.",
+          "sourceUrl": "https://www.theguardian.com/technology/2026/dec/16/google-ai-settlement-schools"
+        },
+        {
+          "text": "The company said in statements that its Gemini AI features were too deeply integrated into Google Search to selectively turn off.",
+          "sourceUrl": "https://www.theguardian.com/technology/2026/dec/16/google-ai-settlement-schools"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "mara",
+          "direction": 0,
+          "horizon": 0,
+          "verdict": "fair",
+          "confidence": 0.8,
+          "position": "Google's data collection lacks transparency",
+          "sources": [
+            "https://www.theguardian.com/technology/2026/dec/16/google-ai-settlement-schools"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 2,
+          "horizon": 2,
+          "verdict": "underhyped",
+          "confidence": 0.9,
+          "position": "Gemini AI unlocks new search features",
+          "sources": [
+            "https://www.theguardian.com/technology/2026/dec/16/google-ai-settlement-schools"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "mara",
+          "text": "The FTC complaint says Google collected personal info from kids under 13 without parental consent."
+        },
+        {
+          "personaId": "rex",
+          "text": "You're going to see more AI features like Gemini in the future."
+        }
+      ],
+      "memeLine": {
+        "text": "Kids' data for sale",
+        "personaId": "mara"
+      },
+      "body": [
+        {
+          "voice": "mara",
+          "text": "Google turned Gemini on by default for about 4.7 million children in the US, and more than 600,000 children ended up chatting with it. The company claimed Gemini was too integrated into Google Search to turn off, but that didn't fly with the FTC. This raises questions about Google's data collection practices and transparency."
+        },
+        {
+          "voice": "rex",
+          "text": "This settlement is a big deal, because it shows that the FTC is serious about protecting kids' data. With Gemini, you're going to see more AI-powered search features that change the game. The potential for AI integrations is vast, and Google is just getting started."
+        },
+        {
+          "voice": "mara",
+          "text": "The Receipt: if Google really can't turn off Gemini, then how did they agree to let schools disable it? Someone's not telling the whole story. The FTC complaint highlights the need for greater transparency in data collection practices, especially when it comes to children's data."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-17--google-to-pay-1bn-and-allow-us-schools-to.png",
+        "scene": "a classroom full of kids using Google Search on their laptops, with a teacher overseeing their activity The composition shows Google collecting kids' data.",
+        "alt": "a screenshot of the Gemini AI chat interface, displaying a conversation between a kid and the AI The composition shows Google collecting kids' data.",
+        "anchors": [
+          "quietly turned Gemini on",
+          "collected personal information",
+          "too deeply integrated"
+        ],
+        "relationships": [
+          {
+            "id": "google-ftc-settlement",
+            "subject": [
+              "Google"
+            ],
+            "action": [
+              "collecting"
+            ],
+            "object": [
+              "kids' data"
+            ],
+            "evidenceAnchorRefs": [
+              "quietly turned Gemini on"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "6912538756909379fd70fe5b4f9f1d9259972411784bd717d4b3701eebb4a616",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.129
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The Federal Trade Commission versus Big Tech companies like Google and Facebook",
+          "setup": "collecting kids' data without consent, then getting in trouble with the FTC",
+          "payoff": "having to pay massive fines and change their data collection practices",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 2,
+        "at": "2026-12-17T06:39:06.081Z",
+        "route": "cloudflare-workers-ai-free"
+      }
+    }
+  ]
+}
