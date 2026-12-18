@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-18T21:35:25.457Z",
+  "generatedAt": "2026-12-18T22:15:57.727Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -112,7 +112,7 @@
     {
       "id": "news-stories",
       "label": "Desk stories",
-      "value": 248,
+      "value": 249,
       "unitOrDenominator": "published editorial stories",
       "period": "all published editions",
       "computedAt": "2026-12-18T00:00:00.000Z",
@@ -128,7 +128,7 @@
       "freshnessState": "fresh",
       "category": "editorial",
       "format": "integer",
-      "interpretation": "791 sourced facts across 248 stories; prediction accuracy remains withheld until the sample earns it."
+      "interpretation": "805 sourced facts across 249 stories; prediction accuracy remains withheld until the sample earns it."
     },
     {
       "id": "forge-projects",
@@ -154,7 +154,7 @@
     {
       "id": "sourced-facts",
       "label": "Sourced Desk facts",
-      "value": 791,
+      "value": 805,
       "unitOrDenominator": "source-linked factual claims",
       "period": "all published editions",
       "computedAt": "2026-12-18T00:00:00.000Z",
@@ -178,7 +178,7 @@
       "value": 83,
       "unitOrDenominator": "percent of proof feeds fresh",
       "period": "current proof snapshot",
-      "computedAt": "2026-12-18T21:35:25.457Z",
+      "computedAt": "2026-12-18T22:15:57.727Z",
       "source": "/api/status-proof.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/status-proof.json",
@@ -187,7 +187,7 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-18T21:35:25.457Z",
+      "observedThrough": "2026-12-18T22:15:57.727Z",
       "freshnessState": "fresh",
       "category": "trust",
       "format": "percent",
@@ -234,7 +234,7 @@
     },
     "proofFreshness": {
       "source": "/api/status-proof.json",
-      "computedAt": "2026-12-18T21:35:25.457Z",
+      "computedAt": "2026-12-18T22:15:57.727Z",
       "values": {
         "fresh": 15,
         "stale": 3,
@@ -245,8 +245,8 @@
       "source": "/api/news-desk-stats.json",
       "computedAt": "2026-12-18T00:00:00.000Z",
       "values": {
-        "stories": 248,
-        "facts": 791,
+        "stories": 249,
+        "facts": 805,
         "sources": 118,
         "predictionsGraded": 0
       }
