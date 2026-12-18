@@ -1,36 +1,36 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-status-proof.mjs",
-  "generatedAt": "2026-12-18T00:43:38.942Z",
+  "generatedAt": "2026-12-18T02:03:55.496Z",
   "publicSafe": true,
   "note": "Unified, self-grading proof manifest. Each proof carries its own source generatedAt + staleness. One fetch verifies the studio's live posture.",
   "summary": {
     "feeds": 18,
     "present": 18,
-    "fresh": 15,
-    "stale": 3,
-    "trustScore": 83,
+    "fresh": 16,
+    "stale": 2,
+    "trustScore": 89,
     "worstStale": {
       "key": "identity-migration-receipt",
-      "ageSeconds": 9847104,
+      "ageSeconds": 9851921,
       "generatedAt": "2026-08-26T01:25:14.581Z"
     },
     "seedRisk": [
       {
         "key": "promotion-receipt",
-        "ageHours": 240,
+        "ageHours": 241,
         "staleAfterH": 336,
-        "pctOfWindow": 71
+        "pctOfWindow": 72
       },
       {
         "key": "identity-migration-receipt",
-        "ageHours": 2735,
+        "ageHours": 2737,
         "staleAfterH": 336,
         "pctOfWindow": 814
       },
       {
         "key": "supabase-control-plane",
-        "ageHours": 226,
+        "ageHours": 227,
         "staleAfterH": 168,
         "pctOfWindow": 135
       }
@@ -41,7 +41,7 @@
       "present": true,
       "source": "/api/uptime.json",
       "generatedAt": "2026-12-17T23:35:21.891Z",
-      "freshnessSeconds": 4097,
+      "freshnessSeconds": 8914,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -201,14 +201,14 @@
     "worker-route-provenance": {
       "present": true,
       "source": "/api/worker-route-provenance.json",
-      "generatedAt": "2026-12-11T18:09:48.393Z",
-      "freshnessSeconds": 542031,
+      "generatedAt": "2026-12-18T02:00:41.516Z",
+      "freshnessSeconds": 194,
       "staleAfterH": 6,
-      "stale": true,
+      "stale": false,
       "data": {
         "schemaVersion": "1.0",
         "generatedBy": "scripts/build-worker-route-provenance.mjs",
-        "generatedAt": "2026-12-11T18:09:48.393Z",
+        "generatedAt": "2026-12-18T02:00:41.516Z",
         "observedOrigin": "https://vaultsparkstudios.com",
         "publicSafe": true,
         "privacy": {
@@ -241,7 +241,7 @@
             "observedStatus": 200,
             "expectedContentType": "application/json",
             "observedContentType": "application/json; charset=utf-8",
-            "elapsedMs": 295,
+            "elapsedMs": 143,
             "matched": true
           },
           {
@@ -252,7 +252,7 @@
             "observedStatus": 200,
             "expectedContentType": "application/json",
             "observedContentType": "application/json; charset=utf-8",
-            "elapsedMs": 200,
+            "elapsedMs": 109,
             "matched": true
           },
           {
@@ -261,7 +261,7 @@
             "path": "/v/rum",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 167,
+            "elapsedMs": 326,
             "matched": true
           },
           {
@@ -270,7 +270,7 @@
             "path": "/v/desk-reaction",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 217,
+            "elapsedMs": 125,
             "matched": true
           },
           {
@@ -279,7 +279,7 @@
             "path": "/v/desk-presence",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 187,
+            "elapsedMs": 110,
             "matched": true
           },
           {
@@ -288,7 +288,7 @@
             "path": "/v/desk-comments",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 183,
+            "elapsedMs": 322,
             "matched": true
           },
           {
@@ -297,7 +297,7 @@
             "path": "/v/desk-comments/report",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 188,
+            "elapsedMs": 356,
             "matched": true
           },
           {
@@ -306,7 +306,7 @@
             "path": "/v/tt-report",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 164,
+            "elapsedMs": 375,
             "matched": true
           },
           {
@@ -315,12 +315,12 @@
             "path": "/v/csp-report",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 210,
+            "elapsedMs": 95,
             "matched": true
           }
         ],
         "buildVantage": {
-          "generatedAt": "2026-12-17T23:35:23.845Z",
+          "generatedAt": "2026-12-18T02:00:41.932Z",
           "observedOrigin": "https://vaultspark-security-headers-staging.founder-d73.workers.dev",
           "attests": "build",
           "sourceSha256": "78b400726c9cfcf7163a28792fbcdb507a3d619e5e2672cf3563bc1c901a237e",
@@ -337,7 +337,7 @@
       "present": true,
       "source": "/api/deploy-currency.json",
       "generatedAt": "2026-12-18T00:04:06.637Z",
-      "freshnessSeconds": 2372,
+      "freshnessSeconds": 7189,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -548,7 +548,7 @@
       "present": true,
       "source": "/api/field-win.json",
       "generatedAt": "2026-12-18T00:02:13.916Z",
-      "freshnessSeconds": 2485,
+      "freshnessSeconds": 7302,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -615,7 +615,7 @@
       "present": true,
       "source": "/api/ai-discovery-health.json",
       "generatedAt": "2026-12-18T00:03:07.359Z",
-      "freshnessSeconds": 2432,
+      "freshnessSeconds": 7248,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -649,7 +649,7 @@
       "present": true,
       "source": "/api/ci-status.json",
       "generatedAt": "2026-12-17T00:22:33.380Z",
-      "freshnessSeconds": 87666,
+      "freshnessSeconds": 92482,
       "staleAfterH": 96,
       "stale": false,
       "data": {
@@ -936,7 +936,7 @@
       "present": true,
       "source": "/api/newsroom-run.json",
       "generatedAt": "2026-12-17T00:22:33.380Z",
-      "freshnessSeconds": 87666,
+      "freshnessSeconds": 92482,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -987,7 +987,7 @@
       "present": true,
       "source": "/api/promotion-receipt.json",
       "generatedAt": "2026-12-08T01:13:03.374Z",
-      "freshnessSeconds": 862236,
+      "freshnessSeconds": 867052,
       "staleAfterH": 336,
       "stale": false,
       "data": {
@@ -1106,7 +1106,7 @@
       "present": true,
       "source": "/api/site-health.json",
       "generatedAt": "2026-12-18T00:02:51.152Z",
-      "freshnessSeconds": 2448,
+      "freshnessSeconds": 7264,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1133,16 +1133,15 @@
     "staging-health": {
       "present": true,
       "source": "/api/staging-health.json",
-      "generatedAt": "2026-12-17T23:35:22.608Z",
-      "freshnessSeconds": 4096,
+      "generatedAt": "2026-12-18T00:47:15.975Z",
+      "freshnessSeconds": 4600,
       "staleAfterH": 168,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-17T23:35:22.608Z",
+        "generatedAt": "2026-12-18T00:47:15.975Z",
         "candidateReady": false,
         "candidateFindings": [
-          "staging-build-sha-mismatch",
           "staging-artifact-root-mismatch",
           "/:stagingCanonicalCsp",
           "/:localShellParity",
@@ -1151,12 +1150,12 @@
           "/membership/:stagingCanonicalCsp",
           "/membership/:localShellParity"
         ],
-        "candidateBuildSha": "f7b2ee2d181e6ecc07433eb3fcd2d9b962e458ad",
-        "stagingBuildSha": "d23d3d5fc89729152fef391647e4773f3bfc2ea0",
+        "candidateBuildSha": "9ce8f7e8038361b885b233837c90f126fcf0b03d",
+        "stagingBuildSha": "9ce8f7e8038361b885b233837c90f126fcf0b03d",
         "artifactManifest": {
-          "candidateRoot": "cb613d95e53ce1dcac4c89c601240dbd271a7f6a40105677c2a32220dec05330",
+          "candidateRoot": "90c0f1ae4acf39897ad4104a0dfb0252b4dfd78d9de0c3c9c7218354777b2edf",
           "candidateLeafCount": 90,
-          "stagingRoot": "d23c23981d65ca9e3e880805e294d20519b3e4610b2398608c94e729ed6761a0",
+          "stagingRoot": "4eb94f77bff67baaa4b03bd9fbb31ba710d979473c6af4d3c677d083f8ac4f84",
           "stagingLeafCount": 90,
           "matched": false
         },
@@ -1166,13 +1165,13 @@
         "staging": "https://website.staging.vaultsparkstudios.com",
         "status": "yellow",
         "surfaceParity": {
-          "state": "uncomparable",
-          "productionRoutes": null,
+          "state": "matched",
+          "productionRoutes": 404,
           "stagingRoutes": 404,
           "missingOnStaging": [],
-          "missingOnStagingCount": null,
+          "missingOnStagingCount": 0,
           "aheadOnStaging": [],
-          "aheadOnStagingCount": null,
+          "aheadOnStagingCount": 0,
           "gating": true,
           "gatingSince": "S339",
           "remedy": "node scripts/deploy-staging-content.mjs --baseline <served-staging-build-sha>"
@@ -1180,12 +1179,31 @@
         "routes": [
           {
             "route": "/",
-            "prodStatus": 403,
+            "prodStatus": 200,
             "stagingStatus": 200,
             "stagingReachable": true,
-            "statusParity": false,
+            "statusParity": true,
             "shellParity": false,
-            "prodShell": [],
+            "prodShell": [
+              "assets/after-paint.shell-0392b76d45.js",
+              "assets/ambient-core.shell-bc969274be.js",
+              "assets/ambient-feature.shell-dbfd95a4bb.js",
+              "assets/hero-choice-tracking.shell-8dd57eb3a3.js",
+              "assets/hero-ticker.shell-550971e267.js",
+              "assets/home-idle-loader.shell-7b976ad580.js",
+              "assets/nav-sheet.shell-c0fddc0c73.js",
+              "assets/nav-toggle.shell-8c1f2155b5.js",
+              "assets/public-intelligence.shell-c86a6ecc39.js",
+              "assets/pwa-install.shell-30b48f0ae6.js",
+              "assets/pwa-nav.shell-5f63b6b75a.js",
+              "assets/schema-injector.shell-33115efcde.js",
+              "assets/sentry-init.shell-64fc9a90a4.js",
+              "assets/shell-health.shell-0995bd7945.js",
+              "assets/stats-surface.shell-b33242e1cc.js",
+              "assets/style.shell-56ae8098ff.css",
+              "assets/theme-toggle.shell-c2c9a3a78c.js",
+              "assets/vault-door.shell-20bb2584bc.js"
+            ],
             "stagingShell": [
               "assets/after-paint.shell-0392b76d45.js",
               "assets/ambient-core.shell-8c88b0063e.js",
@@ -1201,17 +1219,17 @@
               "assets/schema-injector.shell-33115efcde.js",
               "assets/sentry-init.shell-64fc9a90a4.js",
               "assets/shell-health.shell-0995bd7945.js",
-              "assets/stats-surface.shell-b33242e1cc.js",
-              "assets/style.shell-6301283126.css",
+              "assets/stats-surface.shell-35c8e8edc9.js",
+              "assets/style.shell-599e9e71b6.css",
               "assets/theme-toggle.shell-e6830ca6b5.js",
               "assets/vault-door.shell-20bb2584bc.js"
             ],
             "headerParity": false,
             "prodHeaders": {
-              "csp": "default-src 'none'; script-src 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self';",
-              "hsts": "",
+              "csp": "default-src 'self'; script-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
+              "hsts": "max-age=31536000; includeSubDomains; preload",
               "xcto": "nosniff",
-              "referrer": "same-origin"
+              "referrer": "strict-origin-when-cross-origin"
             },
             "stagingHeaders": {
               "csp": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://website-data.staging.vaultsparkstudios.com https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
@@ -1224,8 +1242,6 @@
             "stagingCanonicalCsp": false,
             "stagingSecurityHeaders": true,
             "reasonCodes": [
-              "status-mismatch",
-              "prod-forbidden",
               "shell-mismatch",
               "header-mismatch",
               "staging-canonical-csp-drift"
@@ -1263,7 +1279,7 @@
               "assets/schema-injector.shell-33115efcde.js",
               "assets/studio-pages.shell-69dd71f595.css",
               "assets/studio-pulse-live.shell-7d6ed865a8.js",
-              "assets/style.shell-6301283126.css",
+              "assets/style.shell-599e9e71b6.css",
               "assets/theme-toggle.shell-e6830ca6b5.js"
             ],
             "headerParity": false,
@@ -1319,7 +1335,7 @@
               "assets/pwa-nav.shell-5f63b6b75a.js",
               "assets/recent-ships.shell-001af71d31.js",
               "assets/schema-injector.shell-33115efcde.js",
-              "assets/style.shell-6301283126.css",
+              "assets/style.shell-599e9e71b6.css",
               "assets/theme-toggle.shell-e6830ca6b5.js",
               "assets/trust-depth.shell-51863ec14a.js"
             ],
@@ -1353,7 +1369,7 @@
       "present": true,
       "source": "/api/identity-migration-receipt.json",
       "generatedAt": "2026-08-26T01:25:14.581Z",
-      "freshnessSeconds": 9847104,
+      "freshnessSeconds": 9851921,
       "staleAfterH": 336,
       "stale": true,
       "data": {
@@ -1525,7 +1541,7 @@
       "present": true,
       "source": "/api/supabase-control-plane.json",
       "generatedAt": "2026-12-08T14:39:34.976Z",
-      "freshnessSeconds": 813844,
+      "freshnessSeconds": 818661,
       "staleAfterH": 168,
       "stale": true,
       "data": {
@@ -1598,7 +1614,7 @@
       "present": true,
       "source": "/api/geo-vitals.json",
       "generatedAt": "2026-12-17T23:35:24.072Z",
-      "freshnessSeconds": 4095,
+      "freshnessSeconds": 8911,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1752,7 +1768,7 @@
       "present": true,
       "source": "/api/funnel-summary.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 8556219,
+      "freshnessSeconds": 8561035,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2149,7 +2165,7 @@
       "present": true,
       "source": "/api/attention-pressure.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 8556219,
+      "freshnessSeconds": 8561035,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2180,7 +2196,7 @@
       "present": true,
       "source": "/api/canonical-destination-reachability.json",
       "generatedAt": "2026-12-18T00:04:17.453Z",
-      "freshnessSeconds": 2361,
+      "freshnessSeconds": 7178,
       "staleAfterH": 36,
       "stale": false,
       "data": {
@@ -2567,7 +2583,7 @@
       "present": true,
       "source": "/api/public-status.json",
       "generatedAt": "2026-12-18T00:00:00.000Z",
-      "freshnessSeconds": 2619,
+      "freshnessSeconds": 7435,
       "staleAfterH": 720,
       "stale": false,
       "data": {
@@ -2630,7 +2646,7 @@
       "present": true,
       "source": "/api/security-posture.json",
       "generatedAt": "2026-12-18T00:00:00.000Z",
-      "freshnessSeconds": 2619,
+      "freshnessSeconds": 7435,
       "staleAfterH": 720,
       "stale": false,
       "data": {
