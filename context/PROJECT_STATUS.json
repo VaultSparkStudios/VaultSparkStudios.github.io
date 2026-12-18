@@ -289,10 +289,10 @@
     "evidence": "docs/RELEASE_S378.json",
     "behaviorChanged": false
   },
-  "currentBuildState": "release candidate prepared",
-  "currentBuildNote": "Release results for this session are recorded in audits/2026-12-17-S429.json and docs/S429_CODEX_HANDOFF.md.",
-  "lastDeploySession": 428,
-  "lastDeployStatus": "Staging serves d23d3d5fc from install 20261216233928. Production serves application 69b4772b1. All three production functions match the reviewed code. Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending.",
+  "currentBuildState": "content released; application held",
+  "currentBuildNote": "S429 release results: audits/2026-12-17-S429.json.",
+  "lastDeploySession": 429,
+  "lastDeployStatus": "Staging serves 46866c834 from install 20261218020804. Production content was released from the same tag in run 50210434335 (1,331 paths): Desk reports, votes, corrections, footers, stylesheet and statistics data. Production application code stays at 69b4772b1; scripts and account pages changed in S429 are held until both account journeys pass on staging.",
   "silAvg5": 824.2,
   "lastReleaseAcceptance": {
     "session": 408,
@@ -303,7 +303,7 @@
     "ogWorkerVersion": "e4b3070a-1090-49aa-b99d-d7ef44f6c192",
     "verifiedAt": "2026-11-03T03:38:48.399Z"
   },
-  "truthAuditSummary": "Staging serves d23d3d5fc from install 20261216233928. Production serves application 69b4772b1. All three production functions match the reviewed code. Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending.",
+  "truthAuditSummary": "Staging serves 46866c834 from install 20261218020804. Production content was released from the same tag in run 50210434335 (1,331 paths): Desk reports, votes, corrections, footers, stylesheet and statistics data. Production application code stays at 69b4772b1; scripts and account pages changed in S429 are held until both account journeys pass on staging.",
   "currentVerification": {
     "session": 428,
     "state": "public-staging-verified",

@@ -17,9 +17,18 @@ Session 429 began on December 17, 2026. Request: a full arc, a direct push to ma
 
 ## Release state
 
-Results are recorded in `audits/2026-12-17-S429.json`.
+Full record: `audits/2026-12-17-S429.json`.
 
-Production application code stays at 69b4772b1. Promotion needs both account journeys on the exact candidate. Staging sign-in uses the production identity service with a staging return address. Separating it changes the sign-in flow and needs the Studio Owner's decision. Keep the paired sign-in rehearsal paused until then.
+- Final candidate: 46866c834 (tag `release-s429-website-46866c8`), reviewed source at 8206d98b7.
+- Local: full build check passed, 79 coherence checks passed, mobile audit 215 passed, 14 theme captures reviewed.
+- Hosted on the tag: E2E 50206781716, Lighthouse 50206787060, Accessibility 50206792251, staging browser checks 50207110375. All passed.
+- Staging: install 20261218020804, 4,748 files, serves 46866c834.
+- Production: content release 50210434335 promoted 1,331 paths. The Pages origin serves the tagged bytes for the homepage, Desk index, archive, story pages, stylesheet and statistics data.
+- Held at the production baseline 69b4772b1: every script (including `assets/stats-surface.js`), the membership and Vault Member pages, Studio Pulse and `llms.txt`. These ship with the application promotion.
+
+Two earlier candidates did not release. 9ce8f7e failed 36 phone snapshot comparisons because the consent sheet is shorter; baselines were regenerated on Linux, reviewed and committed, and three Games references pinned by hash in `tests/helpers/games-raster.mjs` were replaced from the hosted run. 44dc486 passed every check, then the content release stopped because `api/worker-route-provenance.json` was older than 72 hours. A rebase onto the uptime commits had replaced the fresh receipt. Re-probe after every rebase: `node scripts/build-worker-route-provenance.mjs --probe`.
+
+Promotion of the application needs both account journeys on the exact candidate. Staging sign-in uses the production identity service with a staging return address. Moving it to the separate staging identity service is a Studio Owner decision (D-S429.5).
 
 ## Open work
 

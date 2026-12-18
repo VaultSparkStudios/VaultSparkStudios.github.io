@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.3",
+  "session": 429,
+  "date": "2026-12-17",
+  "agent": "claude-code",
+  "candidate": "46866c834796964642e954e7e505b66a43424fb6",
+  "reviewedCandidate": "8206d98b7cd18b4fb08deb24c77f80bd519e19c9",
+  "releaseTag": "release-s429-website-46866c8",
+  "scope": "Desk Studio reports, persona vote, corrections, complete footers, statistics freshness, staging and production content release",
+  "staging": {
+    "installId": "20261218020804",
+    "receipt": "9388c535745745623a0622ef",
+    "files": 4748,
+    "checks": [
+      {
+        "conclusion": "success",
+        "databaseId": 50206792251,
+        "headSha": "46866c834796964642e954e7e505b66a43424fb6",
+        "name": "Accessibility Audit",
+        "status": "completed",
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50206792251"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 50206787060,
+        "headSha": "46866c834796964642e954e7e505b66a43424fb6",
+        "name": "Lighthouse CI",
+        "status": "completed",
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50206787060"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 50206781716,
+        "headSha": "46866c834796964642e954e7e505b66a43424fb6",
+        "name": "E2E Test Suite",
+        "status": "completed",
+        "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50206781716"
+      }
+    ],
+    "browserRun": 50207110375,
+    "manualSigninAttempted": false,
+    "signupIsolationVerified": false
+  },
+  "production": {
+    "application": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
+    "contentRun": 50210434335,
+    "contentPathsPromoted": 1331,
+    "lane": "content",
+    "verifiedAtOrigin": [
+      "index.html",
+      "news/index.html",
+      "news/archive/index.html",
+      "games/index.html",
+      "projects/statvault/index.html",
+      "assets/style.css",
+      "stats.json",
+      "data/stats-surface.json",
+      "api/public-intelligence.json",
+      "news/2026-12-16/four-states-sue-us-and-chinese-ai-giants-in/index.html",
+      "news/2026-12-17/google-to-pay-1bn-and-allow-us-schools-to/index.html"
+    ],
+    "heldAtBaseline": [
+      "assets/stats-surface.js",
+      "membership/index.html",
+      "vault-member/index.html",
+      "studio-pulse/index.html",
+      "llms.txt"
+    ],
+    "routeReceiptGeneratedAt": "2026-12-18T02:00:41.516Z"
+  },
+  "localChecks": {
+    "buildCheck": "all steps passed",
+    "coherence": "79 checks, 0 failed"
+  },
+  "mobilePassed": 215,
+  "visualReview": 14,
+  "visualReviewNote": "Fourteen captures inspected by eye on the second candidate. The final capture is pixel-identical in nine and differs by at most 2 of 255 per channel in five.",
+  "accountJourneysVerified": false,
+  "applicationPromoted": false,
+  "remaining": "Decide whether staging sign-in moves to the separate staging identity service. Verify both portal journeys on staging, then promote the application. Scripts and account pages changed this session stay at the production baseline until then.",
+  "earlierCandidates": [
+    {
+      "candidate": "9ce8f7e8038361b885b233837c90f126fcf0b03d",
+      "outcome": "E2E run 50194908024 failed: 36 phone snapshot comparisons, all caused by the shorter consent sheet. Baselines were regenerated in run 50197986479, reviewed and committed."
+    },
+    {
+      "candidate": "44dc48663a8e6c81d62b4a6d5b42462a32a81923",
+      "outcome": "All hosted checks passed. Content release 50205189469 stopped before deploying because the production route receipt was older than 72 hours; a rebase had replaced the fresh one."
+    }
+  ],
+  "liveModelRehearsals": [
+    50170962339,
+    50170969491
+  ]
+}
