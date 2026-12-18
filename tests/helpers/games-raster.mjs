@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 
 export const GAMES_RASTERS=Object.freeze({
-  'iphone-13/light':Object.freeze({primary:'games-iphone-13-light.png',primarySha256:'88cb681e877b8472ebab0d985f75389770b580d21eb1360c4f58a8d9241ea554',alternate:'games-iphone-13-light-reviewed-raster.png',alternateSha256:'e70763a000b30144f13d4dd271b5882fcbcbdfebc33b014a3e480bb0201cefbc'}),
-  'pixel-5/light':Object.freeze({primary:'games-pixel-5-light.png',primarySha256:'c0b026bfe5f2911f76ca14d7f77800cae338b98656dc9107c041f6f9822ec285',alternate:'games-pixel-5-light-reviewed-raster.png',alternateSha256:'7052a86deb087178eb2b8565604afc353c1636a8bfd5cec870638dfe32ce4968'}),
-  'pixel-5/dark':Object.freeze({primary:'games-pixel-5-dark.png',primarySha256:'61aaba184929bad310fbba64dcf2a087953302ba0d46b116f996b682ba91be49',alternate:'games-pixel-5-dark-reviewed-raster.png',alternateSha256:'9a5a0473c7e30b17ca5d47da88fcb1945525f509b9311126ba9e4cd25aff049f'}),
+  'iphone-13/light':Object.freeze({primary:'games-iphone-13-light.png',primarySha256:'24665df7f20a97f86e18100d6fbe70260af7ab5bd8b0c5f430881ab467ca287e',alternate:'games-iphone-13-light-reviewed-raster.png',alternateSha256:'5643b8709d34f878e45d034b8e445f15e9393c3276a952fa5632c1d529063a09'}),
+  'pixel-5/light':Object.freeze({primary:'games-pixel-5-light.png',primarySha256:'06da2f4e35a1f9ac8302a6610a7765add950d860c5b4828ac37855ed563c98b2',alternate:'games-pixel-5-light-reviewed-raster.png',alternateSha256:'fca80c5c4a9e28d90eacc76787a9148afeec4c2093506c1c95f8f09a9ee32fcc'}),
+  'pixel-5/dark':Object.freeze({primary:'games-pixel-5-dark.png',primarySha256:'7ee32f50c011ba0e289d0c783c729a7e556a010e7dd5ff63a495461b2a15818c',alternate:'games-pixel-5-dark-reviewed-raster.png',alternateSha256:'7ee32f50c011ba0e289d0c783c729a7e556a010e7dd5ff63a495461b2a15818c'}),
 });
 
 export function knownGamesRasterScope(identity,project,platform){
@@ -13,6 +13,8 @@ export function knownGamesRasterScope(identity,project,platform){
 }
 
 // Exact artifacts16061199996 (light) and16066471026 (Pixel5 dark) originals were visually reviewed.
+// S429: references replaced after the phone consent sheet was shortened. Originals came from hosted run 50194908024
+// (first attempt and retry) and were visually reviewed.
 // Copy, wrapping and boxes agree. Raw background pixels vary slightly; threshold
 // 0.2 is the EXISTING native perceptual threshold, not a claim of raw RGBA identity.
 export async function expectReviewedGamesRaster({identity,testInfo,match,platform=process.platform}){

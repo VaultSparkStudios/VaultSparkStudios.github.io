@@ -132,6 +132,8 @@
   "requiredRoutes": [
     "/v/rum"
   ],
-  "allowed": true,
-  "blockers": []
+  "allowed": false,
+  "blockers": [
+    "Worker route provenance is missing, future-dated, or older than 72 hours"
+  ]
 }
