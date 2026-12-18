@@ -1,0 +1,39 @@
+/* S429: inlined into article pages by generate-news-pages.mjs. The Desk release lane keeps the deployed stylesheet, so styles a story depends on travel with the story. */
+.desk-report{margin:0 0 2rem}
+.desk-report-note{color:var(--desk-muted);font:500 .9rem/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+.desk-body.desk-report > .desk-report-note:first-of-type::first-letter{float:none;margin:0;font:inherit;color:inherit}
+.desk-report-part{margin:0;padding:0}
+.desk-report-part .desk-h2{margin-top:2.4rem;text-wrap:balance}
+.desk-correction{max-width:70ch;margin:.9rem 0 0;padding:.7rem 1rem;border:1px solid var(--desk-line);border-radius:10px;color:var(--desk-ink);font-size:.92rem;line-height:1.55}
+.desk-report-part:first-of-type .desk-h2{margin-top:1.2rem}
+.desk-report-cite{font:500 .78rem/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--desk-muted);overflow-wrap:anywhere}
+.desk-report-cite a{color:var(--desk-muted);text-decoration:underline;text-decoration-color:var(--gold,#ffc400);text-underline-offset:.2em}
+.desk-report-cite a:hover,.desk-report-cite a:focus-visible{color:var(--desk-ink)}
+.desk-report-timeline{margin:0;padding:0;list-style:none}
+.desk-report-timeline li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.2rem 1.2rem;padding:.8rem 0;border-bottom:1px solid var(--desk-line)}
+.desk-report-timeline time{color:var(--desk-ink);font:700 .88rem/1.7 system-ui,-apple-system,'Segoe UI',sans-serif}
+.desk-report-timeline p{margin:0;font-size:1.02rem;line-height:1.6}
+.desk-report-evidence ul{margin:0;padding:0 0 .8rem;list-style:none}
+.desk-report-evidence li{padding:.8rem 0;border-top:1px solid var(--desk-line)}
+.desk-report-evidence .desk-source{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.desk-report-evidence blockquote{margin:.3rem 0 .7rem;padding-left:.9rem;border-left:2px solid var(--desk-line);color:var(--desk-muted)}
+.desk-report-evidence blockquote p{margin:0;font-size:.92rem;line-height:1.55}
+.desk-personas{margin:3rem 0 0;border-top:3px solid var(--gold,#ffc400)}
+.desk-personas>summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:56px;color:var(--desk-ink);font:600 clamp(1.25rem,3vw,1.6rem)/1.25 Georgia,'Times New Roman',serif;cursor:pointer;list-style:none}
+.desk-personas>summary::-webkit-details-marker{display:none}
+.desk-personas>summary:focus-visible{outline:3px solid var(--gold,#ffc400);outline-offset:3px}
+.desk-personas-state{flex:none;padding:.4rem .9rem;border:1px solid var(--desk-line);border-radius:999px;font:600 .82rem/1.3 system-ui,-apple-system,'Segoe UI',sans-serif}
+.desk-personas-state:before{content:"Show"}
+.desk-personas[open] .desk-personas-state:before{content:"Hide"}
+.desk-article:has(#personas:not([open])) :is(#predictions,#argument,.desk-satire-stage){display:none}
+.desk-ballot-q{max-width:44ch;margin:0 0 .6rem;color:var(--desk-ink);font:600 clamp(1.15rem,2.6vw,1.4rem)/1.4 Georgia,'Times New Roman',serif}
+.desk-ballot-result{margin:0 0 1rem;color:var(--desk-ink)}
+.desk-ballot-votes{margin:0 0 1rem;padding:0;list-style:none}
+.desk-ballot-votes li{padding:1rem 0;border-top:1px solid var(--desk-line)}
+.desk-ballot-votes p{max-width:68ch;margin:0 0 .5rem;line-height:1.6}
+.desk-ballot-votes .desk-ballot-who{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;max-width:none}
+.desk-ballot-choice{margin-left:auto;color:var(--desk-ink)}
+.desk-ballot-votes .desk-mini-avatar{width:1.8rem;height:1.8rem;border-radius:50%}
+.desk-ballot-doubt,.desk-ballot-reply{color:var(--desk-muted);font-size:.92rem}
+.desk-ballot-reply{padding-left:.9rem;border-left:2px solid var(--desk-line)}
+@media(max-width:600px){.desk-report-timeline li{grid-template-columns:1fr}}

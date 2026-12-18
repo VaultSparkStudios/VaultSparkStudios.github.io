@@ -387,6 +387,8 @@ function buildFooter(assetPrefix) {
         <div class="footer-col">
           <h2>Membership</h2>
           <a href="/membership/">About Membership</a>
+          <a href="/membership/#overview">Membership Overview</a>
+          <a href="/vault-member/#register">Create Account</a>
           <a href="/membership/#tiers">Choose Your Tier</a>
           <a href="/membership/#benefits">Value Breakdown</a>
           <a href="/vault-member/">Vault Member</a>

@@ -54,9 +54,6 @@ const ALLOWLIST = {
     'Manual CANON-053 capture of portal account-menu presentation fixtures; local fixtures only, never authentication evidence.',
   'capture-portal-components-qa.mjs':
     'Manual CANON-053 capture of portal component presentation fixtures (seven themes); operator-run during portal UI changes.',
-  'check-premise-gate-timing.mjs':
-    'Session audit timing diagnostic: invoked with the selected --audit sidecar before closeout. ' +
-    'It measures session-specific gate chronology, including honest nonpassing results; it is not a repository build gate.',
   'check-news-visual-proof.mjs':
     'Manual CANON-053 News proof: launches Chromium across 3 changed News routes, 7 themes, and desktop/mobile viewports, ' +
     'then checks visible copy, overflow, and non-blank pixels. Run during News visual changes; the hash-bound release receipt ' +

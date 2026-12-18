@@ -1655,3 +1655,33 @@ Run all six hosted staging browser checks before requesting sign-in. Staging now
 ### Session 428 staging preflight
 
 Recheck the installed content after scheduled Desk publications and confirm test account isolation before entering an identity. Keep the existing deployment checks in force.
+
+## Session 429 — December 17, 2026
+
+### D-S429.1 Desk stories lead with an independent Studio report
+
+The report has no persona voice. A paragraph may state a number, date or quotation only if it appears in a source sentence the paragraph cites. A run of more than 15 source words outside quotation marks is rejected. A failed passage is repaired once and then removed. If a required section is empty, the story publishes without a report. Reports under 600 words are labeled briefs.
+
+### D-S429.2 A persona vote is a set of separate answers
+
+Each persona is asked in its own model call and the response hash is recorded. A persona that fails twice is recorded as giving no answer. Turnout, dissent and abstentions are always shown.
+
+### D-S429.3 Corrections are public and dated
+
+A story changed after a source recheck carries a dated note at the top saying what changed. One satire cartoon was removed for showing children’s records being sold.
+
+### D-S429.4 Story styles travel with the story
+
+The automated Desk release keeps the deployed stylesheet. Styles a story depends on are embedded in the page.
+
+### D-S429.5 Production through the content release; sign-in hold unchanged
+
+The Studio Owner authorized a direct push and a full staging and production deployment. Application promotion still requires both account journeys on the exact candidate. Staging sign-in uses the production identity service, and separating it changes an authentication flow, which is reserved for the Studio Owner. Public pages, stylesheets and hash-named scripts go to production through the content release. Member, investor and sign-in code, headers, functions and the Worker stay at 69b4772b1.
+
+### D-S429.6 Freshness is measured when a feed is read
+
+A build-time freshness label stays "fresh" forever if publication stops. The stats pages compare the feed time with the reader’s clock and show stale and overdue states.
+
+### D-S429.7 StatVault is described without a rating name
+
+ForgeRating is gone from the product and SignalRating is listed as retired, so public copy says "its own player rating model".

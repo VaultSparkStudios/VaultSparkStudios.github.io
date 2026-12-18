@@ -3369,8 +3369,12 @@ body.light-mode .countdown-classified .countdown-label {
 }
 .vs-cookie-accept:hover { background: #3db3ff; }
 @media (max-width: 480px) {
-  .vs-cookie-inner { flex-direction: column; align-items: stretch; }
-  .vs-cookie-actions { justify-content: flex-end; }
+  /* S429: keep the sheet short so it does not sit on the page's own actions. */
+  .vs-cookie-banner { padding-top: 0.6rem; padding-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px)); }
+  .vs-cookie-inner { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .vs-cookie-text { font-size: 0.78rem; line-height: 1.4; }
+  .vs-cookie-actions { gap: 0.5rem; }
+  .vs-cookie-actions button { flex: 1; min-height: 44px; padding: 0.4rem 0.5rem; }
 }
 
 /* ─────────────────────────────────────────────────────────────────
@@ -5420,6 +5424,13 @@ body.light-mode .intel-suite a[aria-current="page"] small {
     min-height: 44px;
     min-width: 44px;
   }
+}
+/* S429: on phones the footer links were inline and ran together as one sentence.
+   Two columns keep every destination separate and at full touch height. */
+@media (max-width: 640px) {
+  .site-footer .footer-col:not(.footer-col--dispatch) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+  .site-footer .footer-col:not(.footer-col--dispatch) > h2 { grid-column: 1 / -1; }
+  .site-footer .footer-col:not(.footer-col--dispatch) > a { display: flex; align-items: center; min-height: 44px; padding: 0.2rem 0; overflow-wrap: anywhere; }
 }
 
 /* extracted intelligence surface inline styles: start */

@@ -1852,3 +1852,11 @@ Completed S47–S61 tasks: [verbatim history](archive/TASK_BOARD_ARCHIVE.md#s418
 ### Session 401 selected outcome
 
 - [x] [S401] Archive membership and gzip integrity fully accepted: 10/10 fixtures, independent CRC correction,13934-file staging,547/547 source checks, hosted3/3 and normal full production. docs/RELEASE_S401.json.
+
+
+<!-- rotated 2026-12-17 · sessions < 427 · 1 block(s) -->
+
+## Session 426 — Desk release recovery
+
+- [x] Restore complete Desk history, verify staging continuity, push main, and read back production.
+- [x] Add Discovery reporting on substantive findings and redesign the Vault dashboard and tabs.

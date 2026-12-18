@@ -51,6 +51,7 @@ import {
 import { chat, extractJson, selfTestDeskInference } from './lib/desk-inference.mjs';
 import { subscriptionChat, selectEditionDraftFiles, SUBSCRIPTION_PROPOSAL_SCHEMA } from './lib/desk-subscription-author.mjs';
 import { workersAiJson, WORKERS_AI_MODEL } from './lib/desk-workers-ai.mjs';
+import { writeReport } from './lib/desk-report-author.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DRAFT_DIR = path.join(ROOT, '.cache', 'news-drafts');
@@ -406,7 +407,7 @@ export const AUTHOR_MAX_TOKENS = 2048;
 export function workersAiAuthor(options, { env = process.env, fetchImpl = fetch } = {}) {
   return workersAiJson({ account: env.CLOUDFLARE_ACCOUNT_ID, token: env.DESK_WORKERS_AI_TOKEN,
     freeConfirmed: env.DESK_WORKERS_AI_FREE_CONFIRMED === 'Workers Free', messages: options.messages,
-    schema: SUBSCRIPTION_PROPOSAL_SCHEMA, maxTokens: options.maxTokens, temperature: 0.2, fetchImpl });
+    schema: options.schema || SUBSCRIPTION_PROPOSAL_SCHEMA, maxTokens: options.maxTokens, temperature: 0.2, fetchImpl });
 }
 
 export function selectedAuthoringRoute(argv) {
@@ -497,6 +498,21 @@ export async function authorDraft(draft, { attempts, dryRun, infer = chat, draft
   return { ok: false, state: 'rejected', reason: retryNote(last || { blanks: [], blocks: [] }), attempt: attempts };
 }
 
+/**
+ * S429: add the Studio report to a story whose persona draft already passed.
+ * Any failure leaves the story as it was. The page then labels it a brief.
+ */
+export async function addReport(draft, { infer, route, draftFile = null } = {}) {
+  if (draft.record || draft.story.report) return { ok: false, reason: 'not needed', calls: 0 };
+  const result = await writeReport({ story: draft.story, date: draft.date, evidence: draft.evidence || [], infer, route });
+  if (!result.ok) return result;
+  const candidate = { ...draft, story: { ...draft.story, report: result.report } };
+  const verdict = evaluate(candidate);
+  if (!verdict.ok) return { ok: false, reason: retryNote(verdict), calls: result.calls };
+  if (draftFile) fs.writeFileSync(draftFile, `${JSON.stringify(candidate, null, 2)}\n`);
+  return { ...result, draft: candidate };
+}
+
 const draftPathFor = (draft) => path.join(DRAFT_DIR, `${draft.date}--${draft.story.slug}.json`);
 
 async function main() {
@@ -532,6 +548,11 @@ async function main() {
     if (result.ok) {
       authored += 1;
       console.log(`✓ ${file} — authored on attempt ${result.attempt} by ${result.model || 'unknown'}${result.fellBackFrom ? ` (standby; ${result.fellBackFrom} unavailable)` : ''}`);
+      // The legacy self-hosted route has no response schema, so it writes no report.
+      if (route !== 'legacy-hetzner') {
+        const report = await addReport(result.draft, { infer, route, draftFile: path.join(DRAFT_DIR, file) });
+        console.log(report.ok ? `  Studio report: ${report.words} words, ${report.calls} model calls, ${report.removed} unsupported passage(s) removed` : `  No Studio report, so the page will say brief: ${report.reason}`);
+      }
     } else if (['credential-missing', 'timeout', 'transport-error', 'rate-limited', 'http-error', 'bad-response', 'empty-response', 'truncated',
       'account-or-free-plan-unconfirmed', 'quota-or-capacity-denied', 'provider-refused', 'invalid-or-oversize-response', 'invalid-json-output', 'request-too-large', 'invalid-request'].includes(result.state)) {
       unavailable += 1;

@@ -2199,3 +2199,15 @@ The served Desk history matches its receipt and has 14.7 MiB of room under the P
 The production participation check is below the Ignition threshold. The available records begin after the provider return or on a recorded failure and cannot measure people who stop before returning to the site. The requested rollout remains partial. Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging.
 
 The full local closeout check stopped at visual and mobile receipt ordering. Staging QA evidence remains bound to its own candidate.
+
+## Session 429 — December 17, 2026
+
+The live stats feed was dated December 13 while its metrics said "fresh" and it promised a daily refresh. The label was set at build time. The pages now measure age when read. The feed still publishes only with a release.
+
+Fourteen recent Desk stories had headlines, summaries or commentary that went beyond their sources. Each was rewritten and carries a dated correction.
+
+Staging sign-in was recorded as an isolated rehearsal. It uses the production identity service with a staging return address. No account data was submitted in this session.
+
+Report checks prove that numbers, quotations and sources exist in the captured pages. They do not prove that a paraphrase is fair. One rehearsal sentence misread a model name as a measurement and still passed.
+
+The first full check run in this session had 15 failures out of 573 steps. Release results for this session are recorded in audits/2026-12-17-S429.json and docs/S429_CODEX_HANDOFF.md.

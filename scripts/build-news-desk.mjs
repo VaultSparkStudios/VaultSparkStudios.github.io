@@ -15,6 +15,7 @@
  * quality contract is enforced at the artifact boundary, not by hope.
  */
 
+import { reportDepth, reportWords, ballotSummary } from './lib/desk-report.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -413,9 +414,11 @@ export function buildNewsFeed(days = loadPublicDays()) {
       url: `${SITE}/news/${day.date}/${story.slug}/`,
       title: story.headline,
       summary: story.hook,
-      content_text: story.tldr,
+      content_text: story.report?.recap || story.tldr,
       image: `${SITE}/assets/og/news/${day.date}--${story.slug}.png`,
       date_published: feedDate(day, story),
+      // A report added later, or a correction, is a real change to the article.
+      ...(story.revisedBy?.at || (story.report?.authoredBy?.at || '').slice(0, 10) > day.date ? { date_modified: [story.revisedBy?.at, story.report?.authoredBy?.at].filter(Boolean).sort().at(-1) } : {}),
       // Per-item authorship too: an item can be syndicated away from the feed
       // header, and a story quoting "REX" with no byline reads like a columnist.
       authors: [{ name: 'The Desk — AI personas (no human author)', url: `${SITE}/news/` }],
@@ -433,6 +436,9 @@ export function buildNewsFeed(days = loadPublicDays()) {
         } : {}),
         heat: computeHeat(story.stances),
         prediction_count: story.predictions.length,
+        ...(story.report ? { report: { depth: reportDepth(story), words: reportWords(story.report), source_urls: [...new Set(story.report.evidence.map((e) => e.url))], opinion_free: true } } : {}),
+        ...(story.ballot ? { persona_vote: { question: story.ballot.question, ...ballotSummary(story.ballot) } } : {}),
+        ...(story.corrections ? { corrections: story.corrections } : {}),
         ...(story.visual ? {
           visual: {
             social_image: `${SITE}/assets/og/news/${day.date}--${story.slug}.png`,

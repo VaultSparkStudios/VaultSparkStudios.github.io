@@ -31,6 +31,7 @@ import { escapeXml, wrapTitle } from './og-template.mjs';
 import { motifKeys, SATIRE_CARTOON_KIND, SATIRE_CARTOON_STYLES, satireCartoonArtSource } from './news-memes.mjs';
 import { reportedClaimFindings } from './news-reported-claims.mjs';
 import { predictionDeadlineFindings } from './news-prediction-deadlines.mjs';
+import { validateReport, validateBallot, validateCorrections } from './desk-report.mjs';
 
 /* ── The cast ──────────────────────────────────────────────────────────── */
 
@@ -1939,6 +1940,10 @@ export function validateDay(day, { today } = {}) {
       range: fmt.bodyWords || [180, 900],
       personaIds: new Set(stances.map((s) => s.personaId)),
     }).map((e) => `${at}: ${e}`));
+
+    // S429: the Studio report and the persona vote are optional, and checked whenever present.
+    errors.push(...validateReport(story, { date: day?.date }).map((e) => `${at}: ${e}`));
+    errors.push(...[...validateBallot(story), ...validateCorrections(story)].map((e) => `${at}: ${e}`));
 
     const predictions = story?.predictions || [];
     // Predictions are how the desk stays accountable on claims about the

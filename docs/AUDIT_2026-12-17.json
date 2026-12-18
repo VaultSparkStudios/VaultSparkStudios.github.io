@@ -1,0 +1,503 @@
+{
+ "schemaVersion": "2.1",
+ "session": 429,
+ "project": {
+  "slug": "vaultsparkstudios-website",
+  "type": "website",
+  "name": "VaultSpark Studios website"
+ },
+ "lifecycleFocus": {
+  "stage": "S1",
+  "recordedStage": "S1",
+  "display": "SPARKED · RELEASED",
+  "audience": "public-live",
+  "health": "yellow",
+  "mode": "supported-release",
+  "readiness": false,
+  "stageSource": "registry",
+  "statusSource": "project-status"
+ },
+ "scope": "Deepen The Desk per the founder request, complete footer resources, keep public statistics honest, correct project terms, then release through staging to production.",
+ "axes": {
+  "features-depth": 1.5,
+  "ui-ux-feedback": 2.5,
+  "gamification-immersion": 1,
+  "ai-intelligence": 1,
+  "security": 1.5,
+  "speed-organization-efficiency": 2,
+  "token-cost": 1,
+  "observability-honesty": 1.5,
+  "sil-debt": 1
+ },
+ "axisCoverage": {
+  "features-depth": {
+   "surviving": [
+    "desk-independent-report",
+    "desk-recent-expansion"
+   ],
+   "rejectedOnVerify": [
+    {
+     "slug": "raise-quick-take-range",
+     "premise": "Longer persona text would fix thin stories",
+     "evidence": "Persona text is commentary. More of it leaves the reader without an independent account."
+    }
+   ]
+  },
+  "ui-ux-feedback": {
+   "surviving": [
+    "footer-complete-resources"
+   ],
+   "rejectedOnVerify": []
+  },
+  "gamification-immersion": {
+   "surviving": [],
+   "rejectedOnVerify": [
+    {
+     "slug": "desk-reading-streaks",
+     "premise": "The Desk needs reading streaks",
+     "evidence": "Reader views are below the publication floor on recent stories. Depth comes first."
+    },
+    {
+     "slug": "ignition-schedule",
+     "premise": "Ignition can be scheduled now",
+     "evidence": "D-S426.4 requires 100 eligible members. The last measured count was below that."
+    }
+   ]
+  },
+  "ai-intelligence": {
+   "surviving": [
+    "desk-persona-vote"
+   ],
+   "rejectedOnVerify": []
+  },
+  "security": {
+   "surviving": [
+    "website-application-rollout"
+   ],
+   "rejectedOnVerify": [
+    {
+     "slug": "isolate-staging-issuer-here",
+     "premise": "This repository can isolate the staging issuer alone",
+     "evidence": "The issuer and client registration belong to Obelisk. This session can measure and report it."
+    }
+   ]
+  },
+  "speed-organization-efficiency": {
+   "surviving": [
+    "answer-studio-questions"
+   ],
+   "rejectedOnVerify": []
+  },
+  "token-cost": {
+   "surviving": [],
+   "rejectedOnVerify": [
+    {
+     "slug": "paid-writer",
+     "premise": "A paid model is needed for long reports",
+     "evidence": "The confirmed Workers Free account has room for bounded section calls. No spending is authorized."
+    },
+    {
+     "slug": "drop-art",
+     "premise": "Skip art generation to fund text",
+     "evidence": "Art runs on a separate included route and does not use the Workers quota."
+    }
+   ]
+  },
+  "observability-honesty": {
+   "surviving": [
+    "live-stats-freshness",
+    "current-project-terms"
+   ],
+   "rejectedOnVerify": []
+  },
+  "sil-debt": {
+   "surviving": [],
+   "rejectedOnVerify": [
+    {
+     "slug": "delete-staging-archives",
+     "premise": "Remove retained staging archives now",
+     "evidence": "The Studio Ops note authorizes no deletion and asks for a rebuild proof first."
+    }
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": 1,
+   "slug": "desk-independent-report",
+   "axis": "features-depth",
+   "title": "Give every Desk story a full Studio report",
+   "why": "The last 19 stories run a median of 163 words. Every paragraph belongs to a persona, so hiding the personas leaves no article. The drafter passes at most three facts per source to the writer.",
+   "recipe": "Add a validated report to each story: a short recap, a sectioned narrative, a timeline, competing readings, unknowns and what happens next. Widen the evidence the drafter keeps. Write it in separate bounded calls, check every figure and citation, render it above the personas, and label a story a brief when the evidence cannot carry a report.",
+   "acceptance": "A reader with every persona panel hidden can still read what happened, who it affects, what is disputed, what is unknown and what comes next, with sources on each paragraph.",
+   "infoFindingOutcome": "A reader with every persona panel hidden can still read what happened, who it affects, what is disputed, what is unknown and what comes next, with sources on each paragraph.",
+   "impact": 10,
+   "innovation": 8,
+   "effortHours": 6,
+   "priority": 26.67,
+   "tier": "🔥",
+   "status": "shipped",
+   "selectedRung": "L2",
+   "stageRationale": "Supported public release: reader value, reliability and broken promises rank ahead of new breadth.",
+   "premises": [
+    {
+     "claim": "The drafter keeps three facts per source",
+     "adapter": "grep",
+     "target": "scripts/news-draft-edition.mjs",
+     "pattern": "source.facts.slice\\(0, 3\\)",
+     "operator": "eq",
+     "expected": true
+    },
+    {
+     "claim": "The body requires a persona voice",
+     "adapter": "grep",
+     "target": "scripts/lib/news-desk.mjs",
+     "pattern": "body has no persona voice",
+     "operator": "eq",
+     "expected": true
+    }
+   ],
+   "ladder": {
+    "L1": {
+     "effortHours": 1.5,
+     "recipe": "Raise the Quick Take word range."
+    },
+    "L2": {
+     "effortHours": 6,
+     "recipe": "Add a validated report to each story: a short recap, a sectioned narrative, a timeline, competing readings, unknowns and what happens next. Widen the evidence the drafter keeps. Write it in separate bounded calls, check every figure and citation, render it above the personas, and label a story a brief when the evidence cannot carry a report."
+    },
+    "L3": {
+     "effortHours": 15,
+     "recipe": "Add original data reporting from public datasets to each report."
+    }
+   },
+   "executionLog": [],
+   "outcome": "Fifteen stories from December 11 to 17 carry full reports; 230 earlier stories do not. New stories get one from the Desk author."
+  },
+  {
+   "id": 2,
+   "slug": "desk-recent-expansion",
+   "axis": "features-depth",
+   "title": "Expand recent priority stories from their sources",
+   "why": "Readers see the existing stories first. A pipeline change alone leaves the current front page thin.",
+   "recipe": "Read the original sources for the most recent substantial stories and write full reports with cited paragraphs. Keep the original text and record when each report was added.",
+   "acceptance": "The stories on the current front page open with full reports, and a before and after word distribution is recorded by format.",
+   "infoFindingOutcome": "The stories on the current front page open with full reports, and a before and after word distribution is recorded by format.",
+   "impact": 9,
+   "innovation": 6,
+   "effortHours": 5,
+   "priority": 19.24,
+   "tier": "🔥",
+   "status": "shipped",
+   "selectedRung": "L2",
+   "stageRationale": "Supported public release: reader value, reliability and broken promises rank ahead of new breadth.",
+   "premises": [
+    {
+     "claim": "The December 17 stories have no report",
+     "adapter": "grep",
+     "target": "data/news-desk/days/2026-12-17.json",
+     "pattern": "\"report\"",
+     "operator": "eq",
+     "expected": false
+    }
+   ],
+   "ladder": {
+    "L1": {
+     "effortHours": 1.25,
+     "recipe": "Expand today’s three stories."
+    },
+    "L2": {
+     "effortHours": 5,
+     "recipe": "Read the original sources for the most recent substantial stories and write full reports with cited paragraphs. Keep the original text and record when each report was added."
+    },
+    "L3": {
+     "effortHours": 12.5,
+     "recipe": "Expand the full archive."
+    }
+   },
+   "executionLog": [],
+   "outcome": "Recent priority stories were rewritten from their sources with linked passages."
+  },
+  {
+   "id": 3,
+   "slug": "desk-persona-vote",
+   "axis": "ai-intelligence",
+   "title": "Show a real persona vote with dissent and abstentions",
+   "why": "The founder asked for optional debates and an all-persona panel. No page shows a question, a roster or who abstained.",
+   "recipe": "Ask every eligible persona the same question in a separate call. Record the choice, reason, uncertainty and rebuttal as returned. Render the roster, turnout and dissent, and allow the reader to hide the panel.",
+   "acceptance": "A published story shows a question, every eligible persona, actual votes, abstentions and dissent. Each ballot traces to its own recorded model response.",
+   "infoFindingOutcome": "A published story shows a question, every eligible persona, actual votes, abstentions and dissent. Each ballot traces to its own recorded model response.",
+   "impact": 7,
+   "innovation": 9,
+   "effortHours": 3,
+   "priority": 27.13,
+   "tier": "⚡",
+   "status": "shipped",
+   "selectedRung": "L2",
+   "stageRationale": "Supported public release: reader value, reliability and broken promises rank ahead of new breadth.",
+   "premises": [
+    {
+     "claim": "No ballot renderer exists",
+     "adapter": "grep",
+     "target": "scripts/generate-news-pages.mjs",
+     "pattern": "desk-ballot",
+     "operator": "eq",
+     "expected": false
+    }
+   ],
+   "ladder": {
+    "L1": {
+     "effortHours": 0.75,
+     "recipe": "Show existing stances as a table."
+    },
+    "L2": {
+     "effortHours": 3,
+     "recipe": "Ask every eligible persona the same question in a separate call. Record the choice, reason, uncertainty and rebuttal as returned. Render the roster, turnout and dissent, and allow the reader to hide the panel."
+    },
+    "L3": {
+     "effortHours": 7.5,
+     "recipe": "Let readers vote beside the personas."
+    }
+   },
+   "executionLog": [],
+   "outcome": "Persona vote with dissent and abstentions is on story pages in production."
+  },
+  {
+   "id": 4,
+   "slug": "footer-complete-resources",
+   "axis": "ui-ux-feedback",
+   "title": "Complete footer resources on every page",
+   "why": "CANON-042 changed on December 16. The footer omits the exact registration and Wall links, and the contract check drops fragments and has no independent page inventory.",
+   "recipe": "Add the exact links and missing pages, index record collections, derive the page inventory from the sitemap, and run the Studio check against each rendered layout.",
+   "acceptance": "check-footer-completeness passes for every footer layout with an independent page inventory and exact header targets.",
+   "infoFindingOutcome": "check-footer-completeness passes for every footer layout with an independent page inventory and exact header targets.",
+   "impact": 7,
+   "innovation": 4,
+   "effortHours": 2,
+   "priority": 14,
+   "tier": "⚡",
+   "status": "shipped",
+   "selectedRung": "L2",
+   "stageRationale": "Supported public release: reader value, reliability and broken promises rank ahead of new breadth.",
+   "premises": [
+    {
+     "claim": "The manifest has no public page inventory",
+     "adapter": "grep",
+     "target": "config/footer-manifest.json",
+     "pattern": "publicPages",
+     "operator": "eq",
+     "expected": false
+    }
+   ],
+   "ladder": {
+    "L1": {
+     "effortHours": 0.5,
+     "recipe": "Add two links."
+    },
+    "L2": {
+     "effortHours": 2,
+     "recipe": "Add the exact links and missing pages, index record collections, derive the page inventory from the sitemap, and run the Studio check against each rendered layout."
+    },
+    "L3": {
+     "effortHours": 5,
+     "recipe": "Generate a searchable footer directory."
+    }
+   },
+   "executionLog": [],
+   "outcome": "Footer inventory comes from the sitemap; the completeness check runs in the build check."
+  },
+  {
+   "id": 5,
+   "slug": "live-stats-freshness",
+   "axis": "observability-honesty",
+   "title": "Keep the live public statistics honest and current",
+   "why": "Production /stats.json is dated December 13 and promises a 24 hour refresh. Main rebuilds it every half hour, but no scheduled release lane carries it.",
+   "recipe": "Publish the current feed with this release. Label a served copy older than its promise on the page itself. Put the scheduled lane change to the founder, because the staging server holds its own copy of the release allowlist.",
+   "acceptance": "Production /stats.json is current after this release, and a copy older than its promise says so on the page.",
+   "infoFindingOutcome": "Production /stats.json is current after this release, and a copy older than its promise says so on the page.",
+   "impact": 8,
+   "innovation": 5,
+   "effortHours": 2,
+   "priority": 20,
+   "tier": "🔥",
+   "status": "deferred",
+   "selectedRung": "L2",
+   "stageRationale": "Supported public release: reader value, reliability and broken promises rank ahead of new breadth.",
+   "premises": [
+    {
+     "claim": "The feed promises a daily refresh",
+     "adapter": "grep",
+     "target": "stats.json",
+     "pattern": "\"refreshSeconds\": 86400",
+     "operator": "eq",
+     "expected": true
+    },
+    {
+     "claim": "The Desk lane does not carry the feed",
+     "adapter": "grep",
+     "target": "config/desk-content-paths.json",
+     "pattern": "stats",
+     "operator": "eq",
+     "expected": false
+    }
+   ],
+   "ladder": {
+    "L1": {
+     "effortHours": 0.5,
+     "recipe": "Publish the feed once."
+    },
+    "L2": {
+     "effortHours": 2,
+     "recipe": "Publish the current feed with this release. Label a served copy older than its promise on the page itself. Put the scheduled lane change to the founder, because the staging server holds its own copy of the release allowlist."
+    },
+    "L3": {
+     "effortHours": 5,
+     "recipe": "Serve the feed from the Worker."
+    }
+   },
+   "executionLog": [],
+   "outcome": "Fresh statistics data is in production. The script that marks an overdue feed is on staging and held in production with the application."
+  },
+  {
+   "id": 6,
+   "slug": "current-project-terms",
+   "axis": "observability-honesty",
+   "title": "Correct StatVault and Envolt descriptions",
+   "why": "Public pages still say ForgeRating. Studio Ops asked that Envolt stay out of hero and onboarding placements while its hosted journeys are unverified.",
+   "recipe": "Check the current StatVault term in its public source, update the registry copy and regenerate the derived pages. Check every Envolt placement.",
+   "acceptance": "No public page uses a retired StatVault term and no page invites outside sign-up for Envolt.",
+   "infoFindingOutcome": "No public page uses a retired StatVault term and no page invites outside sign-up for Envolt.",
+   "impact": 6,
+   "innovation": 3,
+   "effortHours": 1,
+   "priority": 11.36,
+   "tier": "⚡",
+   "status": "shipped",
+   "selectedRung": "L2",
+   "stageRationale": "Supported public release: reader value, reliability and broken promises rank ahead of new breadth.",
+   "premises": [
+    {
+     "claim": "The homepage uses the old term",
+     "adapter": "grep",
+     "target": "index.html",
+     "pattern": "ForgeRating",
+     "operator": "eq",
+     "expected": true
+    }
+   ],
+   "ladder": {
+    "L1": {
+     "effortHours": 0.25,
+     "recipe": "Edit the homepage."
+    },
+    "L2": {
+     "effortHours": 1,
+     "recipe": "Check the current StatVault term in its public source, update the registry copy and regenerate the derived pages. Check every Envolt placement."
+    },
+    "L3": {
+     "effortHours": 2.5,
+     "recipe": "Pull descriptions from sibling feeds."
+    }
+   },
+   "executionLog": [],
+   "outcome": "StatVault and Envolt descriptions corrected and in production."
+  },
+  {
+   "id": 7,
+   "slug": "website-application-rollout",
+   "axis": "security",
+   "title": "Release the full website to staging and production",
+   "why": "The founder authorized a full staging and production release. Production still serves application 69b4772b1.",
+   "recipe": "Qualify the exact candidate on staging with hosted checks, publish the content, then promote the application once both account journeys pass on that candidate. Keep access controls unchanged.",
+   "acceptance": "Staging and production serve the released commit and read back correctly. Any part held by the account check is named.",
+   "infoFindingOutcome": "Staging and production serve the released commit and read back correctly. Any part held by the account check is named.",
+   "impact": 10,
+   "innovation": 4,
+   "effortHours": 6,
+   "priority": 13.33,
+   "tier": "🔥",
+   "status": "deferred",
+   "selectedRung": "L2",
+   "stageRationale": "Supported public release: reader value, reliability and broken promises rank ahead of new breadth.",
+   "premises": [
+    {
+     "claim": "The production hold is recorded",
+     "adapter": "grep",
+     "target": "context/PRODUCTION_PROMOTION.json",
+     "pattern": "real-provider-e2e-pending",
+     "operator": "eq",
+     "expected": true
+    }
+   ],
+   "ladder": {
+    "L1": {
+     "effortHours": 1.5,
+     "recipe": "Release Desk content only."
+    },
+    "L2": {
+     "effortHours": 6,
+     "recipe": "Qualify the exact candidate on staging with hosted checks, publish the content, then promote the application once both account journeys pass on that candidate. Keep access controls unchanged."
+    },
+    "L3": {
+     "effortHours": 15,
+     "recipe": "Automate the paired account check with an approved test identity."
+    }
+   },
+   "executionLog": [],
+   "outcome": "Staging serves the full candidate. Production received the content release; the application promotion is held until both account journeys pass."
+  },
+  {
+   "id": 8,
+   "slug": "answer-studio-questions",
+   "axis": "speed-organization-efficiency",
+   "title": "Answer the open Studio questions",
+   "why": "Eleven questions have waited up to 167 hours, including the Obelisk staging isolation request.",
+   "recipe": "Measure both staging sign-in routes, then reply to each open question with evidence or an owner and next step.",
+   "acceptance": "Every open question has a signed reply.",
+   "infoFindingOutcome": "Every open question has a signed reply.",
+   "impact": 5,
+   "innovation": 3,
+   "effortHours": 1,
+   "priority": 9.46,
+   "tier": "⚡",
+   "status": "shipped",
+   "selectedRung": "L2",
+   "stageRationale": "Supported public release: reader value, reliability and broken promises rank ahead of new breadth.",
+   "premises": [
+    {
+     "claim": "The drained inbox holds the Obelisk question",
+     "adapter": "grep",
+     "target": ".cache/ark-inbox.json",
+     "pattern": "01K9V0IKR5943008A3BBB8703D",
+     "operator": "eq",
+     "expected": true
+    }
+   ],
+   "ladder": {
+    "L1": {
+     "effortHours": 0.25,
+     "recipe": "Reply to the oldest."
+    },
+    "L2": {
+     "effortHours": 1,
+     "recipe": "Measure both staging sign-in routes, then reply to each open question with evidence or an owner and next step."
+    },
+    "L3": {
+     "effortHours": 2.5,
+     "recipe": "Automate evidence replies."
+    }
+   },
+   "executionLog": [],
+   "outcome": "Seven answers and the session summary were sent through Ark on 2026-12-18."
+  }
+ ],
+ "totals": {
+  "count": 8,
+  "priority": 141.19,
+  "top3": [
+   "desk-persona-vote",
+   "desk-independent-report",
+   "live-stats-freshness"
+  ]
+ }
+}

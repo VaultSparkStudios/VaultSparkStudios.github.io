@@ -58,7 +58,10 @@ for (const rel of mustUse) {
 // Second layer: model-written article bodies are marked, and the edge removes
 // any active element found inside a marked container.
 const newsSrc = fs.readFileSync(path.join(ROOT, 'scripts/generate-news-pages.mjs'), 'utf8');
-check('article body is marked data-untrusted-content', newsSrc.includes('class="desk-body" id="story" aria-label="The story" data-untrusted-content'));
+for (const [label, id] of [['article body', 'story'], ['studio report', 'report'], ['report source passages', 'report-evidence'], ['persona vote', 'persona-vote']]) {
+  const tags = newsSrc.split('\n').filter((line) => line.includes(` id="${id}"`));
+  check(`${label} is marked data-untrusted-content`, tags.length > 0 && tags.every((line) => line.includes('data-untrusted-content')));
+}
 const workerSrc = fs.readFileSync(path.join(ROOT, 'cloudflare/security-headers-worker.js'), 'utf8');
 const removerAt = workerSrc.indexOf('.on(UNTRUSTED_ACTIVE_SELECTOR, new UntrustedActiveContentRemover())');
 const nonceAt = workerSrc.indexOf(".on('script,style', new NonceInjector(nonce))");

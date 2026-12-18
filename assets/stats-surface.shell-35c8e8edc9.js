@@ -7,10 +7,22 @@
     : new Intl.NumberFormat('en-US', metric.format === 'percent' ? { style: 'percent', maximumFractionDigits: 0 } : undefined)
       .format(metric.format === 'percent' ? metric.value / 100 : metric.value);
   const date = (value) => new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value));
+  // The feed records freshness when it is built. A feed that stops publishing
+  // would keep calling itself fresh, so age is measured again when it is read.
+  // The 48-hour limit is the builder's own (scripts/build-stats-surface.mjs).
+  const ageHours = (value) => (Date.now() - new Date(value).getTime()) / 3600_000;
+  const freshness = (metric) => metric.freshnessState === 'fresh' && !(ageHours(metric.observedThrough || metric.computedAt) <= 48)
+    ? 'stale'
+    : (metric.freshnessState || 'unknown');
+  const feedStamp = (feed) => {
+    const hours = ageHours(feed.generatedAt);
+    if (hours <= 2 * (feed.refreshSeconds || 86400) / 3600) return `Precomputed daily · feed as of ${date(feed.generatedAt)}`;
+    return `Feed as of ${date(feed.generatedAt)} · ${Math.floor(hours / 24)} days old, refresh overdue`;
+  };
   const card = (metric, definition, deep) => {
     const article = document.createElement('article');
     article.className = 'analytica-metric';
-    article.dataset.state = metric.available === false ? 'unavailable' : (metric.freshnessState || 'unknown');
+    article.dataset.state = metric.available === false ? 'unavailable' : freshness(metric);
     // S337: built with DOM calls rather than an innerHTML scaffold.
     //
     // The string carried no interpolation and every value below is written with
@@ -51,7 +63,7 @@
       ? metric.unavailableReason
       : deep ? (metric.interpretation || definition || '') : (metric.interpretation || '');
     const estimate = metric.measurement?.kind === 'estimate' ? ` · estimated (sample interval up to ${metric.measurement.sampleInterval}×)` : '';
-    article.querySelector('.analytica-metric__meta').textContent = `Observed through ${date(metric.observedThrough || metric.computedAt)} · ${metric.freshnessState || 'unknown'}${estimate}`;
+    article.querySelector('.analytica-metric__meta').textContent = `Observed through ${date(metric.observedThrough || metric.computedAt)} · ${freshness(metric)}${estimate}`;
     const provenance = article.querySelector('dl');
     const rows = [
       ['Source', metric.sourceType],
@@ -92,7 +104,7 @@
         const grid = root.querySelector('[data-analytica-grid]');
         grid.replaceChildren(...metrics.map((metric) => card(metric, feed.definitions?.[metric.id], deep)));
         const stamp = root.querySelector('[data-analytica-asof]');
-        if (stamp) stamp.textContent = `Precomputed daily · feed as of ${date(feed.generatedAt)}`;
+        if (stamp) stamp.textContent = feedStamp(feed);
         root.dataset.state = 'ready';
       });
     })

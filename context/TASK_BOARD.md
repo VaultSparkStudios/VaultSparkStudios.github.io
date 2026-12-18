@@ -1,5 +1,24 @@
 
 
+## Session 429 — December 17, 2026
+
+Waves: 1 Desk reports, votes and corrections. 2 Footers. 3 Stats freshness. 4 Project terms. 5 Phone consent sheet. 6 Release. 7 Studio questions. 8 Closeout.
+
+- [x] Lead each Desk story with an independent Studio report and keep the short recap apart from it.
+- [x] Write full reports for the 15 stories from December 11 to 17 and correct 14 after a source recheck.
+- [x] Hold a persona vote with one separate model call per persona and record abstentions and silence.
+- [x] Rehearse report writing on the Desk’s live model and confirm it fits the free allowance.
+- [x] Reach every public page and every header destination from every footer.
+- [x] Show a stale stats feed as stale when it is read.
+- [x] Describe StatVault without a retired rating name.
+- [x] Keep the phone consent sheet clear of the homepage invite link.
+- [ ] Decide whether staging sign-in gets its own identity service. It uses the production service today. Studio Owner decision.
+- [ ] Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
+- [ ] Publish the stats feed on its own daily schedule so it cannot wait for a release.
+- [ ] Review one live-model Desk report each week for fair paraphrase and clear writing.
+- [ ] [SIL] Run the live-model rehearsal before any change to Desk writing rules is released.
+- [ ] [SIL] Fail the stats check when the served feed is older than twice its promised refresh.
+- [ ] Trace growth of local staging archives and expire only packages proven disposable. No deletion was made.
 ## Session 428 — December 15, 2026
 
 - [x] Restore Desk image publication and validate responsive image references.
@@ -34,10 +53,6 @@
 - [ ] Schedule Ignition after a fresh count verifies 100 eligible production members with completed profiles. See D-S426.4.
 - [x] [SIL] Verify deployed Desk history headroom and the exact staging continuity receipt.
 - [ ] [SIL] Make the ledger headroom check visible during scheduled release preflight.
-## Session 426 — Desk release recovery
-
-- [x] Restore complete Desk history, verify staging continuity, push main, and read back production.
-- [x] Add Discovery reporting on substantive findings and redesign the Vault dashboard and tabs.
 ## Sessions 422-423 — page readiness release — December 12, 2026
 
 - [x] Release the S422 page work: CI, staging and production content lane (release-s423-3031be7, live readback).
@@ -119,7 +134,6 @@ Provider branding and owner-contract questions were delivered; delivery does not
 
 Durable419 / operational420 / historical SIL799 are preserved. No full deployment is claimed.
 ## S419 Desk recovery — delivered
-
 
 Next, separately scoped:
 

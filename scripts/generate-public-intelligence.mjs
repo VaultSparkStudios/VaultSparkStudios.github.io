@@ -34,7 +34,7 @@ const outputTargets = [
 // player-facing language aligned even when the registry description is
 // engineer-flavoured. Keys are registry `id` values.
 const CATALOG_NOTES = {
-  'statvault': 'In the forge. A sports analytics platform built on its own rating model, ForgeRating.',
+  'statvault': 'In the forge. A sports analytics platform with rankings and its own player rating model.',
   'call-of-doodie': 'Playable now. Satirical multiplayer chaos, live and still sharpening.',
   'franchise-architect': 'Live beta. Deep football GM with analytics — polish rounds still in motion.',
   'football-gm': 'Live beta. Deep football GM with analytics — polish rounds still in motion.',
