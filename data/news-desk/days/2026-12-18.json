@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "simulated": false,
-  "leadSlug": "anthropic-announces-new-voice-features-days-after-openai-apos",
+  "leadSlug": "openai-adds-live-video-chat-to-chatgpt",
   "stories": [
     {
       "slug": "anthropic-publishes-hundreds-of-ai-generated-biology-hypotheses",
@@ -649,6 +649,306 @@
           "route": "cloudflare-workers-ai-free",
           "at": "2026-12-18T12:47:44.758Z",
           "calls": 13
+        }
+      }
+    },
+    {
+      "slug": "openai-adds-live-video-chat-to-chatgpt",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "close",
+      "headline": "LIVE Video Chat Added to ChatGPT",
+      "hook": "OpenAI's new models bring improved intelligence",
+      "tldr": "OpenAI launches live video chat for ChatGPT with improved models, but production challenges remain",
+      "facts": [
+        {
+          "text": "The company said the new models, GPT-Live-1.2 and GPT-Live-1.2-Quip, come with improved intelligence, audio perception, and the ability to follow instructions better.",
+          "sourceUrl": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+        },
+        {
+          "text": "OpenAI today launched a new version of its full-duplex model, called GPT-Live-1.2, that can understand video.",
+          "sourceUrl": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+        },
+        {
+          "text": "Loading the player… GPT-Live-1.2 is now the default model for voice mode for ChatGPT Plus, Pro, Business, and Enterprise users, with the ability to share video and screen.",
+          "sourceUrl": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "vera",
+          "direction": 0,
+          "horizon": 1,
+          "verdict": "fair",
+          "confidence": 0.8,
+          "position": "Improved intelligence is not the same as improved usability",
+          "sources": [
+            "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 2,
+          "horizon": 2,
+          "verdict": "underhyped",
+          "confidence": 0.9,
+          "position": "Live video chat unlocks new use cases for ChatGPT",
+          "sources": [
+            "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "vera",
+          "text": "One thing that might break in production is the video sharing feature, which could be affected by network latency or poor video quality."
+        },
+        {
+          "personaId": "rex",
+          "text": "You are going to see live video chat change the way we interact with ChatGPT, and it's going to unlock new use cases like virtual meetings and remote collaboration."
+        }
+      ],
+      "memeLine": {
+        "text": "'ChatGPT just got a face'",
+        "personaId": "vera"
+      },
+      "body": [
+        {
+          "voice": "vera",
+          "text": "The new models, GPT-Live-1.2 and GPT-Live-1.2-Quip, come with improved intelligence, audio perception, and the ability to follow instructions better. However, it's unclear how these improvements will translate to real-world usability. As with any new feature, there will likely be a learning curve for users to adapt to the live video chat functionality."
+        },
+        {
+          "voice": "rex",
+          "text": "With the ability to share video and screen, GPT-Live-1.2 is now the default model for voice mode for ChatGPT Plus, Pro, Business, and Enterprise users. This is a significant development, as it enables more interactive and engaging conversations with the AI model. The potential applications of this technology are vast, ranging from enhanced customer support to more effective remote teamwork."
+        },
+        {
+          "voice": "vera",
+          "text": "While the new features are exciting, it's essential to consider the potential production challenges, such as ensuring seamless video playback and addressing any latency issues that may arise. The success of this feature will depend on OpenAI's ability to mitigate these challenges and provide a smooth user experience."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-18--openai-adds-live-video-chat-to-chatgpt.png",
+        "scene": "A person sitting in front of a computer, engaged in a live video chat with ChatGPT The composition shows ChatGPT engage in live video chat video chat window.",
+        "alt": "A screenshot of the ChatGPT interface with a live video chat window open The composition shows ChatGPT engage in live video chat video chat window.",
+        "anchors": [
+          "improved intelligence",
+          "live video chat",
+          "full-duplex model"
+        ],
+        "relationships": [
+          {
+            "id": "chatgpt-video-chat",
+            "subject": [
+              "ChatGPT"
+            ],
+            "action": [
+              "engage in live video chat"
+            ],
+            "object": [
+              "video chat window"
+            ],
+            "evidenceAnchorRefs": [
+              "improved intelligence"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "d5479e2a7e7078ceff4cac980d3be60391206cbc99c69ffc6e6d0e2e3437c2a1",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.137
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The Tech Industry's Hype Machine",
+          "setup": "Exaggerated claims of AI capabilities and overpromising on delivery timelines",
+          "payoff": "The inevitable letdown when reality fails to meet expectations",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 2,
+        "at": "2026-12-18T18:22:34.545Z",
+        "route": "cloudflare-workers-ai-free"
+      },
+      "report": {
+        "version": 1,
+        "recap": "On December 18, Google rolled out new features for Gemini Live, including taking action and understanding video, with the company noting its usefulness for tasks like translating a menu, and TechCrunch reports users can share their phone screen with ChatGPT to get answers.",
+        "sections": [
+          {
+            "id": "happened",
+            "heading": "New Model Launch",
+            "paragraphs": [
+              {
+                "text": "The company noted that this is particularly useful for translating a menu or understanding a spare part’s function. TechCrunch says users can also share their phone screen with ChatGPT to get answers. [",
+                "sources": [
+                  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "background",
+            "heading": "What Led Here",
+            "paragraphs": [
+              {
+                "text": "Earlier, models like these were not available. TechCrunch reports that Google’s Gemini Live rolled out the ability to take action like updating a list earlier this month.",
+                "sources": [
+                  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+                ]
+              },
+              {
+                "text": "The company had not launched a full-duplex model that can understand video before today.",
+                "sources": [
+                  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "people",
+            "heading": "Affected User Groups",
+            "paragraphs": [
+              {
+                "text": "ChatGPT Plus, Pro, Business, and Enterprise users can now use GPT-Live-1.2 as the default model for voice mode, according to TechCrunch.",
+                "sources": [
+                  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+                ]
+              },
+              {
+                "text": "Free and Go users have the Quip variant as the default for voice mode, TechCrunch reports.",
+                "sources": [
+                  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+                ]
+              },
+              {
+                "text": "Developers can access the new model through an API, and organizations like Be My Eyes are testing it, the company says.",
+                "sources": [
+                  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "readings",
+            "heading": "Interpretations and Views",
+            "paragraphs": [
+              {
+                "text": "OpenAI says the new model is useful for tasks like translating a menu or understanding a spare part's function, as reported by TechCrunch.",
+                "sources": [
+                  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+                ]
+              },
+              {
+                "text": "TechCrunch notes that the company views the new models as having improved intelligence, audio perception, and the ability to follow instructions better.",
+                "sources": [
+                  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+                ]
+              },
+              {
+                "text": "The company also sees the new model as beneficial for its upcoming hardware if it has a camera, according to TechCrunch.",
+                "sources": [
+                  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "unknown",
+            "heading": "Unconfirmed Claims",
+            "paragraphs": [
+              {
+                "text": "No independent party has confirmed the effectiveness of the new model for tasks like assembling furniture, as this is only alleged by the company.",
+                "sources": [
+                  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+                ]
+              },
+              {
+                "text": "The available reporting does not specify how the new model will be integrated into OpenAI's upcoming hardware.",
+                "sources": []
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "heading": "Future Developments",
+            "paragraphs": [
+              {
+                "text": "The company is launching 15 new voices in several languages, including English, Egyptian Arabic, Mandarin, Spanish, and Turkish, as reported by TechCrunch.",
+                "sources": [
+                  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+                ]
+              },
+              {
+                "text": "The available reporting does not provide a specific date for the release of OpenAI's upcoming hardware.",
+                "sources": []
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "publisher": "techcrunch.com",
+            "excerpt": "OpenAI today launched a new version of its full-duplex model, called GPT-Live-1.2, that can understand video."
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "publisher": "techcrunch.com",
+            "excerpt": "The company noted that this is particularly useful for translating a menu, understanding a spare part’s function in an appliance, or getting a step-by-step guide to assembling furniture."
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "publisher": "techcrunch.com",
+            "excerpt": "Users can also share their phone screen with ChatGPT to get answers."
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "publisher": "techcrunch.com",
+            "excerpt": "The company said the new models, GPT-Live-1.2 and GPT-Live-1.2-Quip, come with improved intelligence, audio perception, and the ability to follow instructions better."
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "publisher": "techcrunch.com",
+            "excerpt": "Loading the player… GPT-Live-1.2 is now the default model for voice mode for ChatGPT Plus, Pro, Business, and Enterprise users, with the ability to share video and screen."
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "publisher": "techcrunch.com",
+            "excerpt": "The Quip variant is the default for voice mode for Free and Go users."
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "publisher": "techcrunch.com",
+            "excerpt": "The company is also launching 15 new voices in English (U.K., India, Australia, Ireland), Egyptian Arabic, Mandarin, Spanish (Spain), and Turkish."
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "publisher": "techcrunch.com",
+            "excerpt": "The new model is available to developers through an API and is being tested by organizations like Be My Eyes, a visual-assistant app."
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "publisher": "techcrunch.com",
+            "excerpt": "This puts ChatGPT in competition with Google’s Gemini Live, which rolled out the ability to take action like updating a list earlier this month ."
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "publisher": "techcrunch.com",
+            "excerpt": "Models like these can be beneficial for OpenAI’s upcoming hardware if it ends up having a camera to feed visual context to the device."
+          }
+        ],
+        "authoredBy": {
+          "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+          "route": "cloudflare-workers-ai-free",
+          "at": "2026-12-18T18:23:11.903Z",
+          "calls": 8
         }
       }
     }
