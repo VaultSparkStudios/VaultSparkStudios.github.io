@@ -1,8 +1,9 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-18T03:05:13.463Z",
+  "generatedAt": "2026-12-18T04:05:46.626Z",
   "candidateReady": false,
   "candidateFindings": [
+    "staging-build-sha-mismatch",
     "staging-artifact-root-mismatch",
     "/:stagingCanonicalCsp",
     "/:localShellParity",
@@ -11,10 +12,10 @@
     "/membership/:stagingCanonicalCsp",
     "/membership/:localShellParity"
   ],
-  "candidateBuildSha": "f7b2ee2d181e6ecc07433eb3fcd2d9b962e458ad",
+  "candidateBuildSha": "6b542241b83ed812385692f0d6bc51ad9fdb6947",
   "stagingBuildSha": "46866c834796964642e954e7e505b66a43424fb6",
   "artifactManifest": {
-    "candidateRoot": "90c0f1ae4acf39897ad4104a0dfb0252b4dfd78d9de0c3c9c7218354777b2edf",
+    "candidateRoot": "cf391bc9991ddd7d7bd32ca90ecf9f0019bfb7bdf8a20c96fef2b035f34b3ee2",
     "candidateLeafCount": 90,
     "stagingRoot": "0b199c47a219bfacd7af6d7ffb219318dff8d5e8da0dcd5021e3fc8587e5d3f2",
     "stagingLeafCount": 90,
@@ -26,13 +27,13 @@
   "staging": "https://website.staging.vaultsparkstudios.com",
   "status": "yellow",
   "surfaceParity": {
-    "state": "matched",
-    "productionRoutes": 404,
+    "state": "uncomparable",
+    "productionRoutes": null,
     "stagingRoutes": 404,
     "missingOnStaging": [],
-    "missingOnStagingCount": 0,
+    "missingOnStagingCount": null,
     "aheadOnStaging": [],
-    "aheadOnStagingCount": 0,
+    "aheadOnStagingCount": null,
     "gating": true,
     "gatingSince": "S339",
     "remedy": "node scripts/deploy-staging-content.mjs --baseline <served-staging-build-sha>"
@@ -40,31 +41,12 @@
   "routes": [
     {
       "route": "/",
-      "prodStatus": 200,
+      "prodStatus": 403,
       "stagingStatus": 200,
       "stagingReachable": true,
-      "statusParity": true,
+      "statusParity": false,
       "shellParity": false,
-      "prodShell": [
-        "assets/after-paint.shell-0392b76d45.js",
-        "assets/ambient-core.shell-bc969274be.js",
-        "assets/ambient-feature.shell-dbfd95a4bb.js",
-        "assets/hero-choice-tracking.shell-8dd57eb3a3.js",
-        "assets/hero-ticker.shell-550971e267.js",
-        "assets/home-idle-loader.shell-7b976ad580.js",
-        "assets/nav-sheet.shell-c0fddc0c73.js",
-        "assets/nav-toggle.shell-8c1f2155b5.js",
-        "assets/public-intelligence.shell-c86a6ecc39.js",
-        "assets/pwa-install.shell-30b48f0ae6.js",
-        "assets/pwa-nav.shell-5f63b6b75a.js",
-        "assets/schema-injector.shell-33115efcde.js",
-        "assets/sentry-init.shell-64fc9a90a4.js",
-        "assets/shell-health.shell-0995bd7945.js",
-        "assets/stats-surface.shell-b33242e1cc.js",
-        "assets/style.shell-56ae8098ff.css",
-        "assets/theme-toggle.shell-c2c9a3a78c.js",
-        "assets/vault-door.shell-20bb2584bc.js"
-      ],
+      "prodShell": [],
       "stagingShell": [
         "assets/after-paint.shell-0392b76d45.js",
         "assets/ambient-core.shell-8c88b0063e.js",
@@ -87,10 +69,10 @@
       ],
       "headerParity": false,
       "prodHeaders": {
-        "csp": "default-src 'self'; script-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://fjnpzjjyhnpmunfoycrp.supabase.co https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
-        "hsts": "max-age=31536000; includeSubDomains; preload",
+        "csp": "default-src 'none'; script-src 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self';",
+        "hsts": "",
         "xcto": "nosniff",
-        "referrer": "strict-origin-when-cross-origin"
+        "referrer": "same-origin"
       },
       "stagingHeaders": {
         "csp": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js https://challenges.cloudflare.com https://static.cloudflareinsights.com https://obeliskgate.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://website-data.staging.vaultsparkstudios.com https://api.github.com https://o4511104924909568.ingest.us.sentry.io https://api.convertkit.com https://api.web3forms.com https://obeliskgate.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://obeliskgate.com; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests; report-uri /v/csp-report;",
@@ -103,6 +85,8 @@
       "stagingCanonicalCsp": false,
       "stagingSecurityHeaders": true,
       "reasonCodes": [
+        "status-mismatch",
+        "prod-forbidden",
         "shell-mismatch",
         "header-mismatch",
         "staging-canonical-csp-drift"

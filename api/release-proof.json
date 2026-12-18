@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-18T03:05:13.516Z",
+  "generatedAt": "2026-12-18T04:05:46.695Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
@@ -14,11 +14,14 @@
     "reachable": true,
     "reasonCodes": [
       "header-mismatch",
+      "prod-forbidden",
       "shell-mismatch",
-      "staging-canonical-csp-drift"
+      "staging-canonical-csp-drift",
+      "status-mismatch"
     ],
     "candidateReady": false,
     "candidateFindings": [
+      "staging-build-sha-mismatch",
       "staging-artifact-root-mismatch",
       "/:stagingCanonicalCsp",
       "/:localShellParity",
@@ -27,11 +30,11 @@
       "/membership/:stagingCanonicalCsp",
       "/membership/:localShellParity"
     ],
-    "candidateBuildSha": "f7b2ee2d181e6ecc07433eb3fcd2d9b962e458ad",
+    "candidateBuildSha": "6b542241b83ed812385692f0d6bc51ad9fdb6947",
     "deployedBuildSha": "46866c834796964642e954e7e505b66a43424fb6",
     "candidateShaBound": false,
     "artifactManifest": {
-      "candidateRoot": "90c0f1ae4acf39897ad4104a0dfb0252b4dfd78d9de0c3c9c7218354777b2edf",
+      "candidateRoot": "cf391bc9991ddd7d7bd32ca90ecf9f0019bfb7bdf8a20c96fef2b035f34b3ee2",
       "candidateLeafCount": 90,
       "stagingRoot": "0b199c47a219bfacd7af6d7ffb219318dff8d5e8da0dcd5021e3fc8587e5d3f2",
       "stagingLeafCount": 90,
@@ -74,16 +77,16 @@
     "sourceContractSha256": "78b400726c9cfcf7163a28792fbcdb507a3d619e5e2672cf3563bc1c901a237e"
   },
   "productionDeploy": {
-    "state": "stale",
-    "commitsBehind": 2509,
-    "ageHours": 713.4,
-    "observedAt": "2026-12-18T03:05:13.516Z",
+    "state": "content-current",
+    "commitsBehind": 2520,
+    "ageHours": 714.5,
+    "observedAt": "2026-12-18T04:05:46.695Z",
     "shellParity": {
-      "state": "superseded",
+      "state": "matched",
       "route": "/",
-      "observedAt": "2026-12-18T03:05:13.516Z",
-      "expectedFrom": "e6aa71296bcd8ba3f24fffe9a604405d699f3bd13ec4efd2ca129d3281d874a6",
-      "supersededBy": "9f86cd8f43f5fb724ddc0b70be3bb796ceedbacf1b341e2c05f9c01d7c09dcec",
+      "observedAt": "2026-12-18T04:05:46.695Z",
+      "expectedFrom": "9f86cd8f43f5fb724ddc0b70be3bb796ceedbacf1b341e2c05f9c01d7c09dcec",
+      "supersededBy": null,
       "ageHours": 0,
       "stale": false,
       "observedOrigin": "https://vaultsparkstudios-website.pages.dev",
@@ -127,14 +130,8 @@
         "assets/theme-toggle.shell-c2c9a3a78c.js",
         "assets/vault-door.shell-20bb2584bc.js"
       ],
-      "missing": [
-        "assets/stats-surface.shell-b33242e1cc.js",
-        "assets/style.shell-6301283126.css"
-      ],
-      "unexpected": [
-        "assets/stats-surface.shell-35c8e8edc9.js",
-        "assets/style.shell-599e9e71b6.css"
-      ],
+      "missing": [],
+      "unexpected": [],
       "challengedAt": null,
       "challengeError": null
     }
@@ -194,7 +191,7 @@
     "stagingDeployHistoryBound": true,
     "automaticWorkerRollback": true,
     "productionWorkerRoutesMatched": true,
-    "productionShellParityMatched": false,
+    "productionShellParityMatched": true,
     "shellManifestPresent": true,
     "deployPointerPresent": true,
     "identityMigrationVerified": false,
@@ -207,7 +204,6 @@
     "stagingCandidateShaBound",
     "stagingArtifactManifestBound",
     "stagingDeployAttested",
-    "productionShellParityMatched",
     "identityMigrationVerified",
     "productionPromotionReady",
     "promotion:real-provider-e2e-pending",
