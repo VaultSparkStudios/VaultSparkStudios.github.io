@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-18T06:32:24.221Z",
+  "generatedAt": "2026-12-18T06:45:57.526Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -74,10 +74,10 @@
     {
       "id": "human-page-loads-30d",
       "label": "Human page loads",
-      "value": 500,
+      "value": 1040,
       "unitOrDenominator": "bot-excluded browser page loads",
       "period": "30 complete UTC days",
-      "computedAt": "2026-12-17T06:45:27.489Z",
+      "computedAt": "2026-12-18T06:45:57.489Z",
       "source": "/api/ecosystem-analytics.json",
       "sourceType": "cloudflare-web-analytics",
       "sourceDataset": "rumPageloadEventsAdaptiveGroups",
@@ -85,16 +85,16 @@
       "botPolicy": "excluded",
       "measurement": {
         "kind": "estimate",
-        "sampleInterval": 100,
+        "sampleInterval": 10,
         "confidenceLevel": 0.95,
         "confidence": {
-          "estimate": 500,
-          "lower": 0,
-          "upper": 1361,
-          "sampleSize": 5
+          "estimate": 1040,
+          "lower": 161,
+          "upper": 2074,
+          "sampleSize": 104
         }
       },
-      "observedThrough": "2026-12-17",
+      "observedThrough": "2026-12-18",
       "freshnessState": "fresh",
       "category": "audience",
       "format": "integer",
@@ -102,8 +102,8 @@
       "available": true,
       "window": {
         "days": 30,
-        "start": "2026-11-17",
-        "endExclusive": "2026-12-17",
+        "start": "2026-11-18",
+        "endExclusive": "2026-12-18",
         "timezone": "UTC",
         "completeDaysOnly": true
       },
@@ -199,7 +199,7 @@
       "value": 9,
       "unitOrDenominator": "accepted anonymous route-performance observations",
       "period": "7 complete UTC days",
-      "computedAt": "2026-12-18T03:05:47.418Z",
+      "computedAt": "2026-12-18T06:45:57.526Z",
       "source": "/api/analytics-summary.json",
       "sourceType": "vaultspark-rum",
       "sourceDataset": "data/rum-history.ndjson",
@@ -332,12 +332,12 @@
       }
     ],
     "source": "/api/analytics-summary.json",
-    "computedAt": "2026-12-18T03:05:47.418Z",
+    "computedAt": "2026-12-18T06:45:57.526Z",
     "warning": "Performance samples are not an audience trend."
   },
   "reconciliation": {
     "source": "/api/ecosystem-analytics.json",
-    "computedAt": "2026-12-17T06:45:27.489Z",
+    "computedAt": "2026-12-18T06:45:57.489Z",
     "dimensions": [
       {
         "id": "human-page-loads",
