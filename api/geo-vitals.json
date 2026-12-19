@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T06:35:25.249Z",
+  "generatedAt": "2026-12-19T08:05:39.314Z",
   "generatedBy": "scripts/build-geo-vitals.mjs",
   "publicSafe": true,
   "note": "Per-country field vitals from real visits. Countries under 3 samples are bucketed as \"other\" (privacy). Rows under 20 samples are confidence:\"low\" — render those as \"insufficient samples\", not as a measurement. dataWindow reports when the underlying visits actually happened; readers must surface staleness rather than trusting generatedAt.",
@@ -8,20 +8,19 @@
   "confidenceSamples": 20,
   "dataWindow": {
     "firstDay": "2026-05-25",
-    "lastDay": "2026-12-15",
-    "days": 65
+    "lastDay": "2026-07-02",
+    "days": 38
   },
   "countries": [
     {
       "country": "US",
-      "samples": 514,
+      "samples": 464,
       "lcpP75": 992,
-      "ttfbP75": 158,
+      "ttfbP75": 157,
       "confidence": "high",
       "colos": [
         "ATL",
         "BOS",
-        "CDG",
         "CMH",
         "DEN",
         "DFW",
@@ -30,19 +29,15 @@
         "LAX",
         "MCI",
         "ORD",
-        "PDX",
-        "PHX",
-        "PIT",
         "SEA",
-        "SJC",
-        "YYZ"
+        "SJC"
       ]
     },
     {
       "country": "GB",
-      "samples": 9,
-      "lcpP75": 968,
-      "ttfbP75": 337,
+      "samples": 8,
+      "lcpP75": 1388,
+      "ttfbP75": 437,
       "confidence": "low",
       "colos": [
         "LHR",
@@ -59,16 +54,6 @@
         "BOM",
         "BOS",
         "SIN"
-      ]
-    },
-    {
-      "country": "BR",
-      "samples": 6,
-      "lcpP75": 1668,
-      "ttfbP75": 538,
-      "confidence": "low",
-      "colos": [
-        "GRU"
       ]
     },
     {
@@ -134,21 +119,11 @@
       ]
     },
     {
-      "country": "VN",
-      "samples": 3,
-      "lcpP75": 610,
-      "ttfbP75": 124,
-      "confidence": "low",
-      "colos": [
-        "SIN"
-      ]
-    },
-    {
       "country": "other",
-      "samples": 19,
-      "lcpP75": 1408,
-      "ttfbP75": 558,
-      "confidence": "low",
+      "samples": 21,
+      "lcpP75": 1284,
+      "ttfbP75": 538,
+      "confidence": "high",
       "colos": [
         "ARN",
         "BOM",
@@ -157,6 +132,7 @@
         "DME",
         "FCO",
         "FRA",
+        "GRU",
         "LIS",
         "MAD",
         "MNL",
