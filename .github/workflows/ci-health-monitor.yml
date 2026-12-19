@@ -80,3 +80,9 @@ jobs:
           SHA=$(curl -fsS https://vaultsparkstudios-website.pages.dev/api/build-sha.json | node -e "let s='';process.stdin.on('data',x=>s+=x).on('end',()=>{const j=JSON.parse(s);process.stdout.write(j.contentLaneHead||j.sha||'')})")
           git fetch --no-tags --depth=1 origin "$SHA" || echo "deployed commit $SHA not fetchable; the report will say unverified"
           node scripts/check-served-parity.mjs
+      # S431: the parity step above only reports. This one fails when the public
+      # statistics feed is older than twice the refresh it promises. It runs last and
+      # always, so it neither hides another check nor is hidden by one.
+      - name: Check the served statistics feed is not overdue
+        if: always()
+        run: node scripts/check-served-stats-age.mjs --url https://vaultsparkstudios-website.pages.dev/stats.json
