@@ -993,6 +993,6 @@ S429 release result: the third candidate, 46866c834, passed the full local build
 
 Session 430 prepared the full application promotion and stopped before the account sign-ins. Candidate eedc8b05a (tag release-s430-website-eedc8b0) refreshed the staging admission pins and recorded desktop and mobile review. E2E 50410187577, Lighthouse 50410192838, Accessibility 50410198287 and the staging browser checks 50414206688 passed. The candidate was installed on staging at 23:54 UTC and merged to main as d2dea0583.
 
-No account sign-in was attempted and nothing was promoted. Production application code stayed at 69b4772b1. The full build check was not repeated on the final commit; the run before it failed only on two capture receipts, which were then recorded again.
+No account sign-in was attempted and nothing was promoted. Production application code stayed at 69b4772b1. The full build check never finished: it stopped at step 174 of 570 on the capture receipts, so the later steps did not run. The receipts were then recorded again, and the check was not repeated on the final commit.
 
 Scheduled Desk publications have written to staging since, so that installation can no longer be promoted. The session ended without a record. This entry was written from its commits, hosted runs and local run notes.
