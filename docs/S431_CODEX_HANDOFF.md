@@ -11,7 +11,11 @@ Started December 19, 2026 at 21:01 UTC. Scope: full arc, push to main, release t
 
 ## Open
 
-- The full build check runs on commit 18a10e957. Its result is in `.cache/S431/verify-clean.exit`. Later commits still need a full check.
+- No full build check has passed yet. On 18a10e957 it stopped at step 174 of 571 because the desktop and mobile review receipts belong to the previous candidate. Steps 175 to 571 were then run separately on 69297b0ad. Step 423 failed for the same receipt reason. Step 566 failed only under the Git Bash archive tool and passed 154 of 154 tests with the Windows one. The 21 proof gates behind step 174 also ran; two failed. The public next step is fixed, and the build stamp is regenerated with the candidate.
+- The new candidate needs its own captures and one complete passing build check.
+- In Git Bash, put the Windows archive tool first before the build check: `export PATH="/c/Windows/System32:$PATH"`. Use `/usr/bin/sort` and `/usr/bin/find` afterward.
+- Studio Ops agreed to leave the pinned helper files unchanged until 06:10 UTC on December 20 (message 01KA82T1FE5ADD68E913765439).
+- `scripts/check-csp-violations.mjs` crashes on exit on Windows after printing its report. The build check runs only its self-test.
 - The application promotion. Production application code is 69b4772b1.
 
 ## Promotion window
