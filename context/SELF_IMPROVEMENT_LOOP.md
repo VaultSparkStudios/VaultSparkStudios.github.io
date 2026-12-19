@@ -2751,3 +2751,11 @@ The live-model rehearsal found two failures that every local test missed. Run it
 ### Session 429 addendum — Release result
 
 The third candidate, 46866c834, passed every local and hosted check and serves on staging. Production content release 50210434335 promoted 1,331 paths. Application code, scripts and account pages stay at 69b4772b1 until both account journeys pass. Two candidates were lost: one to phone snapshot baselines after a sitewide consent sheet change, one to a route receipt that a rebase made stale. Score remains 838/1000. Before tagging, regenerate baselines for any sitewide change and re-probe the route receipt after the last rebase.
+
+## Session 430 — December 18, 2026 (recovered in Session 431)
+
+Not scored. The session did not close out, so the Session 429 total of 838/1000 stands until Session 431 is scored.
+
+**What to keep:** the rehearsed tools took a new candidate from anchor to verified staging installation in about 70 minutes.
+
+**What to change:** the owner’s sign-in time was not confirmed before the installation, and the next Desk publication made the work unusable. Confirm the sitting first, then install.

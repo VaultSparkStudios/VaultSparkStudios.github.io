@@ -1,0 +1,515 @@
+{
+  "schemaVersion": "2.1",
+  "session": 431,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "mode": "supported-release",
+    "readiness": false,
+    "stageSource": "registry",
+    "statusSource": "project-status"
+  },
+  "scope": "Record the interrupted Session 430, alarm on an overdue public feed, correct the IGNIS status feed, then promote the reviewed application through staging to production.",
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 2.5,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-features-tonight",
+          "premise": "This session should add new features",
+          "evidence": "The reviewed application has waited since 69b4772b1. New breadth would restart its qualification."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [
+        "storefront-contract"
+      ],
+      "rejectedOnVerify": []
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "ignition-schedule",
+          "premise": "Ignition can be scheduled now",
+          "evidence": "D-S426.4 requires 100 eligible members. No new count was taken this session."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [
+        "ignis-status-projection"
+      ],
+      "rejectedOnVerify": []
+    },
+    "security": {
+      "surviving": [
+        "staging-identity-switch",
+        "application-promotion",
+        "returning-session-recovery"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "reuse-s430-installation",
+          "premise": "The Session 430 staging installation can still be promoted",
+          "evidence": "Desk publications have written to staging since. Its build marker now names the staging Desk content lane."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "stats-feed-daily-lane"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "allowlist-repo-only",
+          "premise": "Adding the statistics feed to the repository allowlist is enough",
+          "evidence": "The staging receiver validates against its own server copy and would refuse the release."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "paid-models",
+          "premise": "A paid model is needed for this work",
+          "evidence": "No selected item calls a model."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "served-stats-alarm"
+      ],
+      "rejectedOnVerify": []
+    },
+    "sil-debt": {
+      "surviving": [
+        "recover-s430-record"
+      ],
+      "rejectedOnVerify": []
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "executionLog": [
+        "The check was written and wired before this audit file existed. The premise was measured first, but the recorded premise gate ran after the change."
+      ],
+      "slug": "served-stats-alarm",
+      "axis": "observability-honesty",
+      "impact": 7,
+      "innovation": 6,
+      "effortHours": 1,
+      "status": "pending",
+      "title": "Fail a daily check when the public statistics feed is overdue",
+      "why": "Production served a feed 43.1 hours old at 21:08 UTC on December 19 against a promised 24-hour refresh. The repository copy was current, so every existing check passed.",
+      "recipe": "Add scripts/check-served-stats-age.mjs, run it last in the daily CI Health Monitor and run its self-test in the build check.",
+      "acceptance": "The check exits nonzero for a feed past twice its refresh and for a failed request, and runs in the daily monitor.",
+      "stageRationale": "Supported public release: an unnoticed stale public claim is a reliability defect.",
+      "premises": [
+        {
+          "claim": "The feed promises a 24-hour refresh",
+          "adapter": "grep",
+          "target": "scripts/build-stats-surface.mjs",
+          "pattern": "refreshSeconds: 86400",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The existing parity step in the monitor only reports",
+          "adapter": "grep",
+          "target": ".github/workflows/ci-health-monitor.yml",
+          "pattern": "Report-only on purpose",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "infoFindingOutcome": "An operator learns within a day that visitors are reading old numbers.",
+      "priority": 26.5,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Self-tested check run by hand"
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Daily monitor plus build-check self-test"
+        },
+        "L3": {
+          "effortHours": 2,
+          "recipe": "Alert issue that opens and closes by itself"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "executionLog": [],
+      "slug": "staging-identity-switch",
+      "axis": "security",
+      "impact": 9,
+      "innovation": 6,
+      "effortHours": 3,
+      "status": "deferred",
+      "title": "Give staging its own sign-in service",
+      "why": "Staging sign-in goes to the production identity service. The Studio Owner approved the change for staging only on December 18.",
+      "recipe": "Set the staging issuer, deploy the staging Worker, then check that both login routes select the staging service.",
+      "acceptance": "/login and /login/ on staging both redirect to staging.obeliskgate.com and production still redirects to obeliskgate.com.",
+      "stageRationale": "Approved work with a fixed order.",
+      "premises": [
+        {
+          "claim": "Staging does not set its own issuer",
+          "adapter": "grep",
+          "target": "cloudflare/wrangler.toml",
+          "pattern": "OBELISK_ISSUER",
+          "operator": "eq",
+          "expected": false
+        }
+      ],
+      "infoFindingOutcome": "Account tests stop touching production identities.",
+      "priority": 23.26,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "ladder": {
+        "L1": {
+          "effortHours": 1,
+          "recipe": "Staging issuer setting"
+        },
+        "L2": {
+          "effortHours": 3,
+          "recipe": "Setting plus route checks"
+        },
+        "L3": {
+          "effortHours": 8,
+          "recipe": "Separate staging accounts for every journey"
+        }
+      },
+      "deferral": "Obelisk asked for this after the production promotion, as a separate change. It replaces the staging Worker that the promotion is pinned to."
+    },
+    {
+      "id": 3,
+      "executionLog": [],
+      "slug": "application-promotion",
+      "axis": "security",
+      "impact": 10,
+      "innovation": 6,
+      "effortHours": 5,
+      "status": "pending",
+      "title": "Promote the reviewed application to production",
+      "why": "Production application code is still 69b4772b1. Session 430 installed a newer candidate on staging and stopped before the account sign-ins.",
+      "recipe": "After the 22:07 UTC Desk publication, deploy a new staging anchor, rebuild the search backend for the new corpus, qualify one candidate, install it, run both account journeys with the Studio Owner, then run the Worker and Pages releases.",
+      "acceptance": "Both account journeys pass on the exact candidate, production serves that commit, and the production postflight passes.",
+      "stageRationale": "The oldest open promise of the supported release.",
+      "premises": [
+        {
+          "claim": "The status file records the held production commit",
+          "adapter": "grep",
+          "target": "context/PROJECT_STATUS.json",
+          "pattern": "69b4772b1",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The release drivers from the last window exist",
+          "adapter": "file-exists",
+          "target": ".cache/S429/port-ceremony.mjs",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "infoFindingOutcome": "Members and investors get the reviewed sign-in, portal and navigation work.",
+      "priority": 21.37,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "ladder": {
+        "L1": {
+          "effortHours": 3,
+          "recipe": "Qualified candidate on staging"
+        },
+        "L2": {
+          "effortHours": 5,
+          "recipe": "Promotion after both account journeys"
+        },
+        "L3": {
+          "effortHours": 12,
+          "recipe": "One scripted release driver"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "executionLog": [],
+      "slug": "recover-s430-record",
+      "axis": "sil-debt",
+      "impact": 7,
+      "innovation": 4,
+      "effortHours": 0.5,
+      "status": "pending",
+      "title": "Record what Session 430 did",
+      "why": "Session 430 pushed two commits, installed a candidate on staging and ended without a session record.",
+      "recipe": "Write the missing handoff, work log, status and score entries from the commits and the local run notes.",
+      "acceptance": "check-writeback-currency exits 0 and no entry claims a sign-in or a production promotion for Session 430.",
+      "stageRationale": "The release record must match what staging and production serve.",
+      "premises": [
+        {
+          "claim": "The work log has no Session 430 entry",
+          "adapter": "grep",
+          "target": "logs/WORK_LOG.md",
+          "pattern": "Session 430",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "claim": "The run notes survive",
+          "adapter": "file-exists",
+          "target": ".cache/S429/WINDOW_PLAN.md",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "infoFindingOutcome": "The next operator does not repeat or trust an expired staging installation.",
+      "priority": 21.18,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Work log entry"
+        },
+        "L2": {
+          "effortHours": 0.5,
+          "recipe": "All session surfaces"
+        },
+        "L3": {
+          "effortHours": 4,
+          "recipe": "Automatic recovery draft"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "executionLog": [],
+      "slug": "returning-session-recovery",
+      "axis": "security",
+      "impact": 9,
+      "innovation": 6,
+      "effortHours": 4,
+      "status": "deferred",
+      "title": "Keep returning members signed in through a short outage",
+      "why": "Obelisk reproduced a lost session when one service fails just after a token refresh. Two reviewed patches have not been applied here.",
+      "recipe": "Review both patches against current code, run the sign-in tests, then qualify a new staging Worker.",
+      "acceptance": "A refresh interrupted between services recovers on the next request, and signed-out visitors stay signed out.",
+      "stageRationale": "A real member-facing failure, ranked behind the promotion it would invalidate.",
+      "premises": [
+        {
+          "claim": "The custody fix is absent",
+          "adapter": "grep",
+          "target": "cloudflare/obelisk-auth.js",
+          "pattern": "custody",
+          "operator": "eq",
+          "expected": false
+        }
+      ],
+      "infoFindingOutcome": "Fewer members are asked to sign in again inside 30 days.",
+      "priority": 20.89,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "ladder": {
+        "L1": {
+          "effortHours": 3,
+          "recipe": "Server patch"
+        },
+        "L2": {
+          "effortHours": 4,
+          "recipe": "Server and browser patches"
+        },
+        "L3": {
+          "effortHours": 8,
+          "recipe": "Scheduled outage drill"
+        }
+      },
+      "deferral": "It changes sign-in code, which is reserved for the Studio Owner, and it would replace the Worker tonight’s promotion is pinned to."
+    },
+    {
+      "id": 6,
+      "executionLog": [],
+      "slug": "stats-feed-daily-lane",
+      "axis": "speed-organization-efficiency",
+      "impact": 7,
+      "innovation": 5,
+      "effortHours": 1.5,
+      "status": "deferred",
+      "title": "Let the Desk release carry the statistics feed",
+      "why": "The scheduled Desk release reaches production several times a day but its allowlist leaves the statistics feed out.",
+      "recipe": "Add the two statistics paths to the repository allowlist and to the staging server copy in one change.",
+      "acceptance": "The next scheduled Desk release updates the served statistics date.",
+      "stageRationale": "The durable repair behind the alarm.",
+      "premises": [
+        {
+          "claim": "The Desk allowlist omits the feed",
+          "adapter": "grep",
+          "target": "config/desk-content-paths.json",
+          "pattern": "stats[.]json",
+          "operator": "eq",
+          "expected": false
+        }
+      ],
+      "infoFindingOutcome": "The public numbers refresh daily without a release session.",
+      "priority": 19.37,
+      "tier": "⚡",
+      "selectedRung": "L2",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Manual content release"
+        },
+        "L2": {
+          "effortHours": 1.5,
+          "recipe": "Both allowlists"
+        },
+        "L3": {
+          "effortHours": 5,
+          "recipe": "One allowlist read by both sides"
+        }
+      },
+      "deferral": "The staging server copy is a root-owned trust policy. Changing it needs the Studio Owner’s approval, and changing only the repository copy would break the Desk release."
+    },
+    {
+      "id": 7,
+      "executionLog": [],
+      "slug": "storefront-contract",
+      "axis": "ui-ux-feedback",
+      "impact": 8,
+      "innovation": 6,
+      "effortHours": 4,
+      "status": "deferred",
+      "title": "Read project status and order from the storefront contract",
+      "why": "The Studio Ops comparison reports 13 differences: labels, hidden projects that show, public projects that are missing, and the homepage order.",
+      "recipe": "Take status, visibility and hero order from the storefront contract, add pages for missing public projects and fail a check on drift.",
+      "acceptance": "check-storefront-alignment exits 0 against this site and a local check fails on drift.",
+      "stageRationale": "Overdue direction, but too wide to add to a timed release.",
+      "premises": [
+        {
+          "claim": "The homepage order is typed by hand",
+          "adapter": "grep",
+          "target": "scripts/generate-public-intelligence.mjs",
+          "pattern": "const HERO_SPOTLIGHT",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "infoFindingOutcome": "Visitors see the projects the studio has chosen to show.",
+      "priority": 18.57,
+      "tier": "⚡",
+      "selectedRung": "L2",
+      "ladder": {
+        "L1": {
+          "effortHours": 1,
+          "recipe": "Drift check"
+        },
+        "L2": {
+          "effortHours": 4,
+          "recipe": "Contract-driven catalog"
+        },
+        "L3": {
+          "effortHours": 10,
+          "recipe": "Contract-driven pages for every public project"
+        }
+      },
+      "deferral": "It changes public project status and the homepage across many pages. It follows the promotion as its own reviewed candidate."
+    },
+    {
+      "id": 8,
+      "executionLog": [],
+      "slug": "ignis-status-projection",
+      "axis": "ai-intelligence",
+      "impact": 6,
+      "innovation": 4,
+      "effortHours": 1,
+      "status": "pending",
+      "title": "Publish the current IGNIS platform projection",
+      "why": "The live IGNIS status feed carries a source date of August 11. IGNIS sent a versioned public projection dated December 15.",
+      "recipe": "Verify the projection hash from the named IGNIS commit, feed it to the existing builder and keep its own source date as the freshness clock.",
+      "acceptance": "The built feed shows the December 15 source date and reports intelligence health as unavailable.",
+      "stageRationale": "A wrong public date is a reliability defect.",
+      "premises": [
+        {
+          "claim": "The served feed has a file here",
+          "adapter": "file-exists",
+          "target": "api/ignis-platform-status.json",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "infoFindingOutcome": "Readers see a true date instead of a repackaged August snapshot.",
+      "priority": 15.14,
+      "tier": "⚡",
+      "selectedRung": "L2",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Correct the date"
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Consume the verified projection"
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Refresh it from each signed release"
+        }
+      }
+    }
+  ],
+  "totals": {
+    "count": 8,
+    "top3": [
+      "served-stats-alarm",
+      "staging-identity-switch",
+      "application-promotion"
+    ],
+    "selected": 4,
+    "deferred": 4,
+    "priority": 166.28
+  },
+  "premiseGate": {
+    "schema": "premise-gate/v1",
+    "at": "2026-12-19T21:13:13.809Z",
+    "head": "18a10e9572b6f75bb17aa03ce1f405984dc0357e",
+    "sidecar": "docs/AUDIT_2026-12-19.json",
+    "selectionMode": "explicit",
+    "recordPathPolicy": "project",
+    "strict": true,
+    "exit": 0,
+    "verified": 11,
+    "contradicted": 0,
+    "unverified": 0,
+    "premiseDigest": "6723230c4533028e6fa532d4342a78e2cfd452b3053bdad1c1959a8574016dfb",
+    "implementationDirty": [
+      "docs/GENIUS_LIST.md"
+    ]
+  }
+}
