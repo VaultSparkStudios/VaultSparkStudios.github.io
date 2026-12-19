@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-18T05:05:16.207Z",
+  "generatedAt": "2026-12-19T05:05:21.675Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -34,7 +34,7 @@
       "value": 23,
       "unitOrDenominator": "public portfolio projects",
       "period": "current snapshot",
-      "computedAt": "2026-12-17T23:42:18.882Z",
+      "computedAt": "2026-12-18T08:58:00.425Z",
       "source": "/api/ecosystem-state.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/ecosystem-state.json",
@@ -43,7 +43,7 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-17T23:42:18.882Z",
+      "observedThrough": "2026-12-18T08:58:00.425Z",
       "freshnessState": "fresh",
       "category": "portfolio",
       "format": "integer",
@@ -74,10 +74,10 @@
     {
       "id": "human-page-loads-30d",
       "label": "Human page loads",
-      "value": 500,
+      "value": 1040,
       "unitOrDenominator": "bot-excluded browser page loads",
       "period": "30 complete UTC days",
-      "computedAt": "2026-12-17T06:45:27.489Z",
+      "computedAt": "2026-12-18T06:45:57.489Z",
       "source": "/api/ecosystem-analytics.json",
       "sourceType": "cloudflare-web-analytics",
       "sourceDataset": "rumPageloadEventsAdaptiveGroups",
@@ -85,16 +85,16 @@
       "botPolicy": "excluded",
       "measurement": {
         "kind": "estimate",
-        "sampleInterval": 100,
+        "sampleInterval": 10,
         "confidenceLevel": 0.95,
         "confidence": {
-          "estimate": 500,
-          "lower": 0,
-          "upper": 1361,
-          "sampleSize": 5
+          "estimate": 1040,
+          "lower": 161,
+          "upper": 2074,
+          "sampleSize": 104
         }
       },
-      "observedThrough": "2026-12-17",
+      "observedThrough": "2026-12-18",
       "freshnessState": "fresh",
       "category": "audience",
       "format": "integer",
@@ -102,8 +102,8 @@
       "available": true,
       "window": {
         "days": 30,
-        "start": "2026-11-17",
-        "endExclusive": "2026-12-17",
+        "start": "2026-11-18",
+        "endExclusive": "2026-12-18",
         "timezone": "UTC",
         "completeDaysOnly": true
       },
@@ -112,10 +112,10 @@
     {
       "id": "news-stories",
       "label": "Desk stories",
-      "value": 245,
+      "value": 249,
       "unitOrDenominator": "published editorial stories",
       "period": "all published editions",
-      "computedAt": "2026-12-17T00:00:00.000Z",
+      "computedAt": "2026-12-18T00:00:00.000Z",
       "source": "/api/news-desk-stats.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/news-desk-stats.json",
@@ -124,11 +124,11 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-17T00:00:00.000Z",
+      "observedThrough": "2026-12-18T00:00:00.000Z",
       "freshnessState": "fresh",
       "category": "editorial",
       "format": "integer",
-      "interpretation": "782 sourced facts across 245 stories; prediction accuracy remains withheld until the sample earns it."
+      "interpretation": "805 sourced facts across 249 stories; prediction accuracy remains withheld until the sample earns it."
     },
     {
       "id": "forge-projects",
@@ -154,10 +154,10 @@
     {
       "id": "sourced-facts",
       "label": "Sourced Desk facts",
-      "value": 782,
+      "value": 805,
       "unitOrDenominator": "source-linked factual claims",
       "period": "all published editions",
-      "computedAt": "2026-12-17T00:00:00.000Z",
+      "computedAt": "2026-12-18T00:00:00.000Z",
       "source": "/api/news-desk-stats.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/news-desk-stats.json",
@@ -166,7 +166,7 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-17T00:00:00.000Z",
+      "observedThrough": "2026-12-18T00:00:00.000Z",
       "freshnessState": "fresh",
       "category": "editorial",
       "format": "integer",
@@ -175,10 +175,10 @@
     {
       "id": "proof-freshness",
       "label": "Proof freshness",
-      "value": 89,
+      "value": 78,
       "unitOrDenominator": "percent of proof feeds fresh",
       "period": "current proof snapshot",
-      "computedAt": "2026-12-18T05:05:16.207Z",
+      "computedAt": "2026-12-19T05:05:21.675Z",
       "source": "/api/status-proof.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/status-proof.json",
@@ -187,11 +187,11 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-18T05:05:16.207Z",
+      "observedThrough": "2026-12-19T05:05:21.675Z",
       "freshnessState": "fresh",
       "category": "trust",
       "format": "percent",
-      "interpretation": "16 of 18 proof feeds are within their declared freshness windows; 2 are stale, not silently treated as green."
+      "interpretation": "14 of 18 proof feeds are within their declared freshness windows; 4 are stale, not silently treated as green."
     },
     {
       "id": "performance-samples-7d",
@@ -199,7 +199,7 @@
       "value": 9,
       "unitOrDenominator": "accepted anonymous route-performance observations",
       "period": "7 complete UTC days",
-      "computedAt": "2026-12-18T03:05:47.418Z",
+      "computedAt": "2026-12-18T22:48:01.867Z",
       "source": "/api/analytics-summary.json",
       "sourceType": "vaultspark-rum",
       "sourceDataset": "data/rum-history.ndjson",
@@ -234,19 +234,19 @@
     },
     "proofFreshness": {
       "source": "/api/status-proof.json",
-      "computedAt": "2026-12-18T05:05:16.207Z",
+      "computedAt": "2026-12-19T05:05:21.675Z",
       "values": {
-        "fresh": 16,
-        "stale": 2,
+        "fresh": 14,
+        "stale": 4,
         "total": 18
       }
     },
     "deskRecord": {
       "source": "/api/news-desk-stats.json",
-      "computedAt": "2026-12-17T00:00:00.000Z",
+      "computedAt": "2026-12-18T00:00:00.000Z",
       "values": {
-        "stories": 245,
-        "facts": 782,
+        "stories": 249,
+        "facts": 805,
         "sources": 118,
         "predictionsGraded": 0
       }
@@ -332,12 +332,12 @@
       }
     ],
     "source": "/api/analytics-summary.json",
-    "computedAt": "2026-12-18T03:05:47.418Z",
+    "computedAt": "2026-12-18T22:48:01.867Z",
     "warning": "Performance samples are not an audience trend."
   },
   "reconciliation": {
     "source": "/api/ecosystem-analytics.json",
-    "computedAt": "2026-12-17T06:45:27.489Z",
+    "computedAt": "2026-12-18T06:45:57.489Z",
     "dimensions": [
       {
         "id": "human-page-loads",
