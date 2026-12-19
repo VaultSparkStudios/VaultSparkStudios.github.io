@@ -1,17 +1,23 @@
 #!/usr/bin/env node
 /**
  * build-ignis-platform-status.mjs — generate api/ignis-platform-status.json
- * Reads ignis-platform-public@1 from sibling vaultspark-ignis repo.
+ * Reads the reviewed ignis-platform-public@1 projection in config/, whose hash is
+ * pinned below. A sibling vaultspark-ignis output replaces it only when that output
+ * states a later sourceObservedAt: the older path repackaged an August snapshot.
  * Usage: node scripts/build-ignis-platform-status.mjs [--check]
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { V3_CATS } from './lib/sil-categories.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const OUT  = path.join(ROOT, 'api', 'ignis-platform-status.json');
 const CHECK = process.argv.includes('--check');
+// IGNIS commit 5bedc623c60d41f2ab62d16d93409b034eda458e, context/projections/.
+const REVIEWED = path.join(ROOT, 'config', 'ignis-platform-public.json');
+const REVIEWED_SHA256 = '34ef0adcf4208cce595a9e00d33ec9283380a69e35c01c040e9a3210b4518aeb';
 const IGNIS_PUBLIC = path.resolve(ROOT, '..', 'vaultspark-ignis', 'ignis', 'output', 'ignis-platform-public.json');
 const IGNIS_STATUS = path.resolve(ROOT, '..', 'vaultspark-ignis', 'context', 'PROJECT_STATUS.json');
 
@@ -32,19 +38,30 @@ const pubCaps=(caps)=>Array.isArray(caps)?caps.map((x)=>PUBLIC_CAP[x&&x.id]?{...
 
 function rj(p,fb=null){try{return JSON.parse(fs.readFileSync(p,'utf-8'));}catch{return fb;}}
 
+function reviewedProjection(){
+  const raw=fs.readFileSync(REVIEWED);
+  if(createHash('sha256').update(raw).digest('hex')!==REVIEWED_SHA256)throw new Error('config/ignis-platform-public.json does not match its reviewed hash');
+  return JSON.parse(raw);
+}
+const observedAt=(d)=>Date.parse(d?.sourceObservedAt??'')||0;
+const reviewed=reviewedProjection();
+
 if(CHECK){
   const c=rj(OUT,null);
   if(!c){console.error('build-ignis-platform-status --check: missing');process.exit(1);}
   const miss=['schema','sil','intelligence','sessions','capabilities','status'].filter(k=>!(k in c));
   if(miss.length){console.error('build-ignis-platform-status --check: missing fields: '+miss.join(', '));process.exit(1);}
+  if(observedAt(c)<observedAt(reviewed)){console.error('build-ignis-platform-status --check: source date '+(c.sourceObservedAt||'missing')+' is older than the reviewed projection '+reviewed.sourceObservedAt);process.exit(1);}
   console.log('build-ignis-platform-status --check: ok · sil='+c.sil?.score+' · status='+c.status);
   process.exit(0);
 }
 
-const rich=rj(IGNIS_PUBLIC,null);
+const sibling=rj(IGNIS_PUBLIC,null);
+const useSibling=sibling?.schema==='ignis-platform-public@1'&&observedAt(sibling)>observedAt(reviewed);
+const rich=useSibling?sibling:reviewed;
 if(rich&&rich.schema==='ignis-platform-public@1'){
   fs.mkdirSync(path.dirname(OUT),{recursive:true});
-  fs.writeFileSync(OUT,JSON.stringify({schemaVersion:rich.schemaVersion||'1.0',...rich,capabilities:pubCaps(rich.capabilities),_builtAt:new Date().toISOString(),_sourceRepo:'vaultspark-ignis',_sourceFile:'ignis/output/ignis-platform-public.json'},null,2));
+  fs.writeFileSync(OUT,JSON.stringify({schemaVersion:rich.schemaVersion||'1.0',...rich,capabilities:useSibling?pubCaps(rich.capabilities):rich.capabilities,_builtAt:new Date().toISOString(),_sourceRepo:'vaultspark-ignis',_sourceFile:useSibling?'ignis/output/ignis-platform-public.json':'context/projections/ignis-platform-public.json'},null,2));
   console.log('build-ignis-platform-status: ok · sil='+rich.sil?.score+' · intel='+rich.intelligence?.health+' · status='+rich.status);
   process.exit(0);
 }
