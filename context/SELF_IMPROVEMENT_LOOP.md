@@ -2754,7 +2754,7 @@ The third candidate, 46866c834, passed every local and hosted check and serves o
 
 ## Session 430 — December 18, 2026 (recovered in Session 431)
 
-Not scored. The session did not close out, so the Session 429 total of 838/1000 stands until Session 431 is scored.
+Not scored. The session did not close out, so the Session 429 score stands until Session 431 is scored.
 
 **What to keep:** the rehearsed tools took a new candidate from anchor to verified staging installation in about 70 minutes.
 
