@@ -989,7 +989,7 @@ Release results for this session are recorded in audits/2026-12-17-S429.json and
 
 S429 release result: the third candidate, 46866c834, passed the full local build check, the mobile audit (215), E2E, Lighthouse, Accessibility and the staging browser checks. Staging serves it from install 20261218020804. Production content release 50210434335 promoted 1,331 paths; the Pages origin serves the tagged homepage, Desk pages, stylesheet and statistics data. Scripts, the membership and Vault Member pages, Studio Pulse and llms.txt stay at application baseline 69b4772b1 until both account journeys pass. The first candidate failed 36 phone snapshot comparisons from the shorter consent sheet; the second was stopped by a route receipt a rebase had made stale.
 
-## Session 430 — December 18, 2026 (recovered in Session 431)
+## Session 430 — December 18, 2026 (recovered record)
 
 Session 430 prepared the full application promotion and stopped before the account sign-ins. Candidate eedc8b05a (tag release-s430-website-eedc8b0) refreshed the staging admission pins and recorded desktop and mobile review. E2E 50410187577, Lighthouse 50410192838, Accessibility 50410198287 and the staging browser checks 50414206688 passed. The candidate was installed on staging at 23:54 UTC and merged to main as d2dea0583.
 

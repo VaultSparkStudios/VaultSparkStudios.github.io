@@ -1686,7 +1686,7 @@ A build-time freshness label stays "fresh" forever if publication stops. The sta
 
 ForgeRating is gone from the product and SignalRating is listed as retired, so public copy says "its own player rating model".
 
-## Session 430 — December 18, 2026 (recovered in Session 431)
+## Session 430 — December 18, 2026 (recovered record)
 
 ### D-S430.1 The promotion window keeps the production identity service
 

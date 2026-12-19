@@ -1,4 +1,4 @@
-## Session 430 — December 18, 2026 (recovered in Session 431)
+## Session 430 — December 18, 2026 (recovered record)
 
 Session 430 prepared the full application promotion and stopped before the account sign-ins. Candidate eedc8b05a (tag release-s430-website-eedc8b0) refreshed the staging admission pins and recorded desktop and mobile review. E2E 50410187577, Lighthouse 50410192838, Accessibility 50410198287 and the staging browser checks 50414206688 passed. The candidate was installed on staging at 23:54 UTC and merged to main as d2dea0583.
 
