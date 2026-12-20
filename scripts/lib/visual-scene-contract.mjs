@@ -34,3 +34,14 @@ export function visualSceneState(surface, observed) {
     flags.targetPresent && flags.scrollMatches;
   return flags;
 }
+
+// A fragment lands wherever the text above it ends, usually at a fraction of a
+// pixel, so an unrelated copy change above it can move a screenshot by one row.
+// Once visualSceneState has proven the arrival, this gives the exact sub-pixel
+// remainder to remove and the whole-pixel position to compare at.
+export function fragmentAlignment({ documentTop, scrollMarginTop }) {
+  if (!Number.isFinite(documentTop) || !Number.isFinite(scrollMarginTop)) throw new Error('Fragment geometry is unavailable.');
+  const wholeTop = Math.floor(documentTop);
+  const scrollY = Math.max(0, wholeTop - Math.round(scrollMarginTop));
+  return { shift: wholeTop - documentTop, scrollY, viewTop: wholeTop - scrollY };
+}

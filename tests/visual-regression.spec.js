@@ -21,9 +21,9 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
-let VISUAL_SCENES, visualSceneState;
+let VISUAL_SCENES, fragmentAlignment, visualSceneState;
 test.beforeAll(async () => {
-  ({ VISUAL_SCENES, visualSceneState } = await import('../scripts/lib/visual-scene-contract.mjs'));
+  ({ VISUAL_SCENES, fragmentAlignment, visualSceneState } = await import('../scripts/lib/visual-scene-contract.mjs'));
 });
 
 const PIXEL_RATIO_TOLERANCE = 0.015; // 1.5%
@@ -486,6 +486,27 @@ async function waitForVisualReadiness(page, surface) {
     });
 }
 
+// Runs only after waitForVisualReadiness has proven that the browser itself
+// arrived at the fragment. Removes the sub-pixel remainder and nothing else.
+async function alignNamedFragment(page, surface) {
+  const scene = VISUAL_SCENES[surface.name];
+  if (scene?.kind !== 'named-fragment') return;
+  const measure = () => page.evaluate(id => {
+    const target = document.getElementById(id);
+    const { top } = target.getBoundingClientRect();
+    return { top, documentTop: top + scrollY, scrollMarginTop: Number.parseFloat(getComputedStyle(target).scrollMarginTop) };
+  }, scene.anchorId);
+  const alignment = fragmentAlignment(await measure());
+  await page.evaluate(({ id, shift, y }) => {
+    const target = document.getElementById(id);
+    document.documentElement.style.scrollBehavior = 'auto';
+    target.style.marginTop = (Number.parseFloat(getComputedStyle(target).marginTop) + shift) + 'px';
+    scrollTo(0, y);
+  }, { id: scene.anchorId, shift: alignment.shift, y: alignment.scrollY });
+  await expect.poll(async () => Math.abs((await measure()).top - alignment.viewTop),
+    { message: 'the fragment sits on its whole-pixel position' }).toBeLessThan(0.05);
+}
+
 for (const vp of VIEWPORTS) {
   for (const theme of THEMES) {
     test.describe(`visual regression · ${vp.name} · ${theme}`, () => {
@@ -540,6 +561,7 @@ for (const vp of VIEWPORTS) {
           `,
         });
         await waitForVisualReadiness(page, surface);
+        await alignNamedFragment(page, surface);
         if (vp.name === 'desktop-1280') {
           const spark = page.locator('.site-header .vs-palette-loader-trigger');
           // Member portals deliberately omit public discovery controls.
