@@ -820,15 +820,17 @@ test('actual native Games comparator tolerates only existing subthreshold noise 
   }
 });
 
-test('a fragment compares at the same whole pixel whatever fraction the text above it leaves', () => {
+test('a fragment compares at one fixed position whatever fraction the text above it leaves', () => {
   for (const documentTop of [4846.906, 4667.938, 5041.125, 5000]) {
     const { shift, scrollY, viewTop } = fragmentAlignment({ documentTop, scrollMarginTop: 94 });
-    assert.ok(shift <= 0 && shift > -1);
-    assert.equal(viewTop, 94);
+    assert.ok(Math.abs(shift) < 1);
+    assert.ok(Math.abs(viewTop - 94.2) < 1e-6);
     assert.equal(Number.isInteger(scrollY), true);
     assert.ok(Math.abs(documentTop + shift - scrollY - viewTop) < 1e-6);
   }
-  assert.deepEqual({ ...fragmentAlignment({ documentTop: 50, scrollMarginTop: 94 }) }, { shift: 0, scrollY: 0, viewTop: 50 });
+  const nearTop = fragmentAlignment({ documentTop: 50, scrollMarginTop: 94 });
+  assert.equal(nearTop.scrollY, 0);
+  assert.ok(Math.abs(nearTop.viewTop - 50.2) < 1e-6);
   assert.throws(() => fragmentAlignment({ documentTop: NaN, scrollMarginTop: 94 }), /unavailable/);
   assert.throws(() => fragmentAlignment({ documentTop: 10, scrollMarginTop: undefined }), /unavailable/);
 });

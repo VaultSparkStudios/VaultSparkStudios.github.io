@@ -37,11 +37,15 @@ export function visualSceneState(surface, observed) {
 
 // A fragment lands wherever the text above it ends, usually at a fraction of a
 // pixel, so an unrelated copy change above it can move a screenshot by one row.
-// Once visualSceneState has proven the arrival, this gives the exact sub-pixel
-// remainder to remove and the whole-pixel position to compare at.
+// Once visualSceneState has proven the arrival, this gives the sub-pixel shift to
+// the one position every run compares at. A fifth of a pixel is where all ten
+// approved Oracle images agree best (measured with Linux fonts in S431); at a
+// whole pixel, text lines inside the desktop section round up one row.
+export const FRAGMENT_FRACTION = 0.2;
 export function fragmentAlignment({ documentTop, scrollMarginTop }) {
   if (!Number.isFinite(documentTop) || !Number.isFinite(scrollMarginTop)) throw new Error('Fragment geometry is unavailable.');
   const wholeTop = Math.floor(documentTop);
+  const fixedTop = wholeTop + FRAGMENT_FRACTION;
   const scrollY = Math.max(0, wholeTop - Math.round(scrollMarginTop));
-  return { shift: wholeTop - documentTop, scrollY, viewTop: wholeTop - scrollY };
+  return { shift: fixedTop - documentTop, scrollY, viewTop: fixedTop - scrollY };
 }

@@ -487,7 +487,7 @@ async function waitForVisualReadiness(page, surface) {
 }
 
 // Runs only after waitForVisualReadiness has proven that the browser itself
-// arrived at the fragment. Removes the sub-pixel remainder and nothing else.
+// arrived at the fragment. Moves it by less than one pixel and changes nothing else.
 async function alignNamedFragment(page, surface) {
   const scene = VISUAL_SCENES[surface.name];
   if (scene?.kind !== 'named-fragment') return;
@@ -504,7 +504,7 @@ async function alignNamedFragment(page, surface) {
     scrollTo(0, y);
   }, { id: scene.anchorId, shift: alignment.shift, y: alignment.scrollY });
   await expect.poll(async () => Math.abs((await measure()).top - alignment.viewTop),
-    { message: 'the fragment sits on its whole-pixel position' }).toBeLessThan(0.05);
+    { message: 'the fragment sits on its fixed position' }).toBeLessThan(0.05);
 }
 
 for (const vp of VIEWPORTS) {
