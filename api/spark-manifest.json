@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "public-navigation",
   "name": "Spark — Vault Compass",
-  "revision": "f3a8cdad0e40a9b8",
+  "revision": "8636ff7382ae6066",
   "publishedAt": null,
   "publicSafe": true,
   "runtimeAiCost": 0,
@@ -71,8 +71,8 @@
       "label": "Franchise Architect",
       "region": "play",
       "path": "/games/franchise-architect/",
-      "availability": "play-now",
-      "status": "SPARKED",
+      "availability": "playable-preview",
+      "status": "FORGE",
       "description": "Deep NFL front-office simulation game. Draft players, manage contracts, and lead your franchise to the championship.",
       "tags": [
         "games",
@@ -381,6 +381,39 @@
       ]
     },
     {
+      "id": "project-scriptorium",
+      "label": "Scriptorium",
+      "region": "build",
+      "path": "/projects/scriptorium/",
+      "availability": "available",
+      "status": "SPARKED",
+      "description": "Where the studio’s worlds get written.",
+      "tags": [
+        "tools",
+        "building",
+        "writing studio"
+      ],
+      "source": "/api/public-intelligence.json",
+      "observedAt": null,
+      "recentChange": null,
+      "url": "https://vaultsparkstudios.com/projects/scriptorium/",
+      "action": {
+        "capability": "navigate",
+        "method": "GET"
+      },
+      "prerequisites": [],
+      "freshness": {
+        "observedAt": null,
+        "maxAgeHours": 168
+      },
+      "evidence": [
+        {
+          "url": "https://vaultsparkstudios.com/api/public-intelligence.json",
+          "observedAt": null
+        }
+      ]
+    },
+    {
       "id": "project-promogrind",
       "label": "PromoGrind",
       "region": "build",
@@ -480,6 +513,39 @@
       ]
     },
     {
+      "id": "project-atlas",
+      "label": "ATLAS",
+      "region": "build",
+      "path": "/projects/atlas/",
+      "availability": "in-the-forge",
+      "status": "FORGE",
+      "description": "The foundation that carries the ecosystem.",
+      "tags": [
+        "tools",
+        "building",
+        "ai foundation"
+      ],
+      "source": "/api/public-intelligence.json",
+      "observedAt": null,
+      "recentChange": null,
+      "url": "https://vaultsparkstudios.com/projects/atlas/",
+      "action": {
+        "capability": "navigate",
+        "method": "GET"
+      },
+      "prerequisites": [],
+      "freshness": {
+        "observedAt": null,
+        "maxAgeHours": 168
+      },
+      "evidence": [
+        {
+          "url": "https://vaultsparkstudios.com/api/public-intelligence.json",
+          "observedAt": null
+        }
+      ]
+    },
+    {
       "id": "project-statvault",
       "label": "StatVault",
       "region": "build",
@@ -562,39 +628,6 @@
       "observedAt": null,
       "recentChange": null,
       "url": "https://vaultsparkstudios.com/projects/shadow/",
-      "action": {
-        "capability": "navigate",
-        "method": "GET"
-      },
-      "prerequisites": [],
-      "freshness": {
-        "observedAt": null,
-        "maxAgeHours": 168
-      },
-      "evidence": [
-        {
-          "url": "https://vaultsparkstudios.com/api/public-intelligence.json",
-          "observedAt": null
-        }
-      ]
-    },
-    {
-      "id": "project-sparkraid",
-      "label": "SparkRaid",
-      "region": "build",
-      "path": "/projects/sparkraid/",
-      "availability": "in-the-forge",
-      "status": "FORGE",
-      "description": "Every tip is an event.",
-      "tags": [
-        "tools",
-        "building",
-        "creator economy"
-      ],
-      "source": "/api/public-intelligence.json",
-      "observedAt": null,
-      "recentChange": null,
-      "url": "https://vaultsparkstudios.com/projects/sparkraid/",
       "action": {
         "capability": "navigate",
         "method": "GET"
@@ -727,6 +760,39 @@
       "observedAt": null,
       "recentChange": null,
       "url": "https://vaultsparkstudios.com/projects/syntha/",
+      "action": {
+        "capability": "navigate",
+        "method": "GET"
+      },
+      "prerequisites": [],
+      "freshness": {
+        "observedAt": null,
+        "maxAgeHours": 168
+      },
+      "evidence": [
+        {
+          "url": "https://vaultsparkstudios.com/api/public-intelligence.json",
+          "observedAt": null
+        }
+      ]
+    },
+    {
+      "id": "project-sparkraid",
+      "label": "SparkRaid",
+      "region": "build",
+      "path": "/projects/sparkraid/",
+      "availability": "vaulted",
+      "status": "VAULTED",
+      "description": "Every tip is an event.",
+      "tags": [
+        "tools",
+        "building",
+        "creator economy"
+      ],
+      "source": "/api/public-intelligence.json",
+      "observedAt": null,
+      "recentChange": null,
+      "url": "https://vaultsparkstudios.com/projects/sparkraid/",
       "action": {
         "capability": "navigate",
         "method": "GET"

@@ -1,0 +1,567 @@
+{
+ "schemaVersion": "2.1",
+ "session": 432,
+ "project": {
+  "slug": "vaultsparkstudios-website",
+  "type": "website",
+  "name": "VaultSpark Studios website"
+ },
+ "lifecycleFocus": {
+  "stage": "S1",
+  "recordedStage": "S1",
+  "display": "SPARKED · RELEASED",
+  "audience": "public-live",
+  "health": "yellow",
+  "mode": "supported-release",
+  "readiness": false,
+  "stageSource": "registry",
+  "statusSource": "project-status"
+ },
+ "scope": "Match the site to the storefront contract, repair the header and the Projects filter, make the release checks repeatable, release to staging and production, and promote the application when the server and the Studio Owner are available.",
+ "axes": {
+  "features-depth": 1.5,
+  "ui-ux-feedback": 2.5,
+  "gamification-immersion": 1,
+  "ai-intelligence": 1,
+  "security": 1.5,
+  "speed-organization-efficiency": 2,
+  "token-cost": 1,
+  "observability-honesty": 1.5,
+  "sil-debt": 1
+ },
+ "axisCoverage": {
+  "features-depth": {
+   "surviving": [
+    "projects-filter"
+   ],
+   "rejectedOnVerify": []
+  },
+  "ui-ux-feedback": {
+   "surviving": [
+    "storefront-contract",
+    "one-row-header"
+   ],
+   "rejectedOnVerify": []
+  },
+  "gamification-immersion": {
+   "surviving": [],
+   "rejectedOnVerify": [
+    {
+     "slug": "ignition-schedule",
+     "premise": "Ignition can be scheduled now",
+     "evidence": "D-S426.4 requires 100 eligible members. No new count was taken this session."
+    }
+   ]
+  },
+  "ai-intelligence": {
+   "surviving": [
+    "desk-symbol-decoding"
+   ],
+   "rejectedOnVerify": []
+  },
+  "security": {
+   "surviving": [
+    "staging-identity-switch",
+    "application-promotion"
+   ],
+   "rejectedOnVerify": [
+    {
+     "slug": "returning-session-patches",
+     "premise": "The returning-session patches can ship with this release",
+     "evidence": "They change sign-in code, which is reserved for the Studio Owner."
+    }
+   ]
+  },
+  "speed-organization-efficiency": {
+   "surviving": [
+    "linux-and-load-checks"
+   ],
+   "rejectedOnVerify": []
+  },
+  "token-cost": {
+   "surviving": [],
+   "rejectedOnVerify": [
+    {
+     "slug": "paid-models",
+     "premise": "A paid model is needed for this work",
+     "evidence": "No selected item calls a model."
+    }
+   ]
+  },
+  "observability-honesty": {
+   "surviving": [
+    "true-public-answers",
+    "stats-feed-daily-lane"
+   ],
+   "rejectedOnVerify": []
+  },
+  "sil-debt": {
+   "surviving": [],
+   "rejectedOnVerify": [
+    {
+     "slug": "s431-writeback-missing",
+     "premise": "Session 431 ended without its record",
+     "evidence": "Its two later commits are its own closeout receipts, and every session file names Session 431."
+    }
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": 1,
+   "executionLog": [],
+   "slug": "staging-identity-switch",
+   "axis": "security",
+   "impact": 9,
+   "innovation": 6,
+   "effortHours": 3,
+   "status": "deferred",
+   "title": "Give staging its own sign-in service",
+   "why": "Staging sign-in goes to the production identity service. The Studio Owner approved the change for staging only on December 18.",
+   "recipe": "Set the staging issuer, deploy the staging Worker, then check that both login routes select the staging service.",
+   "acceptance": "/login and /login/ on staging both redirect to staging.obeliskgate.com and production still redirects to obeliskgate.com.",
+   "stageRationale": "Approved work with a fixed order.",
+   "premises": [
+    {
+     "claim": "Staging does not set its own issuer",
+     "adapter": "grep",
+     "target": "cloudflare/wrangler.toml",
+     "pattern": "OBELISK_ISSUER",
+     "operator": "eq",
+     "expected": false
+    }
+   ],
+   "infoFindingOutcome": "Account tests stop touching production identities.",
+   "priority": 23.26,
+   "tier": "🔥",
+   "selectedRung": "L2",
+   "ladder": {
+    "L1": {
+     "effortHours": 1,
+     "recipe": "Staging issuer setting"
+    },
+    "L2": {
+     "effortHours": 3,
+     "recipe": "Setting plus route checks"
+    },
+    "L3": {
+     "effortHours": 8,
+     "recipe": "Separate staging accounts for every journey"
+    }
+   },
+   "deferral": "It follows the application promotion as a separate change, because it replaces the staging Worker that the promotion is pinned to."
+  },
+  {
+   "id": 2,
+   "executionLog": [
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+   ],
+   "slug": "linux-and-load-checks",
+   "axis": "speed-organization-efficiency",
+   "impact": 7,
+   "innovation": 6,
+   "effortHours": 1.5,
+   "status": "pending",
+   "title": "Make the Linux screenshot and staging load checks supported commands",
+   "why": "Session 431 lost two candidates to screenshot differences that only Linux shows, and its release window to server load. Both tools existed only as scratch files.",
+   "recipe": "Add check:linux-screenshots and check:staging-load with self-tests in the build check.",
+   "acceptance": "Both commands run from package.json, refuse to report a pass when they cannot run, and never write approved images or stop another project.",
+   "stageRationale": "Each lost candidate cost about 40 minutes.",
+   "premises": [
+    {
+     "claim": "The screenshot command is in package.json",
+     "adapter": "grep",
+     "target": "package.json",
+     "pattern": "check:linux-screenshots",
+     "operator": "eq",
+     "expected": true
+    },
+    {
+     "claim": "The load command is in package.json",
+     "adapter": "grep",
+     "target": "package.json",
+     "pattern": "check:staging-load",
+     "operator": "eq",
+     "expected": true
+    }
+   ],
+   "infoFindingOutcome": "A candidate is tested on the hosted rendering before it is tagged.",
+   "priority": 23.24,
+   "tier": "🔥",
+   "selectedRung": "L2",
+   "ladder": {
+    "L1": {
+     "effortHours": 0.5,
+     "recipe": "Documented scratch scripts"
+    },
+    "L2": {
+     "effortHours": 1.5,
+     "recipe": "Supported, self-tested commands"
+    },
+    "L3": {
+     "effortHours": 3,
+     "recipe": "Required before a release tag"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "executionLog": [
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+   ],
+   "slug": "true-public-answers",
+   "axis": "observability-honesty",
+   "impact": 7,
+   "innovation": 5,
+   "effortHours": 1,
+   "status": "pending",
+   "title": "Correct public counts and stop a check from crashing",
+   "why": "The Oracle counted three live products as live games when no game was live. The press check read \"twenty-three\" as \"three\". The content security probe crashed on Windows after its result.",
+   "recipe": "Count only live games, read compound number words, ignore working files that are never served, and let the probe finish instead of forcing an exit.",
+   "acceptance": "The Oracle answer matches the catalog, a wrong compound number still fails the press check, and the probe exits 0 on Windows.",
+   "stageRationale": "Public claims must be true.",
+   "premises": [
+    {
+     "claim": "The Oracle no longer falls back to all live projects",
+     "adapter": "grep",
+     "target": "scripts/build-oracle-query-clusters.mjs",
+     "pattern": "gamesLive: sparkedGames.length,",
+     "operator": "eq",
+     "expected": true
+    },
+    {
+     "claim": "The press check reads compound numbers",
+     "adapter": "grep",
+     "target": "scripts/check-press-kit-drift.mjs",
+     "pattern": "thirty: 30",
+     "operator": "eq",
+     "expected": true
+    }
+   ],
+   "infoFindingOutcome": "Public answers and the checks behind them agree.",
+   "priority": 22.08,
+   "tier": "🔥",
+   "selectedRung": "L2",
+   "ladder": {
+    "L1": {
+     "effortHours": 0.5,
+     "recipe": "Fix the three values"
+    },
+    "L2": {
+     "effortHours": 1,
+     "recipe": "Fix the rules and prove each failure"
+    },
+    "L3": {
+     "effortHours": 2,
+     "recipe": "One shared number-word library"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "executionLog": [],
+   "slug": "application-promotion",
+   "axis": "security",
+   "impact": 10,
+   "innovation": 6,
+   "effortHours": 5,
+   "status": "pending",
+   "title": "Promote the reviewed application to production",
+   "why": "Production application code is still 69b4772b1. Session 431 released public content only, because StatVault image builds kept the shared staging server overloaded.",
+   "recipe": "When the server is calm, deploy a new staging anchor, rebuild the search backend for the new corpus, install one candidate, run both account journeys with the Studio Owner, then run the Worker and Pages releases.",
+   "acceptance": "Both account journeys pass on the exact candidate, production serves that commit, and the production postflight passes.",
+   "stageRationale": "The oldest open promise of the supported release.",
+   "premises": [
+    {
+     "claim": "The status file records the held production commit",
+     "adapter": "grep",
+     "target": "context/PROJECT_STATUS.json",
+     "pattern": "69b4772b1",
+     "operator": "eq",
+     "expected": true
+    },
+    {
+     "claim": "The release drivers from the last window exist",
+     "adapter": "file-exists",
+     "target": ".cache/S429/port-ceremony.mjs",
+     "operator": "eq",
+     "expected": true
+    }
+   ],
+   "infoFindingOutcome": "Members and investors get the reviewed sign-in, portal and navigation work.",
+   "priority": 21.37,
+   "tier": "🔥",
+   "selectedRung": "L2",
+   "ladder": {
+    "L1": {
+     "effortHours": 3,
+     "recipe": "Qualified candidate on staging"
+    },
+    "L2": {
+     "effortHours": 5,
+     "recipe": "Promotion after both account journeys"
+    },
+    "L3": {
+     "effortHours": 12,
+     "recipe": "One scripted release driver"
+    }
+   }
+  },
+  {
+   "id": 5,
+   "executionLog": [
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+   ],
+   "slug": "projects-filter",
+   "axis": "features-depth",
+   "impact": 7,
+   "innovation": 4,
+   "effortHours": 0.5,
+   "status": "pending",
+   "title": "Repair the filter on the Projects page",
+   "why": "Every filter button failed with a script error and left all cards visible. The script still looked for a featured card that the page no longer has.",
+   "recipe": "Remove the dead card from the script, announce the pressed button, add a Vaulted button, and test all four in a browser.",
+   "acceptance": "Each button shows only its own status without a script error.",
+   "stageRationale": "A visible control that does nothing is a reliability defect.",
+   "premises": [
+    {
+     "claim": "A browser test covers the filter",
+     "adapter": "file-exists",
+     "target": "tests/projects-filter.spec.js",
+     "operator": "eq",
+     "expected": true
+    },
+    {
+     "claim": "The script no longer needs a featured card",
+     "adapter": "grep",
+     "target": "projects/index.html",
+     "pattern": "featuredCard",
+     "operator": "eq",
+     "expected": false
+    }
+   ],
+   "infoFindingOutcome": "Visitors can narrow 19 projects to the ones they can open.",
+   "priority": 21.18,
+   "tier": "🔥",
+   "selectedRung": "L2",
+   "ladder": {
+    "L1": {
+     "effortHours": 0.25,
+     "recipe": "Remove the failing lines"
+    },
+    "L2": {
+     "effortHours": 0.5,
+     "recipe": "Repair, pressed state and browser test"
+    },
+    "L3": {
+     "effortHours": 2,
+     "recipe": "Filter state in the address"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "executionLog": [],
+   "slug": "stats-feed-daily-lane",
+   "axis": "observability-honesty",
+   "impact": 7,
+   "innovation": 5,
+   "effortHours": 1.5,
+   "status": "deferred",
+   "title": "Refresh the public statistics feed with every Desk release",
+   "why": "The feed promises a daily refresh but reaches production only in a website release.",
+   "recipe": "Allow two statistics files in the Desk release on both the repository and the staging server.",
+   "acceptance": "A Desk release updates the live feed and the served-age check passes the next day.",
+   "stageRationale": "A dated public promise.",
+   "premises": [
+    {
+     "claim": "The repository list does not allow the feed",
+     "adapter": "grep",
+     "target": "config/desk-content-paths.json",
+     "pattern": "stats.json",
+     "operator": "eq",
+     "expected": false
+    }
+   ],
+   "infoFindingOutcome": "The numbers visitors read are never more than a day old.",
+   "priority": 19.37,
+   "tier": "⚡",
+   "selectedRung": "L2",
+   "ladder": {
+    "L1": {
+     "effortHours": 0.25,
+     "recipe": "Website release refreshes it"
+    },
+    "L2": {
+     "effortHours": 1.5,
+     "recipe": "Both lists, one approved change"
+    },
+    "L3": {
+     "effortHours": 6,
+     "recipe": "Edge-generated feed"
+    }
+   },
+   "deferral": "The change is written and tested. The staging server copy is a root-owned trust policy, so it needs the Studio Owner’s approval, and changing only the repository copy would stop Desk releases."
+  },
+  {
+   "id": 7,
+   "executionLog": [
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+   ],
+   "slug": "storefront-contract",
+   "axis": "ui-ux-feedback",
+   "impact": 8,
+   "innovation": 6,
+   "effortHours": 4,
+   "status": "pending",
+   "title": "Show the projects and statuses the studio registry records",
+   "why": "The site disagreed with the storefront contract in 13 places. Two games were shown as live that the registry has in development, and six listed projects were missing.",
+   "recipe": "Keep a public copy of the contract, derive status and visibility from it, and fail the build check on any difference that is not a recorded open question.",
+   "acceptance": "The contract check passes, every remaining difference names its owner, and the listed pages render on phone and desktop in light and dark.",
+   "stageRationale": "A wrong public status is a reliability defect.",
+   "premises": [
+    {
+     "claim": "The contract copy is committed with the site",
+     "adapter": "file-exists",
+     "target": "config/storefront-contract.json",
+     "operator": "eq",
+     "expected": true
+    },
+    {
+     "claim": "The build check compares the site with the contract",
+     "adapter": "grep",
+     "target": "package.json",
+     "pattern": "check-storefront-contract.mjs --self-test",
+     "operator": "eq",
+     "expected": true
+    }
+   ],
+   "infoFindingOutcome": "Visitors see the same status for a project everywhere on the site.",
+   "priority": 18.57,
+   "tier": "⚡",
+   "selectedRung": "L2",
+   "ladder": {
+    "L1": {
+     "effortHours": 1,
+     "recipe": "Correct the statuses by hand"
+    },
+    "L2": {
+     "effortHours": 4,
+     "recipe": "Contract copy, derivation and build check"
+    },
+    "L3": {
+     "effortHours": 8,
+     "recipe": "Contract update through Ark opens a pull request"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "executionLog": [
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+   ],
+   "slug": "one-row-header",
+   "axis": "ui-ux-feedback",
+   "impact": 7,
+   "innovation": 5,
+   "effortHours": 2,
+   "status": "pending",
+   "title": "Keep the desktop header on one row with wide fonts",
+   "why": "With wide system fonts the links wrapped onto a second row at every desktop width. The header was also capped at 1,200 px on wider windows.",
+   "recipe": "Let the header use the window width, tighten the links, and show the Spark launcher as an icon only between 1,232 and 1,279 px. Copy the rule into the first-paint styles and its contract check.",
+   "acceptance": "One row at eight widths from 1,232 to 1,920 px in dark, light and high contrast, on Linux and Windows, with no page overflow.",
+   "stageRationale": "Supported public release: the first thing a visitor sees should not look broken.",
+   "premises": [
+    {
+     "claim": "The header may use the window width up to 1,420 px",
+     "adapter": "grep",
+     "target": "assets/style.css",
+     "pattern": "use the window, then tighten links",
+     "operator": "eq",
+     "expected": true
+    },
+    {
+     "claim": "A contract check guards the one-row rule",
+     "adapter": "grep",
+     "target": "scripts/check-critical-shell-geometry.mjs",
+     "pattern": "one-row header contract missing",
+     "operator": "eq",
+     "expected": true
+    }
+   ],
+   "infoFindingOutcome": "Navigation looks intended on Linux as well as Windows.",
+   "priority": 17.5,
+   "tier": "⚡",
+   "selectedRung": "L2",
+   "ladder": {
+    "L1": {
+     "effortHours": 0.5,
+     "recipe": "Less link padding"
+    },
+    "L2": {
+     "effortHours": 2,
+     "recipe": "Width, padding, launcher and contract check"
+    },
+    "L3": {
+     "effortHours": 8,
+     "recipe": "Priority navigation that moves links into a menu"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "executionLog": [
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+   ],
+   "slug": "desk-symbol-decoding",
+   "axis": "ai-intelligence",
+   "impact": 5,
+   "innovation": 3,
+   "effortHours": 0.5,
+   "status": "pending",
+   "title": "Decode list symbols in Desk source text",
+   "why": "Pull request 152 fixed bullet and symbol codes in newsroom sources and had not been merged.",
+   "recipe": "Apply the reviewed change with its self-test.",
+   "acceptance": "The newsroom draft self-test passes with the new cases.",
+   "stageRationale": "Small finished work should not wait.",
+   "premises": [
+    {
+     "claim": "The newsroom draft script exists",
+     "adapter": "file-exists",
+     "target": "scripts/news-draft-edition.mjs",
+     "operator": "eq",
+     "expected": true
+    }
+   ],
+   "infoFindingOutcome": "Stories quote sources without stray codes.",
+   "priority": 11.35,
+   "tier": "⚡",
+   "selectedRung": "L2",
+   "ladder": {
+    "L1": {
+     "effortHours": 0.25,
+     "recipe": "Apply the pull request"
+    },
+    "L2": {
+     "effortHours": 0.5,
+     "recipe": "Apply with its self-test"
+    },
+    "L3": {
+     "effortHours": 2,
+     "recipe": "Shared text decoder"
+    }
+   }
+  }
+ ],
+ "totals": {
+  "count": 9,
+  "top3": [
+   "staging-identity-switch",
+   "linux-and-load-checks",
+   "true-public-answers"
+  ],
+  "selected": 7,
+  "deferred": 2,
+  "priority": 177.92
+ }
+}

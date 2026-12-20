@@ -2,6 +2,12 @@ const escapeHtml = value => String(value ?? '').replaceAll('&', '&amp;').replace
 
 // Decorative identity artwork. Product names, categories and status remain live text.
 const MARKS = {
+  scriptorium: '<path d="M280 62c-24-15-52-18-82-12v102c30-6 58-3 82 12 24-15 52-18 82-12V50c-30-6-58-3-82 12z"/><path d="M280 62v102M216 76c16-2 30 0 44 6m-44 18c16-2 30 0 44 6m40-24c14-6 28-8 44-6m-44 30c14-6 28-8 44-6"/>',
+  'living-protocol': '<path d="M280 174V92"/><path d="M280 112c-8-40-36-58-74-58 2 40 30 62 74 58z"/><path d="M280 92c6-34 30-50 66-52 0 36-24 56-66 52z"/><path d="M216 174h128M236 190h88"/>',
+  atlas: '<circle cx="280" cy="107" r="72"/><ellipse cx="280" cy="107" rx="30" ry="72"/><path d="M208 107h144M219 70h122M219 144h122"/><circle cx="312" cy="70" r="6" fill="currentColor"/>',
+  'vaultspark-discovery': '<circle cx="262" cy="92" r="52"/><path d="m300 130 50 50"/><path d="M222 94h18l10-26 18 50 10-24h24"/><path d="M336 44v20m-10-10h20"/>',
+  envolt: '<rect x="192" y="46" width="172" height="120" rx="14"/><path d="m196 58 82 62 82-62M196 158l58-56m106 56-58-56"/>',
+  'voidfall-companion': '<rect x="222" y="30" width="116" height="152" rx="16"/><path d="M240 106c22-30 58-30 80 0-22 30-58 30-80 0z"/><circle cx="280" cy="106" r="11" fill="currentColor"/><path d="M264 164h32"/>',
   veilos: '<ellipse cx="280" cy="107" rx="91" ry="48" transform="rotate(-26 280 107)"/><ellipse cx="280" cy="107" rx="91" ry="48" transform="rotate(26 280 107)"/><path d="m280 35 62 72-62 72-62-72z"/><circle cx="280" cy="107" r="20"/><circle cx="212" cy="59" r="6" fill="currentColor"/><circle cx="348" cy="155" r="6" fill="currentColor"/>',
   vorn: '<path d="M216 77h-31v59h47m83-59h31v59h-47M246 64l34-23 34 23m-68 85 34 24 34-24"/><circle cx="234" cy="103" r="28"/><circle cx="326" cy="103" r="28"/><circle cx="280" cy="59" r="20"/><circle cx="280" cy="153" r="20"/><circle cx="234" cy="103" r="7" fill="currentColor"/><circle cx="326" cy="103" r="7" fill="currentColor"/>',
   promogrind: '<path d="m203 54 128-9 29 51-28 62-129-10 13-46z"/><path d="m247 127 66-58" stroke-width="8"/><circle cx="251" cy="78" r="15"/><circle cx="312" cy="124" r="15"/><path d="m211 174 34-20m99-114 22-17M190 95h-23"/>',

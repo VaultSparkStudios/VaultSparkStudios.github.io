@@ -6,6 +6,7 @@ import { buildPublicContracts } from './lib/public-intelligence-contracts.mjs';
 import { matchesProjectSlug, normalizeProjectSlug, readPortfolioEvents } from './lib/public-activity.mjs';
 import { portfolioTotalFromRegistry } from './lib/project-activity.mjs';
 import { readAvailability } from './lib/public-availability.mjs';
+import { loadContract, storefrontEntry } from './lib/storefront-contract.mjs';
 
 const root = process.cwd();
 const projectStatusPath = path.join(root, 'context', 'PROJECT_STATUS.json');
@@ -56,6 +57,11 @@ const CATALOG_NOTES = {
   'sparkraid': 'Every tip is an event.',
   'syntha': 'AI-accepted music, with rights made clear.',
   'obelisk': 'Trust and capability for the AI era.',
+  'scriptorium': 'Where the studio’s worlds get written.',
+  'atlas': 'The foundation that carries the ecosystem.',
+  'voidfall-companion': 'A companion app for readers of the Voidfall saga. In development.',
+  'envolt': 'An email platform. In development.',
+  'vaultspark-discovery': 'Public research records and papers, each with its claim level and date. Launching next.',
   'canon': 'Taste identity platform. Declare what\'s in your Canon.',
   'living-protocol': 'Generational wellness OS. Build your protocol, pass it down.',
 };
@@ -86,6 +92,11 @@ const CATALOG_CATEGORIES = {
   'sparkraid': 'Creator Economy',
   'syntha': 'Music Platform',
   'obelisk': 'Trust Protocol',
+  'scriptorium': 'Writing Studio',
+  'atlas': 'AI Foundation',
+  'voidfall-companion': 'Reader Companion',
+  'envolt': 'Email Platform',
+  'vaultspark-discovery': 'Research Catalog',
   'canon': 'Taste Platform',
   'living-protocol': 'Wellness OS',
   'statvault': 'Sports Analytics',
@@ -129,6 +140,7 @@ async function loadRegistryCatalog() {
     path.join(process.cwd(), 'studio-hub', 'src', 'data', 'studioRegistry.js')
   ).href;
   const { PROJECTS } = await import(registryUrl);
+  const storefront = loadContract(process.cwd());
   const catalog = [];
   // PRIVACY (CANON-028): catalog entries carry NO work-recency evidence. They
   // used to carry lastActivityAt (the newest work-session closeout for that
@@ -136,32 +148,17 @@ async function loadRegistryCatalog() {
   // rendered as dated last-touched / quiet-since lines — a public record
   // of when a private individual was working. Status and progress come from the
   // registry and carry no timing; keep it that way.
-  // IDs that are studio-internal tools — never surface in public constellation.
-  // social-dashboard, sparkfunnel, studio-hub, ignis are ops infrastructure;
-  // gridiron-gm-play is a VAULTED internal runtime with no public page.
-  // gridiron-gm is NOT internal (S368 registry-truth-everywhere): canon marks it
-  // VAULTED, it has a public page at /games/gridiron-gm/ and the nav lists it
-  // under Honored. Excluding it made this feed publish `vaulted: 0` while the
-  // game registry, nav and /games/ all showed a vaulted title.
-  const INTERNAL_IDS = new Set([
-    'studio-ops', 'social-dashboard', 'sparkfunnel',
-    'vaultspark-studio-hub', 'vaultspark-ignis',
-    'gridiron-gm-play',
-  ]);
-
   for (const project of PROJECTS) {
     if (!project || !project.id) continue;
     if (project.id === 'website') continue; // this very site
-    if (INTERNAL_IDS.has(project.id)) continue; // studio-internal — not public
-    // Also exclude anything marked live-internal by phase
-    if (project.developmentPhase === 'live-internal') continue;
+    // Visibility and status come from the Studio Ops storefront contract. A project it does
+    // not list is internal, unless config/storefront-exceptions.json holds an open question.
+    const entry = storefrontEntry(project.id, storefront);
+    if (!entry) continue;
     const vaultRaw = (project.vaultStatus || 'forge').toLowerCase();
-    // S367 founder direction: vault status comes from studio-ops canon only
-    // (CANON-052 single write path). A "deployed on our domain ⇒ SPARKED"
-    // override used to live here; being reachable is not being announced.
-    const status = vaultRaw === 'vaulted' ? 'VAULTED'
-      : vaultRaw === 'sparked' ? 'SPARKED'
-      : 'FORGE';
+    // S367 founder direction: being reachable is not being announced, so a status is never
+    // inferred from a deployed address.
+    const status = entry.status || (vaultRaw === 'vaulted' ? 'VAULTED' : vaultRaw === 'sparked' ? 'SPARKED' : 'FORGE');
     const typeMap = { game: 'game', tool: 'tool', platform: 'platform', infrastructure: 'tool' };
     const type = typeMap[project.type] || 'project';
     // The registry still carries StatVault's pre-rename id; its public id, page and
@@ -174,9 +171,9 @@ async function loadRegistryCatalog() {
       type,
       category: CATALOG_CATEGORIES[publicId] || TYPE_CATEGORY[project.type] || 'Project',
       status,
-      progress: progressForPhase(project.developmentPhase, vaultRaw),
+      progress: progressForPhase(project.developmentPhase, status.toLowerCase()),
       note: CATALOG_NOTES[publicId] || 'In the forge.',
-      deployedUrl: project.deployedUrl || null,
+      deployedUrl: entry.linkable ? project.deployedUrl || null : null,
       color: project.color || null,
       // Editorial hero rank (>=0) when spotlighted, else omitted. The hero builder
       // uses this to curate its tile set; all other surfaces ignore it.

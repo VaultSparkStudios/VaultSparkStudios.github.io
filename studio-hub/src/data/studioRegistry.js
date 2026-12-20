@@ -77,7 +77,7 @@ export const PROJECTS = [
     status: "client-beta",
     statusLabel: "Client Beta",
     developmentPhase: "live-beta",
-    vaultStatus: "sparked",
+    vaultStatus: "forge",
     launchStatus: "deployed-unannounced",
     description: "Deep football GM simulation with advanced analytics.",
     githubRepo: "VaultSparkStudios/franchise-architect",
@@ -359,7 +359,7 @@ export const PROJECTS = [
   },
   {
     id: "sparkraid", name: "SparkRaid", type: "platform", status: "in-development", statusLabel: "In Development",
-    developmentPhase: "full-stack-dev", vaultStatus: "forge", description: "Every tip is an event.",
+    developmentPhase: "full-stack-dev", vaultStatus: "vaulted", description: "Every tip is an event.",
     githubRepo: "VaultSparkStudios/sparkraid", supabaseGameSlug: null, deployedUrl: null, localFolder: "sparkraid", color: "#fb7185", studioOsApplied: false,
   },
   {
@@ -371,6 +371,36 @@ export const PROJECTS = [
     id: "obelisk", name: "Obelisk", type: "platform", status: "in-development", statusLabel: "In Development",
     developmentPhase: "integration", vaultStatus: "forge", description: "Trust and capability for the AI era.",
     githubRepo: "VaultSparkStudios/obelisk", supabaseGameSlug: null, deployedUrl: null, localFolder: "obelisk", color: "#7dd3fc", studioOsApplied: false,
+  },
+  {
+    id: "scriptorium", name: "Scriptorium", type: "tool", status: "in-development", statusLabel: "Live",
+    developmentPhase: "live-beta", vaultStatus: "sparked", description: "Where the studio’s worlds get written.",
+    githubRepo: "VaultSparkStudios/scriptorium", supabaseGameSlug: null, deployedUrl: null, localFolder: "scriptorium", color: "#d6b370", studioOsApplied: true,
+  },
+  {
+    id: "living-protocol", name: "The Living Protocol", type: "platform", status: "in-development", statusLabel: "In Development",
+    developmentPhase: "integration", vaultStatus: "forge", description: "Generational wellness OS.",
+    githubRepo: "VaultSparkStudios/living-protocol", supabaseGameSlug: null, deployedUrl: "https://thelivingprotocol.life", localFolder: "living-protocol", color: "#6ee7b7", studioOsApplied: true,
+  },
+  {
+    id: "atlas", name: "ATLAS", type: "platform", status: "in-development", statusLabel: "In Development",
+    developmentPhase: "integration", vaultStatus: "forge", description: "The foundation that carries the ecosystem.",
+    githubRepo: "VaultSparkStudios/atlas", supabaseGameSlug: null, deployedUrl: "https://atlasaipaths.com", localFolder: "atlas", color: "#93c5fd", studioOsApplied: true,
+  },
+  {
+    id: "vaultspark-discovery", name: "VaultSpark Discovery", type: "platform", status: "in-development", statusLabel: "In Development",
+    developmentPhase: "integration", vaultStatus: "forge", description: "Public research records and papers, each with its claim level and date.",
+    githubRepo: "VaultSparkStudios/vaultspark-discovery", supabaseGameSlug: null, deployedUrl: "https://discovery.vaultsparkstudios.com/", localFolder: "vaultspark-discovery", color: "#57e5d7", studioOsApplied: true,
+  },
+  {
+    id: "envolt", name: "Envolt Mail", type: "platform", status: "in-development", statusLabel: "In Development",
+    developmentPhase: "full-stack-dev", vaultStatus: "forge", description: "An email platform.",
+    githubRepo: "VaultSparkStudios/envolt", supabaseGameSlug: null, deployedUrl: null, localFolder: "envolt", color: "#fb7185", studioOsApplied: true,
+  },
+  {
+    id: "voidfall-companion", name: "Voidfall Companion", type: "tool", status: "in-development", statusLabel: "In Development",
+    developmentPhase: "backend-dev", vaultStatus: "forge", description: "A companion app for readers of the Voidfall saga.",
+    githubRepo: "VaultSparkStudios/voidfall-companion", supabaseGameSlug: null, deployedUrl: null, localFolder: "voidfall-companion", color: "#a78bfa", studioOsApplied: true,
   },
 ];
 

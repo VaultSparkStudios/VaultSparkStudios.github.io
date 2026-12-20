@@ -7,6 +7,7 @@
  */
 
 import { renderSpeculationBlock } from './lib/speculation-rules.mjs';
+import { profileDirFor } from './lib/storefront-contract.mjs';
 import { DISCOVERY_ORIGIN } from './lib/discovery-desk.mjs';
 import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
 import { join, relative, dirname } from 'path';
@@ -153,7 +154,7 @@ function deriveProjectNav() {
     const status = String(project.status || '').toUpperCase();
     const presentation = STATUS_PRESENTATION[status];
     if (!presentation) continue;
-    const local = '/projects/' + project.id + '/';
+    const local = '/projects/' + profileDirFor(project.id) + '/';
     const href = PROJECT_ROUTE_OVERRIDES[project.id] || (existsSync(join(ROOT, local.slice(1), 'index.html')) ? local : project.deployedUrl);
     if (!href) continue;
     if (!groups.has(status)) groups.set(status, []);

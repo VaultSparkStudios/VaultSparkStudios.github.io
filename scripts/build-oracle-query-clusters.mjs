@@ -152,7 +152,8 @@ function buildLive(pi, lb) {
   } catch { leader = null; }
 
   return {
-    gamesLive: sparkedGames.length || stats.liveProjects || 0,
+    // Zero live games is a real answer. Never substitute the count of all live projects.
+    gamesLive: sparkedGames.length,
     inForge: games.filter(c => String(c.status).toUpperCase() === 'FORGE').length || stats.projectsInForge || 0,
     totalGames: games.length,
     sparkedNames: sparkedGames.map(g => g.name).filter(Boolean),

@@ -51,6 +51,7 @@ const PAGES = [
   { page: 'projects/voidfall',            slug: 'voidfall',               folder: 'Voidfall',               pulse: 'Voidfall',                      voice: 'voidfall' },
   { page: 'projects/voidfall-companion',  slug: 'voidfall-companion',     folder: null,                     pulse: 'Voidfall Companion App',        voice: 'voidfall-companion' },
   { page: 'projects/scriptorium',         slug: 'scriptorium',            folder: 'Scriptorium',            pulse: 'The Scriptorium',               voice: 'scriptorium' },
+  { page: 'projects/sparkraid',           slug: 'sparkraid',              folder: null,                     pulse: 'SparkRaid',                     voice: 'sparkraid' },
   { page: 'projects/seamline',            slug: 'seamline',               folder: 'Seamline',               pulse: 'Seamline',                      voice: 'seamline' },
   { page: 'projects/sparkfunnel',         slug: 'sparkfunnel',            folder: 'SparkFunnel',            pulse: 'SparkFunnel',                   voice: 'sparkfunnel' },
   { page: 'projects/studio-ops',          slug: 'studio-ops',             folder: 'vaultspark-studio-ops',  pulse: 'Studio Ops',                    voice: 'studio-ops' },
@@ -98,7 +99,9 @@ function ensureAsset(html, tag, href) {
     });
     if (found) return html;
   }
-  if (html.includes(href)) return html;
+  // A build renames /assets/x.css to /assets/x.shell-<hash>.css; either name means it is loaded.
+  const [stem, ext] = [href.slice(0, href.lastIndexOf('.')), href.slice(href.lastIndexOf('.'))];
+  if (html.includes(href) || new RegExp(`${stem}\\.shell-[a-f0-9]{10}\\${ext}`).test(html)) return html;
   // inject before </head>
   return html.replace(/<\/head>/i, `  ${tag}\n</head>`);
 }
@@ -109,11 +112,18 @@ function ensureIgnisAssets(html) {
   return html;
 }
 
-function buildBlockHTML({ pulse, voice, liveUrl }) {
+// The feed carries no reading for a paused project, so the page states its own status.
+// Without this the panel falls back to "in the forge" on a page that says Vaulted.
+const vaultedNames = new Map(publicCatalog.filter((c) => c?.status === 'VAULTED').map((c) => [c.id, c.name]));
+
+function buildBlockHTML({ slug, pulse, voice, liveUrl }) {
   const liveAttr = liveUrl ? ` data-live-url="${liveUrl}"` : '';
+  const vaultedAttr = vaultedNames.has(slug)
+    ? ` data-status="vaulted" data-quote="${vaultedNames.get(slug)} is resting in the Vault." data-focus="Development is paused."`
+    : '';
   return [
     '<!-- IGNIS-BLOCK-SLOT:start -->',
-    `<div class="ignis-project-block" data-project="${pulse || ''}" data-voice="${voice || ''}"${liveAttr}></div>`,
+    `<div class="ignis-project-block" data-project="${pulse || ''}" data-voice="${voice || ''}"${liveAttr}${vaultedAttr}></div>`,
     '<!-- IGNIS-BLOCK-SLOT:end -->',
   ].join('\n');
 }

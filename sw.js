@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-56c5c9d853a29a53';
+const CACHE_NAME = 'vaultspark-shell-dd0696bbfabc74cd';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -33,7 +33,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/spark-compass.shell-1220404832.js',
   '/assets/spark-compass.shell-59bed42877.css',
   '/assets/pwa-install.shell-30b48f0ae6.js',
-  '/assets/style.shell-599e9e71b6.css',
+  '/assets/style.shell-bf3af9c7bb.css',
   '/assets/news-desk.shell-cceac47735.css',
   '/assets/news-article.shell-04db2fa975.css',
   '/assets/theme-toggle.shell-c2c9a3a78c.js',
@@ -61,7 +61,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/investor-ui.shell-bd0d41782d.js',
   '/assets/contact-page.shell-102790e226.js',
   '/assets/inline-actions.shell-bb144a726e.js',
-  '/assets/ignis-project-block.shell-ef7ea5d0fe.css',
+  '/assets/ignis-project-block.shell-f874470c58.css',
   '/assets/membership-interview.shell-0c74e0133f.js',
   '/assets/membership-idle-loader.shell-3872837998.js',
   '/assets/ignis-platform.shell-ea89bed65c.js',
@@ -94,7 +94,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/github-stream.shell-37d24392f4.js',
   '/assets/honest-traction-scoreboard.shell-5bafed982d.js',
   '/assets/ignis-lens.shell-d369cfd082.js',
-  '/assets/ignis-project-block.shell-170874fab7.js',
+  '/assets/ignis-project-block.shell-01c85e2de0.js',
   '/assets/oracle-extra.shell-a71c845b99.js',
   '/assets/oracle-insights-compute.shell-355aaa84cf.js',
   '/assets/proof-card.shell-1af2012142.js',
@@ -199,7 +199,7 @@ const NON_CACHEABLE_SHELL_SOURCES = [
 ];
 const STATIC_ASSETS = [
   '/',
-  '/assets/style.shell-599e9e71b6.css',
+  '/assets/style.shell-bf3af9c7bb.css',
   '/assets/shell-health.shell-0995bd7945.js',
   '/assets/ambient-core.shell-c98bd9ed3b.js',
   '/assets/ambient-feature.shell-dbfd95a4bb.js',

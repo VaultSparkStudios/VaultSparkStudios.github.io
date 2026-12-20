@@ -76,55 +76,60 @@ if (selfTest) {
 }
 
 // ── Live probe ───────────────────────────────────────────────────────────────
-try {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
+// Return instead of calling process.exit: on Windows, exiting while the request is still
+// closing aborts Node with a libuv assertion, and an advisory probe then reports failure.
+async function probe() {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
 
-  const res = await fetch(PROD_URL, {
-    signal: controller.signal,
-    headers: { Accept: 'application/json', 'User-Agent': 'vs-csp-probe/1.0' },
-  });
-  clearTimeout(timeout);
+    const res = await fetch(PROD_URL, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json', 'User-Agent': 'vs-csp-probe/1.0' },
+    });
+    clearTimeout(timeout);
 
-  if (!res.ok) {
-    console.log(`check-csp-violations: endpoint returned ${res.status} — advisory skip`);
-    process.exit(0);
-  }
-
-  const data = await res.json();
-  const total = retainedReportCount(data);
-
-  if (asJson) {
-    console.log(JSON.stringify(total === null ? { ...data, evidenceState: 'unavailable' } : data, null, 2));
-    process.exit(0);
-  }
-
-  if (total === null) {
-    console.log('check-csp-violations: diagnostic evidence unavailable — no clean result claimed');
-    process.exit(0);
-  }
-
-  if (total === 0) {
-    console.log('check-csp-violations: 0 retained reports across three UTC dates; bounded collection does not prove absence of violations');
-  } else {
-    const topDir = data.topDirectives?.[0]?.directive ?? 'unknown';
-    const topN = data.topDirectives?.[0]?.count ?? 0;
-    console.log(`check-csp-violations: ⚠ ${total} retained report(s) across three UTC dates · top: ${topDir} (${topN}); bounded collection`);
-    for (const day of data.byDay ?? []) {
-      console.log(`  ${day.date}: ${day.count} violation(s)`);
+    if (!res.ok) {
+      await res.body?.cancel();
+      console.log(`check-csp-violations: endpoint returned ${res.status} — advisory skip`);
+      return;
     }
-    if (data.topDirectives?.length > 1) {
-      for (const d of data.topDirectives.slice(1)) {
-        console.log(`    directive ${d.directive}: ${d.count}`);
+
+    const data = await res.json();
+    const total = retainedReportCount(data);
+
+    if (asJson) {
+      console.log(JSON.stringify(total === null ? { ...data, evidenceState: 'unavailable' } : data, null, 2));
+      return;
+    }
+
+    if (total === null) {
+      console.log('check-csp-violations: diagnostic evidence unavailable — no clean result claimed');
+      return;
+    }
+
+    if (total === 0) {
+      console.log('check-csp-violations: 0 retained reports across three UTC dates; bounded collection does not prove absence of violations');
+    } else {
+      const topDir = data.topDirectives?.[0]?.directive ?? 'unknown';
+      const topN = data.topDirectives?.[0]?.count ?? 0;
+      console.log(`check-csp-violations: ⚠ ${total} retained report(s) across three UTC dates · top: ${topDir} (${topN}); bounded collection`);
+      for (const day of data.byDay ?? []) {
+        console.log(`  ${day.date}: ${day.count} violation(s)`);
+      }
+      if (data.topDirectives?.length > 1) {
+        for (const d of data.topDirectives.slice(1)) {
+          console.log(`    directive ${d.directive}: ${d.count}`);
+        }
       }
     }
-  }
-} catch (err) {
-  if (err.name === 'AbortError') {
-    console.log('check-csp-violations: timeout reaching endpoint — advisory skip');
-  } else {
-    console.log(`check-csp-violations: unreachable (${err.message}) — advisory skip`);
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      console.log('check-csp-violations: timeout reaching endpoint — advisory skip');
+    } else {
+      console.log(`check-csp-violations: unreachable (${err.message}) — advisory skip`);
+    }
   }
 }
 
-process.exit(0);
+await probe();

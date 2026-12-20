@@ -173,6 +173,8 @@
     void _focusBrief;
     const _synthesizedQuote = _statusUpper === 'SPARKED'
       ? `${_pName} is live; IGNIS has not published a fresh reading for it yet.`
+      : _statusUpper === 'VAULTED'
+      ? `${_pName} is resting in the Vault.`
       : `${_pName} is in the forge; IGNIS has not published a fresh reading for it yet.`;
     // S422: the public feed carries each reading as a plain string (`voice`); older private
     // voice files used { quote }. Accept both, and fall back to the matched feed row's own

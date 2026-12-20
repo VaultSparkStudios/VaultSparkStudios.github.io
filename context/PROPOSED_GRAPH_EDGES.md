@@ -11,7 +11,7 @@
 | Confirm? | From | To | Shared theme | Suggested type |
 |---|---|---|---|---|
 | `[ ]` | Hashmark (`hashmark`) | Gridiron GM (`gridiron-gm`) | sports | `sibling` |
-| `[ ]` | SparkRaid (`sparkraid`) | Seamline (`seamline`) | creator | `sibling` |
+| `[ ]` | Seamline (`seamline`) | SparkRaid (`sparkraid`) | creator | `sibling` |
 | `[ ]` | StatVault (`statvault`) | Gridiron GM (`gridiron-gm`) | sports | `sibling` |
 | `[ ]` | StatVault (`statvault`) | Hashmark (`hashmark`) | sports | `sibling` |
 | `[ ]` | Vorn (`vorn`) | Concurrent (`concurrent`) | agent | `builds-on` |
@@ -19,4 +19,4 @@
 To confirm an edge, add `{ from: "<from>", to: "<to>", type: "<type>", label: "<short label>" }`
 to `PROJECT_EDGES` in `scripts/generate-public-intelligence.mjs`, then rebuild.
 
-<!-- generated-at: 2026-12-20T04:30:12.756Z · 5 candidate(s) -->
+<!-- generated-at: 2026-12-20T07:55:05.533Z · 5 candidate(s) -->

@@ -375,3 +375,8 @@ body.light-mode .ignis-block-readout-meta { color: rgba(40, 20, 0, 0.55); }
 .ignis-block-tone {
   display: none !important;
 }
+
+/* Light theme: the status colors are too pale for small text on cream, so the words use ink and the
+   border keeps the status color. The script sets the pill color inline, hence !important. */
+body.light-mode .ignis-block-pill { color: #4a3410 !important; }
+body.light-mode .ignis-block-focus-label { color: #4a3410; }

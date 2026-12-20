@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderProjectIdentity } from './lib/project-card-identities.mjs';
+import { profileDirFor } from './lib/storefront-contract.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE = path.join(ROOT, 'projects', 'index.html');
@@ -40,7 +41,7 @@ function defaultExists(rel) {
 }
 
 export function routeFor(project, exists = defaultExists) {
-  const local = '/projects/' + project.id + '/';
+  const local = '/projects/' + profileDirFor(project.id) + '/';
   return exists(local.slice(1) + 'index.html') ? local : (project.deployedUrl || null);
 }
 
@@ -50,7 +51,7 @@ export function isNoindexed(html) {
 
 /** On-disk /projects/<dir>/ pages that the registry catalog does not list (and that are indexable). */
 export function offRegistryPages(catalog, root = ROOT) {
-  const listed = new Set((catalog || []).filter(isCatalogProject).map((p) => p.id));
+  const listed = new Set((catalog || []).filter(isCatalogProject).map((p) => profileDirFor(p.id)));
   const dir = path.join(root, 'projects');
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

@@ -60,17 +60,20 @@ const NUM_WORDS = {
   one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
   nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14,
   fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20,
+  thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
 };
 const wordNum = (s) => {
   if (s == null) return null;
   const k = s.toString().toLowerCase();
   if (/^\d+$/.test(k)) return Number(k);
+  const [tens, ones] = k.split('-');
+  if (ones !== undefined) return NUM_WORDS[tens] >= 20 && NUM_WORDS[ones] < 10 ? NUM_WORDS[tens] + NUM_WORDS[ones] : null;
   return NUM_WORDS[k] ?? null;
 };
 
-const bioTotalRegex   = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+initiatives\s+across\b/i;
-const bioSparkedRegex = /\b(\d+|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten)\s+are\s+sparked\b/;
-const bioForgeRegex   = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+more\s+in\s+active\s+forge\b/i;
+const bioTotalRegex   = /(?<![\w-])(\d+|[a-z]+(?:-[a-z]+)?)\s+initiatives\s+across\b/i;
+const bioSparkedRegex = /(?<![\w-])(\d+|[A-Z][a-z]+(?:-[a-z]+)?)\s+are\s+sparked\b/;
+const bioForgeRegex   = /(?<![\w-])(\d+|[a-z]+(?:-[a-z]+)?)\s+more\s+in\s+active\s+forge\b/i;
 
 const bioTotal   = html.match(bioTotalRegex);
 const bioSparked = html.match(bioSparkedRegex);
@@ -109,7 +112,7 @@ const REQUIRED_BANNER_FILES = ['index.html', 'studio/index.html'];
 //     membership/index.html carried a stale 27 through every clean drift run)
 const extendedBannerRegex = /(\d+)\s+(?:initiatives|projects)(?:\s+under\s+the\s+vault\s+banner|\.\s+one\s+vault)/ig;
 const trackedHtml = execSync('git ls-files "*.html" "**/*.html"', { cwd: repoRoot, encoding: 'utf8' })
-  .split(/\r?\n/).filter(Boolean);
+  .split(/\r?\n/).filter((file) => file && !file.startsWith('.cache/')); // working files are never served
 const bannerCarriers = new Set();
 for (const file of trackedHtml) {
   const p = path.join(repoRoot, file);

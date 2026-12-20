@@ -39,6 +39,7 @@ import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, rmSync
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { profileDirFor } from './lib/storefront-contract.mjs';
 import { renderCatalog, injectCatalog, offRegistryPages, CATALOG_START, CATALOG_END } from './build-projects-catalog.mjs';
 import { toWord } from './build-portfolio-counts.mjs';
 import { ORIGIN as SITE, ORG_REF as ORG_REF_ID, WEBSITE_REF as WEBSITE_REF_ID } from './lib/org-entity.mjs';
@@ -200,12 +201,13 @@ export function buildModel(registry, pi, { exists = defaultExists } = {}) {
   const projectTitles = catalog
     .filter((c) => c.type !== 'game' && !gameIds.has(c.id))
     .map((c) => {
-      const local = `projects/${c.id}/index.html`;
+      const dir = profileDirFor(c.id);
+      const local = `projects/${dir}/index.html`;
       return {
         id: c.id, piId: c.id, kind: 'project', name: c.name, status: c.status.toLowerCase(),
         playable: false, playUrl: null, featured: false, category: c.category, note: c.note,
         deployedUrl: c.deployedUrl || null,
-        href: exists(local) ? `/projects/${c.id}/` : (c.deployedUrl || null),
+        href: exists(local) ? `/projects/${dir}/` : (c.deployedUrl || null),
       };
     });
   const statusRank = { sparked: 0, forge: 1, vaulted: 2, [SEALED]: 3 };
@@ -656,7 +658,7 @@ export function roadmapHorizons(model) {
 function horizonItem(model, c) {
   const href = hrefForPi(model, c) || c.deployedUrl;
   const status = c.status.toLowerCase();
-  const chip = status === 'sparked' ? ['stage-sparked', '🔥 Sparked'] : (c.deployedUrl || (model.games.find((g) => (g.piId || g.id) === c.id) || {}).playable) ? ['stage-forge', '⚒️ Playable Beta'] : ['stage-forge', '⚒️ Forge'];
+  const chip = status === 'sparked' ? ['stage-sparked', '🔥 Sparked'] : (model.games.find((g) => (g.piId || g.id) === c.id) || {}).playable ? ['stage-forge', '⚒️ Playable Beta'] : ['stage-forge', '⚒️ Forge'];
   const external = href && !href.startsWith('/');
   const name = href ? `<a href="${esc(href)}"${external ? ' target="_blank" rel="noreferrer"' : ''}>${esc(c.name)}</a>` : esc(c.name);
   return `
