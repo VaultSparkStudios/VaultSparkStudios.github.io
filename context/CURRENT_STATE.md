@@ -1,3 +1,13 @@
+## Session 432 — December 20, 2026
+
+The public project list now follows the Studio Ops storefront contract. Six projects were added, every status matches the contract, and a check fails when they drift. No game is shown as fully live: Franchise Architect is a playable beta. SparkRaid and Gridiron GM are shown as paused everywhere, including their IGNIS panels.
+
+The desktop header stays on one row from 1232 pixels wide, also with the wide fonts Linux uses. The status filter on the Projects page works again. Production content release 50612165141 promoted 1369 public files from candidate 04bdbf005 (tag release-s432-website-04bdbf0). Application code, scripts, account pages and the Worker stay at 69b4772b1.
+
+Candidate 04bdbf005 passed E2E 50610104412, Lighthouse 50610106367 and Accessibility 50610108451, all 575 local build checks, 215 mobile checks and a review of 42 captures. Staging serves that exact candidate. It is on main through merge b13903582.
+
+The application promotion did not happen. It needs the Studio Owner to sign in with an authenticator on staging and on production inside one window between two Desk publications, and no time was agreed. The staging server was calm for most of the session, so load was not the reason this time.
+
 ## Session 431 — December 19, 2026
 
 The public statistics feed and the IGNIS status feed are current on production again. Production content release 50579638919 promoted 1368 public files from candidate 3c3ef5093 (tag release-s431-website-3c3ef50). Application code, scripts, account pages and the Worker stay at 69b4772b1.

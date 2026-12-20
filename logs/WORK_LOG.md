@@ -1004,3 +1004,11 @@ Recovered Session 430, then ran the audit: eight items, four selected, four defe
 Three candidates were built. The first failed the hosted phone screenshot of the Oracle section by one pixel row. The second fixed phones but failed one desktop screenshot by 278 pixels over the limit. The third compares the section at the fractional position the approved images share and passed every hosted check on the first attempt. A local Linux container reproduced the hosted counts exactly, which made the third fix provable before tagging.
 
 Staging server load stopped the installation. Disk wait was 70 to 79 percent for hours while StatVault image builds ran. It dropped for about ten minutes near 03:50 UTC, then the next build raised it to 76 percent again. No other project’s process was stopped. Production content release 50579638919 promoted 1368 public files from candidate 3c3ef5093 (tag release-s431-website-3c3ef50). Application code, scripts, account pages and the Worker stay at 69b4772b1.
+
+## Session 432 — December 20, 2026
+
+The audit listed nine items. Seven were selected and two deferred: the staging identity switch follows the promotion, and the daily statistics lane waits for approval of a server file list. Six of the seven selected items are done. The application promotion is not.
+
+Three candidates were tagged and the third passed. The first failed two unit tests that had a project count and a live game typed in. The second failed hosted E2E because browser tests still expected the old header width and a live badge. The tests now read the registry and also check that the header stays on one row. Looking closely at the captures also found two faults that no check had caught: the IGNIS panel of a paused project said it was in the forge, and its labels were too pale in the light theme.
+
+Production content release 50612165141 promoted 1369 public files from candidate 04bdbf005 (tag release-s432-website-04bdbf0). Application code, scripts, account pages and the Worker stay at 69b4772b1. After the release, 15 sampled production addresses answered 200, four public feeds and the main stylesheet matched the candidate byte for byte, 43 referenced scripts and stylesheets loaded, and the security policy blocked no inline script on the six pages checked.

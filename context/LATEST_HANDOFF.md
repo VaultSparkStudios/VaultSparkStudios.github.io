@@ -1,4 +1,24 @@
-# Latest handoff — Session 431
+# Latest handoff — Session 432
+
+## Where We Left Off (Session 432)
+
+- Shipped: 8 improvements in 4 groups: storefront contract, header and Projects page, release commands, Desk text.
+- Tests: hosted E2E 765 passed, 56 skipped, 3 passed on retry; Lighthouse and Accessibility passed; 575 local checks and 215 mobile checks passed.
+- Deploy: public content is on production (run 50612165141) and the exact candidate is on staging. The application promotion is pending — deferred: two Studio Owner sign-ins are needed.
+
+## Session 432 — December 20, 2026
+
+Intent: a full arc, a direct push to main, and full deployment to staging and production. Outcome: partial.
+
+Production content release 50612165141 promoted 1369 public files from candidate 04bdbf005 (tag release-s432-website-04bdbf0). Application code, scripts, account pages and the Worker stay at 69b4772b1. The application promotion did not happen. It needs the Studio Owner to sign in with an authenticator on staging and on production inside one window between two Desk publications, and no time was agreed. The staging server was calm for most of the session, so load was not the reason this time.
+
+Staging serves candidate 04bdbf005. The next Desk publication writes new stories there, so the application window needs a fresh candidate and a new search backend plan. Steps and tool paths are in docs/S432_CODEX_HANDOFF.md.
+
+## Human Action Required
+
+- [ ] **Application promotion** — pick a window of about three hours that starts after a Desk release and ends before the next one. Two sign-ins with an authenticator are needed, one on staging and one on production. The staging role keys expire December 22 at 20:13 UTC.
+- [ ] **Storefront questions** — decide whether Voidfall, The Exodus and VaultSpark Forge stay public, and which projects lead the homepage.
+- [ ] **Statistics feed** — approve adding two statistics files to the staging server’s Desk file list.
 
 ## Where We Left Off (Session 431)
 

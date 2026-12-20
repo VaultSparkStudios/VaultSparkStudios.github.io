@@ -2219,3 +2219,9 @@ Production served a statistics feed dated December 18 at 02:03 UTC and described
 Production application code is 69b4772b1 and staging serves ca3845c1c. The candidate 3c3ef5093 was never installed on staging, so staging proof for the content release is the base commit plus a list of the 92 files that differ. All 47 sampled files on the Pages origin match the candidate, and the public domain serves the new statistics and IGNIS feeds.
 
 An early local screenshot proof in this session was wrong: it compared against images made with the change under test. It was replaced by a comparison with the approved Linux images.
+
+## Session 432 — December 20, 2026
+
+The public site showed projects and statuses that differed from the Studio Ops record, including a game labeled live that has not launched. They now match, except for four open questions that the storefront check prints.
+
+Production application code is 69b4772b1 and staging serves 04bdbf005. After the release, 15 sampled production addresses answered 200, four public feeds and the main stylesheet matched the candidate byte for byte, 43 referenced scripts and stylesheets loaded, and the security policy blocked no inline script on the six pages checked. The scripts on production are older than the pages, so changes that live only in scripts are not on production yet.

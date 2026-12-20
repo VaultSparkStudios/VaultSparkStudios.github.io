@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T10:14:09.507Z",
+  "generatedAt": "2026-12-20T10:28:23.778Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
   "build": {
-    "sha": "225ad40314425ffd4cfe44ec875e8f5e2d9a13bf",
+    "sha": "5d8c5786c9d96f68bb3fe94d12ccf3d6e7a828ed",
     "shellVersion": "c101ceb9d1-05345bd593-48078db84d-69dd71f595-b74c6d5d2a-d3784116f2-cfb67de166-a223cf3d1b-054011fd5a-e6330c4a18-1220404832-59bed42877-30b48f0ae6-bf3af9c7bb-cceac47735-04db2fa975-c2c9a3a78c-8c1f2155b5-0995bd7945-4c66388a8b-bd7ccf3b3d-7928261818-e18d812d5d-4c8fb6da27-35f19e2761-4cca23d682-3d82ee43f6-a8aba4149c-ba09e7ffc8-b2374e4aef-683305d12f-8bfcc878e1-f81ea08d87-c3ddf1fcd0-a00c0aa9c5-dd2657d2c4-c3c93433c8-19fe6f9313-bd0d41782d-102790e226-bb144a726e-f874470c58-0c74e0133f-3872837998-ea89bed65c-64fc9a90a4-baa35696d2-001af71d31-2c3992e2b6-9b7ed059c9-c98bd9ed3b-dbfd95a4bb-4b68e2855f-523b04a01e-b33c76422e-86897ab3de-73dd11ddde-0392b76d45-550971e267-c86a6ecc39-fef717e631-35c8e8edc9-e6b0b21c77-8dd57eb3a3-9fb978eca9-bc8a879068-aadb90966d-1ddedc6d81-f058757524-91a127bb4a-6abbb39184-37d24392f4-5bafed982d-d369cfd082-01c85e2de0-a71c845b99-355aaa84cf-1af2012142-5f63b6b75a-f047c9d940-33115efcde-cb874aa5e8-7d6ed865a8-51863ec14a-d927bf3c2d-20bb2584bc-d55870922b"
   },
   "staging": {
@@ -73,18 +73,18 @@
     "state": "matched",
     "matched": 9,
     "total": 9,
-    "observedAt": "2026-12-20T10:14:11.174Z",
+    "observedAt": "2026-12-20T10:28:23.893Z",
     "sourceContractSha256": "78b400726c9cfcf7163a28792fbcdb507a3d619e5e2672cf3563bc1c901a237e"
   },
   "productionDeploy": {
-    "state": "stale",
-    "commitsBehind": 2679,
-    "ageHours": 769.5,
-    "observedAt": "2026-12-20T10:14:09.507Z",
+    "state": "content-current",
+    "commitsBehind": 2680,
+    "ageHours": 769.8,
+    "observedAt": "2026-12-20T10:28:23.778Z",
     "shellParity": {
-      "state": "drift",
+      "state": "matched",
       "route": "/",
-      "observedAt": "2026-12-20T10:14:09.507Z",
+      "observedAt": "2026-12-20T10:28:23.778Z",
       "expectedFrom": "b68f5cb30d55df48a8aac9de833ab2ffd89a555e7b3d7c45a048c31a60ab8bc2",
       "supersededBy": null,
       "ageHours": 0,
@@ -112,12 +112,12 @@
       ],
       "actual": [
         "assets/after-paint.shell-0392b76d45.js",
-        "assets/ambient-core.shell-bc969274be.js",
+        "assets/ambient-core.shell-c98bd9ed3b.js",
         "assets/ambient-feature.shell-dbfd95a4bb.js",
         "assets/hero-choice-tracking.shell-8dd57eb3a3.js",
         "assets/hero-ticker.shell-550971e267.js",
-        "assets/home-idle-loader.shell-7b976ad580.js",
-        "assets/nav-sheet.shell-c0fddc0c73.js",
+        "assets/home-idle-loader.shell-9b7ed059c9.js",
+        "assets/nav-sheet.shell-4c66388a8b.js",
         "assets/nav-toggle.shell-8c1f2155b5.js",
         "assets/public-intelligence.shell-c86a6ecc39.js",
         "assets/pwa-install.shell-30b48f0ae6.js",
@@ -125,25 +125,13 @@
         "assets/schema-injector.shell-33115efcde.js",
         "assets/sentry-init.shell-64fc9a90a4.js",
         "assets/shell-health.shell-0995bd7945.js",
-        "assets/stats-surface.shell-b33242e1cc.js",
-        "assets/style.shell-56ae8098ff.css",
+        "assets/stats-surface.shell-35c8e8edc9.js",
+        "assets/style.shell-bf3af9c7bb.css",
         "assets/theme-toggle.shell-c2c9a3a78c.js",
         "assets/vault-door.shell-20bb2584bc.js"
       ],
-      "missing": [
-        "assets/ambient-core.shell-c98bd9ed3b.js",
-        "assets/home-idle-loader.shell-9b7ed059c9.js",
-        "assets/nav-sheet.shell-4c66388a8b.js",
-        "assets/stats-surface.shell-35c8e8edc9.js",
-        "assets/style.shell-bf3af9c7bb.css"
-      ],
-      "unexpected": [
-        "assets/ambient-core.shell-bc969274be.js",
-        "assets/home-idle-loader.shell-7b976ad580.js",
-        "assets/nav-sheet.shell-c0fddc0c73.js",
-        "assets/stats-surface.shell-b33242e1cc.js",
-        "assets/style.shell-56ae8098ff.css"
-      ],
+      "missing": [],
+      "unexpected": [],
       "challengedAt": null,
       "challengeError": null
     }
@@ -203,7 +191,7 @@
     "stagingDeployHistoryBound": true,
     "automaticWorkerRollback": true,
     "productionWorkerRoutesMatched": true,
-    "productionShellParityMatched": false,
+    "productionShellParityMatched": true,
     "shellManifestPresent": true,
     "deployPointerPresent": true,
     "identityMigrationVerified": false,
@@ -216,7 +204,6 @@
     "stagingCandidateShaBound",
     "stagingArtifactManifestBound",
     "stagingDeployAttested",
-    "productionShellParityMatched",
     "identityMigrationVerified",
     "productionPromotionReady",
     "promotion:real-provider-e2e-pending",

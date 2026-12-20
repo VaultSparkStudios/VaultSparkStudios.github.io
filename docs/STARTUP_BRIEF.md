@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-20 (last closed Session 431; active/next Session 432) -->
-<!-- semantic-freshness: hash=b7f027ee54c7b08c next=432 silSession=431 silScore=835 handoff=431 tests=- -->
+<!-- generated-at: 2026-12-20 (last closed Session 432; active/next Session 433) -->
+<!-- semantic-freshness: hash=cf8be7aa387b0917 next=433 silSession=432 silScore=840 handoff=432 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 431 · active/next Session 432 · generated 2026-12-20.
+> **Fast-boot brief** — last closed Session 432 · active/next Session 433 · generated 2026-12-20.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,12 +15,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 432 · 2026-12-20 · FOUNDER MODE                         ║
+║  Session 433 · 2026-12-20 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S431) - WHAT SHIPPED ══════════════════════════╗
-║  Production statistics and the IGNIS status feed are current ag  ║
+╔══ LAST SESSION (S432) - WHAT SHIPPED ══════════════════════════╗
+║  The public project list follows the Studio Ops storefront cont  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -41,28 +41,28 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    835/1000   ████████████████████░░░░   84%                     ║
-║    SIL v3.0  ·  Avg3: 834  ·  Velocity 0↑                        ║
-║    Last active: 0d  ·  Last closeout: 1d  ·  (active = newest…   ║
+║    840/1000   ████████████████████░░░░   84%                     ║
+║    SIL v3.0  ·  Avg3: 837.7  ·  Velocity 0↑                      ║
+║    Last active: 0d  ·  Last closeout: 0d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  ↑  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
 ║    Dev Health        91    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Alignment         87    █████████░  ▆▆▆▆▆▆▇▇ →                ║
-║    Momentum          84    ████████░░  ▇▇▇▇▇▇▇▆ →                ║
-║    Engagement        74    ███████░░░  ▅▅▅▅▅▅▆▆ →                ║
-║    Process Qual      77    ████████░░  ▅▅▆▆▆▆▆▆ →                ║
-║    Coherence         84    ████████░░  ········ →                ║
+║    Alignment         88    █████████░  ▆▆▆▆▆▇▇▇ →                ║
+║    Momentum          84    ████████░░  ▇▇▇▇▇▇▆▆ →                ║
+║    Engagement        75    ████████░░  ▅▅▅▅▅▆▆▆ →                ║
+║    Process Qual      76    ████████░░  ▅▆▆▆▆▆▆▆ →                ║
+║    Coherence         87    █████████░  ········ →                ║
 ║    Security          86    █████████░  ········ →                ║
-║    Ecosystem         86    █████████░  ········ →                ║
-║    Capital           74    ███████░░░  ········ →                ║
-║    Automation        92    █████████░  ········ →                ║
+║    Ecosystem         87    █████████░  ········ →                ║
+║    Capital           73    ███████░░░  ········ →                ║
+║    Automation        93    █████████░  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 431 ═══════════════════════════╗
-║  Shipped:  4 improvements in 3 groups: statistics alarm, IGNIS   ║
+╔══ WHERE WE LEFT OFF  ·  Session 432 ═══════════════════════════╗
+║  Shipped:  8 improvements in 4 groups: storefront contract, hea  ║
 ║  Tests:    Source UNVERIFIED: 173/570 steps; 1 failed;…          ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -75,10 +75,10 @@
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠  Tests         Source UNVERIFIED: 173/570 steps; 1 failed;…   ║
-║  ⛔  Velocity      0 ↑  ·  Debt: ↑                                ║
+║  ⛔  Velocity      0 ↑  ·  Debt: →                                ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ⛔  Context age   56d                                            ║
-║  ✓  IGNIS         44647 FORGE  ·  0d old                         ║
+║  ✓  IGNIS         44809 FORGE  ·  0d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
 ║  ⛔  Compliance   31/38 (82%) → ▄▄▄▁▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
@@ -115,26 +115,26 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  834/1000  (↓1 vs current 835)                       ║
-║  At-risk:    Momentum Δ-5                                        ║
-║  Calibration: MAE 266.4 over last 10 forecasts                   ║
+║  Projected:  840/1000  (→0 vs current 840)                       ║
+║  At-risk:    Momentum Δ-3                                        ║
+║  Calibration: MAE 266.6 over last 10 forecasts                   ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Promote the application. Needs a calm stag  ║
-║        Promote the application. Needs a calm staging server, a   ║
+║   96  [PRODUCT]      Production application code is behind main  ║
+║        Production application code is behind main. Promote it i  ║
 ║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Get a quiet period from StatVault image bu  ║
-║        Get a quiet period from StatVault image builds before th  ║
+║   93  [PRODUCT]      Answer four storefront questions: keep or   ║
+║        Answer four storefront questions: keep or remove Voidfal  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Check staging server load before preparing  ║
-║        Check staging server load before preparing a candidate.   ║
+║   90  [PRODUCT]      Run the whole browser suite locally before  ║
+║        Run the whole browser suite locally before tagging. Two   ║
 ║                                                                  ║
-║   87  [PRODUCT]      Make the local Linux screenshot check a co  ║
-║        Make the local Linux screenshot check a command that run  ║
+║   87  [PRODUCT]      Find typed-in project counts and statuses   ║
+║        Find typed-in project counts and statuses in tests and r  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 431 · active/next Session 432 · 2026-12-20*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 432 · active/next Session 433 · 2026-12-20*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

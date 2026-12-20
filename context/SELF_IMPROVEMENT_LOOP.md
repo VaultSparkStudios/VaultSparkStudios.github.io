@@ -8,12 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 8 totals): 791 · 810 · 824 · 829 · 829 · 829 · 838 · 835
-Avgs — 3: 834 | 5: 832 | 10: 818.4 | Longer windows unmeasured
-Velocity trend: ↑ | Protocol velocity: → | Debt: ↑
+Sparkline (last 8 totals): 810 · 824 · 829 · 829 · 829 · 838 · 835 · 840
+Avgs — 3: 837.7 | 5: 834.2 | 10: 822.5 | Longer windows unmeasured
+Velocity trend: ↑ | Protocol velocity: → | Debt: →
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-19 | Session 431 | Total: 835/1000
-  └ Public content released. Application promotion remains open.
+Last session: 2026-12-20 | Session 432 | Total: 840/1000
+  └ Storefront matches the contract. Application promotion remains open.
 ─────────────────────────────────────────────────────────────────────
 <!-- rolling-status-end -->
 
@@ -2792,3 +2792,36 @@ The statistics alarm and the IGNIS feed are finished, and production content is 
 3. Turn the local Linux screenshot check into a command that runs before a release tag. High probability.
 
 Items 1 and 3 are on the task board.
+
+## Session 432 — December 20, 2026
+
+**Total:** 840/1000
+
+Coherence rises by three because the public list now follows the Studio Ops contract and a check holds it there. Engagement and creative alignment rise by one for the repaired filter and the steady header. Process and cost fall by one: two tags were spent on tests that a local browser run would have caught. Momentum is unchanged because the application promotion is still open.
+
+| Category | Score |
+|---|---|
+| Dev Health | 91 |
+| Creative Alignment | 88 |
+| Momentum | 84 |
+| Engagement | 75 |
+| Process Quality | 76 |
+| Cross-Repo Coherence | 87 |
+| Security Posture | 86 |
+| Ecosystem Integration | 87 |
+| Capital Efficiency | 73 |
+| Automation Coverage | 93 |
+
+**Top win:** the public project list can no longer drift from the studio record without a check failing.
+
+**Top gap:** the browser suite was not run locally before the first tag.
+
+**Intent outcome:** Partial. Main, staging and production content are done. The application promotion is not.
+
+**Brainstorm**
+
+1. Add one command that runs the full browser suite on a local preview before a release tag, with the screenshot tests in the Linux container. High probability.
+2. Scan tests for typed-in project counts and statuses, and read them from the registry. High probability.
+3. Agree a fixed weekly sign-in time with the Studio Owner, so a release window is planned around it. Medium probability.
+
+Items 1 and 2 are on the task board.

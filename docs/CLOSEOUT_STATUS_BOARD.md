@@ -1,47 +1,46 @@
 <!-- generated-by: scripts/render-closeout-board.mjs v1.1 -->
-<!-- generated-at: 2026-12-14 (Session 426 closeout) -->
+<!-- generated-at: 2026-12-20 (Session 432 closeout) -->
 
 # Closeout Status Board — VaultSparkStudios.github.io
 
 ```
-╔══ SESSION CLOSEOUT · VaultSparkStudios.github.io · S426 ═══════╗
-║  Date: 2026-12-14  ·  SIL: 829/1000  ·  Velocity: 2 down         ║
-║  Mode: FOUNDER  ·  Agent: codex                                  ║
-║  Autopilot: BYPASSED (S426) — no receipt; run node scripts/clos  ║
+╔══ SESSION CLOSEOUT · VaultSparkStudios.github.io · S432 ═══════╗
+║  Date: 2026-12-20  ·  SIL: 840/1000  ·  Velocity: 8 flat         ║
+║  Mode: FOUNDER  ·  Agent: claude-code                            ║
+║  Autopilot: BYPASSED (S432) — no receipt; run node scripts/clos  ║
 ║  Live:  🌐 LIVE  →  https://vaultsparkstudios.com/               ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED ════════════════════════════════════════════════╗
-║  ✓ Shipped: The Desk release ledger now compacts future artifac  ║
-║  ✓ Tests: 1826 local unit cases passed with zero failures (5 sk  ║
-║  ✓ Deploy: Immutable staging installed 4579 files. The served r  ║
-║  ✓ Open: Full application promotion requires current-source nat  ║
+║  ✓ Shipped: 8 improvements in 4 groups: storefront contract, he  ║
+║  ✓ Tests: hosted E2E 765 passed, 56 skipped, 3 passed on retry;  ║
+║  ✓ Deploy: public content is on production (run 50612165141) an  ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 829/1000 ═══════════════════════════════════════╗
+╔══ SCORES · SIL 840/1000 ═══════════════════════════════════════╗
 ║    Dev Health         91   █████████░                            ║
-║    Alignment          85   █████████░                            ║
-║    Momentum           87   █████████░                            ║
-║    Engagement         71   ███████░░░                            ║
-║    Process Qual       74   ███████░░░                            ║
-║    Coherence          84   ████████░░                            ║
+║    Alignment          88   █████████░                            ║
+║    Momentum           84   ████████░░                            ║
+║    Engagement         75   ████████░░                            ║
+║    Process Qual       76   ████████░░                            ║
+║    Coherence          87   █████████░                            ║
 ║    Security           86   █████████░                            ║
-║    Ecosystem          86   █████████░                            ║
-║    Capital            75   ████████░░                            ║
-║    Automation         90   █████████░                            ║
+║    Ecosystem          87   █████████░                            ║
+║    Capital            73   ███████░░░                            ║
+║    Automation         93   █████████░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
-║  · context/CURRENT_STATE.md                                      ║
-║  · context/TASK_BOARD.md                                         ║
-║  · context/LATEST_HANDOFF.md                                     ║
-║  · logs/WORK_LOG.md                                              ║
-║  · context/DECISIONS.md                                          ║
-║  · context/SELF_IMPROVEMENT_LOOP.md                              ║
+║  ✓ context/CURRENT_STATE.md                                      ║
+║  ✓ context/TASK_BOARD.md                                         ║
+║  ✓ context/LATEST_HANDOFF.md                                     ║
+║  ✓ logs/WORK_LOG.md                                              ║
+║  ✓ context/DECISIONS.md                                          ║
+║  ✓ context/SELF_IMPROVEMENT_LOOP.md                              ║
 ║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
-║  · context/TRUTH_AUDIT.md                                        ║
+║  ✓ context/TRUTH_AUDIT.md                                        ║
 ║  ✓ context/PROJECT_STATUS.json                                   ║
-║  · Codex agent memory                                            ║
+║  · agent memory (~/.claude/projects/<slug>/memory/)              ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 10 files  ·  M:10 A:0 D:0 ?:0                          ║
+║  Changes: 19 files  ·  M:16 A:0 D:0 ?:3                          ║
 ║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -50,14 +49,14 @@
 ║  Live:     https://vaultsparkstudios.com/  ·  🌐 LIVE (SPARKED)  ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ POST-SESSION SIGNALS ════════════════════════════════════════╗
-║  Doctor:        13/17                                            ║
+║  Doctor:        14/17                                            ║
 ║  Compliance:    —                                                ║
 ║  Tests:         ⚠ no test run recorded — run: node scripts/run-  ║
 ║  Validation:    unknown                                          ║
-║  IGNIS:         7d ago                                           ║
+║  IGNIS:         0d ago                                           ║
 ║  Truth:         yellow                                           ║
 ║  Sanitization:  —                                                ║
-║  shells:        30 started · 30 closed · 0 running               ║
+║  shells:        unknown · missing/stale enumeration              ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗
 ║  (no genius cache — run `node scripts/cache-genius-list.mjs`)    ║

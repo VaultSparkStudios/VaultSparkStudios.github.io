@@ -1717,3 +1717,21 @@ The Studio Owner asked for a direct push and a full production deployment. The c
 ### D-S431.5 Screenshot comparison position
 
 The Oracle section is compared at a fixed fractional scroll position because its approved images share one. The 1.5 percent tolerance and the approved images did not change.
+
+## Session 432 — December 20, 2026
+
+### D-S432.1 Project status comes from the Studio Ops storefront contract
+
+The public list, menus and project cards follow the contract in `config/storefront-contract.json`. A project that Studio Ops records as in development is never shown as live. Differences that only the Studio Owner can settle are listed in `config/storefront-exceptions.json` and printed by the check until they are answered.
+
+### D-S432.2 A playable game that is not launched is a playable beta
+
+Franchise Architect can be played but has not been launched, so it is labeled Forge · Playable Beta. No game is labeled Sparked today.
+
+### D-S432.3 The staging file list was not changed
+
+Sending the statistics feed with every Desk release needs two more names in a file list on the staging server. That list is a security boundary owned by the server administrator. The finished change was taken out of the candidate and waits for the Studio Owner.
+
+### D-S432.4 Public content released on its own
+
+The Studio Owner asked for a direct push and a full production deployment. The content release carries public pages and feeds. Application code is held at 69b4772b1, because its promotion needs two sign-ins that only the Studio Owner can make.

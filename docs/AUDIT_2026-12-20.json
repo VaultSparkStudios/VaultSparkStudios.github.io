@@ -154,14 +154,15 @@
   {
    "id": 2,
    "executionLog": [
-    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change.",
+    "npm run check:linux-screenshots and npm run check:staging-load, each with a self-test in the build check."
    ],
    "slug": "linux-and-load-checks",
    "axis": "speed-organization-efficiency",
    "impact": 7,
    "innovation": 6,
    "effortHours": 1.5,
-   "status": "pending",
+   "status": "shipped",
    "title": "Make the Linux screenshot and staging load checks supported commands",
    "why": "Session 431 lost two candidates to screenshot differences that only Linux shows, and its release window to server load. Both tools existed only as scratch files.",
    "recipe": "Add check:linux-screenshots and check:staging-load with self-tests in the build check.",
@@ -207,14 +208,15 @@
   {
    "id": 3,
    "executionLog": [
-    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change.",
+    "Zero live games is answered as zero, press counts match, and the CSP probe no longer crashes."
    ],
    "slug": "true-public-answers",
    "axis": "observability-honesty",
    "impact": 7,
    "innovation": 5,
    "effortHours": 1,
-   "status": "pending",
+   "status": "shipped",
    "title": "Correct public counts and stop a check from crashing",
    "why": "The Oracle counted three live products as live games when no game was live. The press check read \"twenty-three\" as \"three\". The content security probe crashed on Windows after its result.",
    "recipe": "Count only live games, read compound number words, ignore working files that are never served, and let the probe finish instead of forcing an exit.",
@@ -259,7 +261,9 @@
   },
   {
    "id": 4,
-   "executionLog": [],
+   "executionLog": [
+    "Not done. Staging serves the exact candidate and public content is on production. The promotion needs two Studio Owner sign-ins in one window."
+   ],
    "slug": "application-promotion",
    "axis": "security",
    "impact": 10,
@@ -310,14 +314,15 @@
   {
    "id": 5,
    "executionLog": [
-    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change.",
+    "The filter works and has its own browser test."
    ],
    "slug": "projects-filter",
    "axis": "features-depth",
    "impact": 7,
    "innovation": 4,
    "effortHours": 0.5,
-   "status": "pending",
+   "status": "shipped",
    "title": "Repair the filter on the Projects page",
    "why": "Every filter button failed with a script error and left all cards visible. The script still looked for a featured card that the page no longer has.",
    "recipe": "Remove the dead card from the script, announce the pressed button, add a Vaulted button, and test all four in a browser.",
@@ -406,14 +411,15 @@
   {
    "id": 7,
    "executionLog": [
-    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change.",
+    "Catalog, menus and cards follow the contract. The check passes and prints four open Studio Owner questions."
    ],
    "slug": "storefront-contract",
    "axis": "ui-ux-feedback",
    "impact": 8,
    "innovation": 6,
    "effortHours": 4,
-   "status": "pending",
+   "status": "shipped",
    "title": "Show the projects and statuses the studio registry records",
    "why": "The site disagreed with the storefront contract in 13 places. Two games were shown as live that the registry has in development, and six listed projects were missing.",
    "recipe": "Keep a public copy of the contract, derive status and visibility from it, and fail the build check on any difference that is not a recorded open question.",
@@ -458,14 +464,15 @@
   {
    "id": 8,
    "executionLog": [
-    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change.",
+    "One row from 1232 to 1920 pixels on Windows and Linux fonts. A browser test now checks it."
    ],
    "slug": "one-row-header",
    "axis": "ui-ux-feedback",
    "impact": 7,
    "innovation": 5,
    "effortHours": 2,
-   "status": "pending",
+   "status": "shipped",
    "title": "Keep the desktop header on one row with wide fonts",
    "why": "With wide system fonts the links wrapped onto a second row at every desktop width. The header was also capped at 1,200 px on wider windows.",
    "recipe": "Let the header use the window width, tighten the links, and show the Spark launcher as an icon only between 1,232 and 1,279 px. Copy the rule into the first-paint styles and its contract check.",
@@ -511,14 +518,15 @@
   {
    "id": 9,
    "executionLog": [
-    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change."
+    "Work began before this file was written. The symptom was measured first; the recorded premise gate ran after the change.",
+    "The fix from pull request 152 is on main."
    ],
    "slug": "desk-symbol-decoding",
    "axis": "ai-intelligence",
    "impact": 5,
    "innovation": 3,
    "effortHours": 0.5,
-   "status": "pending",
+   "status": "shipped",
    "title": "Decode list symbols in Desk source text",
    "why": "Pull request 152 fixed bullet and symbol codes in newsroom sources and had not been merged.",
    "recipe": "Apply the reviewed change with its self-test.",

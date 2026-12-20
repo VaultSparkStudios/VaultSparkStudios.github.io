@@ -1,4 +1,4 @@
-# Genius Hit List — Session 431
+# Genius Hit List — Session 432
 
 Generated: 2026-12-20
 Project: `VaultSparkStudios.github.io`
@@ -8,7 +8,7 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 
 - Overall opportunity pressure: **82/100**
 - Health: **yellow**
-- Current SIL: **835/1000**
+- Current SIL: **840/1000**
 - CI health: **check gh run list**
 - Current focus: Promote the reviewed application after member and investor access checks on staging
 
@@ -22,10 +22,10 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [PRODUCT] Promote the application. Needs a calm staging server, a window betwee…
+#### 1. [PRODUCT] Production application code is behind main. Promote it in one window …
 Final score: **96**
-Promote the application. Needs a calm staging server, a window between Desk publications, two owner sign-ins and a new approval.
-Why it matters: Promote the application. Needs a calm staging server, a window between is open, local, and unblocked — can ship this session.
+[BLOCKER] Production application code is behind main. Promote it in one window with two Studio Owner sign-ins. A fresh candidate is needed, because each Desk publication changes staging.
+Why it matters: Production application code is behind main. Promote it in one window w is open, local, and unblocked — can ship this session.
 
 #### 2. [VERIFY] Post-push CI confirmation
 Final score: **96**
@@ -34,59 +34,59 @@ Why it matters: The current implementation is only complete once the remote brow
 
 First command: `gh run list --limit 10`
 
-#### 3. [PRODUCT] Get a quiet period from StatVault image builds before the next window…
+#### 3. [PRODUCT] Answer four storefront questions: keep or remove Voidfall, The Exodus…
 Final score: **93**
-Get a quiet period from StatVault image builds before the next window. Reported to StatVault and Studio Ops.
-Why it matters: Get a quiet period from StatVault image builds before the next window. is open, local, and unblocked — can ship this session.
+Answer four storefront questions: keep or remove Voidfall, The Exodus and VaultSpark Forge, and which projects lead the homepage. Studio Owner decision.
+Why it matters: Answer four storefront questions: keep or remove Voidfall, The Exodus  is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Check staging server load before preparing a candidate.
+#### 4. [PRODUCT] Run the whole browser suite locally before tagging. Two tags were los…
 Final score: **90**
-[SIL] Check staging server load before preparing a candidate.
-Why it matters: Check staging server load before preparing a candidate. is open, local, and unblocked — can ship this session.
+[SIL] Run the whole browser suite locally before tagging. Two tags were lost to tests that still described the old header and labels.
+Why it matters: Run the whole browser suite locally before tagging. Two tags were lost is open, local, and unblocked — can ship this session.
 
 ### NEXT
 
-#### 1. [PRODUCT] Make the local Linux screenshot check a command that runs before each…
+#### 1. [PRODUCT] Find typed-in project counts and statuses in tests and read them from…
 Final score: **87**
-Make the local Linux screenshot check a command that runs before each release tag.
-Why it matters: Make the local Linux screenshot check a command that runs before each  is open, local, and unblocked — can ship this session.
+[SIL] Find typed-in project counts and statuses in tests and read them from the registry.
+Why it matters: Find typed-in project counts and statuses in tests and read them from  is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Keep the Discovery button on one header row with wide fonts, then ref…
+#### 2. [PRODUCT] Promote the application. Needs a calm staging server, a window betwee…
 Final score: **84**
-Keep the Discovery button on one header row with wide fonts, then refresh the desktop images.
-Why it matters: Keep the Discovery button on one header row with wide fonts, then refr is open, local, and unblocked — can ship this session.
+Promote the application. Needs a calm staging server, a window between Desk publications, two owner sign-ins and a new approval.
+Why it matters: Promote the application. Needs a calm staging server, a window between is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Retire old staging search containers. Each candidate adds one.
+#### 3. [PRODUCT] Get a quiet period from StatVault image builds before the next window…
 Final score: **81**
+Get a quiet period from StatVault image builds before the next window. Reported to StatVault and Studio Ops.
+Why it matters: Get a quiet period from StatVault image builds before the next window. is open, local, and unblocked — can ship this session.
+
+#### 4. [PRODUCT] Retire old staging search containers. Each candidate adds one.
+Final score: **78**
 Retire old staging search containers. Each candidate adds one.
 Why it matters: Retire old staging search containers. Each candidate adds one. is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Stop the games and membership phone screenshots from needing a retry.
-Final score: **78**
+#### 5. [PRODUCT] Stop the games and membership phone screenshots from needing a retry.
+Final score: **75**
 Stop the games and membership phone screenshots from needing a retry.
 Why it matters: Stop the games and membership phone screenshots from needing a retry. is open, local, and unblocked — can ship this session.
 
-#### 5. [PRODUCT] Fix the CSP probe crash on Windows.
-Final score: **75**
-Fix the CSP probe crash on Windows.
-Why it matters: Fix the CSP probe crash on Windows. is open, local, and unblocked — can ship this session.
-
 ### LATER
 
-#### 1. [PRODUCT] Run the full build on the merged tree inside the merge script.
-Final score: **72**
-Run the full build on the merged tree inside the merge script.
-Why it matters: Run the full build on the merged tree inside the merge script. is open, local, and unblocked — can ship this session.
+#### 1. [PRODUCT] Publish the stats feed with every Desk release. The change is written…
+Final score: **69**
+Publish the stats feed with every Desk release. The change is written and waits for the Studio Owner, because it widens a file list on the staging server.
+Why it matters: Publish the stats feed with every Desk release. The change is written  is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Publish the stats feed on its own daily schedule so it cannot wait fo…
+#### 2. [PRODUCT] Review one live-model Desk report each week for fair paraphrase and c…
 Final score: **66**
-Publish the stats feed on its own daily schedule so it cannot wait for a release.
-Why it matters: Publish the stats feed on its own daily schedule so it cannot wait for is open, local, and unblocked — can ship this session.
-
-#### 3. [PRODUCT] Review one live-model Desk report each week for fair paraphrase and c…
-Final score: **63**
 Review one live-model Desk report each week for fair paraphrase and clear writing.
 Why it matters: Review one live-model Desk report each week for fair paraphrase and cl is open, local, and unblocked — can ship this session.
+
+#### 3. [PRODUCT] Run the live-model rehearsal before any change to Desk writing rules …
+Final score: **63**
+[SIL:1] Run the live-model rehearsal before any change to Desk writing rules is released.
+Why it matters: Run the live-model rehearsal before any change to Desk writing rules i is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -132,18 +132,18 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 
 ## Recommended Build Order
 
-1. Promote the application. Needs a calm staging server, a window betwee…
+1. Production application code is behind main. Promote it in one window …
 2. Post-push CI confirmation
-3. Get a quiet period from StatVault image builds before the next window…
-4. Check staging server load before preparing a candidate.
-5. Make the local Linux screenshot check a command that runs before each…
-6. Keep the Discovery button on one header row with wide fonts, then ref…
-7. Retire old staging search containers. Each candidate adds one.
-8. Stop the games and membership phone screenshots from needing a retry.
-9. Fix the CSP probe crash on Windows.
-10. Run the full build on the merged tree inside the merge script.
-11. Publish the stats feed on its own daily schedule so it cannot wait fo…
-12. Review one live-model Desk report each week for fair paraphrase and c…
+3. Answer four storefront questions: keep or remove Voidfall, The Exodus…
+4. Run the whole browser suite locally before tagging. Two tags were los…
+5. Find typed-in project counts and statuses in tests and read them from…
+6. Promote the application. Needs a calm staging server, a window betwee…
+7. Get a quiet period from StatVault image builds before the next window…
+8. Retire old staging search containers. Each candidate adds one.
+9. Stop the games and membership phone screenshots from needing a retry.
+10. Publish the stats feed with every Desk release. The change is written…
+11. Review one live-model Desk report each week for fair paraphrase and c…
+12. Run the live-model rehearsal before any change to Desk writing rules …
 
 ## Best Immediate Move
 
