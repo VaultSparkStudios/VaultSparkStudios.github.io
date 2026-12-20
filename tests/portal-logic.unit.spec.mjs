@@ -256,7 +256,11 @@ test('Your Games statuses match data/game-registry.json; sealed games never show
       : g.playUrl ? 'Playable Beta' : 'In the Forge';
     assert.equal(shown.status.label, expected, slug);
   }
-  assert.equal(games[0].status.key, 'sparked', 'Sparked games lead');
+  // There may be no Sparked game, so the rule is the order itself: best status first.
+  const order = ['sparked', 'beta', 'forge', 'vaulted'];
+  const ranks = games.map((g) => order.indexOf(g.status.key));
+  assert.ok(!ranks.includes(-1), 'every status is known');
+  assert.deepEqual(ranks, [...ranks].sort((x, y) => x - y), 'the best status leads');
   assert.equal(bySlug['project-unknown'], undefined);
 });
 
