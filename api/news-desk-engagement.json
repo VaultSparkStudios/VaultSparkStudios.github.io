@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.2",
-  "generatedAt": "2026-12-18T23:59:59.999Z",
-  "observedAt": "2026-12-18T23:59:59.999Z",
+  "generatedAt": "2026-12-19T23:59:59.999Z",
+  "observedAt": "2026-12-19T23:59:59.999Z",
   "state": "observed",
   "generatedBy": "scripts/build-news-desk-engagement.mjs",
   "publicSafe": true,
@@ -51,8 +51,8 @@
       "caveat": "Nobody measured whether a reader reached the end. Null whenever either component is missing."
     }
   },
-  "sourceReceiptId": "75d26a8c1e8f57f3caff",
-  "observedThrough": "2026-12-18T23:59:59.999Z",
+  "sourceReceiptId": "720d5c136a9aac0f585a",
+  "observedThrough": "2026-12-19T23:59:59.999Z",
   "qualification": {
     "state": "qualified",
     "floor": 5,
@@ -69,8 +69,8 @@
     "recordedArticleViews": null,
     "articlesWithPublishedViews": 0,
     "recordedHomepageViews": null,
-    "completedReadingObservations": 7,
-    "averageEngagedSeconds": 6,
+    "completedReadingObservations": 12,
+    "averageEngagedSeconds": 5,
     "definition": "Recorded browser loads in the sampled 30-day evidence window; article total is a lower bound over articles reaching the five-load publication floor. Reloads count again. These are not unique people or complete site traffic."
   },
   "stories": [
@@ -3852,12 +3852,24 @@
       "headline": "The Nantucket Gray",
       "url": "/news/2026-12-13/the-nantucket-gray-vs-anom-0048/",
       "estimatedMinutes": 1,
-      "state": "insufficient",
-      "observations": null,
-      "averageEngagedSeconds": null,
-      "durationBuckets": null,
-      "idleBands": null,
-      "attentionRatio": null,
+      "state": "sufficient",
+      "observations": 5,
+      "averageEngagedSeconds": 3,
+      "durationBuckets": {
+        "under30": 5,
+        "30to59": 0,
+        "60to119": 0,
+        "120to299": 0,
+        "300plus": 0
+      },
+      "idleBands": {
+        "under30": 5,
+        "30to119": 0,
+        "120to599": 0,
+        "600plus": 0,
+        "observations": 5
+      },
+      "attentionRatio": 0.05,
       "pageloads": null,
       "reachState": "insufficient",
       "windowDays": 30
