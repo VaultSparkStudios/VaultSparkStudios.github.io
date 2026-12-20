@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "inspectionSchemaVersion": 2,
-  "capturedAt": "2026-12-20T04:51:23.898Z",
+  "capturedAt": "2026-12-20T09:02:42.777Z",
   "captureProvenance": {
     "version": 1,
-    "runId": "2026-12-20T04-50-54-615Z-739d0700c467c4ba",
+    "runId": "2026-12-20T09-01-59-833Z-a0b1df0410a54653",
     "producer": "scripts/capture-theme-matrix.mjs",
-    "startedAt": "2026-12-20T04:50:54.615Z",
+    "startedAt": "2026-12-20T09:01:59.833Z",
     "source": {
       "algorithm": "sha256",
-      "sha256": "cc5dd658d9aff15a5a9ddc3b4d8747c5aa5d8ecfa83f682af1e26277f5855351",
+      "sha256": "10bea6c15ec7b7ed1c629a44cba4cefd24abbf474a781c7fa86fd11bacbda996",
       "files": [
         "api/membership-tiers.json",
         "api/public-intelligence.json",
@@ -28,13 +28,17 @@
         "assets/desk-personas/vera.webp",
         "assets/desk-presence.js",
         "assets/exit-intent.js",
+        "assets/home-idle-loader.js",
+        "assets/home-intelligence.js",
         "assets/honest-traction-scoreboard.js",
+        "assets/ignis-live.js",
         "assets/journey-conductor.js",
         "assets/live-proof.js",
         "assets/member-voices.js",
         "assets/membership-access.js",
         "assets/membership-idle-loader.js",
         "assets/membership-proof-loop.js",
+        "assets/micro-feedback.js",
         "assets/nav-sheet.js",
         "assets/nav-toggle.js",
         "assets/news-desk.css",
@@ -783,35 +787,45 @@
         "assets/page-sigil.js",
         "assets/project-waitlist-confirm.js",
         "assets/project-waitlist.css",
+        "assets/projects-card-identities.css",
         "assets/public-intelligence.js",
         "assets/pwa-install.js",
         "assets/rank-economy-simulator.js",
         "assets/rank-orb.js",
         "assets/rank-projector.js",
+        "assets/recent-ships.js",
+        "assets/related-content.js",
         "assets/report-content.js",
         "assets/returning-visitor-digest.js",
         "assets/sealed-vault-row.js",
         "assets/showcase-spine.js",
+        "assets/studio-milestones.js",
         "assets/studio-pages.css",
         "assets/studio-pulse-live.js",
+        "assets/studio-stats.js",
         "assets/style.css",
         "assets/supabase-public.js",
         "assets/telemetry-matrix.js",
         "assets/theme-toggle.js",
+        "assets/trust-depth.js",
         "assets/turnstile.js",
         "assets/vault-cta.js",
         "assets/vault-genome-strip.js",
+        "assets/vault-pulse.js",
         "assets/vault-rank-bar.js",
+        "assets/vault-resonance.js",
         "assets/visit-depth.js",
         "data/member-voices.json",
         "data/news-desk/days/2026-08-21.json",
         "data/news-desk/days/2026-08-22.json",
         "data/news-desk/days/2026-08-23.json",
         "data/rank-economy.json",
-        "ignis/index.html",
-        "news/2026-12-19/gpt-live-1-2-with-full-duplex-video/index.html",
+        "index.html",
+        "projects/index.html",
+        "projects/sparkraid/index.html",
         "scripts/build-deploy-currency.mjs",
         "scripts/build-news-desk.mjs",
+        "scripts/build-projects-catalog.mjs",
         "scripts/capture-theme-matrix.mjs",
         "scripts/check-attention-surface-contract.mjs",
         "scripts/check-status-feed-field-contract.mjs",
@@ -820,6 +834,7 @@
         "scripts/lib/capture-animation-state.mjs",
         "scripts/lib/news-desk.mjs",
         "scripts/lib/news-memes.mjs",
+        "scripts/lib/project-card-identities.mjs",
         "scripts/lib/visual-capture-provenance.mjs",
         "tests/attention-surfaces.spec.js",
         "vault-member/account-data.css",
@@ -838,7 +853,7 @@
         },
         {
           "path": "api/public-intelligence.json",
-          "sha256": "30bb944f7808681af400b697246603ca7dd5d8cb0b1ca3084a296b100fde014c"
+          "sha256": "30c9dcc5808c8cf55a5f3b04fc8d81685a4d770860b3be8af430a425329d36f8"
         },
         {
           "path": "assets/adaptive-cta.js",
@@ -901,8 +916,20 @@
           "sha256": "91a127bb4af5366a5cd153ef72f9e9fc7b4ba8c936d1928530c71e6bd8b75f9c"
         },
         {
+          "path": "assets/home-idle-loader.js",
+          "sha256": "1fd6873773b3af593937daa2425e1a1c78267473feacdcf2f36b3f9cf3f2864a"
+        },
+        {
+          "path": "assets/home-intelligence.js",
+          "sha256": "21bca32423ad67ad2c131d3782705e006eae529345b24ad6fefeaa8dac8ddd13"
+        },
+        {
           "path": "assets/honest-traction-scoreboard.js",
           "sha256": "5bafed982d6c7c8e6ca51e36f2733f4e12d89df7bd80adb36958f3e3716376d7"
+        },
+        {
+          "path": "assets/ignis-live.js",
+          "sha256": "02e10a54cd47ee23bf21e3cecd5f5c5a4038e2ebfe325d6e43169aee7fe5af82"
         },
         {
           "path": "assets/journey-conductor.js",
@@ -927,6 +954,10 @@
         {
           "path": "assets/membership-proof-loop.js",
           "sha256": "2e833b7c3ba24620f4e7b160043d6b1a27327b3b6bb6540b0df5cc72ef9b3e73"
+        },
+        {
+          "path": "assets/micro-feedback.js",
+          "sha256": "8cb6f5a81cc38917bcae0813c59e8228016d0fec4c05ec1320bfa7fee9de6295"
         },
         {
           "path": "assets/nav-sheet.js",
@@ -3921,6 +3952,10 @@
           "sha256": "0472d84b1c4b2fe50a643c5fb827c7c594fb13678f685886be4c01a2ea42f7d0"
         },
         {
+          "path": "assets/projects-card-identities.css",
+          "sha256": "4409e59124e3e704ff27307d86db65be6f5474fb7f814843923e1cd5b20f6cb4"
+        },
+        {
           "path": "assets/public-intelligence.js",
           "sha256": "c86a6ecc3976025a86513f7d3b1af26bbe6b2767087005525ee554d03b416425"
         },
@@ -3941,6 +3976,14 @@
           "sha256": "b8155e3863185760f31bc6aa44a13025809dcfdda7ff29e93f707293de6429ca"
         },
         {
+          "path": "assets/recent-ships.js",
+          "sha256": "001af71d313db9fad6313619abfa5ed4b589bbd2962e574efbe763505b69bb49"
+        },
+        {
+          "path": "assets/related-content.js",
+          "sha256": "925da609c78e83929355f964d5d6870214f39187b62c608d5231544ba15fc1cf"
+        },
+        {
           "path": "assets/report-content.js",
           "sha256": "b74c6d5d2a0809c31dcf04868eb491e094d7692b61bed8a1425264c2ae15b8a5"
         },
@@ -3957,6 +4000,10 @@
           "sha256": "741a394978180dcf00028dbfc0a4cbf3c26fd136155bb29929f04d3eeb4183ad"
         },
         {
+          "path": "assets/studio-milestones.js",
+          "sha256": "de748cffed939fd307b78dfc37fac1947391c8b8b6259c9bebca7c8d27687a74"
+        },
+        {
           "path": "assets/studio-pages.css",
           "sha256": "a86ff646594876119b1d11a82b4ff3fdd6e4b0beb50d3c0e2e4e6c4a5d28c4b4"
         },
@@ -3965,8 +4012,12 @@
           "sha256": "7d6ed865a80f54979ddc7b1e501e373ca5362689373bad2b45b1fb57738c3226"
         },
         {
+          "path": "assets/studio-stats.js",
+          "sha256": "2b2823021715919ba95fdb9fa62b2894b8a6952ecfdd0b79202137c3624bef93"
+        },
+        {
           "path": "assets/style.css",
-          "sha256": "d5a6353d7d54a2fc909860fbdaa3a466a3d509efa6d114ea144c945b2dc5a3c5"
+          "sha256": "32e75bfd61fae611166e93544104bd69749f56464510f4a667100ed9d1df1150"
         },
         {
           "path": "assets/supabase-public.js",
@@ -3981,6 +4032,10 @@
           "sha256": "c2c9a3a78cf844976647bbd979d93ef94f69e63fdddda7b5f4d76a1ebd8678ac"
         },
         {
+          "path": "assets/trust-depth.js",
+          "sha256": "51863ec14a8099d0177f06b1b32e759185191523c873b6a32be680f11089a0b3"
+        },
+        {
           "path": "assets/turnstile.js",
           "sha256": "73dd11dddec39685a9a755e8d6659b5510305f72599eaba1e528a31678a40899"
         },
@@ -3993,8 +4048,16 @@
           "sha256": "43cdc30b472445fe06291f88b696b0496ebdc6d622d473a25b6c2515e37c1719"
         },
         {
+          "path": "assets/vault-pulse.js",
+          "sha256": "baa35696d285c10c4209615f8b106ac3a0fc4d56fa79e8bf8ab1e86e7c1dc348"
+        },
+        {
           "path": "assets/vault-rank-bar.js",
           "sha256": "f1d2a31f2e9775c60d4e004f37cccd2a3d32e67424cdcc8efd1c2a686362dbb4"
+        },
+        {
+          "path": "assets/vault-resonance.js",
+          "sha256": "a97b5b98781aa5483c1e2f14bbe6d13d18fbcef9800a7bb6d0dd6a268a47e5d2"
         },
         {
           "path": "assets/visit-depth.js",
@@ -4021,13 +4084,16 @@
           "sha256": "8ed0d75ca658a155a87089e10f70fb993e2d444bb3eb5e77ca92cc88aa4224ad"
         },
         {
-          "path": "ignis/index.html",
-          "sha256": "2bc4d192eb0920e4c8a743371ec9d75ea3792317d37c649d8079c428b6acbbb2"
+          "path": "index.html",
+          "sha256": "3103f0b9702c9a23179a3a96970b57139c8f0a97fb1cfac47491b801782d95cf"
         },
         {
-          "path": "news/2026-12-19/gpt-live-1-2-with-full-duplex-video/index.html",
-          "sha256": "46354faede0db72f410fe46e23245b7f53e4f72d5bae2623ce04acea501512cd",
-          "routineRegionSha256": "8d07b28ac27f79cacfb76c6b0f789a7a38121926ea5864815358ade4ded10832"
+          "path": "projects/index.html",
+          "sha256": "2d6736242cbc5040c4c51151194dab9335340fc0e17f12e41187376cd828847f"
+        },
+        {
+          "path": "projects/sparkraid/index.html",
+          "sha256": "f649f38c6df3e7cfd68822858ec6050be06d97bd6425d219e083ea4ca12d8777"
         },
         {
           "path": "scripts/build-deploy-currency.mjs",
@@ -4036,6 +4102,10 @@
         {
           "path": "scripts/build-news-desk.mjs",
           "sha256": "aa15fc1057607167223243ce11c9eb5eae9ad7405d2eaad5a7bf7aeb68e88f9a"
+        },
+        {
+          "path": "scripts/build-projects-catalog.mjs",
+          "sha256": "22cc708df05ff752b174715efa3590e2c9943dfaea53d6b2c78fd84d1afba509"
         },
         {
           "path": "scripts/capture-theme-matrix.mjs",
@@ -4068,6 +4138,10 @@
         {
           "path": "scripts/lib/news-memes.mjs",
           "sha256": "a8de3d0e7fbfca6850044cc54c9dfe945a191d8c67682685534f5d46d00941ea"
+        },
+        {
+          "path": "scripts/lib/project-card-identities.mjs",
+          "sha256": "cf4f38453fc6d7a1d8a865ec9b5ca5ceb59decc355e93fe9164a7c55b49f3c27"
         },
         {
           "path": "scripts/lib/visual-capture-provenance.mjs",
@@ -4113,9 +4187,9 @@
     },
     "candidate": {
       "manifest": "api/candidate-artifact-manifest.json",
-      "manifestSha256": "846f521abeb636b60e053a82643cf5aa65b1389d03fd0e7d7e7231c079ed4849",
-      "candidateSha": "feba76ae79187ed0456e68bec991faa2bd536fc2",
-      "root": "2a2d9e26fdb2bf2604ac0ce0f99d023bc52a0b2a0b2a7816ebde8d9a32d0fa8c"
+      "manifestSha256": "568db2b0bd31698ea285d6d5ae2838186894c111550e2e1ec2d3b2772fad8900",
+      "candidateSha": "236189f3ceae5366b4d10f741bb5a94c6dfe5488",
+      "root": "d166c3a160125a26e4a3d12708b0d5d6603f7a8147ff2d85ee5659b826afee6a"
     }
   },
   "generatedBy": "scripts/capture-theme-matrix.mjs --receipt",
@@ -4130,7 +4204,7 @@
   ],
   "source": {
     "algorithm": "sha256",
-    "sha256": "cc5dd658d9aff15a5a9ddc3b4d8747c5aa5d8ecfa83f682af1e26277f5855351",
+    "sha256": "10bea6c15ec7b7ed1c629a44cba4cefd24abbf474a781c7fa86fd11bacbda996",
     "files": [
       "api/membership-tiers.json",
       "api/public-intelligence.json",
@@ -4149,13 +4223,17 @@
       "assets/desk-personas/vera.webp",
       "assets/desk-presence.js",
       "assets/exit-intent.js",
+      "assets/home-idle-loader.js",
+      "assets/home-intelligence.js",
       "assets/honest-traction-scoreboard.js",
+      "assets/ignis-live.js",
       "assets/journey-conductor.js",
       "assets/live-proof.js",
       "assets/member-voices.js",
       "assets/membership-access.js",
       "assets/membership-idle-loader.js",
       "assets/membership-proof-loop.js",
+      "assets/micro-feedback.js",
       "assets/nav-sheet.js",
       "assets/nav-toggle.js",
       "assets/news-desk.css",
@@ -4904,35 +4982,45 @@
       "assets/page-sigil.js",
       "assets/project-waitlist-confirm.js",
       "assets/project-waitlist.css",
+      "assets/projects-card-identities.css",
       "assets/public-intelligence.js",
       "assets/pwa-install.js",
       "assets/rank-economy-simulator.js",
       "assets/rank-orb.js",
       "assets/rank-projector.js",
+      "assets/recent-ships.js",
+      "assets/related-content.js",
       "assets/report-content.js",
       "assets/returning-visitor-digest.js",
       "assets/sealed-vault-row.js",
       "assets/showcase-spine.js",
+      "assets/studio-milestones.js",
       "assets/studio-pages.css",
       "assets/studio-pulse-live.js",
+      "assets/studio-stats.js",
       "assets/style.css",
       "assets/supabase-public.js",
       "assets/telemetry-matrix.js",
       "assets/theme-toggle.js",
+      "assets/trust-depth.js",
       "assets/turnstile.js",
       "assets/vault-cta.js",
       "assets/vault-genome-strip.js",
+      "assets/vault-pulse.js",
       "assets/vault-rank-bar.js",
+      "assets/vault-resonance.js",
       "assets/visit-depth.js",
       "data/member-voices.json",
       "data/news-desk/days/2026-08-21.json",
       "data/news-desk/days/2026-08-22.json",
       "data/news-desk/days/2026-08-23.json",
       "data/rank-economy.json",
-      "ignis/index.html",
-      "news/2026-12-19/gpt-live-1-2-with-full-duplex-video/index.html",
+      "index.html",
+      "projects/index.html",
+      "projects/sparkraid/index.html",
       "scripts/build-deploy-currency.mjs",
       "scripts/build-news-desk.mjs",
+      "scripts/build-projects-catalog.mjs",
       "scripts/capture-theme-matrix.mjs",
       "scripts/check-attention-surface-contract.mjs",
       "scripts/check-status-feed-field-contract.mjs",
@@ -4941,6 +5029,7 @@
       "scripts/lib/capture-animation-state.mjs",
       "scripts/lib/news-desk.mjs",
       "scripts/lib/news-memes.mjs",
+      "scripts/lib/project-card-identities.mjs",
       "scripts/lib/visual-capture-provenance.mjs",
       "tests/attention-surfaces.spec.js",
       "vault-member/account-data.css",
@@ -4959,7 +5048,7 @@
       },
       {
         "path": "api/public-intelligence.json",
-        "sha256": "30bb944f7808681af400b697246603ca7dd5d8cb0b1ca3084a296b100fde014c"
+        "sha256": "30c9dcc5808c8cf55a5f3b04fc8d81685a4d770860b3be8af430a425329d36f8"
       },
       {
         "path": "assets/adaptive-cta.js",
@@ -5022,8 +5111,20 @@
         "sha256": "91a127bb4af5366a5cd153ef72f9e9fc7b4ba8c936d1928530c71e6bd8b75f9c"
       },
       {
+        "path": "assets/home-idle-loader.js",
+        "sha256": "1fd6873773b3af593937daa2425e1a1c78267473feacdcf2f36b3f9cf3f2864a"
+      },
+      {
+        "path": "assets/home-intelligence.js",
+        "sha256": "21bca32423ad67ad2c131d3782705e006eae529345b24ad6fefeaa8dac8ddd13"
+      },
+      {
         "path": "assets/honest-traction-scoreboard.js",
         "sha256": "5bafed982d6c7c8e6ca51e36f2733f4e12d89df7bd80adb36958f3e3716376d7"
+      },
+      {
+        "path": "assets/ignis-live.js",
+        "sha256": "02e10a54cd47ee23bf21e3cecd5f5c5a4038e2ebfe325d6e43169aee7fe5af82"
       },
       {
         "path": "assets/journey-conductor.js",
@@ -5048,6 +5149,10 @@
       {
         "path": "assets/membership-proof-loop.js",
         "sha256": "2e833b7c3ba24620f4e7b160043d6b1a27327b3b6bb6540b0df5cc72ef9b3e73"
+      },
+      {
+        "path": "assets/micro-feedback.js",
+        "sha256": "8cb6f5a81cc38917bcae0813c59e8228016d0fec4c05ec1320bfa7fee9de6295"
       },
       {
         "path": "assets/nav-sheet.js",
@@ -8042,6 +8147,10 @@
         "sha256": "0472d84b1c4b2fe50a643c5fb827c7c594fb13678f685886be4c01a2ea42f7d0"
       },
       {
+        "path": "assets/projects-card-identities.css",
+        "sha256": "4409e59124e3e704ff27307d86db65be6f5474fb7f814843923e1cd5b20f6cb4"
+      },
+      {
         "path": "assets/public-intelligence.js",
         "sha256": "c86a6ecc3976025a86513f7d3b1af26bbe6b2767087005525ee554d03b416425"
       },
@@ -8062,6 +8171,14 @@
         "sha256": "b8155e3863185760f31bc6aa44a13025809dcfdda7ff29e93f707293de6429ca"
       },
       {
+        "path": "assets/recent-ships.js",
+        "sha256": "001af71d313db9fad6313619abfa5ed4b589bbd2962e574efbe763505b69bb49"
+      },
+      {
+        "path": "assets/related-content.js",
+        "sha256": "925da609c78e83929355f964d5d6870214f39187b62c608d5231544ba15fc1cf"
+      },
+      {
         "path": "assets/report-content.js",
         "sha256": "b74c6d5d2a0809c31dcf04868eb491e094d7692b61bed8a1425264c2ae15b8a5"
       },
@@ -8078,6 +8195,10 @@
         "sha256": "741a394978180dcf00028dbfc0a4cbf3c26fd136155bb29929f04d3eeb4183ad"
       },
       {
+        "path": "assets/studio-milestones.js",
+        "sha256": "de748cffed939fd307b78dfc37fac1947391c8b8b6259c9bebca7c8d27687a74"
+      },
+      {
         "path": "assets/studio-pages.css",
         "sha256": "a86ff646594876119b1d11a82b4ff3fdd6e4b0beb50d3c0e2e4e6c4a5d28c4b4"
       },
@@ -8086,8 +8207,12 @@
         "sha256": "7d6ed865a80f54979ddc7b1e501e373ca5362689373bad2b45b1fb57738c3226"
       },
       {
+        "path": "assets/studio-stats.js",
+        "sha256": "2b2823021715919ba95fdb9fa62b2894b8a6952ecfdd0b79202137c3624bef93"
+      },
+      {
         "path": "assets/style.css",
-        "sha256": "d5a6353d7d54a2fc909860fbdaa3a466a3d509efa6d114ea144c945b2dc5a3c5"
+        "sha256": "32e75bfd61fae611166e93544104bd69749f56464510f4a667100ed9d1df1150"
       },
       {
         "path": "assets/supabase-public.js",
@@ -8102,6 +8227,10 @@
         "sha256": "c2c9a3a78cf844976647bbd979d93ef94f69e63fdddda7b5f4d76a1ebd8678ac"
       },
       {
+        "path": "assets/trust-depth.js",
+        "sha256": "51863ec14a8099d0177f06b1b32e759185191523c873b6a32be680f11089a0b3"
+      },
+      {
         "path": "assets/turnstile.js",
         "sha256": "73dd11dddec39685a9a755e8d6659b5510305f72599eaba1e528a31678a40899"
       },
@@ -8114,8 +8243,16 @@
         "sha256": "43cdc30b472445fe06291f88b696b0496ebdc6d622d473a25b6c2515e37c1719"
       },
       {
+        "path": "assets/vault-pulse.js",
+        "sha256": "baa35696d285c10c4209615f8b106ac3a0fc4d56fa79e8bf8ab1e86e7c1dc348"
+      },
+      {
         "path": "assets/vault-rank-bar.js",
         "sha256": "f1d2a31f2e9775c60d4e004f37cccd2a3d32e67424cdcc8efd1c2a686362dbb4"
+      },
+      {
+        "path": "assets/vault-resonance.js",
+        "sha256": "a97b5b98781aa5483c1e2f14bbe6d13d18fbcef9800a7bb6d0dd6a268a47e5d2"
       },
       {
         "path": "assets/visit-depth.js",
@@ -8142,13 +8279,16 @@
         "sha256": "8ed0d75ca658a155a87089e10f70fb993e2d444bb3eb5e77ca92cc88aa4224ad"
       },
       {
-        "path": "ignis/index.html",
-        "sha256": "2bc4d192eb0920e4c8a743371ec9d75ea3792317d37c649d8079c428b6acbbb2"
+        "path": "index.html",
+        "sha256": "3103f0b9702c9a23179a3a96970b57139c8f0a97fb1cfac47491b801782d95cf"
       },
       {
-        "path": "news/2026-12-19/gpt-live-1-2-with-full-duplex-video/index.html",
-        "sha256": "46354faede0db72f410fe46e23245b7f53e4f72d5bae2623ce04acea501512cd",
-        "routineRegionSha256": "8d07b28ac27f79cacfb76c6b0f789a7a38121926ea5864815358ade4ded10832"
+        "path": "projects/index.html",
+        "sha256": "2d6736242cbc5040c4c51151194dab9335340fc0e17f12e41187376cd828847f"
+      },
+      {
+        "path": "projects/sparkraid/index.html",
+        "sha256": "f649f38c6df3e7cfd68822858ec6050be06d97bd6425d219e083ea4ca12d8777"
       },
       {
         "path": "scripts/build-deploy-currency.mjs",
@@ -8157,6 +8297,10 @@
       {
         "path": "scripts/build-news-desk.mjs",
         "sha256": "aa15fc1057607167223243ce11c9eb5eae9ad7405d2eaad5a7bf7aeb68e88f9a"
+      },
+      {
+        "path": "scripts/build-projects-catalog.mjs",
+        "sha256": "22cc708df05ff752b174715efa3590e2c9943dfaea53d6b2c78fd84d1afba509"
       },
       {
         "path": "scripts/capture-theme-matrix.mjs",
@@ -8189,6 +8333,10 @@
       {
         "path": "scripts/lib/news-memes.mjs",
         "sha256": "a8de3d0e7fbfca6850044cc54c9dfe945a191d8c67682685534f5d46d00941ea"
+      },
+      {
+        "path": "scripts/lib/project-card-identities.mjs",
+        "sha256": "cf4f38453fc6d7a1d8a865ec9b5ca5ceb59decc355e93fe9164a7c55b49f3c27"
       },
       {
         "path": "scripts/lib/visual-capture-provenance.mjs",
@@ -8234,14 +8382,15 @@
   },
   "candidate": {
     "manifest": "api/candidate-artifact-manifest.json",
-    "manifestSha256": "846f521abeb636b60e053a82643cf5aa65b1389d03fd0e7d7e7231c079ed4849",
-    "candidateSha": "feba76ae79187ed0456e68bec991faa2bd536fc2",
-    "root": "2a2d9e26fdb2bf2604ac0ce0f99d023bc52a0b2a0b2a7816ebde8d9a32d0fa8c"
+    "manifestSha256": "568db2b0bd31698ea285d6d5ae2838186894c111550e2e1ec2d3b2772fad8900",
+    "candidateSha": "236189f3ceae5366b4d10f741bb5a94c6dfe5488",
+    "root": "d166c3a160125a26e4a3d12708b0d5d6603f7a8147ff2d85ee5659b826afee6a"
   },
   "matrix": {
     "routes": [
-      "/ignis/",
-      "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/"
+      "/",
+      "/projects/",
+      "/projects/sparkraid/"
     ],
     "themes": [
       "dark",
@@ -8267,18 +8416,18 @@
     "states": [
       "page"
     ],
-    "expectedCaptures": 28,
-    "completedCaptures": 28
+    "expectedCaptures": 42,
+    "completedCaptures": 42
   },
   "inspection": {
     "renderedPixelsReviewed": true,
     "coverage": {
-      "totalCaptures": 28,
-      "manuallyReviewed": 28,
+      "totalCaptures": 42,
+      "manuallyReviewed": 42,
       "automatedOnly": 0,
       "complete": true
     },
-    "reviewer": "claude-code session 431 main agent",
+    "reviewer": "Claude S432",
     "findings": [],
     "fixesApplied": [],
     "blockingDefectsOpen": 0,
@@ -8298,13 +8447,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--dark--desktop.png",
-      "sha256": "de864c47defa4c8b06a895d0eabf2b5ddb62aa8c3a73ebb0016178c4254a63a4",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--dark--desktop.png",
+      "sha256": "23a865470c8a73fad95c1fe364ea8e9757be84aa21807a9edecd7b0a21b0185c",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8320,13 +8469,35 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--dark--desktop.png",
-      "sha256": "3df6789229bee16495a2d1efbbba44420224562533da16442507cd25c9903e62",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--dark--desktop.png",
+      "sha256": "a022932a3193e16005d686964421fa304cebe4436d3e7a22e1a55ba550cc6987",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "dark",
+      "observedTheme": {
+        "stored": "dark",
+        "root": "dark",
+        "body": "dark"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--dark--desktop.png",
+      "sha256": "2dbcd1f50ed45744665c0a14961347cbcc46decba61d88fb6fd7a13bae5254f9",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8342,13 +8513,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--light--desktop.png",
-      "sha256": "498a45311c079771ee67216a55094d9ea8e9ca5432cdca07841dbf7dedcef40d",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--light--desktop.png",
+      "sha256": "4ee67c3c31924069969572763d71d5b942fefdf5fe1e31acf348b637981644c8",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8364,13 +8535,35 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--light--desktop.png",
-      "sha256": "627be9502204419b60c25925c67894395be210a188c62dcd9893756d661b5711",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--light--desktop.png",
+      "sha256": "81e9e2e88728d18d57b9470c5c73d948e71905be33b430f928585470bd70306b",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "light",
+      "observedTheme": {
+        "stored": "light",
+        "root": "light",
+        "body": "light"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--light--desktop.png",
+      "sha256": "99d3805e28b750ecdce75e14bdd04a5939ab5869614c8a6d5648c06747d9b516",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8386,13 +8579,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--ambient--desktop.png",
-      "sha256": "e499c0f3c26b030b627e5c1a4b53fa83ec28c39abd7d16bf8ed463412cfc2cfe",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--ambient--desktop.png",
+      "sha256": "c26ce2bb98c612bd703698763510d2681b40a6ecf951d449e9436bac1fd3fb2d",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8408,13 +8601,35 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--ambient--desktop.png",
-      "sha256": "ab26acb5c5b6a60b9d5814fa8c3d99809959982ea6d1d7c19932a21ffa111f93",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--ambient--desktop.png",
+      "sha256": "0c249594364fba469645217905fc1c53c84e1c720bb8ea99f07c2068beee490e",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "ambient",
+      "observedTheme": {
+        "stored": "ambient",
+        "root": "ambient",
+        "body": "ambient"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--ambient--desktop.png",
+      "sha256": "ab19482d433344ba4b0f0a3f4da17a136eae654ee187f3dcb897f010f20b6b92",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8430,13 +8645,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--warm--desktop.png",
-      "sha256": "55117cf90e259a41e45744301b732b24a5843f2f428e16ca7e4d8a004138bbe7",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--warm--desktop.png",
+      "sha256": "400c42fe64c2892d131481daf10e6878801a1ddf7fc1d4eacac6789b597e9f13",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8452,13 +8667,35 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--warm--desktop.png",
-      "sha256": "0505e0a27f14e1036dede0ba10a88b3d9f922b03a02053b2c7555e4e01be0d79",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--warm--desktop.png",
+      "sha256": "c05423c19f780f9dec0eafe1e5a7da2b77907b40096e6a5998fa36a2c052b213",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "warm",
+      "observedTheme": {
+        "stored": "warm",
+        "root": "warm",
+        "body": "warm"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--warm--desktop.png",
+      "sha256": "1f451f0b92dbcb917e4c017843766c92e8846a566a42acc801ab2ad84df82549",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8474,13 +8711,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--cool--desktop.png",
-      "sha256": "f87d8273a37e0b4ee505664be3c903e0f3cd8157bde677039ba6d95e853589aa",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--cool--desktop.png",
+      "sha256": "200eb963ae8babd76bf326ac24f717c52b8efc45a3526ad59705ded64f70c06c",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8496,13 +8733,35 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--cool--desktop.png",
-      "sha256": "645a6dabcc9d55a2e8ce5d9d1032fb339a0428aaebf1c5e387f3ebbc1491f6d5",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--cool--desktop.png",
+      "sha256": "193ff3912bc985cade4461d88e1e01f1dcb870e9e31938351835666d01f82e97",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "cool",
+      "observedTheme": {
+        "stored": "cool",
+        "root": "cool",
+        "body": "cool"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--cool--desktop.png",
+      "sha256": "3dab732958bd05fd9c9061ac50c89f9ac0ed8d1e4e4c31440687e4b0db28a88a",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8518,13 +8777,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--lava--desktop.png",
-      "sha256": "18e04fb5490d2c80898890404bf98e59ac718ee248556bc4923c826119ec88f7",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--lava--desktop.png",
+      "sha256": "900d0f65c4eaf9f596ea866f853e88539b89498cb94b0743486be0497aac0391",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8540,13 +8799,35 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--lava--desktop.png",
-      "sha256": "069290b9fa9778cdb90135231603fb2bbeb6d1ae632658b92cf74548ba8ffb86",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--lava--desktop.png",
+      "sha256": "9ef6ea83bf07aa38db32128d42324cb8c7da5aade765dbe9e063ca7e703772d4",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "lava",
+      "observedTheme": {
+        "stored": "lava",
+        "root": "lava",
+        "body": "lava"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--lava--desktop.png",
+      "sha256": "bcadfaffb3ce816a2c586a322c4028cc4afed7f70deca8ddfd979f51fceed41b",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8562,13 +8843,13 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--high-contrast--desktop.png",
-      "sha256": "3c0a42ccb099a808a369945e8baeda53313a1f7399d2a903d378325b661283b1",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--high-contrast--desktop.png",
+      "sha256": "2c7c249600ab764662ae63b582303b8bd2e19d8a8312bb8e14dc631a1792c0a0",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8584,13 +8865,35 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--high-contrast--desktop.png",
-      "sha256": "4b8c4006a1efe638caf40885327a1d4595dcfeb9cd8e739478d8dc567526b67e",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--high-contrast--desktop.png",
+      "sha256": "ec24d46ce3b10f1e951e726723c18b18b9b8ffdd1acf32ee236257e216226b8e",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "high-contrast",
+      "observedTheme": {
+        "stored": "high-contrast",
+        "root": "high-contrast",
+        "body": "high-contrast"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--high-contrast--desktop.png",
+      "sha256": "8c2fc2c4eaf9db3030bafbad21c601d0d4334accc15f6c225c31d3e66dd9fe65",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8606,13 +8909,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--dark--mobile.png",
-      "sha256": "94ebcd05b30500236146677df6c8db83a495be3130d1dfaeaed50b90b459d8e8",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--dark--mobile.png",
+      "sha256": "11f6b6bb867f3d3d10877435ed423b8810dee4c004afece47c752d7045e50fed",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8628,13 +8931,35 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--dark--mobile.png",
-      "sha256": "163c7eb06a9b4251e0e7b29c9c59e45c5126912ab7b0787a5c90f6a05a87d964",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--dark--mobile.png",
+      "sha256": "a1f18d7f9fbebf4bd830cf055a51dc4e6df39f2506dfd9b2625119deaeecca26",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "dark",
+      "observedTheme": {
+        "stored": "dark",
+        "root": "dark",
+        "body": "dark"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--dark--mobile.png",
+      "sha256": "a5668f93630d7c3b6152b5a520e0f7dafe328bce6981f038f1ea62a18cfb1c5f",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8650,13 +8975,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--light--mobile.png",
-      "sha256": "0439973e782faa3dc36b1bf8f4ee9895b72384e9aaaf30281c6d8ad8b215c590",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--light--mobile.png",
+      "sha256": "f3fd5e4aa2aa718a0ab01881419f98e676711b3d466b9e31854318fe509c2b1b",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8672,13 +8997,35 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--light--mobile.png",
-      "sha256": "1b1a464b58457e1485654377257512512b68c3d23ed16e2c3fc67ff309e9436e",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--light--mobile.png",
+      "sha256": "3c42e9de87ac9058e3c792440826356a7928729b7acbfba150428204903dee52",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "light",
+      "observedTheme": {
+        "stored": "light",
+        "root": "light",
+        "body": "light"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--light--mobile.png",
+      "sha256": "42f0b9a6b7a8f9aeaa6d52b27eeb2e549254b38b7f0c455afbcce26424d92f66",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8694,13 +9041,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--ambient--mobile.png",
-      "sha256": "2260bf7859c7c64dfa8373555e0657933334f1e213415da47d86bd03dcc7570d",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--ambient--mobile.png",
+      "sha256": "abe356a98e4d37a55c535573ab7c2f5b6fcbf98b1f45831c1f6102741612097e",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8716,13 +9063,35 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--ambient--mobile.png",
-      "sha256": "10653461eca8b8ab40a6746cce66d16e2894be6017c8d903088c337a2285a53b",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--ambient--mobile.png",
+      "sha256": "be3c9801b2a52c8efa89f1917a1ecd235d91f09da95d444352c705a74c4cf0ca",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "ambient",
+      "observedTheme": {
+        "stored": "ambient",
+        "root": "ambient",
+        "body": "ambient"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--ambient--mobile.png",
+      "sha256": "20a8bd773f5a842e30852300212964590b21d5b17b9867fb7c2876262b01040a",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8738,13 +9107,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--warm--mobile.png",
-      "sha256": "111aa77ed4e2f97a39c55b2f6974d895dca2aa58e33c4b13514b74cf82b68574",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--warm--mobile.png",
+      "sha256": "00b4d61e3c07e1b28e1000d68e5aaff3b1e89ac8cb2d14d21e47e8d6923fd3ab",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8760,13 +9129,35 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--warm--mobile.png",
-      "sha256": "cc35c63d459d3a3b5bfc46af209938c0a64f1d00b1f8543ea1cd1ede9c971c57",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--warm--mobile.png",
+      "sha256": "594b7dcaf2f0aac26ccc5feb032061b110bf80be99398a15b0a11f7e279c0b3c",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "warm",
+      "observedTheme": {
+        "stored": "warm",
+        "root": "warm",
+        "body": "warm"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--warm--mobile.png",
+      "sha256": "1cb81e3c7c0c4a5408bc3e93d889c19960168c96d703355624f0229697821243",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8782,13 +9173,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--cool--mobile.png",
-      "sha256": "5c8634ca3b65cf396da2887432286b8b52baaf1e3f2b486eda0f231dd7fc53a9",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--cool--mobile.png",
+      "sha256": "ffa6e1e8070ac892a4c9541cd4e05b93b4f472ce89abb56c74f8c790893d27c3",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8804,13 +9195,35 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--cool--mobile.png",
-      "sha256": "e28907cc783f25a912288d1fc6c4fc0c5c046347830c3f40c216291b088388b3",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--cool--mobile.png",
+      "sha256": "b6169579a9507efa05a6244f803980a8670189a8563b83dde6cc2bb25ba8e915",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "cool",
+      "observedTheme": {
+        "stored": "cool",
+        "root": "cool",
+        "body": "cool"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--cool--mobile.png",
+      "sha256": "4129af460bc0f0d3bf437c23eeefdfbbff52b26d13aa16236eaa21b991d12468",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8826,13 +9239,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--lava--mobile.png",
-      "sha256": "8f2a039c16a87188b7d683e10e456ea42f4a394583fc10d09dcf8276f28bf0b3",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--lava--mobile.png",
+      "sha256": "cf82568727941926dedbc6bf22a19742d664f630de6d1de69cdcd03eb2f6af50",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8848,13 +9261,35 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--lava--mobile.png",
-      "sha256": "17c38183939dde5e45f7d91378a406e4198f3211df97d90245352ca8e37a7941",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--lava--mobile.png",
+      "sha256": "6268ab7310c5bbd3746b0ebc4b494a2e8931e62ede2a4fb7f7363e5f19bc72c8",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "lava",
+      "observedTheme": {
+        "stored": "lava",
+        "root": "lava",
+        "body": "lava"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--lava--mobile.png",
+      "sha256": "06728517311e7962bb1c380fb87b92c9b8b570bab472a98456abc6bb9e44338d",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8870,13 +9305,13 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--ignis--high-contrast--mobile.png",
-      "sha256": "1ed2c278a6ba5794559d425289ab5d38d1f9477d4b727874a17e81fcb0ac9b6c",
-      "page": "/ignis/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--home--high-contrast--mobile.png",
+      "sha256": "af1e38bb754aa19683fe0292717c35a62be90b5a7de75a273ce4e27819800ff8",
+      "page": "/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
       }
     },
     {
@@ -8892,13 +9327,35 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-20T04-50-54-615Z-739d0700c467c4ba--news-2026-12-19-gpt-live-1-2-with-full-duplex-video--high-contrast--mobile.png",
-      "sha256": "9095e99a1a50c6ad2c87b79fa56cd17a352bc81314b0bb9805244c897ef60cc3",
-      "page": "/news/2026-12-19/gpt-live-1-2-with-full-duplex-video/",
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects--high-contrast--mobile.png",
+      "sha256": "a13c1202d66a499f6b478f32e1c034e083d541d35ecec8d925cd20c25c57f2cd",
+      "page": "/projects/",
       "state": "page",
       "inspection": {
         "mode": "manual",
-        "reviewer": "claude-code session 431 main agent"
+        "reviewer": "Claude S432"
+      }
+    },
+    {
+      "theme": "high-contrast",
+      "observedTheme": {
+        "stored": "high-contrast",
+        "root": "high-contrast",
+        "body": "high-contrast"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-20T09-01-59-833Z-a0b1df0410a54653--projects-sparkraid--high-contrast--mobile.png",
+      "sha256": "19e836cac8461dbc7ab90c5d85f7ca9bc191dbbf778080ffecf9690a114cd7c6",
+      "page": "/projects/sparkraid/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Claude S432"
       }
     }
   ]
