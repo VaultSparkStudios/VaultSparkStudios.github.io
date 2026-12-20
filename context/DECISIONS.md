@@ -1701,3 +1701,19 @@ The Studio Owner approved D-S429.5 for Website staging only, relayed by Obelisk 
 ### D-S431.1 The Studio Owner approved tonight's promotion steps
 
 The Studio Owner approved three steps for the Session 431 candidate: opening the sign-in windows; giving their staging account temporary investor access with a sample update, removed afterward; and starting the production Worker and Pages releases once the staging sign-ins pass. The approval does not cover a later candidate or a change to sign-in code.
+
+### D-S431.2 No staging installation on an overloaded server
+
+The independent review approved the search backend plan but advised waiting for disk wait under 20 percent and ten staging requests in a row under two seconds. Those conditions did not hold together before the latest sensible start, 04:00 UTC. A failed apply uses up the plan and a container slot and reloads the gateway every staging service shares. The plan was left unused.
+
+### D-S431.3 Another project’s build was left running
+
+A StatVault build kept running after the process that started it ended. Stopping it belonged to the Studio Owner, who was asked and had not answered. Both projects were told instead.
+
+### D-S431.4 Public content released on its own
+
+The Studio Owner asked for a direct push and a full production deployment. The content release carries public pages and feeds and leaves scripts, account pages and the Worker at 69b4772b1. Staging served commit ca3845c1c, whose release files differ from the candidate only in generated dates, measurements and whitespace. The hold on application code is unchanged.
+
+### D-S431.5 Screenshot comparison position
+
+The Oracle section is compared at a fixed fractional scroll position because its approved images share one. The 1.5 percent tolerance and the approved images did not change.

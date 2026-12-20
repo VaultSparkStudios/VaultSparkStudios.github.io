@@ -1,4 +1,17 @@
+## Session 431 — December 19, 2026
 
+Waves: 1 Recovery. 2 Audit. 3 Statistics alarm and IGNIS feed. 4 Candidate. 5 Main. 6 Staging and application (not done). 7 Production content. 8 Closeout.
+
+- [x] Session 430 record, statistics alarm, IGNIS projection, Oracle screenshot position, hosted checks, main and the production content release.
+- [ ] Promote the application. Needs a calm staging server, a window between Desk publications, two owner sign-ins and a new approval.
+- [ ] Get a quiet period from StatVault image builds before the next window. Reported to StatVault and Studio Ops.
+- [ ] [SIL] Check staging server load before preparing a candidate.
+- [ ] Make the local Linux screenshot check a command that runs before each release tag.
+- [ ] Keep the Discovery button on one header row with wide fonts, then refresh the desktop images.
+- [ ] Retire old staging search containers. Each candidate adds one.
+- [ ] Stop the games and membership phone screenshots from needing a retry.
+- [ ] Fix the CSP probe crash on Windows.
+- [ ] Run the full build on the merged tree inside the merge script.
 
 ## Session 429 — December 17, 2026
 
@@ -12,12 +25,12 @@ Waves: 1 Desk reports, votes and corrections. 2 Footers. 3 Stats freshness. 4 Pr
 - [x] Show a stale stats feed as stale when it is read.
 - [x] Describe StatVault without a retired rating name.
 - [x] Keep the phone consent sheet clear of the homepage invite link.
-- [ ] Decide whether staging sign-in gets its own identity service. It uses the production service today. Studio Owner decision.
+- [x] Decide whether staging sign-in gets its own identity service. Approved for staging only on December 18 (D-S430.2). The switch follows the production promotion.
 - [ ] Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 - [ ] Publish the stats feed on its own daily schedule so it cannot wait for a release.
 - [ ] Review one live-model Desk report each week for fair paraphrase and clear writing.
-- [ ] [SIL] Run the live-model rehearsal before any change to Desk writing rules is released.
-- [ ] [SIL] Fail the stats check when the served feed is older than twice its promised refresh.
+- [ ] [SIL:1] Run the live-model rehearsal before any change to Desk writing rules is released.
+- [x] [SIL] Fail the stats check when the served feed is older than twice its promised refresh. The daily monitor does this since Session 431.
 - [ ] Trace growth of local staging archives and expire only packages proven disposable. No deletion was made.
 ## Session 428 — December 15, 2026
 

@@ -1,4 +1,24 @@
-# Latest handoff — Session 430 (recovered)
+# Latest handoff — Session 431
+
+## Where We Left Off (Session 431)
+
+- Shipped: 4 improvements in 3 groups: statistics alarm, IGNIS status feed, release checks (Oracle screenshot comparison, Session 430 record).
+- Tests: E2E 766 passed and 1 flaky, Lighthouse and Accessibility passed, mobile 215 passed.
+- Deploy: public content is on production (run 50579638919). The application promotion is pending. Staging serves the base commit ca3845c1c.
+
+## Session 431 — December 19, 2026
+
+Intent: a full arc, a direct push to main, and full deployment to staging and production. Outcome: partial.
+
+Production content release 50579638919 promoted 1368 public files from candidate 3c3ef5093 (tag release-s431-website-3c3ef50). Application code, scripts, account pages and the Worker stay at 69b4772b1. The application promotion did not happen. The shared staging server was overloaded by StatVault image builds from about 23:45 UTC until after 04:00 UTC on December 20, apart from a short gap near 03:50 UTC, so the candidate could not be installed on staging safely before the next Desk publication. No account sign-in was attempted.
+
+The search backend plan 57bf27d4 was reviewed and never applied. It belongs to candidate 3c3ef5093; a new candidate needs a new one. A failed apply uses up the plan and a container slot, which is why it was not tried on a loaded server.
+
+Next: plan the window with StatVault paused, confirm the Studio Owner’s time first, then prepare a fresh candidate. Full steps and tool paths are in docs/S431_CODEX_HANDOFF.md.
+
+## Human Action Required
+
+- [ ] **Application promotion** — choose an evening with about three free hours after the 22:40 UTC Desk release and approve the promotion steps for the new candidate. Two sign-ins with an authenticator are needed, one on staging and one on production.
 
 ## Session 430 — December 18, 2026 (recovered record)
 

@@ -115,14 +115,15 @@
     {
       "id": 1,
       "executionLog": [
-        "The check was written and wired before this audit file existed. The premise was measured first, but the recorded premise gate ran after the change."
+        "The check was written and wired before this audit file existed. The premise was measured first, but the recorded premise gate ran after the change.",
+        "The daily monitor fails when the served statistics feed is overdue. Production content run 50579638919 refreshed the feed."
       ],
       "slug": "served-stats-alarm",
       "axis": "observability-honesty",
       "impact": 7,
       "innovation": 6,
       "effortHours": 1,
-      "status": "pending",
+      "status": "shipped",
       "title": "Fail a daily check when the public statistics feed is overdue",
       "why": "Production served a feed 43.1 hours old at 21:08 UTC on December 19 against a promised 24-hour refresh. The repository copy was current, so every existing check passed.",
       "recipe": "Add scripts/check-served-stats-age.mjs, run it last in the daily CI Health Monitor and run its self-test in the build check.",
@@ -211,7 +212,9 @@
     },
     {
       "id": 3,
-      "executionLog": [],
+      "executionLog": [
+        "Not done. The shared staging server was overloaded by StatVault image builds, so the candidate was not installed and no sign-in was attempted. Main has the candidate and public content is on production."
+      ],
       "slug": "application-promotion",
       "axis": "security",
       "impact": 10,
@@ -261,13 +264,15 @@
     },
     {
       "id": 4,
-      "executionLog": [],
+      "executionLog": [
+        "Session 430 is recorded in the handoff, work log, current state, decisions and improvement log."
+      ],
       "slug": "recover-s430-record",
       "axis": "sil-debt",
       "impact": 7,
       "innovation": 4,
       "effortHours": 0.5,
-      "status": "pending",
+      "status": "shipped",
       "title": "Record what Session 430 did",
       "why": "Session 430 pushed two commits, installed a candidate on staging and ended without a session record.",
       "recipe": "Write the missing handoff, work log, status and score entries from the commits and the local run notes.",
@@ -443,13 +448,15 @@
     },
     {
       "id": 8,
-      "executionLog": [],
+      "executionLog": [
+        "The reviewed projection of December 15 is published with its own source date. It reached production in content run 50579638919."
+      ],
       "slug": "ignis-status-projection",
       "axis": "ai-intelligence",
       "impact": 6,
       "innovation": 4,
       "effortHours": 1,
-      "status": "pending",
+      "status": "shipped",
       "title": "Publish the current IGNIS platform projection",
       "why": "The live IGNIS status feed carries a source date of August 11. IGNIS sent a versioned public projection dated December 15.",
       "recipe": "Verify the projection hash from the named IGNIS commit, feed it to the existing builder and keep its own source date as the freshness clock.",

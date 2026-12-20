@@ -1,3 +1,13 @@
+## Session 431 — December 19, 2026
+
+The public statistics feed and the IGNIS status feed are current on production again. Production content release 50579638919 promoted 1368 public files from candidate 3c3ef5093 (tag release-s431-website-3c3ef50). Application code, scripts, account pages and the Worker stay at 69b4772b1.
+
+The daily monitor now fails when the served statistics feed is overdue. The IGNIS status feed uses the projection IGNIS reviewed on December 15 and keeps its own source date. Platform health is unknown in that projection, so the page shows a dash.
+
+Candidate 3c3ef5093 passed E2E 50561564730, Lighthouse 50561567174 and Accessibility 50561569577 on the first attempt, plus 215 mobile checks and a review of 28 captures. It is on main through merge f47078927. Staging serves this session’s base commit, ca3845c1c. The released files differ from that commit only in generated dates, measurements and whitespace.
+
+The application promotion did not happen. The shared staging server was overloaded by StatVault image builds from about 23:45 UTC until after 04:00 UTC on December 20, apart from a short gap near 03:50 UTC, so the candidate could not be installed on staging safely before the next Desk publication. No account sign-in was attempted.
+
 ## Session 430 — December 18, 2026 (recovered record)
 
 Session 430 prepared the full application promotion and stopped before the account sign-ins. Candidate eedc8b05a (tag release-s430-website-eedc8b0) refreshed the staging admission pins and recorded desktop and mobile review. E2E 50410187577, Lighthouse 50410192838, Accessibility 50410198287 and the staging browser checks 50414206688 passed. The candidate was installed on staging at 23:54 UTC and merged to main as d2dea0583.

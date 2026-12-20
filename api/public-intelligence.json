@@ -132,27 +132,31 @@
       "config/project-waitlists.json"
     ]
   },
-  "generatedAt": "2026-12-19T22:28:59.894Z",
+  "generatedAt": "2026-12-20T04:30:12.756Z",
   "project": {
     "name": "VaultSparkStudios.github.io",
     "slug": "vaultsparkstudios-website",
     "status": "live",
     "health": "yellow",
     "vaultStatus": "SPARKED",
-    "currentSession": 430,
-    "lastUpdated": "2026-12-19",
-    "currentFocus": "Verify member and investor access on staging, then promote the reviewed application",
-    "nextMilestone": "Verify both account journeys on staging, promote the reviewed application and repeat the checks on production. Then move staging to its own identity service, which the Studio Owner approved for staging only.",
+    "currentSession": 431,
+    "lastUpdated": "2026-12-20",
+    "currentFocus": "Promote the reviewed application after member and investor access checks on staging",
+    "nextMilestone": "Run one release window on a calm staging server: install a fresh candidate, verify both account journeys, promote the application and repeat the checks on production. Then move staging to its own identity service, which the Studio Owner approved for staging only.",
     "ignis": {
-      "score": 45695,
+      "score": 44647,
       "grade": "FORGE",
-      "lastComputed": "2026-12-07"
+      "lastComputed": "2026-12-20"
     }
   },
   "pulse": {
     "now": [],
     "next": [],
-    "shipped": []
+    "shipped": [
+      "Shipped: 4 improvements in 3 groups: statistics alarm, IGNIS status feed, release checks (Oracle screenshot comparison, Session 430 record).",
+      "Tests: E2E 766 passed and 1 flaky, Lighthouse and Accessibility passed, mobile 215 passed.",
+      "Deploy: public content is on production (run 50579638919). The application promotion is pending. Staging serves the base commit ca3845c1c."
+    ]
   },
   "consumerChangelog": [
     {
@@ -277,7 +281,7 @@
     }
   ],
   "stats": {
-    "sessionsCompleted": 430,
+    "sessionsCompleted": 431,
     "liveProjects": 3,
     "projectsInForge": 18,
     "activeEdgeFunctions": 16,
@@ -294,16 +298,16 @@
     "silCategories": {
       "devHealth": 91,
       "alignment": 87,
-      "momentum": 88,
+      "momentum": 84,
       "engagement": 74,
-      "process": 76,
+      "process": 77,
       "coherence": 84,
       "security": 86,
       "ecosystem": 86,
-      "capital": 75,
-      "automation": 91,
-      "total": 838,
-      "updatedSession": 429
+      "capital": 74,
+      "automation": 92,
+      "total": 835,
+      "updatedSession": 431
     },
     "sealedNextRevealAt": null
   },

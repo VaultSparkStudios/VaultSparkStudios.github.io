@@ -996,3 +996,11 @@ Session 430 prepared the full application promotion and stopped before the accou
 No account sign-in was attempted and nothing was promoted. Production application code stayed at 69b4772b1. The full build check never finished: it stopped at step 174 of 570 on the capture receipts, so the later steps did not run. The receipts were then recorded again, and the check was not repeated on the final commit.
 
 Scheduled Desk publications have written to staging since, so that installation can no longer be promoted. The session ended without a record. This entry was written from its commits, hosted runs and local run notes.
+
+## Session 431 — December 19, 2026
+
+Recovered Session 430, then ran the audit: eight items, four selected, four deferred with reasons. Three of the four selected items are done. The application promotion is not.
+
+Three candidates were built. The first failed the hosted phone screenshot of the Oracle section by one pixel row. The second fixed phones but failed one desktop screenshot by 278 pixels over the limit. The third compares the section at the fractional position the approved images share and passed every hosted check on the first attempt. A local Linux container reproduced the hosted counts exactly, which made the third fix provable before tagging.
+
+Staging server load stopped the installation. Disk wait was 70 to 79 percent for hours while StatVault image builds ran. It dropped for about ten minutes near 03:50 UTC, then the next build raised it to 76 percent again. No other project’s process was stopped. Production content release 50579638919 promoted 1368 public files from candidate 3c3ef5093 (tag release-s431-website-3c3ef50). Application code, scripts, account pages and the Worker stay at 69b4772b1.

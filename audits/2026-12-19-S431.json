@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.3",
+  "session": 431,
+  "date": "2026-12-19",
+  "agent": "claude-code",
+  "candidate": "3c3ef50931fdd454d8fa06d92ba390ed38c61c7e",
+  "releaseTag": "release-s431-website-3c3ef50",
+  "mainLanding": "f47078927e",
+  "scope": "Session 430 recovery, statistics freshness alarm, IGNIS status projection, release candidate, production content release",
+  "intentOutcome": "Partial",
+  "hostedChecks": [
+    {
+      "name": "E2E Test Suite",
+      "run": 50561564730,
+      "conclusion": "success"
+    },
+    {
+      "name": "Lighthouse CI",
+      "run": 50561567174,
+      "conclusion": "success"
+    },
+    {
+      "name": "Accessibility Audit",
+      "run": 50561569577,
+      "conclusion": "success"
+    }
+  ],
+  "mobilePassed": 215,
+  "visualReview": 28,
+  "staging": {
+    "servedCommit": "ca3845c1c8eb1f9a7146df6a1e1cf07f1746681c",
+    "candidateInstalled": false,
+    "searchBackendPlanApplied": false,
+    "releaseFilesDifferingFromStagedCommit": 92,
+    "differenceKind": "generated dates, measurements and whitespace",
+    "browserPreflightOnCandidate": false,
+    "manualSigninAttempted": false
+  },
+  "production": {
+    "application": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
+    "lane": "content",
+    "contentRun": 50579638919,
+    "contentPathsPromoted": 1368,
+    "completedAt": "2026-12-20T04:22:25Z",
+    "verification": "All 47 sampled files on the Pages origin match the candidate, and the public domain serves the new statistics and IGNIS feeds."
+  },
+  "accountJourneysVerified": false,
+  "applicationPromoted": false,
+  "earlierCandidates": [
+    {
+      "candidate": "de66f4b436",
+      "outcome": "Hosted phone screenshot of the Oracle section was off by one pixel row."
+    },
+    {
+      "candidate": "3e4b0a708a",
+      "outcome": "E2E 50557963428 failed one desktop screenshot: 15,638 differing pixels against a limit of 15,360."
+    }
+  ],
+  "remaining": "Install a fresh candidate on a calm staging server, verify both account journeys, promote the application, then switch staging to its own identity service."
+}

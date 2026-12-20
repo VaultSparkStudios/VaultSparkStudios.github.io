@@ -12,7 +12,7 @@
   "localPath": null,
   "github": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io",
   "liveUrl": "https://vaultsparkstudios.com/",
-  "currentFocus": "Verify member and investor access on staging, then promote the reviewed application",
+  "currentFocus": "Promote the reviewed application after member and investor access checks on staging",
   "cardRelease": {
     "status": "verified",
     "sourceCommit": "62b04b592f5e682180197ea28da2d5c8c3cf7827",
@@ -22,19 +22,20 @@
     "remainingArcComplete": false
   },
   "publicNote": "See the membership page for current plans, benefits and account-access availability.",
-  "nextMilestone": "Verify both account journeys on staging, promote the reviewed application and repeat the checks on production. Then move staging to its own identity service, which the Studio Owner approved for staging only.",
+  "nextMilestone": "Run one release window on a calm staging server: install a fresh candidate, verify both account journeys, promote the application and repeat the checks on production. Then move staging to its own identity service, which the Studio Owner approved for staging only.",
   "blockers": [
-    "Production application code stays at 69b4772b1 until both account journeys pass on the exact candidate. The Studio Owner must sign in for those checks."
+    "Production application code stays at 69b4772b1 until both account journeys pass on the exact candidate. The Studio Owner must sign in for those checks.",
+    "StatVault image builds overload the shared staging server. A release window needs them paused or finished."
   ],
-  "lastUpdated": "2026-12-19",
-  "currentSession": 429,
+  "lastUpdated": "2026-12-20",
+  "currentSession": 431,
   "truthAuditStatus": "yellow",
-  "truthAuditLastRun": "2026-12-17",
-  "silScore": 838,
-  "silAvg3": 832,
-  "silVelocity": 2,
+  "truthAuditLastRun": "2026-12-20",
+  "silScore": 835,
+  "silAvg3": 834,
+  "silVelocity": 4,
   "silDebt": "flat",
-  "silLastSession": 429,
+  "silLastSession": 431,
   "stagingUrl": "https://website.staging.vaultsparkstudios.com",
   "stagingType": "hetzner",
   "testingSurfaces": [
@@ -80,12 +81,12 @@
     }
   ],
   "vaultStatus": "SPARKED",
-  "ignisScore": 45695,
-  "ignisScoreDelta": 33,
+  "ignisScore": 44647,
+  "ignisScoreDelta": -1048,
   "ignisGrade": "FORGE",
-  "ignisLastComputed": "2026-12-07",
-  "entropyScore": 0.202,
-  "entropyLastComputed": "2026-12-15",
+  "ignisLastComputed": "2026-12-20",
+  "entropyScore": 0.213,
+  "entropyLastComputed": "2026-12-20",
   "sessionMode": "founder",
   "sessionModeAutoShiftedAt": "2026-11-11T00:21:30.193Z",
   "silRubricVersion": "3.0",
@@ -93,26 +94,26 @@
   "silCategoriesV3": {
     "devHealth": 91,
     "creativeAlignment": 87,
-    "momentum": 88,
+    "momentum": 84,
     "engagement": 74,
-    "processQuality": 76,
+    "processQuality": 77,
     "crossRepoCoherence": 84,
     "securityPosture": 86,
     "ecosystemIntegration": 86,
-    "capitalEfficiency": 75,
-    "automationCoverage": 91
+    "capitalEfficiency": 74,
+    "automationCoverage": 92
   },
-  "silCategoriesUpdatedSession": 429,
+  "silCategoriesUpdatedSession": 431,
   "silScoreV3MigratedAt": "2026-04-21",
   "doctorScore": {
     "date": "2026-12-20",
-    "passing": 12,
-    "warning": 3,
+    "passing": 13,
+    "warning": 2,
     "failing": 2,
     "blockingFailing": 0,
     "advisoryFailing": 2,
     "total": 17,
-    "score": 71,
+    "score": 76,
     "checks": [
       {
         "id": "manifest",
@@ -186,8 +187,8 @@
       },
       {
         "id": "ignis",
-        "pass": false,
-        "warn": true,
+        "pass": true,
+        "warn": false,
         "driftClass": "derived-stale",
         "blocking": false
       },
@@ -255,7 +256,7 @@
     "docs/visual-qa/SPARK_HELD_MEMBERSHIP.json"
   ],
   "truthGenome": "23/25",
-  "lastSessionSummary": "Desk stories now open with an independent Studio report: a short recap, then what happened, who it affects, how the sides read it, what is unknown and what comes next, each paragraph linked to the source passages behind it. Fifteen stories from December 11 to 17 carry full reports. Fourteen carry dated public corrections after a recheck against their sources. Two stories carry a persona vote taken with one separate model call per persona. Every footer now reaches every public page, and the phone consent sheet no longer covers the invite link.",
+  "lastSessionSummary": "Production statistics and the IGNIS status feed are current again, and the daily monitor fails when the statistics feed is overdue. Production content release 50579638919 promoted 1368 public files from candidate 3c3ef5093 (tag release-s431-website-3c3ef50). Application code, scripts, account pages and the Worker stay at 69b4772b1. The application promotion did not happen because the shared staging server was overloaded.",
   "runtimeUrl": "https://vaultsparkstudios.com/",
   "sessionShellHygiene": {
     "session": 426,
@@ -272,13 +273,13 @@
     "validation": "S395 served-text parity requires complete nonempty exactly-once coverage, committed redirect status/destination and strict CLI admission. Focused fixtures3/3, self-test19/19, existing regressions9/9 and independent review pass. The earlier actual npm full build/postbuild26/26 is retained as preintegration evidence. Fresh integrated36-node native-owner closure, declared news checks and two complete 545/545 runs plus current staging11/11 pass;84 manually inspected news captures across7themes at1440/390px and215 automated device probes retain their stated limits. Retired8442f8f4 failed hosted compliance atstep143 because WORK_LOG measured251KB against the250KB cap; native rotation moved0 for session-first headings, so older history was archived verbatim before corrected candidate16f6938f. Normal full production candidate c931cc736f70b524509378c1e35e1a69e8b3927d (run 39650067973) is verified by hosted checks, provider identity, both build stamps, complete served text,65 critical leaves on Pages/apex and exactly12 incoming news-image variants on both origins. This does not certify all binary assets. Original premise timing remains nonpassing; original baseline trace/context usage is unmeasured. Existing identity and field-vitals holds remain separate; no measured visitor or performance gain is claimed.",
     "releaseEvidence": "docs/RELEASE_S395.json"
   },
-  "lastSession": 429,
+  "lastSession": 431,
   "sessionState": {
     "version": 1,
-    "durableSession": 429,
-    "currentFocus": "Verify member and investor access on staging, then promote the reviewed application",
-    "nextMilestone": "Verify both account journeys on staging, promote the reviewed application and repeat the checks on production. Then move staging to its own identity service, which the Studio Owner approved for staging only.",
-    "lastSessionSummary": "Desk stories now open with an independent Studio report: a short recap, then what happened, who it affects, how the sides read it, what is unknown and what comes next, each paragraph linked to the source passages behind it. Fifteen stories from December 11 to 17 carry full reports. Fourteen carry dated public corrections after a recheck against their sources. Two stories carry a persona vote taken with one separate model call per persona. Every footer now reaches every public page, and the phone consent sheet no longer covers the invite link."
+    "durableSession": 431,
+    "currentFocus": "Promote the reviewed application after member and investor access checks on staging",
+    "nextMilestone": "Run one release window on a calm staging server: install a fresh candidate, verify both account journeys, promote the application and repeat the checks on production. Then move staging to its own identity service, which the Studio Owner approved for staging only.",
+    "lastSessionSummary": "Production statistics and the IGNIS status feed are current again, and the daily monitor fails when the statistics feed is overdue. Production content release 50579638919 promoted 1368 public files from candidate 3c3ef5093 (tag release-s431-website-3c3ef50). Application code, scripts, account pages and the Worker stay at 69b4772b1. The application promotion did not happen because the shared staging server was overloaded."
   },
   "s378RecordRecovery": {
     "date": "2026-10-14",
@@ -290,10 +291,10 @@
     "behaviorChanged": false
   },
   "currentBuildState": "content released; application held",
-  "currentBuildNote": "S429 release results: audits/2026-12-17-S429.json.",
-  "lastDeploySession": 429,
-  "lastDeployStatus": "Staging serves 46866c834 from install 20261218020804. Production content was released from the same tag in run 50210434335 (1,331 paths): Desk reports, votes, corrections, footers, stylesheet and statistics data. Production application code stays at 69b4772b1; scripts and account pages changed in S429 are held until both account journeys pass on staging.",
-  "silAvg5": 824.2,
+  "currentBuildNote": "S431 release results: audits/2026-12-19-S431.json.",
+  "lastDeploySession": 431,
+  "lastDeployStatus": "Production content release 50579638919 promoted 1368 public files from candidate 3c3ef5093 (tag release-s431-website-3c3ef50). Application code, scripts, account pages and the Worker stay at 69b4772b1. Staging serves ca3845c1c. Scripts and account pages are held until both account journeys pass on staging.",
+  "silAvg5": 832,
   "lastReleaseAcceptance": {
     "session": 408,
     "candidate": "0105e464678997b2e3f180448e6bcef5a46d4ce1",
@@ -303,12 +304,12 @@
     "ogWorkerVersion": "e4b3070a-1090-49aa-b99d-d7ef44f6c192",
     "verifiedAt": "2026-11-03T03:38:48.399Z"
   },
-  "truthAuditSummary": "Staging serves 46866c834 from install 20261218020804. Production content was released from the same tag in run 50210434335 (1,331 paths): Desk reports, votes, corrections, footers, stylesheet and statistics data. Production application code stays at 69b4772b1; scripts and account pages changed in S429 are held until both account journeys pass on staging.",
+  "truthAuditSummary": "Production content release 50579638919 promoted 1368 public files from candidate 3c3ef5093 (tag release-s431-website-3c3ef50). Application code, scripts, account pages and the Worker stay at 69b4772b1. Staging serves ca3845c1c.",
   "currentVerification": {
-    "session": 428,
-    "state": "public-staging-verified",
-    "candidate": "d23d3d5fc89729152fef391647e4773f3bfc2ea0",
-    "evidence": "audits/2026-12-15-S428.json"
+    "session": 431,
+    "state": "content-released-application-held",
+    "candidate": "3c3ef50931fdd454d8fa06d92ba390ed38c61c7e",
+    "evidence": "audits/2026-12-19-S431.json"
   },
   "metadataPublication": {
     "session": 408,
@@ -334,12 +335,12 @@
     "completedAt": "2026-11-03T03:46:51.947Z",
     "detail": "This invocation completed fresh startup/audit, five selected outcomes, native closeout, exact candidate checks, full Pages and OG deployment, complete served parity and publisher restoration. Native goal completion follows final record reachability."
   },
-  "velocity": 2,
+  "velocity": 4,
   "arcProgress": {
-    "session": 428,
-    "phase": "native-staging-acceptance-pending",
-    "releaseEvidence": "audits/2026-12-15-S428.json",
-    "candidate": "d23d3d5fc89729152fef391647e4773f3bfc2ea0"
+    "session": 431,
+    "phase": "application-promotion-pending",
+    "releaseEvidence": "audits/2026-12-19-S431.json",
+    "candidate": "3c3ef50931fdd454d8fa06d92ba390ed38c61c7e"
   },
   "ignisLastScored": "2026-12-07",
   "historicalTests": {
@@ -395,14 +396,14 @@
   "silProtocolVelocity": 3,
   "protocolVelocity": 3,
   "silSparkline": [
-    800,
     791,
     810,
     824,
     829,
     829,
     829,
-    838
+    838,
+    835
   ],
   "recoveryHistoricalFullSuite": {
     "testsSession": 407,
@@ -423,11 +424,11 @@
     "failed": 0,
     "scope": "unit command only; not full build or release acceptance"
   },
-  "silAvg10": 825.8,
+  "silAvg10": 818.4,
   "closeoutDisposition": {
-    "session": 428,
-    "date": "2026-12-15",
-    "state": "Partial release pending account checks"
+    "session": 431,
+    "date": "2026-12-19",
+    "state": "Content released; application promotion pending"
   },
   "deskRecovery": {
     "session": 419,

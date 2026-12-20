@@ -8,12 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 8 totals): 799 · 800 · 791 · 810 · 824 · 829 · 829 · 829
-Avgs — 3: 829 | 5: 824.2 | Longer windows unmeasured
-Velocity trend: → | Protocol velocity: → | Debt: →
+Sparkline (last 8 totals): 791 · 810 · 824 · 829 · 829 · 829 · 838 · 835
+Avgs — 3: 834 | 5: 832 | 10: 818.4 | Longer windows unmeasured
+Velocity trend: ↑ | Protocol velocity: → | Debt: ↑
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-15 | Session 428 | Total: 829/1000
-  └ Staging checked. Production application verification remains open.
+Last session: 2026-12-19 | Session 431 | Total: 835/1000
+  └ Public content released. Application promotion remains open.
 ─────────────────────────────────────────────────────────────────────
 <!-- rolling-status-end -->
 
@@ -2759,3 +2759,36 @@ Not scored. The session did not close out, so the Session 429 score stands until
 **What to keep:** the rehearsed tools took a new candidate from anchor to verified staging installation in about 70 minutes.
 
 **What to change:** the owner’s sign-in time was not confirmed before the installation, and the next Desk publication made the work unusable. Confirm the sitting first, then install.
+
+## Session 431 — December 19, 2026
+
+**Total:** 835/1000
+
+The statistics alarm and the IGNIS feed are finished, and production content is current. The application promotion missed its window for a second session, so momentum and cost drop. Process rises by one because a lost session was recovered and the plan was held back when its conditions failed. Automation rises by one for the alarm.
+
+| Category | Score |
+|---|---|
+| Dev Health | 91 |
+| Creative Alignment | 87 |
+| Momentum | 84 |
+| Engagement | 74 |
+| Process Quality | 77 |
+| Cross-Repo Coherence | 84 |
+| Security Posture | 86 |
+| Ecosystem Integration | 86 |
+| Capital Efficiency | 74 |
+| Automation Coverage | 92 |
+
+**Top win:** production statistics are current and the monitor fails when they are not.
+
+**Top gap:** staging server load was measured after the candidate was ready. It decided the evening.
+
+**Intent outcome:** Partial. Main and production content are done. The staging installation and the application promotion are not.
+
+**Brainstorm**
+
+1. Read staging server load before preparing a candidate, and stop early if image builds are running. High probability.
+2. Agree on a quiet period with every project that builds on the shared server, so a release window is reserved. Medium probability.
+3. Turn the local Linux screenshot check into a command that runs before a release tag. High probability.
+
+Items 1 and 3 are on the task board.

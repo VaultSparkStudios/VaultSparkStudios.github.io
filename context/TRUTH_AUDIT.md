@@ -2211,3 +2211,11 @@ Staging sign-in was recorded as an isolated rehearsal. It uses the production id
 Report checks prove that numbers, quotations and sources exist in the captured pages. They do not prove that a paraphrase is fair. One rehearsal sentence misread a model name as a measurement and still passed.
 
 The first full check run in this session had 15 failures out of 573 steps. Release results for this session are recorded in audits/2026-12-17-S429.json and docs/S429_CODEX_HANDOFF.md.
+
+## Session 431 — December 19, 2026
+
+Production served a statistics feed dated December 18 at 02:03 UTC and described it as refreshed daily. It is current again since content run 50579638919, and the daily monitor now fails when it is overdue. The feed still depends on a release, so it can go stale again.
+
+Production application code is 69b4772b1 and staging serves ca3845c1c. The candidate 3c3ef5093 was never installed on staging, so staging proof for the content release is the base commit plus a list of the 92 files that differ. All 47 sampled files on the Pages origin match the candidate, and the public domain serves the new statistics and IGNIS feeds.
+
+An early local screenshot proof in this session was wrong: it compared against images made with the change under test. It was replaced by a comparison with the approved Linux images.
