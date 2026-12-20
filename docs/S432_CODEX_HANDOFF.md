@@ -10,13 +10,16 @@ Final state: Production content release 50612165141 promoted 1369 public files f
 
 ## Application window
 
-1. Agree the time with the Studio Owner first. The window must fit between two Desk publications (06:07, 12:07, 18:07 and 22:07 UTC) and takes about three hours. The staging role keys expire December 22 at 20:13 UTC.
-2. Run `npm run check:staging-load`. Do not start while image builds run.
-3. Build a fresh candidate on the main commit that carries the last Desk edition. Read the Studio Ops file pins again: they changed after Session 431.
-4. Deploy the base commit to staging, then prepare a new search backend plan from that receipt. The plan made in Session 431 cannot be reused.
-5. Install, verify, then both staging sign-ins, the production Worker and Pages releases, and the production sign-in.
+Rehearsed on December 20 at 11:11 UTC without writing to staging. The Studio Ops file pins have no drift, the approved browser is unchanged, the installed bindings match, and the search backend plan accepts the current staging receipt.
 
-The stage scripts are in `.cache/S431/` (stage1 to stage6) and the plan is `.cache/S429/WINDOW_PLAN.md`. Session 432 tools are in `.cache/S432/`: `rest.mjs` and `gates.mjs` run all 575 build checks in about five minutes, `evidence-run.sh` takes the captures and mobile audit, `lane.sh` runs the content release checks.
+1. Agree the time with the Studio Owner first. The window must fit between two Desk publications (06:07, 12:07, 18:07 and 22:07 UTC). Preparation takes about two and a half hours and the sign-ins about one and a half. The staging role keys expire December 22 at 20:13 UTC.
+2. Start the session and keep a copy of its lock in `.cache/s433/keep/session-lock.bak`. The Stop hook clears the lock when a turn ends.
+3. Run the scripts in `.cache/s433/window/` in order, each with the log folder `.cache/s433/window`: stage0 (base on staging), stage1 (candidate), stage2 (captures, then look at them), stage3 (evidence, tag, hosted checks), stage4 (backend plan), an independent review and `write-root-review.mjs`, stage5 (apply and package), stage6 (main). Another session number needs `node .cache/S432/port-stages.mjs <session>`.
+4. Then both staging sign-ins, the production Worker and Pages releases, and the production sign-in.
+
+There is room for exactly one new search backend on the staging server, so a failed stage5 ends the window. The base deployment now comes first, because the plan must match what staging serves. Stage3 scans every tracked file for secrets. The earlier version scanned staged files only, which is nothing after a commit.
+
+Session 432 tools are in `.cache/S432/`: `gates.mjs` and `rest.mjs` run all 575 build checks in about five minutes, and `lane.sh` runs the content release checks.
 
 ## Waiting for the Studio Owner
 
