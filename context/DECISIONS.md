@@ -1735,3 +1735,5 @@ Sending the statistics feed with every Desk release needs two more names in a fi
 ### D-S432.4 Public content released on its own
 
 The Studio Owner asked for a direct push and a full production deployment. The content release carries public pages and feeds. Application code is held at 69b4772b1, because its promotion needs two sign-ins that only the Studio Owner can make.
+
+**Session 432 addendum, D-S432.5: the base deployment comes first in the application window.** The search backend plan must match what staging serves, so the base commit is deployed before the candidate is built. One backend slot is left on the staging server, so a failed installation ends the window.

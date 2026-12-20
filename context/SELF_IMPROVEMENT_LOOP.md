@@ -2825,3 +2825,5 @@ Coherence rises by three because the public list now follows the Studio Ops cont
 3. Agree a fixed weekly sign-in time with the Studio Owner, so a release window is planned around it. Medium probability.
 
 Items 1 and 2 are on the task board.
+
+**Session 432 addendum.** The score stays at 840. The window rehearsal caught a release step that could pass without checking anything. Lesson: a release check must fail when it examined no files.
