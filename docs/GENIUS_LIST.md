@@ -1,6 +1,6 @@
 # Genius Hit List — Session 429
 
-Generated: 2026-12-18
+Generated: 2026-12-20
 Project: `VaultSparkStudios.github.io`
 Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and LATEST_HANDOFF.md
 
@@ -10,7 +10,7 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 - Health: **yellow**
 - Current SIL: **838/1000**
 - CI health: **check gh run list**
-- Current focus: Decide staging identity separation, then verify member and investor access
+- Current focus: Verify member and investor access on staging, then promote the reviewed application
 
 ## Strategic Read
 

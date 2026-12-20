@@ -1685,3 +1685,19 @@ A build-time freshness label stays "fresh" forever if publication stops. The sta
 ### D-S429.7 StatVault is described without a rating name
 
 ForgeRating is gone from the product and SignalRating is listed as retired, so public copy says "its own player rating model".
+
+## Session 430 — December 18, 2026 (recovered record)
+
+### D-S430.1 The promotion window keeps the production identity service
+
+The Studio Owner chose to keep the production identity service for the staging sign-ins of the application promotion, and to run the promotion in one evening window between Desk publications.
+
+### D-S430.2 Staging may move to the staging identity service
+
+The Studio Owner approved D-S429.5 for Website staging only, relayed by Obelisk on December 18 (message 01KA5KAKMBF8A8D0522DEC3DE8). Production sign-in, accounts, billing and entitlements do not change. Obelisk asked for the switch after the production promotion, as a separate change. Both login routes change together, and Obelisk rechecks them before any benefit test.
+
+## Session 431 — December 19, 2026
+
+### D-S431.1 The Studio Owner approved tonight's promotion steps
+
+The Studio Owner approved three steps for the Session 431 candidate: opening the sign-in windows; giving their staging account temporary investor access with a sample update, removed afterward; and starting the production Worker and Pages releases once the staging sign-ins pass. The approval does not cover a later candidate or a change to sign-in code.

@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T01:05:19.247Z",
+  "generatedAt": "2026-12-20T01:13:42.759Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -34,7 +34,7 @@
       "value": 23,
       "unitOrDenominator": "public portfolio projects",
       "period": "current snapshot",
-      "computedAt": "2026-12-18T08:58:00.425Z",
+      "computedAt": "2026-12-19T23:26:00.963Z",
       "source": "/api/ecosystem-state.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/ecosystem-state.json",
@@ -43,7 +43,7 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-18T08:58:00.425Z",
+      "observedThrough": "2026-12-19T23:26:00.963Z",
       "freshnessState": "fresh",
       "category": "portfolio",
       "format": "integer",
@@ -55,7 +55,7 @@
       "value": 3,
       "unitOrDenominator": "projects marked SPARKED",
       "period": "current snapshot",
-      "computedAt": "2026-12-18T00:00:00.000Z",
+      "computedAt": "2026-12-20T00:00:00.000Z",
       "source": "/api/public-status.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/public-status.json",
@@ -64,8 +64,8 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-18T00:00:00.000Z",
-      "freshnessState": "stale",
+      "observedThrough": "2026-12-20T00:00:00.000Z",
+      "freshnessState": "fresh",
       "category": "portfolio",
       "format": "integer",
       "smallCountOk": true,
@@ -136,7 +136,7 @@
       "value": 18,
       "unitOrDenominator": "projects marked FORGE",
       "period": "current snapshot",
-      "computedAt": "2026-12-18T00:00:00.000Z",
+      "computedAt": "2026-12-20T00:00:00.000Z",
       "source": "/api/public-status.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/public-status.json",
@@ -145,8 +145,8 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-18T00:00:00.000Z",
-      "freshnessState": "stale",
+      "observedThrough": "2026-12-20T00:00:00.000Z",
+      "freshnessState": "fresh",
       "category": "portfolio",
       "format": "integer",
       "interpretation": "Work in development is counted separately from live SPARKED projects."
@@ -175,10 +175,10 @@
     {
       "id": "proof-freshness",
       "label": "Proof freshness",
-      "value": 78,
+      "value": 83,
       "unitOrDenominator": "percent of proof feeds fresh",
       "period": "current proof snapshot",
-      "computedAt": "2026-12-20T01:05:19.247Z",
+      "computedAt": "2026-12-20T01:13:42.759Z",
       "source": "/api/status-proof.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/status-proof.json",
@@ -187,19 +187,19 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-20T01:05:19.247Z",
+      "observedThrough": "2026-12-20T01:13:42.759Z",
       "freshnessState": "fresh",
       "category": "trust",
       "format": "percent",
-      "interpretation": "14 of 18 proof feeds are within their declared freshness windows; 4 are stale, not silently treated as green."
+      "interpretation": "15 of 18 proof feeds are within their declared freshness windows; 3 are stale, not silently treated as green."
     },
     {
       "id": "performance-samples-7d",
       "label": "Performance samples",
-      "value": 4,
+      "value": 2,
       "unitOrDenominator": "accepted anonymous route-performance observations",
       "period": "7 complete UTC days",
-      "computedAt": "2026-12-19T06:43:01.639Z",
+      "computedAt": "2026-12-20T01:12:58.925Z",
       "source": "/api/analytics-summary.json",
       "sourceType": "vaultspark-rum",
       "sourceDataset": "data/rum-history.ndjson",
@@ -208,14 +208,14 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-19",
+      "observedThrough": "2026-12-20",
       "freshnessState": "fresh",
       "category": "performance",
       "format": "integer",
       "privacySafe": true,
       "window": {
-        "start": "2026-12-12",
-        "endExclusive": "2026-12-19",
+        "start": "2026-12-13",
+        "endExclusive": "2026-12-20",
         "days": 7,
         "timezone": "UTC"
       },
@@ -225,7 +225,7 @@
   "breakdowns": {
     "portfolioStatus": {
       "source": "/api/public-status.json",
-      "computedAt": "2026-12-18T00:00:00.000Z",
+      "computedAt": "2026-12-20T00:00:00.000Z",
       "values": {
         "sparked": 3,
         "forge": 18,
@@ -234,10 +234,10 @@
     },
     "proofFreshness": {
       "source": "/api/status-proof.json",
-      "computedAt": "2026-12-20T01:05:19.247Z",
+      "computedAt": "2026-12-20T01:13:42.759Z",
       "values": {
-        "fresh": 14,
-        "stale": 4,
+        "fresh": 15,
+        "stale": 3,
         "total": 18
       }
     },
@@ -254,10 +254,6 @@
   },
   "history": {
     "performanceSamplesDaily": [
-      {
-        "day": "2026-11-19",
-        "samples": 2
-      },
       {
         "day": "2026-11-20",
         "samples": 3
@@ -328,7 +324,7 @@
       }
     ],
     "source": "/api/analytics-summary.json",
-    "computedAt": "2026-12-19T06:43:01.639Z",
+    "computedAt": "2026-12-20T01:12:58.925Z",
     "warning": "Performance samples are not an audience trend."
   },
   "reconciliation": {

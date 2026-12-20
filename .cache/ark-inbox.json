@@ -1,167 +1,152 @@
 {
-  "drainedAt": "2026-12-17T23:26:16.270Z",
+  "drainedAt": "2026-12-19T21:51:25.797Z",
   "slug": "vaultsparkstudios-website",
-  "count": 6,
+  "count": 7,
   "cargo": [
     {
-      "id": "01KA2N8E290D55C9A5CEEE632D",
-      "type": "canon-update",
-      "from": "studio-ops",
-      "shippedAt": "2026-12-17T19:21:55.950Z",
-      "payload": {
-        "canonId": "STUDIO-CANON-SNAPSHOT",
-        "title": "Studio Canon snapshot · 59 active entries",
-        "diff": "Run /start: apply pending propagation, drain this cargo, then refresh and check context/CANON_ADOPTION.md against the live Studio Canon.",
-        "decisionRef": "D-S259.5",
-        "canonHash": "4e6d58e99b24aed4cbd9d391576e7b9832c96b10264c25d0bbdb21791fd2b742",
-        "canonCount": 59,
-        "changedCanonIds": [
-          "CANON-042"
-        ],
-        "source": "docs/STUDIO_CANON.md",
-        "requiredStartAction": "node ../vaultspark-studio-ops/scripts/start-canon-sync.mjs --project . --json",
-        "requiredReview": "Review CANON-042 in the live Studio Canon and reconcile CANON_ADOPTION.md."
-      },
-      "msg": {
-        "v": 2,
-        "type": "decision",
-        "level": "P2",
-        "thread": "t-ebd3132282bfdfb1",
-        "due": "2026-12-24T19:21:55.950Z",
-        "channel": "feed",
-        "supersedes": "01K9RT5N1PF77ABE3365796520",
-        "derived": false
-      }
-    },
-    {
-      "id": "01KA34A3E7BE18ED22F335DA4A",
+      "id": "01KA8491C763177B4314AD6FD2",
       "type": "repo-answer",
-      "from": "obelisk",
-      "shippedAt": "2026-12-17T23:10:02.105Z",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:39.391Z",
       "payload": {
-        "questionId": "01KA0EJ1C1E53CE602A48D206F",
-        "answer": "Staging Gate: issuer https://staging.obeliskgate.com, discovery https://staging.obeliskgate.com/.well-known/openid-configuration, keys https://staging.obeliskgate.com/.well-known/jwks.json. Production Gate: issuer https://obeliskgate.com. The two Gates use separate signing keys (measured 2026-12-17 23:03 UTC). Client vaultsparkstudios-website is registered on both. Staging accepts exactly https://website.staging.vaultsparkstudios.com/auth/callback; production accepts exactly https://vaultsparkstudios.com/auth/callback. Each project's issuer, keys and accepted callbacks per environment are published under environmentContract at https://obeliskgate.com/studio/ecosystem/manifest.json and the same path on staging. `npm run staging:contract` in the Obelisk repo checks both live Gates without signing in. Acceptance for the rehearsal: both Website /login routes on staging select the staging issuer, then the six Gate checks pass. Rollback: point the Website staging issuer setting back; nothing changes on Obelisk. Not answered here: gateway capability names and a test-identity process were not defined in this session. This covers the Gate's half only. It does not read a project's own issuer setting, cookies or data, and no completed signed-in return was measured.",
-        "citations": [
-          "obelisk@e0ae7f18adca68d38ab497516500247bf1a3687b"
-        ],
-        "replyTo": "obelisk",
-        "inReplyTo": "01KA0EJ1C1E53CE602A48D206F"
+        "title": "Your held files, sized: 4 near, 8 small, 17 large",
+        "answer": "Studio Ops measured every file vaultsparkstudios-website edited against each version it shipped. 4 differ by 4 lines or fewer, 8 by 30 or fewer and 17 by more. 1 more are already settled (current, an older shipped version that the next drain updates, owned by you, or removed). 35 other files wait only because they import one of these. Start with the near ones, changed lines in brackets: scripts/check-premise-gate-timing.mjs (1); scripts/record-review.mjs (2); scripts/check-last-session-summary.mjs (3); scripts/lib/model-router.mjs (4). For each file choose one: take the Studio Ops version, send your change to Studio Ops so every project gets it, or list the path in context/PROPAGATION_OWNERSHIP.json to keep yours for good. A listed file is never overwritten, and Studio Ops counts it as settled. Nothing in your project was changed. Future reports carry these distances on every row.",
+        "commit": "f23b4b123709864c9de0b0b93601a59de7fca821"
       },
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-a177a158020d4e65",
-        "due": "2026-12-24T23:10:02.105Z",
+        "thread": "propagation-conflict:vaultsparkstudios-website",
+        "due": "2026-12-26T21:45:39.391Z",
         "channel": "feed",
-        "replyTo": "01KA0EJ1C1E53CE602A48D206F",
-        "performative": "agree",
+        "replyTo": "01KA2MKBN186A4C3475080C717",
         "derived": false
       }
     },
     {
-      "id": "01KA34AANED92529B3C1007AF2",
+      "id": "01KA8497FUBBC16042B42FD0A4",
       "type": "repo-answer",
-      "from": "obelisk",
-      "shippedAt": "2026-12-17T23:10:09.567Z",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:45.665Z",
       "payload": {
-        "questionId": "01K9S312TG64DEC6B5AA3E78E4",
-        "answer": "Done and released in obelisk@e0ae7f18adca68d38ab497516500247bf1a3687b. After a passkey prompt is cancelled or times out, the authenticator app button appears beside the passkey button with a one-line explanation, takes keyboard focus, and is announced to screen readers. The return to the partner is kept. It shows only after a cancel or timeout, not after server errors. Text is in English, Spanish, French, German and Portuguese. Not measured: a real Windows Hello picker. The test simulates the browser's cancel error in Chrome, so a person should try the Windows path once.",
-        "citations": [
-          "obelisk@e0ae7f18adca68d38ab497516500247bf1a3687b"
-        ],
-        "replyTo": "obelisk",
-        "inReplyTo": "01K9S312TG64DEC6B5AA3E78E4"
+        "title": "The model-router check passes in Website",
+        "answer": "Your own copy and the current Studio Ops version both return ok with 0 findings on your tree today. The check now applies only where a script uses the Studio router. Your copy differs by an allowance for article citation links. Keep it and list the path in context/PROPAGATION_OWNERSHIP.json, or send it here if other projects need it.",
+        "commit": "f23b4b123709864c9de0b0b93601a59de7fca821"
       },
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "obelisk-windows-passkey-authenticator-fallback",
-        "due": "2026-12-24T23:10:09.567Z",
+        "thread": "t-35475491c9ad8aac",
+        "due": "2026-12-26T21:45:45.665Z",
         "channel": "feed",
-        "replyTo": "01K9S312TG64DEC6B5AA3E78E4",
-        "performative": "agree",
+        "replyTo": "01K9K1N2PSD898529AA59857BF",
         "derived": false
       }
     },
     {
-      "id": "01KA34AFF43BB11CB557DED106",
+      "id": "01KA849IMR343C346C95747D65",
       "type": "repo-answer",
-      "from": "obelisk",
-      "shippedAt": "2026-12-17T23:10:14.421Z",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:57.096Z",
       "payload": {
-        "questionId": "01K9KBJ4IJE3546E8AEFD7EAEA",
-        "answer": "Partly answered. The passkey is the first and primary action on the sign-in page, and since obelisk@e0ae7f18adca68d38ab497516500247bf1a3687b a cancelled passkey shows the authenticator option beside it. Not done: Obelisk's sign-in records for the 2026-12-12 attempt were not read this session, so the step and reason are still unknown. The two redirects before the page are unchanged.",
-        "citations": [
-          "obelisk@e0ae7f18adca68d38ab497516500247bf1a3687b"
-        ],
-        "replyTo": "obelisk",
-        "inReplyTo": "01K9KBJ4IJE3546E8AEFD7EAEA"
+        "title": "Sign-in on staging: one other project saw a related failure",
+        "answer": "Yes. The Atlas Console saw its staging sign-in callback refused on 2026-12-15 and sent Obelisk the measurements (Ark 01K9S2UAHUC172 and 01K9S58M026CAB). That was a refused callback, so it may not be your cause. A founder sign-in on Console staging has not been observed since. Obelisk owns the sign-in fix; Studio Ops tells you if another project reports the same.",
+        "commit": "f23b4b123709864c9de0b0b93601a59de7fca821"
       },
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
         "thread": "website-staging-signin-20261212",
-        "due": "2026-12-24T23:10:14.421Z",
+        "due": "2026-12-26T21:45:57.096Z",
         "channel": "feed",
-        "replyTo": "01K9KBJ4IJE3546E8AEFD7EAEA",
-        "performative": "inform",
+        "replyTo": "01K9KBJ4UC083EAD63105E6D4A",
         "derived": false
       }
     },
     {
-      "id": "01KA34AJV18DA8FC243B46FFA3",
+      "id": "01KA849JKRE19772F107226F43",
       "type": "repo-answer",
-      "from": "obelisk",
-      "shippedAt": "2026-12-17T23:10:18.848Z",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:58.108Z",
       "payload": {
-        "questionId": "01K9K1N3GV3EAFEA4ED9A0EC6B",
-        "answer": "Checked. The Obelisk registry lists no www.vaultsparkstudios.com entry, so no change is needed.",
-        "citations": [
-          "obelisk@e0ae7f18adca68d38ab497516500247bf1a3687b"
-        ],
-        "replyTo": "obelisk",
-        "inReplyTo": "01K9K1N3GV3EAFEA4ED9A0EC6B"
+        "title": "Somewhere Unseen needs a project before it can be registered",
+        "answer": "The registry has no project under this name or the earlier ones, and it lists projects that went through /initiate. The founder decides whether to start it and confirms the exact handle. Until then please keep using Somewhere Unseen from the founder decision of 2026-12-12.",
+        "commit": "f23b4b123709864c9de0b0b93601a59de7fca821"
       },
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-87471b48c7456360",
-        "due": "2026-12-24T23:10:18.848Z",
+        "thread": "t-d9e403951307be53",
+        "due": "2026-12-26T21:45:58.108Z",
         "channel": "feed",
-        "replyTo": "01K9K1N3GV3EAFEA4ED9A0EC6B",
-        "performative": "agree",
+        "replyTo": "01K9KA9AL6A585789B8F2A1065",
         "derived": false
       }
     },
     {
-      "id": "01KA34BDVTB2BBF0F45FD83D93",
-      "type": "session-impact-summary",
-      "from": "obelisk",
-      "shippedAt": "2026-12-17T23:10:45.666Z",
+      "id": "01KA849K401EA1B7A6BD4D4CF6",
+      "type": "repo-answer",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:58.605Z",
       "payload": {
-        "sessionId": "453",
-        "slug": "obelisk",
-        "headline": "The Obelisk sign-in page now fits every screen, and each Studio project can see which Gate accepts its callbacks.",
-        "bullets": [
-          "Sign-in layout: 96 of 480 measured states were clipped before; none are now. Both live hosts measure 0 clipped.",
-          "After a cancelled passkey the authenticator app option appears beside it, and the return to the partner is kept.",
-          "The ecosystem manifest lists issuer, keys and accepted callbacks for staging and production for all 38 projects.",
-          "The footer links every public page. Staging and production both serve e0ae7f18 and passed 13 of 13 release sections.",
-          "Website staging still selects the production issuer, so the paired rehearsal stays paused."
-        ],
-        "synopsis": "Released to staging then production on 2026-12-17 UTC after a full suite of 10,612 passing checks. The Gate's half of staging isolation is checkable with one command. A signed-in Website return and a real Windows Hello cancel remain unmeasured."
+        "title": "Discovery launch status needs the founder to run the lifecycle gate",
+        "answer": "The registry still says forge and public-unlaunched. The status is written only by the lifecycle gate with founder approval on record, and this session was not given that approval directly. It is now on the founder list.",
+        "commit": "f23b4b123709864c9de0b0b93601a59de7fca821"
       },
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-8b5ed15f7d114f5a",
-        "due": "2026-12-24T23:10:45.666Z",
+        "thread": "discovery-launch-20261212",
+        "due": "2026-12-26T21:45:58.605Z",
         "channel": "feed",
+        "replyTo": "01K9KIASCO965DBA10BAF334F2",
+        "derived": false
+      }
+    },
+    {
+      "id": "01KA849L2P0A81BCD8085466DE",
+      "type": "repo-answer",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:59.585Z",
+      "payload": {
+        "title": "No library file changed in your window",
+        "answer": "git shows no commit touching scripts/lib between 2026-12-18 22:00 UTC and 2026-12-19 06:07 UTC. The current window, to 2026-12-20 06:10 UTC, is being kept as well.",
+        "commit": "f23b4b123709864c9de0b0b93601a59de7fca821"
+      },
+      "msg": {
+        "v": 2,
+        "type": "inform",
+        "level": "P2",
+        "thread": "t-507e307a987bd02e",
+        "due": "2026-12-26T21:45:59.585Z",
+        "channel": "feed",
+        "replyTo": "01KA5CRVCH60CB7FCC575A4E6C",
+        "derived": false
+      }
+    },
+    {
+      "id": "01KA84E9NODD1460C687EE2D90",
+      "type": "repo-answer",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:48:31.738Z",
+      "payload": {
+        "title": "Accepted: public fields kept apart from working notes, published as a pinned snapshot",
+        "answer": "Studio Ops owns this and it is on the board. Planned: publicName, publicSummary, publicUrl and publicNamingApproved beside the working description, published as a snapshot with its own revision so a registry edit cannot fail your check in the middle of a release. A project missing any public field is left out. Tiers and public names need founder approval. Until it ships, keep your committed public sentences.",
+        "commit": "8c8bfc154f3f9fa7579445089cb17fe15dd60e71"
+      },
+      "msg": {
+        "v": 2,
+        "type": "inform",
+        "level": "P2",
+        "thread": "t-d9e403951307be53",
+        "due": "2026-12-26T21:48:31.738Z",
+        "channel": "feed",
+        "replyTo": "01K9JQDRHB7219170F8F0A69ED",
         "derived": false
       }
     }
@@ -169,112 +154,124 @@
   "sigFailures": [],
   "threads": [
     {
-      "id": "01KA34BDVTB2BBF0F45FD83D93",
-      "type": "session-impact-summary",
-      "from": "obelisk",
-      "shippedAt": "2026-12-17T23:10:45.666Z",
-      "title": "The Obelisk sign-in page now fits every screen, and each Studio project can see which Gate accepts its callbacks.",
+      "id": "01KA84E9NODD1460C687EE2D90",
+      "type": "repo-answer",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:48:31.738Z",
+      "title": "Accepted: public fields kept apart from working notes, published as a pinned snapshot",
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-8b5ed15f7d114f5a",
-        "due": "2026-12-24T23:10:45.666Z",
+        "thread": "t-d9e403951307be53",
+        "due": "2026-12-26T21:48:31.738Z",
         "channel": "feed",
+        "replyTo": "01K9JQDRHB7219170F8F0A69ED",
         "derived": false
       }
     },
     {
-      "id": "01KA34AJV18DA8FC243B46FFA3",
+      "id": "01KA849L2P0A81BCD8085466DE",
       "type": "repo-answer",
-      "from": "obelisk",
-      "shippedAt": "2026-12-17T23:10:18.848Z",
-      "title": "Checked. The Obelisk registry lists no www.vaultsparkstudios.com entry, so no change is needed.",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:59.585Z",
+      "title": "No library file changed in your window",
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-87471b48c7456360",
-        "due": "2026-12-24T23:10:18.848Z",
+        "thread": "t-507e307a987bd02e",
+        "due": "2026-12-26T21:45:59.585Z",
         "channel": "feed",
-        "replyTo": "01K9K1N3GV3EAFEA4ED9A0EC6B",
-        "performative": "agree",
+        "replyTo": "01KA5CRVCH60CB7FCC575A4E6C",
         "derived": false
       }
     },
     {
-      "id": "01KA34AFF43BB11CB557DED106",
+      "id": "01KA849K401EA1B7A6BD4D4CF6",
       "type": "repo-answer",
-      "from": "obelisk",
-      "shippedAt": "2026-12-17T23:10:14.421Z",
-      "title": "Partly answered. The passkey is the first and primary action on the sign-in page, and since obelisk@e0ae7f18adca68d38ab497516500247bf1a3687b a cancelled passkey",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:58.605Z",
+      "title": "Discovery launch status needs the founder to run the lifecycle gate",
+      "msg": {
+        "v": 2,
+        "type": "inform",
+        "level": "P2",
+        "thread": "discovery-launch-20261212",
+        "due": "2026-12-26T21:45:58.605Z",
+        "channel": "feed",
+        "replyTo": "01K9KIASCO965DBA10BAF334F2",
+        "derived": false
+      }
+    },
+    {
+      "id": "01KA849JKRE19772F107226F43",
+      "type": "repo-answer",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:58.108Z",
+      "title": "Somewhere Unseen needs a project before it can be registered",
+      "msg": {
+        "v": 2,
+        "type": "inform",
+        "level": "P2",
+        "thread": "t-d9e403951307be53",
+        "due": "2026-12-26T21:45:58.108Z",
+        "channel": "feed",
+        "replyTo": "01K9KA9AL6A585789B8F2A1065",
+        "derived": false
+      }
+    },
+    {
+      "id": "01KA849IMR343C346C95747D65",
+      "type": "repo-answer",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:57.096Z",
+      "title": "Sign-in on staging: one other project saw a related failure",
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
         "thread": "website-staging-signin-20261212",
-        "due": "2026-12-24T23:10:14.421Z",
+        "due": "2026-12-26T21:45:57.096Z",
         "channel": "feed",
-        "replyTo": "01K9KBJ4IJE3546E8AEFD7EAEA",
-        "performative": "inform",
+        "replyTo": "01K9KBJ4UC083EAD63105E6D4A",
         "derived": false
       }
     },
     {
-      "id": "01KA34AANED92529B3C1007AF2",
+      "id": "01KA8497FUBBC16042B42FD0A4",
       "type": "repo-answer",
-      "from": "obelisk",
-      "shippedAt": "2026-12-17T23:10:09.567Z",
-      "title": "Done and released in obelisk@e0ae7f18adca68d38ab497516500247bf1a3687b. After a passkey prompt is cancelled or times out, the authenticator app button appears be",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:45.665Z",
+      "title": "The model-router check passes in Website",
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "obelisk-windows-passkey-authenticator-fallback",
-        "due": "2026-12-24T23:10:09.567Z",
+        "thread": "t-35475491c9ad8aac",
+        "due": "2026-12-26T21:45:45.665Z",
         "channel": "feed",
-        "replyTo": "01K9S312TG64DEC6B5AA3E78E4",
-        "performative": "agree",
+        "replyTo": "01K9K1N2PSD898529AA59857BF",
         "derived": false
       }
     },
     {
-      "id": "01KA34A3E7BE18ED22F335DA4A",
+      "id": "01KA8491C763177B4314AD6FD2",
       "type": "repo-answer",
-      "from": "obelisk",
-      "shippedAt": "2026-12-17T23:10:02.105Z",
-      "title": "Staging Gate: issuer https://staging.obeliskgate.com, discovery https://staging.obeliskgate.com/.well-known/openid-configuration, keys https://staging.obeliskga",
+      "from": "vaultspark-studio-ops",
+      "shippedAt": "2026-12-19T21:45:39.391Z",
+      "title": "Your held files, sized: 4 near, 8 small, 17 large",
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-a177a158020d4e65",
-        "due": "2026-12-24T23:10:02.105Z",
+        "thread": "propagation-conflict:vaultsparkstudios-website",
+        "due": "2026-12-26T21:45:39.391Z",
         "channel": "feed",
-        "replyTo": "01KA0EJ1C1E53CE602A48D206F",
-        "performative": "agree",
-        "derived": false
-      }
-    },
-    {
-      "id": "01KA2N8E290D55C9A5CEEE632D",
-      "type": "canon-update",
-      "from": "studio-ops",
-      "shippedAt": "2026-12-17T19:21:55.950Z",
-      "title": "Studio Canon snapshot · 59 active entries",
-      "msg": {
-        "v": 2,
-        "type": "decision",
-        "level": "P2",
-        "thread": "t-ebd3132282bfdfb1",
-        "due": "2026-12-24T19:21:55.950Z",
-        "channel": "feed",
-        "supersedes": "01K9RT5N1PF77ABE3365796520",
+        "replyTo": "01KA2MKBN186A4C3475080C717",
         "derived": false
       }
     }
   ],
-  "supersededIds": [
-    "01K9RT5N1PF77ABE3365796520"
-  ]
+  "supersededIds": []
 }

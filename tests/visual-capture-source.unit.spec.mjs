@@ -7,7 +7,7 @@ import { spawnSync } from '../scripts/lib/safe-spawn.mjs';
 import { createHash } from 'node:crypto';
 import { extractCaptureArchive } from '../scripts/lib/visual-capture-archive.mjs';
 import { captureSource, baselineRunIssues, captureReceiptIssues, CANDIDATE_ORIGIN } from '../scripts/lib/visual-capture-source.mjs';
-import { VISUAL_SCENES, visualSceneState } from '../scripts/lib/visual-scene-contract.mjs';
+import { VISUAL_SCENES, fragmentAlignment, visualSceneState } from '../scripts/lib/visual-scene-contract.mjs';
 const sha = 'a'.repeat(40);
 test('generation binds only the exact candidate origin and remains provisional', () => {
   const receipt = captureSource({ update: 'true', sha });
@@ -818,4 +818,27 @@ test('actual native Games comparator tolerates only existing subthreshold noise 
   for(const viewport of ['iphone-13','pixel-5','iphone-se','desktop-1280'])for(const theme of ['light','dark','warm','cool','ambient','lava','high-contrast']){
     assert.equal(knownGamesRasterScope({surface:'games',viewport,theme},{use:{browserName:'chromium'}},'linux'),['iphone-13/light','pixel-5/light','pixel-5/dark'].includes(`${viewport}/${theme}`));
   }
+});
+
+test('a fragment compares at one fixed position whatever fraction the text above it leaves', () => {
+  for (const documentTop of [4846.906, 4667.938, 5041.125, 5000]) {
+    const { shift, scrollY, viewTop } = fragmentAlignment({ documentTop, scrollMarginTop: 94 });
+    assert.ok(Math.abs(shift) < 1);
+    assert.ok(Math.abs(viewTop - 94.2) < 1e-6);
+    assert.equal(Number.isInteger(scrollY), true);
+    assert.ok(Math.abs(documentTop + shift - scrollY - viewTop) < 1e-6);
+  }
+  const nearTop = fragmentAlignment({ documentTop: 50, scrollMarginTop: 94 });
+  assert.equal(nearTop.scrollY, 0);
+  assert.ok(Math.abs(nearTop.viewTop - 50.2) < 1e-6);
+  assert.throws(() => fragmentAlignment({ documentTop: NaN, scrollMarginTop: 94 }), /unavailable/);
+  assert.throws(() => fragmentAlignment({ documentTop: 10, scrollMarginTop: undefined }), /unavailable/);
+});
+
+test('alignment runs after the proven arrival and before any screenshot', () => {
+  const spec = fs.readFileSync(new URL('./visual-regression.spec.js', import.meta.url), 'utf8');
+  const arrived = spec.indexOf('await waitForVisualReadiness(page, surface);');
+  const aligned = spec.indexOf('await alignNamedFragment(page, surface);');
+  assert.ok(arrived > 0 && aligned > arrived && spec.indexOf('toHaveScreenshot(snapshotName', aligned) > aligned);
+  assert.ok(spec.includes("scene?.kind !== 'named-fragment') return;"));
 });

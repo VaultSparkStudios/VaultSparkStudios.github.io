@@ -1,87 +1,90 @@
 {
   "schemaVersion": "1.0",
   "schema": "ignis-platform-public@1",
-  "generatedAt": "2026-08-11T07:50:17.770Z",
+  "generatedAt": "2026-12-15T00:18:03.815Z",
+  "sourceObservedAt": "2026-12-15T00:00:00.000Z",
   "platform": "IGNIS",
   "description": "VaultSpark Universal Intelligence Platform",
   "sil": {
-    "score": 999,
+    "score": 930,
     "max": 1000,
-    "pct": 99.9,
-    "avg3": 999,
-    "trend": "→",
-    "velocity": 4,
+    "pct": 93,
+    "avg3": 926,
+    "trend": "↑",
+    "velocity": 3,
     "sparkline": [
       999,
-      999,
-      999,
-      999,
-      999,
-      999,
-      999
+      858,
+      874,
+      916,
+      919,
+      928,
+      930
     ]
   },
   "intelligence": {
-    "health": 69,
+    "health": null,
     "healthMax": 100,
-    "healthPct": 69
+    "healthPct": null,
+    "calculatedAt": null
   },
   "sessions": {
-    "total": 234,
-    "avgShipsPerSession": 11.5,
+    "total": 241,
+    "avgShipsPerSession": null,
     "testPassRate": 100,
-    "testsTotal": 157,
-    "testsPassing": 157
+    "testsTotal": 163,
+    "testsPassing": 163,
+    "testsObservedAt": "2026-12-14T00:00:00.000Z"
   },
   "silCategories": [
     {
       "name": "devHealth",
-      "score": 100,
+      "score": 98,
       "max": 100
     },
     {
       "name": "creativeAlignment",
-      "score": 100,
-      "max": 100
-    },
-    {
-      "name": "momentum",
-      "score": 100,
-      "max": 100
-    },
-    {
-      "name": "engagement",
       "score": 99,
       "max": 100
     },
     {
+      "name": "momentum",
+      "score": 92,
+      "max": 100
+    },
+    {
+      "name": "engagement",
+      "score": 67,
+      "max": 100
+    },
+    {
       "name": "processQuality",
-      "score": 100,
+      "score": 95,
       "max": 100
     },
     {
       "name": "crossRepoCoherence",
-      "score": 100,
+      "score": 91,
       "max": 100
     },
     {
       "name": "securityPosture",
-      "score": 100,
+      "score": 99,
       "max": 100
     },
     {
       "name": "ecosystemIntegration",
-      "score": 100,
+      "score": 93,
       "max": 100
     },
     {
       "name": "capitalEfficiency",
-      "score": 100,
+      "score": 98,
       "max": 100
     },
     {
       "name": "automationCoverage",
-      "score": 100,
+      "score": 98,
       "max": 100
     }
   ],
@@ -89,57 +92,51 @@
     {
       "id": "decision-scoring",
       "label": "Decision scoring",
-      "detail": "Scores studio decisions before they are made"
+      "detail": "Evaluates proposed studio decisions"
     },
     {
       "id": "portfolio-monitoring",
       "label": "Portfolio monitoring",
-      "detail": "Real-time health tracking across all projects"
+      "detail": "Reports measured project health and source dates"
     },
     {
       "id": "carry-prediction",
       "label": "Delivery forecasting",
-      "detail": "Estimates how likely open work is to ship on time"
+      "detail": "Estimates whether open work is likely to ship on time"
     },
     {
       "id": "feed-intelligence",
       "label": "Signal intelligence",
-      "detail": "Pulls in signals from many sources and notices when one goes quiet"
+      "detail": "Tracks the availability of Studio data sources"
     },
     {
       "id": "calibration",
-      "label": "Honest confidence",
-      "detail": "Checks its own predictions against what actually happened"
+      "label": "Calibration",
+      "detail": "Checks predictions against observed outcomes"
     },
     {
       "id": "pattern-distribution",
       "label": "Shared lessons",
-      "detail": "A fix learned on one project helps every other project"
+      "detail": "Shares reusable solutions across projects"
     },
     {
       "id": "studio-council",
       "label": "Cross-project review",
-      "detail": "Automatic feedback across every project before work begins"
+      "detail": "Collects observations from across the Studio"
     },
     {
       "id": "intel-coupling",
       "label": "Early warnings",
-      "detail": "Spots the signals that tend to come before a problem"
+      "detail": "Identifies signals that may precede a problem"
     }
   ],
-  "council": {
-    "observations": 3,
-    "high": 0,
-    "medium": 2,
-    "portfolioReachable": 37,
-    "portfolioTotal": 41
-  },
-  "status": "yellow",
-  "statusLabel": "Partial capacity",
-  "voice": "IGNIS has run 234 intelligence sessions across the VaultSpark studio. The platform maintains a 999/1000 SIL score (99.9%) with 69% intelligence accuracy. 8 active capabilities span decision scoring, portfolio monitoring, and predictive analytics. Some capabilities operating at reduced capacity.",
+  "council": null,
+  "status": "unknown",
+  "statusLabel": "Data unavailable",
+  "voice": "IGNIS supports decision scoring, portfolio monitoring and delivery forecasting for VaultSpark Studios. Current platform health is unavailable.",
   "public": true,
   "audience": "studio-public",
-  "_builtAt": "2026-12-18T22:47:29.390Z",
+  "_builtAt": "2026-12-20T01:12:36.678Z",
   "_sourceRepo": "vaultspark-ignis",
-  "_sourceFile": "ignis/output/ignis-platform-public.json"
+  "_sourceFile": "context/projections/ignis-platform-public.json"
 }
