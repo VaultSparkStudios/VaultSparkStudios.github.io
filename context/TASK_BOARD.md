@@ -1,36 +1,22 @@
 ## Session 432 — December 20, 2026
 
-Waves: 1 Start. 2 Audit. 3 Storefront contract. 4 Header and filter. 5 Release commands. 6 Candidate and hosted checks. 7 Staging and main. 8 Production content. 9 Closeout. Application promotion not done.
+Waves 1–9 done. Application promotion not done.
 
-- [x] Show the projects and statuses the Studio Ops contract records, and fail a check when they drift.
-- [x] Repair the Projects page filter and keep the desktop header on one row.
-- [x] Add commands for staging server load and Linux screenshots.
-- [x] Say "paused" on the IGNIS panel of paused projects, and darken its labels in the light theme.
-- [x] Decode list symbols in Desk source text.
-- [x] Put the exact candidate on staging, push main and release the public content.
-- [ ] [BLOCKER] Production application code is behind main. Promote it in one window with two Studio Owner sign-ins. A fresh candidate is needed, because each Desk publication changes staging.
-- [ ] Answer four storefront questions: keep or remove Voidfall, The Exodus and VaultSpark Forge, and which projects lead the homepage. Studio Owner decision.
-- [ ] [SIL] Run the whole browser suite locally before tagging. Two tags were lost to tests that still described the old header and labels.
-- [ ] [SIL] Find typed-in project counts and statuses in tests and read them from the registry.
+- [x] Storefront contract and its check, Projects filter, one-row header, paused panels, load and screenshot commands, Desk symbols, content release.
+- [ ] [BLOCKER] Promote the application after both portal journeys pass on staging; repeat them on production. Needs a fresh candidate, one calm window between Desk publications and two owner sign-ins.
+- [ ] Answer four storefront questions: keep or remove Voidfall, The Exodus and VaultSpark Forge, and the homepage order. Owner decision.
+- [ ] Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04).
+- [ ] [SIL] Run the whole browser suite locally before tagging.
+- [ ] [SIL] Make tests read project counts and statuses from the registry.
 
 ## Session 431 — December 19, 2026
 
-Waves: 1 Recovery. 2 Audit. 3 Statistics alarm and IGNIS feed. 4 Candidate. 5 Main. 6 Staging and application (not done). 7 Production content. 8 Closeout.
-
-- [x] Session 430 record, statistics alarm, IGNIS projection, Oracle screenshot position, hosted checks, main and the production content release.
-- [ ] Promote the application. Needs a calm staging server, a window between Desk publications, two owner sign-ins and a new approval.
-- [ ] Get a quiet period from StatVault image builds before the next window. Reported to StatVault and Studio Ops.
-- [x] [SIL] Check staging server load before preparing a candidate. Use `npm run check:staging-load` (Session 432).
-- [x] Make the local Linux screenshot check a command that runs before each release tag. Use `npm run check:linux-screenshots` (Session 432).
-- [x] Keep the Discovery button on one header row with wide fonts, then refresh the desktop images. Done in Session 432.
+- [x] Statistics alarm, IGNIS projection, screenshot position and content release. Its load check, Linux screenshots, header row, CSP probe and merged build items were finished in Session 432.
+- [ ] Get a quiet period from StatVault image builds before the next window.
 - [ ] Retire old staging search containers. Each candidate adds one.
 - [ ] Stop the games and membership phone screenshots from needing a retry.
-- [x] Fix the CSP probe crash on Windows. Done in Session 432.
-- [x] Run the full build on the merged tree inside the merge script. Session 432 rebuilt the merged tree and ran the checks on it.
 
 ## Session 429 — December 17, 2026
-
-Waves: 1 Desk reports, votes and corrections. 2 Footers. 3 Stats freshness. 4 Project terms. 5 Phone consent sheet. 6 Release. 7 Studio questions. 8 Closeout.
 
 - [x] Lead each Desk story with an independent Studio report and keep the short recap apart from it.
 - [x] Write full reports for the 15 stories from December 11 to 17 and correct 14 after a source recheck.
@@ -41,7 +27,6 @@ Waves: 1 Desk reports, votes and corrections. 2 Footers. 3 Stats freshness. 4 Pr
 - [x] Describe StatVault without a retired rating name.
 - [x] Keep the phone consent sheet clear of the homepage invite link.
 - [x] Decide whether staging sign-in gets its own identity service. Approved for staging only on December 18 (D-S430.2). The switch follows the production promotion.
-- [ ] Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 - [ ] Publish the stats feed with every Desk release. The change is written and waits for the Studio Owner, because it widens a file list on the staging server.
 - [ ] Review one live-model Desk report each week for fair paraphrase and clear writing.
 - [ ] [SIL:1] Run the live-model rehearsal before any change to Desk writing rules is released.
@@ -65,7 +50,6 @@ Waves: 1 Desk reports, votes and corrections. 2 Footers. 3 Stats freshness. 4 Pr
 - [x] Refresh the staging search index and verify the published Desk articles.
 - [ ] Confirm isolated signup and account recovery with Obelisk and Studio Ops.
 - [ ] Check for scheduled content changes before requesting sign-in.
-- [ ] Verify both portal journeys on staging, promote the reviewed application and repeat the checks on production.
 - [ ] Warn when staging access will expire before the next verification window.
 - [ ] Check the secondary homepage action with mobile consent controls visible.
 ## Session 427 — Application release

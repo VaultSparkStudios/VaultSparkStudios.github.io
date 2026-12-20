@@ -121,8 +121,8 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Production application code is behind main  ║
-║        Production application code is behind main. Promote it i  ║
+║   96  [PRODUCT]      Promote the application after both portal   ║
+║        Promote the application after both portal journeys pass   ║
 ║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
@@ -130,11 +130,11 @@
 ║   93  [PRODUCT]      Answer four storefront questions: keep or   ║
 ║        Answer four storefront questions: keep or remove Voidfal  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Run the whole browser suite locally before  ║
-║        Run the whole browser suite locally before tagging. Two   ║
+║   87  [PRODUCT]      Run the whole browser suite locally before  ║
+║        Run the whole browser suite locally before tagging. is o  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Find typed-in project counts and statuses   ║
-║        Find typed-in project counts and statuses in tests and r  ║
+║   84  [PRODUCT]      Make tests read project counts and statuse  ║
+║        Make tests read project counts and statuses from the reg  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
