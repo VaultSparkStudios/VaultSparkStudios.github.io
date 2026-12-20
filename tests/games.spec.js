@@ -1,9 +1,9 @@
 const { test, expect } = require('@playwright/test');
 const BASE = process.env.BASE_URL || 'https://vaultsparkstudios.com';
 
-// SPARKED — live and playable
-const SPARKED_GAMES = [
-  { slug: 'franchise-architect', title: /Franchise Architect/ },
+// PLAYABLE BETA — still in the forge, open to play now. No game is SPARKED today.
+const PLAYABLE_BETA_GAMES = [
+  { slug: 'franchise-architect', title: /Franchise Architect/, play: 'https://playfranchisearchitect.com/' },
 ];
 
 // FORGE — in development, may have waitlist
@@ -21,20 +21,15 @@ const VAULTED_GAMES = [
   { slug: 'project-unknown', title: /Project Unknown/ },
 ];
 
-// Legacy alias kept for backward-compat with any test filters
-const RELEASED_GAMES = SPARKED_GAMES;
-const UNRELEASED_GAMES = FORGE_GAMES;
-
-test.describe('SPARKED game pages', () => {
-  for (const game of SPARKED_GAMES) {
+test.describe('Playable beta game pages', () => {
+  for (const game of PLAYABLE_BETA_GAMES) {
     test(`${game.slug} page loads and has play button`, async ({ page }) => {
       await page.goto(BASE + '/games/' + game.slug + '/', { waitUntil: 'domcontentloaded' });
       await expect(page).toHaveTitle(game.title);
       await expect(page.locator('h1')).toBeVisible();
       await expect(page.locator('footer.site-footer')).toBeVisible();
-      // Vault status badge should be SPARKED
-      const badge = page.locator('.status-sparked');
-      await expect(badge).toBeVisible();
+      await expect(page.locator('.game-hero .status')).toContainText('Playable Beta');
+      await expect(page.locator(`.game-hero a.button[href="${game.play}"]`).first()).toBeVisible();
     });
   }
 });

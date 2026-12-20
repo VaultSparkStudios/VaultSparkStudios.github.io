@@ -29,14 +29,22 @@ for (const width of [1280, 1366, 1440, 1450, 1451, 1920]) {
           const rect = el.getBoundingClientRect();
           return { label: (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 80), left: rect.left, right: rect.right };
         });
-        return { left: bounds.left, right: bounds.right, width: bounds.width, controls,
+        // Every item of the main row has to share one line: a wrapped item sits a full row lower.
+        const row = [...nav.querySelectorAll('.brand, .nav-center > *, .nav-right > *')].map(el => {
+          const r = el.getBoundingClientRect();
+          return { label: (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 40), width: r.width, middle: r.top + r.height / 2 };
+        }).filter(item => item.width > 0);
+        return { left: bounds.left, right: bounds.right, width: bounds.width, controls, row,
           groups: [...nav.querySelectorAll('.brand, .nav-center, .nav-right, .theme-picker')].map(el => {
             const r = el.getBoundingClientRect(), s = getComputedStyle(el);
             return { className: el.className, left: r.left, right: r.right, width: r.width, gap: s.gap, font: s.font };
           }) };
       });
       await testInfo.attach('header-geometry.json', { body: Buffer.from(JSON.stringify({ viewportWidth: width, theme, ...geometry })), contentType: 'application/json' });
-      expect(geometry.width).toBe(width >= 1451 ? 1360 : 1200);
+      expect(geometry.width).toBe(Math.min(width - 32, 1420));
+      expect(geometry.row.length).toBeGreaterThan(7);
+      const middle = geometry.row[0].middle;
+      for (const item of geometry.row) expect(Math.abs(item.middle - middle), `${theme}: ${item.label} is on the first row`).toBeLessThan(12);
       if (width >= 1451) await expect(page.locator('.site-header .brand .brand-suffix')).toBeVisible();
       else await expect(page.locator('.site-header .brand .brand-suffix')).toBeHidden();
       expect(geometry.controls.length).toBeGreaterThan(7);
