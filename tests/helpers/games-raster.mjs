@@ -3,8 +3,8 @@ import {createHash} from 'node:crypto';
 
 export const GAMES_RASTERS=Object.freeze({
   'iphone-13/light':Object.freeze({primary:'games-iphone-13-light.png',primarySha256:'24665df7f20a97f86e18100d6fbe70260af7ab5bd8b0c5f430881ab467ca287e',alternate:'games-iphone-13-light-reviewed-raster.png',alternateSha256:'5643b8709d34f878e45d034b8e445f15e9393c3276a952fa5632c1d529063a09'}),
-  'pixel-5/light':Object.freeze({primary:'games-pixel-5-light.png',primarySha256:'06da2f4e35a1f9ac8302a6610a7765add950d860c5b4828ac37855ed563c98b2',alternate:'games-pixel-5-light-reviewed-raster.png',alternateSha256:'fca80c5c4a9e28d90eacc76787a9148afeec4c2093506c1c95f8f09a9ee32fcc'}),
-  'pixel-5/dark':Object.freeze({primary:'games-pixel-5-dark.png',primarySha256:'7ee32f50c011ba0e289d0c783c729a7e556a010e7dd5ff63a495461b2a15818c',alternate:'games-pixel-5-dark-reviewed-raster.png',alternateSha256:'7ee32f50c011ba0e289d0c783c729a7e556a010e7dd5ff63a495461b2a15818c'}),
+  'pixel-5/light':Object.freeze({primary:'games-pixel-5-light.png',primarySha256:'552ef7c6589ffb91bed48f2706d3819d1002ea16c4a7ad6bc4b66a038f639ce1',alternate:'games-pixel-5-light-reviewed-raster.png',alternateSha256:'ec7f48ed3dc433a0934f434bddb68fd1f145e92125f23a9d93b61d332280a411'}),
+  'pixel-5/dark':Object.freeze({primary:'games-pixel-5-dark.png',primarySha256:'d0b275ef5cc826d6bd2e69282c12077f23486235b03a78f6b2af2859070b5e85',alternate:'games-pixel-5-dark-reviewed-raster.png',alternateSha256:'df663d75332b39c67126aa7e98fda94015fccae7a481581faaaa9ef4088ebc87'}),
 });
 
 export function knownGamesRasterScope(identity,project,platform){
