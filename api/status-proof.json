@@ -1,18 +1,18 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-status-proof.mjs",
-  "generatedAt": "2026-12-21T01:09:19.246Z",
+  "generatedAt": "2026-12-21T01:16:34.513Z",
   "publicSafe": true,
   "note": "Unified, self-grading proof manifest. Each proof carries its own source generatedAt + staleness. One fetch verifies the studio's live posture.",
   "summary": {
     "feeds": 18,
     "present": 18,
-    "fresh": 15,
-    "stale": 3,
-    "trustScore": 83,
+    "fresh": 16,
+    "stale": 2,
+    "trustScore": 89,
     "worstStale": {
       "key": "identity-migration-receipt",
-      "ageSeconds": 10107845,
+      "ageSeconds": 10108280,
       "generatedAt": "2026-08-26T01:25:14.581Z"
     },
     "seedRisk": [
@@ -30,7 +30,7 @@
       },
       {
         "key": "supabase-control-plane",
-        "ageHours": 298,
+        "ageHours": 299,
         "staleAfterH": 168,
         "pctOfWindow": 178
       }
@@ -41,7 +41,7 @@
       "present": true,
       "source": "/api/uptime.json",
       "generatedAt": "2026-12-21T01:09:15.869Z",
-      "freshnessSeconds": 3,
+      "freshnessSeconds": 439,
       "staleAfterH": 6,
       "stale": false,
       "data": {
@@ -201,14 +201,14 @@
     "worker-route-provenance": {
       "present": true,
       "source": "/api/worker-route-provenance.json",
-      "generatedAt": "2026-12-20T10:39:09.301Z",
-      "freshnessSeconds": 52210,
+      "generatedAt": "2026-12-21T01:16:29.974Z",
+      "freshnessSeconds": 5,
       "staleAfterH": 6,
-      "stale": true,
+      "stale": false,
       "data": {
         "schemaVersion": "1.0",
         "generatedBy": "scripts/build-worker-route-provenance.mjs",
-        "generatedAt": "2026-12-20T10:39:09.301Z",
+        "generatedAt": "2026-12-21T01:16:29.974Z",
         "observedOrigin": "https://vaultsparkstudios.com",
         "publicSafe": true,
         "privacy": {
@@ -241,7 +241,7 @@
             "observedStatus": 200,
             "expectedContentType": "application/json",
             "observedContentType": "application/json; charset=utf-8",
-            "elapsedMs": 127,
+            "elapsedMs": 288,
             "matched": true
           },
           {
@@ -252,7 +252,7 @@
             "observedStatus": 200,
             "expectedContentType": "application/json",
             "observedContentType": "application/json; charset=utf-8",
-            "elapsedMs": 92,
+            "elapsedMs": 226,
             "matched": true
           },
           {
@@ -261,7 +261,7 @@
             "path": "/v/rum",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 91,
+            "elapsedMs": 226,
             "matched": true
           },
           {
@@ -270,7 +270,7 @@
             "path": "/v/desk-reaction",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 92,
+            "elapsedMs": 246,
             "matched": true
           },
           {
@@ -279,7 +279,7 @@
             "path": "/v/desk-presence",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 99,
+            "elapsedMs": 196,
             "matched": true
           },
           {
@@ -288,7 +288,7 @@
             "path": "/v/desk-comments",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 90,
+            "elapsedMs": 220,
             "matched": true
           },
           {
@@ -297,7 +297,7 @@
             "path": "/v/desk-comments/report",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 93,
+            "elapsedMs": 218,
             "matched": true
           },
           {
@@ -306,7 +306,7 @@
             "path": "/v/tt-report",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 103,
+            "elapsedMs": 245,
             "matched": true
           },
           {
@@ -315,12 +315,12 @@
             "path": "/v/csp-report",
             "expectedStatus": 204,
             "observedStatus": 204,
-            "elapsedMs": 91,
+            "elapsedMs": 220,
             "matched": true
           }
         ],
         "buildVantage": {
-          "generatedAt": "2026-12-21T01:09:18.551Z",
+          "generatedAt": "2026-12-21T01:16:30.637Z",
           "observedOrigin": "https://vaultspark-security-headers-staging.founder-d73.workers.dev",
           "attests": "build",
           "sourceSha256": "78b400726c9cfcf7163a28792fbcdb507a3d619e5e2672cf3563bc1c901a237e",
@@ -336,14 +336,14 @@
     "deploy-currency": {
       "present": true,
       "source": "/api/deploy-currency.json",
-      "generatedAt": "2026-12-21T01:09:17.031Z",
-      "freshnessSeconds": 2,
+      "generatedAt": "2026-12-21T01:16:28.322Z",
+      "freshnessSeconds": 6,
       "staleAfterH": 6,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
         "generatedBy": "scripts/build-deploy-currency.mjs",
-        "generatedAt": "2026-12-21T01:09:17.031Z",
+        "generatedAt": "2026-12-21T01:16:28.322Z",
         "publicSafe": true,
         "privacy": {
           "responseBodiesRecorded": false,
@@ -356,17 +356,17 @@
           ]
         },
         "state": "stale",
-        "observedAt": "2026-12-21T01:09:17.031Z",
+        "observedAt": "2026-12-21T01:16:28.322Z",
         "observedOrigin": "multi-vantage-quorum",
         "deployedSha": "69b4772b1e4de5b7d361470ff6709aef44570ba3",
         "deployedShaShort": "69b4772b1e4d",
-        "repoTipShaShort": "8ca9c3075b8a",
-        "commitsBehind": 2720,
+        "repoTipShaShort": "6cc1d0cdc2bd",
+        "commitsBehind": 2724,
         "deployedCommitAt": "2026-11-18T08:40:25.000Z",
-        "ageHours": 784.3,
-        "undeployedContentCommits": 0,
-        "oldestUndeployedContentAt": null,
-        "contentLagHours": null,
+        "ageHours": 784.6,
+        "undeployedContentCommits": 1,
+        "oldestUndeployedContentAt": "2026-12-20T19:20:05-05:00",
+        "contentLagHours": 0.9,
         "ageDays": 32.7,
         "thresholds": {
           "warnHours": 12,
@@ -386,8 +386,8 @@
         "quorum": {
           "state": "overlay-agreed",
           "required": 2,
-          "agreementCount": 3,
-          "observedAt": "2026-12-21T01:09:17.031Z",
+          "agreementCount": 2,
+          "observedAt": "2026-12-21T01:16:28.323Z",
           "agreedShaShort": "69b4772b1e4d",
           "agreedSha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
           "contentLaneHeadShort": "76a80da4f831",
@@ -398,22 +398,22 @@
             {
               "id": "routed-apex",
               "evidenceClass": "routed-http",
-              "state": "challenged",
-              "observedAt": "2026-12-21T01:09:17.031Z",
-              "shaShort": null,
-              "sha256": null,
-              "httpStatus": 403,
-              "reason": "http-403",
+              "state": "observed",
+              "observedAt": "2026-12-21T01:16:28.323Z",
+              "shaShort": "69b4772b1e4d",
+              "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
+              "httpStatus": 200,
+              "reason": null,
               "evidenceIdSha256": null,
-              "contentLaneHeadShort": null,
-              "contentLaneHeadSha256": null,
-              "contentLanePathSetSha256": null
+              "contentLaneHeadShort": "76a80da4f831",
+              "contentLaneHeadSha256": "031262f92a3ccc844bc5766a31d74ed234fa69ad150b6dd45321f132e8705060",
+              "contentLanePathSetSha256": "27f0d66ba0c9f395be92a343ee59721d6c2163ab61843fd3f5c39b301641a788"
             },
             {
               "id": "provider-origin",
               "evidenceClass": "provider-origin-http",
               "state": "observed",
-              "observedAt": "2026-12-21T01:09:17.067Z",
+              "observedAt": "2026-12-21T01:16:28.366Z",
               "shaShort": "69b4772b1e4d",
               "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
               "httpStatus": 200,
@@ -426,13 +426,13 @@
             {
               "id": "cloudflare-pages-api",
               "evidenceClass": "provider-metadata",
-              "state": "observed",
-              "observedAt": "2026-12-21T01:09:17.068Z",
-              "shaShort": "76a80da4f831",
-              "sha256": "031262f92a3ccc844bc5766a31d74ed234fa69ad150b6dd45321f132e8705060",
-              "httpStatus": 200,
-              "reason": null,
-              "evidenceIdSha256": "2e508e2de09dbabbf13d4a405b79337a75446f1bfd44ac9e3efd6310767c5f42",
+              "state": "unobserved",
+              "observedAt": "2026-12-21T01:16:28.367Z",
+              "shaShort": null,
+              "sha256": null,
+              "httpStatus": 403,
+              "reason": "http-403",
+              "evidenceIdSha256": null,
               "contentLaneHeadShort": null,
               "contentLaneHeadSha256": null,
               "contentLanePathSetSha256": null
@@ -440,13 +440,13 @@
             {
               "id": "github-deploy-step",
               "evidenceClass": "workflow-attestation",
-              "state": "observed",
-              "observedAt": "2026-12-21T01:09:17.070Z",
-              "shaShort": "76a80da4f831",
-              "sha256": "031262f92a3ccc844bc5766a31d74ed234fa69ad150b6dd45321f132e8705060",
-              "httpStatus": 200,
-              "reason": null,
-              "evidenceIdSha256": "77ddb89650428dd6619eb1e5d8a45e7498726c4a7ba5044eccbfab20e1561c59",
+              "state": "unobserved",
+              "observedAt": "2026-12-21T01:16:28.382Z",
+              "shaShort": null,
+              "sha256": null,
+              "httpStatus": 403,
+              "reason": "http-403",
+              "evidenceIdSha256": null,
               "contentLaneHeadShort": null,
               "contentLaneHeadSha256": null,
               "contentLanePathSetSha256": null
@@ -454,21 +454,16 @@
           ],
           "disagreements": [
             {
-              "shaShort": "76a80da4f831",
-              "sha256": "031262f92a3ccc844bc5766a31d74ed234fa69ad150b6dd45321f132e8705060",
-              "count": 2
-            },
-            {
               "shaShort": "69b4772b1e4d",
               "sha256": "8dc4fedf1d381b42019dd9ae72c6d78483bbaa2a1ac0fdc084e1ec53aa4ce094",
-              "count": 1
+              "count": 2
             }
           ]
         },
         "shellParity": {
           "state": "drift",
           "route": "/",
-          "observedAt": "2026-12-21T01:09:17.031Z",
+          "observedAt": "2026-12-21T01:16:28.322Z",
           "expectedFrom": "b68f5cb30d55df48a8aac9de833ab2ffd89a555e7b3d7c45a048c31a60ab8bc2",
           "supersededBy": null,
           "ageHours": 0,
@@ -548,7 +543,7 @@
       "present": true,
       "source": "/api/field-win.json",
       "generatedAt": "2026-12-21T00:55:02.633Z",
-      "freshnessSeconds": 857,
+      "freshnessSeconds": 1292,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -615,7 +610,7 @@
       "present": true,
       "source": "/api/ai-discovery-health.json",
       "generatedAt": "2026-12-21T00:55:23.712Z",
-      "freshnessSeconds": 836,
+      "freshnessSeconds": 1271,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -649,7 +644,7 @@
       "present": true,
       "source": "/api/ci-status.json",
       "generatedAt": "2026-12-20T11:15:26.113Z",
-      "freshnessSeconds": 50033,
+      "freshnessSeconds": 50468,
       "staleAfterH": 96,
       "stale": false,
       "data": {
@@ -950,7 +945,7 @@
       "present": true,
       "source": "/api/newsroom-run.json",
       "generatedAt": "2026-12-20T11:15:26.113Z",
-      "freshnessSeconds": 50033,
+      "freshnessSeconds": 50468,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1001,7 +996,7 @@
       "present": true,
       "source": "/api/promotion-receipt.json",
       "generatedAt": "2026-12-08T01:13:03.374Z",
-      "freshnessSeconds": 1122976,
+      "freshnessSeconds": 1123411,
       "staleAfterH": 336,
       "stale": false,
       "data": {
@@ -1119,25 +1114,25 @@
     "site-health": {
       "present": true,
       "source": "/api/site-health.json",
-      "generatedAt": "2026-12-20T10:38:40.496Z",
-      "freshnessSeconds": 52239,
+      "generatedAt": "2026-12-21T00:13:45.364Z",
+      "freshnessSeconds": 3769,
       "staleAfterH": 48,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
-        "generatedAt": "2026-12-20T10:38:40.496Z",
+        "generatedAt": "2026-12-21T00:13:45.364Z",
         "generatedBy": "scripts/build-site-health.mjs",
         "publicSafe": true,
         "source": "field-rum",
         "windowDays": 7,
-        "totalSamples": 2,
-        "routesObserved": 2,
+        "totalSamples": 0,
+        "routesObserved": 0,
         "minSamples": 50,
         "fieldReady": false,
         "measured": [],
         "engagement": {
           "observationEnd": "2026-09-10",
-          "ageDays": 101,
+          "ageDays": 102,
           "fresh": false,
           "eventCount": 97,
           "note": "Engagement evidence is stale; conversion decisions must abstain."
@@ -1148,7 +1143,7 @@
       "present": true,
       "source": "/api/staging-health.json",
       "generatedAt": "2026-12-21T01:09:16.957Z",
-      "freshnessSeconds": 2,
+      "freshnessSeconds": 438,
       "staleAfterH": 168,
       "stale": false,
       "data": {
@@ -1367,7 +1362,7 @@
       "present": true,
       "source": "/api/identity-migration-receipt.json",
       "generatedAt": "2026-08-26T01:25:14.581Z",
-      "freshnessSeconds": 10107845,
+      "freshnessSeconds": 10108280,
       "staleAfterH": 336,
       "stale": true,
       "data": {
@@ -1539,7 +1534,7 @@
       "present": true,
       "source": "/api/supabase-control-plane.json",
       "generatedAt": "2026-12-08T14:39:34.976Z",
-      "freshnessSeconds": 1074584,
+      "freshnessSeconds": 1075020,
       "staleAfterH": 168,
       "stale": true,
       "data": {
@@ -1612,7 +1607,7 @@
       "present": true,
       "source": "/api/geo-vitals.json",
       "generatedAt": "2026-12-21T01:09:19.026Z",
-      "freshnessSeconds": 0,
+      "freshnessSeconds": 435,
       "staleAfterH": 48,
       "stale": false,
       "data": {
@@ -1766,7 +1761,7 @@
       "present": true,
       "source": "/api/funnel-summary.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 8816959,
+      "freshnessSeconds": 8817395,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2163,7 +2158,7 @@
       "present": true,
       "source": "/api/attention-pressure.json",
       "generatedAt": "2026-09-10T00:00:00.000Z",
-      "freshnessSeconds": 8816959,
+      "freshnessSeconds": 8817395,
       "staleAfterH": null,
       "honestDark": true,
       "stale": false,
@@ -2194,7 +2189,7 @@
       "present": true,
       "source": "/api/canonical-destination-reachability.json",
       "generatedAt": "2026-12-21T00:55:08.062Z",
-      "freshnessSeconds": 851,
+      "freshnessSeconds": 1286,
       "staleAfterH": 36,
       "stale": false,
       "data": {
@@ -2585,14 +2580,14 @@
     "public-status": {
       "present": true,
       "source": "/api/public-status.json",
-      "generatedAt": "2026-12-20T00:00:00.000Z",
-      "freshnessSeconds": 90559,
+      "generatedAt": "2026-12-21T00:00:00.000Z",
+      "freshnessSeconds": 4595,
       "staleAfterH": 720,
       "stale": false,
       "data": {
         "schemaVersion": "1.0",
         "generatedBy": "scripts/build-public-status.mjs",
-        "generatedAt": "2026-12-20",
+        "generatedAt": "2026-12-21",
         "publicSafe": true,
         "source": "Derived from public feeds (public-intelligence + heartbeat + commit-map) until the Hub Worker /public-status endpoint is wired. Every value traces to a live source.",
         "studio": {
@@ -2649,7 +2644,7 @@
       "present": true,
       "source": "/api/security-posture.json",
       "generatedAt": "2026-12-21T00:00:00.000Z",
-      "freshnessSeconds": 4159,
+      "freshnessSeconds": 4595,
       "staleAfterH": 720,
       "stale": false,
       "data": {
