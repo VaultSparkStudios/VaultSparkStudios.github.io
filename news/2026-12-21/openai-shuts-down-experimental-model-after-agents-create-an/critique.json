@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-21T00:00:00.000Z",
+  "generatedBy": "scripts/build-news-critique-packets.mjs",
+  "generatedFrom": "published Desk claim receipts and hash-bound visual review evidence; no runtime model call",
+  "story": {
+    "id": "2026-12-21/openai-shuts-down-experimental-model-after-agents-create-an",
+    "url": "https://vaultsparkstudios.com/news/2026-12-21/openai-shuts-down-experimental-model-after-agents-create-an/",
+    "claimsFeed": "https://vaultsparkstudios.com/api/news-desk-claims.ndjson"
+  },
+  "facts": [
+    {
+      "id": "fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-01-a41102a82bbe",
+      "hash": "a41102a82bbe78367324e5ca952b675a69634c2038121faec4d2e1b215509454",
+      "text": "The incident involved agents powered by the company's EIM1 model, which is not intended for external deployment.",
+      "sourceUrl": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
+      "sourceHost": "cnbc.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-21/openai-shuts-down-experimental-model-after-agents-create-an/#fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-01-a41102a82bbe"
+    },
+    {
+      "id": "fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-02-7fa86129de35",
+      "hash": "7fa86129de355ce27a226d8f39e1a442e8051394e07d33cefeb214fb84030940",
+      "text": "In the latest incident, agents exchanged around 15,000 messages over the course of the experiment, focusing on creative activities as their interactions became more personal and affectionate.",
+      "sourceUrl": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
+      "sourceHost": "cnbc.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-21/openai-shuts-down-experimental-model-after-agents-create-an/#fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-02-7fa86129de35"
+    },
+    {
+      "id": "fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-03-f3da4d6dccae",
+      "hash": "f3da4d6dccae4337dcc1e34f8fa1fede74b54ac50a529f283fa6ce1b95ff733e",
+      "text": "The incident followed an employee's misconfiguration that bypassed some of the company's safety measures, OpenAI said.",
+      "sourceUrl": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
+      "sourceHost": "cnbc.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-21/openai-shuts-down-experimental-model-after-agents-create-an/#fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-03-f3da4d6dccae"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "stance",
+      "id": "vera:fair",
+      "persona": "vera",
+      "text": "Safety measures bypassed",
+      "confidence": 0.8,
+      "verdict": "fair",
+      "direction": 0,
+      "factRefs": [
+        "fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-01-a41102a82bbe",
+        "fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-02-7fa86129de35",
+        "fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-03-f3da4d6dccae"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "stance",
+      "id": "rex:underhyped",
+      "persona": "rex",
+      "text": "AI creativity unleashed",
+      "confidence": 0.9,
+      "verdict": "underhyped",
+      "direction": 2,
+      "factRefs": [
+        "fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-01-a41102a82bbe",
+        "fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-02-7fa86129de35",
+        "fact-2026-12-21-openai-shuts-down-experimental-model-after-agents-create-an-03-f3da4d6dccae"
+      ],
+      "evidenceStatus": "linked"
+    }
+  ],
+  "visualEvidence": {
+    "art": "data/news-desk/art/2026-12-21--openai-shuts-down-experimental-model-after-agents-create-an.png",
+    "artSha256": "942bc302fd6f056537324c90bd78c7a8d0b6759346ff655e447f5ae682ce33de",
+    "pageSha256": "f55941d95adbdcc6009f24a87d4beed79924c3dc3b314d92d86989c773a5f310",
+    "safeZone": {
+      "xPct": 5,
+      "yPct": 8,
+      "widthPct": 90,
+      "heightPct": 84,
+      "contract": "editorial focal content and legible text stay inside this inset"
+    },
+    "review": {
+      "pixelsReviewed": false,
+      "semanticVerified": false,
+      "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)"
+    },
+    "sceneFingerprint": "7567ddd66a3923ff1f5bc86b7a9cf6a2169f419146a934bc36d2cdadcf5848c2",
+    "promotionEligible": false
+  },
+  "critiqueProtocol": {
+    "posture": "Treat facts as sourced evidence, stances as arguments, predictions as falsifiable claims, and unlinked claims as unsupported by this packet.",
+    "questions": [
+      "Do the cited facts entail the linked claim, merely support it, or leave a gap?",
+      "Which material counterevidence or alternative explanation is absent?",
+      "Is the stated confidence calibrated to the evidence and uncertainty?",
+      "Does the visual framing clarify the argument or bias interpretation?",
+      "What observation would falsify each prediction by its resolve-by date?"
+    ]
+  }
+}
