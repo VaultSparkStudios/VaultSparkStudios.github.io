@@ -17,7 +17,9 @@ const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..'
 const isolatedArgs=isolated.runtimeContextArgs(process.argv.slice(2));
 const isolatedContext=isolatedArgs ? await isolated.loadRuntimeContext(ROOT,isolatedArgs.file,isolatedArgs.hash) : null;
 const OUT = isolatedContext ? isolated.runtimeArtifactPath(ROOT,isolatedContext,'obelisk-redirect-readiness') : path.join(ROOT, 'api', 'obelisk-redirect-readiness.json');
-const ISSUER = String(process.env.OBELISK_ISSUER || 'https://obeliskgate.com').replace(/\/$/, '');
+// This probe checks the STAGING callback, so it asks the provider staging signs in
+// through (D-S430.2): the Obelisk staging service, not production Obelisk.
+const ISSUER = String(process.env.OBELISK_ISSUER || 'https://staging.obeliskgate.com').replace(/\/$/, '');
 const CLIENT_ID = process.env.OBELISK_CLIENT_ID || 'vaultsparkstudios-website';
 const CALLBACK = process.env.OBELISK_REDIRECT_URI || 'https://website.staging.vaultsparkstudios.com/auth/callback';
 const TIMEOUT_MS = 15_000;

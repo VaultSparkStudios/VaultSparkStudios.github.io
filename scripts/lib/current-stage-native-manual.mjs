@@ -5,12 +5,12 @@ import {pathToFileURL} from 'node:url';
 import {assertProtectedBrowserRuntime,assertInstalledPlaywright} from './current-stage-native-browser-runtime.mjs';
 import {launchOptions} from './current-stage-native-launcher.mjs';
 import {openManualTotpSignin,providerReturnBinding} from './current-stage-native-entry.mjs';
+import {PRODUCTION_PROVIDER,fixedProvider} from './current-stage-native-provider.mjs';
 const need=(v,c)=>{if(!v)throw Error('current-stage-native:'+c);};
 export const MANUAL_PASSKEY_READINESS='existing-authorized-manual-passkey';
 export const MANUAL_TOTP_READINESS='existing-authorized-manual-totp';
 export const MANUAL_PASSKEY_TIMEOUT_MS=600000;
 const MANUAL_TOTP_TIMEOUT_MS=600000;
-const MANUAL_TOTP_SUBMIT='https://obeliskgate.com/auth/totp/signin';
 export function ceremonyMode(actorReadiness){
  if(actorReadiness===undefined||actorReadiness==='existing-authorized-actor')return 'headless-totp';
  if(actorReadiness===MANUAL_TOTP_READINESS)return 'headed-manual-totp';
@@ -38,10 +38,10 @@ export async function launchManualPasskeyBrowser(root,binding,channel,actorReadi
  return launchManualSigninBrowser(root,binding,channel,actorReadiness);
 }
 /** Observation only: no click/fill, no stdin, no OS-dialog automation. */
-export async function waitForManualPasskey(page,observer,audience,phase){
- need(['member','investor'].includes(audience)&&['initial','account-choice'].includes(phase),'manual-passkey-phase');
- await page.waitForURL(u=>u.origin==='https://obeliskgate.com'&&['/auth','/auth/signin'].includes(u.pathname),{waitUntil:'domcontentloaded',timeout:MANUAL_PASSKEY_TIMEOUT_MS});
- const u=new URL(page.url());need(u.pathname!=='/auth'||u.searchParams.get('screen')==='signin','manual-passkey-signin-screen');providerReturnBinding(u.href);
+export async function waitForManualPasskey(page,observer,audience,phase,provider=PRODUCTION_PROVIDER){
+ need(['member','investor'].includes(audience)&&['initial','account-choice'].includes(phase),'manual-passkey-phase');fixedProvider(provider);
+ await page.waitForURL(u=>u.origin===provider&&['/auth','/auth/signin'].includes(u.pathname),{waitUntil:'domcontentloaded',timeout:MANUAL_PASSKEY_TIMEOUT_MS});
+ const u=new URL(page.url());need(u.pathname!=='/auth'||u.searchParams.get('screen')==='signin','manual-passkey-signin-screen');providerReturnBinding(u.href,provider);
  const methods=page.locator('[data-action="login-discoverable"],[data-action="login-passkey"],[data-action="login-otherdevice"]');
  let visible=false;for(let i=0;i<await methods.count();i++)if(await methods.nth(i).isVisible())visible=true;
  need(visible,'manual-passkey-provider-ui-required');
@@ -51,9 +51,10 @@ export async function waitForManualPasskey(page,observer,audience,phase){
  await observer.waitIdentity(MANUAL_PASSKEY_TIMEOUT_MS);
 }
 
-export async function waitForManualTotp(page,observer,audience,phase){
+export async function waitForManualTotp(page,observer,audience,phase,provider=PRODUCTION_PROVIDER){
  need(['member','investor'].includes(audience)&&['initial','account-choice'].includes(phase),'manual-totp-phase');
- const boundDocument=await openManualTotpSignin(page);
+ const MANUAL_TOTP_SUBMIT=fixedProvider(provider)+'/auth/totp/signin';
+ const boundDocument=await openManualTotpSignin(page,provider);
  const mainFrame=page.mainFrame();
  const submitted=new WeakSet();
  function observeSubmit(request){

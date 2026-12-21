@@ -133,6 +133,9 @@ PORTAL_GATE_COOKIE = "vs_portal_session_staging"
 OBELISK_CLIENT_ID = "vaultsparkstudios-website"
 OBELISK_REDIRECT_URI = "https://website.staging.vaultsparkstudios.com/auth/callback"
 OBELISK_FLOW_COOKIE = "vs_obelisk_flow_staging"
+# D-S430.2 (owner, 2026-12-18; extended 2026-12-21): staging signs in through the
+# Obelisk staging service only. Production keeps the default obeliskgate.com.
+OBELISK_ISSUER = "https://staging.obeliskgate.com"
 NONCE_CSP_ENABLED = "1"
 EDGE_CACHE_ENABLED = "0"
 RATE_LIMIT_ENABLED = "1"

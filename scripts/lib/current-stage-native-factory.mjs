@@ -135,8 +135,8 @@ async function runCase(runtime,installer,audience,pair,directory,channel,phase='
   }
   observer=attach(page,plan(audience,'signin'),pair);
   const completeSignin = async phase => {
-   if (mode === 'headed-manual-passkey') await waitForManualPasskey(page,observer,audience,phase);
-   else if (mode === 'headed-manual-totp') await waitForManualTotp(page,observer,audience,phase);
+   if (mode === 'headed-manual-passkey') await waitForManualPasskey(page,observer,audience,phase,site.issuer);
+   else if (mode === 'headed-manual-totp') await waitForManualTotp(page,observer,audience,phase,site.issuer);
    else { await enter(page); await observer.waitIdentity(120000); }
    await observer.validateNativeLifecycle();
   };

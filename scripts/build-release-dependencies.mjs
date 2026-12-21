@@ -82,10 +82,12 @@ async function observeAuthorize(issuer, clientId, redirectUri, check) {
   }
 }
 
-export async function probeRegistration({ issuer, clientId, productionCallback, stagingCallback }) {
+// Staging signs in through the Obelisk staging service (D-S430.2), so its
+// callback is checked there; production checks stay on the production issuer.
+export async function probeRegistration({ issuer, stagingIssuer = 'https://staging.obeliskgate.com', clientId, productionCallback, stagingCallback }) {
   const observations = await Promise.all([
     observeAuthorize(issuer, clientId, productionCallback, 'production-callback-retained'),
-    observeAuthorize(issuer, clientId, stagingCallback, 'staging-callback-exact-match-accepted'),
+    observeAuthorize(stagingIssuer, clientId, stagingCallback, 'staging-callback-exact-match-accepted'),
     observeAuthorize(issuer, clientId, AUTHORIZE_CONTROL_URI, 'cross-client-redirect-denied'),
   ]);
   const { verdict, checks } = classifyProbe(observations);
@@ -94,6 +96,7 @@ export async function probeRegistration({ issuer, clientId, productionCallback, 
     probedAt: new Date().toISOString(),
     method: 'authorize-endpoint-observation',
     issuer,
+    stagingIssuer,
     clientId,
     verdict,
     checks,
@@ -401,6 +404,7 @@ if (isMain && process.argv.includes('--probe')) {
   const rp = cfg.relyingParty || {};
   const result = await probeRegistration({
     issuer: rp.issuer || 'https://obeliskgate.com',
+    stagingIssuer: rp.stagingIssuer || 'https://staging.obeliskgate.com',
     clientId: rp.clientId || 'vaultsparkstudios-website',
     productionCallback: rp.productionCallback || 'https://vaultsparkstudios.com/auth/callback',
     stagingCallback: rp.stagingCallback || 'https://website.staging.vaultsparkstudios.com/auth/callback',

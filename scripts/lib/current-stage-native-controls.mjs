@@ -2,6 +2,7 @@
 // Imports/calls do not launch a browser. Caller-provided Page is not native proof;
 // only a future source-pinned factory may admit execution of these observations.
 import {followProviderAccountSwitch,openManualTotpSignin} from './current-stage-native-entry.mjs';
+import {STAGE_PROVIDER,PRODUCTION_PROVIDER,fixedProvider} from './current-stage-native-provider.mjs';
 const need=(v,c)=>{if(!v)throw Error('current-controls:'+c);};
 export const STAGE='https://website.staging.vaultsparkstudios.com';
 export const PRODUCTION='https://vaultsparkstudios.com';
@@ -88,9 +89,9 @@ async function dropdownLogoutAt(page,observer,context,origin){
  for(const k of ['edgeProviderLogoutObserved','nativeLocalLogoutObserved','stageCookieAbsent','meNullObserved','session401Observed'])need(r[k]===true,'ordinary-'+k);
  return {newDropdownSignoutUsed:true,providerAndNativeCleanupObserved:true,edgeProviderLogoutObserved:true,nativeLocalLogoutObserved:true,stageCookieAbsent:true,meNullObserved:true,session401Observed:true};
 }
-export function assertAccountChoice(s,mode='headless-totp'){
+export function assertAccountChoice(s,mode='headless-totp',provider=PRODUCTION_PROVIDER){
  need(['headless-totp','headed-manual-passkey','headed-manual-totp'].includes(mode),'account-choice-ceremony-mode');
- need(s?.providerOrigin==='https://obeliskgate.com'&&s.normalSigninIntent===true,'provider-signin-contract');
+ need(s?.providerOrigin===fixedProvider(provider)&&s.normalSigninIntent===true,'provider-signin-contract');
  need(s.explicitAccountChoiceVisible===true,'actual-account-choice-unproved');
  if(mode==='headed-manual-passkey')need(s.visiblePasskeyChoice===true&&s.editableProviderIdentifier===true,'manual-passkey-account-choice-unproved');
  if(mode==='headed-manual-totp')need(s.visibleTotpChoice===true&&s.editableProviderIdentifier===true,'manual-totp-account-choice-unproved');
@@ -106,7 +107,8 @@ export function providerChoiceDom(){
  // A switch LINK is navigation, not proof that the account can be selected.
  return {providerOrigin:location.origin,explicitAccountChoiceVisible:identifier,editableProviderIdentifier,visiblePasskeyChoice,visibleTotpChoice,kind:identifier?'editable-provider-identifier':null};
 }
-async function observeAccountChoiceAt(page,observer,origin,mode='headless-totp'){
+async function observeAccountChoiceAt(page,observer,origin,mode='headless-totp',provider){
+ fixedProvider(provider);
  need(['headless-totp','headed-manual-passkey','headed-manual-totp'].includes(mode),'account-choice-ceremony-mode');
  need(new URL(page.url()).origin===origin,'fixed-origin');
  if(await page.locator('.vs-account-chip').getAttribute('aria-expanded')!=='true')await page.locator('.vs-account-chip').click();
@@ -116,10 +118,10 @@ async function observeAccountChoiceAt(page,observer,origin,mode='headless-totp')
  // A distinct, deliberately armed reauthentication phase; the observer retains
  // the original actor and rejects a changed subject. No remembered account list.
  await observer.prepareAccountChoice();await link.click();
- await page.waitForURL(u=>u.origin==='https://obeliskgate.com',{timeout:20000});
- if(mode==='headed-manual-totp')await openManualTotpSignin(page);
+ await page.waitForURL(u=>u.origin===provider,{timeout:20000});
+ if(mode==='headed-manual-totp')await openManualTotpSignin(page,provider);
  else{
-  await followProviderAccountSwitch(page);
+  await followProviderAccountSwitch(page,provider);
   const methods=page.locator('details.obx-more-methods');if(await methods.count()&&await methods.getAttribute('open')===null)await methods.locator('summary').click();
   await page.waitForFunction(()=>{
    const visible=e=>!!e&&!e.disabled&&!e.readOnly&&getComputedStyle(e).display!=='none'&&e.getClientRects().length>0;
@@ -128,12 +130,12 @@ async function observeAccountChoiceAt(page,observer,origin,mode='headless-totp')
  }
  const observed=await page.evaluate(providerChoiceDom);await observer.drain();
  need(observer.project().holdReasons.length===0,'provider-authorization-held');
- return {...assertAccountChoice({...observed,normalSigninIntent:true},mode),kind:observed.kind};
+ return {...assertAccountChoice({...observed,normalSigninIntent:true},mode,provider),kind:observed.kind};
 }
 
 export const checkControlsAndProbe=page=>checkControlsAndProbeAt(page,STAGE);
 export const checkProductionControlsAndProbe=page=>checkControlsAndProbeAt(page,PRODUCTION);
 export const dropdownLogout=(page,observer,context)=>dropdownLogoutAt(page,observer,context,STAGE);
 export const productionDropdownLogout=(page,observer,context)=>dropdownLogoutAt(page,observer,context,PRODUCTION);
-export const observeAccountChoice=(page,observer,mode)=>observeAccountChoiceAt(page,observer,STAGE,mode);
-export const observeProductionAccountChoice=(page,observer,mode)=>observeAccountChoiceAt(page,observer,PRODUCTION,mode);
+export const observeAccountChoice=(page,observer,mode)=>observeAccountChoiceAt(page,observer,STAGE,mode,STAGE_PROVIDER);
+export const observeProductionAccountChoice=(page,observer,mode)=>observeAccountChoiceAt(page,observer,PRODUCTION,mode,PRODUCTION_PROVIDER);
