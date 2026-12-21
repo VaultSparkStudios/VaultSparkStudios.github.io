@@ -36,7 +36,21 @@ export function assertMetadataOnlyDelta(before,after){
 async function bounded(response,max,budget=null){need(response.ok,'readback-http');const declared=response.headers.get('content-length');if(declared!==null){need(/^(?:0|[1-9][0-9]*)$/.test(declared)&&Number.isSafeInteger(Number(declared))&&Number(declared)<=max&&(!budget||Number(declared)<=32*1024*1024-budget.bytes),'readback-declared-cap');}const chunks=[];let n=0;const reader=response.body.getReader();try{for(;;){const{done,value}=await reader.read();if(done)break;n+=value.byteLength;if(budget){budget.bytes+=value.byteLength;need(budget.bytes<=32*1024*1024&&Date.now()<=budget.deadline,'readback-budget');}need(n<=max,'readback-cap');chunks.push(Buffer.from(value));}}finally{await reader.cancel().catch(()=>{});}return Buffer.concat(chunks);}
 function consumeRequest(budget){if(budget)need(++budget.requests<=128&&Date.now()<budget.deadline,'readback-request-budget');}
 function requestSignal(budget){return AbortSignal.timeout(Math.max(1,Math.min(15000,budget?budget.deadline-Date.now():15000)));}
-export async function readProductionWorker(expected,{fetchImpl=fetch,getSecret,bundleDirectory=null,observePriorVersion=false,budget=null}={}){
+/** Wrangler uploads the emitted JavaScript unchanged but rewrites three path fields of its source map:
+ * file (added), sourceRoot (made relative, so dropped or empty) and sources (relative to the entry folder).
+ * Every other field, including the mappings and embedded sources, must equal the emitted map. */
+export function uploadedSourceMapMatches(name,uploaded,emitted,{bundleDirectory,entryDirectory}){
+ let up,out;try{up=JSON.parse(uploaded.toString('utf8'));out=JSON.parse(emitted.toString('utf8'));}catch{return false;}
+ const plain=v=>v&&typeof v==='object'&&!Array.isArray(v),text=v=>Array.isArray(v)&&v.every(x=>typeof x==='string');
+ if(!plain(up)||!plain(out)||!text(up.sources)||!text(out.sources))return false;
+ const {file,sourceRoot,sources,...rest}=up,{file:outFile,sourceRoot:outRoot,sources:outSources,...outRest}=out;
+ if(file!==name.slice(0,-4)||(outFile!==undefined&&outFile!==file)||(sourceRoot!==undefined&&sourceRoot!==''))return false;
+ if(outRoot!==undefined&&outRoot!==''&&path.resolve(bundleDirectory,outRoot)!==path.resolve(bundleDirectory))return false;
+ const slash=v=>v.split(path.sep).join('/'),mapDirectory=path.dirname(path.join(bundleDirectory,name));
+ const expected=outSources.map(x=>slash(path.relative(entryDirectory,path.join(mapDirectory,x))));
+ return canonical(sources.map(slash))===canonical(expected)&&canonical(stable(rest))===canonical(stable(outRest));
+}
+export async function readProductionWorker(expected,{fetchImpl=fetch,getSecret,bundleDirectory=null,entryDirectory=null,observePriorVersion=false,budget=null}={}){
  if(!getSecret)({getSecret}=await import('./secrets.mjs'));
  const token=await getSecret('CLOUDFLARE_API_TOKEN','cloudflare.deploy');need(typeof token==='string'&&token.length>0,'provider-credential');
  const base=`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/workers/scripts/${WORKER}`;
@@ -53,14 +67,15 @@ export async function readProductionWorker(expected,{fetchImpl=fetch,getSecret,b
  const content=JSON.parse(await bounded(response,8*1024*1024,budget)),immutable=content.result;
  need(content.success===true&&immutable?.id===versionId,'immutable-version');
  need(Array.isArray(immutable.modules)&&immutable.modules.length>0&&immutable.modules.length<=128,'bundle-modules');
- let total=0;const names=new Set();const modules=immutable.modules.map(m=>{
+ let total=0;const names=new Set(),uploaded=new Map();const modules=immutable.modules.map(m=>{
   need(m&&typeof m.name==='string'&&m.name.length<=256&&/^[A-Za-z0-9_-][A-Za-z0-9_.\/-]*$/.test(m.name)&&m.name.split('/').every(p=>p&&p!=='.'&&p!=='..')&&!names.has(m.name.toLowerCase()),'bundle-path');names.add(m.name.toLowerCase());
   need(typeof m.content_base64==='string'&&m.content_base64.length<=Math.ceil(4*1024*1024/3)*4,'bundle-base64');
   const bytes=Buffer.from(m.content_base64,'base64');need(bytes.toString('base64')===m.content_base64&&bytes.length>0&&bytes.length<=4*1024*1024&&(total+=bytes.length)<=4*1024*1024,'bundle-base64');
-  return {file:m.name,bytes:bytes.length,sha256:postflightHash(bytes)};
+  if(bundleDirectory)uploaded.set(m.name,bytes);return {file:m.name,bytes:bytes.length,sha256:postflightHash(bytes)};
  }).sort((a,b)=>a.file<b.file?-1:a.file>b.file?1:0);
  need(typeof immutable.main_module==='string'&&modules.some(m=>m.file===immutable.main_module),'bundle-entrypoint');
- if(bundleDirectory){for(const m of modules){need(/^[A-Za-z0-9_.\/-]+$/.test(m.file)&&!m.file.split('/').includes('..'),'bundle-path');const full=path.join(bundleDirectory,m.file),st=fs.lstatSync(full);need(st.isFile()&&!st.isSymbolicLink()&&st.nlink===1&&st.size===m.bytes&&postflightHash(fs.readFileSync(full))===m.sha256,'uploaded-bundle-source');}}
+ if(bundleDirectory){for(const m of modules){need(/^[A-Za-z0-9_.\/-]+$/.test(m.file)&&!m.file.split('/').includes('..'),'bundle-path');const full=path.join(bundleDirectory,m.file),st=fs.lstatSync(full);need(st.isFile()&&!st.isSymbolicLink()&&st.nlink===1&&st.size<=4*1024*1024,'uploaded-bundle-source');const emitted=fs.readFileSync(full);
+  need(postflightHash(emitted)===m.sha256||(entryDirectory&&m.file!==immutable.main_module&&m.file.endsWith('.map')&&names.has(m.file.slice(0,-4).toLowerCase())&&uploadedSourceMapMatches(m.file,uploaded.get(m.file),emitted,{bundleDirectory,entryDirectory})),'uploaded-bundle-source');}}
  const bundleSha256=postflightHash(canonical(modules));if(expected.workerBundleSha256)need(bundleSha256===expected.workerBundleSha256,'production-bundle');else need(bundleDirectory||observePriorVersion===true,'unassociated-bundle');await deployments();
  return {workerVersionId:versionId,workerMetadataSha256:metadataSha256,workerBundleSha256:bundleSha256};
 }
@@ -282,7 +297,7 @@ export async function captureProductionWorkerUpload(root,context){
  const {historicalStagePreflightAuthorization,verifyFrozenSource}=await import('./isolated-staging-evidence.mjs');
  const a=historicalStagePreflightAuthorization(context),frozen=verifyFrozenSource(root,a.sourceCommit,{candidateArtifact:'compiled-build'}),run={sourceCommit:a.sourceCommit,runId:context.request.workflowRunId,runAttempt:context.request.workflowRunAttempt};
  const directory=postflightOutputRoot(root,run),bundleDirectory=path.join(directory,'worker-build');
- const worker=await readProductionWorker({},{bundleDirectory});
+ const worker=await readProductionWorker({},{bundleDirectory,entryDirectory:path.join(root,'cloudflare')});
  const value={schemaVersion:1,phase:'production-worker-upload',environment:'production',sourceCommit:a.sourceCommit,sourceTreeSha:frozen.sourceTreeSha,runId:run.runId,runAttempt:run.runAttempt,installationPayloadSha256:a.installationPayloadSha256,...worker,observedAt:new Date().toISOString(),workerUploadAssociated:true};
  fs.writeFileSync(path.join(directory,'WORKER_UPLOAD.json'),JSON.stringify(value,null,2)+'\n',{flag:'wx',mode:0o600});uploads.set(value,postflightHash(canonical(value)));return value;
 }

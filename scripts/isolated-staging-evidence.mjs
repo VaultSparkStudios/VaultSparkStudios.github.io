@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { REPOSITORY, sha256, requireFact as need, isHash, validatePublisherPolicy, parseBoundedJson } from './lib/isolated-staging-contract.mjs';
+import { publicFailureCode, REPOSITORY, sha256, requireFact as need, isHash, validatePublisherPolicy, parseBoundedJson } from './lib/isolated-staging-contract.mjs';
 import { canonical, readOwned, verifyFrozenSource, restoreStagedBuildView, githubApi, validateDeployment, validateInstallation, validateRequest,
   makeRequest, publishMetadata, findObservation, findRequest, admitRuntime, invokeProtectedObserver, observationFromProtected, invokeInstallProjection, invokeNativeInstallProjection, invokeNativeInstallProjectionS418, validateObserverDescriptor, validateSelectedProtectedBroker, loadRuntimeContext, loadHistoricalStageContext, makeWorkerUploadRequest, makeProductionPostflightRequest, checkProductionWorkerUpload, admitProductionPhaseRequest, invokeProductionPostflight, admitProductionPostflightObservation, makeStagingRequest, nativeObservationFromProtected, makeProductionFinalizationObservation } from './lib/isolated-staging-evidence.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -178,6 +178,6 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
     }
     }
   } catch (error) {
-    console.error(/^isolated-staging:[a-z0-9-]+$/.test(error.message) ? error.message : 'isolated-staging:broker-refused'); process.exitCode=1;
+    console.error(publicFailureCode(error)); process.exitCode=1;
   }
 }

@@ -8,6 +8,7 @@ import {createHash} from 'node:crypto';
 import {currentCeremonyHashes} from '../scripts/run-release-ceremony.mjs';
 import {CONTRACT_FILES} from '../scripts/lib/isolated-staging-evidence.mjs';
 import {promotionMode, nativeHoldEligible} from '../scripts/check-production-promotion-gate.mjs';
+import {publicFailureCode} from '../scripts/lib/isolated-staging-contract.mjs';
 
 const originalPublic={originalPublicAssetId:'793518817',originalPublicAssetSha256:'c'.repeat(64),originalPublicAssetBytes:'252'};
 const good = {...originalPublic,event: 'workflow_dispatch', confirmProduction: 'true', installationId: '123456789', installationHash: 'a'.repeat(64)};
@@ -204,4 +205,11 @@ test('Pages forwards exact original archive inputs and E2E opt-in cannot replace
  for(const key of['id','sha256','bytes'])assert(block.includes("inputs.original_public_asset_"+key+" != ''"));
  assert(block.includes('--probe-original-public-archive'));assert(!block.includes('--restore-staged-build-view'));assert(!block.includes('curl'));assert(!block.includes('continue-on-error'));assert(e2e.includes('contents: read'));
  for(const name of['Build candidate artifact','Public intelligence sync check','Mobile rendered-runtime release contract','Run compliance tests','Browser test collection'])assert(e2e.indexOf('- name: '+name)<start);
+});
+test('release failures name our own fixed reason codes and hide all other error text',()=>{
+ for(const code of ['production-postflight-uploaded-bundle-source','current-stage-install:reference-drift','current-stage-native:ordinary-browser-timeout','current-production:fixed-production-readiness'])
+  assert.equal(publicFailureCode(Error(code)),'isolated-staging:broker-refused ('+code+')');
+ assert.equal(publicFailureCode(Error('isolated-staging:request-unavailable')),'isolated-staging:request-unavailable');
+ for(const hidden of [Error('connect ECONNREFUSED 10.0.0.1'),Error('production-postflight-x token=abc'),Error('current-stage-install:reference-drift\nsecret'),Error('current-stage-install:Reference'),null,undefined,{message:5}])
+  assert.equal(publicFailureCode(hidden),'isolated-staging:broker-refused');
 });

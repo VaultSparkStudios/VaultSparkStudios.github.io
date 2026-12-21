@@ -23,7 +23,7 @@ test('protected rollback requires exact public and deployment sitemap equality',
   await assert.rejects(verifyRollbackSitemap(deployment+'.example.org', null, async () => new Response(xml)), /sitemap-origin/);
 });
 import {fileURLToPath} from 'node:url';
-import {POSTFLIGHT_PATHS,AUTH_INPUT_ROOTS,PREFLIGHT_CHECKS,deriveAuthInputClosure,productionAuthInputReport,authInputCutClassification,postflightOutputRoot,postflightHash,validateProductionDeployment,validateProductionPreflight,assertMetadataOnlyDelta,servedInventory,applyMetadataOverlay,readProductionWorker,readProductionInventory,assertProductionWorkerUpload,readProductionPages,authReadbackBudget,pauseAuthReadbackBudget,resumeAuthReadbackBudget} from '../scripts/lib/production-postflight.mjs';
+import {POSTFLIGHT_PATHS,AUTH_INPUT_ROOTS,PREFLIGHT_CHECKS,deriveAuthInputClosure,productionAuthInputReport,authInputCutClassification,postflightOutputRoot,postflightHash,validateProductionDeployment,validateProductionPreflight,assertMetadataOnlyDelta,servedInventory,applyMetadataOverlay,readProductionWorker,uploadedSourceMapMatches,readProductionInventory,assertProductionWorkerUpload,readProductionPages,authReadbackBudget,pauseAuthReadbackBudget,resumeAuthReadbackBudget} from '../scripts/lib/production-postflight.mjs';
 import {assertProductionPostflightResult,runProductionPostflight,deriveProductionJourney,deriveJourney,expectedInvestorAllow} from '../scripts/verify-provider-journey.mjs';
 import {WEBSITE_SUPABASE_URL} from '../scripts/lib/website-supabase-probe-credential.mjs';
 import {deriveProductionIdentityReceipt} from '../scripts/build-identity-migration-receipt.mjs';
@@ -381,3 +381,31 @@ test('original PUBLIC archive: encoded producer packs original public dist and l
 
 test('original PUBLIC archive: production binary transport follows only fixed official asset redirect without credential forwarding',async()=>{const raw=oaTar([['fixture',Buffer.from('data')]]),G='a'.repeat(40),transport={assetId:'123',sha256:oaHash(raw),bytes:String(raw.length)},calls=[];const r=await oaFetch(transport,{token:'fixture-token',sourceCommit:G,fetchImpl:async(url,init)=>{calls.push({url,init});if(init.headers.accept==='application/vnd.github+json')return Response.json({id:123,state:'uploaded',size:raw.length,digest:'sha256:'+transport.sha256,name:'production-original-'+G+'.tgz'});if(url.includes('api.github.com'))return new Response(null,{status:302,headers:{location:'https://release-assets.githubusercontent.com/fixture?signature=local'}});assert.equal(init.headers.authorization,undefined);return new Response(raw);}});assert.deepEqual(r.raw,raw);assert.equal(calls.length,3);assert.equal(calls[2].init.redirect,'error');await assert.rejects(oaFetch({...transport,sha256:'0'.repeat(64)},{token:'fixture',sourceCommit:G,fetchImpl:async()=>Response.json({id:123,state:'uploaded',size:raw.length,digest:'sha256:'+transport.sha256,name:'production-original-'+G+'.tgz'})}),/immutable-asset-metadata/);});
 test('original PUBLIC archive: synchronous thenable cannot masquerade as completed final validation',()=>{const f=oaFixture(),root=fs.mkdtempSync(path.join(os.tmpdir(),'original-thenable-'));for(const[file,b]of f.publicFiles){const p=path.join(root,file);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,b);}assert.throws(()=>oaInstall(root,f.admit(),{proofDirectory:'.cache/isolated-staging/run-1-1/original-public',preApplyCheck:()=>{},finalCheck:()=>Promise.resolve(true)}),/install-failed-inspect-first/);const result=JSON.parse(fs.readFileSync(path.join(root,'.cache/isolated-staging/run-1-1/original-public/RESULT.json')));assert.equal(result.completed,false);assert.equal(result.inspectFirst,true);assert.match(result.error,/async-postcondition-refused/);});
+test('Worker source map may differ only in the path fields the upload tool rewrites',()=>{
+ const root=path.resolve(os.tmpdir(),'vs-map'),bundleDirectory=path.join(root,'.cache','run','worker-build'),entryDirectory=path.join(root,'cloudflare');
+ const base={version:3,sourcesContent:['a','b'],mappings:'AAAA',names:['x']};
+ const emitted={...base,sourceRoot:bundleDirectory,sources:['../../../config/policy.mjs','../../../cloudflare/worker.js']};
+ const uploaded={...base,file:'worker.js',sources:['../config/policy.mjs','worker.js']};
+ const check=(up,out=emitted)=>uploadedSourceMapMatches('worker.js.map',Buffer.from(typeof up==='string'?up:JSON.stringify(up)),Buffer.from(JSON.stringify(out)),{bundleDirectory,entryDirectory});
+ assert.equal(check(uploaded),true);assert.equal(check({...uploaded,sourceRoot:''}),true);
+ for(const bad of [{...uploaded,mappings:'AAAC'},{...uploaded,sourcesContent:['a','changed']},{...uploaded,names:[]},{...uploaded,extra:1},{...uploaded,file:'other.js'},{...uploaded,file:undefined},
+  {...uploaded,sources:['worker.js','../config/policy.mjs']},{...uploaded,sources:['../config/policy.mjs']},{...uploaded,sources:['../config/other.mjs','worker.js']},{...uploaded,sourceRoot:'elsewhere'},{...uploaded,sources:'worker.js'},[],'not json'])assert.equal(check(bad),false);
+ assert.equal(check(uploaded,{...emitted,sourceRoot:root}),false);
+});
+test('uploaded Worker code stays byte-exact while its rewritten map is accepted',async()=>{
+ const resource={bindings:[{name:'OWN',type:'secret_text'}]},settings={bindings:[{name:'OWN',type:'secret_text'}]},body='export default {};';
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'vs-map-')),bundleDirectory=path.join(root,'build'),entryDirectory=path.join(root,'cloudflare');fs.mkdirSync(bundleDirectory);
+ fs.writeFileSync(path.join(bundleDirectory,'worker.js'),body);fs.writeFileSync(path.join(bundleDirectory,'worker.js.map'),JSON.stringify({version:3,sourceRoot:bundleDirectory,sources:['../cloudflare/worker.js'],mappings:'AAAA'}));
+ const map={version:3,file:'worker.js',sources:['worker.js'],mappings:'AAAA'},module=(name,text)=>({name,content_base64:Buffer.from(text).toString('base64')});
+ const read=(code,uploadedMap,options={bundleDirectory,entryDirectory})=>readProductionWorker({},{...options,getSecret:async()=> 'fixture',fetchImpl:async u=>{
+  if(u.endsWith('/deployments'))return Response.json({success:true,result:{deployments:[{versions:[{version_id:V,percentage:100}]}]}});
+  if(u.endsWith('/versions/'+V))return Response.json({success:true,result:{id:V,resources:resource}});
+  if(u.endsWith('/settings'))return Response.json({success:true,result:settings});
+  return Response.json({success:true,result:{id:V,main_module:'worker.js',modules:[module('worker.js',code),module('worker.js.map',JSON.stringify(uploadedMap))]}});
+ }});
+ try{assert.equal((await read(body,map)).workerVersionId,V);
+  await assert.rejects(()=>read(body+'//changed',map),/uploaded-bundle-source/);
+  await assert.rejects(()=>read(body,{...map,mappings:'AAAC'}),/uploaded-bundle-source/);
+  await assert.rejects(()=>read(body,map,{bundleDirectory}),/uploaded-bundle-source/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});

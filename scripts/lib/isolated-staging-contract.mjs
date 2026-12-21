@@ -240,3 +240,10 @@ export function validateProtectedSuccessorShape(d) {
   const seen=new Set();for(const row of d.dependencyRows){exactKeys(row,['file','sha256'],'s418-protected-row');requireFact(typeof row.file==='string'&&isHash(row.sha256)&&!seen.has(row.file),'s418-protected-row-hash');seen.add(row.file);}
   return d;
 }
+/** Fixed reason codes from our own release modules are safe to print; any other error text stays hidden. */
+export function publicFailureCode(error){
+ const message=typeof error?.message==="string"?error.message:"";
+ if(/^isolated-staging:[a-z0-9-]{1,120}$/.test(message))return message;
+ const own=/^(?:(?:current-stage-install|current-stage-native|current-production):|production-postflight-)[a-z0-9-]{1,120}$/.test(message);
+ return own?`isolated-staging:broker-refused (${message})`:"isolated-staging:broker-refused";
+}
