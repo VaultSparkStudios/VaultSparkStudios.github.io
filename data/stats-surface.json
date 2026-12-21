@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-21T06:48:33.239Z",
+  "generatedAt": "2026-12-21T06:54:43.449Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -74,10 +74,10 @@
     {
       "id": "human-page-loads-30d",
       "label": "Human page loads",
-      "value": 1080,
+      "value": 990,
       "unitOrDenominator": "bot-excluded browser page loads",
       "period": "30 complete UTC days",
-      "computedAt": "2026-12-20T06:44:23.037Z",
+      "computedAt": "2026-12-21T06:54:43.396Z",
       "source": "/api/ecosystem-analytics.json",
       "sourceType": "cloudflare-web-analytics",
       "sourceDataset": "rumPageloadEventsAdaptiveGroups",
@@ -88,13 +88,13 @@
         "sampleInterval": 10,
         "confidenceLevel": 0.95,
         "confidence": {
-          "estimate": 1080,
-          "lower": 164,
-          "upper": 2151,
-          "sampleSize": 108
+          "estimate": 990,
+          "lower": 123,
+          "upper": 2021,
+          "sampleSize": 99
         }
       },
-      "observedThrough": "2026-12-20",
+      "observedThrough": "2026-12-21",
       "freshnessState": "fresh",
       "category": "audience",
       "format": "integer",
@@ -102,8 +102,8 @@
       "available": true,
       "window": {
         "days": 30,
-        "start": "2026-11-20",
-        "endExclusive": "2026-12-20",
+        "start": "2026-11-21",
+        "endExclusive": "2026-12-21",
         "timezone": "UTC",
         "completeDaysOnly": true
       },
@@ -199,7 +199,7 @@
       "value": 2,
       "unitOrDenominator": "accepted anonymous route-performance observations",
       "period": "7 complete UTC days",
-      "computedAt": "2026-12-21T00:13:45.289Z",
+      "computedAt": "2026-12-21T06:54:43.449Z",
       "source": "/api/analytics-summary.json",
       "sourceType": "vaultspark-rum",
       "sourceDataset": "data/rum-history.ndjson",
@@ -320,12 +320,12 @@
       }
     ],
     "source": "/api/analytics-summary.json",
-    "computedAt": "2026-12-21T00:13:45.289Z",
+    "computedAt": "2026-12-21T06:54:43.449Z",
     "warning": "Performance samples are not an audience trend."
   },
   "reconciliation": {
     "source": "/api/ecosystem-analytics.json",
-    "computedAt": "2026-12-20T06:44:23.037Z",
+    "computedAt": "2026-12-21T06:54:43.396Z",
     "dimensions": [
       {
         "id": "human-page-loads",
