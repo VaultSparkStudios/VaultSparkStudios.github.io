@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-22 (last closed Session 432; active/next Session 433) -->
-<!-- semantic-freshness: hash=cf8be7aa387b0917 next=433 silSession=432 silScore=840 handoff=432 tests=- -->
+<!-- generated-at: 2026-12-22 (last closed Session 433; active/next Session 434) -->
+<!-- semantic-freshness: hash=bf2493a412029089 next=434 silSession=433 silScore=837 handoff=433 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 432 · active/next Session 433 · generated 2026-12-22.
+> **Fast-boot brief** — last closed Session 433 · active/next Session 434 · generated 2026-12-22.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,12 +15,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 433 · 2026-12-22 · FOUNDER MODE                         ║
+║  Session 434 · 2026-12-22 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S432) - WHAT SHIPPED ══════════════════════════╗
-║  The public project list follows the Studio Ops storefront cont  ║
+╔══ LAST SESSION (S?) - WHAT SHIPPED ════════════════════════════╗
+║  Staging now signs in with a staging-only test account through   ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -41,7 +41,7 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    840/1000   ████████████████████░░░░   84%                     ║
+║    837/1000   ████████████████████░░░░   84%                     ║
 ║    SIL v3.0  ·  Avg3: 837.7  ·  Velocity 0↑                      ║
 ║    Last active: 0d  ·  Last closeout: 2d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  ↑  (last 4 sessions)                             ║
@@ -49,20 +49,20 @@
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
 ║    Dev Health        91    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Alignment         88    █████████░  ▆▆▆▆▆▇▇▇ →                ║
-║    Momentum          84    ████████░░  ▇▇▇▇▇▇▆▆ →                ║
-║    Engagement        75    ████████░░  ▅▅▅▅▅▆▆▆ →                ║
-║    Process Qual      76    ████████░░  ▅▆▆▆▆▆▆▆ →                ║
-║    Coherence         87    █████████░  ········ →                ║
-║    Security          86    █████████░  ········ →                ║
-║    Ecosystem         87    █████████░  ········ →                ║
+║    Alignment         88    █████████░  ▆▆▆▆▇▇▇▇ →                ║
+║    Momentum          82    ████████░░  ▇▇▇▇▇▆▆▆ →                ║
+║    Engagement        75    ████████░░  ▅▅▅▅▆▆▆▆ →                ║
+║    Process Qual      73    ███████░░░  ▆▆▆▆▆▆▆▆ →                ║
+║    Coherence         88    █████████░  ········ →                ║
+║    Security          85    █████████░  ········ →                ║
+║    Ecosystem         88    █████████░  ········ →                ║
 ║    Capital           73    ███████░░░  ········ →                ║
-║    Automation        93    █████████░  ········ →                ║
+║    Automation        94    █████████░  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 432 ═══════════════════════════╗
-║  Shipped:  8 improvements in 4 groups: storefront contract, hea  ║
+╔══ WHERE WE LEFT OFF  ·  Session 433 ═══════════════════════════╗
+║  Shipped:  Worker source-map check fix, staging sign-in with a   ║
 ║  Tests:    Source UNVERIFIED: 173/570 steps; 1 failed;…          ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -80,16 +80,16 @@
 ║  ⛔  Context age   58d                                            ║
 ║  ✓  IGNIS         44809 FORGE  ·  2d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▁▄▄▄▄▄▁                             ║
+║  ⛔  Compliance   31/38 (82%) → ▄▁▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.213  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
+║  ✓  Revenue sig.  2d old (2026-12-20)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  8/59 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -115,26 +115,26 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  840/1000  (→0 vs current 840)                       ║
-║  At-risk:    Momentum Δ-3                                        ║
-║  Calibration: MAE 266.6 over last 10 forecasts                   ║
+║  Projected:  832/1000  (↓5 vs current 837)                       ║
+║  At-risk:    Momentum Δ-4                                        ║
+║  Calibration: MAE 266.5 over last 10 forecasts                   ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Promote the application after both portal   ║
-║        Promote the application after both portal journeys pass   ║
+║   96  [PRODUCT]      Promote the application: stage 0–6, the Ow  ║
+║        Promote the application: stage 0–6, the Owner's one prod  ║
 ║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Answer four storefront questions: keep or   ║
-║        Answer four storefront questions: keep or remove Voidfal  ║
+║   93  [PRODUCT]      After the production Worker is live, turn   ║
+║        After the production Worker is live, turn off GitHub Pag  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Run the whole browser suite locally before  ║
-║        Run the whole browser suite locally before tagging. is o  ║
+║   90  [PRODUCT]      After the release, write a proposal to sim  ║
+║        After the release, write a proposal to simplify the rele  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Make tests read project counts and statuse  ║
-║        Make tests read project counts and statuses from the reg  ║
+║   87  [PRODUCT]      Renew the staging data keys before 2026-12  ║
+║        Renew the staging data keys before 2026-12-29 05:47 UTC.  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 432 · active/next Session 433 · 2026-12-22*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 433 · active/next Session 434 · 2026-12-22*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

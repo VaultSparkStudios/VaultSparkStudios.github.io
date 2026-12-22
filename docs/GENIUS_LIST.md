@@ -1,4 +1,4 @@
-# Genius Hit List — Session 432
+# Genius Hit List — Session 433
 
 Generated: 2026-12-22
 Project: `VaultSparkStudios.github.io`
@@ -6,11 +6,11 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 
 ## Score Summary
 
-- Overall opportunity pressure: **81/100**
+- Overall opportunity pressure: **82/100**
 - Health: **yellow**
-- Current SIL: **840/1000**
+- Current SIL: **837/1000**
 - CI health: **check gh run list**
-- Current focus: Promote the reviewed application after member and investor access checks on staging
+- Current focus: Promote the application on December 22 with the Studio Owner signing in once on production; staging signs in with its test account
 
 ## Strategic Read
 
@@ -22,10 +22,10 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [PRODUCT] Promote the application after both portal journeys pass on staging; r…
+#### 1. [PRODUCT] Promote the application: stage 0–6, the Owner's one production sign-i…
 Final score: **96**
-[BLOCKER] Promote the application after both portal journeys pass on staging; repeat them on production. Needs a fresh candidate, one calm window between Desk publications and two owner sign-ins.
-Why it matters: Promote the application after both portal journeys pass on staging; re is open, local, and unblocked — can ship this session.
+[BLOCKER] Promote the application: stage 0–6, the Owner's one production sign-in (planned 5–6 pm ET, December 22), production Worker. Stage 0 also reinstalls staging with the renewed public key.
+Why it matters: Promote the application: stage 0–6, the Owner's one production sign-in is open, local, and unblocked — can ship this session.
 
 #### 2. [VERIFY] Post-push CI confirmation
 Final score: **96**
@@ -34,59 +34,59 @@ Why it matters: The current implementation is only complete once the remote brow
 
 First command: `gh run list --limit 10`
 
-#### 3. [PRODUCT] Answer four storefront questions: keep or remove Voidfall, The Exodus…
+#### 3. [PRODUCT] After the production Worker is live, turn off GitHub Pages for the re…
 Final score: **93**
-Answer four storefront questions: keep or remove Voidfall, The Exodus and VaultSpark Forge, and the homepage order. Owner decision.
-Why it matters: Answer four storefront questions: keep or remove Voidfall, The Exodus  is open, local, and unblocked — can ship this session.
+After the production Worker is live, turn off GitHub Pages for the repository (approved).
+Why it matters: After the production Worker is live, turn off GitHub Pages for the rep is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Run the whole browser suite locally before tagging.
-Final score: **87**
-[SIL] Run the whole browser suite locally before tagging.
-Why it matters: Run the whole browser suite locally before tagging. is open, local, and unblocked — can ship this session.
+#### 4. [PRODUCT] After the release, write a proposal to simplify the release process f…
+Final score: **90**
+After the release, write a proposal to simplify the release process for the Owner. Removing a gate needs the Owner's approval.
+Why it matters: After the release, write a proposal to simplify the release process fo is open, local, and unblocked — can ship this session.
 
 ### NEXT
 
-#### 1. [PRODUCT] Make tests read project counts and statuses from the registry.
+#### 1. [PRODUCT] Renew the staging data keys before 2026-12-29 05:47 UTC.
+Final score: **87**
+Renew the staging data keys before 2026-12-29 05:47 UTC.
+Why it matters: Renew the staging data keys before 2026-12-29 05:47 UTC. is open, local, and unblocked — can ship this session.
+
+#### 2. [PRODUCT] Waiting on others: cover art from Obelisk and Discovery; the Gridiron…
 Final score: **84**
-[SIL] Make tests read project counts and statuses from the registry.
-Why it matters: Make tests read project counts and statuses from the registry. is open, local, and unblocked — can ship this session.
+Waiting on others: cover art from Obelisk and Discovery; the Gridiron GM mapping from Studio Ops.
+Why it matters: Waiting on others: cover art from Obelisk and Discovery; the Gridiron  is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Get a quiet period from StatVault image builds before the next window.
+#### 3. [PRODUCT] Deploy the staging Worker only through the release operator; block th…
 Final score: **81**
-Get a quiet period from StatVault image builds before the next window.
-Why it matters: Get a quiet period from StatVault image builds before the next window. is open, local, and unblocked — can ship this session.
+[SIL] Deploy the staging Worker only through the release operator; block the plain staging deploy when an operator receipt is pinned.
+Why it matters: Deploy the staging Worker only through the release operator; block the is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04).
+#### 4. [PRODUCT] Make the staging data key renewal one reusable command with the censu…
 Final score: **78**
-Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04).
-Why it matters: Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04). is open, local, and unblocked — can ship this session.
+[SIL] Make the staging data key renewal one reusable command with the census bound and consumer count read from live inventory.
+Why it matters: Make the staging data key renewal one reusable command with the census is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Retire old staging search containers. Each candidate adds one.
-Final score: **78**
-Retire old staging search containers. Each candidate adds one.
-Why it matters: Retire old staging search containers. Each candidate adds one. is open, local, and unblocked — can ship this session.
-
-#### 5. [PRODUCT] Stop the games and membership phone screenshots from needing a retry.
+#### 5. [PRODUCT] Promote the application after both portal journeys pass on staging; r…
 Final score: **75**
-Stop the games and membership phone screenshots from needing a retry.
-Why it matters: Stop the games and membership phone screenshots from needing a retry. is open, local, and unblocked — can ship this session.
+[BLOCKER] Promote the application after both portal journeys pass on staging; repeat them on production. Needs a fresh candidate, one calm window between Desk publications and two owner sign-ins.
+Why it matters: Promote the application after both portal journeys pass on staging; re is open, local, and unblocked — can ship this session.
 
 ### LATER
 
-#### 1. [PRODUCT] Publish the stats feed with every Desk release. The change is written…
+#### 1. [PRODUCT] Answer four storefront questions: keep or remove Voidfall, The Exodus…
 Final score: **72**
-Publish the stats feed with every Desk release. The change is written and waits for the Studio Owner, because it widens a file list on the staging server.
-Why it matters: Publish the stats feed with every Desk release. The change is written  is open, local, and unblocked — can ship this session.
+Answer four storefront questions: keep or remove Voidfall, The Exodus and VaultSpark Forge, and the homepage order. Owner decision.
+Why it matters: Answer four storefront questions: keep or remove Voidfall, The Exodus  is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Review one live-model Desk report each week for fair paraphrase and c…
-Final score: **69**
-Review one live-model Desk report each week for fair paraphrase and clear writing.
-Why it matters: Review one live-model Desk report each week for fair paraphrase and cl is open, local, and unblocked — can ship this session.
-
-#### 3. [PRODUCT] Run the live-model rehearsal before any change to Desk writing rules …
+#### 2. [PRODUCT] Run the whole browser suite locally before tagging.
 Final score: **66**
-[SIL:1] Run the live-model rehearsal before any change to Desk writing rules is released.
-Why it matters: Run the live-model rehearsal before any change to Desk writing rules i is open, local, and unblocked — can ship this session.
+[SIL] Run the whole browser suite locally before tagging.
+Why it matters: Run the whole browser suite locally before tagging. is open, local, and unblocked — can ship this session.
+
+#### 3. [PRODUCT] Make tests read project counts and statuses from the registry.
+Final score: **63**
+[SIL] Make tests read project counts and statuses from the registry.
+Why it matters: Make tests read project counts and statuses from the registry. is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -132,18 +132,18 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 
 ## Recommended Build Order
 
-1. Promote the application after both portal journeys pass on staging; r…
+1. Promote the application: stage 0–6, the Owner's one production sign-i…
 2. Post-push CI confirmation
-3. Answer four storefront questions: keep or remove Voidfall, The Exodus…
-4. Run the whole browser suite locally before tagging.
-5. Make tests read project counts and statuses from the registry.
-6. Get a quiet period from StatVault image builds before the next window.
-7. Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04).
-8. Retire old staging search containers. Each candidate adds one.
-9. Stop the games and membership phone screenshots from needing a retry.
-10. Publish the stats feed with every Desk release. The change is written…
-11. Review one live-model Desk report each week for fair paraphrase and c…
-12. Run the live-model rehearsal before any change to Desk writing rules …
+3. After the production Worker is live, turn off GitHub Pages for the re…
+4. After the release, write a proposal to simplify the release process f…
+5. Renew the staging data keys before 2026-12-29 05:47 UTC.
+6. Waiting on others: cover art from Obelisk and Discovery; the Gridiron…
+7. Deploy the staging Worker only through the release operator; block th…
+8. Make the staging data key renewal one reusable command with the censu…
+9. Promote the application after both portal journeys pass on staging; r…
+10. Answer four storefront questions: keep or remove Voidfall, The Exodus…
+11. Run the whole browser suite locally before tagging.
+12. Make tests read project counts and statuses from the registry.
 
 ## Best Immediate Move
 

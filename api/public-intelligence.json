@@ -132,17 +132,17 @@
       "config/project-waitlists.json"
     ]
   },
-  "generatedAt": "2026-12-22T04:32:59.948Z",
+  "generatedAt": "2026-12-22T06:21:13.783Z",
   "project": {
     "name": "VaultSparkStudios.github.io",
     "slug": "vaultsparkstudios-website",
     "status": "live",
     "health": "yellow",
     "vaultStatus": "SPARKED",
-    "currentSession": 432,
+    "currentSession": 433,
     "lastUpdated": "2026-12-22",
-    "currentFocus": "Promote the reviewed application after member and investor access checks on staging",
-    "nextMilestone": "Run one release window between two Desk publications with the Studio Owner present: install a fresh candidate on staging, verify both account journeys, promote the application and repeat the checks on production. Then move staging to its own identity service.",
+    "currentFocus": "Promote the application on December 22 with the Studio Owner signing in once on production; staging signs in with its test account",
+    "nextMilestone": "Release window on December 22: stage 0 reinstalls staging with the renewed key, staging checks run on the test account, the Owner signs in on production between 5 and 6 pm ET, then the production Worker goes live. Then turn off GitHub Pages and propose a simpler release process.",
     "ignis": {
       "score": 44809,
       "grade": "FORGE",
@@ -153,9 +153,9 @@
     "now": [],
     "next": [],
     "shipped": [
-      "Shipped: 8 improvements in 4 groups: storefront contract, header and Projects page, release commands, Desk text.",
-      "Tests: hosted E2E 765 passed, 56 skipped, 3 passed on retry; Lighthouse and Accessibility passed; 575 local checks and 215 mobile checks passed.",
-      "Deploy: public content is on production (run 50612165141) and the exact candidate is on staging. The application promotion is pending — deferred: two Studio Owner sign-ins are needed."
+      "Shipped: Worker source-map check fix, staging sign-in with a test account, Desk release hold, homepage focus list, Hub proxy origin, staging retention, tracked scripts lockfile, staging data key renewal and Worker ec643bf4.",
+      "Tests: 219 staging admission and sign-in tests pass; the full local build check passed on clean checkouts apart from the four screenshot-receipt steps (178, 264, 410, 427) that the release recaptures and two Windows-only archive tests in step 572.",
+      "Deploy: main is at 29130fd123. Production application stays at 69b4772b1 — deferred: the release needs the Studio Owner's one production sign-in, planned for 5–6 pm ET on December 22."
     ]
   },
   "consumerChangelog": [
@@ -281,7 +281,7 @@
     }
   ],
   "stats": {
-    "sessionsCompleted": 432,
+    "sessionsCompleted": 433,
     "liveProjects": 3,
     "projectsInForge": 23,
     "activeEdgeFunctions": 16,
@@ -298,16 +298,16 @@
     "silCategories": {
       "devHealth": 91,
       "alignment": 88,
-      "momentum": 84,
+      "momentum": 82,
       "engagement": 75,
-      "process": 76,
-      "coherence": 87,
-      "security": 86,
-      "ecosystem": 87,
+      "process": 73,
+      "coherence": 88,
+      "security": 85,
+      "ecosystem": 88,
       "capital": 73,
-      "automation": 93,
-      "total": 840,
-      "updatedSession": 432
+      "automation": 94,
+      "total": 837,
+      "updatedSession": 433
     },
     "sealedNextRevealAt": null
   },
@@ -1058,7 +1058,7 @@
   "ciHealth": {
     "allGreen": false,
     "summary": "Deployment reconciliation ledger is stale (newest receipt 14 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
-    "checkedAt": "2026-12-22T02:04:28.484Z",
+    "checkedAt": "2026-12-22T05:09:45.612Z",
     "workflows": [
       {
         "name": "E2E Test Suite",
