@@ -10,7 +10,7 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 - Health: **yellow**
 - Current SIL: **837/1000**
 - CI health: **check gh run list**
-- Current focus: Promote the application on December 22 with the Studio Owner signing in once on production; staging signs in with its test account
+- Current focus: Promote the application after the Session 433 Desk hold fix with the Studio Owner signing in once on production; staging signs in with its test account
 
 ## Strategic Read
 
@@ -56,37 +56,37 @@ Final score: **84**
 Waiting on others: cover art from Obelisk and Discovery; the Gridiron GM mapping from Studio Ops.
 Why it matters: Waiting on others: cover art from Obelisk and Discovery; the Gridiron  is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Deploy the staging Worker only through the release operator; block th…
+#### 3. [PRODUCT] Review follow-ups: alert when a held art dispatch is cancelled; check…
 Final score: **81**
+Review follow-ups: alert when a held art dispatch is cancelled; check Pages relative redirects through the Hub proxy; keep the pre-rollback build after a staging rollback; fix the staging-tmp-retention comment about --apply-prepared.
+Why it matters: Review follow-ups: alert when a held art dispatch is cancelled; check  is open, local, and unblocked — can ship this session.
+
+#### 4. [PRODUCT] Deploy the staging Worker only through the release operator; block th…
+Final score: **78**
 [SIL] Deploy the staging Worker only through the release operator; block the plain staging deploy when an operator receipt is pinned.
 Why it matters: Deploy the staging Worker only through the release operator; block the is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Make the staging data key renewal one reusable command with the censu…
-Final score: **78**
+#### 5. [PRODUCT] Make the staging data key renewal one reusable command with the censu…
+Final score: **75**
 [SIL] Make the staging data key renewal one reusable command with the census bound and consumer count read from live inventory.
 Why it matters: Make the staging data key renewal one reusable command with the census is open, local, and unblocked — can ship this session.
 
-#### 5. [PRODUCT] Promote the application after both portal journeys pass on staging; r…
-Final score: **75**
+### LATER
+
+#### 1. [PRODUCT] Promote the application after both portal journeys pass on staging; r…
+Final score: **72**
 [BLOCKER] Promote the application after both portal journeys pass on staging; repeat them on production. Needs a fresh candidate, one calm window between Desk publications and two owner sign-ins.
 Why it matters: Promote the application after both portal journeys pass on staging; re is open, local, and unblocked — can ship this session.
 
-### LATER
-
-#### 1. [PRODUCT] Answer four storefront questions: keep or remove Voidfall, The Exodus…
-Final score: **72**
+#### 2. [PRODUCT] Answer four storefront questions: keep or remove Voidfall, The Exodus…
+Final score: **69**
 Answer four storefront questions: keep or remove Voidfall, The Exodus and VaultSpark Forge, and the homepage order. Owner decision.
 Why it matters: Answer four storefront questions: keep or remove Voidfall, The Exodus  is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Run the whole browser suite locally before tagging.
-Final score: **66**
+#### 3. [PRODUCT] Run the whole browser suite locally before tagging.
+Final score: **63**
 [SIL] Run the whole browser suite locally before tagging.
 Why it matters: Run the whole browser suite locally before tagging. is open, local, and unblocked — can ship this session.
-
-#### 3. [PRODUCT] Make tests read project counts and statuses from the registry.
-Final score: **63**
-[SIL] Make tests read project counts and statuses from the registry.
-Why it matters: Make tests read project counts and statuses from the registry. is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -138,12 +138,12 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 4. After the release, write a proposal to simplify the release process f…
 5. Renew the staging data keys before 2026-12-29 05:47 UTC.
 6. Waiting on others: cover art from Obelisk and Discovery; the Gridiron…
-7. Deploy the staging Worker only through the release operator; block th…
-8. Make the staging data key renewal one reusable command with the censu…
-9. Promote the application after both portal journeys pass on staging; r…
-10. Answer four storefront questions: keep or remove Voidfall, The Exodus…
-11. Run the whole browser suite locally before tagging.
-12. Make tests read project counts and statuses from the registry.
+7. Review follow-ups: alert when a held art dispatch is cancelled; check…
+8. Deploy the staging Worker only through the release operator; block th…
+9. Make the staging data key renewal one reusable command with the censu…
+10. Promote the application after both portal journeys pass on staging; r…
+11. Answer four storefront questions: keep or remove Voidfall, The Exodus…
+12. Run the whole browser suite locally before tagging.
 
 ## Best Immediate Move
 

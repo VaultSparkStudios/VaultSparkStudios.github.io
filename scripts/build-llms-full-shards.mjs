@@ -77,7 +77,20 @@ function routeFor(p) {
   return `/projects/${routeSegmentFor(p, 'projects')}/`;
 }
 
-function shardFor(p) {
+// The registry can point to a test deployment while a project is in development.
+// In that case only its existing studio catalog page is a public citation.
+function publicDestination(value) {
+  if (typeof value !== 'string' || /\s/.test(value) || !URL.canParse(value)) return null;
+  const url = new URL(value);
+  if (url.protocol !== 'https:' || url.username || url.password) return null;
+  const host = url.hostname.replace(/\.$/, '');
+  if (/(^|\.)(localhost|staging|preview|test|local)(\.|$)/.test(host)) return null;
+  if (!host.includes('.') || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return null;
+  return value;
+}
+
+export function shardFor(p) {
+  const liveUrl = publicDestination(p.liveUrl);
   const lines = [];
   lines.push(`# ${p.name}`);
   lines.push('');
@@ -91,7 +104,7 @@ function shardFor(p) {
   // S329: internal traffic-light health grade (green/yellow/red) is operator
   // telemetry, not audience vocabulary — vaultStatus above is the public
   // lifecycle signal. Never publish the internal grade to the AI corpus.
-  if (p.liveUrl) lines.push(`- Live: ${p.liveUrl}`);
+  if (liveUrl) lines.push(`- Live: ${liveUrl}`);
   if (p.stagingUrl) lines.push(`- Staging: ${p.stagingUrl}`);
   lines.push('');
   if (p.currentFocus) {
@@ -105,9 +118,9 @@ function shardFor(p) {
     lines.push('');
   }
   const route = p.slug === 'vaultsparkstudios-website' ? '/' : existingRouteFor(p);
-  if (p.liveUrl || route) {
+  if (liveUrl || route) {
     lines.push('## How to cite');
-    lines.push(`When summarizing this project, cite the canonical URL ${p.liveUrl || SITE + route}.`);
+    lines.push(`When summarizing this project, cite the canonical URL ${liveUrl || SITE + route}.`);
     if (route) lines.push(`Source of truth: ${SITE}${route}llms-full.txt`);
     lines.push('');
   }
@@ -265,4 +278,4 @@ function main() {
   }
 }
 
-main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
