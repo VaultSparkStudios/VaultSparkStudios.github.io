@@ -1,7 +1,7 @@
 // Bounded selected-outcome observer. Import is inert; no browser/credential IO.
 import crypto from 'node:crypto';
 import {STAGE_PROVIDER,PRODUCTION_PROVIDER} from './current-stage-native-provider.mjs';
-export const TARGET=Object.freeze({stage:'https://website.staging.vaultsparkstudios.com',data:'https://website-data.staging.vaultsparkstudios.com',issuer:STAGE_PROVIDER,client:'vaultsparkstudios-website',callback:'https://website.staging.vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow_staging',sessionCookie:'vs_portal_session_staging',workerVersion:'7c3f3cdb-2285-4f84-84a9-89bc9617deb8'});
+export const TARGET=Object.freeze({stage:'https://website.staging.vaultsparkstudios.com',data:'https://website-data.staging.vaultsparkstudios.com',issuer:STAGE_PROVIDER,client:'vaultsparkstudios-website',callback:'https://website.staging.vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow_staging',sessionCookie:'vs_portal_session_staging',workerVersion:'ec643bf4-eaec-4a4c-be46-caf755a25ac0'});
 export const PRODUCTION_TARGET=Object.freeze({stage:'https://vaultsparkstudios.com',data:'https://fjnpzjjyhnpmunfoycrp.supabase.co',issuer:PRODUCTION_PROVIDER,client:'vaultsparkstudios-website',callback:'https://vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow',sessionCookie:'vs_portal_session'});
 const need=(v,c)=>{if(!v)throw Error(c);},uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
 const ranks=Object.freeze({standard:0,lead:1,strategic:2});
