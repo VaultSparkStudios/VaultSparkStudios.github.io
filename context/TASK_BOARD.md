@@ -1,3 +1,22 @@
+## Session 433 — December 20–22, 2026
+
+Waves 1–6 done. Production application promotion not done.
+
+- [x] Fix the Worker source-map check that stopped the December 21 production step (df3592afc4).
+- [x] Staging sign-in through the Obelisk staging service with a staging-only test account; staging Worker pinned.
+- [x] Desk waits during an application release (`DESK_STAGING_HOLD_UNTIL`).
+- [x] Homepage follows the studio focus list; storefront questions answered through the Studio Ops contract.
+- [x] Studio Hub proxy reads from the Cloudflare Pages deploy (goes live with the next production Worker).
+- [x] Renew the 7-day staging data keys (new expiry 2026-12-29 05:47 UTC) and re-pin the staging Worker ec643bf4.
+- [x] Remove 22 stopped leftover staging containers (owner-approved).
+- [ ] [BLOCKER] Promote the application: stage 0–6, the Owner's one production sign-in (planned 5–6 pm ET, December 22), production Worker. Stage 0 also reinstalls staging with the renewed public key.
+- [ ] After the production Worker is live, turn off GitHub Pages for the repository (approved).
+- [ ] After the release, write a proposal to simplify the release process for the Owner. Removing a gate needs the Owner's approval.
+- [ ] Renew the staging data keys before 2026-12-29 05:47 UTC.
+- [ ] Waiting on others: cover art from Obelisk and Discovery; the Gridiron GM mapping from Studio Ops.
+- [ ] [SIL] Deploy the staging Worker only through the release operator; block the plain staging deploy when an operator receipt is pinned.
+- [ ] [SIL] Make the staging data key renewal one reusable command with the census bound and consumer count read from live inventory.
+
 ## Session 432 — December 20, 2026
 
 Waves 1–9 done. Application promotion not done.

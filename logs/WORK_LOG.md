@@ -1016,3 +1016,15 @@ Production content release 50612165141 promoted 1369 public files from candidate
 **Session 432 addendum.** After the closeout the application window was rehearsed without writing to staging. The Studio Ops file pins have no drift, the approved browser and installed bindings match, and the search backend plan accepts the current staging receipt. The window scripts were ported for the next session.
 
 The rehearsal found a gap: the secret scan in the release script read staged files only, so after a commit it scanned nothing and passed. The ported script scans every tracked file and fails on an empty scan. A full scan of 5,543 files found nothing new in tracked files.
+
+## Session 433 — December 20–22, 2026
+
+The arc ran the release window planned in Session 432. Staging accepted the candidate and both staging sign-ins passed. The production Worker step then failed our own source-map check, which compared map paths before Wrangler rewrote them, and the Worker rolled back to 1226cfc6. Nothing else on production changed. The check was fixed in df3592afc4.
+
+To stop releases from waiting on the Studio Owner twice, staging now signs in through the Obelisk staging service with a staging-only test account. Obelisk created the account; the release signs in with it through the secrets gateway. The Desk gained a release hold, so a window no longer has to fit between two Desk publications. The homepage now follows the studio focus list, the Hub proxy points at the Cloudflare Pages deploy, and the scripts lockfile is tracked after a package trust check (approve, 86/100) and a supply-chain scan with no findings.
+
+The pushes were slowed by bots moving main and by the pre-push coherence check, which found derived files out of date after each rebase. A small repair script now walks the evidence graph and rebuilds each stale node with its own builder.
+
+On December 22 the 7-day staging data keys were renewed before they expired. The Dec 15 tooling was adapted and rehearsed read-only first; 22 stopped leftover containers were removed with the Owner's approval to make room; 18 consumers were recreated; the new keys passed their access checks; staging Worker ec643bf4 was activated with receipts and pinned. 219 staging tests pass. The static staging reinstall still has to run and is part of the release's stage 0.
+
+The Owner is available for the production sign-in between 5 and 6 pm ET on December 22. The release continues in the next session.

@@ -1,3 +1,13 @@
+## Session 433 — December 20–22, 2026
+
+The application promotion was attempted on December 20–21 and stopped at the production Worker step. Our own source-map check refused the map paths Wrangler rewrites, and the production Worker rolled back to 1226cfc6. Production application code stays at 69b4772b1; production content is unchanged by this session. The check now accepts those paths (df3592afc4).
+
+Staging signs in through the Obelisk staging service (`staging.obeliskgate.com`) with a staging-only test account, so a release no longer needs the Studio Owner on staging. The Owner signs in once, on production. The staging data keys were renewed on December 22 and now expire on December 29 at 05:47 UTC. The staging Worker is ec643bf4, activated through the release operator with its receipts.
+
+The Desk can now wait during an application release: when the repository variable `DESK_STAGING_HOLD_UNTIL` is set, the staging-first content release waits (up to 330 minutes) and then delivers. The homepage spotlight follows the studio focus list (Obelisk, Discovery, StatVault, MindFrame, Vorn). The Studio Hub proxy will read from the Cloudflare Pages deploy once the next production Worker is live. The scripts lockfile is tracked. Local staging archives keep only the current install and its rollback.
+
+Main is at 29130fd123 with all of this. Staging serves the Worker ec643bf4, but its static install still carries the previous public key, so staging pages that read data fail until the next staging install (stage 0 of the release).
+
 ## Session 432 — December 20, 2026
 
 The public project list now follows the Studio Ops storefront contract. Six projects were added, every status matches the contract, and a check fails when they drift. No game is shown as fully live: Franchise Architect is a playable beta. SparkRaid and Gridiron GM are shown as paused everywhere, including their IGNIS panels.

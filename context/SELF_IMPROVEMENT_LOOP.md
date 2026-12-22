@@ -2827,3 +2827,36 @@ Coherence rises by three because the public list now follows the Studio Ops cont
 Items 1 and 2 are on the task board.
 
 **Session 432 addendum.** The score stays at 840. The window rehearsal caught a release step that could pass without checking anything. Lesson: a release check must fail when it examined no files.
+
+## Session 433 — December 20–22, 2026
+
+**Total:** 837/1000
+
+The release window got as far as the production Worker, then our own check stopped it. Process quality drops three: a plain staging Worker deploy left no receipt and built from unconverted sources, and the full browser suite again surfaced failures only after a commit. Security drops one for that staging deploy. Automation rises one for the Desk hold and the evidence-graph repair. Cross-repo coherence and ecosystem integration rise one each for the Obelisk staging account and the answered storefront questions. Momentum drops two because production is still at 69b4772b1.
+
+| Category | Score |
+|---|---|
+| Dev Health | 91 |
+| Creative Alignment | 88 |
+| Momentum | 82 |
+| Engagement | 75 |
+| Process Quality | 73 |
+| Cross-Repo Coherence | 88 |
+| Security Posture | 85 |
+| Ecosystem Integration | 88 |
+| Capital Efficiency | 73 |
+| Automation Coverage | 94 |
+
+**Top win:** a release now needs the Studio Owner once instead of twice, and the Desk can wait for it.
+
+**Top gap:** production is still not promoted after three windows; the release process is heavier than the change it ships.
+
+**Intent outcome:** Partial. Main and staging Worker are done. The production promotion continues on December 22.
+
+**Brainstorm**
+
+1. Refuse a plain staging Worker deploy while an operator receipt is pinned. High probability.
+2. Turn the staging data key renewal into one command that reads its bounds from live inventory, with a calendar reminder two days before expiry. High probability.
+3. After this release, propose removing the release checks that never caught a fault, for the Owner to approve. Medium probability.
+
+Items 1 and 2 are on the task board.

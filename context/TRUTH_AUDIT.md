@@ -2225,3 +2225,9 @@ An early local screenshot proof in this session was wrong: it compared against i
 The public site showed projects and statuses that differed from the Studio Ops record, including a game labeled live that has not launched. They now match, except for four open questions that the storefront check prints.
 
 Production application code is 69b4772b1 and staging serves 04bdbf005. After the release, 15 sampled production addresses answered 200, four public feeds and the main stylesheet matched the candidate byte for byte, 43 referenced scripts and stylesheets loaded, and the security policy blocked no inline script on the six pages checked. The scripts on production are older than the pages, so changes that live only in scripts are not on production yet.
+
+## Session 433 — December 22, 2026
+
+- Staging identity source changed: staging signs in through `staging.obeliskgate.com`; production still uses the production Obelisk service. `api/obelisk-redirect-readiness.json` records the staging issuer.
+- Staging data keys: the record of truth is `.cache/s433/role-renewal/VERIFIED.json` (local), pinned in `scripts/lib/current-stage-install-contract.mjs`. Expiry 2026-12-29 05:47 UTC.
+- Contradiction, open: the staging Worker uses the renewed keys while the static staging install still carries the previous public key. Resolved by the next staging install.

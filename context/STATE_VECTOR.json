@@ -1,10 +1,10 @@
 {
   "vectorVersion": "1.0",
-  "generatedAt": "2026-12-20",
-  "generatedAtMs": 1797762436998,
-  "session": 432,
-  "vectorHash": "10839acc6e57c462",
-  "silTotal": 840,
+  "generatedAt": "2026-12-22",
+  "generatedAtMs": 1797920208573,
+  "session": 433,
+  "vectorHash": "343eee4c76f23d39",
+  "silTotal": 837,
   "silMax": 1000,
   "silAvg3": 837.7,
   "velocity": null,
@@ -25,16 +25,16 @@
   "genome": "23/25",
   "ignisScore": 44809,
   "ignisGrade": "FORGE",
-  "ignisAgeDays": 0,
+  "ignisAgeDays": 2,
   "name": "VaultSparkStudios.github.io",
   "slug": "vaultsparkstudios-website",
   "type": "website",
   "lifecycle": "deployed",
-  "nextMilestone": "Run one release window between two Desk publications with the Studio Owner present: install a fresh candidate on staging, verify both account journeys, promote the application and repeat the checks on production. Then move staging to its own identity service.",
-  "currentFocus": "Promote the reviewed application after member and investor access checks on staging",
-  "lastShipped": "8 improvements in 4 groups: storefront contract, header and Projects page, release commands, Desk text.",
+  "nextMilestone": "Release window on December 22: stage 0 reinstalls staging with the renewed key, staging checks run on the test account, the Owner signs in on production between 5 and 6 pm ET, then the production Worker goes live. Then turn off GitHub Pages and propose a simpler release process.",
+  "currentFocus": "Promote the application on December 22 with the Studio Owner signing in once on production; staging signs in with its test account",
+  "lastShipped": "Worker source-map check fix, staging sign-in with a test account, Desk release hold, homepage focus list, Hub proxy origin, staging retention, tracked scripts lockfile, staging data key renewal and Worker ec643bf4.",
   "blockers": [
-    "Production application code stays at 69b4772b1 until both account journeys pass on the exact candidate. The Studio Owner must sign in for those checks.",
-    "Four storefront questions and one staging server file list change wait for the Studio Owner."
+    "Production application code stays at 69b4772b1 until the December 22 window; it needs the Studio Owner to sign in once on production.",
+    "Staging data pages fail until stage 0 reinstalls staging with the renewed public key."
   ]
 }

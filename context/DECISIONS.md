@@ -1737,3 +1737,25 @@ Sending the statistics feed with every Desk release needs two more names in a fi
 The Studio Owner asked for a direct push and a full production deployment. The content release carries public pages and feeds. Application code is held at 69b4772b1, because its promotion needs two sign-ins that only the Studio Owner can make.
 
 **Session 432 addendum, D-S432.5: the base deployment comes first in the application window.** The search backend plan must match what staging serves, so the base commit is deployed before the candidate is built. One backend slot is left on the staging server, so a failed installation ends the window.
+
+## Session 433 — December 20–22, 2026
+
+### D-S433.1 Staging signs in with a staging-only test account
+
+The Studio Owner approved signing in to staging through `staging.obeliskgate.com` with an account that exists only on the Obelisk staging service. Its name and authenticator secret live in the secrets gateway as `website.stage-test-account`. Production sign-in is unchanged and stays with the Owner.
+
+### D-S433.2 The Desk waits instead of skipping during an application release
+
+The Owner approved a hold: while `DESK_STAGING_HOLD_UNTIL` is set, the staging-first content release waits for the window to end (at most 330 minutes) and then delivers. Waiting, not skipping, keeps every Desk edition. The variable is read when a run starts.
+
+### D-S433.3 The Studio Hub proxy reads from the Cloudflare Pages deploy
+
+The old origin redirected to the apex and looped signed-in visitors. The Owner approved switching the proxy origin and, once that Worker is live on production, turning off GitHub Pages for the repository.
+
+### D-S433.4 The homepage follows the studio focus list
+
+The storefront questions were answered through the Studio Ops contract: the homepage spotlight is Obelisk, Discovery, StatVault, MindFrame and Vorn.
+
+### D-S433.5 Staging Worker changes go through the release operator
+
+A plain staging deploy on December 22 left no operator receipt and built from unconverted sources. The key renewal replaced it with ec643bf4 through the operator, which records preparation, qualification and activation. Future staging Worker changes use the operator.
