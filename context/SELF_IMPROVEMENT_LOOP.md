@@ -2860,3 +2860,7 @@ The release window got as far as the production Worker, then our own check stopp
 3. After this release, propose removing the release checks that never caught a fault, for the Owner to approve. Medium probability.
 
 Items 1 and 2 are on the task board.
+
+## Session 433 follow-up (December 22, 2026)
+
+Score remains 837. Review caught a wait limit that allowed early publication. Test cancellation and alert delivery together in the next release review.

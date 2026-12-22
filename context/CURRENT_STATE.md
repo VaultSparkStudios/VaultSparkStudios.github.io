@@ -1,3 +1,7 @@
+## Session 433 follow-up (December 22, 2026)
+
+Desk rejects impossible dates and stops publication when a hold exceeds the job wait limit. The application release remains pending.
+
 ## Session 433 — December 20–22, 2026
 
 The application promotion was attempted on December 20–21 and stopped at the production Worker step. Our own source-map check refused the map paths Wrangler rewrites, and the production Worker rolled back to 1226cfc6. Production application code stays at 69b4772b1; production content is unchanged by this session. The check now accepts those paths (df3592afc4).

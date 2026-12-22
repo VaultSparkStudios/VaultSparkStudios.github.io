@@ -1,3 +1,7 @@
+## Session 433 follow-up (December 22, 2026)
+
+- [x] Prevent a Desk job from publishing during a hold longer than 330 minutes (cf778b11).
+
 ## Session 433 — December 20–22, 2026
 
 Waves 1–6 done. Production application promotion not done.

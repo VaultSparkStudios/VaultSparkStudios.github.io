@@ -1759,3 +1759,7 @@ The storefront questions were answered through the Studio Ops contract: the home
 ### D-S433.5 Staging Worker changes go through the release operator
 
 A plain staging deploy on December 22 left no operator receipt and built from unconverted sources. The key renewal replaced it with ec643bf4 through the operator, which records preparation, qualification and activation. Future staging Worker changes use the operator.
+
+## Session 433 follow-up (December 22, 2026)
+
+Preserve the publication hold if a job runs out of time. Failing the job allows the alert to fire.
