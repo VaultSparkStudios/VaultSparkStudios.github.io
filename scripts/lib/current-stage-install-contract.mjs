@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 export const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 export const PREFIX='.cache/S419/current-stage-install/';
 export const DESCRIPTOR=PREFIX+'EXECUTION_DESCRIPTOR.json';
-export const WORKER_VERSION='83b6f126-7ec4-4ef4-b6dc-0165fcb34028';
+export const WORKER_VERSION='7c3f3cdb-2285-4f84-84a9-89bc9617deb8';
 export const WORKER='vaultspark-security-headers-staging';
 export const ROUTES=Object.freeze(['/','/studio/','/membership/']);
 export const BRACKET_KEYS=Object.freeze(['sourceCommit','workerVersionId','workerResourcesSha256','stageManifestSha256','fullInventorySha256','backendSourceClosureSha256','migrationReceiptSha256','stableBracketSha256']);

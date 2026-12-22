@@ -1,6 +1,6 @@
 // Private fixed-stage callback-context boundaries only; import/default call inert.
 import {STAGE_PROVIDER} from './current-stage-native-provider.mjs';
-export const FIXED=Object.freeze({stage:'https://website.staging.vaultsparkstudios.com',issuer:STAGE_PROVIDER,client:'vaultsparkstudios-website',callback:'https://website.staging.vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow_staging',portalCookie:'vs_portal_session_staging',workerVersion:'83b6f126-7ec4-4ef4-b6dc-0165fcb34028'});
+export const FIXED=Object.freeze({stage:'https://website.staging.vaultsparkstudios.com',issuer:STAGE_PROVIDER,client:'vaultsparkstudios-website',callback:'https://website.staging.vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow_staging',portalCookie:'vs_portal_session_staging',workerVersion:'7c3f3cdb-2285-4f84-84a9-89bc9617deb8'});
 // Independent literal expectations from current errorReturnPath + affected unit contract.
 export const CASES=Object.freeze([
  {name:'member-signin',audience:'member',intent:'signin',returnTo:'/vault-member/#profile',entry:'/vault-member/',hash:'#login'},
