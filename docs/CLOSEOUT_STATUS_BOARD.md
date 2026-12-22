@@ -1,48 +1,48 @@
 <!-- generated-by: scripts/render-closeout-board.mjs v1.1 -->
-<!-- generated-at: 2026-12-20 (Session 432 closeout) -->
+<!-- generated-at: 2026-12-22 (Session 433 closeout) -->
 
 # Closeout Status Board — VaultSparkStudios.github.io
 
 ```
-╔══ SESSION CLOSEOUT · VaultSparkStudios.github.io · S432 ═══════╗
-║  Date: 2026-12-20  ·  SIL: 840/1000  ·  Velocity: 8 flat         ║
+╔══ SESSION CLOSEOUT · VaultSparkStudios.github.io · S433 ═══════╗
+║  Date: 2026-12-22  ·  SIL: 837/1000  ·  Velocity: 8 flat         ║
 ║  Mode: FOUNDER  ·  Agent: claude-code                            ║
-║  Autopilot: BYPASSED (S432) — no receipt; run node scripts/clos  ║
+║  Autopilot: BYPASSED (S433) — no receipt; run node scripts/clos  ║
 ║  Live:  🌐 LIVE  →  https://vaultsparkstudios.com/               ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED ════════════════════════════════════════════════╗
-║  ✓ Shipped: 8 improvements in 4 groups: storefront contract, he  ║
-║  ✓ Tests: hosted E2E 765 passed, 56 skipped, 3 passed on retry;  ║
-║  ✓ Deploy: public content is on production (run 50612165141) an  ║
+║  ✓ Shipped: Worker source-map check fix, staging sign-in with a  ║
+║  ✓ Tests: 219 staging admission and sign-in tests pass; the ful  ║
+║  ✓ Deploy: main is at 29130fd123. Production application stays   ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 840/1000 ═══════════════════════════════════════╗
+╔══ SCORES · SIL 837/1000 ═══════════════════════════════════════╗
 ║    Dev Health         91   █████████░                            ║
 ║    Alignment          88   █████████░                            ║
-║    Momentum           84   ████████░░                            ║
+║    Momentum           82   ████████░░                            ║
 ║    Engagement         75   ████████░░                            ║
-║    Process Qual       76   ████████░░                            ║
-║    Coherence          87   █████████░                            ║
-║    Security           86   █████████░                            ║
-║    Ecosystem          87   █████████░                            ║
+║    Process Qual       73   ███████░░░                            ║
+║    Coherence          88   █████████░                            ║
+║    Security           85   █████████░                            ║
+║    Ecosystem          88   █████████░                            ║
 ║    Capital            73   ███████░░░                            ║
-║    Automation         93   █████████░                            ║
+║    Automation         94   █████████░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
-║  ✓ context/CURRENT_STATE.md                                      ║
-║  ✓ context/TASK_BOARD.md                                         ║
-║  ✓ context/LATEST_HANDOFF.md                                     ║
-║  ✓ logs/WORK_LOG.md                                              ║
-║  ✓ context/DECISIONS.md                                          ║
-║  ✓ context/SELF_IMPROVEMENT_LOOP.md                              ║
+║  · context/CURRENT_STATE.md                                      ║
+║  · context/TASK_BOARD.md                                         ║
+║  · context/LATEST_HANDOFF.md                                     ║
+║  · logs/WORK_LOG.md                                              ║
+║  · context/DECISIONS.md                                          ║
+║  · context/SELF_IMPROVEMENT_LOOP.md                              ║
 ║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
-║  ✓ context/TRUTH_AUDIT.md                                        ║
-║  ✓ context/PROJECT_STATUS.json                                   ║
+║  · context/TRUTH_AUDIT.md                                        ║
+║  · context/PROJECT_STATUS.json                                   ║
 ║  · agent memory (~/.claude/projects/<slug>/memory/)              ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 19 files  ·  M:16 A:0 D:0 ?:3                          ║
-║  Ahead: 0  ·  Behind: 0                                          ║
-║  Branch: main                                                    ║
+║  Changes: 3 files  ·  M:3 A:0 D:0 ?:0                            ║
+║  Ahead: ?  ·  Behind: ?                                          ║
+║  Branch: s433-worker-check-fix                                   ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ DEPLOYMENT ══════════════════════════════════════════════════╗
 ║  Staging:  https://website.staging.vaultsparkstudios.com  ·  he  ║
@@ -53,7 +53,7 @@
 ║  Compliance:    —                                                ║
 ║  Tests:         ⚠ no test run recorded — run: node scripts/run-  ║
 ║  Validation:    unknown                                          ║
-║  IGNIS:         0d ago                                           ║
+║  IGNIS:         2d ago                                           ║
 ║  Truth:         yellow                                           ║
 ║  Sanitization:  —                                                ║
 ║  shells:        unknown · missing/stale enumeration              ║
