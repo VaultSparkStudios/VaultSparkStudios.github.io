@@ -20,7 +20,8 @@ function fixture(t) {
     fs.writeFileSync(path.join(dir, `vaultspark-staging-${stamp}.files`), 'members');
     const prep = path.join(dir, 'isolated-data-' + letter.repeat(6));
     fs.mkdirSync(path.join(prep, 'tree'), { recursive: true });
-    fs.writeFileSync(path.join(prep, 'preparation.json'), JSON.stringify({ sourceHead: letter.repeat(40) }));
+    const preparedAt = `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)}T00:00:00Z`;
+    fs.writeFileSync(path.join(prep, 'preparation.json'), JSON.stringify({ sourceHead: letter.repeat(40), preparedAt }));
     if (receipt) {
       const rd = path.join(root, '.cache', 'S419', 'current-stage-install', letter.repeat(40));
       fs.mkdirSync(rd, { recursive: true });
@@ -30,16 +31,36 @@ function fixture(t) {
   return { root, dir };
 }
 
-test('keeps current staging and its rollback build, removes older and failed builds', t => {
+test('keeps current staging, its rollback and the failed attempt since; removes older builds', t => {
   const { root, dir } = fixture(t);
   const plan = planRetention({ root });
   assert.deepEqual(plan.verified.sort(), ['20261203000000', '20261204000000']);
-  assert.deepEqual([...new Set(plan.archives.filter(a => a.keep).map(a => a.stamp))].sort(), ['20261203000000', '20261204000000']);
-  assert.equal(applyArchives(plan).removed, 6);
-  assert.equal(applyPrepared(plan).removed, 3);
-  assert.deepEqual(fs.readdirSync(dir).sort(), ['isolated-data-cccccc', 'isolated-data-dddddd',
+  assert.deepEqual([...new Set(plan.archives.filter(a => a.keep).map(a => a.stamp))].sort(), ['20261203000000', '20261204000000', '20261205000000']);
+  assert.equal(applyArchives(plan).removed, 4);
+  assert.equal(applyPrepared(plan).removed, 2);
+  assert.deepEqual(fs.readdirSync(dir).sort(), ['isolated-data-cccccc', 'isolated-data-dddddd', 'isolated-data-eeeeee',
     'vaultspark-staging-20261203000000.files', 'vaultspark-staging-20261203000000.tgz',
-    'vaultspark-staging-20261204000000.files', 'vaultspark-staging-20261204000000.tgz']);
+    'vaultspark-staging-20261204000000.files', 'vaultspark-staging-20261204000000.tgz',
+    'vaultspark-staging-20261205000000.files', 'vaultspark-staging-20261205000000.tgz']);
+});
+
+test('a failed attempt older than the rollback build is removed', t => {
+  const { root } = fixture(t);
+  const plan = planRetention({ root, keep: [] });
+  // Simulate two more installs: the failed attempt now predates the rollback build.
+  for (const [stamp, letter] of [['20261206000000', 'g'], ['20261207000000', 'h']]) {
+    const body = Buffer.from('archive ' + stamp);
+    const dir = path.join(root, '.cache', 'staging-tmp');
+    fs.writeFileSync(path.join(dir, `vaultspark-staging-${stamp}.tgz`), body);
+    fs.writeFileSync(path.join(dir, `vaultspark-staging-${stamp}.files`), 'members');
+    const rd = path.join(root, '.cache', 'S419', 'current-stage-install', letter.repeat(40));
+    fs.mkdirSync(rd, { recursive: true });
+    fs.writeFileSync(path.join(rd, 'NATIVE_INSTALL_RECEIPT.json'), JSON.stringify({ deploy: { id: stamp }, archive: { sha256: crypto.createHash('sha256').update(body).digest('hex'), bytes: body.length } }));
+  }
+  assert.ok(plan.archives.find(a => a.stamp === '20261205000000').keep);
+  const later = planRetention({ root });
+  assert.ok(!later.archives.find(a => a.stamp === '20261205000000').keep);
+  assert.ok(!later.prepared.find(p => p.name === 'isolated-data-eeeeee').keep);
 });
 
 test('release-tag commits and explicit keeps protect their prepared copies and archives', t => {

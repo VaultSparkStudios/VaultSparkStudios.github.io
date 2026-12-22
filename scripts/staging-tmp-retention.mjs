@@ -14,6 +14,8 @@
  *   - the staging deploy named by the tracked `api/release-proof.json`;
  *   - prepared copies whose source commit is one of those builds, or the commit
  *     of one of the newest release tags (production content and its rollback);
+ *   - attempts without a receipt that are newer than the rollback build (failed
+ *     builds of the current release window, possibly under investigation);
  *   - anything named with --keep=<stamp|isolated-data-name>.
  * A kept archive with a receipt must still match the receipt's sha256 and size,
  * or the plan refuses to proceed.
@@ -32,7 +34,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawnSync } from './lib/safe-spawn.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ARCHIVE = /^vaultspark-staging-(\d{14})\.(tgz|files)$/;
@@ -93,6 +95,15 @@ export function planRetention({ root, keep = [], releaseCommits = [], verifyHash
   for (const r of receipts) if (keepStamps.has(r.id)) keptCommits.set(r.commit, 'source of kept build ' + r.id);
   releaseCommits.forEach((c, i) => { if (!keptCommits.has(c)) keptCommits.set(c, `release tag #${i + 1}`); });
 
+  // Attempts without a receipt that are newer than the rollback build belong to the
+  // current release window and may still be under investigation: keep them until a
+  // later install moves the rollback build past them. With no receipts at all,
+  // nothing is current, so everything is kept.
+  const floor = receipts[1]?.id ?? receipts[0]?.id ?? '';
+  const floorIso = floor ? `${floor.slice(0, 4)}-${floor.slice(4, 6)}-${floor.slice(6, 8)}T${floor.slice(8, 10)}:${floor.slice(10, 12)}:${floor.slice(12, 14)}Z` : '';
+  const receiptIds = new Set(receipts.map(r => r.id));
+  const recentAttempt = 'attempt since the rollback build (possible investigation)';
+
   const archives = [], prepared = [];
   for (const name of entries) {
     const full = path.join(parent, name);
@@ -100,12 +111,16 @@ export function planRetention({ root, keep = [], releaseCommits = [], verifyHash
     const m = ARCHIVE.exec(name);
     if (m) {
       if (!st.isFile() || st.isSymbolicLink() || st.nlink !== 1) throw new Error(`refusing non-regular archive entry: ${name}`);
-      archives.push({ name, stamp: m[1], bytes: st.size, keep: keepStamps.get(m[1]) || null });
+      const recent = !receiptIds.has(m[1]) && m[1] > floor ? [recentAttempt] : null;
+      archives.push({ name, stamp: m[1], bytes: st.size, keep: keepStamps.get(m[1]) || recent });
     } else if (PREPARED.test(name)) {
       if (!st.isDirectory() || st.isSymbolicLink()) throw new Error(`refusing non-directory prepared entry: ${name}`);
-      const head = readJson(path.join(full, 'preparation.json'))?.sourceHead || null;
+      const report = readJson(path.join(full, 'preparation.json'));
+      const head = report?.sourceHead || null;
+      const preparedAt = typeof report?.preparedAt === 'string' ? report.preparedAt : st.mtime.toISOString();
       const why = keepPrepared.get(name) || (head && [...keptCommits].filter(([c]) => c.startsWith(head) || head.startsWith(c)).map(([, w]) => w)) || [];
-      prepared.push({ name, sourceHead: head, keep: why.length ? why : null });
+      if (!why.length && (!floorIso || preparedAt > floorIso)) why.push(recentAttempt);
+      prepared.push({ name, sourceHead: head, preparedAt, keep: why.length ? why : null });
     }
   }
 
@@ -164,7 +179,8 @@ function selfTest() {
       const prep = path.join(dir, 'isolated-data-' + head.slice(0, 6));
       fs.mkdirSync(path.join(prep, 'tree'), { recursive: true });
       fs.writeFileSync(path.join(prep, 'tree', 'index.html'), 'x');
-      fs.writeFileSync(path.join(prep, 'preparation.json'), JSON.stringify({ sourceHead: commit }));
+      const preparedAt = `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)}T${stamp.slice(8, 10)}:${stamp.slice(10, 12)}:${stamp.slice(12, 14)}Z`;
+      fs.writeFileSync(path.join(prep, 'preparation.json'), JSON.stringify({ sourceHead: commit, preparedAt }));
       if (receipt) {
         const rd = path.join(root, RECEIPTS, commit);
         fs.mkdirSync(rd, { recursive: true });
@@ -173,6 +189,7 @@ function selfTest() {
     };
     build('20261201000000', 'a'.repeat(40), 'aaaaaa');
     build('20261202000000', 'b'.repeat(40), 'bbbbbb');
+    build('20261202120000', 'f'.repeat(40), 'ffffff', false);
     build('20261203000000', 'c'.repeat(40), 'cccccc');
     build('20261204000000', 'd'.repeat(40), 'dddddd');
     build('20261205000000', 'e'.repeat(40), 'eeeeee', false);
@@ -180,11 +197,11 @@ function selfTest() {
     fs.writeFileSync(path.join(root, 'api', 'release-proof.json'), JSON.stringify({ staging: { deployReceipt: { deployId: '20261201000000' } } }));
     return { root, dir };
   };
-  check('keeps current staging, its rollback and the proof-named build; removes the rest', () => {
+  check('keeps current staging, its rollback, the proof-named build and attempts since the rollback; removes the rest', () => {
     const { root } = fixture();
     const plan = planRetention({ root });
     const kept = plan.archives.filter(a => a.keep).map(a => a.stamp).sort();
-    if (JSON.stringify([...new Set(kept)]) !== JSON.stringify(['20261201000000', '20261203000000', '20261204000000'])) throw new Error('kept ' + kept);
+    if (JSON.stringify([...new Set(kept)]) !== JSON.stringify(['20261201000000', '20261203000000', '20261204000000', '20261205000000'])) throw new Error('kept ' + kept);
     if (plan.removeArchives.length !== 4) throw new Error('remove count ' + plan.removeArchives.length);
     if (plan.verified.length !== 3) throw new Error('verified ' + plan.verified);
   });
@@ -207,8 +224,8 @@ function selfTest() {
     const a = applyArchives(plan), p = applyPrepared(plan);
     const left = fs.readdirSync(dir).sort();
     if (a.removed !== 4 || p.removed !== 2) throw new Error(`removed ${a.removed}/${p.removed}`);
-    if (left.some(n => n.includes('20261202') || n.includes('20261205') || n === 'isolated-data-bbbbbb' || n === 'isolated-data-eeeeee')) throw new Error('left ' + left);
-    if (!left.includes('vaultspark-staging-20261204000000.tgz') || !left.includes('isolated-data-dddddd')) throw new Error('kept build removed');
+    if (left.some(n => n.includes('20261202') || n === 'isolated-data-bbbbbb' || n === 'isolated-data-ffffff')) throw new Error('left ' + left);
+    for (const keep of ['vaultspark-staging-20261204000000.tgz', 'isolated-data-dddddd', 'vaultspark-staging-20261205000000.tgz', 'isolated-data-eeeeee']) if (!left.includes(keep)) throw new Error('kept build removed: ' + keep);
   });
   check('entries outside the naming scheme are reported and never touched', () => {
     const { root, dir } = fixture();
