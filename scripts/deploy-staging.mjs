@@ -29,7 +29,7 @@ import { ROLLBACK_PREFLIGHT, ROLLBACK_ARCHIVE } from './archive-staging-rollback
 import { assertArchiveSources, verifyStagingArchive } from './lib/staging-archive.mjs';
 import { isServed } from './lib/served-surface.mjs';
 import { prepareIsolatedData } from './lib/staging-isolated-data.mjs';
-import {finishLocalStagingArchive} from './lib/staging-archive-retention.mjs';
+import {finishLocalStagingArchive,removePreparedCopy} from './lib/staging-archive-retention.mjs';
 
 import { admitDeployment } from './lib/deploy-argv.mjs';
 const admitted = admitDeployment({"name":"deploy-staging","boolFlags":["--self-test","--probe","--immutable","--isolated-data","--retain-archive"],"valueFlags":["--session-lock-sha256","--expected-predecessor"],"modes":["--self-test","--probe","--immutable"],"usage":"node scripts/deploy-staging.mjs [--probe | --self-test | --immutable [--isolated-data [--retain-archive]] [--session-lock-sha256=<SHA256> --expected-predecessor=<root>:<SHA256>]]"});
@@ -439,6 +439,9 @@ try {
   console.log(`deploy-staging: deployed ${manifest.length} file(s) · ${(archiveBytes / 1_048_576).toFixed(1)} MiB archive · rollback ${remoteRoot}/.rollback/${stamp} · receipt ${finalReceipt.receiptId}`);
   const localArchive=finishLocalStagingArchive({root:ROOT,listPath,archivePath,retain:RETAIN_ARCHIVE});
   if(localArchive.retained)console.log(`deploy-staging: retained verified local archive ${localArchive.archivePath}`);
+  // The install producer reads the prepared tree after this returns and runs its
+  // own retention; a standalone verified deploy removes its prepared copy here.
+  if(prepared&&!RETAIN_ARCHIVE)console.log(`deploy-staging: removed verified prepared copy ${removePreparedCopy({root:ROOT,directory:path.dirname(prepared.reportPath)}).removed}`);
   immutableTransaction = null;
 } catch (error) {
   if (immutableTransaction) {
