@@ -10,9 +10,9 @@
     "days": 100,
     "firstDate": "2026-08-07",
     "latestDate": "2026-12-22",
-    "stories": 258,
-    "words": 109492,
-    "minutes": 530,
+    "stories": 259,
+    "words": 109942,
+    "minutes": 532,
     "voices": 8,
     "voiceIds": [
       "dot",
@@ -155,12 +155,12 @@
       "yahoo.com"
     ],
     "sourceCount": 118,
-    "facts": 831,
-    "panels": 258,
+    "facts": 834,
+    "panels": 259,
     "formats": {
       "bit": 4,
       "roast": 8,
-      "quick": 50,
+      "quick": 51,
       "explainer": 62,
       "debate": 131,
       "deep": 1
@@ -168,11 +168,11 @@
     "editions": {
       "midday": 71,
       "wire": 65,
-      "close": 58,
+      "close": 59,
       "latenight": 62
     },
     "shapes": {
-      "split": 75,
+      "split": 76,
       "solo": 6,
       "agree": 142,
       "lean": 35
@@ -11684,7 +11684,7 @@
       "panelBy": "mara",
       "format": "quick",
       "edition": "midday",
-      "isLead": true,
+      "isLead": false,
       "shape": "agree",
       "spread": 1,
       "label": "2 voices, broadly agreed",
@@ -11697,6 +11697,50 @@
         {
           "personaId": "rex",
           "direction": 1,
+          "verdict": "underhyped"
+        }
+      ],
+      "predictions": {
+        "onRecord": 0,
+        "open": 0,
+        "graded": 0,
+        "correct": 0
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "slug": "claude-code-creator-boris-cherny-says-the-software-singularity",
+      "words": 450,
+      "minutes": 2,
+      "voices": [
+        "echo",
+        "rex"
+      ],
+      "voiceCount": 2,
+      "stanceCount": 2,
+      "sources": [
+        "the-decoder.com"
+      ],
+      "sourceCount": 1,
+      "factCount": 3,
+      "reportEvidenceCount": 12,
+      "panels": 1,
+      "panelBy": "echo",
+      "format": "quick",
+      "edition": "close",
+      "isLead": true,
+      "shape": "split",
+      "spread": 3,
+      "label": "2 voices, and they split",
+      "positions": [
+        {
+          "personaId": "echo",
+          "direction": -1,
+          "verdict": "overhyped"
+        },
+        {
+          "personaId": "rex",
+          "direction": 2,
           "verdict": "underhyped"
         }
       ],
