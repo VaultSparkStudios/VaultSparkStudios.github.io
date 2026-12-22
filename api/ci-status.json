@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T01:50:32.450Z",
+  "generatedAt": "2026-12-22T02:01:41.381Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -15,9 +15,9 @@
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "in_progress",
+  "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 14 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 14 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 336.6,
+    "newestAgeHours": 336.8,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -37,10 +37,10 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-22T01:39:28Z",
+      "status": "failure",
+      "rawStatus": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-22T01:57:45Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50946618979",
       "headSha": "620e4bf57d93c39f12339fd927c1142bfbc05595",
       "event": "push"
@@ -57,10 +57,10 @@
     },
     {
       "name": "Lighthouse CI",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-22T01:50:12Z",
+      "status": "success",
+      "rawStatus": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-12-22T01:59:41Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50946618856",
       "headSha": "620e4bf57d93c39f12339fd927c1142bfbc05595",
       "event": "push"
@@ -89,7 +89,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.38,
+      "ageHours": 0.57,
       "staleAfterHours": 48
     },
     {
@@ -124,7 +124,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.24,
+      "ageHours": 2.43,
       "staleAfterHours": 48
     },
     {
@@ -187,13 +187,12 @@
       "lastConclusion": "failure",
       "lastUpdatedAt": "2026-12-21T22:19:12Z",
       "recentConclusions": [
-        "failure",
-        "success"
+        "failure"
       ],
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 3.52,
+      "ageHours": 3.71,
       "staleAfterHours": 48
     },
     {
@@ -207,7 +206,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.96,
+      "ageHours": 1.14,
       "staleAfterHours": 48
     },
     {
@@ -232,7 +231,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.92,
+      "ageHours": 1.1,
       "staleAfterHours": 48
     },
     {
@@ -258,7 +257,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.23,
+      "ageHours": 0.41,
       "staleAfterHours": 48
     },
     {
