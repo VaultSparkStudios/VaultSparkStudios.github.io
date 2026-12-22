@@ -1,12 +1,12 @@
 # Genius Hit List — Session 432
 
-Generated: 2026-12-21
+Generated: 2026-12-22
 Project: `VaultSparkStudios.github.io`
 Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and LATEST_HANDOFF.md
 
 ## Score Summary
 
-- Overall opportunity pressure: **79/100**
+- Overall opportunity pressure: **81/100**
 - Health: **yellow**
 - Current SIL: **840/1000**
 - CI health: **check gh run list**
@@ -27,64 +27,66 @@ Final score: **96**
 [BLOCKER] Promote the application after both portal journeys pass on staging; repeat them on production. Needs a fresh candidate, one calm window between Desk publications and two owner sign-ins.
 Why it matters: Promote the application after both portal journeys pass on staging; re is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Answer four storefront questions: keep or remove Voidfall, The Exodus…
+#### 2. [VERIFY] Post-push CI confirmation
+Final score: **96**
+Confirm Lighthouse, Accessibility, and E2E after the local-preview CI recovery lands.
+Why it matters: The current implementation is only complete once the remote browser gates prove the runner is auditing the real artifact.
+
+First command: `gh run list --limit 10`
+
+#### 3. [PRODUCT] Answer four storefront questions: keep or remove Voidfall, The Exodus…
 Final score: **93**
 Answer four storefront questions: keep or remove Voidfall, The Exodus and VaultSpark Forge, and the homepage order. Owner decision.
 Why it matters: Answer four storefront questions: keep or remove Voidfall, The Exodus  is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Run the whole browser suite locally before tagging.
+#### 4. [PRODUCT] Run the whole browser suite locally before tagging.
 Final score: **87**
 [SIL] Run the whole browser suite locally before tagging.
 Why it matters: Run the whole browser suite locally before tagging. is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Make tests read project counts and statuses from the registry.
+### NEXT
+
+#### 1. [PRODUCT] Make tests read project counts and statuses from the registry.
 Final score: **84**
 [SIL] Make tests read project counts and statuses from the registry.
 Why it matters: Make tests read project counts and statuses from the registry. is open, local, and unblocked — can ship this session.
 
-### NEXT
-
-#### 1. [PRODUCT] Get a quiet period from StatVault image builds before the next window.
+#### 2. [PRODUCT] Get a quiet period from StatVault image builds before the next window.
 Final score: **81**
 Get a quiet period from StatVault image builds before the next window.
 Why it matters: Get a quiet period from StatVault image builds before the next window. is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04).
+#### 3. [PRODUCT] Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04).
 Final score: **78**
 Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04).
 Why it matters: Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04). is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Retire old staging search containers. Each candidate adds one.
+#### 4. [PRODUCT] Retire old staging search containers. Each candidate adds one.
 Final score: **78**
 Retire old staging search containers. Each candidate adds one.
 Why it matters: Retire old staging search containers. Each candidate adds one. is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Stop the games and membership phone screenshots from needing a retry.
+#### 5. [PRODUCT] Stop the games and membership phone screenshots from needing a retry.
 Final score: **75**
 Stop the games and membership phone screenshots from needing a retry.
 Why it matters: Stop the games and membership phone screenshots from needing a retry. is open, local, and unblocked — can ship this session.
 
-#### 5. [PRODUCT] Publish the stats feed with every Desk release. The change is written…
+### LATER
+
+#### 1. [PRODUCT] Publish the stats feed with every Desk release. The change is written…
 Final score: **72**
 Publish the stats feed with every Desk release. The change is written and waits for the Studio Owner, because it widens a file list on the staging server.
 Why it matters: Publish the stats feed with every Desk release. The change is written  is open, local, and unblocked — can ship this session.
 
-### LATER
-
-#### 1. [PRODUCT] Review one live-model Desk report each week for fair paraphrase and c…
+#### 2. [PRODUCT] Review one live-model Desk report each week for fair paraphrase and c…
 Final score: **69**
 Review one live-model Desk report each week for fair paraphrase and clear writing.
 Why it matters: Review one live-model Desk report each week for fair paraphrase and cl is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Run the live-model rehearsal before any change to Desk writing rules …
+#### 3. [PRODUCT] Run the live-model rehearsal before any change to Desk writing rules …
 Final score: **66**
 [SIL:1] Run the live-model rehearsal before any change to Desk writing rules is released.
 Why it matters: Run the live-model rehearsal before any change to Desk writing rules i is open, local, and unblocked — can ship this session.
-
-#### 3. [PRODUCT] Trace growth of local staging archives and expire only packages prove…
-Final score: **63**
-Trace growth of local staging archives and expire only packages proven disposable. No deletion was made.
-Why it matters: Trace growth of local staging archives and expire only packages proven is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -131,17 +133,17 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 ## Recommended Build Order
 
 1. Promote the application after both portal journeys pass on staging; r…
-2. Answer four storefront questions: keep or remove Voidfall, The Exodus…
-3. Run the whole browser suite locally before tagging.
-4. Make tests read project counts and statuses from the registry.
-5. Get a quiet period from StatVault image builds before the next window.
-6. Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04).
-7. Retire old staging search containers. Each candidate adds one.
-8. Stop the games and membership phone screenshots from needing a retry.
-9. Publish the stats feed with every Desk release. The change is written…
-10. Review one live-model Desk report each week for fair paraphrase and c…
-11. Run the live-model rehearsal before any change to Desk writing rules …
-12. Trace growth of local staging archives and expire only packages prove…
+2. Post-push CI confirmation
+3. Answer four storefront questions: keep or remove Voidfall, The Exodus…
+4. Run the whole browser suite locally before tagging.
+5. Make tests read project counts and statuses from the registry.
+6. Get a quiet period from StatVault image builds before the next window.
+7. Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04).
+8. Retire old staging search containers. Each candidate adds one.
+9. Stop the games and membership phone screenshots from needing a retry.
+10. Publish the stats feed with every Desk release. The change is written…
+11. Review one live-model Desk report each week for fair paraphrase and c…
+12. Run the live-model rehearsal before any change to Desk writing rules …
 
 ## Best Immediate Move
 
