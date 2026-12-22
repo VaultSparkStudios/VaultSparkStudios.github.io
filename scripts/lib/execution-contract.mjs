@@ -1,4 +1,5 @@
 // Shared scope contract. Rendering adapters must derive from this object.
+import { recordedAuditOutcomes } from './session-economics.mjs';
 export const EXECUTION_CONTRACT = Object.freeze({
   version: 1,
   defaultMode: 'Deliver',
@@ -52,9 +53,10 @@ export function compileScope(input = {}) {
 // cannot enter a bounded execution merely because it is in the same audit.
 export function selectScopedAudit(audit, scope) {
   const contract=compileScope(scope);
-  const byId=new Map((audit?.items || []).map(i=>[i.slug,i]));
+  const byId=new Map(recordedAuditOutcomes(audit).map(i=>[i?.slug,i]));
   if(contract.selectedIds.some(id=>!byId.has(id)))throw new Error('Selected outcome is missing from the audit');
-  return {...audit,items:contract.selectedIds.map(id=>byId.get(id))};
+  const {supplemental:_waves,...base}=audit; // the selection already holds any wave item it named
+  return {...base,items:contract.selectedIds.map(id=>byId.get(id))};
 }
 
 export function scopeSemanticFindings(text) {

@@ -20,7 +20,18 @@ const SELF='scripts/lib/current-stage-install-producer.mjs',BINDING='.cache/S419
 const execFileAsync=promisify(execFile);
 // After a sealed install, keep this build and its rollback and remove older staging
 // copies. Housekeeping only: a failure is reported and never fails the installation.
-function retainStagingBuilds(){try{const plan=planRetention({root:ROOT,releaseCommits:releaseTagCommits(ROOT,4)});const a=applyArchives(plan),p=applyPrepared(plan);console.error(`current-stage-install: retention removed ${a.removed} archive file(s), ${p.removed} prepared copy(ies)`);}catch(e){console.error('current-stage-install: retention skipped ('+String(e?.message||e).slice(0,160)+')');}}
+function retainStagingBuilds() {
+  try {
+    const plan = planRetention({ root: ROOT, releaseCommits: releaseTagCommits(ROOT, 4) });
+    for (const key of ['missingKeeps', 'missingManifests', 'missingPredecessors']) {
+      if (plan[key].length) console.error(`current-stage-install: retention ${key}: ${plan[key].join(', ')}`);
+    }
+    const a = applyArchives(plan), p = applyPrepared(plan);
+    console.error(`current-stage-install: retention removed ${a.removed} archive file(s), ${p.removed} prepared copy(ies)`);
+  } catch (e) {
+    console.error('current-stage-install: retention skipped (' + String(e?.message || e).slice(0, 160) + ')');
+  }
+}
 async function nativeInstallTransport(lockSha256, predecessor){
  try{const {stdout,stderr}=await execFileAsync(process.execPath,[path.join(ROOT,'scripts/deploy-staging.mjs'),'--immutable','--isolated-data','--retain-archive',`--session-lock-sha256=${lockSha256}`,`--expected-predecessor=${predecessor.root}:${predecessor.vhostSha256}`],{cwd:ROOT,windowsHide:true,encoding:'utf8',timeout:1800000,maxBuffer:4194304});return{status:0,signal:null,stdout,stderr};}
  catch(error){return{status:Number.isInteger(error.code)?error.code:null,signal:error.signal||null,stdout:error.stdout||'',stderr:error.stderr||'',error:Number.isInteger(error.code)?undefined:error};}

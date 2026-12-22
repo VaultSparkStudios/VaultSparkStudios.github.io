@@ -100,3 +100,53 @@ test('entries outside the naming scheme and bad keep values are never acted on',
   assert.ok(fs.existsSync(path.join(dir, 'notes.txt')));
   assert.throws(() => planRetention({ root, keep: ['../../etc'] }), /neither a stamp/);
 });
+
+test('a rollback retains the sealed predecessor even when it is older than two installs', t => {
+  const { root } = fixture(t);
+  const dir = path.join(root, '.cache', 'S419', 'current-stage-install', 'd'.repeat(40));
+  fs.writeFileSync(path.join(dir, 'PREDECESSOR_SEAL.json'), JSON.stringify({ observedPredecessorSourceCommit: 'a'.repeat(40) }));
+  const plan = planRetention({ root });
+  assert.ok(plan.verified.includes('20261201000000'));
+  assert.ok(plan.prepared.find(p => p.name === 'isolated-data-aaaaaa').keep);
+  assert.equal(plan.removeArchives.length, 2);
+  assert.equal(plan.removePrepared[0].name, 'isolated-data-bbbbbb');
+});
+
+test('a sealed standalone predecessor keeps its own archive and tree', t => {
+  const { root, dir } = fixture(t);
+  const name = 'isolated-data-aaaaaa';
+  const file = '.cache/staging-tmp/' + name + '/tree/api/staging-deploy-receipt.json';
+  const payload = Buffer.from('standalone');
+  const body = JSON.stringify({ source: { commitSha: 'f'.repeat(40) }, deploy: { id: '20261130000000' },
+    archive: { sha256: crypto.createHash('sha256').update(payload).digest('hex'), bytes: payload.length } });
+  fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+  fs.writeFileSync(path.join(root, file), body);
+  const archive = path.join(dir, 'vaultspark-staging-20261130000000.tgz');
+  fs.writeFileSync(archive, payload);
+  const seal = path.join(root, '.cache', 'S419', 'current-stage-install', 'd'.repeat(40), 'PREDECESSOR_SEAL.json');
+  fs.writeFileSync(seal, JSON.stringify({ observedPredecessorSourceCommit: 'f'.repeat(40),
+    nativeReceipt: { file, sha256: crypto.createHash('sha256').update(body).digest('hex') } }));
+  const plan = planRetention({ root });
+  assert.ok(plan.archives.find(a => a.stamp === '20261130000000').keep);
+  assert.ok(plan.prepared.find(p => p.name === name).keep);
+  assert.ok(plan.verified.includes('20261130000000'));
+  fs.writeFileSync(archive, 'STANDALONE');
+  assert.throws(() => planRetention({ root }), /no longer matches/);
+  fs.writeFileSync(archive, payload);
+  fs.appendFileSync(path.join(root, file), ' ');
+  assert.throws(() => planRetention({ root }), /predecessor receipt/);
+  fs.unlinkSync(path.join(root, file));
+  const unresolved = planRetention({ root });
+  assert.deepEqual(unresolved.missingPredecessors, ['20261204000000']);
+  assert.ok(unresolved.archives.find(a => a.stamp === '20261130000000').keep);
+});
+
+test('a manifest cannot replace its archive and a payload alone is incomplete', t => {
+  const { root, dir } = fixture(t);
+  fs.unlinkSync(path.join(dir, 'vaultspark-staging-20261204000000.tgz'));
+  fs.unlinkSync(path.join(dir, 'vaultspark-staging-20261203000000.files'));
+  const plan = planRetention({ root });
+  assert.deepEqual(plan.missingKeeps, ['20261204000000']);
+  assert.deepEqual(plan.missingManifests, ['20261203000000']);
+  assert.deepEqual(plan.verified, ['20261203000000']);
+});

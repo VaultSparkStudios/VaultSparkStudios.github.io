@@ -49,7 +49,7 @@ export function scanCanon044(root = ROOT) {
   return { ok: findings.length === 0 && checked > 0, surfacesChecked: checked, findings };
 }
 
-const INVOKED_DIRECTLY = process.argv[1] && process.argv[1].endsWith('check-canon-044-waves.mjs');
+const INVOKED_DIRECTLY = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (INVOKED_DIRECTLY) {
   const JSON_OUT = process.argv.includes('--json');
   // --root / --project <path> lets the canon-conformance engine run this per-project

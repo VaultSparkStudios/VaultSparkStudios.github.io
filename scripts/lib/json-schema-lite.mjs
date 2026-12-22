@@ -46,14 +46,14 @@ export function validateJsonSchema(value, schema, pathPrefix = '') {
   const objectShape = value && typeof value === 'object' && !Array.isArray(value);
   if ((schema.type === 'object' || schema.properties) && objectShape) {
     for (const key of schema.required || []) {
-      if (!(key in value)) errors.push(`${pathPrefix}/${key} required`);
+      if (!Object.hasOwn(value, key)) errors.push(`${pathPrefix}/${key} required`);
     }
     for (const [key, childSchema] of Object.entries(schema.properties || {})) {
-      if (key in value) errors.push(...validateJsonSchema(value[key], childSchema, `${pathPrefix}/${key}`));
+      if (Object.hasOwn(value, key)) errors.push(...validateJsonSchema(value[key], childSchema, `${pathPrefix}/${key}`));
     }
     if (schema.additionalProperties === false) {
       for (const key of Object.keys(value)) {
-        if (!(key in (schema.properties || {}))) errors.push(`${pathPrefix}/${key} additional property not allowed`);
+        if (!Object.hasOwn(schema.properties || {}, key)) errors.push(`${pathPrefix}/${key} additional property not allowed`);
       }
     }
   }

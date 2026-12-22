@@ -1,15 +1,8 @@
-<!-- source: docs/AUDIT_2026-12-15.json · Session 428 -->
-# Website release
+<!-- source: docs/AUDIT_2026-12-22.json · Session 434 -->
+# Website release and rollback checks
 
-1. Package both unchanged image formats under the existing news asset rule and test generated picture references. Run the staging-first release and compare both origins. Readers can open the current edition and load both Discovery formats on staging and production.
+1. **Preserve the observed rollback build** Read predecessor seals for the newest installs and protect their actual source, archived pair and prepared tree. An older sealed predecessor survives a simulated cleanup while unrelated old builds remain eligible. Recovery keeps account pages available after a failed install.
 
-2. Verify staged source and hosted checks, complete the native member and investor journeys, then promote the signed application and verify both roles again. Visitors see Discovery and both account types can sign in and sign out on the verified production application.
+2. **Report missing staging archives** Count only the archive payload for presence and distinguish incomplete pairs. A lone file list reports a missing payload and a lone payload reports an incomplete pair. Operators can tell which builds they can restore.
 
-<!-- source: docs/AUDIT_2026-12-15-signin.json · Session 428 -->
-## Sign-in readiness and Desk checks
-
-1. Compare the current stage against its installation, validate the compiled checkout and browser without opening a window, and explain sign-in steps and safe failure stages. The operator can identify stale staging and callback timeouts without exposing account information or starting a login.
-
-2. Resolve local srcset candidates and test relative, multi-density and external sources. Readers receive working responsive images even when their browser skips the fallback.
-
-The original full release remains open. The verified staging installation is ready for live account checks.
+3. **Verify the current site on both hosts** Reinstall staging, verify both account journeys, promote the tested application and check production. Hosted tests pass on the exact candidate, both hosts serve the intended release and member and investor checks pass. Visitors can reach current stories and use the right account pages.

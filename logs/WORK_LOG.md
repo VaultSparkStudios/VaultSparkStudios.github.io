@@ -1028,3 +1028,7 @@ The pushes were slowed by bots moving main and by the pre-push coherence check, 
 On December 22 the 7-day staging data keys were renewed before they expired. The Dec 15 tooling was adapted and rehearsed read-only first; 22 stopped leftover containers were removed with the Owner's approval to make room; 18 consumers were recreated; the new keys passed their access checks; staging Worker ec643bf4 was activated with receipts and pinned. 219 staging tests pass. The static staging reinstall still has to run and is part of the release's stage 0.
 
 The Owner is available for the production sign-in between 5 and 6 pm ET on December 22. The release continues in the next session.
+
+## Session 433 follow-up (December 22, 2026)
+
+Recovered the record for 9fac4b97, cf778b11 and b557b270. Main contains the Desk fix. Application promotion remains pending.

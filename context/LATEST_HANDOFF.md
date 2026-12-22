@@ -1,3 +1,7 @@
+## Session 433 follow-up (December 22, 2026)
+
+Rebuilt derived evidence (9fac4b97), corrected the Desk wait limit (cf778b11) and recorded the independent review (b557b270). The staging reinstall and production promotion are still open.
+
 # Latest handoff — Session 433
 
 ## Where We Left Off (Session 433)

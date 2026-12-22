@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "2.1",
+  "session": 434,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "mode": "supported-release",
+    "readiness": false,
+    "stageSource": "registry",
+    "statusSource": "project-status"
+  },
+  "scope": "Protect rollback evidence and release the website to staging and production.",
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 2.5,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [
+        "application-release"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "project-filter",
+          "premise": "Project filter",
+          "evidence": "Already covered by the S432 catalog tests."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "hub-redirects",
+          "premise": "Hub redirects",
+          "evidence": "The possible prefix change touches the protected proxy and needs separate review."
+        },
+        {
+          "slug": "new-navigation",
+          "premise": "New navigation",
+          "evidence": "No new destination in this release."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "launch-rewards",
+          "premise": "Launch rewards",
+          "evidence": "No eligible member count supplied."
+        },
+        {
+          "slug": "new-badges",
+          "premise": "New badges",
+          "evidence": "No change to membership terms authorized."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-search-provider",
+          "premise": "New search provider",
+          "evidence": "The release already freezes the search corpus."
+        },
+        {
+          "slug": "model-routing",
+          "premise": "Model routing",
+          "evidence": "No model change required to serve the existing index."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "change-issuer",
+          "premise": "Change issuer",
+          "evidence": "Staging already uses its own issuer."
+        },
+        {
+          "slug": "new-account-roles",
+          "premise": "New account roles",
+          "evidence": "Existing member and investor checks cover the requested release."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "rollback-lineage"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "raise-job-wait-cap",
+          "premise": "Raise job wait cap",
+          "evidence": "The 330 minute cap leaves time to deliver."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-paid-runner",
+          "premise": "New paid runner",
+          "evidence": "Existing hosted workflows are available."
+        },
+        {
+          "slug": "extra-inference",
+          "premise": "Extra inference",
+          "evidence": "Receipt comparison is deterministic."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "missing-archive"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "cancel-alert",
+          "premise": "Cancel alert",
+          "evidence": "Intentional hold cancellation also occurs during release, so a general failure alert would be misleading."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "rebuild-status-by-hand",
+          "premise": "Rebuild status by hand",
+          "evidence": "The startup renderer already exists."
+        },
+        {
+          "slug": "remove-prior-receipts",
+          "premise": "Remove prior receipts",
+          "evidence": "Historical verification depends on these records."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "slug": "rollback-lineage",
+      "axis": "speed-organization-efficiency",
+      "title": "Preserve the observed rollback build",
+      "why": "The cleanup plan keeps the last two receipt dates. A rolled back host can have a different predecessor.",
+      "recipe": "Read predecessor seals for the newest installs and protect their actual source, archived pair and prepared tree.",
+      "acceptance": "An older sealed predecessor survives a simulated cleanup while unrelated old builds remain eligible.",
+      "infoFindingOutcome": "Recovery keeps account pages available after a failed install.",
+      "impact": 9,
+      "innovation": 7,
+      "effortHours": 2,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 63,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "scripts/staging-tmp-retention.mjs",
+          "pattern": "receipts\\.slice\\(0, 2\\)",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The cleanup plan keeps the last two receipt dates. A rolled back host can have a different predecessor."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 1,
+          "recipe": "Reproduce the failure in isolation."
+        },
+        "L2": {
+          "effortHours": 2,
+          "recipe": "Read predecessor seals for the newest installs and protect their actual source, archived pair and prepared tree."
+        },
+        "L3": {
+          "effortHours": 4,
+          "recipe": "Read predecessor seals for the newest installs and protect their actual source, archived pair and prepared tree. Add a release rehearsal with injected failures."
+        }
+      }
+    },
+    {
+      "id": 2,
+      "slug": "application-release",
+      "axis": "features-depth",
+      "title": "Verify the current site on both hosts",
+      "why": "The last promotion stopped before activation. Staging data keys have since changed.",
+      "recipe": "Reinstall staging, verify both account journeys, promote the tested application and check production.",
+      "acceptance": "Hosted tests pass on the exact candidate, both hosts serve the intended release and member and investor checks pass.",
+      "infoFindingOutcome": "Visitors can reach current stories and use the right account pages.",
+      "impact": 10,
+      "innovation": 8,
+      "effortHours": 5,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 42.74,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "context/CURRENT_STATE.md",
+          "pattern": "production Worker rolled back",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The last promotion stopped before activation. Staging data keys have since changed."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 2.5,
+          "recipe": "Reproduce the failure in isolation."
+        },
+        "L2": {
+          "effortHours": 5,
+          "recipe": "Reinstall staging, verify both account journeys, promote the tested application and check production."
+        },
+        "L3": {
+          "effortHours": 10,
+          "recipe": "Reinstall staging, verify both account journeys, promote the tested application and check production. Add a release rehearsal with injected failures."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "slug": "missing-archive",
+      "axis": "observability-honesty",
+      "title": "Report missing staging archives",
+      "why": "A file list satisfies the current presence check. Operators can miss a lost archive.",
+      "recipe": "Count only the archive payload for presence and distinguish incomplete pairs.",
+      "acceptance": "A lone file list reports a missing payload and a lone payload reports an incomplete pair.",
+      "infoFindingOutcome": "Operators can tell which builds they can restore.",
+      "impact": 7,
+      "innovation": 5,
+      "effortHours": 1,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 33.12,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "scripts/staging-tmp-retention.mjs",
+          "pattern": "!archives\\.some\\(a => a\\.stamp === id\\)",
+          "operator": "eq",
+          "expected": true,
+          "claim": "A file list satisfies the current presence check. Operators can miss a lost archive."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Reproduce the failure in isolation."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Count only the archive payload for presence and distinguish incomplete pairs."
+        },
+        "L3": {
+          "effortHours": 2,
+          "recipe": "Count only the archive payload for presence and distinguish incomplete pairs. Add a release rehearsal with injected failures."
+        }
+      }
+    }
+  ],
+  "totals": {
+    "count": 3,
+    "selected": 3,
+    "deferred": 0,
+    "top3": [
+      "rollback-lineage",
+      "application-release",
+      "missing-archive"
+    ],
+    "priority": 138.86
+  },
+  "premiseGate": {
+    "schema": "premise-gate/v1",
+    "at": "2026-12-22T20:36:25.720Z",
+    "head": "9a1d0d126f712a06c8cd141bb0977c165640c7d9",
+    "sidecar": "docs/AUDIT_2026-12-22.json",
+    "selectionMode": "explicit",
+    "recordPathPolicy": "project",
+    "strict": true,
+    "exit": 0,
+    "verified": 3,
+    "contradicted": 0,
+    "unverified": 0,
+    "premiseDigest": "0af955fbc83f49c12038f7b472b25ea3695e57a49a0cc2b356d3a19c1e5e2965",
+    "implementationDirty": [
+      "docs/archive/audits/AUDIT_2026-12-14.json",
+      "docs/archive/audits/AUDIT_2026-12-14.md"
+    ]
+  }
+}
