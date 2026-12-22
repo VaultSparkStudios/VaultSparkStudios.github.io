@@ -43,7 +43,7 @@
 ║                                                                  ║
 ║    840/1000   ████████████████████░░░░   84%                     ║
 ║    SIL v3.0  ·  Avg3: 837.7  ·  Velocity 0↑                      ║
-║    Last active: 1d  ·  Last closeout: 2d  ·  (active = newest…   ║
+║    Last active: 0d  ·  Last closeout: 2d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  ↑  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
