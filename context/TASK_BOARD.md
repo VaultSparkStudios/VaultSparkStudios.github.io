@@ -14,6 +14,7 @@ Waves 1–6 done. Production application promotion not done.
 - [ ] After the release, write a proposal to simplify the release process for the Owner. Removing a gate needs the Owner's approval.
 - [ ] Renew the staging data keys before 2026-12-29 05:47 UTC.
 - [ ] Waiting on others: cover art from Obelisk and Discovery; the Gridiron GM mapping from Studio Ops.
+- [ ] Review follow-ups: alert when a held art dispatch is cancelled; check Pages relative redirects through the Hub proxy; keep the pre-rollback build after a staging rollback; fix the staging-tmp-retention comment about --apply-prepared.
 - [ ] [SIL] Deploy the staging Worker only through the release operator; block the plain staging deploy when an operator receipt is pinned.
 - [ ] [SIL] Make the staging data key renewal one reusable command with the census bound and consumer count read from live inventory.
 

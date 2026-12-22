@@ -18,6 +18,8 @@ Staging's static install still carries the previous public key, so data pages on
 
 **Next session:** run `/start` (writes the session lock), then the release from `.cache/s433/WINDOW_PLAN_1222.md`: set `DESK_STAGING_HOLD_UNTIL`, stages 0–6 with staging sign-ins on the test account, the Owner's production sign-in, the production Worker, then clear the hold. Studio Ops holds 19 shared library files 17:30–23:59 UTC on December 22 (Ark 01KAE2PK4C0E28DDC4A765B460).
 
+**Session 433 addendum: independent review.** A fresh-context review of the session's 11 commits found one fault, now fixed on main: a Desk run that waited the 330-minute maximum while the hold was still running would have published into the release. It now fails without publishing, which opens the alert. Impossible dates such as February 30 are refused. No secrets, local paths or private text were found, and the source-map, hero and retention changes hold. Four smaller points are on the task board: a cancelled art dispatch during a hold opens no alert; a relative redirect from Pages may double the /studio-hub/ prefix; after a staging rollback the build before it is deleted locally; and a retention comment is out of date. **For tonight: set DESK_STAGING_HOLD_UNTIL no more than 330 minutes ahead and extend it if the release runs late.**
+
 ## Human Action Required
 
 - [ ] **Production sign-in** — be at this computer between 5 and 6 pm ET on December 22 for about 5 minutes; enter the authenticator code in the Chrome window the release opens.
