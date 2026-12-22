@@ -47,8 +47,20 @@ export function checkHeroLcpElement(html) {
   // Extract the featured tile (first hero-tile--featured element)
   const featuredMatch = showcase.match(/<(?:div|a)[^>]*hero-tile--featured[^>]*>([\s\S]*?)<\/(?:div|a)>/);
   const featured = featuredMatch ? featuredMatch[0] : '';
-  if (!featured) { errors.push('hero-tile--featured not found in hero-showcase'); return errors; }
+  if (!featured.includes('hero-tile--featured')) { errors.push('hero-tile--featured not found in hero-showcase'); return errors; }
 
+  // A featured project without cover art renders a text tile: no image request exists to be
+  // discovered late, so the picture/preload rules below do not apply. It must then claim no
+  // image either (a cover preload would fetch an image the first view never shows).
+  const openTag = (featured.match(/^<[^>]*>/) || [''])[0];
+  if (/\bno-cover\b/.test(openTag)) {
+    if (featured.includes('hero-tile__cover--lcp') || featured.includes('<picture>')) {
+      errors.push('hero-tile--featured is marked no-cover but carries an LCP picture');
+    }
+    if (/<link[^>]*rel="preload"[^>]*\/assets\/covers\//.test(html) || /<link[^>]*\/assets\/covers\/[^>]*rel="preload"/.test(html)) {
+      errors.push('<head> preloads a cover image although the featured tile has no cover');
+    }
+  } else {
   // Check 1: featured tile must use hero-tile__cover--lcp class
   if (!featured.includes('hero-tile__cover--lcp')) {
     errors.push('hero-tile--featured cover does not have hero-tile__cover--lcp class (CSS background will block LCP preload matching)');
@@ -69,6 +81,7 @@ export function checkHeroLcpElement(html) {
   const head = headMatch ? headMatch[0] : html.substring(0, 2000);
   if (!head.includes('rel="preload"') || !head.includes('as="image"')) {
     errors.push('<head> missing <link rel="preload" as="image"> for LCP cover image');
+  }
   }
 
   // Check 5: non-featured tiles must NOT use hero-tile__cover--lcp (keep CSS background)
@@ -121,6 +134,20 @@ if (SELF_TEST) {
   const noPreloadErrors = checkHeroLcpElement(noPreloadHtml);
   assert(noPreloadErrors.some(e => e.includes('preload')), 'FAIL: missing preload → error detected');
 
+  // PASS case: a featured project without cover art is a text tile with no image to preload
+  const textTile = `<head><link rel="preload" href="assets/vaultspark-icon-nav.webp" as="image" type="image/webp" fetchpriority="high" /></head>
+<body><!-- hero-showcase:start --><a class="hero-tile ht-obelisk is-forge hero-tile--featured no-cover" href="/projects/obelisk/"><span class="hero-tile__cover" aria-hidden="true"></span><span class="hero-tile__mark" aria-hidden="true">O</span></a><a class="hero-tile ht-statvault has-cover" href="/statvault/"><span class="hero-tile__cover" aria-hidden="true"></span></a><!-- hero-showcase:end --></body>`;
+  const textErrors = checkHeroLcpElement(textTile);
+  assert(textErrors.length === 0, `PASS: text-only featured tile → 0 errors (got: ${textErrors.join(', ')})`);
+
+  // FAIL case: text-only featured tile while the head still preloads a cover nobody sees first
+  const strayPreload = textTile.replace('</head>', '<link rel="preload" as="image" href="/assets/covers/statvault.avif" type="image/avif" fetchpriority="high"></head>');
+  assert(checkHeroLcpElement(strayPreload).some(e => e.includes('no cover')), 'FAIL: stray cover preload with a text-only featured tile → error detected');
+
+  // FAIL case: a cover tile cannot dodge the picture rules by sitting next to a no-cover tile
+  const coverWithoutPicture = textTile.replace('hero-tile--featured no-cover', 'hero-tile--featured has-cover');
+  assert(checkHeroLcpElement(coverWithoutPicture).some(e => e.includes('hero-tile__cover--lcp')), 'FAIL: featured cover tile without picture → error detected');
+
   const animatedWordmark = goodHtml.replace('</head>', '<style>.forge-letter { animation: letterForge .3s; }</style></head>');
   const animatedErrors = checkHeroLcpElement(animatedWordmark);
   assert(animatedErrors.some(e => e.includes('.forge-letter must not animate')), 'FAIL: animated wordmark LCP → error detected');
@@ -141,7 +168,8 @@ try {
 
 const errors = checkHeroLcpElement(html);
 if (errors.length === 0) {
-  console.log('check-hero-lcp-element: ✓ image preload is matchable and wordmark text LCP is animation-free');
+  const textTile = /<(?:div|a)[^>]*hero-tile--featured[^>]*\bno-cover\b/.test(html);
+  console.log(`check-hero-lcp-element: ✓ ${textTile ? 'featured tile is text-only (no cover, no cover preload)' : 'image preload is matchable'} and wordmark text LCP is animation-free`);
   process.exit(0);
 } else {
   for (const e of errors) console.error('check-hero-lcp-element: ✗ ' + e);
