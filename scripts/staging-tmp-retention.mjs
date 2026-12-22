@@ -10,7 +10,7 @@
  * The keep set is derived from evidence, never from a hand-written list:
  *   - the archives of the two newest native install receipts
  *     (`.cache/S419/current-stage-install/<sourceCommit>/NATIVE_INSTALL_RECEIPT.json`):
- *     current staging and its rollback build;
+ *     and their observed predecessors, including standalone staging installs;
  *   - the staging deploy named by the tracked `api/release-proof.json`;
  *   - prepared copies whose source commit is one of those builds, or the commit
  *     of one of the newest release tags (production content and its rollback);
@@ -22,7 +22,7 @@
  *
  * Default is a dry run that prints the plan. `--apply-archives` removes archive
  * pairs (single regular files). `--apply-prepared` removes prepared copies,
- * which are directory trees; run that one yourself after reading the plan.
+ * which are directory trees; the install producer also runs retention after a sealed install.
  *
  * Usage:
  *   node scripts/staging-tmp-retention.mjs [--json] [--keep=<id>]... [--release-tags=4]
@@ -81,17 +81,50 @@ export function planRetention({ root, keep = [], releaseCommits = [], verifyHash
 
   const keepStamps = new Map();
   const reason = (map, key, why) => map.set(key, [...(map.get(key) || []), why]);
-  receipts.slice(0, 2).forEach((r, i) => reason(keepStamps, r.id, i === 0 ? 'current staging (newest install receipt)' : 'rollback build (previous install receipt)'));
+  const keepPrepared = new Map();
+  const keptCommits = new Map();
+  const missingPredecessors = [];
+  const standalone = new Map();
+  // Install order alone cannot identify a rollback target after a host rollback.
+  for (const r of receipts.slice(0, 2)) {
+    reason(keepStamps, r.id, 'recent install receipt');
+    const file = path.join(receiptDir, r.commit, 'PREDECESSOR_SEAL.json');
+    if (!fs.existsSync(file)) continue; // Older installs predate seals.
+    const seal = readJson(file);
+    const commit = seal?.observedPredecessorSourceCommit;
+    if (!/^[a-f0-9]{40}$/.test(commit ?? '')) throw new Error('invalid predecessor seal for ' + r.id);
+    const why = 'observed predecessor of ' + r.id;
+    keptCommits.set(commit, why);
+    for (const previous of receipts.filter(row => row.commit === commit)) reason(keepStamps, previous.id, why);
+
+    // A standalone predecessor lives in the prepared tree, outside the native install index.
+    const ref = seal.nativeReceipt;
+    const match = /^\.cache\/staging-tmp\/(isolated-data-[A-Za-z0-9]{6})\/tree\/api\/staging-deploy-receipt\.json$/.exec(ref?.file ?? '');
+    if (!match) continue;
+    reason(keepPrepared, match[1], why);
+    const receipt = path.join(root, ref.file);
+    if (!fs.existsSync(receipt)) {
+      // Earlier cleanup could remove the tree before its standalone archive.
+      missingPredecessors.push(r.id);
+      continue;
+    }
+    if (sha256File(receipt) !== ref.sha256) throw new Error('changed predecessor receipt for ' + r.id);
+    const previous = readJson(receipt);
+    if (previous?.source?.commitSha !== commit || !/^\d{14}$/.test(previous.deploy?.id ?? '')) throw new Error('invalid predecessor receipt for ' + r.id);
+    const id = String(previous.deploy.id);
+    reason(keepStamps, id, why);
+    standalone.set(id, { id, sha256: previous.archive?.sha256, bytes: previous.archive?.bytes });
+  }
   const proofId = readJson(path.join(root, 'api', 'release-proof.json'))?.staging?.deployReceipt?.deployId;
   if (/^\d{14}$/.test(String(proofId))) reason(keepStamps, String(proofId), 'named by api/release-proof.json');
-  const keepPrepared = new Map();
+
   for (const id of keep) {
     if (/^\d{14}$/.test(id)) reason(keepStamps, id, 'kept on request');
     else if (PREPARED.test(id)) reason(keepPrepared, id, 'kept on request');
     else throw new Error(`--keep value is neither a stamp nor a prepared copy: ${id}`);
   }
 
-  const keptCommits = new Map();
+
   for (const r of receipts) if (keepStamps.has(r.id)) keptCommits.set(r.commit, 'source of kept build ' + r.id);
   releaseCommits.forEach((c, i) => { if (!keptCommits.has(c)) keptCommits.set(c, `release tag #${i + 1}`); });
 
@@ -111,7 +144,8 @@ export function planRetention({ root, keep = [], releaseCommits = [], verifyHash
     const m = ARCHIVE.exec(name);
     if (m) {
       if (!st.isFile() || st.isSymbolicLink() || st.nlink !== 1) throw new Error(`refusing non-regular archive entry: ${name}`);
-      const recent = !receiptIds.has(m[1]) && m[1] > floor ? [recentAttempt] : null;
+      const recent = !receiptIds.has(m[1]) && (m[1] > floor || missingPredecessors.length)
+        ? [m[1] > floor ? recentAttempt : 'unresolved standalone predecessor'] : null;
       archives.push({ name, stamp: m[1], bytes: st.size, keep: keepStamps.get(m[1]) || recent });
     } else if (PREPARED.test(name)) {
       if (!st.isDirectory() || st.isSymbolicLink()) throw new Error(`refusing non-directory prepared entry: ${name}`);
@@ -127,16 +161,17 @@ export function planRetention({ root, keep = [], releaseCommits = [], verifyHash
   // A kept build must still be the bytes its receipt recorded.
   const verified = [];
   if (verifyHashes) {
-    for (const r of receipts.filter(r => keepStamps.has(r.id))) {
+    for (const r of [...receipts, ...standalone.values()].filter(r => keepStamps.has(r.id))) {
       const file = path.join(parent, `vaultspark-staging-${r.id}.tgz`);
       if (!fs.existsSync(file)) continue;
       const ok = sha256File(file) === r.sha256 && fs.statSync(file).size === r.bytes;
       if (!ok) throw new Error(`kept archive ${r.id} no longer matches its install receipt; stop and investigate`);
-      verified.push(r.id);
+      if (!verified.includes(r.id)) verified.push(r.id);
     }
   }
-  const missingKeeps = [...keepStamps.keys()].filter(id => !archives.some(a => a.stamp === id));
-  return { parent, unknown, receipts: receipts.length, keepStamps: Object.fromEntries(keepStamps), verified, missingKeeps,
+  const missing = suffix => [...keepStamps.keys()].filter(id => !entries.includes('vaultspark-staging-' + id + '.' + suffix));
+  return { parent, unknown, receipts: receipts.length, keepStamps: Object.fromEntries(keepStamps), verified,
+    missingKeeps: missing('tgz'), missingManifests: missing('files'), missingPredecessors,
     archives, prepared,
     removeArchives: archives.filter(a => !a.keep), removePrepared: prepared.filter(p => !p.keep) };
 }
@@ -255,7 +290,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const plan = planRetention({ root, keep, releaseCommits: releaseTagCommits(root, tagCount) });
   const gb = n => (n / 1e9).toFixed(1) + ' GB';
   const summary = {
-    receipts: plan.receipts, keepStamps: plan.keepStamps, verifiedAgainstReceipt: plan.verified, missingKeeps: plan.missingKeeps, unknownEntries: plan.unknown,
+    missingPredecessors: plan.missingPredecessors,
+    receipts: plan.receipts, keepStamps: plan.keepStamps, verifiedAgainstReceipt: plan.verified, missingKeeps: plan.missingKeeps, missingManifests: plan.missingManifests, unknownEntries: plan.unknown,
     keptArchives: plan.archives.filter(a => a.keep).map(a => a.name),
     keptPrepared: plan.prepared.filter(p => p.keep).map(p => `${p.name} (${p.sourceHead?.slice(0, 10)}: ${p.keep.join('; ')})`),
     removeArchives: { count: plan.removeArchives.length, bytes: plan.removeArchives.reduce((s, a) => s + a.bytes, 0) },
@@ -266,7 +302,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log(`staging-tmp-retention: ${plan.archives.length} archive files, ${plan.prepared.length} prepared copies, ${plan.receipts} install receipts`);
     console.log(`  keep archives: ${summary.keptArchives.join(', ')}`);
     console.log(`  keep prepared: ${summary.keptPrepared.join(', ')}`);
-    console.log(`  verified against receipt: ${plan.verified.join(', ') || 'none'}${plan.missingKeeps.length ? ' · kept but absent: ' + plan.missingKeeps.join(', ') : ''}`);
+    console.log('  verified against receipt: ' + (plan.verified.join(', ') || 'none'));
+    if (plan.missingKeeps.length) console.log('  missing archives: ' + plan.missingKeeps.join(', '));
+    if (plan.missingManifests.length) console.log('  missing manifests: ' + plan.missingManifests.join(', '));
+    if (plan.missingPredecessors.length) console.log('  missing predecessor receipts for installs: ' + plan.missingPredecessors.join(', '));
     console.log(`  remove: ${summary.removeArchives.count} archive files (${gb(summary.removeArchives.bytes)}), ${summary.removePrepared.count} prepared copies`);
   }
   if (args.includes('--apply-archives')) { const r = applyArchives(plan); console.log(`removed ${r.removed} archive files (${gb(r.bytes)})`); }

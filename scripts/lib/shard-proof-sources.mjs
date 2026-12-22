@@ -39,6 +39,13 @@ function resolveInventoryReference(fromRel, specifier, inventory) {
   return null;
 }
 
+/** The inventory files one source imports directly (S469). Paths it only names are not imports. */
+export function directImports(root, rel, inventory) {
+  let body = '';
+  try { body = fs.readFileSync(path.join(root, rel), 'utf8'); } catch { return []; }
+  return [...new Set([...body.matchAll(MODULE_REFERENCE)].map((m) => resolveInventoryReference(rel, m[1], inventory)).filter(Boolean))];
+}
+
 export function declaredSourceDependencies(root, entryRel, inventoryPaths = null) {
   const inventory = inventoryPaths instanceof Set
     ? inventoryPaths

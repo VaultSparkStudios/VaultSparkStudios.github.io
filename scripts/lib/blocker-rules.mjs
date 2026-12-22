@@ -119,7 +119,9 @@ const RULES = [
   },
   {
     id: 'render',
-    test: /render/i,
+    // S467, from Obelisk's copy: the bare word part matched "brief-renderer" and named a hosting
+    // provider the project does not use.
+    test: /(?<!-)\brender(?:\.com)?\b|\bRENDER_(?:API|TOKEN|KEY|SERVICE|DEPLOY|OWNER)|\bonrender\.com\b/i,
     capability: 'render.deploy',
     category: 'Render',
     elevatedProbe: 'Check Render capability first, then attempt the API/deploy action if safe.',

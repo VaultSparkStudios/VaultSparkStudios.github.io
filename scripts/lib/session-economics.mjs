@@ -8,14 +8,37 @@ export function bootAmortization({workTokens=0,startupTokens=0}={}) {
     return {ratio:null,verdict:'unknown',label:'startup/work tokens unmeasured — outcome not assessed'};
   return {ratio:Math.round(workTokens/startupTokens*100)/100,verdict:'resource-ratio',label:'work/startup token ratio — resource use only, outcome not assessed'};
 }
+// S465 (obelisk report 01K9KPCLS5): an audit may admit later waves under `supplemental`, each with one
+// `item` or a list of `items`. Reading only the base list called a session complete while admitted
+// work was still pending. Names are shared across waves. Throws on a malformed wave or a repeated
+// name, so a caller reports unknown rather than complete.
+export function recordedAuditOutcomes(audit) {
+  if(!Array.isArray(audit?.items))throw new Error('no recorded audit outcomes');
+  if(audit.supplemental===undefined)return audit.items;
+  if(!Array.isArray(audit.supplemental))throw new Error('supplemental audit waves must be a list');
+  const items=[...audit.items];
+  for(const wave of audit.supplemental) {
+    const one=Object.hasOwn(wave??{},'item'),many=Object.hasOwn(wave??{},'items');
+    if(one===many)throw new Error('a supplemental audit wave needs either item or items');
+    const added=one?[wave.item]:wave.items;
+    if(!Array.isArray(added)||!added.length||added.some(i=>typeof i?.slug!=='string'||!i.slug.trim()))
+      throw new Error('a supplemental audit wave has no named outcome');
+    items.push(...added);
+  }
+  const names=items.map(i=>i?.slug).filter(Boolean);
+  if(new Set(names).size!==names.length)throw new Error('audit outcome names are repeated across waves');
+  return items;
+}
 /** Recorded dispositions are evidence from the selected audit, not a fresh test run. */
 export function assessSessionOutcome(audit,{session,now=Date.now()}={}) {
   const sid=v=>String(v??'').trim().replace(/^S/i,'');
   const unknown=reason=>({outcome:'unknown',authorizedRemaining:null,reason,itemsShipped:0});
   if(!/^[1-9]\d*$/.test(sid(session))||sid(audit?.session)!==sid(session))return unknown('audit session does not match this session');
-  if(!Array.isArray(audit.items)||!audit.items.length)return unknown('no recorded audit outcomes');
+  let items;
+  try{items=recordedAuditOutcomes(audit);}catch(error){return unknown(error.message);}
+  if(!items.length)return unknown('no recorded audit outcomes');
   let remaining=0,shipped=0,partial=0;
-  for(const item of audit.items) {
+  for(const item of items) {
     if(item?.status==='pending'){remaining++;continue;}
     if(!['shipped','blocked','deferred'].includes(item?.status))return unknown('unsupported audit disposition');
     const last=Array.isArray(item.executionLog)?item.executionLog.at(-1):null;

@@ -18,6 +18,7 @@
 //   CONSIDER_CLOSEOUT → 2   wrap up soon
 //   CLOSEOUT          → 3   stop now; continuation risks truncation
 //   UNMEASURED        → 4   the gauge could not read anything — honest dark
+//   UNKNOWN_SUBJECT   → 4   the reading would describe another session
 //
 // A non-zero exit is a ROUTING SIGNAL, not a failure — callers that only want the
 // JSON must read stdout regardless of exit status (spawnSync, not execSync).
@@ -44,6 +45,8 @@ export const VERDICTS = Object.freeze([
   'CONSIDER_CLOSEOUT',
   'CLOSEOUT',
   'UNMEASURED',
+  // The lock belongs to another agent, so no reading here is about the caller (S342).
+  'UNKNOWN_SUBJECT',
 ]);
 
 export const VERDICT_EXITS = Object.freeze({
@@ -52,6 +55,7 @@ export const VERDICT_EXITS = Object.freeze({
   CONSIDER_CLOSEOUT: 2,
   CLOSEOUT: 3,
   UNMEASURED: 4,
+  UNKNOWN_SUBJECT: 4,
 });
 
 /** True when the verdict carries no usable context reading. */
@@ -63,6 +67,12 @@ export function isValidVerdict(v) {
   return VERDICTS.includes(v);
 }
 
+/**
+ * S467, from Obelisk's copy: a verdict this file does not know used to fall back to 0, which is
+ * CONTINUE. The meter and its reader then disagree about the words, so the safe answer is to stop.
+ */
+export const UNKNOWN_VERDICT_EXIT = VERDICT_EXITS.CLOSEOUT;
+
 export function exitForVerdict(v) {
-  return VERDICT_EXITS[v] ?? 0;
+  return isValidVerdict(v) ? VERDICT_EXITS[v] : UNKNOWN_VERDICT_EXIT;
 }
