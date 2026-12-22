@@ -7,7 +7,8 @@
  * so the release had to fit between Desk editions. During a release window the operator sets
  * the repository variable DESK_STAGING_HOLD_UNTIL to a UTC instant; the Desk release workflow
  * then WAITS until that instant and delivers afterwards. Nothing is skipped: a held run still
- * publishes, later, so its green result keeps meaning "delivered".
+ * publishes, later, so its green result keeps meaning "delivered". A hold longer than one job can
+ * wait (330 minutes) makes that run fail without publishing, so a green run never writes into a hold.
  *
  *   gh variable set DESK_STAGING_HOLD_UNTIL --body 2026-12-22T18:00Z   start a hold
  *   gh variable delete DESK_STAGING_HOLD_UNTIL                         end it for later runs
@@ -32,6 +33,9 @@ export function holdDecision({ holdUntil, now, maxWaitMs = MAX_WAIT_MS }) {
   if (!value) return { action: 'none' };
   const until = INSTANT.test(value) ? Date.parse(value) : NaN;
   if (!Number.isFinite(until)) return { action: 'invalid', value };
+  // Date.parse rolls impossible dates over (Feb 30 becomes Mar 2); accept only an exact round trip.
+  const exact = (value.length === 17 ? value.slice(0, 16) + ':00' : value.slice(0, 19)) + '.000Z';
+  if (new Date(until).toISOString() !== exact) return { action: 'invalid', value };
   if (until <= now) return { action: 'none', ended: new Date(until).toISOString() };
   const waitMs = Math.min(until - now, maxWaitMs);
   return { action: 'wait', until: new Date(until).toISOString(), waitMs, clamped: waitMs < until - now };
@@ -50,11 +54,17 @@ async function wait() {
   }
   if (d.action === 'none') { summary(d.ended ? `desk-release-hold: the hold ended at ${d.ended}; releasing now.` : 'desk-release-hold: no release window hold.'); return; }
   const end = Date.now() + d.waitMs;
-  summary(`desk-release-hold: an application release holds staging until ${d.until}. This Desk release waits${d.clamped ? ` ${Math.round(d.waitMs / 60000)} minutes (the most one job can wait)` : ''}, then delivers.`);
+  summary(`desk-release-hold: an application release holds staging until ${d.until}. This Desk release waits${d.clamped ? ` ${Math.round(d.waitMs / 60000)} minutes (the most one job can wait), and fails without publishing if the hold has not ended by then` : ''}, then delivers.`);
   let lastLog = 0;
   while (Date.now() < end) {
     await sleep(Math.min(60_000, end - Date.now()));
     if (Date.now() - lastLog >= 15 * 60_000) { lastLog = Date.now(); console.log(`desk-release-hold: ${Math.ceil((end - Date.now()) / 60000)} minutes left`); }
+  }
+  if (Date.now() < Date.parse(d.until)) {
+    // The job cannot wait longer, and the release still holds staging: fail instead of writing into it.
+    // The alert job opens an issue; the stories are on main and go out with the next Desk release.
+    summary(`desk-release-hold: waited the most one job can, but the release still holds staging until ${d.until}. Nothing was published; the next Desk release after the hold delivers these stories.`);
+    process.exit(1);
   }
   summary(`desk-release-hold: hold over at ${new Date().toISOString()}; releasing.`);
 }
@@ -72,6 +82,8 @@ function selfTest() {
     ['an offset is refused', holdDecision({ holdUntil: '2026-12-22T13:00-05:00', now }).action === 'invalid'],
     ['words are refused', holdDecision({ holdUntil: 'tomorrow', now }).action === 'invalid'],
     ['an impossible date is refused', holdDecision({ holdUntil: '2026-13-40T99:99Z', now }).action === 'invalid'],
+    ['a rolled-over date is refused', holdDecision({ holdUntil: '2026-02-30T12:00Z', now }).action === 'invalid'],
+    ['hour 24 is refused', holdDecision({ holdUntil: '2026-12-22T24:00Z', now }).action === 'invalid'],
   ];
   let failed = 0;
   for (const [name, ok] of cases) { if (!ok) failed++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}`); }
