@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T06:33:57.106Z",
+  "generatedAt": "2026-12-22T06:37:29.844Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -9,9 +9,9 @@
   "hasScheduledStale": false,
   "scheduledCoverage": {
     "total": 17,
-    "observed": 6,
-    "healthy": 6,
-    "unknown": 11,
+    "observed": 5,
+    "healthy": 5,
+    "unknown": 12,
     "stale": 0,
     "dead": 0
   },
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 341.3,
+    "newestAgeHours": 341.4,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -40,56 +40,55 @@
       "status": "in_progress",
       "rawStatus": "in_progress",
       "conclusion": null,
-      "updatedAt": "2026-12-22T06:25:29Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50990080206",
-      "headSha": "2f6e10aa400a07919b67211836601611f8fb633f",
+      "updatedAt": "2026-12-22T06:37:18Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50991981650",
+      "headSha": "b557b2707c83aaece064320671aad255409a6ffb",
       "event": "push"
     },
     {
       "name": "Accessibility Audit",
-      "status": "success",
-      "rawStatus": "completed",
-      "conclusion": "success",
-      "updatedAt": "2026-12-22T06:31:29Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50990080335",
-      "headSha": "2f6e10aa400a07919b67211836601611f8fb633f",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
+      "conclusion": null,
+      "updatedAt": "2026-12-22T06:37:19Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50991981660",
+      "headSha": "b557b2707c83aaece064320671aad255409a6ffb",
       "event": "push"
     },
     {
       "name": "Lighthouse CI",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
+      "status": "queued",
+      "rawStatus": "queued",
       "conclusion": null,
-      "updatedAt": "2026-12-22T06:25:30Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50990080620",
-      "headSha": "2f6e10aa400a07919b67211836601611f8fb633f",
+      "updatedAt": "2026-12-22T06:37:11Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50991981588",
+      "headSha": "b557b2707c83aaece064320671aad255409a6ffb",
       "event": "push"
     },
     {
       "name": "Deploy Cloudflare Worker",
-      "status": "success",
-      "rawStatus": "completed",
-      "conclusion": "success",
-      "updatedAt": "2026-12-22T04:47:01Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/50974537267",
-      "headSha": "9f225002384f97acf988b194b2e9de6146387156",
-      "event": "push"
+      "status": "unknown",
+      "rawStatus": "unknown",
+      "conclusion": null,
+      "updatedAt": null,
+      "url": null,
+      "headSha": null,
+      "event": null
     }
   ],
   "scheduledWorkflows": [
     {
       "name": "Website Membership Deletion Retry",
       "lastConclusion": "skipped",
-      "lastUpdatedAt": "2026-12-22T05:28:55Z",
+      "lastUpdatedAt": "2026-12-22T06:35:12Z",
       "recentConclusions": [
-        "skipped",
         "skipped",
         "skipped"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.08,
+      "ageHours": 0.04,
       "staleAfterHours": 48
     },
     {
@@ -160,13 +159,15 @@
     },
     {
       "name": "Generate Leaderboard API",
-      "lastConclusion": "unknown",
-      "lastUpdatedAt": "2026-12-22T06:28:43Z",
-      "recentConclusions": [],
+      "lastConclusion": "failure",
+      "lastUpdatedAt": "2026-12-22T06:36:23Z",
+      "recentConclusions": [
+        "failure"
+      ],
       "dead": false,
-      "streak": 0,
+      "streak": 1,
       "state": "healthy",
-      "ageHours": 0.09,
+      "ageHours": 0.02,
       "staleAfterHours": 48
     },
     {
@@ -190,7 +191,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.11,
+      "ageHours": 0.17,
       "staleAfterHours": 48
     },
     {
@@ -217,15 +218,13 @@
     },
     {
       "name": "Refresh Live Data",
-      "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-22T04:32:28Z",
-      "recentConclusions": [
-        "success"
-      ],
+      "lastConclusion": "unknown",
+      "lastUpdatedAt": null,
+      "recentConclusions": [],
       "dead": false,
       "streak": 0,
-      "state": "healthy",
-      "ageHours": 2.02,
+      "state": "unknown",
+      "ageHours": null,
       "staleAfterHours": 48
     },
     {
@@ -238,7 +237,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.03,
+      "ageHours": 0.09,
       "staleAfterHours": 48
     },
     {
@@ -253,7 +252,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.47,
+      "ageHours": 0.53,
       "staleAfterHours": 48
     },
     {
