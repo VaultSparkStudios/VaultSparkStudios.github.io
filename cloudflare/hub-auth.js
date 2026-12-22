@@ -22,14 +22,18 @@
  *
  * Optional env vars (wrangler.toml):
  *   HUB_SESSION_TTL_SEC      — default 2592000 (30d)
- *   HUB_ORIGIN               — origin to proxy to (default: https://vaultsparkstudios.com)
+ *   HUB_ORIGIN               — origin to proxy to (default: the Cloudflare Pages deploy)
  *   HUB_ORIGIN_PATH          — path prefix on origin (default: /studio-hub)
  */
 
 const HUB_HOST = 'hub.vaultsparkstudios.com';
 const COOKIE_NAME = 'vs_hub_session';
 const DEFAULT_TTL_SEC = 2592000; // 30 days
-const DEFAULT_ORIGIN = 'https://vaultsparkstudios.github.io';
+// The Cloudflare Pages deploy is the site origin the production Worker already uses.
+// Not the apex (a same-zone fetch re-enters this Worker) and not the legacy
+// github.io copy, whose 301 to the apex was passed through by `redirect: 'manual'`
+// and sent signed-in Hub visitors back to hub.vaultsparkstudios.com in a loop.
+const DEFAULT_ORIGIN = 'https://vaultsparkstudios-website.pages.dev';
 const DEFAULT_ORIGIN_PATH = '/studio-hub';
 
 export function isHubRequest(url) {
