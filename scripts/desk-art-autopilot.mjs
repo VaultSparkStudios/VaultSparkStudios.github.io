@@ -742,7 +742,9 @@ export async function verifyLive(proofs, { fetchImpl = fetch, logger = log } = {
   return proofs.length > 0 && failures.length === 0;
 }
 
-export async function dispatchRelease({ expectedSha, runCommand = sh, pause = sleep, logger = log, discoveryAttempts = 12, pollAttempts = 180 } = {}) {
+// pollAttempts × 30 s covers the longest application release hold (scripts/desk-release-hold.mjs,
+// 330 minutes) plus the release itself, so a held run is not reported as a failed one.
+export async function dispatchRelease({ expectedSha, runCommand = sh, pause = sleep, logger = log, discoveryAttempts = 12, pollAttempts = 760 } = {}) {
   if (!/^[a-f0-9]{40}$/.test(expectedSha || '')) { logger('release dispatch refused: missing pushed SHA'); return 1; }
   const expectedTitle = `Desk art ${expectedSha}`;
   const list = () => {

@@ -18,7 +18,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # An application release records what staging serves and checks against it until the
+  # production sign-in; a Desk delivery in between breaks it. While the repository variable
+  # DESK_STAGING_HOLD_UNTIL names a future UTC instant, this run waits, then delivers.
+  # Nothing is skipped. See scripts/desk-release-hold.mjs.
+  release-window:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: scripts/desk-release-hold.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Wait out an application release window
+        env:
+          HOLD_UNTIL: ${{ vars.DESK_STAGING_HOLD_UNTIL }}
+        run: node scripts/desk-release-hold.mjs --wait
+
   release:
+    needs: release-window
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -144,8 +166,8 @@ jobs:
   # S423: releases failed for four days while stories kept committing, and only a red
   # run said so. One issue now opens on failure and closes on the next good release.
   alert:
-    needs: release
-    if: always() && (needs.release.result == 'failure' || needs.release.result == 'success')
+    needs: [release-window, release]
+    if: always() && (needs.release.result == 'failure' || needs.release.result == 'success' || needs.release-window.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -155,7 +177,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          RESULT: ${{ needs.release.result }}
+          RESULT: ${{ needs.release-window.result == 'failure' && 'failure' || needs.release.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
