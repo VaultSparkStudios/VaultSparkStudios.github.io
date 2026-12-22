@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-22T05:35:45.599Z",
+  "generatedAt": "2026-12-22T06:05:47.334Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
@@ -16,14 +16,18 @@
       "header-mismatch",
       "prod-forbidden",
       "shell-mismatch",
+      "staging-canonical-csp-drift",
       "status-mismatch"
     ],
     "candidateReady": false,
     "candidateFindings": [
       "staging-build-sha-mismatch",
       "staging-artifact-root-mismatch",
+      "/:stagingCanonicalCsp",
       "/:localShellParity",
+      "/studio/:stagingCanonicalCsp",
       "/studio/:localShellParity",
+      "/membership/:stagingCanonicalCsp",
       "/membership/:localShellParity"
     ],
     "candidateBuildSha": "413e22b535da2b4b1b9ca550478961b368b1d5f5",
@@ -74,13 +78,13 @@
   },
   "productionDeploy": {
     "state": "stale",
-    "commitsBehind": 2818,
-    "ageHours": 812.5,
-    "observedAt": "2026-12-22T05:35:45.599Z",
+    "commitsBehind": 2819,
+    "ageHours": 812.9,
+    "observedAt": "2026-12-22T06:05:47.334Z",
     "shellParity": {
       "state": "drift",
       "route": "/",
-      "observedAt": "2026-12-22T05:35:45.599Z",
+      "observedAt": "2026-12-22T06:05:47.334Z",
       "expectedFrom": "b68f5cb30d55df48a8aac9de833ab2ffd89a555e7b3d7c45a048c31a60ab8bc2",
       "supersededBy": null,
       "ageHours": 0,
