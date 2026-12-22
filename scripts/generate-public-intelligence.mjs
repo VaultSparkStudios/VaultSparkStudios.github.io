@@ -133,7 +133,9 @@ function progressForPhase(phase, vaultStatus) {
 // check-hero-spotlight-coherence gate blocks a dangling/duplicate/VAULTED spotlight id.
 // S422 founder direction: StatVault is the featured (index 0) flagship; Call of Doodie leaves
 // the hero and stays everywhere else on the site.
-const HERO_SPOTLIGHT = ['statvault', 'mindframe', 'veilos', 'vorn', 'football-gm'];
+// 2026-12-21 founder direction (Studio Ops D-S466.6, storefront contract `hero`): the homepage
+// follows the studio focus list. check-storefront-contract compares this with the contract.
+const HERO_SPOTLIGHT = ['obelisk', 'vaultspark-discovery', 'statvault', 'mindframe', 'vorn'];
 
 async function loadRegistryCatalog() {
   const registryUrl = pathToFileURL(

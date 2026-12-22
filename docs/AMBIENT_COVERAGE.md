@@ -1,5 +1,5 @@
 <!-- generated-by: scripts/report-ambient-coverage.mjs -->
-<!-- generated-at: 2026-12-21 -->
+<!-- generated-at: 2026-12-22 -->
 
 # Ambient Bundle — Activation Shape Report
 
