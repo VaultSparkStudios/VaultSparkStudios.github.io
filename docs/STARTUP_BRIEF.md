@@ -124,9 +124,6 @@
 ║   96  [PRODUCT]      Promote the application: stage 0–6, the Ow  ║
 ║        Promote the application: stage 0–6, the Owner's one prod  ║
 ║                                                                  ║
-║   96  [VERIFY]       Post-push CI confirmation                   ║
-║        The current implementation is only complete once the rem  ║
-║                                                                  ║
 ║   93  [PRODUCT]      After the production Worker is live, turn   ║
 ║        After the production Worker is live, turn off GitHub Pag  ║
 ║                                                                  ║
@@ -135,6 +132,9 @@
 ║                                                                  ║
 ║   87  [PRODUCT]      Renew the staging data keys before 2026-12  ║
 ║        Renew the staging data keys before 2026-12-29 05:47 UTC.  ║
+║                                                                  ║
+║   84  [PRODUCT]      Waiting on others: cover art from Obelisk   ║
+║        Waiting on others: cover art from Obelisk and Discovery;  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
