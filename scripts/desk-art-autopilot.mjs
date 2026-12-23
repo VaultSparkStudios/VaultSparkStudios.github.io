@@ -30,6 +30,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from './lib/safe-spawn.mjs';
 import { stripVTControlCharacters } from 'node:util';
 import { redact } from './lib/secrets.mjs';
+import { DeskWorkUnsupported, clearSavedDeskWork, saveDeskWork } from './lib/desk-saved-work.mjs';
 import { appendRoutineReceiptAtomic, buildRoutineReceipt, ROUTINE_RECEIPT_LEDGER } from './lib/routine-session-receipt.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -261,7 +262,11 @@ export function checkedDeskGit(run, ...args) {
   if (!result || result.status !== 0) throw Error('Desk worktree Git operation refused: ' + args[0]);
   return result;
 }
-/** Preserve dirty/unpublished owned worktrees without resetting or deleting any bytes. */
+/**
+ * Save dirty or unpublished work before the owned worktree is reused. S435: the work goes
+ * into a small verified bundle and the same checkout is used again. A state the bundle
+ * cannot hold (an unfinished merge, a link, a nested repository) still keeps the whole checkout.
+ */
 export function prepareOwnedDeskWorktree({ root = ROOT, worktree = WT, run = (cwd, ...args) => sh('git', args, { cwd }), inspectOnly = false } = {}) {
   root = path.resolve(root); worktree = path.resolve(worktree);
   const home = path.join(root, '.cache', 'desk-art-staging');
@@ -305,7 +310,17 @@ export function prepareOwnedDeskWorktree({ root = ROOT, worktree = WT, run = (cw
     const inProgress = ['MERGE_HEAD', 'rebase-merge', 'rebase-apply', 'CHERRY_PICK_HEAD', 'REVERT_HEAD'].some(f => present(path.join(gitDir, f)));
     const ancestor = run(worktree, 'merge-base', '--is-ancestor', 'HEAD', 'origin/main');
     if (![0, 1].includes(ancestor.status)) throw Error('Desk worktree ancestry unreadable');
-    if (status(worktree) || inProgress || ancestor.status === 1) {
+    let whole = inProgress;
+    if (!inProgress && (status(worktree) || ancestor.status === 1)) {
+      preserved = path.join(home, '_saved-' + new Date().toISOString().replace(/[^0-9TZ]/g, '') + '-' + crypto.randomUUID());
+      try { saveDeskWork({ worktree, destination: preserved, run }); }
+      catch (error) {
+        if (!(error instanceof DeskWorkUnsupported)) throw Error('Desk save incomplete; checkout kept, inspect before retry: ' + error.message);
+        whole = true;
+      }
+      if (!whole) clearSavedDeskWork({ directory: preserved, worktree, run });
+    }
+    if (whole) {
       preserved = path.join(home, '_wt-preserved-' + new Date().toISOString().replace(/[^0-9TZ]/g, '') + '-' + crypto.randomUUID());
       if (present(preserved)) throw Error('Desk preservation destination already exists');
       const journal = preserved + '.json', receipt = { scope: 'Owned Desk worktree preservation only', source: worktree, preserved, commonGitDir: rootCommon, beforeHead, beforeStatusSha256: crypto.createHash('sha256').update(beforeStatus).digest('hex'), moveAttempted: true, verified: false, inspectFirst: true };

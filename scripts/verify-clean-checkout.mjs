@@ -25,7 +25,12 @@
  *   node scripts/verify-clean-checkout.mjs --ref=<commit>
  *   node scripts/verify-clean-checkout.mjs --from=150      # resume build:check at a step
  *   node scripts/verify-clean-checkout.mjs --keep          # leave the worktree for inspection
+ *   node scripts/verify-clean-checkout.mjs --leftovers     # list what interrupted runs left
+ *   node scripts/verify-clean-checkout.mjs --remove-leftovers   # remove the ones with no unique work
  *   node scripts/verify-clean-checkout.mjs --self-test
+ *
+ * An interrupted run cannot reach its teardown (S435: three of them left about 30 GB).
+ * Every run therefore names leftovers, and an interrupt signal tears down first.
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -36,6 +41,7 @@ import { printHelpIfRequested } from './lib/cli-contract.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
+const OWNER_FILE = '.cache/verify-clean-checkout.pid';
 const option = (name, fallback) => args.find((arg) => arg.startsWith(`${name}=`))?.slice(name.length + 1) ?? fallback;
 
 export function worktreePathFor(sha, tmp = os.tmpdir()) {
@@ -76,6 +82,51 @@ function teardown(worktree) {
   return true;
 }
 
+/** Leftover checkouts from `git worktree list --porcelain`, limited to this script's own names. */
+export function leftoverWorktrees(porcelain, current = null) {
+  return String(porcelain).split(/\r?\n/).filter((line) => line.startsWith('worktree '))
+    .map((line) => line.slice(9)).filter((dir) => /^vss-clean-checkout-[0-9a-f]{7,12}$/.test(path.basename(dir)))
+    .filter((dir) => !current || path.resolve(dir).toLowerCase() !== path.resolve(current).toLowerCase());
+}
+
+/**
+ * Safe to remove only when nothing in it is unique: no changed or untracked file, and its
+ * commit is reachable from a ref. A live run or an unreadable state is never removable.
+ */
+export function leftoverVerdict({ status, reachable, running }) {
+  if (running) return 'in use';
+  if (typeof status !== 'string') return 'unreadable';
+  if (status.trim()) return 'has changed files';
+  if (!reachable) return 'its commit is on no branch or tag';
+  return 'removable';
+}
+
+function inspectLeftovers(current = null) {
+  const list = git(['worktree', 'list', '--porcelain']);
+  if (list.status !== 0) return [];
+  return leftoverWorktrees(list.stdout, current).map((dir) => {
+    const at = (...argv) => spawnSync('git', ['-C', dir, ...argv], { encoding: 'utf8', windowsHide: true });
+    const status = at('status', '--porcelain'), head = at('rev-parse', 'HEAD').stdout?.trim() || '';
+    const refs = head ? git(['for-each-ref', '--count=1', '--contains', head]) : { status: 1 };
+    let running = false;
+    try { process.kill(Number(fs.readFileSync(path.join(dir, OWNER_FILE), 'utf8')), 0); running = true; } catch { /* no live owner */ }
+    return { dir, head, verdict: leftoverVerdict({ status: status.status === 0 ? status.stdout : null, reachable: refs.status === 0 && Boolean(refs.stdout.trim()), running }) };
+  });
+}
+
+function reportLeftovers(remove) {
+  const rows = inspectLeftovers();
+  if (!rows.length) { console.log('verify-clean-checkout: no leftover checkouts.'); return 0; }
+  let failed = 0;
+  for (const row of rows) {
+    if (remove && row.verdict === 'removable') {
+      const ok = teardown(row.dir); if (!ok) failed += 1;
+      console.log(`  ${ok ? 'removed' : 'NOT removed'}  ${path.basename(row.dir)}`);
+    } else console.log(`  ${row.verdict === 'removable' ? 'removable' : 'kept: ' + row.verdict}  ${path.basename(row.dir)}`);
+  }
+  return failed ? 2 : 0;
+}
+
 function selfTest() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vss-clean-checkout-selftest-'));
   const cases = [];
@@ -99,6 +150,12 @@ function selfTest() {
     fs.writeFileSync(path.join(realDir, 'keep.txt'), 'x');
     cases.push(['a real directory is refused, not deleted', (() => { try { removeLink(realDir); return false; } catch { return fs.existsSync(path.join(realDir, 'keep.txt')); } })()]);
     cases.push(['worktree paths are derived from a sha in the OS temp dir', worktreePathFor('abcdef1234567890', '/t').replace(/\\/g, '/') === '/t/vss-clean-checkout-abcdef123456']);
+    const listing = 'worktree /t/vss-clean-checkout-abcdef123456\nHEAD x\n\nworktree /t/project\n\nworktree /t/vss-clean-checkout-selftest-1\n';
+    cases.push(['only this script\'s own leftovers are listed', JSON.stringify(leftoverWorktrees(listing)) === '["/t/vss-clean-checkout-abcdef123456"]']);
+    cases.push(['the checkout in use is not a leftover', leftoverWorktrees(listing, '/t/vss-clean-checkout-abcdef123456').length === 0]);
+    cases.push(['an unchanged, reachable leftover is removable', leftoverVerdict({ status: '', reachable: true, running: false }) === 'removable']);
+    cases.push(['changed files, an unreachable commit, a live run and an unreadable state are all kept',
+      [{ status: ' M a', reachable: true }, { status: '', reachable: false }, { status: '', reachable: true, running: true }, { status: null, reachable: true }].every((row) => leftoverVerdict(row) !== 'removable')]);
     cases.push(['a non-sha ref is rejected before any path is built', (() => { try { worktreePathFor('../../etc'); return false; } catch { return true; } })()]);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
@@ -117,10 +174,13 @@ function main() {
     'Runs build:check in a detached temporary worktree (default ref: HEAD).',
     '--from=STEP  Start at a build-check step; this is partial verification.',
     '--keep       Keep the temporary worktree for inspection.',
+    '--leftovers  List checkouts that interrupted runs left behind.',
+    '--remove-leftovers  Remove the leftovers that hold no unique work.',
     '--self-test  Exercise path and teardown safety without a build.',
     'Help takes precedence over all other flags and creates no worktree or files.',
   ].join('\n'))) return;
   if (args.includes('--self-test')) return selfTest();
+  if (args.includes('--leftovers') || args.includes('--remove-leftovers')) process.exit(reportLeftovers(args.includes('--remove-leftovers')));
   const ref = option('--ref', 'HEAD');
   const resolved = git(['rev-parse', '--verify', `${ref}^{commit}`]);
   if (resolved.status !== 0) { console.error(`verify-clean-checkout: cannot resolve ${ref}`); process.exit(2); }
@@ -129,12 +189,19 @@ function main() {
   const dirty = git(['status', '--porcelain', '--untracked-files=no']).stdout.split(/\r?\n/).filter(Boolean).length;
   if (dirty && ref === 'HEAD') console.log(`verify-clean-checkout: note — ${dirty} uncommitted tracked change(s) are NOT part of this check; it verifies commit ${sha.slice(0, 9)}.`);
 
+  const leftovers = leftoverWorktrees(git(['worktree', 'list', '--porcelain']).stdout, worktree);
+  if (leftovers.length) console.log(`verify-clean-checkout: ${leftovers.length} leftover checkout(s) from interrupted runs. See --leftovers.`);
   if (fs.existsSync(worktree) && !teardown(worktree)) process.exit(2);
   const added = git(['worktree', 'add', '--detach', worktree, sha]);
   if (added.status !== 0) { console.error(`verify-clean-checkout: worktree add failed: ${String(added.stderr).trim()}`); process.exit(2); }
 
   let status = 1;
+  // The build runs synchronously, so a signal is handled as soon as the child stops.
+  const interrupted = (signal) => { if (!args.includes('--keep')) teardown(worktree); process.exit(signal === 'SIGINT' ? 130 : 143); };
+  process.once('SIGINT', interrupted); process.once('SIGTERM', interrupted);
   try {
+    fs.mkdirSync(path.join(worktree, '.cache'), { recursive: true });
+    fs.writeFileSync(path.join(worktree, OWNER_FILE), String(process.pid));
     fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(worktree, 'node_modules'), 'junction');
     const receipts = path.join(ROOT, 'docs', 'mobile-audit');
     if (fs.existsSync(receipts)) fs.cpSync(receipts, path.join(worktree, 'docs', 'mobile-audit'), { recursive: true });

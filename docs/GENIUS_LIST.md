@@ -1,16 +1,16 @@
-# Genius Hit List — Session 433
+# Genius Hit List — Session 434
 
-Generated: 2026-12-22
+Generated: 2026-12-23
 Project: `VaultSparkStudios.github.io`
 Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and LATEST_HANDOFF.md
 
 ## Score Summary
 
-- Overall opportunity pressure: **82/100**
+- Overall opportunity pressure: **79/100**
 - Health: **yellow**
-- Current SIL: **837/1000**
+- Current SIL: **839/1000**
 - CI health: **check gh run list**
-- Current focus: Promote the application after the Session 433 Desk hold fix with the Studio Owner signing in once on production; staging signs in with its test account
+- Current focus: Promote the application once the staging test account can complete a sign-in
 
 ## Strategic Read
 
@@ -22,71 +22,71 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [PRODUCT] Promote the application: stage 0–6, the Owner's one production sign-i…
-Final score: **96**
+#### 1. [PRODUCT] Give the Studio Pulse link more room on the Changelog and Community p…
+Final score: **93**
+Give the Studio Pulse link more room on the Changelog and Community pages at small widths, and fix the PromoGrind text wrap.
+Why it matters: Give the Studio Pulse link more room on the Changelog and Community pa is open, local, and unblocked — can ship this session.
+
+#### 2. [PRODUCT] Studio Ops requests due December 24: stop desk-art runs keeping a ful…
+Final score: **90**
+Studio Ops requests due December 24: stop desk-art runs keeping a full copy each time, list the saved copies, then turn the paused task back on.
+Why it matters: Studio Ops requests due December 24: stop desk-art runs keeping a full is open, local, and unblocked — can ship this session.
+
+#### 3. [PRODUCT] Promote the application: stage 0–6, the Owner's one production sign-i…
+Final score: **87**
 [BLOCKER] Promote the application: stage 0–6, the Owner's one production sign-in (planned 5–6 pm ET, December 22), production Worker. Stage 0 also reinstalls staging with the renewed public key.
 Why it matters: Promote the application: stage 0–6, the Owner's one production sign-in is open, local, and unblocked — can ship this session.
 
-#### 2. [VERIFY] Post-push CI confirmation
-Final score: **96**
-Confirm Lighthouse, Accessibility, and E2E after the local-preview CI recovery lands.
-Why it matters: The current implementation is only complete once the remote browser gates prove the runner is auditing the real artifact.
+#### 4. [VERIFY] Promote the application. Needs the Studio Owner to verify the staging…
+Final score: **86**
+[BLOCKER] Promote the application. Needs the Studio Owner to verify the staging test account's email address once, then sign in on production.
+Why it matters: Promote the application. Needs the Studio Owner to verify the staging  is a 434-session-old carry-forward; verify or close it so it stops polluting the hit list.
 
-First command: `gh run list --limit 10`
-
-#### 3. [PRODUCT] After the production Worker is live, turn off GitHub Pages for the re…
-Final score: **93**
-After the production Worker is live, turn off GitHub Pages for the repository (approved).
-Why it matters: After the production Worker is live, turn off GitHub Pages for the rep is open, local, and unblocked — can ship this session.
-
-#### 4. [PRODUCT] After the release, write a proposal to simplify the release process f…
-Final score: **90**
-After the release, write a proposal to simplify the release process for the Owner. Removing a gate needs the Owner's approval.
-Why it matters: After the release, write a proposal to simplify the release process fo is open, local, and unblocked — can ship this session.
+First command: `npm run build:check`
 
 ### NEXT
 
-#### 1. [PRODUCT] Renew the staging data keys before 2026-12-29 05:47 UTC.
-Final score: **87**
+#### 1. [PRODUCT] After the production Worker is live, turn off GitHub Pages for the re…
+Final score: **84**
+After the production Worker is live, turn off GitHub Pages for the repository (approved).
+Why it matters: After the production Worker is live, turn off GitHub Pages for the rep is open, local, and unblocked — can ship this session.
+
+#### 2. [PRODUCT] After the release, write a proposal to simplify the release process f…
+Final score: **81**
+After the release, write a proposal to simplify the release process for the Owner. Removing a gate needs the Owner's approval.
+Why it matters: After the release, write a proposal to simplify the release process fo is open, local, and unblocked — can ship this session.
+
+#### 3. [PRODUCT] Renew the staging data keys before 2026-12-29 05:47 UTC.
+Final score: **78**
 Renew the staging data keys before 2026-12-29 05:47 UTC.
 Why it matters: Renew the staging data keys before 2026-12-29 05:47 UTC. is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Waiting on others: cover art from Obelisk and Discovery; the Gridiron…
-Final score: **84**
+#### 4. [PRODUCT] Waiting on others: cover art from Obelisk and Discovery; the Gridiron…
+Final score: **75**
 Waiting on others: cover art from Obelisk and Discovery; the Gridiron GM mapping from Studio Ops.
 Why it matters: Waiting on others: cover art from Obelisk and Discovery; the Gridiron  is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Review follow-ups: alert when a held art dispatch is cancelled; check…
-Final score: **81**
+#### 5. [PRODUCT] Review follow-ups: alert when a held art dispatch is cancelled; check…
+Final score: **72**
 Review follow-ups: alert when a held art dispatch is cancelled; check Pages relative redirects through the Hub proxy; keep the pre-rollback build after a staging rollback; fix the staging-tmp-retention comment about --apply-prepared.
 Why it matters: Review follow-ups: alert when a held art dispatch is cancelled; check  is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Deploy the staging Worker only through the release operator; block th…
-Final score: **78**
+### LATER
+
+#### 1. [PRODUCT] Deploy the staging Worker only through the release operator; block th…
+Final score: **69**
 [SIL] Deploy the staging Worker only through the release operator; block the plain staging deploy when an operator receipt is pinned.
 Why it matters: Deploy the staging Worker only through the release operator; block the is open, local, and unblocked — can ship this session.
 
-#### 5. [PRODUCT] Make the staging data key renewal one reusable command with the censu…
-Final score: **75**
+#### 2. [PRODUCT] Make the staging data key renewal one reusable command with the censu…
+Final score: **66**
 [SIL] Make the staging data key renewal one reusable command with the census bound and consumer count read from live inventory.
 Why it matters: Make the staging data key renewal one reusable command with the census is open, local, and unblocked — can ship this session.
 
-### LATER
-
-#### 1. [PRODUCT] Promote the application after both portal journeys pass on staging; r…
-Final score: **72**
+#### 3. [PRODUCT] Promote the application after both portal journeys pass on staging; r…
+Final score: **63**
 [BLOCKER] Promote the application after both portal journeys pass on staging; repeat them on production. Needs a fresh candidate, one calm window between Desk publications and two owner sign-ins.
 Why it matters: Promote the application after both portal journeys pass on staging; re is open, local, and unblocked — can ship this session.
-
-#### 2. [PRODUCT] Answer four storefront questions: keep or remove Voidfall, The Exodus…
-Final score: **69**
-Answer four storefront questions: keep or remove Voidfall, The Exodus and VaultSpark Forge, and the homepage order. Owner decision.
-Why it matters: Answer four storefront questions: keep or remove Voidfall, The Exodus  is open, local, and unblocked — can ship this session.
-
-#### 3. [PRODUCT] Run the whole browser suite locally before tagging.
-Final score: **63**
-[SIL] Run the whole browser suite locally before tagging.
-Why it matters: Run the whole browser suite locally before tagging. is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -132,18 +132,18 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 
 ## Recommended Build Order
 
-1. Promote the application: stage 0–6, the Owner's one production sign-i…
-2. Post-push CI confirmation
-3. After the production Worker is live, turn off GitHub Pages for the re…
-4. After the release, write a proposal to simplify the release process f…
-5. Renew the staging data keys before 2026-12-29 05:47 UTC.
-6. Waiting on others: cover art from Obelisk and Discovery; the Gridiron…
-7. Review follow-ups: alert when a held art dispatch is cancelled; check…
-8. Deploy the staging Worker only through the release operator; block th…
-9. Make the staging data key renewal one reusable command with the censu…
-10. Promote the application after both portal journeys pass on staging; r…
-11. Answer four storefront questions: keep or remove Voidfall, The Exodus…
-12. Run the whole browser suite locally before tagging.
+1. Give the Studio Pulse link more room on the Changelog and Community p…
+2. Studio Ops requests due December 24: stop desk-art runs keeping a ful…
+3. Promote the application: stage 0–6, the Owner's one production sign-i…
+4. Promote the application. Needs the Studio Owner to verify the staging…
+5. After the production Worker is live, turn off GitHub Pages for the re…
+6. After the release, write a proposal to simplify the release process f…
+7. Renew the staging data keys before 2026-12-29 05:47 UTC.
+8. Waiting on others: cover art from Obelisk and Discovery; the Gridiron…
+9. Review follow-ups: alert when a held art dispatch is cancelled; check…
+10. Deploy the staging Worker only through the release operator; block th…
+11. Make the staging data key renewal one reusable command with the censu…
+12. Promote the application after both portal journeys pass on staging; r…
 
 ## Best Immediate Move
 

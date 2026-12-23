@@ -73,11 +73,17 @@ test.describe('Ambient bundle (S136) — single load + features alive', () => {
   });
 });
 
-test('Signal Log freshness link leaves the introduction readable on phones', async ({ page }) => {
+for (const [route, selector] of [
+  ['/devlog/', '[data-vs-spine] .vs-spine-self'],
+  ['/changelog/', '[data-vs-spine] .vs-spine-self'],
+  ['/community/', '[data-vs-spine] .vs-spine-self'],
+  ['/invite/', '[data-vs-spine] .vs-spine-self'],
+  ['/news/directors-report/', '#main-content .desk-kicker'],
+]) test(`${route} freshness link leaves the first lines readable on phones`, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  await page.goto('/devlog/', { waitUntil: 'load' });
+  await page.goto(route, { waitUntil: 'load' });
   const sigil = page.locator('[data-vs-page-sigil]');
-  const intro = page.locator('[data-vs-spine] .vs-spine-self');
+  const intro = page.locator(selector).first();
   await expect(sigil).toBeVisible();
   await expect(sigil).toHaveAttribute('href', '/studio-pulse/');
   await expect(intro).toBeVisible();
@@ -97,7 +103,7 @@ test('Signal Log freshness link leaves the introduction readable on phones', asy
     expect(layout.lines).toBeGreaterThan(0);
     expect(layout.width).toBeGreaterThanOrEqual(44);
     expect(layout.height).toBeGreaterThanOrEqual(44);
-    expect.soft(layout.overlaps, `Signal Log text at ${width}px`).toBe(false);
+    expect.soft(layout.overlaps, `${route} text at ${width}px`).toBe(false);
   }
 });
 

@@ -1828,7 +1828,7 @@ function buildDirectorsReportPage() {
   }).join('\n');
 
   return `${head}<main id="main-content" class="desk-shell"><section class="desk-wrap">
-  <span class="desk-kicker">The Desk · The Director's Report</span>
+  <span class="desk-kicker" style="padding-inline-end:54px">The Desk · The Director's Report</span>
   <h1 class="desk-display">${escapeHtml(report.period)}.<br><em>Who filed, who didn't.</em></h1>
   <p class="desk-deck">${escapeHtml(report.headline)}</p>
   ${AI_BANNER}

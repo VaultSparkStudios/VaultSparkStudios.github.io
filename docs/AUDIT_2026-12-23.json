@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "2.1",
+  "session": 435,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "mode": "supported-release",
+    "readiness": false,
+    "stageSource": "registry",
+    "statusSource": "project-status"
+  },
+  "scope": "Release the application, stop desk-art runs from filling the disk and check the test account early.",
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 2.5,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [
+        "application-release"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "statistics-on-staging",
+          "premise": "Add the statistics files to the staging Desk list",
+          "evidence": "The list on the staging server is root-owned and the board records it as waiting for the Studio Owner."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [
+        "phone-text-clearance"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "sigil-on-every-page",
+          "premise": "The Pulse link covers text across the site",
+          "evidence": "A scan of 93 pages at four widths found it on four pages only."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-badges",
+          "premise": "Add member badges",
+          "evidence": "Membership terms need Studio Owner approval and no account data was supplied."
+        },
+        {
+          "slug": "launch-rewards",
+          "premise": "Add launch rewards",
+          "evidence": "A public promise that needs approval."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-search-provider",
+          "premise": "Change the search provider",
+          "evidence": "The release already freezes the search corpus."
+        },
+        {
+          "slug": "model-routing",
+          "premise": "Change model routing",
+          "evidence": "Nothing in the release needs a model change."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "skip-email-check",
+          "premise": "Let staging skip email verification",
+          "evidence": "It would weaken the identity service to pass a check. The Studio Owner can verify the address once."
+        },
+        {
+          "slug": "skills-sh-docs",
+          "premise": "Our docs tell people to run npx skills add",
+          "evidence": "A search of tracked docs and scripts found no such line."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "desk-copy-storage"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "launch-age-midnight",
+          "premise": "Freeze the launch-age count",
+          "evidence": "Building and testing on the same UTC day avoids it; a freeze would show visitors a wrong count."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "paid-runner",
+          "premise": "Use a paid runner",
+          "evidence": "Hosted checks finish in about 20 minutes on the free plan."
+        },
+        {
+          "slug": "extra-inference",
+          "premise": "Add model reviews",
+          "evidence": "The checks here are deterministic."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "account-preflight"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "cancel-alert",
+          "premise": "Alert when a held job is cancelled",
+          "evidence": "Holds are cancelled on purpose during a release, so the alert would mislead."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [
+        "checkout-leftovers"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "github-pages-off",
+          "premise": "Turn off GitHub Pages now",
+          "evidence": "The live Worker still proxies the Hub through it until the new Worker is live."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "slug": "desk-copy-storage",
+      "axis": "speed-organization-efficiency",
+      "title": "Save only what changed when a desk-art run leaves work behind",
+      "why": "Each unfinished desk-art run moves a whole 10 GB checkout aside, and nothing removes those copies.",
+      "recipe": "Write a restorable bundle: base commit, binary diff, untracked files and ignored art with hashes. Restore it into a scratch checkout, compare, then reuse the worktree.",
+      "acceptance": "A fixture with tracked, untracked, ignored and committed work restores byte for byte from the bundle, and a failed proof keeps the original.",
+      "infoFindingOutcome": "The studio computer keeps its disk space and desk art can run again.",
+      "impact": 9,
+      "innovation": 7,
+      "effortHours": 3,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 54.27,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "scripts/desk-art-autopilot.mjs",
+          "pattern": "'worktree', 'move', worktree, preserved",
+          "operator": "eq",
+          "expected": true,
+          "claim": "Each unfinished desk-art run moves a whole checkout aside."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 1.5,
+          "recipe": "Keep the newest two copies."
+        },
+        "L2": {
+          "effortHours": 3,
+          "recipe": "Write a restorable bundle: base commit, binary diff, untracked files and ignored art with hashes. Restore it into a scratch checkout, compare, then reuse the worktree."
+        },
+        "L3": {
+          "effortHours": 6,
+          "recipe": "Write a restorable bundle: base commit, binary diff, untracked files and ignored art with hashes. Restore it into a scratch checkout, compare, then reuse the worktree. Also bundle the existing copies and report total size every day."
+        }
+      }
+    },
+    {
+      "id": 2,
+      "slug": "phone-text-clearance",
+      "axis": "ui-ux-feedback",
+      "title": "Keep introductions clear of the Studio Pulse link on phones",
+      "why": "At 320 to 428 pixels the introduction runs under the round Studio Pulse link on Changelog, Community and Invite, and the kicker does on the Director’s Report.",
+      "recipe": "Reserve the link’s 44 pixels beside those lines, as Signal Log does, and extend the overlap test to all five pages.",
+      "acceptance": "No text line crosses the link on the five pages at 320, 375, 390 and 428 pixels, checked in a browser.",
+      "infoFindingOutcome": "Phone readers can read the first sentence and tap the link.",
+      "impact": 6,
+      "innovation": 5,
+      "effortHours": 1,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 47.32,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "changelog/index.html",
+          "pattern": "vs-spine-self \\{ padding-inline-end: 44px",
+          "operator": "eq",
+          "expected": false,
+          "claim": "The Changelog page does not reserve the link space."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Fix Changelog and Community only."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Reserve the link’s 44 pixels beside those lines, as Signal Log does, and extend the overlap test to all five pages."
+        },
+        "L3": {
+          "effortHours": 2,
+          "recipe": "Reserve the link’s 44 pixels beside those lines, as Signal Log does, and extend the overlap test to all five pages. Measure every sitemap page in required CI."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "slug": "account-preflight",
+      "axis": "observability-honesty",
+      "title": "Check the staging test account before a release window",
+      "why": "Session 434 found the email verification stop inside the release window. No check signs in with the test account beforehand.",
+      "recipe": "Add a read-only command that signs in with the test account and names the page where it stops.",
+      "acceptance": "The command reports the email stop today, exits nonzero, and prints no account name or code.",
+      "infoFindingOutcome": "A blocked account is known before anyone waits at a sign-in window.",
+      "impact": 8,
+      "innovation": 7,
+      "effortHours": 1.5,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 46.48,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "file-exists",
+          "target": "scripts/check-stage-test-account.mjs",
+          "operator": "eq",
+          "expected": false,
+          "claim": "No check signs in with the staging test account before a window."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.75,
+          "recipe": "Document the manual check."
+        },
+        "L2": {
+          "effortHours": 1.5,
+          "recipe": "Add a read-only command that signs in with the test account and names the page where it stops."
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Add a read-only command that signs in with the test account and names the page where it stops. Run it daily and alert."
+        }
+      }
+    },
+    {
+      "id": 4,
+      "slug": "application-release",
+      "axis": "features-depth",
+      "title": "Release the current application to staging and production",
+      "why": "Production application code is still 69b4772b1. The staging test account stops at email verification.",
+      "recipe": "Build one candidate from current main, pass the hosted checks, install it on staging, run the member and investor journeys, then promote the application and the Worker.",
+      "acceptance": "Both hosts serve the candidate and both account journeys pass on both.",
+      "infoFindingOutcome": "Visitors get the current account pages, search and scripts.",
+      "impact": 10,
+      "innovation": 7,
+      "effortHours": 5,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 37.4,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "context/CURRENT_STATE.md",
+          "pattern": "the Worker stay at 69b4772b1",
+          "operator": "eq",
+          "expected": true,
+          "claim": "Production application code is still 69b4772b1."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 2.5,
+          "recipe": "Release reviewed public content only."
+        },
+        "L2": {
+          "effortHours": 5,
+          "recipe": "Build one candidate from current main, pass the hosted checks, install it on staging, run the member and investor journeys, then promote the application and the Worker."
+        },
+        "L3": {
+          "effortHours": 10,
+          "recipe": "Build one candidate from current main, pass the hosted checks, install it on staging, run the member and investor journeys, then promote the application and the Worker. Add a rehearsal of every production step with injected failures."
+        }
+      }
+    },
+    {
+      "id": 5,
+      "slug": "checkout-leftovers",
+      "axis": "sil-debt",
+      "title": "Clean up after an interrupted clean-checkout run",
+      "why": "verify-clean-checkout removes its worktree only when it finishes. Three interrupted runs left about 30 GB in the temp folder.",
+      "recipe": "Report leftovers on every run and remove the ones with no unique work on request. Handle an interrupt signal.",
+      "acceptance": "An unchanged leftover is removed through its link-safe teardown, and one with changed files is listed and kept.",
+      "infoFindingOutcome": "Interrupted checks stop filling the disk.",
+      "impact": 6,
+      "innovation": 5,
+      "effortHours": 1,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 18.93,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "scripts/verify-clean-checkout.mjs",
+          "pattern": "leftover",
+          "operator": "eq",
+          "expected": false,
+          "claim": "The script does not look for leftovers."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Print a warning."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Report leftovers on every run and remove the ones with no unique work on request. Handle an interrupt signal."
+        },
+        "L3": {
+          "effortHours": 2,
+          "recipe": "Report leftovers on every run and remove the ones with no unique work on request. Handle an interrupt signal. Report leftovers to the daily disk check."
+        }
+      }
+    }
+  ],
+  "totals": {
+    "count": 5,
+    "selected": 5,
+    "deferred": 0,
+    "top3": [
+      "desk-copy-storage",
+      "phone-text-clearance",
+      "account-preflight"
+    ],
+    "priority": 204.4
+  }
+}
