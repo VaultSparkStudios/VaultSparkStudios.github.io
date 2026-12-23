@@ -124,6 +124,9 @@
 ║  100  [REVENUE]      Ask the Studio Owner to approve removing t  ║
 ║        Ask the Studio Owner to approve removing the 14 bundled   ║
 ║                                                                  ║
+║   96  [VERIFY]       Post-push CI confirmation                   ║
+║        The current implementation is only complete once the rem  ║
+║                                                                  ║
 ║   90  [PRODUCT]      Move the floating Feedback button off "Sig  ║
 ║        Move the floating Feedback button off "Sign in to your a  ║
 ║                                                                  ║
@@ -132,9 +135,6 @@
 ║                                                                  ║
 ║   84  [PRODUCT]      Give the Studio Pulse link more room on th  ║
 ║        Give the Studio Pulse link more room on the Changelog an  ║
-║                                                                  ║
-║   81  [PRODUCT]      Studio Ops requests due December 24: stop   ║
-║        Studio Ops requests due December 24: stop desk-art runs   ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
