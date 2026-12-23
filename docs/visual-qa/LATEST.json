@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "inspectionSchemaVersion": 2,
-  "capturedAt": "2026-12-23T05:23:15.280Z",
+  "capturedAt": "2026-12-23T07:22:04.716Z",
   "captureProvenance": {
     "version": 1,
-    "runId": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db",
+    "runId": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d",
     "producer": "scripts/capture-theme-matrix.mjs",
-    "startedAt": "2026-12-23T05:22:47.276Z",
+    "startedAt": "2026-12-23T07:21:05.715Z",
     "source": {
       "algorithm": "sha256",
-      "sha256": "3863985f602394cfae04ac890e7376529620c0a36bbbc537b972dd490301975c",
+      "sha256": "cef1c08cb66fdb2446f5f1e43aa60f596f8d754e8f86464539a7851db761d815",
       "files": [
         "api/membership-tiers.json",
         "api/public-intelligence.json",
@@ -858,8 +858,10 @@
         "data/news-desk/days/2026-08-22.json",
         "data/news-desk/days/2026-08-23.json",
         "data/rank-economy.json",
+        "devlog/index.html",
         "ignis/index.html",
         "index.html",
+        "membership/index.html",
         "scripts/build-deploy-currency.mjs",
         "scripts/build-news-desk.mjs",
         "scripts/capture-theme-matrix.mjs",
@@ -4271,12 +4273,20 @@
           "sha256": "8ed0d75ca658a155a87089e10f70fb993e2d444bb3eb5e77ca92cc88aa4224ad"
         },
         {
+          "path": "devlog/index.html",
+          "sha256": "ccec74d61c5490e93240ce33a5ba022cb91b8f458e404bcfff31ffda60f46736"
+        },
+        {
           "path": "ignis/index.html",
           "sha256": "5d81aa97e91a067e67f03839ff3f80ca087df135efd122fcbc38432cb3a63709"
         },
         {
           "path": "index.html",
-          "sha256": "10e1a51d503c82284fb51694376244f09b620e40280165756ad91b2b7a71806c"
+          "sha256": "c0e48ea731dfdc496ef7d18c8bc87b5b3415607debd99961d4a2a0cfdff224d5"
+        },
+        {
+          "path": "membership/index.html",
+          "sha256": "5f8c44216463982675790875d21df03ca6303256f5156f97288f40ba222abf47"
         },
         {
           "path": "scripts/build-deploy-currency.mjs",
@@ -4362,9 +4372,9 @@
     },
     "candidate": {
       "manifest": "api/candidate-artifact-manifest.json",
-      "manifestSha256": "60f8283875e04a0a689d2a2b56044fbae41a37328dcbd0e12031d813d46df910",
-      "candidateSha": "facac1216d7f1aca1ac10db2933c9a3f1b83a3b1",
-      "root": "7ff8296d45f67b04f0c05f9bbcb470219fce0fedf4346e275b4af74dcb6b1e57"
+      "manifestSha256": "e58168a9b9df4f7967f246a3197212bb79a0c4af20800b79f4aa0b8f7934e308",
+      "candidateSha": "532c1628bc2dd437167a7dd49c97ebc3e33736ce",
+      "root": "cc3e85d37d4f0e690a5efa8694a66623e3efe3768ff983672cbd995d508f6dc4"
     }
   },
   "generatedBy": "scripts/capture-theme-matrix.mjs --receipt",
@@ -4379,7 +4389,7 @@
   ],
   "source": {
     "algorithm": "sha256",
-    "sha256": "3863985f602394cfae04ac890e7376529620c0a36bbbc537b972dd490301975c",
+    "sha256": "cef1c08cb66fdb2446f5f1e43aa60f596f8d754e8f86464539a7851db761d815",
     "files": [
       "api/membership-tiers.json",
       "api/public-intelligence.json",
@@ -5228,8 +5238,10 @@
       "data/news-desk/days/2026-08-22.json",
       "data/news-desk/days/2026-08-23.json",
       "data/rank-economy.json",
+      "devlog/index.html",
       "ignis/index.html",
       "index.html",
+      "membership/index.html",
       "scripts/build-deploy-currency.mjs",
       "scripts/build-news-desk.mjs",
       "scripts/capture-theme-matrix.mjs",
@@ -8641,12 +8653,20 @@
         "sha256": "8ed0d75ca658a155a87089e10f70fb993e2d444bb3eb5e77ca92cc88aa4224ad"
       },
       {
+        "path": "devlog/index.html",
+        "sha256": "ccec74d61c5490e93240ce33a5ba022cb91b8f458e404bcfff31ffda60f46736"
+      },
+      {
         "path": "ignis/index.html",
         "sha256": "5d81aa97e91a067e67f03839ff3f80ca087df135efd122fcbc38432cb3a63709"
       },
       {
         "path": "index.html",
-        "sha256": "10e1a51d503c82284fb51694376244f09b620e40280165756ad91b2b7a71806c"
+        "sha256": "c0e48ea731dfdc496ef7d18c8bc87b5b3415607debd99961d4a2a0cfdff224d5"
+      },
+      {
+        "path": "membership/index.html",
+        "sha256": "5f8c44216463982675790875d21df03ca6303256f5156f97288f40ba222abf47"
       },
       {
         "path": "scripts/build-deploy-currency.mjs",
@@ -8732,14 +8752,16 @@
   },
   "candidate": {
     "manifest": "api/candidate-artifact-manifest.json",
-    "manifestSha256": "60f8283875e04a0a689d2a2b56044fbae41a37328dcbd0e12031d813d46df910",
-    "candidateSha": "facac1216d7f1aca1ac10db2933c9a3f1b83a3b1",
-    "root": "7ff8296d45f67b04f0c05f9bbcb470219fce0fedf4346e275b4af74dcb6b1e57"
+    "manifestSha256": "e58168a9b9df4f7967f246a3197212bb79a0c4af20800b79f4aa0b8f7934e308",
+    "candidateSha": "532c1628bc2dd437167a7dd49c97ebc3e33736ce",
+    "root": "cc3e85d37d4f0e690a5efa8694a66623e3efe3768ff983672cbd995d508f6dc4"
   },
   "matrix": {
     "routes": [
       "/",
-      "/ignis/"
+      "/ignis/",
+      "/membership/",
+      "/devlog/"
     ],
     "themes": [
       "dark",
@@ -8765,14 +8787,14 @@
     "states": [
       "page"
     ],
-    "expectedCaptures": 28,
-    "completedCaptures": 28
+    "expectedCaptures": 56,
+    "completedCaptures": 56
   },
   "inspection": {
     "renderedPixelsReviewed": true,
     "coverage": {
-      "totalCaptures": 28,
-      "manuallyReviewed": 28,
+      "totalCaptures": 56,
+      "manuallyReviewed": 56,
       "automatedOnly": 0,
       "complete": true
     },
@@ -8796,8 +8818,8 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--dark--desktop.png",
-      "sha256": "b8768bbe6bc245f6cee876df0031031d8e0f142a2f178592dfea4d6a9ed7eb0e",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--dark--desktop.png",
+      "sha256": "b1139e76c74ce90cb88a125b90605eeef0476c8448e9f7b4a74ffe8e37a215b4",
       "page": "/",
       "state": "page",
       "inspection": {
@@ -8818,9 +8840,53 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--dark--desktop.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--dark--desktop.png",
       "sha256": "16e40c0c809c89cd984b5d726f797d50248874f55e26e0e9eaf2fae26ae2a2fc",
       "page": "/ignis/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "dark",
+      "observedTheme": {
+        "stored": "dark",
+        "root": "dark",
+        "body": "dark"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--dark--desktop.png",
+      "sha256": "948582ad88d876f37d17934d50a95f29e178021c55e6dd84fefa1c962a666362",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "dark",
+      "observedTheme": {
+        "stored": "dark",
+        "root": "dark",
+        "body": "dark"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--dark--desktop.png",
+      "sha256": "a2396ae4b9dc9c59db357e27925db1ee53efe01797b7cac2b8667261dee83b95",
+      "page": "/devlog/",
       "state": "page",
       "inspection": {
         "mode": "manual",
@@ -8840,7 +8906,7 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--light--desktop.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--light--desktop.png",
       "sha256": "fe7ed0cda82d051af36a66913fc9460303a00518995de05677b5f4b597f69e4e",
       "page": "/",
       "state": "page",
@@ -8862,9 +8928,53 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--light--desktop.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--light--desktop.png",
       "sha256": "61f334ce66761e0e35111486f77d44688cb626516426830f851da339223b12f7",
       "page": "/ignis/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "light",
+      "observedTheme": {
+        "stored": "light",
+        "root": "light",
+        "body": "light"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--light--desktop.png",
+      "sha256": "2dea7de2f2de698f0ed77a551ddf002d5f204eccd87305c7a6d4be8895b807b2",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "light",
+      "observedTheme": {
+        "stored": "light",
+        "root": "light",
+        "body": "light"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--light--desktop.png",
+      "sha256": "93963403f3128e97e0cdae0c6a20234edc6dd696a7af76ba0eb04799d55455de",
+      "page": "/devlog/",
       "state": "page",
       "inspection": {
         "mode": "manual",
@@ -8884,7 +8994,7 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--ambient--desktop.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--ambient--desktop.png",
       "sha256": "b4dea81d38365f280bacbb212d61daaa1aa295128f6f95f77605c7c2f087def7",
       "page": "/",
       "state": "page",
@@ -8906,9 +9016,53 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--ambient--desktop.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--ambient--desktop.png",
       "sha256": "a9d0d4c8e738d983c545a4c7bc2c03a28ac2c0f1446bf01428374872ac8eed1f",
       "page": "/ignis/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "ambient",
+      "observedTheme": {
+        "stored": "ambient",
+        "root": "ambient",
+        "body": "ambient"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--ambient--desktop.png",
+      "sha256": "328ff4a5a66825bda723f7d39302e1efafad56eb1453945ff1c3894d01820944",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "ambient",
+      "observedTheme": {
+        "stored": "ambient",
+        "root": "ambient",
+        "body": "ambient"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--ambient--desktop.png",
+      "sha256": "2dbec82d8ed3ce7b547b3590ec083a138e73494b4aab9c98ee31cc4a7d5950d6",
+      "page": "/devlog/",
       "state": "page",
       "inspection": {
         "mode": "manual",
@@ -8928,8 +9082,8 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--warm--desktop.png",
-      "sha256": "7875ff0f0fbb876687b4275ec3e21dc674cd4d9fc82e672adf46230bb3795295",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--warm--desktop.png",
+      "sha256": "868f7c50523abfd7e2fd9ec805f8b9665b1f8afe1eff4830a3a27cfde479bf1d",
       "page": "/",
       "state": "page",
       "inspection": {
@@ -8950,9 +9104,53 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--warm--desktop.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--warm--desktop.png",
       "sha256": "57fb4b2b24b4f284d4ab3ce986969490a9f319d007cb5614099a17835c476a96",
       "page": "/ignis/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "warm",
+      "observedTheme": {
+        "stored": "warm",
+        "root": "warm",
+        "body": "warm"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--warm--desktop.png",
+      "sha256": "fc4bb7332e05a869468eea21e3e3e02c3d13420dfbef6db40b2bcd96a61405cd",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "warm",
+      "observedTheme": {
+        "stored": "warm",
+        "root": "warm",
+        "body": "warm"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--warm--desktop.png",
+      "sha256": "cf8bc3e1f57b760b2dde1930342f4511e0acb3f62ed7ad8579f2e0e051551ac6",
+      "page": "/devlog/",
       "state": "page",
       "inspection": {
         "mode": "manual",
@@ -8972,7 +9170,7 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--cool--desktop.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--cool--desktop.png",
       "sha256": "665c1b4f8944fb33679b9cc70372ccbc990fecd63d71f6922733b70368b71608",
       "page": "/",
       "state": "page",
@@ -8994,9 +9192,53 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--cool--desktop.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--cool--desktop.png",
       "sha256": "10eba54b3ab1ae9f0c516d7f51c0230e2d1f0617ee34800e3b09efc3b79c3089",
       "page": "/ignis/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "cool",
+      "observedTheme": {
+        "stored": "cool",
+        "root": "cool",
+        "body": "cool"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--cool--desktop.png",
+      "sha256": "f5a141cf5dfb40e45c5422c57649bdd246a1fe3a022cbc0ce6088b5d778b36a3",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "cool",
+      "observedTheme": {
+        "stored": "cool",
+        "root": "cool",
+        "body": "cool"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--cool--desktop.png",
+      "sha256": "204ade21ed14222cc02b221dbcea6bea428208013163b632b70378019a2125f6",
+      "page": "/devlog/",
       "state": "page",
       "inspection": {
         "mode": "manual",
@@ -9016,8 +9258,8 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--lava--desktop.png",
-      "sha256": "1060974f96827828b6474281a1bf524bf64e63c27ae3d4d90c415b82518786f9",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--lava--desktop.png",
+      "sha256": "293f0a089b1e815af762369892bdeb15e501d715c1234926a27bfdd3572ccb0b",
       "page": "/",
       "state": "page",
       "inspection": {
@@ -9038,9 +9280,53 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--lava--desktop.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--lava--desktop.png",
       "sha256": "5c2ed4f1854fc1203524d1f6b1c527cccb9f574711f7b5fb2c069dde58d3a730",
       "page": "/ignis/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "lava",
+      "observedTheme": {
+        "stored": "lava",
+        "root": "lava",
+        "body": "lava"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--lava--desktop.png",
+      "sha256": "6f6ccb018df30228da769b7cf8a007cd23c66853b582ebdf080c1d03653900b5",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "lava",
+      "observedTheme": {
+        "stored": "lava",
+        "root": "lava",
+        "body": "lava"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--lava--desktop.png",
+      "sha256": "8747431aed283fc7605704c90ede519471ad262e9e30182af2624b148bf5d452",
+      "page": "/devlog/",
       "state": "page",
       "inspection": {
         "mode": "manual",
@@ -9060,7 +9346,7 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--high-contrast--desktop.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--high-contrast--desktop.png",
       "sha256": "44d7cbcaa370b81bcd9f420aa28ada34cbd0936a58482f9b7309fa0cecc520d3",
       "page": "/",
       "state": "page",
@@ -9082,7 +9368,7 @@
         "width": 1366,
         "height": 900
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--high-contrast--desktop.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--high-contrast--desktop.png",
       "sha256": "30c304cbc2b554e74528ff9ea149b6be2db6a4c65b5728a365e21bae817621dc",
       "page": "/ignis/",
       "state": "page",
@@ -9092,6 +9378,50 @@
       }
     },
     {
+      "theme": "high-contrast",
+      "observedTheme": {
+        "stored": "high-contrast",
+        "root": "high-contrast",
+        "body": "high-contrast"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--high-contrast--desktop.png",
+      "sha256": "e457385ceff40872c3195e6dc5e86a32b31dda7b27fd271b1d9f4eec82b423b5",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "high-contrast",
+      "observedTheme": {
+        "stored": "high-contrast",
+        "root": "high-contrast",
+        "body": "high-contrast"
+      },
+      "viewportName": "desktop",
+      "viewport": {
+        "name": "desktop",
+        "width": 1366,
+        "height": 900
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--high-contrast--desktop.png",
+      "sha256": "21ffad712f13848499c1fd02e6d4cae14c3f8b5657ee909836ad4eb1c002599e",
+      "page": "/devlog/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
       "theme": "dark",
       "observedTheme": {
         "stored": "dark",
@@ -9104,8 +9434,8 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--dark--mobile.png",
-      "sha256": "5b582084281e1630cd821a0c8b5f0832cb5f216bec24571e8e65a7ccce0e29fd",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--dark--mobile.png",
+      "sha256": "3ac7f47a55a2f7e1a0153556b031fa83e5bd0b74f35a0a25eb471032998798e4",
       "page": "/",
       "state": "page",
       "inspection": {
@@ -9126,8 +9456,8 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--dark--mobile.png",
-      "sha256": "876510bbbe2344dcd4677cb90f9aea8264b06b4249dacde0ea762c1c127df283",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--dark--mobile.png",
+      "sha256": "e1215105a1c19406893355e9ecb5c89a6bb6855cff7ac93e6b41c221f88a32e4",
       "page": "/ignis/",
       "state": "page",
       "inspection": {
@@ -9136,6 +9466,50 @@
       }
     },
     {
+      "theme": "dark",
+      "observedTheme": {
+        "stored": "dark",
+        "root": "dark",
+        "body": "dark"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--dark--mobile.png",
+      "sha256": "77c568609b62b3a1116d54ae113b7ca66dbf8c9ed5c414579a48fbafd8709942",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "dark",
+      "observedTheme": {
+        "stored": "dark",
+        "root": "dark",
+        "body": "dark"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--dark--mobile.png",
+      "sha256": "78315d7667a24d0f48410671abcbc6c4b384438cb1501e3946334dfa62b0850d",
+      "page": "/devlog/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
       "theme": "light",
       "observedTheme": {
         "stored": "light",
@@ -9148,8 +9522,8 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--light--mobile.png",
-      "sha256": "d11ab62628f9e3ff76fcad11daec64983a0dfda000be7f610fe90d0d3cf3bd61",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--light--mobile.png",
+      "sha256": "146946684cce05d30abe5cdc823d5502ec554f2bb4b3c34033f97fe190499d2b",
       "page": "/",
       "state": "page",
       "inspection": {
@@ -9170,7 +9544,7 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--light--mobile.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--light--mobile.png",
       "sha256": "643b12c8a6053bb871c7dc8dd7252f6d2b1b71911628630fe7ef063e59ecc495",
       "page": "/ignis/",
       "state": "page",
@@ -9180,6 +9554,50 @@
       }
     },
     {
+      "theme": "light",
+      "observedTheme": {
+        "stored": "light",
+        "root": "light",
+        "body": "light"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--light--mobile.png",
+      "sha256": "d7e974ffa6e6875edbc13a511a64408b4d346c518969ade3250b7bcfdac8ae6e",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "light",
+      "observedTheme": {
+        "stored": "light",
+        "root": "light",
+        "body": "light"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--light--mobile.png",
+      "sha256": "0bb38b1d3fb3b5a00b748d87709d80357806440aa89575600121ea68b579eca9",
+      "page": "/devlog/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
       "theme": "ambient",
       "observedTheme": {
         "stored": "ambient",
@@ -9192,8 +9610,8 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--ambient--mobile.png",
-      "sha256": "95b3229f9ad93326162d640429a4482880fa6c6caaa1d6d98b0ec869bdae6ad8",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--ambient--mobile.png",
+      "sha256": "fdd6d2a388574801930d0c1bd3d847bdd384516eb7fca554023d044f22047809",
       "page": "/",
       "state": "page",
       "inspection": {
@@ -9214,9 +9632,53 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--ambient--mobile.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--ambient--mobile.png",
       "sha256": "68dd0d69a2cb8eb6a10f0ab4704c4f559bdaf29222d4d337aa2a888f8bcfb3f3",
       "page": "/ignis/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "ambient",
+      "observedTheme": {
+        "stored": "ambient",
+        "root": "ambient",
+        "body": "ambient"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--ambient--mobile.png",
+      "sha256": "b8893ed6c6f643ba598d16c156ad4b10d86f7fcc2f36e5d024cc2ffa1a028675",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "ambient",
+      "observedTheme": {
+        "stored": "ambient",
+        "root": "ambient",
+        "body": "ambient"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--ambient--mobile.png",
+      "sha256": "151981dac9c57045b361dd6fe4cba6092a3a5db7c27ea9c93b0e5e77a6cec95f",
+      "page": "/devlog/",
       "state": "page",
       "inspection": {
         "mode": "manual",
@@ -9236,7 +9698,7 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--warm--mobile.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--warm--mobile.png",
       "sha256": "d5e600795b84801507afad5b10d910d7ca30e39bb2fe71359630d37e6aa9db45",
       "page": "/",
       "state": "page",
@@ -9258,7 +9720,7 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--warm--mobile.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--warm--mobile.png",
       "sha256": "08db99a48b11866f99a80b8ca608db8938932f2da151463c1a247d554f3c19c7",
       "page": "/ignis/",
       "state": "page",
@@ -9268,6 +9730,50 @@
       }
     },
     {
+      "theme": "warm",
+      "observedTheme": {
+        "stored": "warm",
+        "root": "warm",
+        "body": "warm"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--warm--mobile.png",
+      "sha256": "1db8db9c6b259b651302b1e82cdabd8fcc535307b7b9f0a8cd7eb54c15411fa5",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "warm",
+      "observedTheme": {
+        "stored": "warm",
+        "root": "warm",
+        "body": "warm"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--warm--mobile.png",
+      "sha256": "ea32e66e4d0844a590b0cbf22962ffeb8dd6c69c6bd178c47e13ad4c5ec9fc0b",
+      "page": "/devlog/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
       "theme": "cool",
       "observedTheme": {
         "stored": "cool",
@@ -9280,8 +9786,8 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--cool--mobile.png",
-      "sha256": "b425a4d21466981b32c64946cf7217e4b777810e0747515de5738e78fdeea2c9",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--cool--mobile.png",
+      "sha256": "c414e008b7aee3fc01af1c4589e45cda2d7e34b8cf5c9a726abf16e42bacf564",
       "page": "/",
       "state": "page",
       "inspection": {
@@ -9302,7 +9808,7 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--cool--mobile.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--cool--mobile.png",
       "sha256": "dfbde50e5af83b6fd1952f27a6c80e0723c8222fd95f6e5d6902b82af46a770b",
       "page": "/ignis/",
       "state": "page",
@@ -9312,6 +9818,50 @@
       }
     },
     {
+      "theme": "cool",
+      "observedTheme": {
+        "stored": "cool",
+        "root": "cool",
+        "body": "cool"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--cool--mobile.png",
+      "sha256": "358d76986ea0fa5533030bc310bee4df2114072c89d3f7feb8e37bbcb8497418",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "cool",
+      "observedTheme": {
+        "stored": "cool",
+        "root": "cool",
+        "body": "cool"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--cool--mobile.png",
+      "sha256": "e93ced124093b6eb6fb4ec7c14e68561d515990b77891ff97340a5309effa7e7",
+      "page": "/devlog/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
       "theme": "lava",
       "observedTheme": {
         "stored": "lava",
@@ -9324,8 +9874,8 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--lava--mobile.png",
-      "sha256": "8d6d343e8d01df4e1a4dbcb885626d1b436db23506c238f2fa84c82fba0e39f1",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--lava--mobile.png",
+      "sha256": "3b63f8f9c67ad5698dd3982b7f2c167363298744da1695bb363d65a8fc9d90c5",
       "page": "/",
       "state": "page",
       "inspection": {
@@ -9346,9 +9896,53 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--lava--mobile.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--lava--mobile.png",
       "sha256": "518d56a18b983e9e4e2f8ccc9454de25bb4d5e24a33ad98d49a44c9401c43048",
       "page": "/ignis/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "lava",
+      "observedTheme": {
+        "stored": "lava",
+        "root": "lava",
+        "body": "lava"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--lava--mobile.png",
+      "sha256": "3918f00471206d503d3025c310c14d5d80bc0104da331cfb4c59077bf7ab75fd",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "lava",
+      "observedTheme": {
+        "stored": "lava",
+        "root": "lava",
+        "body": "lava"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--lava--mobile.png",
+      "sha256": "45ad6c4fb0694c241b7f676ee36274b8f2fa2e505142ceb1205a695638ea4175",
+      "page": "/devlog/",
       "state": "page",
       "inspection": {
         "mode": "manual",
@@ -9368,7 +9962,7 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--home--high-contrast--mobile.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--home--high-contrast--mobile.png",
       "sha256": "af2dcc99ce26ab4493397e70dab715f7d7e5e61510d0264a37d3de72eb539b09",
       "page": "/",
       "state": "page",
@@ -9390,9 +9984,53 @@
         "width": 390,
         "height": 844
       },
-      "file": "2026-12-23T05-22-47-276Z-6023d8c52ec3f0db--ignis--high-contrast--mobile.png",
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--ignis--high-contrast--mobile.png",
       "sha256": "b7e470e55a19a46a1d3c7645d5c9fe9ed7c69f26d24bd2b45553fdafd3c3532b",
       "page": "/ignis/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "high-contrast",
+      "observedTheme": {
+        "stored": "high-contrast",
+        "root": "high-contrast",
+        "body": "high-contrast"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--membership--high-contrast--mobile.png",
+      "sha256": "24d422f968fb369453dc26996317a7b634a26ac7f115a0e5daed63a8ec9e84e2",
+      "page": "/membership/",
+      "state": "page",
+      "inspection": {
+        "mode": "manual",
+        "reviewer": "Codex"
+      }
+    },
+    {
+      "theme": "high-contrast",
+      "observedTheme": {
+        "stored": "high-contrast",
+        "root": "high-contrast",
+        "body": "high-contrast"
+      },
+      "viewportName": "mobile",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "file": "2026-12-23T07-21-05-715Z-a887cbd66dbc6b6d--devlog--high-contrast--mobile.png",
+      "sha256": "348db19a185990e8cfa14766f1e6ba69a9ab90e2321e8a024055369bc84afd09",
+      "page": "/devlog/",
       "state": "page",
       "inspection": {
         "mode": "manual",
