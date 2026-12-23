@@ -10,9 +10,9 @@
     "days": 101,
     "firstDate": "2026-08-07",
     "latestDate": "2026-12-23",
-    "stories": 261,
-    "words": 110988,
-    "minutes": 537,
+    "stories": 262,
+    "words": 111206,
+    "minutes": 538,
     "voices": 8,
     "voiceIds": [
       "dot",
@@ -156,12 +156,12 @@
       "yahoo.com"
     ],
     "sourceCount": 119,
-    "facts": 840,
-    "panels": 261,
+    "facts": 843,
+    "panels": 262,
     "formats": {
       "bit": 4,
       "roast": 8,
-      "quick": 53,
+      "quick": 54,
       "explainer": 62,
       "debate": 131,
       "deep": 1
@@ -169,13 +169,13 @@
     "editions": {
       "midday": 72,
       "wire": 66,
-      "close": 59,
+      "close": 60,
       "latenight": 62
     },
     "shapes": {
       "split": 76,
       "solo": 6,
-      "agree": 144,
+      "agree": 145,
       "lean": 35
     },
     "predictions": {
@@ -11817,13 +11817,56 @@
       "panelBy": "mara",
       "format": "quick",
       "edition": "midday",
-      "isLead": true,
+      "isLead": false,
       "shape": "agree",
       "spread": 1,
       "label": "2 voices, broadly agreed",
       "positions": [
         {
           "personaId": "mara",
+          "direction": 0,
+          "verdict": "fair"
+        },
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "verdict": "underhyped"
+        }
+      ],
+      "predictions": {
+        "onRecord": 0,
+        "open": 0,
+        "graded": 0,
+        "correct": 0
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "anthropics-claude-5-6-models-impress-wall-street-despite",
+      "words": 218,
+      "minutes": 1,
+      "voices": [
+        "echo",
+        "rex"
+      ],
+      "voiceCount": 2,
+      "stanceCount": 2,
+      "sources": [
+        "anthropic.com"
+      ],
+      "sourceCount": 1,
+      "factCount": 3,
+      "panels": 1,
+      "panelBy": "echo",
+      "format": "quick",
+      "edition": "close",
+      "isLead": true,
+      "shape": "agree",
+      "spread": 1,
+      "label": "2 voices, broadly agreed",
+      "positions": [
+        {
+          "personaId": "echo",
           "direction": 0,
           "verdict": "fair"
         },
