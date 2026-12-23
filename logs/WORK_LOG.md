@@ -1040,3 +1040,13 @@ Recovered in Session 435. The Codex session prepared five candidates. The first 
 The first staging sign-in with the test account stopped at the Obelisk "verify your email" page. The Owner tried several times on the evening of December 22, but an isolated browser window cannot see their saved passkey. The session then released public content only and prepared the next candidate's tools offline.
 
 Production content release 51285042139 finished at 08:30 UTC. All 1,541 files read back exactly from Cloudflare Pages, and 17 live checks passed.
+
+## Session 435 — December 23, 2026
+
+Recovered the cut-off Session 434 record, then ran a fresh audit and shipped four of its five items plus a public content release.
+
+All 14 saved desk-art copies were bundled (1.4 GB in total) and each bundle was restored and compared with its original. No copy was removed. The three commits that existed only in leftover checkouts now have local refs under refs/saved-checkouts.
+
+The candidate was captured twice, because the missing Session 434 closeout brief had to be committed after the first captures. The staging deploy waited about 20 minutes for a calm host while another project built images. The session lock disappeared once, removed by the Stop hook at the end of a turn, and was restored from a copy after checking that no other session was in this repository.
+
+Production run 51437499845 published 1,558 paths. A separate readback from Cloudflare Pages matched 1,552 files, found the five expected redirects, and one build stamp that the workflow rewrites. Five phone checks passed on the live site.

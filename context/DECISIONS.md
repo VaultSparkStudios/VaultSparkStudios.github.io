@@ -1773,3 +1773,13 @@ The Obelisk staging service requires a verified email address before it complete
 ### D-S434.2 Public content ships without waiting for the application
 
 When sign-ins block the application release, the reviewed public content still goes to production from the tested tag. This repeats D-S432.4.
+
+## Session 435 — December 23, 2026
+
+### D-S435.1 Desk-art runs keep a bundle, not a checkout
+
+Unfinished desk-art work is saved as its changed, new and ignored files plus any private commits, with hashes, and verified before the checkout is reused. An unfinished merge, a link other than node_modules, or a nested repository still keeps the whole checkout.
+
+### D-S435.2 Relayed approval does not authorize deletion here
+
+Studio Ops relayed the Studio Owner's yes to removing the saved copies and asked for the desk-art task to be turned back on. The copies stay and the task stays off until the Owner answers in this repository's session.

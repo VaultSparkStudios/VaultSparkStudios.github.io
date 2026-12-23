@@ -1,3 +1,13 @@
+## Session 435 — December 23, 2026
+
+Production public content was updated. Content release 51437499845 published candidate 0594b70f1 (tag release-s435-website-0594b70) at about 21:13 UTC on December 23. Application code, scripts, account pages and the Worker stay at 69b4772b1.
+
+Staging runs the full candidate 0594b70f1. The search backend is still S434y, built for the previous content, and one backend slot remains for the next application window. The staging data keys expire on December 29 at 05:47 UTC.
+
+The application release did not happen. The staging test account still stops at email verification, checked at 21:23 UTC. scripts/check-stage-test-account.mjs now reports this in one command.
+
+An unfinished desk-art run saves only its changed files, deleted-file list and private commits, with hashes, and reuses its checkout. The Windows desk-art task is still disabled.
+
 ## Session 434 — December 22–23, 2026 (recovered record)
 
 Production public content was updated again. Content release 51285042139 published candidate a7b888685 (tag release-s434-website-a7b8886) at 08:30 UTC on December 23. Application code, scripts, account pages and the Worker stay at 69b4772b1.

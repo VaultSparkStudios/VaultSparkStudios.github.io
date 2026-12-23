@@ -1,3 +1,17 @@
+## Session 435 — December 23, 2026
+
+Audit docs/AUDIT_2026-12-23.json: four of five items shipped.
+
+- [x] Desk-art runs save a small verified bundle and reuse their checkout (e505ade19d).
+- [x] Changelog, Community, Invite and the Director's Report keep their first lines clear of the Studio Pulse link on phones (e505ade19d).
+- [x] A read-only command reports whether the staging test account can sign in (scripts/check-stage-test-account.mjs).
+- [x] Interrupted clean-checkout runs are listed and can be removed when they hold no unique work.
+- [x] Public content released to staging and production (run 51437499845).
+- [ ] [BLOCKER] Promote the application. Needs the Studio Owner to verify the staging test account's email address once, then sign in on production.
+- [ ] Ask the Studio Owner to approve removing the 14 bundled desk-art copies and three leftover checkouts, and to turn the desk-art task back on.
+- [ ] [SIL] Move the floating Feedback button off "Sign in to your account" on the Invite page at phone widths.
+- [ ] [SIL] Refresh the local IGNIS voices file or point its five browser tests at the published copy; hosted checks skip them.
+
 ## Session 434 — December 22–23, 2026 (recovered record)
 
 Audit docs/AUDIT_2026-12-22.json: two of three items shipped.

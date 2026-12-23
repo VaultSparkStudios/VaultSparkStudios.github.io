@@ -2235,3 +2235,7 @@ Production application code is 69b4772b1 and staging serves 04bdbf005. After the
 - Staging identity source changed: staging signs in through `staging.obeliskgate.com`; production still uses the production Obelisk service. `api/obelisk-redirect-readiness.json` records the staging issuer.
 - Staging data keys: the record of truth is `.cache/s433/role-renewal/VERIFIED.json` (local), pinned in `scripts/lib/current-stage-install-contract.mjs`. Expiry 2026-12-29 05:47 UTC.
 - Contradiction, open: the staging Worker uses the renewed keys while the static staging install still carries the previous public key. Resolved by the next staging install.
+
+## Session 435 truth refresh (December 23, 2026)
+
+Production application is 69b4772b1. Production public content and staging are both 0594b70f1, read back after release. The staging test account stops at email verification, observed at 21:23 UTC. The desk-art task is disabled, and the 14 saved copies and three leftover checkouts are still on disk.

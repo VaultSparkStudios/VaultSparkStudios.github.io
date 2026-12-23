@@ -8,12 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 8 totals): 829 · 829 · 829 · 838 · 835 · 840 · 837 · 839
-Avgs — 3: 838.7 | 5: 837.8 | 10: 831.0 | Longer windows unmeasured
+Sparkline (last 8 totals): 829 · 829 · 838 · 835 · 840 · 837 · 839 · 847
+Avgs — 3: 841.0 | 5: 839.6 | 10: 834.7 | Longer windows unmeasured
 Velocity trend: ↑ | Protocol velocity: → | Debt: →
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-23 | Session 434 | Total: 839/1000
-  └ Public content released. Application promotion remains open.
+Last session: 2026-12-23 | Session 435 | Total: 847/1000
+  └ Desk-art storage fixed and public content released. Application promotion remains open.
 ─────────────────────────────────────────────────────────────────────
 <!-- rolling-status-end -->
 
@@ -2892,3 +2892,31 @@ Score remains 837. Review caught a wait limit that allowed early publication. Te
 
 1. Run the full staging test-account sign-in every day, so a blocked account is found before a release window. High probability.
 2. Freeze the launch-age count in a tagged candidate, so a day change cannot fail a finished one. Medium probability.
+
+## Session 435 — December 23, 2026
+
+**Total:** 847/1000
+
+| Category | Score |
+|---|---|
+| Dev Health | 92 |
+| Creative Alignment | 88 |
+| Momentum | 83 |
+| Engagement | 75 |
+| Process Quality | 78 |
+| Cross-Repo Coherence | 88 |
+| Security Posture | 86 |
+| Ecosystem Integration | 88 |
+| Capital Efficiency | 74 |
+| Automation Coverage | 95 |
+
+**Top win:** the desk-art job no longer fills the disk, and every old copy was bundled and restored byte for byte before anyone was asked to delete one.
+
+**Top gap:** the production application is still 69b4772b1. The remaining step belongs to the Studio Owner.
+
+**Intent outcome:** Partial. Main, staging and production content are done. The application promotion is not.
+
+**Brainstorm**
+
+1. Have the Stop hook clear the session lock only when a closeout has run, so a turn that ends mid-session keeps it. High probability.
+2. Check the closeout brief before captures start, so a missing record cannot cost a second capture run. High probability.
