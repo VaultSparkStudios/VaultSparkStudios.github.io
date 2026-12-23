@@ -2,14 +2,79 @@
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {ROOT,PREFIX,WORKER,WORKER_VERSION,hash,digest,canonical,need,readOwned,readRef,assertSourceRows} from './current-stage-install-contract.mjs';
+
+const MODULE_ROUTE = `workers/${WORKER}/versions/${WORKER_VERSION}?include=modules,sourcemaps`;
+
+// The pinned module and its source map can take longer to transfer than the
+// metadata. Require actual progress within each 15 seconds, with a hard stop
+// at 45 seconds. All metadata requests retain their original 15-second limit.
+export function workerReadWindow(route) {
+  const modules = route === MODULE_ROUTE;
+  const controller = new AbortController();
+  const expire = code => controller.abort(Error('current-stage-install:' + code));
+  const stalled = () => expire(modules ? 'worker-modules-stalled' : 'worker-metadata-timeout');
+  let idle = setTimeout(stalled, 15_000);
+  const total = modules ? setTimeout(() => expire('worker-modules-timeout'), 45_000) : null;
+  return {
+    signal: controller.signal,
+    progress(bytes) {
+      if (modules && bytes > 0 && !controller.signal.aborted) {
+        clearTimeout(idle);
+        idle = setTimeout(stalled, 15_000);
+      }
+    },
+    close() {
+      clearTimeout(idle);
+      if (total) clearTimeout(total);
+    }
+  };
+}
+
+export async function readWorkerEnvelope(response, transfer) {
+  need(response.body, 'worker-get-status');
+  const reader = response.body.getReader();
+  const chunks = [];
+  let size = 0;
+  try {
+    for (;;) {
+      const {done, value} = await reader.read();
+      transfer.signal.throwIfAborted();
+      if (done) break;
+      size += value.byteLength;
+      need(size <= 8 * 1024 * 1024, 'worker-response-bound');
+      if (!value.byteLength) continue;
+      transfer.progress(value.byteLength);
+      chunks.push(Buffer.from(value));
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+  transfer.signal.throwIfAborted();
+  const json = JSON.parse(Buffer.concat(chunks));
+  need(response.ok && json?.success === true && json.result, 'worker-get-status');
+  return json.result;
+}
+
 export async function readCurrentWorker(descriptor){
  const {withDeployEnv}=await import(pathToFileURL(path.resolve(ROOT,'../vaultspark-studio-ops/scripts/lib/cf-deploy.mjs')).href);
  const expected=JSON.parse(readRef(descriptor.workerActivation)),qualification=JSON.parse(readRef(descriptor.workerQualification));
  need(expected.verdict==='PASS_CURRENT_STAGING_WORKER_ONLY'&&expected.activeCandidate===WORKER_VERSION&&expected.immutableVersionModuleProofs===true&&expected.qualificationSha256===descriptor.workerQualification.sha256&&qualification.version===WORKER_VERSION,'actual-worker-proof');
  const sourcePreparationRaw=readOwned('.cache/s433/role-renewal/worker/PREPARATION.json');need(hash(sourcePreparationRaw)===qualification.preparationSha256,'actual-worker-upload-preparation');const sourcePreparation=JSON.parse(sourcePreparationRaw);for(const r of sourcePreparation.sourceRows)need(hash(readOwned(r.file))===r.sourceSha256,'current-G-worker-original-source-byte-association');for(const r of sourcePreparation.generatedDependencies)need(hash(readOwned(r.file))===r.sha256,'qualified-worker-generated-input-bytes');
  return withDeployEnv('website-current-install-worker-readonly',async env=>{
-  async function get(route,maximum=8388608){const r=await fetch('https://api.cloudflare.com/client/v4/accounts/2d737158a4dde61a7a476a9fda51af2f/workers/'+route,{redirect:'error',headers:{Authorization:'Bearer '+env.CLOUDFLARE_API_TOKEN},signal:AbortSignal.timeout(15000)});const reader=r.body.getReader(),chunks=[];let size=0;try{for(;;){const x=await reader.read();if(x.done)break;size+=x.value.length;need(size<=maximum,'worker-response-bound');chunks.push(Buffer.from(x.value));}}finally{await reader.cancel().catch(()=>{});}const j=JSON.parse(Buffer.concat(chunks));need(r.ok&&j.success===true&&j.result,'worker-get-status');return j.result;}
-  const before=await get('scripts/'+WORKER+'/deployments'),version=await get('scripts/'+WORKER+'/versions/'+WORKER_VERSION),settings=await get('scripts/'+WORKER+'/settings'),bytes=await get('workers/'+WORKER+'/versions/'+WORKER_VERSION+'?include=modules,sourcemaps');
+  async function get(route) {
+    const transfer = workerReadWindow(route);
+    try {
+      const response = await fetch('https://api.cloudflare.com/client/v4/accounts/2d737158a4dde61a7a476a9fda51af2f/workers/' + route, {
+        redirect: 'error', headers: {Authorization: 'Bearer ' + env.CLOUDFLARE_API_TOKEN}, signal: transfer.signal
+      });
+      return await readWorkerEnvelope(response, transfer);
+    } catch (error) {
+      // A streaming fetch can replace the original reason with AbortError.
+      transfer.signal.throwIfAborted();
+      throw error;
+    } finally { transfer.close(); }
+  }
+  const before=await get('scripts/'+WORKER+'/deployments'),version=await get('scripts/'+WORKER+'/versions/'+WORKER_VERSION),settings=await get('scripts/'+WORKER+'/settings'),bytes=await get(MODULE_ROUTE);
   const active=before.deployments?.[0]?.versions;need(active?.length===1&&active[0].version_id===WORKER_VERSION&&active[0].percentage===100,'sole-current-worker-100');need(bytes.id===WORKER_VERSION&&bytes.modules?.length===2,'immutable-response-identity');let total=0;const modules=bytes.modules.map(m=>{need(['security-headers-worker.js','security-headers-worker.js.map'].includes(m.name),'immutable-module-name');const b=Buffer.from(m.content_base64,'base64');need(b.toString('base64')===m.content_base64&&b.length>0&&(total+=b.length)<=4194304,'immutable-module-bound');return{file:m.name,bytes:b.length,sha256:hash(b)};}).sort((a,b)=>a.file.localeCompare(b.file));
   need(digest(version)===digest(expected.stageSnapshot.version)&&digest(settings)===digest(expected.stageSnapshot.settings)&&digest(modules)===digest(qualification.moduleRows),'same-actual-immutable-version-code-resources');
   const after=await get('scripts/'+WORKER+'/deployments');need(canonical(before)===canonical(after),'worker-observation-bracket');return{observedAt:new Date().toISOString(),workerVersionId:WORKER_VERSION,resourcesSha256:digest(version.resources),versionSha256:digest(version),settingsSha256:digest(settings),moduleInventorySha256:digest(modules),moduleRows:modules,bindingsSha256:digest(version.resources.bindings),currentActualVersionAndModuleBytesObserved:true};

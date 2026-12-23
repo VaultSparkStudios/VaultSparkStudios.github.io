@@ -75,7 +75,13 @@ export function describeBlocker(error, step) {
     case 'current-stage-install:actual-stage-roles-unexpired':
       return 'Renew and verify staging access roles. Both must remain valid for more than ten minutes.';
     case 'current-stage-install:reference-drift':
-      return 'Restore the pinned runtime files and installation receipts before retrying.';
+      return 'Compare the pinned runtime files and installation receipts. Requalify any changed inputs before sign-in.';
+    case 'current-stage-install:worker-metadata-timeout':
+      return 'Worker metadata did not arrive within 15 seconds. Check connectivity and retry.';
+    case 'current-stage-install:worker-modules-stalled':
+      return 'The Worker module download stalled for 15 seconds. Check connectivity and retry.';
+    case 'current-stage-install:worker-modules-timeout':
+      return 'The Worker module download exceeded 45 seconds. Check connectivity and retry.';
     case 'current-stage-install:current-host-read-only-transport':
       return 'Staging readback failed. Check host availability and the installed root.';
     default:

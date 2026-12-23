@@ -35,3 +35,13 @@ test('role expiry is actionable and unexpected diagnostics stay private', () => 
   assert.match(describeBlocker(Error('current-stage-install:actual-stage-roles-unexpired'), 'Check'), /Renew/);
   assert.equal(describeBlocker(Error('private'), 'Check'), 'Check.');
 });
+
+test('the preflight distinguishes a stalled Worker transfer from changed evidence', () => {
+  for (const code of ['worker-modules-stalled', 'worker-modules-timeout', 'worker-metadata-timeout']) {
+    const detail = describeBlocker(Error('current-stage-install:' + code), 'Check');
+    assert.match(detail, /Worker/);
+    assert.match(detail, /retry/i);
+    assert.doesNotMatch(detail, /restore|requalify/i);
+  }
+  assert.match(describeBlocker(Error('current-stage-install:reference-drift'), 'Check'), /pinned/i);
+});

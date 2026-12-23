@@ -4,7 +4,7 @@ import{promisify as installTestPromisify}from'node:util';
 import{execFile as installTestExecFileCallback}from'../scripts/lib/safe-spawn.mjs';
 const installTestExecFile=installTestPromisify(installTestExecFileCallback);
 import{digest,canonical,need}from'../scripts/lib/current-stage-install-contract.mjs';
-import{workloadObservations}from'../scripts/lib/current-stage-install-readback.mjs';
+import{workloadObservations,workerReadWindow,readWorkerEnvelope}from'../scripts/lib/current-stage-install-readback.mjs';
 import{CURRENT_PRESERVATION_SCOPE,validateCurrentPreservationProjection}from'../scripts/lib/current-stage-admission.mjs';
 test('actual read-only SSH bootstrap preserves binary stdin for the bounded Python payload',()=>{
  const source=fs.readFileSync(new URL('../scripts/lib/current-stage-install-readback.mjs',import.meta.url),'utf8');
@@ -15,9 +15,90 @@ test('actual read-only SSH bootstrap preserves binary stdin for the bounded Pyth
  const r=spawnSync('python',['-B','-c',command.slice(prefix.length,-1)],{input:JSON.stringify({request,code:payload.toString('base64')}),encoding:'utf8',windowsHide:true,timeout:15000});
  assert.equal(r.status,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout),request);
 });
-import{ROOT,WORKER_VERSION,BRACKET_KEYS,assertBracket,readOwned,readRef,hash,assertSourceRows,validateDescriptor,tarToolLinksAllowed,assertCurrentInstallLock}from'../scripts/lib/current-stage-install-contract.mjs';
+import{ROOT,WORKER,WORKER_VERSION,BRACKET_KEYS,assertBracket,readOwned,readRef,hash,assertSourceRows,validateDescriptor,tarToolLinksAllowed,assertCurrentInstallLock}from'../scripts/lib/current-stage-install-contract.mjs';
 import{installationPreservation,normalizeCurrentCsp,currentManifest,assertPredecessorNative,installedServedProjection}from'../scripts/lib/current-stage-install-producer.mjs';
 import{bracketFor,assertBackendAssociation,assertCurrentBackendSourceRows,assertWebsiteDependencies,websiteDependencyDigest,WEBSITE_NETWORK,assertInstallPreservation,scopeCurrentHostReadback}from'../scripts/lib/current-stage-install-readback.mjs';
+const modulesRoute = `workers/${WORKER}/versions/${WORKER_VERSION}?include=modules,sourcemaps`;
+
+test('only the exact pinned module transfer can outlast the metadata deadline', t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  for (const route of ['scripts/' + WORKER + '/settings', modulesRoute + '&more=1', modulesRoute.replace(WORKER_VERSION, 'other')]) {
+    const transfer = workerReadWindow(route);
+    t.mock.timers.tick(14_000);
+    transfer.progress(100);
+    t.mock.timers.tick(1_000);
+    assert.throws(() => transfer.signal.throwIfAborted(), /worker-metadata-timeout/);
+    transfer.close();
+  }
+});
+
+test('allow a progressing module download to finish and clear its timers', async t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  const transfer = workerReadWindow(modulesRoute);
+  const data = Buffer.from(JSON.stringify({success:true, result:{id:WORKER_VERSION}}));
+  let i = 0;
+  const response = new Response(new ReadableStream({
+    pull(controller) {
+      if (i === 2) return controller.close();
+      t.mock.timers.tick(i === 0 ? 10_000 : 6_128);
+      controller.enqueue(i++ === 0 ? data.subarray(0, 24) : data.subarray(24));
+    }
+  }, {highWaterMark:0}));
+  try {
+    assert.deepEqual(await readWorkerEnvelope(response, transfer), {id:WORKER_VERSION});
+  } finally { transfer.close(); }
+  t.mock.timers.tick(60_000);
+  assert.equal(transfer.signal.aborted, false);
+});
+
+test('no bytes, stalled bodies and trickle transfers all time out', t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  for (const progress of [false, true]) {
+    const transfer = workerReadWindow(modulesRoute);
+    if (progress) {
+      t.mock.timers.tick(9_000);
+      transfer.progress(1);
+    }
+    t.mock.timers.tick(14_999);
+    assert.equal(transfer.signal.aborted, false);
+    transfer.progress(0);
+    t.mock.timers.tick(1);
+    assert.throws(() => transfer.signal.throwIfAborted(), /worker-modules-stalled/);
+    transfer.close();
+  }
+  const transfer = workerReadWindow(modulesRoute);
+  for (let i = 0; i < 4; i++) {
+    t.mock.timers.tick(10_000);
+    transfer.progress(1);
+  }
+  t.mock.timers.tick(5_000);
+  assert.throws(() => transfer.signal.throwIfAborted(), /worker-modules-timeout/);
+  transfer.close();
+});
+
+test('reject late, incomplete, oversized and unsuccessful Worker responses', async t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  const transfer = workerReadWindow(modulesRoute);
+  try {
+    const ok = JSON.stringify({success:true, result:{id:WORKER_VERSION}});
+    await assert.rejects(readWorkerEnvelope(new Response(ok, {status:503}), transfer), /worker-get-status/);
+    await assert.rejects(readWorkerEnvelope(new Response('{"success":false}'), transfer), /worker-get-status/);
+    await assert.rejects(readWorkerEnvelope(new Response(ok.slice(0, -1)), transfer), SyntaxError);
+    let cancelled = false;
+    const oversized = new Response(new ReadableStream({
+      start(controller) {
+        controller.enqueue(new Uint8Array(8 * 1024 * 1024));
+        controller.enqueue(new Uint8Array(1));
+      },
+      cancel() { cancelled = true; }
+    }));
+    await assert.rejects(readWorkerEnvelope(oversized, transfer), /worker-response-bound/);
+    assert.equal(cancelled, true);
+    t.mock.timers.tick(15_000);
+    await assert.rejects(readWorkerEnvelope(new Response(ok), transfer), /worker-modules-stalled/);
+  } finally { transfer.close(); }
+});
+
 test('successor installation requires the independently admitted session and exact lock bytes', () => {
   const raw = Buffer.from('session_id: 427\r\nagent: codex\r\n');
   const operationalLock = { sessionId: 427, sha256: hash(raw) };
