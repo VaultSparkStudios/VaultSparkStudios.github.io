@@ -175,8 +175,24 @@
       "priority": 63,
       "tier": "🔥",
       "selectedRung": "L2",
-      "status": "pending",
-      "executionLog": [],
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2026-12-23T06:37:54.203Z",
+          "status": "shipped",
+          "note": "The staging installer now protects the predecessor named by its deployment receipt, including its archive, file list and prepared copy. A regression test kept an older predecessor while allowing unrelated builds to expire."
+        },
+        {
+          "at": "2026-12-23T06:37:54.203Z",
+          "status": "shipped",
+          "note": "The staging cleanup preserved both the installed build and the build it replaced. A second read verified four retained archives against their receipts."
+        },
+        {
+          "at": "2026-12-23T06:38:39.959Z",
+          "status": "shipped",
+          "note": "All three premises passed at the starting commit. The timing check flagged two archived December 14 audit files. Both moves preserved their Git object IDs. The check identified no product changes before the gate."
+        }
+      ],
       "premises": [
         {
           "adapter": "grep",
@@ -220,7 +236,13 @@
       "tier": "🔥",
       "selectedRung": "L2",
       "status": "pending",
-      "executionLog": [],
+      "executionLog": [
+        {
+          "at": "2026-12-23T06:37:54.203Z",
+          "status": "pending",
+          "note": "Candidate ae337ab passed all three hosted checks. Staging served the expected application files and all six discovery files. The account journeys and production release remain pending."
+        }
+      ],
       "premises": [
         {
           "adapter": "grep",
@@ -263,8 +285,19 @@
       "priority": 33.12,
       "tier": "🔥",
       "selectedRung": "L2",
-      "status": "pending",
-      "executionLog": [],
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2026-12-23T06:37:54.203Z",
+          "status": "shipped",
+          "note": "The inventory reports a missing payload when only the file list remains. It also flags a payload without its file list. Nine unit tests and six self-tests passed."
+        },
+        {
+          "at": "2026-12-23T06:37:54.203Z",
+          "status": "shipped",
+          "note": "The live inventory flagged one older build missing both files. Neither the current build nor its rollback target was affected."
+        }
+      ],
       "premises": [
         {
           "adapter": "grep",
