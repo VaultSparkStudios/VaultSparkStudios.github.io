@@ -8,12 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 8 totals): 810 · 824 · 829 · 829 · 829 · 838 · 835 · 840
-Avgs — 3: 837.7 | 5: 834.2 | 10: 822.5 | Longer windows unmeasured
+Sparkline (last 8 totals): 829 · 829 · 829 · 838 · 835 · 840 · 837 · 839
+Avgs — 3: 838.7 | 5: 837.8 | 10: 831.0 | Longer windows unmeasured
 Velocity trend: ↑ | Protocol velocity: → | Debt: →
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-20 | Session 432 | Total: 840/1000
-  └ Storefront matches the contract. Application promotion remains open.
+Last session: 2026-12-23 | Session 434 | Total: 839/1000
+  └ Public content released. Application promotion remains open.
 ─────────────────────────────────────────────────────────────────────
 <!-- rolling-status-end -->
 
@@ -2864,3 +2864,31 @@ Items 1 and 2 are on the task board.
 ## Session 433 follow-up (December 22, 2026)
 
 Score remains 837. Review caught a wait limit that allowed early publication. Test cancellation and alert delivery together in the next release review.
+
+## Session 434 — December 22–23, 2026 (recovered record)
+
+**Total:** 839/1000
+
+| Category | Score |
+|---|---|
+| Dev Health | 92 |
+| Creative Alignment | 88 |
+| Momentum | 82 |
+| Engagement | 75 |
+| Process Quality | 74 |
+| Cross-Repo Coherence | 88 |
+| Security Posture | 86 |
+| Ecosystem Integration | 88 |
+| Capital Efficiency | 72 |
+| Automation Coverage | 94 |
+
+**Top win:** public content reached production with every file read back, although the application release was blocked.
+
+**Top gap:** the test account's email requirement was found inside the release window. A plain sign-in the day before would have shown it.
+
+**Intent outcome:** Partial. Main, staging and production content are done. The application promotion is not.
+
+**Brainstorm**
+
+1. Run the full staging test-account sign-in every day, so a blocked account is found before a release window. High probability.
+2. Freeze the launch-age count in a tagged candidate, so a day change cannot fail a finished one. Medium probability.

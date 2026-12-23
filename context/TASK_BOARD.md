@@ -1,3 +1,15 @@
+## Session 434 — December 22–23, 2026 (recovered record)
+
+Audit docs/AUDIT_2026-12-22.json: two of three items shipped.
+
+- [x] Keep the observed rollback build during staging cleanup (81611ddb4d).
+- [x] Report missing staging archives (81611ddb4d).
+- [x] Keep Signal Log text clear of the Studio Pulse link on phones (5dfac525e3).
+- [x] Publish the current public content to production (run 51285042139).
+- [ ] [BLOCKER] Promote the application. Needs the Studio Owner to verify the staging test account's email address once, then sign in on production.
+- [ ] Give the Studio Pulse link more room on the Changelog and Community pages at small widths, and fix the PromoGrind text wrap.
+- [ ] Studio Ops requests due December 24: stop desk-art runs keeping a full copy each time, list the saved copies, then turn the paused task back on.
+
 ## Session 433 follow-up (December 22, 2026)
 
 - [x] Prevent a Desk job from publishing during a hold longer than 330 minutes (cf778b11).

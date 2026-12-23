@@ -1032,3 +1032,11 @@ The Owner is available for the production sign-in between 5 and 6 pm ET on Decem
 ## Session 433 follow-up (December 22, 2026)
 
 Recovered the record for 9fac4b97, cf778b11 and b557b270. Main contains the Desk fix. Application promotion remains pending.
+
+## Session 434 — December 22–23, 2026 (recovered record)
+
+Recovered in Session 435. The Codex session prepared five candidates. The first four were stopped by desktop Home screenshots, an unregistered test, a shared router change and a launch-age count that rolled over at midnight. The fifth, a7b888685, passed every hosted check, went to main at 07:55 UTC and was installed on staging at 08:01 UTC.
+
+The first staging sign-in with the test account stopped at the Obelisk "verify your email" page. The Owner tried several times on the evening of December 22, but an isolated browser window cannot see their saved passkey. The session then released public content only and prepared the next candidate's tools offline.
+
+Production content release 51285042139 finished at 08:30 UTC. All 1,541 files read back exactly from Cloudflare Pages, and 17 live checks passed.

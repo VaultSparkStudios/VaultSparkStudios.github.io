@@ -1763,3 +1763,13 @@ A plain staging deploy on December 22 left no operator receipt and built from un
 ## Session 433 follow-up (December 22, 2026)
 
 Preserve the publication hold if a job runs out of time. Failing the job allows the alert to fire.
+
+## Session 434 — December 22–23, 2026 (recovered record)
+
+### D-S434.1 Staging sign-in needs a verified address once
+
+The Obelisk staging service requires a verified email address before it completes a sign-in. The release does not work around that. The Owner verifies the test account's address once, in their usual browser, because the passkey lives there.
+
+### D-S434.2 Public content ships without waiting for the application
+
+When sign-ins block the application release, the reviewed public content still goes to production from the tested tag. This repeats D-S432.4.

@@ -1,3 +1,13 @@
+## Session 434 — December 22–23, 2026 (recovered record)
+
+Production public content was updated again. Content release 51285042139 published candidate a7b888685 (tag release-s434-website-a7b8886) at 08:30 UTC on December 23. Application code, scripts, account pages and the Worker stay at 69b4772b1.
+
+Staging runs candidate a7b888685 with search backend S434y and staging Worker ec643bf4. The Desk has since delivered the December 23 editions there. The staging data keys expire on December 29 at 05:47 UTC.
+
+The application release did not happen. The staging test account signs in, but the Obelisk staging service then asks for a verified email address, and only the Studio Owner can confirm that address with their saved passkey. That was still open on December 23 at 19:25 UTC.
+
+Staging cleanup now keeps the build a deployment replaced and reports a missing archive. On phones, the Signal Log introduction no longer sits under the Studio Pulse link. The large staging Worker readback allows a slow download to finish while it is still moving.
+
 ## Session 433 follow-up (December 22, 2026)
 
 Desk rejects impossible dates and stops publication when a hold exceeds the job wait limit. The application release remains pending.
