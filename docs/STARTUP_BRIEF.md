@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-23 (last closed Session 434; active/next Session 435) -->
-<!-- semantic-freshness: hash=c745ed5df44edf8b next=435 silSession=434 silScore=839 handoff=434 tests=- -->
+<!-- generated-at: 2026-12-23 (last closed Session 435; active/next Session 436) -->
+<!-- semantic-freshness: hash=389066a05d8b4e03 next=436 silSession=435 silScore=847 handoff=435 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 434 · active/next Session 435 · generated 2026-12-23.
+> **Fast-boot brief** — last closed Session 435 · active/next Session 436 · generated 2026-12-23.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,12 +15,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 435 · 2026-12-23 · FOUNDER MODE                         ║
+║  Session 436 · 2026-12-23 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S?) - WHAT SHIPPED ════════════════════════════╗
-║  Promote the application once the staging test account can comp  ║
+║  Desk-art storage fixed, phone introductions cleared, and publi  ║
 ║  Tests  -                                                        ║
 ║  Deploy -                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -41,28 +41,28 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    839/1000   ████████████████████░░░░   84%                     ║
-║    SIL v3.0  ·  Avg3: 838.7  ·  Velocity 0↑                      ║
+║    847/1000   ████████████████████░░░░   85%                     ║
+║    SIL v3.0  ·  Avg3: 841  ·  Velocity 0↑                        ║
 ║    Last active: 0d  ·  Last closeout: 0d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  ↑  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
 ║    Dev Health        92    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Alignment         88    █████████░  ▆▆▆▇▇▇▇▇ →                ║
-║    Momentum          82    ████████░░  ▇▇▇▇▆▆▆▆ →                ║
-║    Engagement        75    ████████░░  ▅▅▅▆▆▆▆▆ →                ║
-║    Process Qual      74    ███████░░░  ▆▆▆▆▆▆▆▆ →                ║
+║    Alignment         88    █████████░  ▆▆▇▇▇▇▇▇ →                ║
+║    Momentum          83    ████████░░  ▇▇▇▆▆▆▆▆ →                ║
+║    Engagement        75    ████████░░  ▅▅▆▆▆▆▆▆ →                ║
+║    Process Qual      78    ████████░░  ▆▆▆▆▆▆▆▆ →                ║
 ║    Coherence         88    █████████░  ········ →                ║
 ║    Security          86    █████████░  ········ →                ║
 ║    Ecosystem         88    █████████░  ········ →                ║
-║    Capital           72    ███████░░░  ········ →                ║
-║    Automation        94    █████████░  ········ →                ║
+║    Capital           74    ███████░░░  ········ →                ║
+║    Automation        95    ██████████  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 434 ═══════════════════════════╗
-║  Shipped:  5 improvements: rollback retention, archive reportin  ║
+╔══ WHERE WE LEFT OFF  ·  Session 435 ═══════════════════════════╗
+║  Shipped:  5 improvements: small desk-art bundles, phone text c  ║
 ║  Tests:    Source UNVERIFIED: 173/570 steps; 1 failed;…          ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -115,26 +115,26 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  836/1000  (↓3 vs current 839)                       ║
-║  At-risk:    Momentum Δ-3                                        ║
-║  Calibration: MAE 266.8 over last 10 forecasts                   ║
+║  Projected:  848/1000  (↑1 vs current 847)                       ║
+║  All categories forecast stable or rising.                       ║
+║  Calibration: MAE 267.5 over last 10 forecasts                   ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   93  [PRODUCT]      Give the Studio Pulse link more room on th  ║
-║        Give the Studio Pulse link more room on the Changelog an  ║
+║  100  [REVENUE]      Ask the Studio Owner to approve removing t  ║
+║        Ask the Studio Owner to approve removing the 14 bundled   ║
 ║                                                                  ║
-║   90  [PRODUCT]      Studio Ops requests due December 24: stop   ║
-║        Studio Ops requests due December 24: stop desk-art runs   ║
-║                                                                  ║
-║   87  [PRODUCT]      Promote the application: stage 0–6, the Ow  ║
-║        Promote the application: stage 0–6, the Owner's one prod  ║
+║   90  [PRODUCT]      Move the floating Feedback button off "Sig  ║
+║        Move the floating Feedback button off "Sign in to your a  ║
 ║                                                                  ║
 ║   86  [VERIFY]       Promote the application. Needs the Studio   ║
 ║        Promote the application. Needs the Studio Owner to verif  ║
 ║                                                                  ║
-║   84  [PRODUCT]      After the production Worker is live, turn   ║
-║        After the production Worker is live, turn off GitHub Pag  ║
+║   84  [PRODUCT]      Give the Studio Pulse link more room on th  ║
+║        Give the Studio Pulse link more room on the Changelog an  ║
+║                                                                  ║
+║   81  [PRODUCT]      Studio Ops requests due December 24: stop   ║
+║        Studio Ops requests due December 24: stop desk-art runs   ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 434 · active/next Session 435 · 2026-12-23*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 435 · active/next Session 436 · 2026-12-23*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*
