@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-22T22:47:14.632Z",
+  "generatedAt": "2026-12-23T19:35:10.919Z",
   "consumer": "studio-hub",
   "listingMetadata": {
     "hubDescription": "Studio OS migration applied. VaultSparked Discord role live.",
@@ -22,13 +22,12 @@
     }
   },
   "pulse": {
-    "currentSession": 433,
-    "lastUpdated": "2026-12-22",
-    "currentFocus": "Promote the application after the Session 433 Desk hold fix with the Studio Owner signing in once on production; staging signs in with its test account",
-    "nextMilestone": "Release window on December 22: stage 0 reinstalls staging with the renewed key, staging checks run on the test account, the Owner signs in on production between 5 and 6 pm ET, then the production Worker goes live. Then turn off GitHub Pages and propose a simpler release process.",
+    "currentSession": 434,
+    "lastUpdated": "2026-12-23",
+    "currentFocus": "Promote the application once the staging test account can complete a sign-in",
+    "nextMilestone": "The Studio Owner verifies the staging test account's email address, then signs in on production; the release then promotes the application and the Worker.",
     "blockers": [
-      "Production application code stays at 69b4772b1 until the December 22 window; it needs the Studio Owner to sign in once on production.",
-      "Staging data pages fail until stage 0 reinstalls staging with the renewed public key."
+      "Production application code stays at 69b4772b1. The staging test account needs a verified email address, which only the Studio Owner can confirm."
     ],
     "queues": {
       "now": [
@@ -45,9 +44,9 @@
         "[S348][SIL][NEWS/AI/P1] Claim-evidence relationship map + agent critique packet — DONE. Every Desk story now links to a deterministic `critique.json` argument map joining stable fact receipts, stances, predictions, and hash-bound visual evidence. Unsupported claims stay explicitly `unlinked`; orphan cross-references fail closed; no runtime model call is made."
       ],
       "shipped": [
-        "Shipped: Worker source-map check fix, staging sign-in with a test account, Desk release hold, homepage focus list, Hub proxy origin, staging retention, tracked scripts lockfile, staging data key renewal and Worker ec643bf4.",
-        "Tests: 219 staging admission and sign-in tests pass; the full local build check passed on clean checkouts apart from the four screenshot-receipt steps (178, 264, 410, 427) that the release recaptures and two Windows-only archive tests in step 572.",
-        "Deploy: main is at 29130fd123. Production application stays at 69b4772b1 — deferred: the release needs the Studio Owner's one production sign-in, planned for 5–6 pm ET on December 22."
+        "Shipped: 5 improvements: rollback retention, archive reporting, Signal Log phone spacing, staging readback progress, public content on production.",
+        "Tests: E2E 51280933577 769 passed and 56 skipped; Lighthouse 51280933808 and Accessibility 51280933537 passed; 577 local compliance checks and 215 mobile checks passed.",
+        "Deploy: public content is on production (run 51285042139) and candidate a7b888685 is on staging. Application promotion pending — deferred: the staging test account needs its email verified by the Studio Owner."
       ]
     },
     "ignis": {
