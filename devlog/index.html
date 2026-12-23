@@ -47,6 +47,11 @@
   </script>
 
   <style>
+    /* Reserve the 44px Studio Pulse target beside the first lines of the introduction. */
+    @media (max-width: 640px) {
+      .vs-spine .vs-spine-self { padding-inline-end: 44px; text-wrap: balance; }
+    }
+
     /* Dispatch strip — mirrors the homepage rules this page's markup assumes.
        Without them the panel rendered unstyled and the success message was
        permanently visible (S305 CANON-053 capture). */

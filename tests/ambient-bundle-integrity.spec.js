@@ -73,6 +73,34 @@ test.describe('Ambient bundle (S136) — single load + features alive', () => {
   });
 });
 
+test('Signal Log freshness link leaves the introduction readable on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/devlog/', { waitUntil: 'load' });
+  const sigil = page.locator('[data-vs-page-sigil]');
+  const intro = page.locator('[data-vs-spine] .vs-spine-self');
+  await expect(sigil).toBeVisible();
+  await expect(sigil).toHaveAttribute('href', '/studio-pulse/');
+  await expect(intro).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 375, 390, 428]) {
+    await page.setViewportSize({ width, height: 720 });
+    const layout = await intro.evaluate(element => {
+      const target = document.querySelector('[data-vs-page-sigil]').getBoundingClientRect();
+      // Measure the actual lines. The paragraph box includes the space beside the text.
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const lines = [...range.getClientRects()];
+      const overlaps = lines.some(line => line.right > target.left && line.left < target.right &&
+        line.top < target.bottom && line.bottom > target.top);
+      return { lines: lines.length, overlaps, width: target.width, height: target.height };
+    });
+    expect(layout.lines).toBeGreaterThan(0);
+    expect(layout.width).toBeGreaterThanOrEqual(44);
+    expect(layout.height).toBeGreaterThanOrEqual(44);
+    expect.soft(layout.overlaps, `Signal Log text at ${width}px`).toBe(false);
+  }
+});
+
 test.describe('Spark remains reachable without covering mobile content', () => {
   for (const width of [360, 390, 430]) {
     test(`Spark stays in the header and returns focus at ${width}px`, async ({ page, browserName }) => {
