@@ -1,14 +1,14 @@
 ## Session 436 — December 23–24, 2026
 
-Production public content was updated. Content release 51515442037 published candidate 63521a668 (tag release-s436-website-63521a6) at about 05:15 UTC on December 24: 1,559 paths. Application code, unversioned scripts, account pages and the Worker stay at 69b4772b1.
+Production public content was updated twice. Content release 51539769173 published the second candidate 49f4a6329e (tag release-s436-website-49f4a63) at about 08:00 UTC on December 24: 1,559 paths, read back from the origin. Run 51515442037 had published the first candidate 63521a668 at about 05:15 UTC. Application code, unversioned scripts, account pages and the Worker stay at 69b4772b1.
 
-Staging runs the full candidate 63521a668 since 05:05 UTC on December 24. The staging edge can keep an older copy of an unversioned script for up to seven days; add a query string to read the origin. The staging data keys expire on December 29 at 05:47 UTC.
+Staging runs the full second candidate 49f4a6329e since 07:18 UTC on December 24. The staging edge can keep an older copy of an unversioned script for up to seven days; add a query string to read the origin. The staging data keys expire on December 29 at 05:47 UTC.
 
 Live on production now: project and game pages match their IGNIS reading by name and show a neutral line when no reading exists, and most of the site's own words on standing pages use American spelling.
 
 On main and staging, waiting for the application release: the Feedback button steps aside when it would cover a button or link, the Studio Hub calls Claude Haiku 5.5, and the Membership page spelling. The Ask IGNIS source on main names Claude Haiku 5.5, but the deployed function is unchanged everywhere; it needs the price migration and then its own deploy. The migration has not been applied to any database.
 
-After the candidate, main also received two one-line corrections that are not on staging or production yet: the Studio Hub footer names Claude Haiku 5.5, and the subscription confirmation page says "canceled".
+Two one-line corrections made after the first candidate went out in the second: the subscription confirmation page says "canceled" on staging and production, and the Studio Hub footer names Claude Haiku 5.5 on staging only.
 
 The application release did not happen. The staging test account still stops at email verification, checked at 01:39 and again at about 06:10 UTC on December 24.
 

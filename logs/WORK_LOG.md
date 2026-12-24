@@ -1076,3 +1076,7 @@ Not done: the production application is still 69b4772b1. The staging test accoun
 ## Session 436 follow-up (December 24, 2026)
 
 After the closeout, two one-line misses found by the closeout review were corrected on main: the Studio Hub footer label now names Claude Haiku 5.5 (with the Hub cache version raised to 31 and a test that rejects the old name), and the subscription confirmation page says "canceled". The build checks were run again on the change. Neither is on staging or production; the next candidate carries both. The staging test account was checked once more and still stops at email verification.
+
+## Session 436 second candidate (December 24, 2026)
+
+The two corrections made after the first candidate were released in a second one, 49f4a6329e (tag release-s436-website-49f4a63). Local checks on it: unit suite 1,470 tests with 0 failed, whole browser suite 792 passed and 47 skipped, 14 theme sheets reviewed, phone audit reused because no audited file changed. Hosted checks: accessibility and performance passed; the browser run (51533003040) failed once on the games phone screenshot in light theme, at 1.6% against a 1.5% limit, and passed on a re-run. The approved image for that test is stale. Staging deploy 20261224071805 verified 5,009 files. Production content release 51539769173 published 1,559 paths; the readback matched 1,546, with 12 expected redirects and the rewritten build stamp. The application release still waits for the Studio Owner.

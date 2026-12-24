@@ -5,12 +5,13 @@ Audit docs/AUDIT_2026-12-24.json: four of six shipped, two partial. Details: con
 - [x] IGNIS card tests run everywhere; cards match readings by name (f3aa05fac2).
 - [x] Feedback button steps aside from buttons and links (f3aa05fac2); on staging, not production.
 - [x] 37 owed Ark messages answered.
-- [x] Candidate 63521a668 on staging; public content on production (run 51515442037).
+- [x] Second candidate 49f4a6329e on staging; public content on production (run 51539769173).
 - [ ] Partial: American spelling, 558 to 135. Open: seven on legal pages (Studio Owner); the search page list, the subscription page script, one investor message and the contact share image.
 - [ ] Partial: Claude Haiku 5.5. Open: apply the price migration, re-admit the two function files, deploy Ask IGNIS (Studio Owner for production); Studio Ops updates the shared model router.
 - [ ] [BLOCKER] Promote the application. The Studio Owner verifies the staging test account's email once, then signs in on production.
 - [ ] Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts, and turning the desk-art task back on.
 - [ ] [SIL] Clear or version unversioned scripts at the staging edge after a deploy.
+- [ ] [SIL] Replace the stale games phone reference images (they show 1 · 7; the page shows 0 · 8). Run 51533003040 needed a re-run.
 - [ ] [SIL] Keep main green after a landing: run 51518616826 failed receipt ordering after the merge. Land on a skip-CI head or accept generated-only merges.
 - [ ] [SIL] Feedback button: measure once per scroll cycle; return focus after a keyboard submit.
 - [ ] Review notes: card tests compare only four words; tests/micro-feedback.spec.js should accept a hidden button; identity-migration receipt is dated August 26.

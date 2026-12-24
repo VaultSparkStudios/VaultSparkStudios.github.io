@@ -58,39 +58,39 @@ Final score: **84**
 [SIL] Clear or version unversioned scripts at the staging edge after a deploy.
 Why it matters: Clear or version unversioned scripts at the staging edge after a deplo is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Feedback button: measure once per scroll cycle; return focus after a …
-Final score: **78**
+#### 3. [PRODUCT] Replace the stale games phone reference images (they show 1 · 7; the …
+Final score: **81**
+[SIL] Replace the stale games phone reference images (they show 1 · 7; the page shows 0 · 8). Run 51533003040 needed a re-run.
+Why it matters: Replace the stale games phone reference images (they show 1 · 7; the p is open, local, and unblocked — can ship this session.
+
+#### 4. [PRODUCT] Feedback button: measure once per scroll cycle; return focus after a …
+Final score: **75**
 [SIL] Feedback button: measure once per scroll cycle; return focus after a keyboard submit.
 Why it matters: Feedback button: measure once per scroll cycle; return focus after a k is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Review notes: card tests compare only four words; tests/micro-feedbac…
-Final score: **75**
+#### 5. [PRODUCT] Review notes: card tests compare only four words; tests/micro-feedbac…
+Final score: **72**
 Review notes: card tests compare only four words; tests/micro-feedback.spec.js should accept a hidden button; identity-migration receipt is dated August 26.
 Why it matters: Review notes: card tests compare only four words; tests/micro-feedback is open, local, and unblocked — can ship this session.
 
-#### 5. [PRODUCT] Fix the PromoGrind text wrap.
-Final score: **72**
+### LATER
+
+#### 1. [PRODUCT] Fix the PromoGrind text wrap.
+Final score: **69**
 Fix the PromoGrind text wrap.
 Why it matters: Fix the PromoGrind text wrap. is open, local, and unblocked — can ship this session.
 
-### LATER
-
-#### 1. [VERIFY] Keep main green after a landing: run 51518616826 failed receipt order…
-Final score: **71**
+#### 2. [VERIFY] Keep main green after a landing: run 51518616826 failed receipt order…
+Final score: **68**
 [SIL] Keep main green after a landing: run 51518616826 failed receipt ordering after the merge. Land on a skip-CI head or accept generated-only merges.
 Why it matters: Keep main green after a landing: run 51518616826 failed receipt orderi is a 436-session-old carry-forward; verify or close it so it stops polluting the hit list.
 
 First command: `npm run build:check && node scripts/csp-audit.mjs`
 
-#### 2. [PRODUCT] After the production Worker is live, turn off GitHub Pages for the re…
-Final score: **69**
+#### 3. [PRODUCT] After the production Worker is live, turn off GitHub Pages for the re…
+Final score: **66**
 After the production Worker is live, turn off GitHub Pages for the repository (approved).
 Why it matters: After the production Worker is live, turn off GitHub Pages for the rep is open, local, and unblocked — can ship this session.
-
-#### 3. [PRODUCT] After the release, write a proposal to simplify the release process f…
-Final score: **66**
-After the release, write a proposal to simplify the release process for the Owner. Removing a gate needs the Owner's approval.
-Why it matters: After the release, write a proposal to simplify the release process fo is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -142,12 +142,12 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 4. Partial: Claude Haiku 5.5. Open: apply the price migration, re-admit …
 5. Partial: American spelling, 558 to 135. Open: seven on legal pages (S…
 6. Clear or version unversioned scripts at the staging edge after a deploy.
-7. Feedback button: measure once per scroll cycle; return focus after a …
-8. Review notes: card tests compare only four words; tests/micro-feedbac…
-9. Fix the PromoGrind text wrap.
-10. Keep main green after a landing: run 51518616826 failed receipt order…
-11. After the production Worker is live, turn off GitHub Pages for the re…
-12. After the release, write a proposal to simplify the release process f…
+7. Replace the stale games phone reference images (they show 1 · 7; the …
+8. Feedback button: measure once per scroll cycle; return focus after a …
+9. Review notes: card tests compare only four words; tests/micro-feedbac…
+10. Fix the PromoGrind text wrap.
+11. Keep main green after a landing: run 51518616826 failed receipt order…
+12. After the production Worker is live, turn off GitHub Pages for the re…
 
 ## Best Immediate Move
 
