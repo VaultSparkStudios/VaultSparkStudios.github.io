@@ -46,6 +46,30 @@ export function directImports(root, rel, inventory) {
   return [...new Set([...body.matchAll(MODULE_REFERENCE)].map((m) => resolveInventoryReference(rel, m[1], inventory)).filter(Boolean))];
 }
 
+// S472: a selection walks about 1,000 tests that share the same few hundred files, and each walk read them
+// again. What a file refers to is remembered for as long as the caller keeps using the same inventory set.
+const referencesByInventory = new WeakMap();
+function referencesOf(root, rel, inventory) {
+  if (!referencesByInventory.has(inventory)) referencesByInventory.set(inventory, new Map());
+  const known = referencesByInventory.get(inventory), key = `${root}\n${rel}`;
+  if (known.has(key)) return known.get(key);
+  const out = [];
+  let body = null;
+  try { body = fs.readFileSync(path.join(root, rel), 'utf8'); } catch { /* unreadable: it refers to nothing */ }
+  if (body !== null) {
+    for (const match of body.matchAll(MODULE_REFERENCE)) {
+      const resolved = resolveInventoryReference(rel, match[1], inventory);
+      if (resolved) out.push(resolved);
+    }
+    for (const match of body.matchAll(REPO_PATH_REFERENCE)) {
+      const referenced = normalize(match[1]);
+      if (inventory.has(referenced)) out.push(referenced);
+    }
+  }
+  known.set(key, out);
+  return out;
+}
+
 export function declaredSourceDependencies(root, entryRel, inventoryPaths = null) {
   const inventory = inventoryPaths instanceof Set
     ? inventoryPaths
@@ -56,18 +80,7 @@ export function declaredSourceDependencies(root, entryRel, inventoryPaths = null
     const rel = pending.pop();
     if (seen.has(rel) || !inventory.has(rel)) continue;
     seen.add(rel);
-    let body = '';
-    try { body = fs.readFileSync(path.join(root, rel), 'utf8'); } catch { continue; }
-    MODULE_REFERENCE.lastIndex = 0;
-    for (let match; (match = MODULE_REFERENCE.exec(body));) {
-      const resolved = resolveInventoryReference(rel, match[1], inventory);
-      if (resolved && !seen.has(resolved)) pending.push(resolved);
-    }
-    REPO_PATH_REFERENCE.lastIndex = 0;
-    for (let match; (match = REPO_PATH_REFERENCE.exec(body));) {
-      const referenced = normalize(match[1]);
-      if (inventory.has(referenced) && !seen.has(referenced)) pending.push(referenced);
-    }
+    for (const next of referencesOf(root, rel, inventory)) if (!seen.has(next)) pending.push(next);
   }
   return seen;
 }
