@@ -11,6 +11,7 @@ Audit docs/AUDIT_2026-12-24.json: four of six items shipped, two partial.
 - [ ] [BLOCKER] Promote the application. Needs the Studio Owner to verify the staging test account's email address once, then sign in on production.
 - [ ] Ask the Studio Owner to approve removing the 14 bundled desk-art copies and three leftover checkouts, and to turn the desk-art task back on.
 - [ ] [SIL] Clear or version unversioned scripts at the staging edge after a deploy; staging served the old Feedback script from its seven-day cache.
+- [ ] [SIL] Keep main green after a landing: the hosted run on main for the landing merge (51518616826) failed receipt ordering because the merge changed generated files after the reviewed candidate, as it did after the Session 435 landings. Mark the landing head as skip-CI or let the check accept a merge of generated files only.
 - [ ] [SIL] In assets/micro-feedback.js, clear the scroll timer inside the frame callback so the button measures once per cycle, and return focus after a keyboard submit.
 - [ ] Review notes: the card tests compare only the first four words of a reading; tests/micro-feedback.spec.js should accept a hidden Feedback button; the public identity-migration receipt is dated August 26.
 

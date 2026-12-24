@@ -20,6 +20,8 @@ The staging edge kept the old Feedback script after the deploy (seven-day cache 
 
 The push guard caught one stale feed after the merge (`api/proof-aware-projects.json`). Rebuild it with `node scripts/build-proof-aware-projects.mjs`, reseal, then push.
 
+The hosted run on main for the landing merge (51518616826) failed one compliance step, receipt ordering: the screenshot and phone receipts are bound to the tagged candidate, and the merge changed generated files after it. Its browser tests passed, the tagged candidate's runs passed, and production was not touched. The Session 435 landings failed the same way. End a landing push on a skip-CI commit until the check accepts generated-only merges.
+
 The Stop hook deletes `context/.session-lock` whenever a turn ends. Keep a copy and restore it before a staging deploy.
 
 ## Human Action Required
