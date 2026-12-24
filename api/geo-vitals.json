@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-24T06:07:34.117Z",
+  "generatedAt": "2026-12-24T06:41:00.715Z",
   "generatedBy": "scripts/build-geo-vitals.mjs",
   "publicSafe": true,
   "note": "Per-country field vitals from real visits. Countries under 3 samples are bucketed as \"other\" (privacy). Rows under 20 samples are confidence:\"low\" — render those as \"insufficient samples\", not as a measurement. dataWindow reports when the underlying visits actually happened; readers must surface staleness rather than trusting generatedAt.",
@@ -8,19 +8,20 @@
   "confidenceSamples": 20,
   "dataWindow": {
     "firstDay": "2026-05-25",
-    "lastDay": "2026-07-02",
-    "days": 38
+    "lastDay": "2026-12-16",
+    "days": 61
   },
   "countries": [
     {
       "country": "US",
-      "samples": 464,
+      "samples": 504,
       "lcpP75": 992,
       "ttfbP75": 157,
       "confidence": "high",
       "colos": [
         "ATL",
         "BOS",
+        "CDG",
         "CMH",
         "DEN",
         "DFW",
@@ -29,6 +30,7 @@
         "LAX",
         "MCI",
         "ORD",
+        "PDX",
         "SEA",
         "SJC"
       ]
@@ -54,6 +56,16 @@
         "BOM",
         "BOS",
         "SIN"
+      ]
+    },
+    {
+      "country": "BR",
+      "samples": 6,
+      "lcpP75": 1668,
+      "ttfbP75": 538,
+      "confidence": "low",
+      "colos": [
+        "GRU"
       ]
     },
     {
@@ -119,11 +131,21 @@
       ]
     },
     {
+      "country": "VN",
+      "samples": 3,
+      "lcpP75": 610,
+      "ttfbP75": 124,
+      "confidence": "low",
+      "colos": [
+        "SIN"
+      ]
+    },
+    {
       "country": "other",
-      "samples": 21,
-      "lcpP75": 1284,
-      "ttfbP75": 538,
-      "confidence": "high",
+      "samples": 19,
+      "lcpP75": 1408,
+      "ttfbP75": 558,
+      "confidence": "low",
       "colos": [
         "ARN",
         "BOM",
@@ -132,7 +154,6 @@
         "DME",
         "FCO",
         "FRA",
-        "GRU",
         "LIS",
         "MAD",
         "MNL",
