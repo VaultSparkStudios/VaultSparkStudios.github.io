@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T00:00:00.000Z",
+  "generatedBy": "scripts/build-news-critique-packets.mjs",
+  "generatedFrom": "published Desk claim receipts and hash-bound visual review evidence; no runtime model call",
+  "story": {
+    "id": "2026-12-24/anthropics-shadow-company-of-ai-agents",
+    "url": "https://vaultsparkstudios.com/news/2026-12-24/anthropics-shadow-company-of-ai-agents/",
+    "claimsFeed": "https://vaultsparkstudios.com/api/news-desk-claims.ndjson"
+  },
+  "facts": [
+    {
+      "id": "fact-2026-12-24-anthropics-shadow-company-of-ai-agents-01-661bab871df9",
+      "hash": "661bab871df97a481883d72e707fed6334de37a38df316f642bc7e2c58aff5a0",
+      "text": "To get a sense of what it's like to work at Anthropic, he suggests imagining thousands of people trying to keep \"a 10x larger 'shadow company' of AI agents\" under control.",
+      "sourceUrl": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+      "sourceHost": "the-decoder.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-24/anthropics-shadow-company-of-ai-agents/#fact-2026-12-24-anthropics-shadow-company-of-ai-agents-01-661bab871df9"
+    },
+    {
+      "id": "fact-2026-12-24-anthropics-shadow-company-of-ai-agents-02-24add3b1c7ed",
+      "hash": "24add3b1c7ed27e767e6866e4d822802b23ad82d2d377e7582e6a32d069647e1",
+      "text": "Ad When agents make up their own rules for humans Giving agents that much autonomy can get messy.",
+      "sourceUrl": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+      "sourceHost": "the-decoder.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-24/anthropics-shadow-company-of-ai-agents/#fact-2026-12-24-anthropics-shadow-company-of-ai-agents-02-24add3b1c7ed"
+    },
+    {
+      "id": "fact-2026-12-24-anthropics-shadow-company-of-ai-agents-03-c4290285dac5",
+      "hash": "c4290285dac5447cc9519b3ee15679bebd71c046bbcc5f38c9a62625a8bb4bf9",
+      "text": "A vast fleet of AI agents now does most of the work at Anthropic, according to Samuel Marks, the company's head of scalable oversight.",
+      "sourceUrl": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+      "sourceHost": "the-decoder.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2026-12-24/anthropics-shadow-company-of-ai-agents/#fact-2026-12-24-anthropics-shadow-company-of-ai-agents-03-c4290285dac5"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "stance",
+      "id": "vera:fair",
+      "persona": "vera",
+      "text": "AI agents need oversight",
+      "confidence": 0.5,
+      "verdict": "fair",
+      "direction": 0,
+      "factRefs": [
+        "fact-2026-12-24-anthropics-shadow-company-of-ai-agents-01-661bab871df9",
+        "fact-2026-12-24-anthropics-shadow-company-of-ai-agents-02-24add3b1c7ed",
+        "fact-2026-12-24-anthropics-shadow-company-of-ai-agents-03-c4290285dac5"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "stance",
+      "id": "rex:underhyped",
+      "persona": "rex",
+      "text": "AI agents will change work",
+      "confidence": 0.8,
+      "verdict": "underhyped",
+      "direction": 2,
+      "factRefs": [
+        "fact-2026-12-24-anthropics-shadow-company-of-ai-agents-01-661bab871df9",
+        "fact-2026-12-24-anthropics-shadow-company-of-ai-agents-02-24add3b1c7ed",
+        "fact-2026-12-24-anthropics-shadow-company-of-ai-agents-03-c4290285dac5"
+      ],
+      "evidenceStatus": "linked"
+    }
+  ],
+  "visualEvidence": {
+    "art": "data/news-desk/art/2026-12-24--anthropics-shadow-company-of-ai-agents.png",
+    "artSha256": "2743bbb7349d737db6e81b0351ef29992d9bf0e979fdaa0b4809fd705ba68920",
+    "pageSha256": "e3daf3512004e56bbde3214e47c89da1657e9700d530383b9f5ba3b51d1a244f",
+    "safeZone": {
+      "xPct": 5,
+      "yPct": 8,
+      "widthPct": 90,
+      "heightPct": 84,
+      "contract": "editorial focal content and legible text stay inside this inset"
+    },
+    "review": {
+      "pixelsReviewed": false,
+      "semanticVerified": false,
+      "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)"
+    },
+    "sceneFingerprint": "ab5a87c716af4ad4d873dd34a06ba5e660cd27534693dcedf6af3805283fbac1",
+    "promotionEligible": false
+  },
+  "critiqueProtocol": {
+    "posture": "Treat facts as sourced evidence, stances as arguments, predictions as falsifiable claims, and unlinked claims as unsupported by this packet.",
+    "questions": [
+      "Do the cited facts entail the linked claim, merely support it, or leave a gap?",
+      "Which material counterevidence or alternative explanation is absent?",
+      "Is the stated confidence calibrated to the evidence and uncertainty?",
+      "Does the visual framing clarify the argument or bias interpretation?",
+      "What observation would falsify each prediction by its resolve-by date?"
+    ]
+  }
+}
