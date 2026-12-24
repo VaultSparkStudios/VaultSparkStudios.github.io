@@ -124,17 +124,17 @@
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   95  [REVENUE]      Ask the Studio Owner to approve removing t  ║
-║        Ask the Studio Owner to approve removing the 14 bundled   ║
+║   95  [REVENUE]      Studio Owner: approve removing 14 bundled   ║
+║        Studio Owner: approve removing 14 bundled desk-art copie  ║
 ║                                                                  ║
-║   85  [AI]           Partial: Claude Haiku 5.5. The Studio Hub   ║
-║        Partial: Claude Haiku 5.5. The Studio Hub callers are mo  ║
+║   90  [PRODUCT]      Promote the application. The Studio Owner   ║
+║        Promote the application. The Studio Owner verifies the s  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Partial: American spelling. The check went  ║
-║        Partial: American spelling. The check went from 558 to 1  ║
+║   85  [AI]           Partial: Claude Haiku 5.5. Open: apply the  ║
+║        Partial: Claude Haiku 5.5. Open: apply the price migrati  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Clear or version unversioned scripts at th  ║
-║        Clear or version unversioned scripts at the staging edge  ║
+║   84  [PRODUCT]      Partial: American spelling, 558 to 135. Op  ║
+║        Partial: American spelling, 558 to 135. Open: seven on l  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

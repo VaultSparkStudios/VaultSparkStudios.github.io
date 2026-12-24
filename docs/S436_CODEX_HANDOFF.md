@@ -15,7 +15,7 @@ State on December 24, 06:00 UTC: released. Candidate `63521a668` (tag `release-s
 1. Project voice card tests run everywhere (they were skipped on hosted runs). The card no longer shows a status it was not given.
 2. The feedback button steps aside when it would cover a link, button or field, and returns afterwards.
 3. American spelling in page sources, standing pages, the Desk author and the pages generated from them: 558 findings down to 135, of which 124 are published story text left on purpose.
-4. Claude Haiku 5.5 in the Ask IGNIS source and the Studio Hub callers. The function is deployed nowhere yet, and the Hub footer label still names Haiku 4.5. The migration `supabase/migrations/20261224010000_ignis_haiku_5_5_price.sql` is not applied to any database.
+4. Claude Haiku 5.5 in the Ask IGNIS source and the Studio Hub callers. The function is deployed nowhere yet. The Hub footer label was corrected on main after the candidate. The migration `supabase/migrations/20261224010000_ignis_haiku_5_5_price.sql` is not applied to any database.
 5. Thirty-seven owed Ark threads answered and their states recorded.
 
 ## Next

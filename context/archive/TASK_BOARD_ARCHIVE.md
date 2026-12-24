@@ -1860,3 +1860,10 @@ Completed S47–S61 tasks: [verbatim history](archive/TASK_BOARD_ARCHIVE.md#s418
 
 - [x] Restore complete Desk history, verify staging continuity, push main, and read back production.
 - [x] Add Discovery reporting on substantive findings and redesign the Vault dashboard and tabs.
+
+
+<!-- rotated 2026-12-24 · sessions < 434 · 1 block(s) -->
+
+## Session 433 follow-up (December 22, 2026)
+
+- [x] Prevent a Desk job from publishing during a hold longer than 330 minutes (cf778b11).

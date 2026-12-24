@@ -1072,3 +1072,7 @@ Checks: the unit suite passed (1,470 tests: 1,464 passed, 5 skipped, 1 to-do, 0 
 Release: candidate 63521a668 went to staging at 05:05 UTC on December 24 after about an hour of waiting for a busy host. The production content release (run 51515442037) published 1,559 paths; a separate readback matched 1,546 files, found 12 expected redirects and the one build stamp the workflow rewrites. Main is e8b8095af1.
 
 Not done: the production application is still 69b4772b1. The staging test account needs its email verified by the Studio Owner.
+
+## Session 436 follow-up (December 24, 2026)
+
+After the closeout, two one-line misses found by the closeout review were corrected on main: the Studio Hub footer label now names Claude Haiku 5.5 (with the Hub cache version raised to 31 and a test that rejects the old name), and the subscription confirmation page says "canceled". The build checks were run again on the change. Neither is on staging or production; the next candidate carries both. The staging test account was checked once more and still stops at email verification.

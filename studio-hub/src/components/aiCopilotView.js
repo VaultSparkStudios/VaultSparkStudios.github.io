@@ -344,7 +344,7 @@ export function renderAiCopilotView(state) {
 
         <!-- Model info -->
         <div style="text-align:center; padding:8px; font-size:10px; color:var(--muted); flex-shrink:0;">
-          Powered by Claude Haiku 4.5 — responses use live studio data as context
+          Powered by Claude Haiku 5.5 — responses use live studio data as context
         </div>
       </div>
     </div>

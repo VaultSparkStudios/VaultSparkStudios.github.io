@@ -8,7 +8,9 @@ Live on production now: project and game pages match their IGNIS reading by name
 
 On main and staging, waiting for the application release: the Feedback button steps aside when it would cover a button or link, the Studio Hub calls Claude Haiku 5.5, and the Membership page spelling. The Ask IGNIS source on main names Claude Haiku 5.5, but the deployed function is unchanged everywhere; it needs the price migration and then its own deploy. The migration has not been applied to any database.
 
-The application release did not happen. The staging test account still stops at email verification, checked at 01:39 UTC on December 24.
+After the candidate, main also received two one-line corrections that are not on staging or production yet: the Studio Hub footer names Claude Haiku 5.5, and the subscription confirmation page says "canceled".
+
+The application release did not happen. The staging test account still stops at email verification, checked at 01:39 and again at about 06:10 UTC on December 24.
 
 ## Session 435 — December 23, 2026
 

@@ -275,6 +275,7 @@ test('S436 no edge function or Hub caller names the older Haiku model', () => {
     const src = read(rel);
     assert.match(src, /shortRequestBody\(/, `${rel} builds its request through the shared module`);
     assert.doesNotMatch(src, /model:\s*["']claude-/, `${rel} names a model of its own`);
+    assert.doesNotMatch(src, /Haiku 4\.5/, `${rel} still shows the older Haiku name`);
   }
   assert.match(read('studio-hub/sw.js'), /"\.\/src\/utils\/claudeModel\.js"/, 'the new module is available offline');
 });

@@ -1,19 +1,19 @@
 ## Session 436 — December 23–24, 2026
 
-Audit docs/AUDIT_2026-12-24.json: four of six items shipped, two partial.
+Audit docs/AUDIT_2026-12-24.json: four of six shipped, two partial. Details: context/LATEST_HANDOFF.md.
 
-- [x] The IGNIS card tests read the published feed and run everywhere, and cards match a reading by name (f3aa05fac2).
-- [x] The Feedback button steps aside when it would cover a button or link, at every phone width tested (f3aa05fac2). On staging; reaches production with the application release.
-- [x] Thirty-seven messages from other projects answered through Ark, each with a recorded state.
-- [x] Candidate 63521a668 released to staging, and its public content to production (run 51515442037).
-- [ ] Partial: American spelling. The check went from 558 to 135: 124 in published stories, persona lists and the archive and three in the Director's Report, all left as written; seven on the legal pages (Studio Owner); and one missed line on the subscription confirmation page ("cancelled", from scripts/generate-news-pages.mjs). Not counted by the check and still open: the search page's built-in list, one investor-page message and the contact share image.
-- [ ] Partial: Claude Haiku 5.5. The Studio Hub callers are moved on main and staging; the Ask IGNIS source is moved on main, and the deployed function is unchanged. Still open: the Hub footer still reads "Powered by Claude Haiku 4.5" (studio-hub/src/components/aiCopilotView.js); apply supabase/migrations/20261224010000_ignis_haiku_5_5_price.sql, then deploy Ask IGNIS (Studio Owner approval for production); re-admit the two function files in config/isolated-staging-admission.json; Studio Ops updates the shared model router.
-- [ ] [BLOCKER] Promote the application. Needs the Studio Owner to verify the staging test account's email address once, then sign in on production.
-- [ ] Ask the Studio Owner to approve removing the 14 bundled desk-art copies and three leftover checkouts, and to turn the desk-art task back on.
-- [ ] [SIL] Clear or version unversioned scripts at the staging edge after a deploy; staging served the old Feedback script from its seven-day cache.
-- [ ] [SIL] Keep main green after a landing: the hosted run on main for the landing merge (51518616826) failed receipt ordering because the merge changed generated files after the reviewed candidate, as it did after the Session 435 landings. Mark the landing head as skip-CI or let the check accept a merge of generated files only.
-- [ ] [SIL] In assets/micro-feedback.js, clear the scroll timer inside the frame callback so the button measures once per cycle, and return focus after a keyboard submit.
-- [ ] Review notes: the card tests compare only the first four words of a reading; tests/micro-feedback.spec.js should accept a hidden Feedback button; the public identity-migration receipt is dated August 26.
+- [x] IGNIS card tests run everywhere; cards match readings by name (f3aa05fac2).
+- [x] Feedback button steps aside from buttons and links (f3aa05fac2); on staging, not production.
+- [x] 37 owed Ark messages answered.
+- [x] Candidate 63521a668 on staging; public content on production (run 51515442037).
+- [ ] Partial: American spelling, 558 to 135. Open: seven on legal pages (Studio Owner); the search page list, the subscription page script, one investor message and the contact share image.
+- [ ] Partial: Claude Haiku 5.5. Open: apply the price migration, re-admit the two function files, deploy Ask IGNIS (Studio Owner for production); Studio Ops updates the shared model router.
+- [ ] [BLOCKER] Promote the application. The Studio Owner verifies the staging test account's email once, then signs in on production.
+- [ ] Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts, and turning the desk-art task back on.
+- [ ] [SIL] Clear or version unversioned scripts at the staging edge after a deploy.
+- [ ] [SIL] Keep main green after a landing: run 51518616826 failed receipt ordering after the merge. Land on a skip-CI head or accept generated-only merges.
+- [ ] [SIL] Feedback button: measure once per scroll cycle; return focus after a keyboard submit.
+- [ ] Review notes: card tests compare only four words; tests/micro-feedback.spec.js should accept a hidden button; identity-migration receipt is dated August 26.
 
 ## Session 435 — December 23, 2026
 
@@ -24,11 +24,9 @@ Audit docs/AUDIT_2026-12-23.json: four of five items shipped.
 - [x] A read-only command reports whether the staging test account can sign in (scripts/check-stage-test-account.mjs).
 - [x] Interrupted clean-checkout runs are listed and can be removed when they hold no unique work.
 - [x] Public content released to staging and production (run 51437499845).
-- [ ] [BLOCKER] Promote the application. Needs the Studio Owner to verify the staging test account's email address once, then sign in on production.
-- [ ] Ask the Studio Owner to approve removing the 14 bundled desk-art copies and three leftover checkouts, and to turn the desk-art task back on.
+- [x] Blocker and desk-art approvals carried to Session 436.
 - [x] [SIL] Move the floating Feedback button off "Sign in to your account" on the Invite page at phone widths (Session 436, f3aa05fac2).
 - [x] [SIL] Refresh the local IGNIS voices file or point its five browser tests at the published copy; hosted checks skip them (Session 436, f3aa05fac2).
-
 ## Session 434 — December 22–23, 2026 (recovered record)
 
 Audit docs/AUDIT_2026-12-22.json: two of three items shipped.
@@ -37,14 +35,8 @@ Audit docs/AUDIT_2026-12-22.json: two of three items shipped.
 - [x] Report missing staging archives (81611ddb4d).
 - [x] Keep Signal Log text clear of the Studio Pulse link on phones (5dfac525e3).
 - [x] Publish the current public content to production (run 51285042139).
-- [ ] [BLOCKER] Promote the application. Needs the Studio Owner to verify the staging test account's email address once, then sign in on production.
-- [ ] Give the Studio Pulse link more room on the Changelog and Community pages at small widths, and fix the PromoGrind text wrap.
-- [ ] Studio Ops requests due December 24: stop desk-art runs keeping a full copy each time, list the saved copies, then turn the paused task back on.
-
-## Session 433 follow-up (December 22, 2026)
-
-- [x] Prevent a Desk job from publishing during a hold longer than 330 minutes (cf778b11).
-
+- [x] Blocker carried to Session 436; phone clearance and desk-art storage done in Session 435 (e505ade19d).
+- [ ] Fix the PromoGrind text wrap.
 ## Session 433 — December 20–22, 2026
 
 Waves 1–6 done. Production application promotion not done.
@@ -56,7 +48,7 @@ Waves 1–6 done. Production application promotion not done.
 - [x] Studio Hub proxy reads from the Cloudflare Pages deploy (goes live with the next production Worker).
 - [x] Renew the 7-day staging data keys (new expiry 2026-12-29 05:47 UTC) and re-pin the staging Worker ec643bf4.
 - [x] Remove 22 stopped leftover staging containers (owner-approved).
-- [ ] [BLOCKER] Promote the application: stage 0–6, the Owner's one production sign-in (planned 5–6 pm ET, December 22), production Worker. Stage 0 also reinstalls staging with the renewed public key.
+- [x] Blocker carried to Session 436.
 - [ ] After the production Worker is live, turn off GitHub Pages for the repository (approved).
 - [ ] After the release, write a proposal to simplify the release process for the Owner. Removing a gate needs the Owner's approval.
 - [ ] Renew the staging data keys before 2026-12-29 05:47 UTC.
@@ -64,25 +56,22 @@ Waves 1–6 done. Production application promotion not done.
 - [ ] Review follow-ups: alert when a held art dispatch is cancelled; check Pages relative redirects through the Hub proxy; keep the pre-rollback build after a staging rollback; fix the staging-tmp-retention comment about --apply-prepared.
 - [ ] [SIL] Deploy the staging Worker only through the release operator; block the plain staging deploy when an operator receipt is pinned.
 - [ ] [SIL] Make the staging data key renewal one reusable command with the census bound and consumer count read from live inventory.
-
 ## Session 432 — December 20, 2026
 
 Waves 1–9 done. Application promotion not done.
 
 - [x] Storefront contract and its check, Projects filter, one-row header, paused panels, load and screenshot commands, Desk symbols, content release.
-- [ ] [BLOCKER] Promote the application after both portal journeys pass on staging; repeat them on production. Needs a fresh candidate, one calm window between Desk publications and two owner sign-ins.
+- [x] Blocker carried to Session 436.
 - [ ] Answer four storefront questions: keep or remove Voidfall, The Exodus and VaultSpark Forge, and the homepage order. Owner decision.
 - [ ] Answer Studio Ops on the shared Supabase dependencies (Ark 01K9SB04).
-- [ ] [SIL] Run the whole browser suite locally before tagging.
+- [x] [SIL] Run the whole browser suite locally before tagging (done in Session 436).
 - [ ] [SIL] Make tests read project counts and statuses from the registry.
-
 ## Session 431 — December 19, 2026
 
 - [x] Statistics alarm, IGNIS projection, screenshot position and content release. Its load check, Linux screenshots, header row, CSP probe and merged build items were finished in Session 432.
 - [ ] Get a quiet period from StatVault image builds before the next window.
 - [ ] Retire old staging search containers. Each candidate adds one.
 - [ ] Stop the games and membership phone screenshots from needing a retry.
-
 ## Session 429 — December 17, 2026
 
 - [x] Lead each Desk story with an independent Studio report and keep the short recap apart from it.
@@ -698,7 +687,6 @@ Completed historical checkpoint preserved in [handoff archive](HANDOFF_ARCHIVE.m
   **DONE S340 — verified in CI.** Run `33705213412` on `b5420deb3` completed **success** with BOTH jobs green (`e2e: success`, `compliance: success`). The eight runs before the fix died at ~1m30s in the smoke pre-gate without ever reaching the suite; the two runs after the pre-gate fix reached it and reported `e2e: success` at ~10.5 minutes while `compliance` still failed on `build-intelligence-budget` drift — the second wave the pre-gate had been masking — and this run is the first with both green. Original text follows. S340 fixed it at the root and proved it locally: the smoke went 12 checks to 26 with 0 failures, and all eight previously-stranded specs pass (26 passed / 0 failed against the preview). But the workflow itself had been red on eight consecutive pushes, and the proof that it is fixed is a green run on GitHub -- which had not happened at closeout. Check `gh run list --workflow="E2E Test Suite"`. If it is still red, read the failing step before touching anything: the pre-gate is no longer the failure point, so anything red now is a consumer that was masked for 17 hours and has not yet been seen.
 
 - [x] **[S340][OBS/P3] `check-postbuild-ordering --check` reports `unmeasured` in CI and always will.** S347: actual postbuild lifecycle now produces a schema-bound trace. Exact complete-HTML hash observations gate later writes; ordinary/no-op reads are retained without invented dataflow. 38/38 focused tests; final build pending.
-
 
 - [ ] **[S337][SEC/P1] The Trusted Types enforce blocker is LOAD ORDER, and it is measured.** `ambient-core.bundle.js` installs the TT `default` policy that the site's ~167 legacy `innerHTML` sinks depend on, and its own comment says it "MUST load before any sink usage" — but ambient-core is not the first script on the page. Measured across 137 built pages in S337: **31 sink-bearing client assets load before it**, led by `pwa-nav.js` (81 pages) and `pwa-install.js` (72). Report-Only hides this; enforcement throws. This is the concrete blocker the board has been recording as "stale soak evidence" — both are true, only this one names a defect. The repair hoists the policy installer ahead of every sink-bearing asset, which rewrites the head of every page and invalidates every hash-bound receipt at once, so it needs its own session and its own reseal budget, not a rider on a deploy. Re-measure with the scan in D-S337.3 before and after. (D-S337.3)
 
