@@ -1,6 +1,6 @@
 # Session 436 handoff
 
-State on December 24, 03:40 UTC: four audit items are committed locally (`f3aa05fac2`, merged with remote data in `182d644234`) and tested. Nothing is pushed yet. The audit is `docs/AUDIT_2026-12-24.json`; the order of work is `docs/IMPLEMENT_PLAN.md`.
+State on December 24, 06:00 UTC: released. Candidate `63521a668` (tag `release-s436-website-63521a6`) is on staging since 05:05 UTC and its public content is on production (run 51515442037, 1,559 paths, read back from the production origin). Main is `e8b8095af1` plus the closeout commit. Production application code stays at `69b4772b1`. The audit is `docs/AUDIT_2026-12-24.json`; the order of work is `docs/IMPLEMENT_PLAN.md`; the session record is `context/LATEST_HANDOFF.md`.
 
 ## Tested on the candidate
 
@@ -15,14 +15,16 @@ State on December 24, 03:40 UTC: four audit items are committed locally (`f3aa05
 1. Project voice card tests run everywhere (they were skipped on hosted runs). The card no longer shows a status it was not given.
 2. The feedback button steps aside when it would cover a link, button or field, and returns afterwards.
 3. American spelling in page sources, standing pages, the Desk author and the pages generated from them: 558 findings down to 135, of which 124 are published story text left on purpose.
-4. Claude Haiku 5.5 in Ask IGNIS and the Studio Hub. The migration `supabase/migrations/20261224010000_ignis_haiku_5_5_price.sql` is not applied to any database.
-5. Thirty-six owed Ark threads answered and their states recorded. The Haiku 5.5 thread gets its reply once the change is on main.
+4. Claude Haiku 5.5 in the Ask IGNIS source and the Studio Hub callers. The function is deployed nowhere yet, and the Hub footer label still names Haiku 4.5. The migration `supabase/migrations/20261224010000_ignis_haiku_5_5_price.sql` is not applied to any database.
+5. Thirty-seven owed Ark threads answered and their states recorded.
 
 ## Next
 
-- Seal the candidate, capture and review screenshots, tag, run hosted checks, deploy to staging, then release public content to production and merge to main.
+- Run `node scripts/check-stage-test-account.mjs`. If it says ready, prepare an application candidate; if it still names the email, ship content only with the scripts in `.cache/s436/rel/`.
 - A production content release carries pages, feeds and fingerprinted scripts. It does not carry the feedback button script, the Studio Hub, the Ask IGNIS function or the membership page; those wait for an application release.
-- Session lock copy: `.cache/s436/session-lock.copy`. Release scripts: `.cache/s436/rel/`.
+- Hosted checks on the tag passed: E2E 51505218688, Lighthouse 51505234366, Accessibility 51505247921. 215 mobile checks passed locally.
+- The staging edge kept the old feedback script after the deploy (seven-day cache on unversioned scripts). Read the origin with a query string.
+- All 37 owed Ark threads are answered, including the Haiku 5.5 thread (reply 01KAJ8KJH1B561E240D7CF7B28).
 
 ## Waiting for the Studio Owner
 

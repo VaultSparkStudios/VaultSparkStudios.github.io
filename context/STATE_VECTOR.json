@@ -1,12 +1,12 @@
 {
   "vectorVersion": "1.0",
-  "generatedAt": "2026-12-22",
-  "generatedAtMs": 1797920208573,
-  "session": 433,
-  "vectorHash": "343eee4c76f23d39",
-  "silTotal": 837,
+  "generatedAt": "2026-12-24",
+  "generatedAtMs": 1798090670266,
+  "session": 436,
+  "vectorHash": "fcfb0f1b9bde5454",
+  "silTotal": 853,
   "silMax": 1000,
-  "silAvg3": 837.7,
+  "silAvg3": 846.3,
   "velocity": null,
   "debt": "flat",
   "runway": "N/A",
@@ -25,16 +25,15 @@
   "genome": "23/25",
   "ignisScore": 44809,
   "ignisGrade": "FORGE",
-  "ignisAgeDays": 2,
+  "ignisAgeDays": 4,
   "name": "VaultSparkStudios.github.io",
   "slug": "vaultsparkstudios-website",
   "type": "website",
   "lifecycle": "deployed",
-  "nextMilestone": "Release window on December 22: stage 0 reinstalls staging with the renewed key, staging checks run on the test account, the Owner signs in on production between 5 and 6 pm ET, then the production Worker goes live. Then turn off GitHub Pages and propose a simpler release process.",
-  "currentFocus": "Promote the application on December 22 with the Studio Owner signing in once on production; staging signs in with its test account",
-  "lastShipped": "Worker source-map check fix, staging sign-in with a test account, Desk release hold, homepage focus list, Hub proxy origin, staging retention, tracked scripts lockfile, staging data key renewal and Worker ec643bf4.",
+  "nextMilestone": "The Studio Owner verifies the staging test account's email address, then signs in on production; the release then promotes the application and the Worker.",
+  "currentFocus": "Promote the application once the staging test account can complete a sign-in",
+  "lastShipped": "4 improvements: project cards match IGNIS readings by name with tests that run everywhere, the Feedback button steps aside from buttons and links, 37 owed messages answered, public content on production. Two more are partial: American spelling (558 down to 135) and the move to Claude Haiku 5.5 (on main and staging).",
   "blockers": [
-    "Production application code stays at 69b4772b1 until the December 22 window; it needs the Studio Owner to sign in once on production.",
-    "Staging data pages fail until stage 0 reinstalls staging with the renewed public key."
+    "Production application code stays at 69b4772b1. The staging test account needs a verified email address, which only the Studio Owner can confirm."
   ]
 }

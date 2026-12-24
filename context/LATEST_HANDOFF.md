@@ -1,4 +1,37 @@
-# Latest handoff — Session 435
+# Latest handoff — Session 436
+
+## Where We Left Off (Session 436)
+
+- Shipped: 4 improvements: project cards match IGNIS readings by name with tests that run everywhere, the Feedback button steps aside from buttons and links, 37 owed messages answered, public content on production. Two more are partial: American spelling (558 down to 135) and the move to Claude Haiku 5.5 (Studio Hub on main and staging; Ask IGNIS in source only).
+- Tests: E2E 51505218688, Lighthouse 51505234366 and Accessibility 51505247921 passed on the tag. Locally the unit suite passed (1,470 tests, 0 failed), the whole browser suite passed (792 passed, 47 skipped, 0 failed) and 215 mobile checks passed.
+- Deploy: candidate 63521a668 is on staging and its public content is on production (run 51515442037). Application promotion pending — deferred: the staging test account needs its email verified by the Studio Owner.
+
+## Session 436 — December 23–24, 2026
+
+Intent: a full arc at the highest quality, a direct push to main, and full deployment to staging and production. Outcome: partial. Main (e8b8095af1), staging and production content are done. The production application is not.
+
+**Next session:** run `node scripts/check-stage-test-account.mjs`. If it says ready, prepare a new application candidate with the tools in `.cache/s434/sixth` (port them to the new session lock and re-pin Node 26.15.1). Build and test it within one UTC day. If it still names the email, ship content only with the tools in `.cache/s436/rel` (prep, captures, evidence, tag and hosted checks, staging, lane rehearsal, readback, land).
+
+The application release carries three things production does not have yet: the Feedback button fix (`assets/micro-feedback.js`), the Studio Hub's Claude Haiku 5.5 callers, and the Membership page spelling. Fix two small misses in that candidate: the Hub footer still reads "Powered by Claude Haiku 4.5" (`studio-hub/src/components/aiCopilotView.js`), and the subscription confirmation page still says "cancelled" (`scripts/generate-news-pages.mjs`). Ask IGNIS is separate and is deployed nowhere yet: apply `supabase/migrations/20261224010000_ignis_haiku_5_5_price.sql` first, re-admit the two function files in `config/isolated-staging-admission.json` with its own tool, then deploy the function. None of that was run on any database.
+
+The staging host was busy for an hour (other projects' image builds, then slow disk). The deploy script sends nothing while the host is busy, so a retry loop is safe: `.cache/s436/rel/stage-retry.sh`. Do not run a script that rewrites a tracked file while it waits; `scripts/lib/skill-profile.mjs` rewrites `.cache/project-profile.json` and stopped the loop until that file was restored.
+
+The staging edge kept the old Feedback script after the deploy (seven-day cache on unversioned scripts, no purge step on staging). Read the origin with a query string. Production purges released addresses in its workflow.
+
+The push guard caught one stale feed after the merge (`api/proof-aware-projects.json`). Rebuild it with `node scripts/build-proof-aware-projects.mjs`, reseal, then push.
+
+The Stop hook deletes `context/.session-lock` whenever a turn ends. Keep a copy and restore it before a staging deploy.
+
+## Human Action Required
+
+- [ ] **Staging test account email** — in your usual Chrome, open https://staging.obeliskgate.com/auth/email as `website-staging-test`, choose Send, and open the link that arrives. About 2 minutes. This is needed once.
+- [ ] **Production sign-in** — about 5 minutes with your authenticator, once staging checks pass.
+- [ ] **Claude Haiku 5.5 on production** — approve applying the price migration to the production database and then deploying Ask IGNIS.
+- [ ] **Legal page spelling** — approve changing seven British spellings on the DMCA, subscription terms, cookies, privacy and terms pages.
+- [ ] **Desk-art copies** — approve removing 14 saved copies and three leftover checkouts. Their unique files are bundled and restore-tested in `.cache/desk-art-staging`.
+- [ ] **Desk-art task** — approve turning "VaultSpark Desk Art (nightly)" back on.
+
+## Previous handoff — Session 435
 
 ## Where We Left Off (Session 435)
 
@@ -13,22 +46,3 @@ Intent: a full arc, a direct push to main, and full deployment to staging and pr
 **Next session:** run `node scripts/check-stage-test-account.mjs`. If it says ready, prepare a new application candidate with the tools in `.cache/s434/sixth` (port them to the new session lock and re-pin Node 26.15.1, which replaced 24.22.3 on this computer on December 23). Build and test it within one UTC day. If it still names the email, ship content only.
 
 The Stop hook deletes `context/.session-lock` whenever a turn ends. Keep a copy and restore it before a staging deploy.
-
-## Human Action Required
-
-- [ ] **Staging test account email** — in your usual Chrome, open https://staging.obeliskgate.com/auth/email as `website-staging-test`, choose Send, and open the link that arrives. About 2 minutes. This is needed once.
-- [ ] **Production sign-in** — about 5 minutes with your authenticator, once staging checks pass.
-- [ ] **Desk-art copies** — approve removing 14 saved copies and three leftover checkouts. Their unique files are bundled and restore-tested in `.cache/desk-art-staging`.
-- [ ] **Desk-art task** — approve turning "VaultSpark Desk Art (nightly)" back on.
-
-## Previous handoff — Session 434
-
-## Where We Left Off (Session 434)
-
-- Shipped: 5 improvements: rollback retention, archive reporting, Signal Log phone spacing, staging readback progress, public content on production.
-- Tests: E2E 51280933577 769 passed and 56 skipped; Lighthouse 51280933808 and Accessibility 51280933537 passed; 577 local compliance checks and 215 mobile checks passed.
-- Deploy: public content is on production (run 51285042139) and candidate a7b888685 is on staging. Application promotion pending — deferred: the staging test account needs its email verified by the Studio Owner.
-
-## Session 434 — December 22–23, 2026
-
-Intent: a full arc, a direct push to main, and full deployment to staging and production. Outcome: partial. The Codex session ended without a closeout; Session 435 wrote this record from its commits and its local handoff (`.cache/s434/HANDOFF.md`).

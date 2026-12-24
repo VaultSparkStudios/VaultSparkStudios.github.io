@@ -1318,3 +1318,15 @@ Staging's static install still carries the previous public key, so data pages on
 
 - [ ] **Production sign-in** — be at this computer between 5 and 6 pm ET on December 22 for about 5 minutes; enter the authenticator code in the Chrome window the release opens.
 - [ ] **This computer must be on** from about 1 pm ET on December 22 for the release to run.
+
+## Previous handoff — Session 434
+
+## Where We Left Off (Session 434)
+
+- Shipped: 5 improvements: rollback retention, archive reporting, Signal Log phone spacing, staging readback progress, public content on production.
+- Tests: E2E 51280933577 769 passed and 56 skipped; Lighthouse 51280933808 and Accessibility 51280933537 passed; 577 local compliance checks and 215 mobile checks passed.
+- Deploy: public content is on production (run 51285042139) and candidate a7b888685 is on staging. Application promotion pending — deferred: the staging test account needs its email verified by the Studio Owner.
+
+## Session 434 — December 22–23, 2026
+
+Intent: a full arc, a direct push to main, and full deployment to staging and production. Outcome: partial. The Codex session ended without a closeout; Session 435 wrote this record from its commits and its local handoff (`.cache/s434/HANDOFF.md`).

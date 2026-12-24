@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-24 (last closed Session 435; active/next Session 436) -->
-<!-- semantic-freshness: hash=389066a05d8b4e03 next=436 silSession=435 silScore=847 handoff=435 tests=- -->
+<!-- generated-at: 2026-12-24 (last closed Session 436; active/next Session 437) -->
+<!-- semantic-freshness: hash=1da073891c6d9ce0 next=437 silSession=436 silScore=853 handoff=436 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 435 · active/next Session 436 · generated 2026-12-24.
+> **Fast-boot brief** — last closed Session 436 · active/next Session 437 · generated 2026-12-24.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,12 +15,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 436 · 2026-12-24 · FOUNDER MODE                         ║
+║  Session 437 · 2026-12-24 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S?) - WHAT SHIPPED ════════════════════════════╗
-║  Desk-art storage fixed, phone introductions cleared, and publi  ║
+║  Feedback button steps aside, project cards match IGNIS reading  ║
 ║  Tests  —                                                        ║
 ║  Deploy —                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -41,28 +41,28 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    847/1000   ████████████████████░░░░   85%                     ║
-║    SIL v3.0  ·  Avg3: 841  ·  Velocity 0↑                        ║
-║    Last active: 1d  ·  Last closeout: 1d  ·  (active = newest…   ║
+║    853/1000   ████████████████████░░░░   85%                     ║
+║    SIL v3.0  ·  Avg3: 846.3  ·  Velocity 0↑                      ║
+║    Last active: 0d  ·  Last closeout: 0d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  ↑  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
-║    Dev Health        92    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Alignment         88    █████████░  ▆▆▇▇▇▇▇▇ →                ║
-║    Momentum          83    ████████░░  ▇▇▇▆▆▆▆▆ →                ║
-║    Engagement        75    ████████░░  ▅▅▆▆▆▆▆▆ →                ║
-║    Process Qual      78    ████████░░  ▆▆▆▆▆▆▆▆ →                ║
-║    Coherence         88    █████████░  ········ →                ║
+║    Dev Health        93    █████████░  ▇▇▇▇▇▇▇▇ →                ║
+║    Alignment         88    █████████░  ▆▇▇▇▇▇▇▇ →                ║
+║    Momentum          83    ████████░░  ▇▇▆▆▆▆▆▆ →                ║
+║    Engagement        75    ████████░░  ▅▆▆▆▆▆▆▆ →                ║
+║    Process Qual      80    ████████░░  ▆▆▆▆▆▆▆▆ →                ║
+║    Coherence         90    █████████░  ········ →                ║
 ║    Security          86    █████████░  ········ →                ║
-║    Ecosystem         88    █████████░  ········ →                ║
+║    Ecosystem         89    █████████░  ········ →                ║
 ║    Capital           74    ███████░░░  ········ →                ║
 ║    Automation        95    ██████████  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 435 ═══════════════════════════╗
-║  Shipped:  5 improvements: small desk-art bundles, phone text c  ║
+╔══ WHERE WE LEFT OFF  ·  Session 436 ═══════════════════════════╗
+║  Shipped:  4 improvements: project cards match IGNIS readings b  ║
 ║  Tests:    Source UNVERIFIED: 173/570 steps; 1 failed;…          ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -115,26 +115,26 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  848/1000  (↑1 vs current 847)                       ║
-║  All categories forecast stable or rising.                       ║
-║  Calibration: MAE 267.5 over last 10 forecasts                   ║
+║  Projected:  853/1000  (→0 vs current 853)                       ║
+║  At-risk:    Momentum Δ-3                                        ║
+║  Calibration: MAE 267.6 over last 10 forecasts                   ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║  100  [REVENUE]      Ask the Studio Owner to approve removing t  ║
-║        Ask the Studio Owner to approve removing the 14 bundled   ║
-║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Move the floating Feedback button off "Sig  ║
-║        Move the floating Feedback button off "Sign in to your a  ║
+║   95  [REVENUE]      Ask the Studio Owner to approve removing t  ║
+║        Ask the Studio Owner to approve removing the 14 bundled   ║
 ║                                                                  ║
-║   86  [VERIFY]       Promote the application. Needs the Studio   ║
-║        Promote the application. Needs the Studio Owner to verif  ║
+║   85  [AI]           Partial: Claude Haiku 5.5. The Studio Hub   ║
+║        Partial: Claude Haiku 5.5. The Studio Hub callers are mo  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Give the Studio Pulse link more room on th  ║
-║        Give the Studio Pulse link more room on the Changelog an  ║
+║   84  [PRODUCT]      Partial: American spelling. The check went  ║
+║        Partial: American spelling. The check went from 558 to 1  ║
+║                                                                  ║
+║   84  [PRODUCT]      Clear or version unversioned scripts at th  ║
+║        Clear or version unversioned scripts at the staging edge  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 435 · active/next Session 436 · 2026-12-24*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 436 · active/next Session 437 · 2026-12-24*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

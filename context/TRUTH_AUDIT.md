@@ -1,3 +1,7 @@
+## Session 436 truth refresh — December 24, 2026
+
+Production application is 69b4772b1. Production public content comes from 63521a668 (content release 51515442037, 1,559 paths, read back from Cloudflare Pages on December 24 at about 05:20 UTC) plus later Desk editions. Staging runs the whole of 63521a668 since 05:05 UTC on December 24. Main is e8b8095af1. The staging test account stops at email verification, observed on December 24 at 01:39 UTC. The Feedback button fix, the Studio Hub's Claude Haiku 5.5 callers and the Membership page spelling are on main and staging only. The Haiku 5.5 price migration is applied to no database, and the deployed Ask IGNIS function is unchanged.
+
 ## Session 434 truth refresh (recovered, December 23, 2026)
 
 Production application is 69b4772b1. Public content comes from a7b888685 plus later Desk editions. Staging runs a7b888685 plus the same Desk editions. The staging test account passes its authenticator step and stops at email verification, observed again on December 23 at 19:25 UTC. The S434 record was written in Session 435.

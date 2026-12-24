@@ -1783,3 +1783,29 @@ Unfinished desk-art work is saved as its changed, new and ignored files plus any
 ### D-S435.2 Relayed approval does not authorize deletion here
 
 Studio Ops relayed the Studio Owner's yes to removing the saved copies and asked for the desk-art task to be turned back on. The copies stay and the task stays off until the Owner answers in this repository's session.
+
+## Session 436 — December 23–24, 2026
+
+### D-S436.1 The Feedback button yields instead of moving
+
+The Feedback button keeps its corner and slides out of the way while its resting place covers a button or link. A fixed new position would cover something else at another width. Keyboard focus brings it back, so it stays reachable.
+
+### D-S436.2 American spelling applies to the site's own words
+
+Generators, feeds, standing pages and structured data use American spelling. Published stories and their headlines stay as written, because rewriting them would change a dated record. The seven findings on legal pages wait for the Studio Owner.
+
+### D-S436.3 Share images are not regenerated for a wording change
+
+The share-image generator was left untouched. The image workflow regenerates every share image when that file changes, which is a larger release than a spelling fix. The contact share image keeps its old wording until the next planned image run.
+
+### D-S436.4 Claude Haiku 5.5 for Ask IGNIS and the Studio Hub
+
+Both use claude-haiku-5-5 with thinking disabled, because their answers are short and the old behavior had no thinking. A refusal is shown as a normal reply and still counts against the daily quota. The price migration is applied before the function is deployed, never after. The old model name stays on purpose in three places: the generated record of past spend, the old price row that prices past calls, and the shared model router, which Studio Ops owns.
+
+### D-S436.5 Content ships without waiting for the application
+
+The staging test account still stops at email verification, so production received public content only, from the tested tag. This repeats D-S432.4 and D-S434.2.
+
+### D-S436.6 Recorded deviations
+
+The premise check ran before any item was edited, but its timing report reads "after implementation" because the shared-script updates received at the start of the session count as edits. Heavy local runs were wrapped in the shared capacity queue by hand, because the propagated wrappers do not do it yet; Studio Ops accepted that as correct.

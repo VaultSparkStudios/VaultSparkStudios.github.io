@@ -1,3 +1,19 @@
+## Session 436 — December 23–24, 2026
+
+Audit docs/AUDIT_2026-12-24.json: four of six items shipped, two partial.
+
+- [x] The IGNIS card tests read the published feed and run everywhere, and cards match a reading by name (f3aa05fac2).
+- [x] The Feedback button steps aside when it would cover a button or link, at every phone width tested (f3aa05fac2). On staging; reaches production with the application release.
+- [x] Thirty-seven messages from other projects answered through Ark, each with a recorded state.
+- [x] Candidate 63521a668 released to staging, and its public content to production (run 51515442037).
+- [ ] Partial: American spelling. The check went from 558 to 135: 124 in published stories, persona lists and the archive and three in the Director's Report, all left as written; seven on the legal pages (Studio Owner); and one missed line on the subscription confirmation page ("cancelled", from scripts/generate-news-pages.mjs). Not counted by the check and still open: the search page's built-in list, one investor-page message and the contact share image.
+- [ ] Partial: Claude Haiku 5.5. The Studio Hub callers are moved on main and staging; the Ask IGNIS source is moved on main, and the deployed function is unchanged. Still open: the Hub footer still reads "Powered by Claude Haiku 4.5" (studio-hub/src/components/aiCopilotView.js); apply supabase/migrations/20261224010000_ignis_haiku_5_5_price.sql, then deploy Ask IGNIS (Studio Owner approval for production); re-admit the two function files in config/isolated-staging-admission.json; Studio Ops updates the shared model router.
+- [ ] [BLOCKER] Promote the application. Needs the Studio Owner to verify the staging test account's email address once, then sign in on production.
+- [ ] Ask the Studio Owner to approve removing the 14 bundled desk-art copies and three leftover checkouts, and to turn the desk-art task back on.
+- [ ] [SIL] Clear or version unversioned scripts at the staging edge after a deploy; staging served the old Feedback script from its seven-day cache.
+- [ ] [SIL] In assets/micro-feedback.js, clear the scroll timer inside the frame callback so the button measures once per cycle, and return focus after a keyboard submit.
+- [ ] Review notes: the card tests compare only the first four words of a reading; tests/micro-feedback.spec.js should accept a hidden Feedback button; the public identity-migration receipt is dated August 26.
+
 ## Session 435 — December 23, 2026
 
 Audit docs/AUDIT_2026-12-23.json: four of five items shipped.
@@ -9,8 +25,8 @@ Audit docs/AUDIT_2026-12-23.json: four of five items shipped.
 - [x] Public content released to staging and production (run 51437499845).
 - [ ] [BLOCKER] Promote the application. Needs the Studio Owner to verify the staging test account's email address once, then sign in on production.
 - [ ] Ask the Studio Owner to approve removing the 14 bundled desk-art copies and three leftover checkouts, and to turn the desk-art task back on.
-- [ ] [SIL] Move the floating Feedback button off "Sign in to your account" on the Invite page at phone widths.
-- [ ] [SIL] Refresh the local IGNIS voices file or point its five browser tests at the published copy; hosted checks skip them.
+- [x] [SIL] Move the floating Feedback button off "Sign in to your account" on the Invite page at phone widths (Session 436, f3aa05fac2).
+- [x] [SIL] Refresh the local IGNIS voices file or point its five browser tests at the published copy; hosted checks skip them (Session 436, f3aa05fac2).
 
 ## Session 434 — December 22–23, 2026 (recovered record)
 

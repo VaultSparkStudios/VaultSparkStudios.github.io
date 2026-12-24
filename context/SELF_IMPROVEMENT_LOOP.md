@@ -8,12 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 8 totals): 829 · 829 · 838 · 835 · 840 · 837 · 839 · 847
-Avgs — 3: 841.0 | 5: 839.6 | 10: 834.7 | Longer windows unmeasured
+Sparkline (last 8 totals): 829 · 838 · 835 · 840 · 837 · 839 · 847 · 853
+Avgs — 3: 846.3 | 5: 843.2 | 10: 837.6 | Longer windows unmeasured
 Velocity trend: ↑ | Protocol velocity: → | Debt: →
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-23 | Session 435 | Total: 847/1000
-  └ Desk-art storage fixed and public content released. Application promotion remains open.
+Last session: 2026-12-24 | Session 436 | Total: 853/1000
+  └ Feedback button, card tests, owed messages and public content released. Application promotion remains open.
 ─────────────────────────────────────────────────────────────────────
 <!-- rolling-status-end -->
 
@@ -2920,3 +2920,37 @@ Score remains 837. Review caught a wait limit that allowed early publication. Te
 
 1. Have the Stop hook clear the session lock only when a closeout has run, so a turn that ends mid-session keeps it. High probability.
 2. Check the closeout brief before captures start, so a missing record cannot cost a second capture run. High probability.
+
+## Session 436 — December 23–24, 2026
+
+**Total:** 853/1000
+
+| Category | Score |
+|---|---|
+| Dev Health | 93 |
+| Creative Alignment | 88 |
+| Momentum | 83 |
+| Engagement | 75 |
+| Process Quality | 80 |
+| Cross-Repo Coherence | 90 |
+| Security Posture | 86 |
+| Ecosystem Integration | 89 |
+| Capital Efficiency | 74 |
+| Automation Coverage | 95 |
+
+**Why the scores moved:** Dev Health +1, because the whole browser suite passed with no failures and seven tests that hosted checks used to skip now run. Process Quality +2, because one tag was enough and an independent review found four real faults before release. Cross-Repo Coherence +2, because 37 owed messages were answered. Ecosystem Integration +1 for the model move. Engagement and Capital Efficiency did not move: the Feedback button fix and the cheaper model are not on production yet.
+
+**Top win:** the Feedback button no longer covers the buttons people came to press, and the tests that prove it cannot pass without testing.
+
+**Top gap:** the production application is still 69b4772b1. The remaining step belongs to the Studio Owner. Three finished changes wait behind it.
+
+**Intent outcome:** Partial. Main, staging and production content are done. The application promotion is not.
+
+**Brainstorm**
+
+1. Clear or version unversioned scripts at the staging edge after a deploy, so staging shows the script that was just deployed. High probability.
+2. Have the staging deploy wait for a calm host by itself and report how long it waited. Medium probability.
+3. Make read-only profile commands stop rewriting a tracked cache file. Medium probability.
+4. Fingerprint the Feedback script so it can ship with public content. Medium probability; it changes which lane the file belongs to, so it needs a release-rule review.
+
+**Committed to the task board:** item 1, and the two small Feedback button follow-ups from the review.

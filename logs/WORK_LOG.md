@@ -1050,3 +1050,25 @@ All 14 saved desk-art copies were bundled (1.4 GB in total) and each bundle was 
 The candidate was captured twice, because the missing Session 434 closeout brief had to be committed after the first captures. The staging deploy waited about 20 minutes for a calm host while another project built images. The session lock disappeared once, removed by the Stop hook at the end of a turn, and was restored from a copy after checking that no other session was in this repository.
 
 Production run 51437499845 published 1,558 paths. A separate readback from Cloudflare Pages matched 1,552 files, found the five expected redirects, and one build stamp that the workflow rewrites. Five phone checks passed on the live site.
+
+## Session 436 — December 23–24, 2026
+
+A full arc: start, a fresh audit of six items, implementation, release and closeout.
+
+The audit chose six items. Four shipped: the IGNIS card tests, the Feedback button, the owed messages and the release. Two are partial: American spelling and the move to Claude Haiku 5.5.
+
+Project and game cards now find their IGNIS reading by name, show no status when the feed has none, and show a neutral line when no reading exists. Their seven tests read the committed feed, so they run on every computer and in hosted checks instead of being skipped.
+
+The Feedback button now slides away when its resting place covers a button or link, and comes back for keyboard focus. An independent review found four faults in the first version (an open panel left it pinned, a coarse measuring grid, a focus rule that kept it visible after a tap, and tests that could pass without testing). All four were fixed and a second review passed. Ten browser tests cover five phone widths.
+
+American spelling: the check went from 558 findings to 135. The site's own words changed in generators, feeds and about 21 standing pages, including structured data on three pages. Published stories and headlines were left as written. One line on the subscription confirmation page was missed and is on the task board. A change to the share-image generator was reverted because the image workflow would have regenerated every share image on push.
+
+Claude Haiku 5.5: Ask IGNIS and every Studio Hub caller name the new model, with the new prices, thinking disabled for short answers, no sampling settings, and a refusal handled as a normal reply. The facts were checked against the live Claude documentation on December 23. One real Studio Hub call returned text. The price migration was written and not applied, and the Ask IGNIS function was not deployed anywhere. The closeout review found one visible Hub label that still names the old model; it is on the task board.
+
+Thirty-seven messages from other projects were answered through Ark and each has a recorded state. Two faults in shared scripts were reported to Studio Ops, which accepted both.
+
+Checks: the unit suite passed (1,470 tests: 1,464 passed, 5 skipped, 1 to-do, 0 failed). The whole browser suite passed on a local preview (792 passed, 47 skipped, 0 failed). Build checks passed after the screenshot and phone receipts were regenerated. 215 mobile checks passed. Six changed pages were captured in seven themes on desktop and phone, and reviewed. Hosted E2E, Lighthouse and Accessibility passed on the tag.
+
+Release: candidate 63521a668 went to staging at 05:05 UTC on December 24 after about an hour of waiting for a busy host. The production content release (run 51515442037) published 1,559 paths; a separate readback matched 1,546 files, found 12 expected redirects and the one build stamp the workflow rewrites. Main is e8b8095af1.
+
+Not done: the production application is still 69b4772b1. The staging test account needs its email verified by the Studio Owner.
