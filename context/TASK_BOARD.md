@@ -7,8 +7,8 @@ Audit docs/AUDIT_2026-12-24.json: four of six shipped, two partial. Details: con
 - [x] 37 owed Ark messages answered.
 - [x] Second candidate 49f4a6329e on staging; public content on production (run 51539769173).
 - [ ] Partial: American spelling, 558 to 135. Open: seven on legal pages (Studio Owner); the search page list, the subscription page script, one investor message and the contact share image.
-- [ ] Partial: Claude Haiku 5.5. Open: apply the price migration, re-admit the two function files, deploy Ask IGNIS (Studio Owner for production); Studio Ops updates the shared model router.
-- [ ] [BLOCKER] Promote the application. The Studio Owner verifies the staging test account's email once, then signs in on production.
+- [ ] Partial: Claude Haiku 5.5. The Studio Hub callers are done. The Ask IGNIS function change and its price migration were taken out of main on December 24 and wait on branch `s436-ask-ignis-haiku-5-5`: an application release proves the function source against what production runs, so the function needs its own release (Studio Owner approves the production migration and deploy). Studio Ops updates the shared model router.
+- [ ] [BLOCKER] Promote the application. The staging test account's email is verified (December 24). Open: prepare the candidate, install it on staging, then the Studio Owner signs in on production.
 - [ ] Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts, and turning the desk-art task back on.
 - [ ] [SIL] Clear or version unversioned scripts at the staging edge after a deploy.
 - [ ] [SIL] Replace the stale games phone reference images (they show 1 · 7; the page shows 0 · 8). Run 51533003040 needed a re-run.
