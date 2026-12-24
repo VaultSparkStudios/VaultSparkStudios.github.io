@@ -34,11 +34,22 @@ import {
   HAIKU_MODEL,
   MODEL_FALLBACKS,
   MODEL_PRICES,
+  REFUSAL_REPLY,
   SONNET_MODEL,
   estimateUsd,
   modelRequestExtras,
   priceKeyFor,
+  replyTextOf,
+  replyTokenCap,
 } from '../supabase/functions/_shared/modelPricing.ts';
+import {
+  DECLINED_MESSAGE,
+  HAIKU_MODEL as HUB_HAIKU_MODEL,
+  SHORT_REPLY_FIELDS,
+  readReply,
+  shortRequestBody,
+  startWithUserTurn,
+} from '../studio-hub/src/utils/claudeModel.js';
 import { WORKER_CSP, PAGE_CSP } from '../config/csp-policy.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -153,7 +164,7 @@ test('S368 tokenMeter: cap check honours failClosed on read error and exception'
 
 test('S368 models: current IDs, retired fallbacks gone, beta header dropped', () => {
   assert.equal(SONNET_MODEL, 'claude-sonnet-5-5');
-  assert.equal(HAIKU_MODEL, 'claude-haiku-4-5-20251001');
+  assert.equal(HAIKU_MODEL, 'claude-haiku-5-5');
   assert.deepEqual([...MODEL_FALLBACKS], [HAIKU_MODEL]);
   for (const rel of ['supabase/functions/ask-ignis/index.ts', 'supabase/functions/semantic-search/index.ts']) {
     const src = read(rel);
@@ -170,9 +181,10 @@ test('S368 ask-ignis system blocks: one cached static prefix, per-request data u
   assert.match(src, /\[pageContextBlock, memoryBlock, profileBlock\]/);
 });
 
-test('S368 Sonnet 5.5 requests keep thinking at its lowest setting; other models send nothing extra', () => {
+test('S368 Sonnet 5.5 and Haiku 5.5 requests turn thinking down; other models send nothing extra', () => {
   assert.deepEqual(modelRequestExtras('claude-sonnet-5-5'), { thinking: { type: 'between_tools' } });
-  assert.deepEqual(modelRequestExtras(HAIKU_MODEL), {});
+  assert.deepEqual(modelRequestExtras(HAIKU_MODEL), { thinking: { type: 'disabled' } });
+  assert.deepEqual(modelRequestExtras('claude-haiku-4-5-20251001'), {});
   assert.deepEqual(modelRequestExtras('claude-sonnet-4-6'), {});
 });
 
@@ -184,10 +196,20 @@ test('S368 price table: per-model pricing, SQL and TS mirror agree', () => {
   assert.equal(estimateUsd('claude-sonnet-5-5', { cache_read_input_tokens: 1_000_000 }), 0.10);
   assert.equal(priceForModel('claude-sonnet-5-5').cacheRead, 0.10);
   assert.equal(priceForModel('claude-sonnet-5').cacheRead, 0.20, 'the older Sonnet generation retains its own price');
-  assert.equal(estimateUsd(HAIKU_MODEL, usage), 6);
+  assert.equal(priceKeyFor(HAIKU_MODEL), 'claude-haiku-5-5');
+  // Usage recorded against the older Haiku keeps its own price.
+  assert.equal(estimateUsd('claude-haiku-4-5-20251001', usage), 6);
+  // Haiku 5.5: a prompt of up to 100,000 tokens is $0.10 in and $0.50 out per million.
+  const short = { input_tokens: 100_000, output_tokens: 1_000_000, cache_read_input_tokens: 0 };
+  assert.equal(Number(estimateUsd(HAIKU_MODEL, short).toFixed(6)), 0.51);
+  assert.equal(Number(estimateUsd(HAIKU_MODEL, { cache_read_input_tokens: 100_000 }).toFixed(6)), 0.001);
+  assert.equal(Number(estimateUsd(HAIKU_MODEL, { cache_creation_input_tokens: 80_000 }).toFixed(6)), 0.01);
+  // One token over, counting cached input, and every rate is five times higher.
+  const long = { input_tokens: 60_000, cache_read_input_tokens: 40_001, output_tokens: 1_000_000 };
+  assert.equal(Number(estimateUsd(HAIKU_MODEL, long).toFixed(6)), Number((5 * (60_000 * 0.10 + 40_001 * 0.01 + 1_000_000 * 0.50) / 1_000_000).toFixed(6)));
   assert.equal(estimateUsd('mystery-model', usage), 18);
 
-  const sql = read('supabase/migrations/20261123044000_ignis_sonnet_cache_price.sql');
+  const sql = read('supabase/migrations/20261224010000_ignis_haiku_5_5_price.sql');
   const rows = [
     ['claude-sonnet-5-5', MODEL_PRICES['claude-sonnet-5-5']],
     ['claude-haiku-4-5', MODEL_PRICES['claude-haiku-4-5']],
@@ -197,8 +219,96 @@ test('S368 price table: per-model pricing, SQL and TS mirror agree', () => {
     const re = new RegExp(`like '%${model}%' then\\s+v_in_rate := ${p.input.toFixed(2)}; v_out_rate := ${p.output.toFixed(2)};\\s*v_read_rate := ${p.cacheRead.toFixed(2)}; v_write_rate := ${p.cacheWrite.toFixed(2)};`);
     assert.match(sql, re, `SQL price row for ${model} must match modelPricing.ts`);
   }
+  const haiku = MODEL_PRICES['claude-haiku-5-5'];
+  assert.deepEqual(haiku, { input: 0.10, output: 0.50, cacheRead: 0.01, cacheWrite: 0.125, longPrompt: { overTokens: 100_000, times: 5 } });
+  assert.match(sql, /like '%claude-haiku-5-5%' then\s+v_in_rate := 0\.10; v_out_rate := 0\.50; v_read_rate := 0\.01; v_write_rate := 0\.125;/, 'SQL price row for Haiku 5.5 must match modelPricing.ts');
+  assert.match(sql, /\+ greatest\(coalesce\(p_cache_create, 0\), 0\) > 100000 then\s+v_in_rate := v_in_rate \* 5; v_out_rate := v_out_rate \* 5;\s+v_read_rate := v_read_rate \* 5; v_write_rate := v_write_rate \* 5;/, 'SQL long-prompt rate card must match modelPricing.ts');
+  assert.ok(sql.indexOf("'%claude-haiku-5-5%'") < sql.indexOf("'%claude-haiku-4-5%'"), 'both Haiku rows present');
   assert.match(sql, /p_model\s+text\s+default null/);
   assert.match(sql, /revoke execute on function public\.increment_ignis_meter\(text, bigint, bigint, bigint, bigint, text\) from anon;/);
+});
+
+// ── haiku-5-5-move (S436) ───────────────────────────────────────────────────
+
+test('S436 Haiku 5.5 replies get 40 percent more room; other models keep their cap', () => {
+  assert.equal(replyTokenCap(HAIKU_MODEL, 512), 717);
+  assert.equal(replyTokenCap(HAIKU_MODEL, 256), 359);
+  assert.equal(replyTokenCap('claude-sonnet-5-5', 512), 512);
+  assert.equal(replyTokenCap('claude-haiku-4-5-20251001', 512), 512);
+});
+
+test('S436 reply text is read by block type, and a declined reply is answered and never cached', () => {
+  assert.equal(replyTextOf([{ type: 'thinking', thinking: '', signature: 'x' }, { type: 'text', text: ' Hello ' }]), 'Hello');
+  assert.equal(replyTextOf([{ type: 'thinking', thinking: 'not for the visitor', text: 'nor this' }]), '');
+  assert.equal(replyTextOf(undefined), '');
+  assert.ok(REFUSAL_REPLY.length > 20);
+  const src = read('supabase/functions/ask-ignis/index.ts');
+  assert.match(src, /max_tokens: replyTokenCap\(model, interviewMode \? INTERVIEW_MAX_TOKENS : 512\)/);
+  assert.match(src, /const refused = claudeJson\.stop_reason === 'refusal';/);
+  assert.match(src, /replyTextOf\(claudeJson\.content\) \|\| \(refused \? REFUSAL_REPLY : ''\)/);
+  assert.match(src, /if \(cacheEligible && reply && !refused\)/, 'declined reply is not cached');
+  assert.match(src, /if \(cacheEligible && finalReply && !refused\)/, 'declined stream is not cached');
+  assert.match(src, /obj\.delta\?\.stop_reason === 'refusal'/, 'the stream watches for a decline');
+  assert.match(src, /obj\.delta\?\.type === 'text_delta'/, 'only text deltas build the reply');
+  assert.doesNotMatch(src, /temperature|top_p|top_k|budget_tokens/, 'no setting Haiku 5.5 rejects');
+});
+
+test('S436 no edge function or Hub caller names the older Haiku model', () => {
+  for (const rel of [
+    'supabase/functions/ask-ignis/index.ts',
+    'studio-hub/src/utils/aiPrescriptions.js',
+    'studio-hub/src/components/aiCopilotView.js',
+    'studio-hub/src/components/globalSearch.js',
+    'studio-hub/src/events/settingsEvents.js',
+  ]) {
+    const src = read(rel);
+    assert.doesNotMatch(src, /claude-haiku-4-5/, `${rel} still names the older Haiku`);
+    assert.doesNotMatch(src, /content\?\.\[0\]|content\[0\]/, `${rel} reads the first block by position`);
+    assert.doesNotMatch(src, /temperature|top_p|top_k|budget_tokens/, `${rel} sends a setting Haiku 5.5 rejects`);
+  }
+  for (const rel of [
+    'studio-hub/src/utils/aiPrescriptions.js',
+    'studio-hub/src/components/aiCopilotView.js',
+    'studio-hub/src/components/globalSearch.js',
+    'studio-hub/src/events/settingsEvents.js',
+  ]) {
+    const src = read(rel);
+    assert.match(src, /shortRequestBody\(/, `${rel} builds its request through the shared module`);
+    assert.doesNotMatch(src, /model:\s*["']claude-/, `${rel} names a model of its own`);
+  }
+  assert.match(read('studio-hub/sw.js'), /"\.\/src\/utils\/claudeModel\.js"/, 'the new module is available offline');
+});
+
+test('S436 Hub requests: Haiku 5.5, thinking off, no rejected fields, user turn first', () => {
+  assert.equal(HUB_HAIKU_MODEL, 'claude-haiku-5-5');
+  assert.equal(HUB_HAIKU_MODEL, HAIKU_MODEL, 'the Hub and the edge functions name the same model');
+  const body = shortRequestBody({ maxTokens: 170, messages: [{ role: 'user', content: 'Hi' }] });
+  assert.deepEqual(body, {
+    model: 'claude-haiku-5-5',
+    max_tokens: 170,
+    thinking: { type: 'disabled' },
+    messages: [{ role: 'user', content: 'Hi' }],
+  });
+  const chat = shortRequestBody({ maxTokens: 840, stream: true, system: 'S', messages: body.messages });
+  assert.equal(chat.stream, true);
+  assert.equal(chat.system, 'S');
+  assert.equal('stream' in shortRequestBody({ maxTokens: 1, messages: [], stream: false }), false);
+  assert.deepEqual(SHORT_REPLY_FIELDS, { thinking: { type: 'disabled' } });
+
+  const window = startWithUserTurn([{ role: 'assistant', content: 'a' }, { role: 'user', content: 'q' }, { role: 'assistant', content: 'b' }]);
+  assert.deepEqual(window.map((m) => m.role), ['user', 'assistant']);
+  assert.deepEqual(startWithUserTurn(null), []);
+});
+
+test('S436 Hub replies: text by type, a decline reported as a decline', () => {
+  assert.deepEqual(
+    readReply({ stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: ' Ship it. ' }] }),
+    { text: 'Ship it.', refused: false },
+  );
+  assert.deepEqual(readReply({ stop_reason: 'refusal', content: [] }), { text: '', refused: true });
+  assert.deepEqual(readReply({ stop_reason: 'max_tokens', content: [{ type: 'thinking', thinking: '' }] }), { text: '', refused: false });
+  assert.deepEqual(readReply(null), { text: '', refused: false });
+  assert.match(DECLINED_MESSAGE, /declined/);
 });
 
 // ── definer-rpc-caller-trust ────────────────────────────────────────────────

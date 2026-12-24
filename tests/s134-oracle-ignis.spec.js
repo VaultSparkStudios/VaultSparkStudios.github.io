@@ -9,41 +9,66 @@ const path = require('node:path');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const IS_LOCAL = /localhost|127\.0\.0\.1/.test(BASE);
 
-// ignis/output/ is gitignored — absent on CI; skip IGNIS-block tests when missing
-const VOICES_PATH = path.join(__dirname, '..', 'ignis', 'output', 'project-voices.json');
-const IGNIS_OUTPUT_PRESENT = fs.existsSync(VOICES_PATH);
+// The widget reads the committed public feed (api/ecosystem-state.json), so
+// these tests do too. They need no private IGNIS output and run wherever the
+// repository is checked out. (They used to read ignis/output/project-voices.json,
+// which is gitignored: hosted runs skipped all seven and nothing tested the card.)
+const FEED = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'api', 'ecosystem-state.json'), 'utf8'));
+const feedRow = (slug) => FEED.projects.find((p) => p.slug === slug) || null;
+// The card rewrites a few studio words before display; compare on the opening
+// words of the reading, which that rewrite leaves alone in every published row.
+const opening = (text) => String(text || '').split(/\s+/).slice(0, 4).join(' ');
+const STATUS_LABEL = { sparked: /Sparked/, forge: /In The Forge/, vaulted: /Vaulted/ };
+
+async function openCard(page, url) {
+  await page.goto(`${BASE}${url}`, { waitUntil: 'load' });
+  const block = page.locator('.ignis-project-block').first();
+  await expect(block).toBeVisible();
+  await expect(block.locator('.ignis-block-quote p')).toBeVisible({ timeout: 8000 });
+  return block;
+}
 
 test.describe('IGNIS project block widget', () => {
-  test('renders on /games/solara/ with voice quote', async ({ page }) => {
-    if (!IGNIS_OUTPUT_PRESENT) test.skip(true, 'ignis/output/project-voices.json is gitignored — absent on CI');
-    await page.goto(`${BASE}/games/solara/`, { waitUntil: 'load' });
-    const block = page.locator('.ignis-project-block').first();
-    await expect(block).toBeVisible();
-    // The widget mounts asynchronously; wait for hydration
-    await expect(block.locator('.ignis-block-quote p')).toBeVisible({ timeout: 6000 });
-    await expect(block.locator('.ignis-block-eyebrow')).toContainText(/IGNIS · Living Flame Intelligence/i);
-    await expect(block.locator('.ignis-block-pill')).toContainText(/SPARKED|FORGE|VAULTED/);
-    // Voice text should be non-trivial
-    const quote = await block.locator('.ignis-block-quote p').textContent();
-    expect((quote || '').length).toBeGreaterThan(30);
+  test('shows the published reading and status on /games/solara/', async ({ page }) => {
+    const row = feedRow('solara');
+    expect(row, 'the public feed lists Solara').toBeTruthy();
+    const block = await openCard(page, '/games/solara/');
+    await expect(block.locator('.ignis-block-quote p')).toContainText(opening(row.voice));
+    await expect(block.locator('.ignis-block-pill')).toContainText(STATUS_LABEL[String(row.vaultStatus).toLowerCase()]);
+    await expect(block.locator('.ignis-block-quote footer')).toContainText('IGNIS');
   });
 
-  test('renders on /projects/ideaforge/ and exposes canonical Visit-live link', async ({ page }) => {
-    if (!IGNIS_OUTPUT_PRESENT) test.skip(true, 'ignis/output/project-voices.json is gitignored — absent on CI');
-    await page.goto(`${BASE}/projects/ideaforge/`, { waitUntil: 'load' });
-    const block = page.locator('.ignis-project-block').first();
-    await expect(block).toBeVisible();
-    await expect(block.locator('.ignis-block-quote p')).toBeVisible({ timeout: 6000 });
-    const live = block.locator('.ignis-block-live');
-    if (await live.count()) {
-      const href = await live.first().getAttribute('href');
-      expect(href).toMatch(/^https?:\/\//);
-      expect(href).not.toMatch(/app-dun-six-76\.vercel\.app/);
+  test('a page named differently from the feed still gets its own row', async ({ page }) => {
+    // "The Scriptorium" on the page is "Scriptorium" in the feed; "Living Protocol"
+    // on the page is "The Living Protocol" in the feed, under another slug.
+    for (const [url, slug] of [['/projects/scriptorium/', 'scriptorium'], ['/projects/the-living-protocol/', 'living-protocol']]) {
+      const row = feedRow(slug);
+      expect(row, `the public feed lists ${slug}`).toBeTruthy();
+      const block = await openCard(page, url);
+      await expect(block.locator('.ignis-block-quote p'), url).toContainText(opening(row.voice));
+      await expect(block.locator('.ignis-block-pill'), url).toContainText(STATUS_LABEL[String(row.vaultStatus).toLowerCase()]);
     }
   });
 
+  test('a project the feed leaves out shows no status and says so plainly', async ({ page }) => {
+    // The public feed omits some projects on purpose. Their cards must not
+    // present a guessed status as an IGNIS reading.
+    test.skip(Boolean(feedRow('ideaforge')), 'the feed now lists IdeaForge; the reading tests cover it');
+    const block = await openCard(page, '/projects/ideaforge/');
+    await expect(block.locator('.ignis-block-pill')).toHaveCount(0);
+    await expect(block.locator('.ignis-block-quote p')).toHaveText('IGNIS has not published a reading for IdeaForge yet.');
+  });
+
+  test('/projects/ideaforge/ exposes a canonical Visit-live link', async ({ page }) => {
+    const block = await openCard(page, '/projects/ideaforge/');
+    const live = block.locator('.ignis-block-live');
+    await expect(live).toHaveCount(1);
+    const href = await live.first().getAttribute('href');
+    expect(href).toMatch(/^https:\/\//);
+    expect(href).not.toMatch(/app-dun-six-76\.vercel\.app/);
+  });
+
   test('no migrated vercel host appears anywhere on /projects/ideaforge/', async ({ page }) => {
-    if (!IGNIS_OUTPUT_PRESENT) test.skip(true, 'ignis/output/project-voices.json is gitignored — absent on CI');
     test.setTimeout(60_000);
     await page.goto(`${BASE}/projects/ideaforge/`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
     const html = await page.content();
@@ -51,7 +76,6 @@ test.describe('IGNIS project block widget', () => {
   });
 
   test('no /vorn/ or /velaxis/ dead internal CTA appears', async ({ page }) => {
-    if (!IGNIS_OUTPUT_PRESENT) test.skip(true, 'ignis/output/project-voices.json is gitignored — absent on CI');
     for (const slug of ['vorn', 'velaxis']) {
       await page.goto(`${BASE}/projects/${slug}/`, { waitUntil: 'domcontentloaded' });
       const ctas = page.locator(`a[href="/${slug}/"]`);
@@ -59,43 +83,16 @@ test.describe('IGNIS project block widget', () => {
     }
   });
 
-  test('voice quote on /games/solara/ is visitor-readable with personality', async ({ page }) => {
-    if (!IGNIS_OUTPUT_PRESENT) test.skip(true, 'ignis/output/project-voices.json is gitignored — absent on CI');
-    test.setTimeout(45_000);
-    await page.goto(`${BASE}/games/solara/`, { waitUntil: 'load' });
-    const quote = await page.locator('.ignis-project-block .ignis-block-quote p').first().textContent({ timeout: 8000 });
-
-    // Curator voice must NOT contain dev-coded IGNIS jargon
-    expect(quote).not.toMatch(/regime|surprise score|coverage \d+%|cycle\b|cohort|pillar authority/i);
-
-    // Must reference the project's distinct character or a visitor-facing metric
-    expect(quote.length).toBeGreaterThan(80);
-    expect(quote).toMatch(/sun|public act|shared|world|resting|sit|run|brightness|dim/i);
-  });
-
-  test('voice quotes carry tone metadata', async ({ page }) => {
-    if (!IGNIS_OUTPUT_PRESENT) test.skip(true, 'ignis/output/project-voices.json is gitignored — absent on CI');
-    await page.goto(`${BASE}/games/solara/`, { waitUntil: 'load' });
-    const footer = await page.locator('.ignis-project-block .ignis-block-quote footer').first().textContent({ timeout: 8000 });
-    expect(footer).toMatch(/IGNIS/);
-    expect(footer).toMatch(/\((philosophical|wry|patient|appreciative|historical|infrastructural|incisive|conviction|operational|cryptic|self-aware|observational|founder-aware|matter-of-fact|engineering-aware|respectful|approving|structural|front-door|decisive|pragmatic|candid|strategic|auditor)\)/i);
-  });
-
-  test('voice quotes use concrete metrics, not generic prose', async ({ page }) => {
-    if (!IGNIS_OUTPUT_PRESENT) test.skip(true, 'ignis/output/project-voices.json is gitignored — absent on CI');
+  test('readings on three project pages are the feed’s and carry no studio jargon', async ({ page }) => {
     test.setTimeout(120_000);
-    // Sample 3 distinct projects; each should cite at least one number, date,
-    // or comparative claim ("only", "first", "most", "longest", "oldest", etc.)
-    const samples = [
-      { path: '/games/mindframe/', expect: /\d|only|most|third|first/i },
-      { path: '/projects/canon/', expect: /\d|only|most|seven/i },
-      { path: '/games/vaultfront/', expect: /\d|oldest|order of magnitude|biggest|largest/i },
-    ];
-    for (const s of samples) {
-      await page.goto(`${BASE}${s.path}`, { waitUntil: 'domcontentloaded', timeout: 30_000 });
-      await page.waitForSelector('.ignis-project-block .ignis-block-quote p', { timeout: 15_000 });
-      const quote = await page.locator('.ignis-project-block .ignis-block-quote p').first().textContent();
-      expect(quote, `quote on ${s.path} should cite a concrete metric or comparison`).toMatch(s.expect);
+    for (const [url, slug] of [['/games/mindframe/', 'mindframe'], ['/games/vaultfront/', 'vaultfront'], ['/projects/vorn/', 'vorn']]) {
+      const row = feedRow(slug);
+      expect(row, `the public feed lists ${slug}`).toBeTruthy();
+      const block = await openCard(page, url);
+      const quote = await block.locator('.ignis-block-quote p').textContent();
+      expect(quote, url).toContain(opening(row.voice));
+      expect(quote.length, url).toBeGreaterThan(30);
+      expect(quote, url).not.toMatch(/regime|surprise score|coverage \d+%|\bcycle\b|cohort|pillar authority|\bcommits?\b|\bblockers?\b/i);
     }
   });
 });

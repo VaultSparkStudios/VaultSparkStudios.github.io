@@ -57,25 +57,16 @@ test.describe('S134 scripts', () => {
     expect(typeof json.ecosystem.totalCommits).toBe('number');
   });
 
-  test('project-voices.json covers every page handled by the propagator', () => {
-    const voicesPath = path.join(REPO, 'ignis', 'output', 'project-voices.json');
-    // ignis/output/ is gitignored — skip on CI where the file is absent
-    if (!fs.existsSync(voicesPath)) {
-      test.skip('ignis/output/project-voices.json is gitignored — absent on CI');
-    }
-    const voices = JSON.parse(fs.readFileSync(voicesPath, 'utf8'));
-    expect(String(voices.schemaVersion)).toMatch(/^[1-9]\d*\.\d+$/);
-
-    const propagator = fs.readFileSync(path.join(REPO, 'scripts', 'propagate-ignis-blocks.mjs'), 'utf8');
-    // Extract every `voice: '...'` token from the PAGES array
-    const keys = [...propagator.matchAll(/voice:\s*'([\w-]+)'/g)].map(m => m[1]);
-    expect(keys.length).toBeGreaterThan(0);
-    for (const k of keys) {
-      // every voice key referenced in the propagator should have an entry
-      expect(voices.voices[k], `voice missing for key "${k}"`).toBeTruthy();
-      expect(typeof voices.voices[k].quote).toBe('string');
-      expect(voices.voices[k].quote.length).toBeGreaterThan(20);
-      expect(voices.voices[k].quote).not.toMatch(/\b(commits?|blockers?|Human Action Required|human-blocked)\b/i);
+  test('the public feed gives every listed project a visitor-readable reading', () => {
+    // The project card reads api/ecosystem-state.json. This used to check the
+    // gitignored ignis/output/project-voices.json, which hosted runs never had.
+    const feed = JSON.parse(fs.readFileSync(path.join(REPO, 'api', 'ecosystem-state.json'), 'utf8'));
+    expect(feed.publicSafe).toBe(true);
+    expect(feed.projects.length).toBeGreaterThan(0);
+    for (const project of feed.projects) {
+      expect(typeof project.voice, `reading for "${project.slug}"`).toBe('string');
+      expect(project.voice.length, `reading for "${project.slug}"`).toBeGreaterThan(20);
+      expect(project.voice, `reading for "${project.slug}"`).not.toMatch(/\b(commits?|blockers?|Human Action Required|human-blocked)\b/i);
     }
   });
 

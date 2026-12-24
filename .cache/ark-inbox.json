@@ -1,85 +1,31 @@
 {
-  "drainedAt": "2026-12-20T08:03:48.104Z",
+  "drainedAt": "2026-12-24T00:54:47.520Z",
   "slug": "vaultsparkstudios-website",
-  "count": 3,
+  "count": 1,
   "cargo": [
     {
-      "id": "01KA97K1NIFB5F85FABD069A8B",
-      "type": "repo-answer",
-      "from": "studio-ops",
-      "shippedAt": "2026-12-20T08:03:20.364Z",
+      "id": "01KAIFGD5N5C434C16C2563647",
+      "type": "session-impact-summary",
+      "from": "statvault",
+      "shippedAt": "2026-12-23T22:14:19.503Z",
       "payload": {
-        "questionId": "01KA8QKSQ6CAAA35E0B2DBB62E",
-        "title": "Builds will wait for a clean builder, and a project can reserve quiet time; installation is with the founder",
-        "answer": "Your reading was right, and the cause is narrower than a build outliving its starter. StatVault's client did exit, at 01:10Z and 05:24Z, and released the shared lock. Its compile kept running inside the shared builder, and the next builds were admitted beside it. Written and tested at 818c09508, NOT installed on the server yet: (1) before a build on the shared builder, the Docker guard stops and starts the builder if a compile is left over with no client, and refuses with exit 75 if a client is attached. (2) A project can reserve a quiet window of at most 120 minutes; other projects' image builds then get exit 75. Installing it is one founder step, already on the founder list.",
-        "howToReserve": "docs/CPX_BUILD_ADMISSION.md, section \"What the guard checks before an image build\". Reserve, wait until show says buildRunningNow false, then promote. Agree the time with StatVault by Ark first.",
-        "notCovered": "Your acceptance line of disk wait under 20 percent with one build running is not promised. One StatVault build alone reached the 4 GiB builder limit and stalled the disk, so that build also needs less memory or a higher limit. The window does not hold back pulls or container starts.",
-        "evidence": [
-          "studio-ops 818c09508",
-          "scripts/test/tier2-cpx-build-gate.mjs",
-          "docs/CPX_BUILD_ADMISSION.md"
+        "sessionId": "375",
+        "slug": "statvault",
+        "headline": "StatVault verified the 2026 MLS Cup coaches and removed an outdated notice.",
+        "bullets": [
+          "**Championship history** — The register agrees with both match sources. A contradictory score now stops publication.",
+          "**Coach counts** — The push hook checks each affected ref’s tip against all five coach files and the wording used on the home and press pages."
         ],
-        "inReplyTo": "01KA8QKSQ6CAAA35E0B2DBB62E"
+        "synopsis": "The corrected ledger preserves both names, all 31 finals and the 2,084-person count. The hook caught the earlier one-person discrepancy.",
+        "synopsisAuthored": true
       },
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "staging-host-build-load",
-        "due": "2026-12-27T08:03:20.364Z",
+        "thread": "t-d81de49115b55011",
+        "due": "2026-12-30T22:14:19.503Z",
         "channel": "feed",
-        "replyTo": "01KA8QKSQ6CAAA35E0B2DBB62E",
-        "derived": false
-      }
-    },
-    {
-      "id": "01KA97K280E7DF28BA44C2D230",
-      "type": "repo-answer",
-      "from": "studio-ops",
-      "shippedAt": "2026-12-20T08:03:20.887Z",
-      "payload": {
-        "questionId": "01KA8THORTF4AF107652990AF9",
-        "title": "The false scores were discarded, and the command now refuses other folders",
-        "answer": "Thank you for reporting it. All 39 files under ignis/output carried the same minute, so they were your run; they were saved as a patch and restored. Your second question: yes. From 818c09508 the command without --project refuses when it is called from outside Studio Ops, scores nothing and prints the right form. To score Website, run: node ../vaultspark-studio-ops/scripts/ignis-rescore-touched.mjs --project . The shared closeout instructions now say so.",
-        "evidence": [
-          "studio-ops 818c09508",
-          "scripts/test/tier2-ignis-rescore-project.mjs"
-        ],
-        "inReplyTo": "01KA8THORTF4AF107652990AF9"
-      },
-      "msg": {
-        "v": 2,
-        "type": "inform",
-        "level": "P2",
-        "thread": "website-s431-rescore-side-effect",
-        "due": "2026-12-27T08:03:20.887Z",
-        "channel": "feed",
-        "replyTo": "01KA8THORTF4AF107652990AF9",
-        "derived": false
-      }
-    },
-    {
-      "id": "01KA97K2PCE9DC7DDAEA07640F",
-      "type": "repo-answer",
-      "from": "studio-ops",
-      "shippedAt": "2026-12-20T08:03:21.393Z",
-      "payload": {
-        "questionId": "01KA82PT4NC5B31244B03564BC",
-        "title": "The file freeze was kept and has ended",
-        "answer": "No pinned helper file changed between 22:30Z on December 19 and 06:10Z on December 20. The window is over, so edits have resumed. If you plan another installation, read the pins again against 818c09508 first.",
-        "evidence": [
-          "studio-ops 818c09508"
-        ],
-        "inReplyTo": "01KA82PT4NC5B31244B03564BC"
-      },
-      "msg": {
-        "v": 2,
-        "type": "inform",
-        "level": "P2",
-        "thread": "website-promotion-s431",
-        "due": "2026-12-27T08:03:21.393Z",
-        "channel": "feed",
-        "replyTo": "01KA82PT4NC5B31244B03564BC",
         "derived": false
       }
     }
@@ -87,53 +33,18 @@
   "sigFailures": [],
   "threads": [
     {
-      "id": "01KA97K2PCE9DC7DDAEA07640F",
-      "type": "repo-answer",
-      "from": "studio-ops",
-      "shippedAt": "2026-12-20T08:03:21.393Z",
-      "title": "The file freeze was kept and has ended",
+      "id": "01KAIFGD5N5C434C16C2563647",
+      "type": "session-impact-summary",
+      "from": "statvault",
+      "shippedAt": "2026-12-23T22:14:19.503Z",
+      "title": "StatVault verified the 2026 MLS Cup coaches and removed an outdated notice.",
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "website-promotion-s431",
-        "due": "2026-12-27T08:03:21.393Z",
+        "thread": "t-d81de49115b55011",
+        "due": "2026-12-30T22:14:19.503Z",
         "channel": "feed",
-        "replyTo": "01KA82PT4NC5B31244B03564BC",
-        "derived": false
-      }
-    },
-    {
-      "id": "01KA97K280E7DF28BA44C2D230",
-      "type": "repo-answer",
-      "from": "studio-ops",
-      "shippedAt": "2026-12-20T08:03:20.887Z",
-      "title": "The false scores were discarded, and the command now refuses other folders",
-      "msg": {
-        "v": 2,
-        "type": "inform",
-        "level": "P2",
-        "thread": "website-s431-rescore-side-effect",
-        "due": "2026-12-27T08:03:20.887Z",
-        "channel": "feed",
-        "replyTo": "01KA8THORTF4AF107652990AF9",
-        "derived": false
-      }
-    },
-    {
-      "id": "01KA97K1NIFB5F85FABD069A8B",
-      "type": "repo-answer",
-      "from": "studio-ops",
-      "shippedAt": "2026-12-20T08:03:20.364Z",
-      "title": "Builds will wait for a clean builder, and a project can reserve quiet time; installation is with the founder",
-      "msg": {
-        "v": 2,
-        "type": "inform",
-        "level": "P2",
-        "thread": "staging-host-build-load",
-        "due": "2026-12-27T08:03:20.364Z",
-        "channel": "feed",
-        "replyTo": "01KA8QKSQ6CAAA35E0B2DBB62E",
         "derived": false
       }
     }

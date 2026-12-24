@@ -2,6 +2,8 @@
 // Searches projects (name, type, status), scores, notes, agents across all hub data.
 // Purely client-side; operates on in-memory state passed at open-time.
 
+import { DECLINED_MESSAGE, readReply, shortRequestBody } from "../utils/claudeModel.js";
+
 let _activeCtx = null;
 
 // ── Result builders ───────────────────────────────────────────────────────────
@@ -124,7 +126,8 @@ function buildResults(query, ctx) {
 
 // ── Natural Language Hub Query (#12) ─────────────────────────────────────────
 // Query prefixed with "?" triggers a Claude API call for studio-wide intelligence.
-const NLQ_MODEL = "claude-haiku-4-5-20251001";
+// 40 percent above the cap tuned on the older Haiku (same text, about 30 percent more tokens).
+const NLQ_MAX_TOKENS = 280;
 const NLQ_API   = "https://api.anthropic.com/v1/messages";
 
 async function handleNLQ(query, ctx) {
@@ -160,15 +163,13 @@ Answer in 1-2 sentences. Be specific and data-driven. If listing projects, name 
         "anthropic-dangerous-direct-browser-calls": "true",
         "content-type": "application/json",
       },
-      body: JSON.stringify({
-        model: NLQ_MODEL,
-        max_tokens: 200,
-        messages: [{ role: "user", content: prompt }],
-      }),
+      body: JSON.stringify(shortRequestBody({ maxTokens: NLQ_MAX_TOKENS, messages: [{ role: "user", content: prompt }] })),
     });
     if (!res.ok) throw new Error(`API ${res.status}`);
     const data = await res.json();
-    const text = data.content?.[0]?.text?.trim() || "No response";
+    const reply = readReply(data);
+    if (reply.refused) throw new Error(DECLINED_MESSAGE);
+    const text = reply.text || "No response";
     return [{ type: "nlq", label: "AI Answer", sub: text, icon: "◈", color: "var(--cyan)", action: () => {}, score: 10 }];
   } catch (err) {
     return [{ type: "nlq", label: "NLQ Error", sub: err.message, icon: "◈", color: "var(--red)", action: () => {}, score: 10 }];

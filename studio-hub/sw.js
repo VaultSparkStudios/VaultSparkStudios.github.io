@@ -2,7 +2,7 @@
 // Caches the app shell for offline / fast-reload access.
 // Static asset list is kept minimal — API data is never cached here.
 
-const CACHE_VERSION = "vshub-sw-v29";
+const CACHE_VERSION = "vshub-sw-v30";
 
 const PRECACHE_URLS = [
   "./",
@@ -56,6 +56,7 @@ const PRECACHE_URLS = [
   "./src/utils/studioXP.js",
   "./src/utils/challenges.js",
   "./src/utils/aiPrescriptions.js",
+  "./src/utils/claudeModel.js",
   "./src/utils/scoreHistory.js",
   "./src/components/globalSearch.js",
   "./src/engine/gistSync.js",

@@ -286,6 +286,8 @@
     var summary = (intel && intel.feedback && intel.feedback.localSummary) || getSummary();
     var flash = safeConsumeFlash();
 
+    // The markup below is always the closed launcher, so the open marker goes with it.
+    root.classList.remove('is-open');
     root.innerHTML =
       '<button class="micro-feedback-toggle" type="button" aria-expanded="false">' +
         '<span class="micro-feedback-toggle-dot" aria-hidden="true"></span>' +
@@ -367,7 +369,98 @@
       document.querySelectorAll('[data-micro-feedback-root]').forEach(function (root) {
         renderRoot(root, intel);
       });
+      placeAllToggles();
     });
+  }
+
+  // ── Step aside for the controls people came to press ───────────────────────
+  // The launcher is fixed to the bottom of the window, so any button or link can
+  // scroll under it. On a 390 by 844 phone the Invite page opened with it over
+  // "Sign in to your account". While the panel is closed and something
+  // interactive is beneath it, the launcher slides out of the window; it returns
+  // when its place is clear. It does not move up instead: that put it on the
+  // paragraph above the buttons. Keyboard focus always brings it back.
+  var INTERACTIVE = 'a[href],button,input,select,textarea,summary,label,[role="button"],[tabindex]:not([tabindex="-1"])';
+  var yieldTimer = 0;
+  var yieldLast = 0;
+
+  function coversInteractive(root, left, top, width, height) {
+    if (typeof document.elementsFromPoint !== 'function') return false;
+    // Sample closely: a short footer link is narrower than a quarter of the launcher,
+    // and a coarse grid stepped over it. Every 14px or closer, edges included.
+    var inset = 3;
+    var cols = Math.max(2, Math.ceil((width - inset * 2) / 14) + 1);
+    var rows = Math.max(2, Math.ceil((height - inset * 2) / 14) + 1);
+    for (var row = 0; row < rows; row++) {
+      for (var col = 0; col < cols; col++) {
+        var x = left + inset + (width - inset * 2) * (col / (cols - 1));
+        var y = top + inset + (height - inset * 2) * (row / (rows - 1));
+        if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) continue;
+        var stack = document.elementsFromPoint(x, y);
+        for (var i = 0; i < stack.length; i++) {
+          var el = stack[i];
+          if (root.contains(el)) continue;
+          if (el.closest && el.closest(INTERACTIVE)) return true;
+          break; // only the topmost element outside the launcher is what a tap would reach
+        }
+      }
+    }
+    return false;
+  }
+
+  function placeToggle(root) {
+    var toggle = root.querySelector('.micro-feedback-toggle');
+    if (!toggle) return;
+    // Read the state from the button itself: a rebuilt launcher is closed whatever
+    // class an earlier click left on the root.
+    var open = toggle.getAttribute('aria-expanded') === 'true';
+    // Keyboard focus only. A tap also focuses a button in Chrome and Firefox, and
+    // that focus would keep the launcher over a control for the rest of the visit.
+    var focused = false;
+    if (document.activeElement === toggle) {
+      try { focused = toggle.matches(':focus-visible'); } catch (error) { focused = true; }
+    }
+    var hidden = false;
+    if (!open && !focused) {
+      // offsetLeft/offsetTop ignore the transform, so this is the resting place.
+      var rootBox = root.getBoundingClientRect();
+      var width = toggle.offsetWidth;
+      var height = toggle.offsetHeight;
+      if (width && height) {
+        hidden = coversInteractive(root, rootBox.left + toggle.offsetLeft, rootBox.top + toggle.offsetTop, width, height);
+      }
+    }
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    toggle.style.transition = reduced ? 'none' : 'transform 180ms ease, opacity 180ms ease';
+    toggle.style.transform = hidden ? 'translateY(calc(100% + 2rem))' : '';
+    toggle.style.opacity = hidden ? '0' : '';
+    toggle.style.pointerEvents = hidden ? 'none' : '';
+    if (hidden) root.setAttribute('data-yield', 'hidden');
+    else root.removeAttribute('data-yield');
+  }
+
+  function placeAllToggles() {
+    yieldLast = Date.now();
+    document.querySelectorAll('[data-micro-feedback-root]').forEach(placeToggle);
+  }
+
+  function schedulePlacement() {
+    if (yieldTimer) return;
+    var wait = Math.max(0, 120 - (Date.now() - yieldLast));
+    yieldTimer = window.setTimeout(function () {
+      yieldTimer = 0;
+      (window.requestAnimationFrame || window.setTimeout)(placeAllToggles);
+    }, wait);
+  }
+
+  function watchClearance() {
+    window.addEventListener('scroll', schedulePlacement, { passive: true });
+    window.addEventListener('resize', schedulePlacement, { passive: true });
+    window.addEventListener('load', schedulePlacement, { once: true });
+    document.addEventListener('focusin', schedulePlacement);
+    document.addEventListener('focusout', schedulePlacement);
+    // Late content (fonts, deferred sections) can move a button under the launcher.
+    [400, 1500, 4000].forEach(function (ms) { window.setTimeout(schedulePlacement, ms); });
   }
 
   function init() {
@@ -375,6 +468,7 @@
     if (!roots.length) return;
 
     rerenderAll();
+    watchClearance();
 
     document.addEventListener('click', function (event) {
       var toggle = event.target.closest('.micro-feedback-toggle');
@@ -386,6 +480,7 @@
         toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
         shell.hidden = expanded;
         root.classList.toggle('is-open', !expanded);
+        placeToggle(root);
         return;
       }
 
@@ -446,7 +541,10 @@
     // S329 capability marker: the live e2e suite keys on this to decide whether
     // the deployed bundle shares the usefulness vote (assert) or predates the
     // capability (explicit skip — never a silent green).
-    sharesUsefulness: true
+    sharesUsefulness: true,
+    // S436 capability marker: the launcher moves off interactive controls.
+    // The clearance test skips, by name, on a bundle that predates it.
+    stepsAside: true
   };
 
   if (window.VSPublicIntel && typeof window.VSPublicIntel.registerEnricher === 'function') {

@@ -41,7 +41,7 @@ const SOURCE_RE = /^[a-z0-9-]{1,40}$/;
 export const DISPATCH_COPY = {
   kicker: 'The Desk Dispatch · free',
   heading: 'Get The Desk Dispatch.',
-  lede: 'The day’s lead argument, the quiet story nobody else covered, and every prediction that came due, from The Desk’s fictional AI correspondents. Labelled as AI, sourced like news.',
+  lede: 'The day’s lead argument, the quiet story nobody else covered, and every prediction that came due, from The Desk’s fictional AI correspondents. Labeled as AI, sourced like news.',
   points: [
     ['Cadence', 'No more than one email a day, only on days the Desk publishes. The first issue is still being prepared.'],
     ['No spam', 'One confirmation email. Nothing else unless you click it.'],

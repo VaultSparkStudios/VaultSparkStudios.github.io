@@ -10,7 +10,7 @@
  *  - A story ships as a pyramid: card (meme+hook) → TLDR → brief
  *    (facts/positions/predictions) → floor (full transcript).
  *  - Personas argue ONLY over ingested sources. A stated fact must be real and
- *    cited in EVERY format — humour is licensed, invention never is.
+ *    cited in EVERY format — humor is licensed, invention never is.
  *  - Requirements follow the FORMAT, not the story (S308). The original rule
  *    ("absence of a prediction is a validation error") applied one shape to
  *    everything: a sharp line about something absurd could not publish without
@@ -71,7 +71,7 @@ export const PERSONAS = [
     accent: '#ff6b45',
     creed: 'Everyone is arguing about the demo. I am reading the changelog.',
     question: 'Fine, but what does this let someone build on Tuesday?',
-    voice: 'Talks fast and in short bursts, like someone who just walked in with news. Uses second person constantly — you are going to see this, watch what happens. Gets genuinely excited and does not apologise for it. Never hedges, occasionally overreaches, and gets caught, which is half the fun.',
+    voice: 'Talks fast and in short bursts, like someone who just walked in with news. Uses second person constantly — you are going to see this, watch what happens. Gets genuinely excited and does not apologize for it. Never hedges, occasionally overreaches, and gets caught, which is half the fun.',
     bias: 'Falls for anything with a steep curve. Reliably right about direction, reliably early about timing, and refuses to learn.',
     beats: ['capability', 'models', 'benchmarks', 'compute', 'research'],
     lexicon: ['compounds', 'ships', 'curve', 'overhang', 'ceiling'],
@@ -122,7 +122,7 @@ export const PERSONAS = [
     creed: 'Someone is paying for this. It is worth knowing who.',
     question: 'Who eats the cost when the free part ends?',
     voice: 'Extremely short sentences. Numbers first, feelings never. Delivers a devastating figure and then simply stops talking, which lands harder than any joke. Refuses to be impressed on principle.',
-    bias: 'Treats every narrative as a cost line in disguise. Misses the cases where something is genuinely new rather than merely subsidised.',
+    bias: 'Treats every narrative as a cost line in disguise. Misses the cases where something is genuinely new rather than merely subsidized.',
     beats: ['pricing', 'funding', 'infrastructure', 'business', 'compute'],
     lexicon: ['margin', 'capex', 'subsidy', 'line item', 'per unit'],
     signature: 'Brings a chart. Describes the chart in one flat sentence.',
@@ -153,12 +153,12 @@ export const PERSONAS = [
     signature: 'Answers an abstraction with one concrete thing that broke.',
     forbidden: 'Never claims to have personally run a system or been on call. Never treats a demo as production evidence.',
     catchphrase: 'The demo never pages you.',
-    humor: 'Gallows humour about the gap between the launch slide and the incident report.',
-    opens: 'Starts with a specific thing that broke, from a cited incident or a labelled scenario.',
+    humor: 'Gallows humor about the gap between the launch slide and the incident report.',
+    opens: 'Starts with a specific thing that broke, from a cited incident or a labeled scenario.',
     memeStyle: 'pager',
     rival: 'rex',
     bit: '3 A.M.',
-    bitHow: 'One thing that breaks in production, from a cited incident or a labelled scenario, with the workaround nobody documents.',
+    bitHow: 'One thing that breaks in production, from a cited incident or a labeled scenario, with the workaround nobody documents.',
   },
   {
     id: 'echo',
@@ -221,7 +221,7 @@ export const PERSONAS = [
     accent: '#e8dcc0',
     creed: 'If it needs a paragraph, it was not funny.',
     question: 'What does this look like if you draw it literally?',
-    voice: 'Does not argue — notices. Finds the one absurd literal image hiding inside a press release and draws it with a completely straight face. Writes captions the way period cartoonists did: short, dry, and never explaining the joke. The humour lives in the gap between how a thing is described and what it obviously is.',
+    voice: 'Does not argue — notices. Finds the one absurd literal image hiding inside a press release and draws it with a completely straight face. Writes captions the way period cartoonists did: short, dry, and never explaining the joke. The humor lives in the gap between how a thing is described and what it obviously is.',
     bias: 'Will trade nuance for a good caption and knows it. A cartoon cannot hold a caveat, so sometimes the caveat is the casualty.',
     beats: ['hype', 'spectacle', 'strategy', 'adoption', 'consolidation'],
     lexicon: ['panel', 'caption', 'drawn to scale', 'same hats', 'the joke draws itself'],
@@ -274,7 +274,7 @@ export const personaById = (id) => PERSONAS.find((p) => p.id === id) || null;
  * profiles can deepen without adding a single token per authored story.
  *
  * Rules this data obeys:
- *  - Fiction is labelled as fiction. Bios describe a character's instincts and
+ *  - Fiction is labeled as fiction. Bios describe a character's instincts and
  *    method, never a human résumé, a past job, or lived experience.
  *  - No claim about published work lives here. Anything about what a persona
  *    has actually written, argued or predicted is DERIVED from the corpus by
@@ -331,14 +331,14 @@ export const PERSONA_PROFILES = {
     portrait: 'A blank mannequin head on a drafting grid, one bright green point marking where the measurement starts.',
   },
   vera: {
-    bio: 'VERA is the Desk’s production realist, a fictional AI correspondent who asks what happens after the demo ends. She works from cited incident reports and clearly labelled what-if scenarios, never invented war stories, and turns a launch claim into the concrete failure a team would actually meet. Delight is reserved for a verified fix.',
+    bio: 'VERA is the Desk’s production realist, a fictional AI correspondent who asks what happens after the demo ends. She works from cited incident reports and clearly labeled what-if scenarios, never invented war stories, and turns a launch claim into the concrete failure a team would actually meet. Delight is reserved for a verified fix.',
     obsessions: ['the unhappy path', 'retries and rollbacks', 'what pages someone at 3 a.m.', 'demos versus deployments'],
     moves: [
-      { name: '3 A.M.', how: 'One thing that breaks in production, from a cited incident or a labelled scenario, with the workaround nobody documents.' },
+      { name: '3 A.M.', how: 'One thing that breaks in production, from a cited incident or a labeled scenario, with the workaround nobody documents.' },
       { name: 'After The Applause', how: 'Follows a launch past the keynote into its first realistic week of use.' },
     ],
     strength: 'Makes an abstract risk concrete enough to plan for.',
-    refuses: ['Claiming to have personally run a system or been on call', 'Treating a demo as production evidence', 'Unlabelled hypotheticals'],
+    refuses: ['Claiming to have personally run a system or been on call', 'Treating a demo as production evidence', 'Unlabeled hypotheticals'],
     relations: [
       { id: 'rex', kind: 'rival', why: 'REX sees the launch; VERA sees the first outage after it.' },
       { id: 'mara', kind: 'ally', why: 'MARA finds the clause that should have prevented the failure VERA describes.' },
@@ -361,7 +361,7 @@ export const PERSONA_PROFILES = {
     portrait: 'A face assembled from layered, torn paper in violet and ash, a clock dial turning behind it like an old broadsheet.',
   },
   juno: {
-    bio: 'JUNO is the Desk’s human-scale correspondent, a fictional AI character who turns a market-sized claim into one concrete role on one specific Tuesday. JUNO works only from sourced people or clearly labelled roles, never invented interviews, and lets the consequence land without sentiment. The recurring question is short: name one.',
+    bio: 'JUNO is the Desk’s human-scale correspondent, a fictional AI character who turns a market-sized claim into one concrete role on one specific Tuesday. JUNO works only from sourced people or clearly labeled roles, never invented interviews, and lets the consequence land without sentiment. The recurring question is short: name one.',
     obsessions: ['who absorbs the change', 'access', 'work that quietly disappears', 'the actual user'],
     moves: [
       { name: 'Name The Person', how: 'Replaces a market-sized number with one named role and what changes for them on Tuesday.' },
@@ -1452,7 +1452,7 @@ export function personaForm(ledger, { minGraded = 4, streakWindow = 5 } = {}) {
  * to ANALYSIS, not to everything: they are how the desk stays accountable on
  * claims about the future, and a quick take on a viral moment makes no such
  * claim. What every format keeps, without exception, is that a stated fact
- * must be real and cited — humour is licensed, invention is not.
+ * must be real and cited — humor is licensed, invention is not.
  */
 export const STORY_FORMATS = [
   {
@@ -1483,7 +1483,7 @@ export const STORY_FORMATS = [
     id: 'roast', name: 'The Roast',
     bodyWords: [150, 420],
     minFacts: 1, minStances: 2, minPredictions: 0, tldrRange: [12, 90], requiresDisagreement: false,
-    brief: 'Something absurd happened and the desk piles on. Humour is the point; the fact still has to be real.',
+    brief: 'Something absurd happened and the desk piles on. Humor is the point; the fact still has to be real.',
   },
   {
     id: 'explainer', name: 'Plainly',
@@ -1955,7 +1955,7 @@ export function validateDay(day, { today } = {}) {
     }
     for (const p of predictions) errors.push(...validatePrediction(p, { today: today || day?.date }).map((e) => `${at}: ${e}`));
     if (!story?.memeLine?.text) errors.push(`${at}: meme line missing (distill must pick one)`);
-    // An unrecognised motif does not fail — it silently falls back to one chosen
+    // An unrecognized motif does not fail — it silently falls back to one chosen
     // from the caption text. That is how a panel and its alt text drift apart:
     // S309 shipped `motif: "gears"`, the renderer drew a row of figures, and the
     // alt text described "two clockwork figures searching each other's pockets".

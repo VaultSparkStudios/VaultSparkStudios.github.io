@@ -1,0 +1,452 @@
+{
+  "schemaVersion": "2.1",
+  "session": 436,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "mode": "supported-release",
+    "readiness": false,
+    "stageSource": "registry",
+    "statusSource": "project-status"
+  },
+  "scope": "Move to Haiku 5.5, answer the projects waiting on this one, fix the phone Feedback button and the spelling, then release.",
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 2.5,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [
+        "application-release"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "scripts-lockfile",
+          "premise": "scripts/package.json has no lockfile that records its sharp version",
+          "evidence": "Commit 962ef24d80 added it on December 21 and it records sharp 0.35.6. Only the reply to Studio Ops is missing, and that belongs to the replies item."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [
+        "feedback-button-yield",
+        "american-spelling"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "feedback-covers-every-phone",
+          "premise": "The Feedback button covers the sign-in button at every phone width",
+          "evidence": "Measured at five phone sizes on first view. Only 390 by 844 overlaps; the fix still has to hold at all five."
+        },
+        {
+          "slug": "rewrite-published-stories",
+          "premise": "Change British spellings inside published Desk stories",
+          "evidence": "Story text is bound to quoted sources by the claim check, and about 150 of the findings sit inside it. Rewriting it risks changing a quotation."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "season-rewards",
+          "premise": "Turn on Season 1 rewards",
+          "evidence": "The board records the defaults as waiting for the Studio Owner’s confirmation."
+        },
+        {
+          "slug": "game-page-coming-soon",
+          "premise": "Replace “Coming soon” on six game pages",
+          "evidence": "The wording is a Studio Owner decision recorded on the board."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [
+        "haiku-5-5-move"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "change-desk-model",
+          "premise": "Move The Desk to another model",
+          "evidence": "The request names only the older Haiku model, and The Desk does not use it."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "local-agent-approvals",
+          "premise": "Turn off automatic approval of project tool servers in .claude/settings.local.json",
+          "evidence": "The file is ignored by git and belongs to the Studio Owner’s own computer. An agent should not change its own permissions; it is reported to the owner instead."
+        },
+        {
+          "slug": "enforce-trusted-types",
+          "premise": "Enforce Trusted Types now",
+          "evidence": "The board records that the storage soak has to be repeated first and the switch is an owner decision."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "owed-replies"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "capacity-slot",
+          "premise": "Wrap the test command in the shared capacity queue",
+          "evidence": "The same commands run on hosted runners, where the Studio Ops checkout does not exist. It needs a wrapper that works in both places, so it is listed for Studio Ops rather than changed here."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "cache-hub-answers",
+          "premise": "Cache Hub answers to cut model calls",
+          "evidence": "studio-hub/src/utils/aiPrescriptions.js already keeps each answer for 12 hours."
+        },
+        {
+          "slug": "paid-runner",
+          "premise": "Use a paid runner",
+          "evidence": "Hosted checks finish in about 20 minutes on the free plan."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "lock-model-name",
+          "premise": "Correct the model name the session lock records",
+          "evidence": "The lock named Opus 5.5 while this session ran on Fable 5.2. The writer is a shared Studio Ops script, so a local edit would be overwritten; it goes upstream with the replies."
+        },
+        {
+          "slug": "doctor-warnings",
+          "premise": "Clear the three health-check warnings",
+          "evidence": "They report other projects’ old session locks, a scheduled run that has not come due and a model server that is deliberately not scheduled. None is a fault in this project."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [
+        "hidden-voice-tests"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "stop-hook-lock",
+          "premise": "Stop the Stop hook from clearing the session lock mid-session",
+          "evidence": "The hook is installed from Studio Ops. Keeping a copy and restoring it is the working practice until the shared hook changes."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "slug": "feedback-button-yield",
+      "axis": "ui-ux-feedback",
+      "title": "Keep the Feedback button off the buttons people came to press",
+      "why": "On a 390 by 844 phone the Invite page opens with the floating Feedback button covering the start of “Sign in to your account”. The button is fixed, so it can cover any action that scrolls under it.",
+      "recipe": "Make the launcher step aside while it overlaps a primary button or link, and return when it is clear. Add a browser check at five phone sizes.",
+      "acceptance": "At 320, 360, 375, 390 and 428 pixels the sign-in button on the Invite page receives a tap at every point on first view, and the Feedback button is still reachable after scrolling.",
+      "infoFindingOutcome": "A phone visitor with an invitation can tap Sign in on the first screen.",
+      "impact": 6,
+      "innovation": 7,
+      "effortHours": 1.5,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 58.1,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "assets/micro-feedback.js",
+          "pattern": "data-yield",
+          "operator": "eq",
+          "expected": false,
+          "claim": "The Feedback launcher never steps aside for another control."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.75,
+          "recipe": "Move the button up on the Invite page only."
+        },
+        "L2": {
+          "effortHours": 1.5,
+          "recipe": "Make the launcher step aside while it overlaps a primary button or link, and return when it is clear. Add a browser check at five phone sizes."
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Make the launcher step aside while it overlaps a primary button or link, and return when it is clear. Add a browser check at five phone sizes. Measure every sitemap page for covered buttons in required CI."
+        }
+      }
+    },
+    {
+      "id": 2,
+      "slug": "owed-replies",
+      "axis": "speed-organization-efficiency",
+      "title": "Answer the messages other projects are waiting on",
+      "why": "37 messages from Studio Ops, IGNIS and Obelisk have no reply from this project and 30 are overdue, the oldest by 28 days. Several ask about work that is already finished here.",
+      "recipe": "Read every thread. For each one, check the claim against this repository and the live site, then reply with the commit or the measured answer, accept what is planned, and decline what does not apply with the reason.",
+      "acceptance": "Every thread has a reply or a recorded state with evidence, and the inbox count of unanswered messages is zero or each remaining one names what it waits for.",
+      "infoFindingOutcome": "Other projects stop waiting on answers this project already has.",
+      "impact": 8,
+      "innovation": 6,
+      "effortHours": 3,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 41.34,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep-count",
+          "target": "context/TASK_BOARD.md",
+          "pattern": "Ark `?01K",
+          "operator": "gte",
+          "expected": 1,
+          "claim": "The board tracks Ark requests that have no recorded reply."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 1.5,
+          "recipe": "Answer the ten questions only."
+        },
+        "L2": {
+          "effortHours": 3,
+          "recipe": "Read every thread. For each one, check the claim against this repository and the live site, then reply with the commit or the measured answer, accept what is planned, and decline what does not apply with the reason."
+        },
+        "L3": {
+          "effortHours": 6,
+          "recipe": "Read every thread. For each one, check the claim against this repository and the live site, then reply with the commit or the measured answer, accept what is planned, and decline what does not apply with the reason. Add a start-of-session check that lists messages older than a week."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "slug": "application-release",
+      "axis": "features-depth",
+      "title": "Release the current application to staging and production",
+      "why": "Production application code is still 69b4772b1. The staging test account stops at email verification, which only the Studio Owner can complete.",
+      "recipe": "Check the test account. If it can sign in, build one candidate from current main, pass the hosted checks, install it on staging, run the member and investor journeys, then promote the application and the Worker. If it cannot, release this session’s candidate to staging and its public content to production.",
+      "acceptance": "Staging serves the candidate. Production serves either the whole candidate or its public content, read back file by file, and the record says which.",
+      "infoFindingOutcome": "Visitors get the current pages and, once the owner step is done, the current account pages, search and scripts.",
+      "impact": 10,
+      "innovation": 7,
+      "effortHours": 5,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 37.4,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "context/CURRENT_STATE.md",
+          "pattern": "69b4772b1",
+          "operator": "eq",
+          "expected": true,
+          "claim": "Production application code is still 69b4772b1."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 2.5,
+          "recipe": "Release reviewed public content only."
+        },
+        "L2": {
+          "effortHours": 5,
+          "recipe": "Check the test account. If it can sign in, build one candidate from current main, pass the hosted checks, install it on staging, run the member and investor journeys, then promote the application and the Worker. If it cannot, release this session’s candidate to staging and its public content to production."
+        },
+        "L3": {
+          "effortHours": 10,
+          "recipe": "Check the test account. If it can sign in, build one candidate from current main, pass the hosted checks, install it on staging, run the member and investor journeys, then promote the application and the Worker. If it cannot, release this session’s candidate to staging and its public content to production. Add a rehearsal of every production step with injected failures."
+        }
+      }
+    },
+    {
+      "id": 4,
+      "slug": "american-spelling",
+      "axis": "ui-ux-feedback",
+      "title": "Use American spelling in the site’s own words",
+      "why": "The spelling check finds 558 British spellings in 350 files. One line, “Labelled as AI, sourced like news”, accounts for 341 of them, and 54 more are in standing pages such as Membership, the game pages and the legal pages.",
+      "recipe": "Fix the shared line and the Desk character notes at their source, fix the standing pages, regenerate the news pages, and leave quoted sources and published story text as written.",
+      "acceptance": "The check reports no British spelling outside published story text, and the homepage, a news page and a game page look unchanged apart from the corrected words.",
+      "infoFindingOutcome": "Readers see one consistent spelling in everything the studio wrote itself.",
+      "impact": 6,
+      "innovation": 4,
+      "effortHours": 2.5,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 27.65,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "index.html",
+          "pattern": "Labelled as AI, sourced like news",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The homepage uses the British spelling “Labelled”."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 1.25,
+          "recipe": "Fix the shared line only."
+        },
+        "L2": {
+          "effortHours": 2.5,
+          "recipe": "Fix the shared line and the Desk character notes at their source, fix the standing pages, regenerate the news pages, and leave quoted sources and published story text as written."
+        },
+        "L3": {
+          "effortHours": 5,
+          "recipe": "Fix the shared line and the Desk character notes at their source, fix the standing pages, regenerate the news pages, and leave quoted sources and published story text as written. Add the spelling check to the page build so a new British spelling fails it."
+        }
+      }
+    },
+    {
+      "id": 5,
+      "slug": "haiku-5-5-move",
+      "axis": "ai-intelligence",
+      "title": "Move every older Haiku use to Haiku 5.5",
+      "why": "The Studio Owner asked on December 22 for every older Haiku use to move to Haiku 5.5, with a reply due December 25. Six files here still name the older model.",
+      "recipe": "Read the current migration guide and price page. Change the model in the four Hub callers and the shared price table, apply the request changes the guide requires, keep the old price row for old usage records, add the new price to the database meter in a new migration, and extend the price lockstep test.",
+      "acceptance": "No caller names the older model, the price test covers the new row in both places, the Hub callers build a request the guide accepts, and Studio Ops has the commit and test result.",
+      "infoFindingOutcome": "Hub answers and the Ask IGNIS fallback come from the current model at the current price.",
+      "impact": 8,
+      "innovation": 5,
+      "effortHours": 3,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 17.23,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "supabase/functions/_shared/modelPricing.ts",
+          "pattern": "HAIKU_MODEL = 'claude-haiku-4-5-20251001'",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The shared model table still names the older Haiku model."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 1.5,
+          "recipe": "Change the model name only."
+        },
+        "L2": {
+          "effortHours": 3,
+          "recipe": "Read the current migration guide and price page. Change the model in the four Hub callers and the shared price table, apply the request changes the guide requires, keep the old price row for old usage records, add the new price to the database meter in a new migration, and extend the price lockstep test."
+        },
+        "L3": {
+          "effortHours": 6,
+          "recipe": "Read the current migration guide and price page. Change the model in the four Hub callers and the shared price table, apply the request changes the guide requires, keep the old price row for old usage records, add the new price to the database meter in a new migration, and extend the price lockstep test. Add a live call check for each caller on staging."
+        }
+      }
+    },
+    {
+      "id": 6,
+      "slug": "hidden-voice-tests",
+      "axis": "sil-debt",
+      "title": "Run the IGNIS voice tests against a file that exists everywhere",
+      "why": "Seven browser tests read ignis/output/project-voices.json, which is not in the repository. Hosted checks skip them and local runs fail on an old copy, so nothing tests these pages.",
+      "recipe": "Read the voices the page itself receives, from the page or its published data, and remove the dependency on the ignored file.",
+      "acceptance": "The tests run without the ignored file present and pass locally; none of them is skipped for a missing file.",
+      "infoFindingOutcome": "A broken project voice on a game or project page is caught before release.",
+      "impact": 5,
+      "innovation": 5,
+      "effortHours": 1,
+      "stageRationale": "Protect service continuity on the live site.",
+      "readinessArea": "release reliability",
+      "priority": 15.77,
+      "tier": "🔥",
+      "selectedRung": "L2",
+      "status": "pending",
+      "executionLog": [],
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "tests/s134-oracle-ignis.spec.js",
+          "pattern": "'ignis', 'output', 'project-voices.json'",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The tests read a file that is not in the repository."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Refresh the local copy."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Read the voices the page itself receives, from the page or its published data, and remove the dependency on the ignored file."
+        },
+        "L3": {
+          "effortHours": 2,
+          "recipe": "Read the voices the page itself receives, from the page or its published data, and remove the dependency on the ignored file. Add a check that fails when a browser test skips for a missing file."
+        }
+      }
+    }
+  ],
+  "totals": {
+    "count": 6,
+    "selected": 6,
+    "deferred": 0,
+    "top3": [
+      "feedback-button-yield",
+      "owed-replies",
+      "application-release"
+    ],
+    "priority": 197.49
+  },
+  "premiseGate": {
+    "schema": "premise-gate/v1",
+    "at": "2026-12-24T01:11:20.383Z",
+    "head": "85894222282e81dfdbe99cf1d00c0ae030483015",
+    "sidecar": "docs/AUDIT_2026-12-24.json",
+    "selectionMode": "explicit",
+    "recordPathPolicy": "project",
+    "strict": true,
+    "exit": 0,
+    "verified": 6,
+    "contradicted": 0,
+    "unverified": 0,
+    "premiseDigest": "cd2e7b78e2b22689b27329c2b108c19fc9f89d6f63c5cf2dbc1ec405788240b9",
+    "implementationDirty": []
+  }
+}

@@ -154,6 +154,6 @@ test('ordinary contact and account/collaboration drafts retain their original ro
     assert.equal(await f.page.inputValue('#contact-subject'), 'My project');
     assert.equal(await f.page.inputValue('#contact-message'), 'An editable draft');
     assert.equal(await f.page.locator('#contact-report-fields').isVisible(), false);
-    assert.equal(await f.page.locator('input[name="subject"]').inputValue(), 'VaultSpark Studios — Collaboration enquiry');
+    assert.equal(await f.page.locator('input[name="subject"]').inputValue(), 'VaultSpark Studios — Collaboration inquiry');
   });
 });

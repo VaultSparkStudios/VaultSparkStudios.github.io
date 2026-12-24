@@ -6,10 +6,11 @@ import { PROJECTS } from "../data/studioRegistry.js";
 import { scoreProject } from "../utils/projectScoring.js";
 import { loadStoredCredentials } from "./settingsView.js";
 import { escapeHtml, safeGetJSON } from "../utils/helpers.js";
+import { DECLINED_MESSAGE, readReply, shortRequestBody, startWithUserTurn } from "../utils/claudeModel.js";
 
 const ANTHROPIC_API = "https://api.anthropic.com/v1/messages";
-const MODEL = "claude-haiku-4-5-20251001";
-const MAX_TOKENS = 600;
+// 40 percent above the cap tuned on the older Haiku (same text, about 30 percent more tokens).
+const MAX_TOKENS = 840;
 const COPILOT_HISTORY_KEY = "vshub_copilot_history";
 const MAX_HISTORY = 30;
 
@@ -103,11 +104,10 @@ export async function sendCopilotMessage(userText, state, onChunk = null) {
 
   const studioContext = buildStudioContext(state);
 
-  const apiMessages = [];
-  const conversationMsgs = _messages.slice(-10);
-  for (const msg of conversationMsgs) {
-    apiMessages.push({ role: msg.role, content: msg.content });
-  }
+  // The window must open with a user turn; a ten-message slice of a longer
+  // conversation opens with an assistant turn, which the API rejects.
+  const apiMessages = startWithUserTurn(_messages.slice(-10))
+    .map((msg) => ({ role: msg.role, content: msg.content }));
 
   try {
     const res = await fetch(ANTHROPIC_API, {
@@ -118,13 +118,12 @@ export async function sendCopilotMessage(userText, state, onChunk = null) {
         "anthropic-dangerous-direct-browser-calls": "true",
         "content-type": "application/json",
       },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: MAX_TOKENS,
+      body: JSON.stringify(shortRequestBody({
+        maxTokens: MAX_TOKENS,
         stream: !!onChunk,
         system: SYSTEM_PROMPT + "\n\n" + studioContext,
         messages: apiMessages,
-      }),
+      })),
     });
 
     if (!res.ok) {
@@ -138,6 +137,7 @@ export async function sendCopilotMessage(userText, state, onChunk = null) {
     // Streaming path
     if (onChunk && res.body) {
       let fullText = "";
+      let refused = false;
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
@@ -154,16 +154,18 @@ export async function sendCopilotMessage(userText, state, onChunk = null) {
           if (payload === "[DONE]") continue;
           try {
             const evt = JSON.parse(payload);
-            if (evt.type === "content_block_delta" && evt.delta?.text) {
+            if (evt.type === "content_block_delta" && evt.delta?.type === "text_delta" && evt.delta.text) {
               fullText += evt.delta.text;
               onChunk(fullText);
+            } else if (evt.type === "message_delta" && evt.delta?.stop_reason === "refusal") {
+              refused = true;
             }
           } catch { /* skip malformed SSE */ }
         }
       }
 
-      if (!fullText) {
-        _error = "Empty response from Claude";
+      if (refused || !fullText) {
+        _error = refused ? DECLINED_MESSAGE : "Empty response from Claude";
         _loading = false;
         _messages.pop();
         return { ok: false, error: _error };
@@ -177,9 +179,9 @@ export async function sendCopilotMessage(userText, state, onChunk = null) {
 
     // Non-streaming fallback
     const data = await res.json();
-    const text = data.content?.[0]?.text?.trim();
-    if (!text) {
-      _error = "Empty response from Claude";
+    const { text, refused } = readReply(data);
+    if (refused || !text) {
+      _error = refused ? DECLINED_MESSAGE : "Empty response from Claude";
       _loading = false;
       _messages.pop();
       return { ok: false, error: _error };

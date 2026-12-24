@@ -132,7 +132,7 @@ const FEED_CATALOG = [
   ['api/evidence-graph.json', 'Evidence dependency graph', 'Resolved relation view of every derived public artifact: which feed is built from which, the builder that produces it, and the exact command that verifies its bytes. Lets an agent reason about how any published number was produced.'],
   ['api/build-check-diagnostics.json', 'Build verification receipt', 'Integrity-bound receipt for the complete current build plan: plan fingerprint, executed/planned coverage, direct exit codes, timings, and zero command output.'],
   ['api/proof-surface-diagnostics.json', 'Proof-surface verification receipt', 'Integrity-bound blocking/advisory substep receipt with planned coverage, direct exit codes, timings, and owner/class failure attribution.'],
-  ['api/worker-route-history.json', 'Edge route incident history', 'Append-only semantic route history with source-labelled onset bounds and self-validating recovery transitions. Records status codes and verdicts only — no response bodies or identifiers.'],
+  ['api/worker-route-history.json', 'Edge route incident history', 'Append-only semantic route history with source-labeled onset bounds and self-validating recovery transitions. Records status codes and verdicts only — no response bodies or identifiers.'],
   ['api/deploy-currency.json', 'Production deploy parity', 'Probe-frozen production SHA age plus route-local fingerprinted-shell parity. Distinguishes a current artifact from stale or shell-drifted production without retaining response bodies.'],
   ['api/oracle-query-insights.json', 'Top questions', 'What humans + agents most ask the Oracle, with answer coverage.'],
   ['oracle/answers/index.json', 'Oracle prebaked answers', 'Deploy-time, source-backed Oracle answers for common studio, game, rank, and membership questions.'],
@@ -282,7 +282,7 @@ export function buildManifest(state) {
     },
     automation: {
       policy: 'Operated by VaultSpark Studios LLC. Automated agents and crawlers are welcome to read the canonical machine-readable surfaces listed under "discovery". Please respect robots.txt.',
-      aiContent: 'Some intelligence surfaces (e.g. Ask IGNIS) are AI-assisted and labelled in context.',
+      aiContent: 'Some intelligence surfaces (e.g. Ask IGNIS) are AI-assisted and labeled in context.',
       services: [
         'Cloudflare (edge delivery + security)',
         'Supabase (member data)',

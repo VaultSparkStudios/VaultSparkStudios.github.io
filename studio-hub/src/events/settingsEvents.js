@@ -1,5 +1,6 @@
 // Settings view event handlers — extracted from clientApp.js
 import { scoreColor } from "../utils/helpers.js";
+import { shortRequestBody } from "../utils/claudeModel.js";
 import { showToast } from "../components/toastManager.js";
 import { verifyDeploy, extractRepoMeta, renderDeployVerifyResult } from "../utils/deployVerify.js";
 
@@ -151,7 +152,7 @@ export function bindSettingsEvents(ctx) {
           "anthropic-dangerous-direct-browser-calls": "true",
           "content-type": "application/json",
         },
-        body: JSON.stringify({ model: "claude-haiku-4-5-20251001", max_tokens: 1, messages: [{ role: "user", content: "Hi" }] }),
+        body: JSON.stringify(shortRequestBody({ maxTokens: 1, messages: [{ role: "user", content: "Hi" }] })),
       });
       if (res.ok) {
         if (statusEl) { statusEl.textContent = "✓ API key valid — Claude accessible"; statusEl.style.color = "var(--green)"; }

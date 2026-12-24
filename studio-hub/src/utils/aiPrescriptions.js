@@ -1,15 +1,18 @@
 // AI-Generated Project Prescriptions (#21)
-// Calls Claude API (claude-haiku-4-5) with project signals to produce a short,
+// Calls Claude API (Haiku 5.5, see claudeModel.js) with project signals to produce a short,
 // actionable recommendation. Key stored in localStorage credentials only.
 // Cache: 12h per project to avoid burning API budget.
 
 import { safeGetJSON } from "./helpers.js";
+import { DECLINED_MESSAGE, readReply, shortRequestBody } from "./claudeModel.js";
 
 const CACHE_KEY = "vshub_ai_prescriptions";
 const CACHE_TTL_MS = 12 * 3600000; // 12 hours
-const MODEL = "claude-haiku-4-5-20251001";
 const ANTHROPIC_API = "https://api.anthropic.com/v1/messages";
-const MAX_TOKENS = 120;
+// Caps are 40 percent above the values tuned on the older Haiku: the same text
+// is about 30 percent more tokens on Haiku 5.5.
+const MAX_TOKENS = 170;
+const DEVLOG_MAX_TOKENS = 280;
 
 function loadCache() {
   return safeGetJSON(CACHE_KEY, {});
@@ -78,18 +81,15 @@ In exactly 2 sentences: what is the single most impactful action this project sh
         "anthropic-dangerous-direct-browser-calls": "true",
         "content-type": "application/json",
       },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: MAX_TOKENS,
-        messages: [{ role: "user", content: prompt }],
-      }),
+      body: JSON.stringify(shortRequestBody({ maxTokens: MAX_TOKENS, messages: [{ role: "user", content: prompt }] })),
     });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       return { ok: false, error: body?.error?.message || `API ${res.status}` };
     }
     const data = await res.json();
-    const text = data.content?.[0]?.text?.trim();
+    const { text, refused } = readReply(data);
+    if (refused) return { ok: false, error: DECLINED_MESSAGE };
     if (!text) return { ok: false, error: "Empty response from Claude" };
 
     // Cache result
@@ -159,18 +159,15 @@ Write a 3–4 sentence devlog entry in a casual, first-person developer voice. S
         "anthropic-dangerous-direct-browser-calls": "true",
         "content-type": "application/json",
       },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: 200,
-        messages: [{ role: "user", content: prompt }],
-      }),
+      body: JSON.stringify(shortRequestBody({ maxTokens: DEVLOG_MAX_TOKENS, messages: [{ role: "user", content: prompt }] })),
     });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       return { ok: false, error: body?.error?.message || `API ${res.status}` };
     }
     const data = await res.json();
-    const text = data.content?.[0]?.text?.trim();
+    const { text, refused } = readReply(data);
+    if (refused) return { ok: false, error: DECLINED_MESSAGE };
     if (!text) return { ok: false, error: "Empty response from Claude" };
 
     const cache = loadDevlogCache();

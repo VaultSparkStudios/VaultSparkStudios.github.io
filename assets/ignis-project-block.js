@@ -56,13 +56,25 @@
     }
   }
 
-  function findPulseEntry(pulse, name) {
+  // A page names its project the way visitors read it ("The Scriptorium",
+  // "Living Protocol"); the feed names it the way the registry does
+  // ("Scriptorium", "The Living Protocol"). Compare without spacing, case or a
+  // leading "The", and accept the page's voice key when it is the feed's slug.
+  function nameKey(s) {
+    return String(s || '').toLowerCase().replace(/[\s_-]/g, '').replace(/^the(?=.)/, '');
+  }
+
+  function findPulseEntry(pulse, name, voiceKey) {
     if (!pulse?.entries) return null;
-    const lower = String(name).toLowerCase();
+    const lower = String(name || '').toLowerCase();
+    const slug = String(voiceKey || '').toLowerCase();
+    const key = nameKey(name);
     return (
-      pulse.entries.find(e => String(e.name).toLowerCase() === lower) ||
-      pulse.entries.find(e => String(e.id || '').toLowerCase().endsWith('\\' + lower)) ||
-      pulse.entries.find(e => String(e.name).toLowerCase().replace(/[\s_-]/g, '') === lower.replace(/[\s_-]/g, '')) ||
+      (lower && pulse.entries.find(e => String(e.name).toLowerCase() === lower)) ||
+      (slug && pulse.entries.find(e => String(e.id || '').toLowerCase() === slug)) ||
+      (lower && pulse.entries.find(e => String(e.id || '').toLowerCase().endsWith('\\' + lower))) ||
+      (key && pulse.entries.find(e => nameKey(e.name) === key)) ||
+      (slug && pulse.entries.find(e => nameKey(e.id) === nameKey(slug))) ||
       null
     );
   }
@@ -162,7 +174,11 @@
 
   function render(el, pulseEntry, voiceEntry, fallback) {
     const health = healthGlyph(pulseEntry?.health || fallback?.health);
-    const status = String(pulseEntry?.vaultStatus || fallback?.vaultStatus || 'forge').toUpperCase();
+    // The status comes from the feed, or from the page when the page states one.
+    // With neither, the card shows no status: the public feed leaves some
+    // projects out on purpose, and "In The Forge" on a product that is live
+    // would be a guess presented as a reading.
+    const status = String(pulseEntry?.vaultStatus || fallback?.vaultStatus || '').toUpperCase();
     const focus = publicText(clipFocus(pulseEntry?.currentFocus || fallback?.focus || 'A new signal is being read…', 140));
     const _rawFocus = pulseEntry?.currentFocus || fallback?.focus || '';
     const _focusBrief = clipFocus(_rawFocus, 90).replace(/\.$/, '').toLowerCase();
@@ -175,7 +191,9 @@
       ? `${_pName} is live; IGNIS has not published a fresh reading for it yet.`
       : _statusUpper === 'VAULTED'
       ? `${_pName} is resting in the Vault.`
-      : `${_pName} is in the forge; IGNIS has not published a fresh reading for it yet.`;
+      : _statusUpper === 'FORGE'
+      ? `${_pName} is in the forge; IGNIS has not published a fresh reading for it yet.`
+      : `IGNIS has not published a reading for ${_pName} yet.`;
     // S422: the public feed carries each reading as a plain string (`voice`); older private
     // voice files used { quote }. Accept both, and fall back to the matched feed row's own
     // reading, so a page whose data-voice key differs from the registry slug still gets it.
@@ -199,10 +217,12 @@
 
     const header = document.createElement('div');
     header.className = 'ignis-block-header';
-    const pill = appendText(header, 'span', 'ignis-block-pill', statusLabel);
-    pill.style.background = `${statusAccent}14`;
-    pill.style.borderColor = `${statusAccent}44`;
-    pill.style.color = statusAccent;
+    if (status) {
+      const pill = appendText(header, 'span', 'ignis-block-pill', statusLabel);
+      pill.style.background = `${statusAccent}14`;
+      pill.style.borderColor = `${statusAccent}44`;
+      pill.style.color = statusAccent;
+    }
     if (projectName) appendText(header, 'h3', 'ignis-block-title', projectName);
     frame.appendChild(header);
 
@@ -239,7 +259,7 @@
     const voiceKey = el.getAttribute('data-voice') || projectName?.toLowerCase().replace(/\s+/g, '-');
     const fallback = {
       health: el.getAttribute('data-health') || 'green',
-      vaultStatus: el.getAttribute('data-status') || 'forge',
+      vaultStatus: el.getAttribute('data-status') || '',
       focus: el.getAttribute('data-focus') || '',
       // data-updated is deliberately not read: a host page must not be able to
       // feed per-project work recency back into this card (CANON-028).
@@ -247,7 +267,7 @@
     };
 
     const { pulse, voices } = await loadData();
-    const pulseEntry = projectName ? findPulseEntry(pulse, projectName) : null;
+    const pulseEntry = (projectName || voiceKey) ? findPulseEntry(pulse, projectName, voiceKey) : null;
     const voiceEntry = voiceKey && voices?.voices ? voices.voices[voiceKey] : null;
     render(el, pulseEntry, voiceEntry, fallback);
   }

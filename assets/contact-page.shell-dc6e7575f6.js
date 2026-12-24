@@ -261,9 +261,9 @@
     },
     collaborate: {
       subject: 'Collaboration — playtesting, art or audio',
-      hiddenSubject: 'VaultSpark Studios — Collaboration enquiry',
+      hiddenSubject: 'VaultSpark Studios — Collaboration inquiry',
       placeholder: 'Which role interests you (playtesting, art, audio)? Share links to your work, the games or worlds that drew you here, and how much time you can offer.',
-      note: 'VaultSpark is an independent, solo-founded studio. Collaborations are credited and arranged one by one — the studio reads every message and replies to serious enquiries.',
+      note: 'VaultSpark is an independent, solo-founded studio. Collaborations are credited and arranged one by one — the studio reads every message and replies to serious inquiries.',
       event: 'collaborate_request_view'
     }
   };
