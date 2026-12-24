@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.1",
+  "schemaVersion": "1.0",
   "session": 436,
   "project": {
     "slug": "vaultsparkstudios-website",
@@ -175,8 +175,14 @@
       "priority": 58.1,
       "tier": "🔥",
       "selectedRung": "L2",
-      "status": "pending",
-      "executionLog": [],
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2026-12-24T03:34:34.135Z",
+          "status": "shipped",
+          "note": "f3aa05fac2. Ten browser tests pass at 320, 360, 375, 390 and 428 pixels, including a tap that leaves focus behind, a saved answer and a narrow link. Review round 1 found four faults, all fixed; round 2 passed. The script is application code, so production gets it with the next application release."
+        }
+      ],
       "premises": [
         {
           "adapter": "grep",
@@ -307,8 +313,14 @@
       "priority": 27.65,
       "tier": "🔥",
       "selectedRung": "L2",
-      "status": "pending",
-      "executionLog": [],
+      "status": "blocked",
+      "executionLog": [
+        {
+          "at": "2026-12-24T03:34:34.135Z",
+          "status": "blocked",
+          "note": "f3aa05fac2. Partial. The check went from 558 British spellings to 135; 124 of those are published story text and headlines, left on purpose. Eleven remain outside story text: seven on the legal pages (wait for the Studio Owner), two in the search page inline list and one investor message (ship with application code), and the contact share image. Review found two faults; the structured-data one is fixed on three of four pages and the generated pages are rebuilt."
+        }
+      ],
       "premises": [
         {
           "adapter": "grep",
@@ -395,8 +407,14 @@
       "priority": 15.77,
       "tier": "🔥",
       "selectedRung": "L2",
-      "status": "pending",
-      "executionLog": [],
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2026-12-24T03:34:34.134Z",
+          "status": "shipped",
+          "note": "f3aa05fac2. Seven card tests now read the public feed and run everywhere: 21 pass, none skipped, also inside the whole browser suite (792 passed, 0 failed). Independent review: pass, no findings."
+        }
+      ],
       "premises": [
         {
           "adapter": "grep",
@@ -448,5 +466,6 @@
     "unverified": 0,
     "premiseDigest": "cd2e7b78e2b22689b27329c2b108c19fc9f89d6f63c5cf2dbc1ec405788240b9",
     "implementationDirty": []
-  }
+  },
+  "generatedAt": "2026-12-24T03:34:34.135Z"
 }
