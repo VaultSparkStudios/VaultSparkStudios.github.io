@@ -666,6 +666,15 @@ export function historicalStagePreflightAuthorization(context) {
   validateObservation(context.observation,context.request,context.installation,context.observation.schemaVersion===2?context.observation.envelopeCompletedAtEpochMs:context.observation.observedAtEpochMs);
   return Object.freeze(nativeAuthorizationFacts(context.installation,context.transport.installationHash));
 }
+/** Receipt location for a read made after the deployment, when the observation's ten-minute lifetime has
+ * ended. The context is checked exactly as historicalStagePreflightAuthorization checks it: admitted, and
+ * valid as of its own completion time. Only the three ceremony receipts are located. It is not current
+ * stage admission or permission to deploy; runtimeArtifactPath keeps the current-time rule. */
+export function historicalRuntimeArtifactPath(root, context, kind) {
+  historicalStagePreflightAuthorization(context);
+  need(['staging-release-browser','staging-attention-browser','obelisk-redirect-readiness'].includes(kind),'historical-artifact-kind');
+  return path.join(root,'.cache','isolated-staging',`run-${context.request.workflowRunId}-${context.request.workflowRunAttempt}`,`${kind}.json`);
+}
 export function stageNativeInstallationAuthorization(preflight) {
   need(nativeInstallPreflights.get(preflight)===sha256(canonical(preflight)),'stage-native-install-preflight-required');
   return Object.freeze({...nativeAuthorizationFacts(preflight.installation,preflight.installationHash),earlyEligibleOnly:true,currentObservationRequired:true});

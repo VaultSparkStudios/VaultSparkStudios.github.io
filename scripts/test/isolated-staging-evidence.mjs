@@ -16,7 +16,7 @@ import {sha256,publisherCommitment,PRESERVATION_FLAGS,validatePublisherPolicy,va
 import {createVariantReceipt,validateInstallation,validateRequest,validateObservation,admitRuntime,findObservation,
   assertCurrentStageManifest,variantReadiness,evaluateVariantRoutes,assertAdmittedContext,canonical,runtimeContextArgs,
   githubApi,encodeMetadataPayload,decodeMetadataPayload,makeRequest,publishMetadata,observationFromProtected,findRequest,
-  readBoundedResponse,verifierSourceClosure,CONTRACT_FILES,runtimeArtifactPath,stageNativeAuthorization,
+  readBoundedResponse,verifierSourceClosure,CONTRACT_FILES,runtimeArtifactPath,historicalRuntimeArtifactPath,stageNativeAuthorization,
   stageNativeInstallationAuthorization,admitNativeInstallation,admitProductionPhaseRequest,productionPostflightAuthorization,
   assertProductionPostflightContext,admitProductionPostflightObservation,assertProductionPostflightCompletion,productionPostflightOutputs,
   productionRollbackAuthorization,validateProductionFinalization,validateProductionProducerDescriptor} from '../lib/isolated-staging-evidence.mjs';
@@ -405,6 +405,21 @@ await test('native runtime authorization requires real admitted current marker a
  assert.throws(()=>stageNativeAuthorization(c));assertCurrentStageManifest(stageManifestRaw,c);const a=stageNativeAuthorization(c);assert.equal(a.mode,'affected-auth-stage-verified');assert.equal(a.productionNativePending,true);assert.equal(a.fullReleaseAccepted,false);
  assert.equal(c.observation.preservationProjection.nativeAcceptance,false);assert.throws(()=>stageNativeAuthorization(clone(c)));
  c.installation.stageNative.cases[0].ordinaryLogoutVerified=false;assert.throws(()=>stageNativeAuthorization(c));
+});
+await test('post-deployment receipt location checks an admitted context at its own completion time and nothing weaker',async()=>{
+ const f=nativeApiFactory(),c=await admitRuntime({api:f.api,policy:nativePolicy,frozen,installationId:1,installationHash:nativeHash,requestId:2,requestHash:f.requestHash,observationId:3,observationHash:f.observationHash,baseHistoryText:'',now,runId:11,runAttempt:2});
+ const kind='staging-release-browser',live=runtimeArtifactPath('/owned',c,kind);assert.equal(historicalRuntimeArtifactPath('/owned',c,kind),live);
+ const plain=await admit();assert.throws(()=>historicalRuntimeArtifactPath('/owned',plain,kind));
+ const real=Date.now;Date.now=()=>real()+3600000;
+ try{
+  // An hour later the observation has expired: the current-time owner refuses, the historical one still locates the same file.
+  assert.throws(()=>runtimeArtifactPath('/owned',c,kind),/observation-lifetime/);assert.throws(()=>assertAdmittedContext(c),/observation-lifetime/);
+  assert.equal(historicalRuntimeArtifactPath('/owned',c,kind),live);
+  for(const k of ['obelisk-redirect-readiness','staging-attention-browser'])assert.equal(historicalRuntimeArtifactPath('/owned',c,k),live.replace(kind,k));
+  for(const k of ['release-proof','release-ceremony','staging-health','staging-deploy-continuity','../x'])assert.throws(()=>historicalRuntimeArtifactPath('/owned',c,k),/historical-artifact-kind/);
+  assert.throws(()=>historicalRuntimeArtifactPath('/owned',clone(c),kind),/historical-stage-preflight-required/);
+  c.observation.stableBracketSha256=h('0');assert.throws(()=>historicalRuntimeArtifactPath('/owned',c,kind),/historical-stage-preflight-required/);
+ }finally{Date.now=real;}
 });
 await test('requestbot cannot manufacture native INSTALL operator authority',async()=>{
  const f=nativeApiFactory({changedPublisher:true});await assert.rejects(()=>admitNativeInstallation({api:f.api,policy:nativePolicy,frozen,installationId:1,installationHash:nativeHash,baseHistoryText:'',runId:11,runAttempt:2}));

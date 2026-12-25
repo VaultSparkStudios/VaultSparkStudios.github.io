@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 import { promotionMode } from './check-production-promotion-gate.mjs';
 import * as nativeEvidence from './lib/isolated-staging-evidence.mjs';
-import { runtimeContextArgs, loadRuntimeContext, runtimeArtifactPath, CONTRACT_FILES, assertAdmittedContext } from './lib/isolated-staging-evidence.mjs';
+import { runtimeContextArgs, loadRuntimeContext, runtimeArtifactPath, historicalRuntimeArtifactPath, CONTRACT_FILES, assertAdmittedContext } from './lib/isolated-staging-evidence.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const STUDIO_ROOT = resolve(ROOT, '..', 'vaultspark-studio-ops');
@@ -30,7 +30,7 @@ const CANONICAL_STAGING = 'https://website.staging.vaultsparkstudios.com';
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
 const readJson = (path) => JSON.parse(read(path));
-export function ceremonyArtifactPath(kind,context=isolatedContext){return context ? relative(ROOT,runtimeArtifactPath(ROOT,context,kind)) : 'api/'+kind+'.json';}
+export function ceremonyArtifactPath(kind,context=isolatedContext,historical=false){return context ? relative(ROOT,(historical?historicalRuntimeArtifactPath:runtimeArtifactPath)(ROOT,context,kind)) : 'api/'+kind+'.json';}
 
 function argValue(name) {
   const prefix = `${name}=`;
@@ -194,14 +194,15 @@ function evidenceHash(paths) {
   return sha256(parts.join('\n'));
 }
 
-function currentCeremonyHashes(contextFile=null,context=isolatedContext) {
+// historical: locate the receipts of an admitted context whose lifetime has ended (post-deployment reads only).
+function currentCeremonyHashes(contextFile=null,context=isolatedContext,historical=false) {
   return {
 evidenceSha256:evidenceHash([
-    ceremonyArtifactPath('obelisk-redirect-readiness',context),
+    ceremonyArtifactPath('obelisk-redirect-readiness',context,historical),
     'api/staging-deploy-receipt.json',
     'api/staging-deploy-continuity.json',
-    ceremonyArtifactPath('staging-release-browser',context),
-    ceremonyArtifactPath('staging-attention-browser',context),
+    ceremonyArtifactPath('staging-release-browser',context,historical),
+    ceremonyArtifactPath('staging-attention-browser',context,historical),
     'context/PRODUCTION_PROMOTION.json',
     'context/PROJECT_STATUS.json',
     ...(contextFile ? [contextFile] : []),
