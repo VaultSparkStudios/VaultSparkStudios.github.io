@@ -127,8 +127,8 @@
 ║   90  [PRODUCT]      Promote the application. Open, Studio Owne  ║
 ║        Promote the application. Open, Studio Owner decides: the  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Staging backend has no free successor slot  ║
-║        Staging backend has no free successor slots (44 of 44);   ║
+║   87  [PRODUCT]      The Worker workflow's step after its deplo  ║
+║        The Worker workflow's step after its deployment checks t  ║
 ║                                                                  ║
 ║   85  [AI]           Partial: Claude Haiku 5.5. Studio Hub call  ║
 ║        Partial: Claude Haiku 5.5. Studio Hub callers done. The   ║

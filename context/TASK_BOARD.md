@@ -12,6 +12,7 @@ Audit docs/AUDIT_2026-12-24.json: four of six shipped, two partial. Details: con
 - [x] Staging release browser test expects the staging sign-in service (d43d53bf1a).
 - [x] Release file readback asks a Pages deployment for clean addresses (d805638114).
 - [ ] [BLOCKER] Promote the application. Open, Studio Owner decides: the postflight path re-checks expired staging evidence, and the final step reads the public domain from a hosted runner (403). Then a new candidate and the production sign-ins. Details: handoff.
+- [ ] The Worker workflow's step after its deployment checks the staging evidence at the current time; about seven to eight of the ten minutes are used by then, and a miss rolls back a healthy Worker. Decide with the two defects above.
 - [ ] Staging backend has no free successor slots (44 of 44); Studio Owner approves removing old ones.
 - [ ] `scripts/stage-test-account-signin.mjs` idles after finishing (a child keeps stdin open).
 - [ ] Add to the release tools: a clock-offset check before each dispatch, and a member-profile check in `scripts/check-stage-test-account.mjs`.
