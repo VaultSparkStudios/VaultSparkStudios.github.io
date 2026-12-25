@@ -256,6 +256,12 @@ export function samePath(a, b, platform = process.platform) {
   const norm = (p) => (platform === 'win32' ? path.win32.resolve(p).toLowerCase() : path.resolve(p));
   return norm(a) === norm(b);
 }
+/** A re-cased Windows path is still inside its parent: a run started from a lower-cased shell path must not be refused. */
+export function insidePath(child, parent, platform = process.platform) {
+  if (!child || !parent) return false;
+  const lib = platform === 'win32' ? path.win32 : path.posix, rel = lib.relative(lib.resolve(parent), lib.resolve(child));
+  return Boolean(rel) && rel !== '..' && !rel.startsWith('..' + lib.sep) && !lib.isAbsolute(rel);
+}
 
 export function checkedDeskGit(run, ...args) {
   const result = run(...args);
@@ -273,7 +279,7 @@ export function prepareOwnedDeskWorktree({ root = ROOT, worktree = WT, run = (cw
   const present = file => { try { fs.lstatSync(file); return true; } catch (error) { if (error.code === 'ENOENT') return false; throw error; } };
   if (!samePath(worktree, path.join(home, '_wt'))) throw Error('Desk worktree path is not the owned slot');
   function safeParents(target) {
-    if (!samePath(target, root) && !target.startsWith(root + path.sep)) throw Error('Desk worktree path escapes root');
+    if (!samePath(target, root) && !insidePath(target, root)) throw Error('Desk worktree path escapes root');
     let current = root;
     for (const part of ['', ...path.relative(root, target).split(path.sep).filter(Boolean)]) {
       if (part) current = path.join(current, part);
@@ -289,7 +295,7 @@ export function prepareOwnedDeskWorktree({ root = ROOT, worktree = WT, run = (cw
     const gitFile = path.join(cwd, '.git');
     if (!fs.lstatSync(gitFile).isFile() || fs.lstatSync(gitFile).nlink !== 1 || fs.lstatSync(gitFile).isSymbolicLink() || !samePath(checked(cwd, 'rev-parse', '--show-toplevel').trim(), cwd) || !samePath(common(cwd), rootCommon)) throw Error('Desk worktree identity mismatch');
     const gitDir = fs.realpathSync(checked(cwd, 'rev-parse', '--absolute-git-dir').trim());
-    if (!gitDir.startsWith(path.join(rootCommon, 'worktrees') + path.sep)) throw Error('Desk worktree administrative identity mismatch');
+    if (!insidePath(gitDir, path.join(rootCommon, 'worktrees'))) throw Error('Desk worktree administrative identity mismatch');
     const registered = checked(root, 'worktree', 'list', '--porcelain', '-z').split('\0').filter(v => v.startsWith('worktree ')).map(v => v.slice(9));
     if (registered.filter(v => samePath(v, cwd)).length !== 1) throw Error('Desk worktree registration mismatch');
     return gitDir;
@@ -937,6 +943,7 @@ async function selfTest() {
         ['a story without facts or satire still yields a prompt', /Headline: only/.test(reviewPrompt('satire', storyBrief({ headline: 'only' })))],
         ['an exhausted rejection earns one re-roll per UTC day', dailyRerollDue({ pass: false, dailyReroll: '2026-10-15' }, '2026-10-16') && !dailyRerollDue({ pass: false, dailyReroll: '2026-10-16' }, '2026-10-16')],
         ['a re-cased Windows checkout is the same worktree; other repos and posix case are not', samePath('C:\\Users\\a\\Documents\\Repo\\.git', 'c:\\users\\a\\documents\\repo\\.git', 'win32') && !samePath('C:\\Repo\\.git', 'C:\\Other\\.git', 'win32') && !samePath('/r/A/.git', '/r/a/.git', 'linux') && !samePath(null, 'x', 'win32')],
+        ['a re-cased Windows path is still inside its parent; siblings, the parent itself and posix case are not', insidePath('C:\\Work\\Repo\\.git\\worktrees\\_wt14', 'c:\\work\\repo\\.git\\worktrees', 'win32') && !insidePath('C:\\Repo\\.git\\worktrees-other\\x', 'C:\\Repo\\.git\\worktrees', 'win32') && !insidePath('C:\\Repo\\.git\\worktrees', 'C:\\Repo\\.git\\worktrees', 'win32') && !insidePath('/r/A/.git/worktrees/x', '/r/a/.git/worktrees', 'linux') && insidePath('/r/a/.git/worktrees/x', '/r/a/.git/worktrees', 'linux') && !insidePath(null, 'x', 'win32')],
         ['a pass or a malformed day never re-rolls', !dailyRerollDue({ pass: true }, '2026-10-16') && !dailyRerollDue({ pass: false }, 'today') && !dailyRerollDue(null, '2026-10-16')],
       ];
     })(),

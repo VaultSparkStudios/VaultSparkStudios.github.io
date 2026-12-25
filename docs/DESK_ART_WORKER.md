@@ -194,9 +194,14 @@ Three guards keep it from going quiet again:
   and ingested by the next agent session; nothing unreviewed is published.
 - **Currency alert** — `scripts/check-desk-art-currency.mjs` runs in the daily CI Health
   Monitor and fails when any published story has carried placeholder art for more than
-  48 hours (`npm run desk:art:check` for a local report). For stories since 2026-10-03 it
-  also reports a missing satire cartoon: a **warning** for the first 7 days, **failing**
-  after that.
+  24 hours after its date ends (`npm run desk:art:check` for a local report). For stories since
+  2026-10-03 it also reports a missing satire cartoon: a **warning** for the first 3 days,
+  **failing** after that. The windows were 48 hours and 7 days until 2026-12-25; the art task
+  runs four times a day, so a story past these windows means the lane has stopped.
+- **Never leave the task off** — the Windows task is also the fallback author of the wire and
+  late editions when the hosted publish loses its push to main. Do not disable it for a release
+  window: plan the window between its four run times, or use the Desk release hold
+  (`scripts/desk-release-hold.mjs`), which the art run waits for and which ends by itself.
 
 ## Nightly / session-start routine
 

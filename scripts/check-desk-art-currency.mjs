@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * check-desk-art-currency.mjs — no published Desk story may sit on placeholder art
- * for longer than the grace window (default 48h).
+ * for longer than the grace window (default 24h after its day ends).
  *
  * WHY (S368). The scheduled publisher has no image model by design; real art is
  * generated later by scripts/generate-news-art-codex.mjs on the founder's machine
@@ -15,17 +15,27 @@
  *   node scripts/check-desk-art-currency.mjs --warn       # report only, exit 0
  *   node scripts/check-desk-art-currency.mjs --max-age-hours 72 --json
  *   node scripts/check-desk-art-currency.mjs --self-test
+ *
+ * 2026-12-25: the window was 48h for the banner and 7 days for the cartoon. The local art task was
+ * off from December 22 and five stories went without art; the first failing signal would have come
+ * two days late for banners and a week late for cartoons. The art task runs four times a day, so a
+ * story still without art a day after its date ends (three days for the cartoon, which the reviewer
+ * may send back for a daily re-roll) means the lane has stopped, and this check now says so.
  */
 // @verification-scope monitor — time-based art backlog alarm run by ci-health-monitor.yml; build:check runs only its --self-test.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SATIRE_CARTOON_ERA_START, SATIRE_CARTOON_GRACE_DAYS } from './lib/news-memes.mjs';
+import { SATIRE_CARTOON_ERA_START } from './lib/news-memes.mjs';
+
+export const BANNER_ALARM_HOURS = 24;
+// Shorter than the generator's own 7-day cartoon window, so the alarm comes while the generator still retries the story.
+export const SATIRE_ALARM_DAYS = 3;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DAYS_DIR = path.join(ROOT, 'data', 'news-desk', 'days');
 
-export function overdueStories(days, { now = Date.now(), maxAgeHours = 48, lookbackDays = 45 } = {}) {
+export function overdueStories(days, { now = Date.now(), maxAgeHours = BANNER_ALARM_HOURS, lookbackDays = 45 } = {}) {
   const overdue = [];
   let checked = 0;
   for (const day of days) {
@@ -45,11 +55,11 @@ export function overdueStories(days, { now = Date.now(), maxAgeHours = 48, lookb
 /**
  * D-S368.7: every story from SATIRE_CARTOON_ERA_START on also needs its satire
  * cartoon (visual.satireCartoon). Missing is a WARNING while the story is
- * younger than the grace window (7 days) and FAILING after it — softer than
- * the banner's 48h, because the cartoon needs a separate review decision and
+ * younger than the grace window (3 days) and FAILING after it — softer than
+ * the banner's 24h, because the cartoon needs a separate review decision and
  * the banner panel already carries the story's line meanwhile.
  */
-export function satireCartoonStatus(days, { now = Date.now(), graceDays = SATIRE_CARTOON_GRACE_DAYS, eraStart = SATIRE_CARTOON_ERA_START, lookbackDays = 45 } = {}) {
+export function satireCartoonStatus(days, { now = Date.now(), graceDays = SATIRE_ALARM_DAYS, eraStart = SATIRE_CARTOON_ERA_START, lookbackDays = 45 } = {}) {
   const pending = [];
   const overdue = [];
   let checked = 0;
@@ -82,6 +92,8 @@ function selfTest() {
   const cases = [
     ['fresh placeholder inside the window passes', overdueStories([{ date: '2026-10-03', stories: [placeholder('a')] }], { now }).overdue.length === 0],
     ['placeholder older than the window is overdue', overdueStories([{ date: '2026-09-30', stories: [placeholder('b')] }], { now }).overdue.length === 1],
+    ['a placeholder is overdue one day after its date ends, not before', overdueStories([{ date: '2026-10-01', stories: [placeholder('g')] }], { now: Date.parse('2026-10-02T23:00:00Z') }).overdue.length === 0
+      && overdueStories([{ date: '2026-10-01', stories: [placeholder('g')] }], { now: Date.parse('2026-10-03T00:30:00Z') }).overdue.length === 1],
     ['real art never counts as overdue', overdueStories([{ date: '2026-09-20', stories: [real] }], { now }).overdue.length === 0],
     ['simulated days are ignored', overdueStories([{ date: '2026-09-20', simulated: true, stories: [placeholder('c')] }], { now }).overdue.length === 0],
     ['stories beyond the lookback are ignored', overdueStories([{ date: '2026-07-01', stories: [placeholder('d')] }], { now }).overdue.length === 0],
@@ -95,8 +107,10 @@ function selfTest() {
       const fresh = satireCartoonStatus([{ date: '2026-10-03', stories: [noCartoon('f')] }], { now });
       const stale = satireCartoonStatus([{ date: '2026-10-03', stories: [noCartoon('s')] }], { now: later });
       return [
-        ['satire: a missing cartoon inside 7 days is a warning, not a failure', fresh.pending.length === 1 && fresh.overdue.length === 0],
-        ['satire: a missing cartoon past 7 days fails', stale.overdue.length === 1 && stale.pending.length === 0],
+        ['satire: a missing cartoon inside 3 days is a warning, not a failure', fresh.pending.length === 1 && fresh.overdue.length === 0],
+        ['satire: a missing cartoon past 3 days fails', stale.overdue.length === 1 && stale.pending.length === 0],
+        ['satire: two days after the story date is still a warning; four days fails', satireCartoonStatus([{ date: '2026-10-03', stories: [noCartoon('w')] }], { now: Date.parse('2026-10-05T23:00:00Z') }).pending.length === 1
+          && satireCartoonStatus([{ date: '2026-10-03', stories: [noCartoon('w')] }], { now: Date.parse('2026-10-07T01:00:00Z') }).overdue.length === 1],
         ['satire: a story with a cartoon is neither', satireCartoonStatus([{ date: '2026-10-03', stories: [cartoon('c')] }], { now: later }).checked === 1
           && satireCartoonStatus([{ date: '2026-10-03', stories: [cartoon('c')] }], { now: later }).overdue.length === 0],
         ['satire: stories before the D-S368.7 era are never counted', satireCartoonStatus([{ date: '2026-09-20', stories: [noCartoon('o')] }], { now: later }).checked === 0],
@@ -115,7 +129,7 @@ const argv = process.argv.slice(2);
 if (argv.includes('--self-test')) selfTest();
 else {
   const flag = (name, dflt) => { const i = argv.indexOf(name); return i >= 0 ? Number(argv[i + 1]) : dflt; };
-  const maxAgeHours = flag('--max-age-hours', 48);
+  const maxAgeHours = flag('--max-age-hours', BANNER_ALARM_HOURS);
   const days = readDays();
   const { checked, overdue } = overdueStories(days, { maxAgeHours });
   const satire = satireCartoonStatus(days);
