@@ -195,7 +195,9 @@ test('original public archive requires complete bounded exact triple for configu
 
 test('Pages forwards exact original archive inputs and E2E opt-in cannot replace its full required suites',()=>{
  const pages=fs.readFileSync(new URL('../.github/workflows/pages-deploy.yml',import.meta.url),'utf8');
- for(const name of['Validate isolated staging inputs','Restore exact signed staged full-build artifact view']){
+ // Every step whose script validates the complete input set from its own environment must receive it.
+ // The rendezvous step lacked the three archive inputs from 2026-11-25 until 2026-12-25; no hosted run had reached it.
+ for(const name of['Validate isolated staging inputs','Receive run-bound isolated staging observation','Restore exact signed staged full-build artifact view']){
   const start=pages.indexOf('- name: '+name),end=pages.indexOf('\n      - name:',start+1),block=pages.slice(start,end);
   for(const env of['ORIGINAL_PUBLIC_ASSET_ID','ORIGINAL_PUBLIC_ASSET_SHA256','ORIGINAL_PUBLIC_ASSET_BYTES'])assert(block.includes(env+': ${{ inputs.'));
  }
@@ -212,4 +214,25 @@ test('release failures name our own fixed reason codes and hide all other error 
  assert.equal(publicFailureCode(Error('isolated-staging:request-unavailable')),'isolated-staging:request-unavailable');
  for(const hidden of [Error('connect ECONNREFUSED 10.0.0.1'),Error('production-postflight-x token=abc'),Error('current-stage-install:reference-drift\nsecret'),Error('current-stage-install:Reference'),null,undefined,{message:5}])
   assert.equal(publicFailureCode(hidden),'isolated-staging:broker-refused');
+});
+
+test('every step that re-validates the release inputs from its environment receives the complete application set',()=>{
+ const validators=['scripts/validate-isolated-staging-workflow-inputs.mjs --emit-github-output','scripts/run-isolated-staging-rendezvous.mjs --emit-github-output'];
+ const required={
+  '.github/workflows/cloudflare-worker-deploy.yml':['PRODUCTION_CONFIRM','INSTALLATION_DEPLOYMENT_ID','INSTALLATION_PAYLOAD_SHA256','ORIGINAL_PUBLIC_ASSET_ID','ORIGINAL_PUBLIC_ASSET_SHA256','ORIGINAL_PUBLIC_ASSET_BYTES'],
+  '.github/workflows/pages-deploy.yml':['PRODUCTION_CONFIRM','CONFIRM_CONTENT','CONFIRM_HOTFIX','CONFIRM_DESK','INSTALLATION_DEPLOYMENT_ID','INSTALLATION_PAYLOAD_SHA256','WORKER_UPLOAD_DEPLOYMENT_ID','WORKER_UPLOAD_PAYLOAD_SHA256','ORIGINAL_PUBLIC_ASSET_ID','ORIGINAL_PUBLIC_ASSET_SHA256','ORIGINAL_PUBLIC_ASSET_BYTES'],
+ };
+ for(const[file,names]of Object.entries(required)){
+  const text=fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),jobs=text.indexOf('\njobs:');assert(jobs>0);
+  const top=text.slice(0,jobs),shared=top.includes('\nenv:\n')?top.slice(top.indexOf('\nenv:\n')):'';
+  let seen=0;
+  for(const command of validators){
+   let at=text.indexOf(command);assert(at>0,file+' runs '+command);
+   for(;at>0;at=text.indexOf(command,at+1)){
+    const start=text.lastIndexOf('\n      - name:',at),next=text.indexOf('\n      - name:',at),block=text.slice(start,next<0?text.length:next);seen++;
+    for(const name of names)assert(new RegExp('\\n\\s+'+name+': \\$\\{\\{ inputs\\.').test(block)||new RegExp('\\n  '+name+': \\$\\{\\{ inputs\\.').test(shared),file+': step at offset '+start+' lacks '+name);
+   }
+  }
+  assert.equal(seen,2,file);
+ }
 });

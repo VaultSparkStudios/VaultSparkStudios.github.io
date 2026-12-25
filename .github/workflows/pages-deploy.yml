@@ -188,6 +188,10 @@ jobs:
         run: node scripts/run-isolated-staging-rendezvous.mjs --emit-github-output >> "$GITHUB_OUTPUT"
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # The rendezvous validates the complete input set again from its own environment.
+          ORIGINAL_PUBLIC_ASSET_ID: ${{ inputs.original_public_asset_id }}
+          ORIGINAL_PUBLIC_ASSET_SHA256: ${{ inputs.original_public_asset_sha256 }}
+          ORIGINAL_PUBLIC_ASSET_BYTES: ${{ inputs.original_public_asset_bytes }}
           PRODUCTION_CONFIRM: ${{ inputs.confirm_production }}
           CONFIRM_CONTENT: ${{ inputs.confirm_content }}
           CONFIRM_HOTFIX: ${{ inputs.confirm_hotfix }}
