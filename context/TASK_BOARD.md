@@ -19,7 +19,14 @@ Audit docs/AUDIT_2026-12-24.json: four of six shipped, two partial. Details: con
 - [ ] `scripts/stage-test-account-signin.mjs` idles after finishing (a child keeps stdin open).
 - [ ] Add to the release tools: a clock-offset check before each dispatch, and a member-profile check in `scripts/check-stage-test-account.mjs`.
 - [ ] The hosted release ceremony names no failing browser test and keeps no report; add both.
-- [ ] Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts, and turning the desk-art task back on.
+- [ ] Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts.
+- [x] Desk-art task on again (December 25, Studio Owner's instruction); it must stay on. Ten missing images for five stories made, reviewed and released to staging and production (run 51747828931).
+- [x] Daily art check fails after 24 hours without a banner and three days without a cartoon; a hand-started art run works from any shell path (2d24eb509d).
+- [x] Late Desk edition unblocked: the copy rule accepts the SIMBAD database name (a784a2a2d7).
+- [x] A render rejected as too dark and flat makes the retry ask for a clearly lit image and earns one further attempt (8bacfc31f5); the December 25 morning edition had stopped on such a banner.
+- [x] Pages receive step passes the archive inputs (da71db602b); hosted credential and staging browser checks proved by a hand-run workflow (d488708ed1); final production verification retries while a deployment settles (27fe6a8a77).
+- [ ] The morning Desk edition loses its push to main when anything else commits during its 13-minute run, and its two retries start inside the busiest bot window (06:30 to 06:55 UTC). The art task now writes a missed edition at 07:45 UTC. Follow-up: move the morning schedule to a quieter window or let scheduled data commits wait for a publish in progress.
+- [ ] An art run that finds another run active exits and is not retried; a hand-started run across a scheduled time drops that slot. Follow-up: wait for the active run and then continue.
 - [ ] [SIL] Clear or version unversioned scripts at the staging edge after a deploy.
 - [x] [SIL] Games iPhone reference images refreshed for the 0 · 8 counts (fe32c955cf).
 - [ ] [SIL] Keep main green after a landing: run 51518616826 failed receipt ordering after the merge. Land on a skip-CI head or accept generated-only merges.

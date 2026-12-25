@@ -65,7 +65,7 @@ Why it matters: scripts/stage-test-account-signin.mjs idles after finishing (a c
 
 #### 4. [REVENUE] Studio Owner: approve removing 14 bundled desk-art copies and three l…
 Final score: **80**
-Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts, and turning the desk-art task back on.
+Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts.
 Why it matters: Studio Owner: approve removing 14 bundled desk-art copies and three le is on the direct checkout path; unblocking it can activate income without building new features.
 
 #### 5. [PRODUCT] Add to the release tools: a clock-offset check before each dispatch, …
@@ -80,15 +80,15 @@ Final score: **75**
 The hosted release ceremony names no failing browser test and keeps no report; add both.
 Why it matters: The hosted release ceremony names no failing browser test and keeps no is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Clear or version unversioned scripts at the staging edge after a deploy.
+#### 2. [PRODUCT] The morning Desk edition loses its push to main when anything else co…
 Final score: **69**
-[SIL] Clear or version unversioned scripts at the staging edge after a deploy.
-Why it matters: Clear or version unversioned scripts at the staging edge after a deplo is open, local, and unblocked — can ship this session.
+The morning Desk edition loses its push to main when anything else commits during its 13-minute run, and its two retries start inside the busiest bot window (06:30 to 06:55 UTC). The art task now writes a missed edition at 07:45 UTC. Follow-up: move the morning schedule to a quieter window or let scheduled data commits wait for a publish in progress.
+Why it matters: The morning Desk edition loses its push to main when anything else com is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Feedback button: measure once per scroll cycle; return focus after a …
-Final score: **63**
-[SIL] Feedback button: measure once per scroll cycle; return focus after a keyboard submit.
-Why it matters: Feedback button: measure once per scroll cycle; return focus after a k is open, local, and unblocked — can ship this session.
+#### 3. [PRODUCT] An art run that finds another run active exits and is not retried; a …
+Final score: **66**
+An art run that finds another run active exits and is not retried; a hand-started run across a scheduled time drops that slot. Follow-up: wait for the active run and then continue.
+Why it matters: An art run that finds another run active exits and is not retried; a h is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -144,8 +144,8 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 8. Studio Owner: approve removing 14 bundled desk-art copies and three l…
 9. Add to the release tools: a clock-offset check before each dispatch, …
 10. The hosted release ceremony names no failing browser test and keeps n…
-11. Clear or version unversioned scripts at the staging edge after a deploy.
-12. Feedback button: measure once per scroll cycle; return focus after a …
+11. The morning Desk edition loses its push to main when anything else co…
+12. An art run that finds another run active exits and is not retried; a …
 
 ## Best Immediate Move
 

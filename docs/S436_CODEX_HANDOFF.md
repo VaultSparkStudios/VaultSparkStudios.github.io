@@ -43,7 +43,7 @@ State on December 24, 08:10 UTC: released twice. The second candidate `49f4a6329
 
 - Four production sign-ins inside 15 minutes, at a time the owner names. It is the only step the application release still needs from the owner; everything before it is built and tested on staging by the release agent.
 - Approve applying the Haiku 5.5 meter migration to the production database, then deploying the Ask IGNIS function. Apply the migration first: without it the meter prices Haiku 5.5 calls at the default rate and daily caps trip early.
-- Removing 14 bundled desk-art copies and three leftover checkouts, and turning the desk-art task back on.
+- Removing 14 bundled desk-art copies and three leftover checkouts. (The desk-art task is on again since December 25 at the owner's instruction and must stay on; all Desk stories have art; see the handoff.)
 - Seven British spellings on the legal pages (terms, privacy, cookies, DMCA, subscription terms).
 
 ## Follow-up tasks from the review (optional)

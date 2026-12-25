@@ -20,7 +20,7 @@ Staging runs the full candidate 0594b70f1. The search backend is still S434y, bu
 
 The application release did not happen. The staging test account still stops at email verification, checked at 21:23 UTC. scripts/check-stage-test-account.mjs now reports this in one command.
 
-An unfinished desk-art run saves only its changed files, deleted-file list and private commits, with hashes, and reuses its checkout. The Windows desk-art task is still disabled.
+An unfinished desk-art run saves only its changed files, deleted-file list and private commits, with hashes, and reuses its checkout. The Windows desk-art task is on again since December 25 and must stay on; every published Desk story has banner art and a cartoon, and the daily art check fails after 24 hours without a banner or three days without a cartoon.
 
 ## Session 434 — December 22–23, 2026 (recovered record)
 

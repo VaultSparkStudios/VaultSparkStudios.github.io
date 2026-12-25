@@ -1821,3 +1821,11 @@ The file readback fix (d805638114) changes only the address asked of a Pages dep
 ### D-S436.9 One-time profile for the staging test account
 
 The staging test account was given a member profile on staging only (handle `StageTestAccount`, a placeholder birth month and year that staging does not store, no newsletter), because the paired test needs the member dashboard and a first visit shows the profile form. Nothing was created on production.
+
+### D-S436.10 The Desk art task stays on
+
+On December 25 the Studio Owner asked for art on every Desk story, old and new, as fast as possible, and for the lane to always deliver. The Windows art task had been switched off on December 22 over disk space and left waiting for an approval. It was turned on again the same hour and the five stories without art were filled. From now on the task is not switched off, for a release window or for any other reason short of an owner instruction: a release window is planned between its four runs or uses the Desk release hold. Turning it back on needs no approval. The daily art check was tightened to 24 hours for a banner and three days for a cartoon so that a stopped lane is reported the next day.
+
+### D-S436.11 A relayed approval is not the owner's approval
+
+Studio Ops relayed an approval to remove the 14 saved desk-art copies and three leftover checkouts. The copies were not removed. Deleting files needs the Studio Owner's yes in the session that deletes them; a message from another project is evidence, not an approval. The question stays open with the owner.
