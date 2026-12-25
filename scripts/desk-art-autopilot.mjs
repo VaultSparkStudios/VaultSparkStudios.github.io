@@ -127,6 +127,20 @@ export function backlogMayContinue({ status, out = '', scoped = false, newEditio
   return Boolean(summary) && Number(summary[1]) > 0 && Number(summary[2]) > 0;
 }
 
+/**
+ * 2026-12-25: one image that failed generation ended the run, and nothing ran again until the next
+ * slot, which belongs to a different edition; that morning's edition stayed unpublished until a
+ * person started the task again. The generator keeps every image it has staged, so a second pass
+ * runs only the images that failed. A forced run regenerates everything and gets no second pass.
+ */
+export function generateWithSecondPass({ generate, force = false, logger = () => {} }) {
+  const first = generate();
+  const someFailed = first.status === 1 && /^\d+ staged · [1-9]\d* failed · results:/m.test(String(first.out));
+  if (force || !someFailed) return { generation: first, passes: 1 };
+  logger('one or more images failed; second generation pass (staged images are kept, only the failed ones run again)');
+  return { generation: generate(), passes: 2 };
+}
+
 /** Source-preserving preparation cannot enter the generator/reviewer backlog. */
 export function existingArtPreparation(root, scope) {
   if (!scope.stories.length || !scope.kind) throw new Error('--prepare-only requires explicit --story and banner/satire --kind');
@@ -837,8 +851,12 @@ async function main() {
     if (flag('--kind')) genArgs.push('--kind', flag('--kind'));
     if (argv.includes('--force')) genArgs.push('--force');
     log(`generate: ${genArgs.slice(1).join(' ') || '(all pending)'}`);
-    const generation = node(...genArgs);
-    log(lines(generation.out).filter((l) => /staged ·|preflight|refus|error/i.test(l)).join(' | ') || 'generate: nothing reported');
+    const runGenerator = () => {
+      const pass = node(...genArgs);
+      log(lines(pass.out).filter((l) => /staged ·|preflight|refus|error/i.test(l)).join(' | ') || 'generate: nothing reported');
+      return pass;
+    };
+    const { generation } = generateWithSecondPass({ generate: runGenerator, force: argv.includes('--force'), logger: log });
     if (!backlogMayContinue({ status: generation.status, out: generation.out, scoped: scope.stories.length > 0, newEdition: Boolean(subscriptionEdition) })) throw new Error('Scoped art generation failed; review/publication refused');
     if (generation.status !== 0) log('one or more images failed generation; those stories keep their fallback and the staged images go to review');
 
