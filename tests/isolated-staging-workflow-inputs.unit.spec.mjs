@@ -162,6 +162,11 @@ test('actual Pages workflow validates Worker association before mutation and ret
   assert(source.slice(publish,verify).includes('wrangler@4 pages deploy /tmp/pages-dist --project-name vaultsparkstudios-website --branch main --commit-dirty=true'));
   assert(source.slice(verify).includes('--publish-finalization'));
   assert(source.slice(verify).includes('--source-commit=$GITHUB_SHA'));
+  // The final check reads a deployment made seconds earlier: it retries a bounded number of times and still fails closed.
+  const finalStep=source.slice(verify);
+  assert(/for attempt in 1 2 3 4; do\s+if node scripts\/isolated-staging-evidence\.mjs --publish-finalization /.test(finalStep));
+  assert(finalStep.includes('sleep 15')&&finalStep.trimEnd().endsWith('exit 1')&&(finalStep.match(/--publish-finalization/g)||[]).length===1);
+  assert(!/for attempt/.test(source.slice(publish,verify)),'the metadata redeploy itself is never repeated');
   assert(!source.includes('--verify-metadata-finalization'));
   assert(!source.includes('CF_WORKER_API_TOKEN'));
 });
