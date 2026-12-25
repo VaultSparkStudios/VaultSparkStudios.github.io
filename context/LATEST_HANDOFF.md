@@ -43,7 +43,7 @@ The Stop hook deletes `context/.session-lock` whenever a turn ends. Keep a copy 
 - [x] **Staging test account email** — verified by the Studio Owner on December 24.
 - [ ] **Two release-check decisions** — approve or change the two proposed fixes above (evidence time on the postflight path; where the final step reads from). Nothing can be promoted until both are settled.
 - [ ] **Production sign-in** — four sign-ins inside 15 minutes with your authenticator, at the end of the next application window.
-- [ ] **Staging backend slots** — approve removing old staging successors (44 of 44 used; about 20 old containers still run).
+- [ ] **Staging backend slots** — required before the next application candidate, which needs one new slot because its backend is built from three public files and `api/public-intelligence.json` on main already differs from the installed one. All 44 are used. Observed 2026-12-25 00:41 UTC, before the last install: 18 stopped copies renamed with an `-s433-old-` suffix, one more stopped successor, 16 running successors. Approve removing the stopped copies, or raising the tooling's limit of 44 (a guard in the release tooling, not a host limit).
 - [ ] **Draft release** — delete the draft release for tag release-s436-website-367ba54 on GitHub, or leave it.
 - [ ] **Staging data keys** — they expire on December 29 at 05:47 UTC; renew before then.
 - [ ] **Claude Haiku 5.5 on production** — approve applying the price migration to the production database and then deploying Ask IGNIS.
