@@ -132,7 +132,7 @@
       "config/project-waitlists.json"
     ]
   },
-  "generatedAt": "2026-12-24T08:07:36.311Z",
+  "generatedAt": "2026-12-25T03:31:58.057Z",
   "project": {
     "name": "VaultSparkStudios.github.io",
     "slug": "vaultsparkstudios-website",
@@ -141,8 +141,8 @@
     "vaultStatus": "SPARKED",
     "currentSession": 436,
     "lastUpdated": "2026-12-24",
-    "currentFocus": "Promote the application once the staging test account can complete a sign-in",
-    "nextMilestone": "The Studio Owner verifies the staging test account's email address, then signs in on production; the release then promotes the application and the Worker.",
+    "currentFocus": "Settle two release-check defects, then promote the application with a new candidate",
+    "nextMilestone": "The Studio Owner decides the two open release-check fixes; a new candidate is then built, installed on staging and promoted, with the Studio Owner signing in on production.",
     "ignis": {
       "score": 44809,
       "grade": "FORGE",
@@ -155,7 +155,7 @@
     "shipped": [
       "Shipped: 4 improvements: project cards match IGNIS readings by name with tests that run everywhere, the Feedback button steps aside from buttons and links, 37 owed messages answered, public content on production. Two more are partial: American spelling (558 down to 135) and the move to Claude Haiku 5.5 (Studio Hub on main and staging; Ask IGNIS in source only).",
       "Tests: E2E 51505218688, Lighthouse 51505234366 and Accessibility 51505247921 passed on the tag. Locally the unit suite passed (1,470 tests, 0 failed), the whole browser suite passed (792 passed, 47 skipped, 0 failed) and 215 mobile checks passed.",
-      "Deploy: the second candidate 49f4a6329e (tag release-s436-website-49f4a63) is on staging and its public content is on production (run 51539769173, read back). The first candidate 63521a668 went out the same way earlier (run 51515442037). Application promotion pending — deferred: the staging test account needs its email verified by the Studio Owner."
+      "Deploy: the application candidate 367ba54 (tag release-s436-website-367ba54) is installed on staging since 01:34 UTC on December 25 and passed the paired member and investor test there. Public content from 49f4a6329e is on production (run 51539769173, read back). Application promotion pending — deferred: two release-check defects that would fail after a production deployment need the Studio Owner's decision. Production application code is still 69b4772b1."
     ]
   },
   "consumerChangelog": [
@@ -1057,8 +1057,8 @@
   ],
   "ciHealth": {
     "allGreen": false,
-    "summary": "Deployment reconciliation ledger is stale (newest receipt 16 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
-    "checkedAt": "2026-12-24T06:09:48.651Z",
+    "summary": "Deployment reconciliation ledger is stale (newest receipt 17 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
+    "checkedAt": "2026-12-25T03:11:42.787Z",
     "workflows": [
       {
         "name": "E2E Test Suite",

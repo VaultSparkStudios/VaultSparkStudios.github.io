@@ -2,8 +2,8 @@
 ║  ⚠  Tests         Source UNVERIFIED: 173/570 steps; 1 failed;…   ║
 ║  ⛔  Velocity      0 ↑  ·  Debt: →                                ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ⛔  Context age   60d                                            ║
-║  ✓  IGNIS         44809 FORGE  ·  4d old                         ║
+║  ⛔  Context age   61d                                            ║
+║  ✓  IGNIS         44809 FORGE  ·  5d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
 ║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║

@@ -8,7 +8,14 @@ Audit docs/AUDIT_2026-12-24.json: four of six shipped, two partial. Details: con
 - [x] Second candidate 49f4a6329e on staging; public content on production (run 51539769173).
 - [ ] Partial: American spelling, 558 to 135. Open: seven on legal pages (Studio Owner); the search page list, the subscription page script, one investor message and the contact share image.
 - [ ] Partial: Claude Haiku 5.5. Studio Hub callers done. The Ask IGNIS change and its price migration wait on branch `s436-ask-ignis-haiku-5-5` for their own function release (Studio Owner approves). Studio Ops updates the shared model router. Details: handoff.
-- [ ] [BLOCKER] Promote the application. The staging test account's email is verified (December 24). Open: prepare the candidate, install it on staging, then the Studio Owner signs in on production.
+- [x] Application candidate 367ba54 installed on staging and paired test passed (December 25, 01:34 UTC). Not promoted.
+- [x] Staging release browser test expects the staging sign-in service (d43d53bf1a).
+- [x] Release file readback asks a Pages deployment for clean addresses (d805638114).
+- [ ] [BLOCKER] Promote the application. Open, Studio Owner decides: the postflight path re-checks expired staging evidence, and the final step reads the public domain from a hosted runner (403). Then a new candidate and the production sign-ins. Details: handoff.
+- [ ] Staging backend has no free successor slots (44 of 44); Studio Owner approves removing old ones.
+- [ ] `scripts/stage-test-account-signin.mjs` idles after finishing (a child keeps stdin open).
+- [ ] Add to the release tools: a clock-offset check before each dispatch, and a member-profile check in `scripts/check-stage-test-account.mjs`.
+- [ ] The hosted release ceremony names no failing browser test and keeps no report; add both.
 - [ ] Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts, and turning the desk-art task back on.
 - [ ] [SIL] Clear or version unversioned scripts at the staging edge after a deploy.
 - [x] [SIL] Games iPhone reference images refreshed for the 0 · 8 counts (fe32c955cf).

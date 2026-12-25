@@ -12,7 +12,7 @@
   "localPath": null,
   "github": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io",
   "liveUrl": "https://vaultsparkstudios.com/",
-  "currentFocus": "Promote the application once the staging test account can complete a sign-in",
+  "currentFocus": "Settle two release-check defects, then promote the application with a new candidate",
   "cardRelease": {
     "status": "verified",
     "sourceCommit": "62b04b592f5e682180197ea28da2d5c8c3cf7827",
@@ -22,9 +22,9 @@
     "remainingArcComplete": false
   },
   "publicNote": "See the membership page for current plans, benefits and account-access availability.",
-  "nextMilestone": "The Studio Owner verifies the staging test account's email address, then signs in on production; the release then promotes the application and the Worker.",
+  "nextMilestone": "The Studio Owner decides the two open release-check fixes; a new candidate is then built, installed on staging and promoted, with the Studio Owner signing in on production.",
   "blockers": [
-    "Production application code stays at 69b4772b1. The staging test account needs a verified email address, which only the Studio Owner can confirm."
+    "Production application code stays at 69b4772b1. Two release checks would fail after a production deployment (expired staging evidence on the postflight path; the final step reads the public domain from a hosted runner). Both need the Studio Owner's decision before another application window."
   ],
   "lastUpdated": "2026-12-24",
   "currentSession": 436,
@@ -255,7 +255,7 @@
     "docs/visual-qa/SPARK_HELD_MEMBERSHIP.json"
   ],
   "truthGenome": "23/25",
-  "lastSessionSummary": "Feedback button steps aside, project cards match IGNIS readings by name, 37 owed messages answered and public content released; the application still waits for the staging test account",
+  "lastSessionSummary": "Application candidate installed on staging and passed its paired test; two release-test fixes on main; the production application still waits on two release-check decisions",
   "runtimeUrl": "https://vaultsparkstudios.com/",
   "sessionShellHygiene": {
     "session": 426,
@@ -276,9 +276,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 436,
-    "currentFocus": "Promote the application once the staging test account can complete a sign-in",
-    "nextMilestone": "The Studio Owner verifies the staging test account's email address, then signs in on production; the release then promotes the application and the Worker.",
-    "lastSessionSummary": "Feedback button steps aside, project cards match IGNIS readings by name, 37 owed messages answered and public content released; the application still waits for the staging test account"
+    "currentFocus": "Settle two release-check defects, then promote the application with a new candidate",
+    "nextMilestone": "The Studio Owner decides the two open release-check fixes; a new candidate is then built, installed on staging and promoted, with the Studio Owner signing in on production.",
+    "lastSessionSummary": "Application candidate installed on staging and passed its paired test; two release-test fixes on main; the production application still waits on two release-check decisions"
   },
   "s378RecordRecovery": {
     "date": "2026-10-14",

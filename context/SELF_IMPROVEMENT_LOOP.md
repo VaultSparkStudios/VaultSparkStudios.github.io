@@ -13,7 +13,7 @@ Avgs — 3: 846.3 | 5: 843.2 | 10: 837.6 | Longer windows unmeasured
 Velocity trend: ↑ | Protocol velocity: → | Debt: →
 Momentum runway: N/A | Intent rate: N/A
 Last session: 2026-12-24 | Session 436 | Total: 853/1000
-  └ Feedback button, card tests, owed messages and public content released. Application promotion remains open.
+  └ Feedback button, card tests, owed messages and public content released. Application candidate on staging; promotion remains open.
 ─────────────────────────────────────────────────────────────────────
 <!-- rolling-status-end -->
 
@@ -2954,3 +2954,19 @@ Score remains 837. Review caught a wait limit that allowed early publication. Te
 4. Fingerprint the Feedback script so it can ship with public content. Medium probability; it changes which lane the file belongs to, so it needs a release-rule review.
 
 **Committed to the task board:** item 1, and the two small Feedback button follow-ups from the review.
+
+### Session 436 addendum — application window (December 25, 2026)
+
+The score above is unchanged; this records what the window taught.
+
+**What went well:** the candidate reached staging and passed the paired test with the test account, for the first time without the Studio Owner at the keyboard. Each failure was read from its own log before anything was retried.
+
+**What went badly:** three faults were found one at a time by running the real release (an account with no profile, a clock offset, a test that expected the wrong sign-in service), and each cost a step of the window. Three more were found only by reading the steps that had never run.
+
+**Brainstorm**
+
+1. A dry run of the whole production path against recorded provider answers, so never-run steps fail in a test and not in a window. High probability; it is the largest gap.
+2. A preflight for the window: clock offset, test account profile, Node and browser hashes, free backend slots, Desk pause time left. High probability.
+3. Make the hosted ceremony name the failing browser test and keep its report. Medium probability.
+
+**Committed to the task board:** the preflight checks (clock, profile) and the ceremony report.

@@ -1,5 +1,16 @@
 # Session 436 handoff
 
+State on December 25, 03:45 UTC: an application window ran and stopped before production. Candidate `367ba54` (tag `release-s436-website-367ba54`) is installed on staging since 01:34 UTC and passed the paired member and investor test with the staging test account. Main is `d805638114`: the landing merge `89d0174bff`, the staging browser test fix `d43d53bf1a` and the file readback fix. Production application code stays at `69b4772b1`; production public content is unchanged from run 51539769173.
+
+Open before another application window, both waiting for the Studio Owner:
+
+1. `captureProductionPreflight` in `scripts/lib/production-postflight.mjs` checks the staging evidence as of its own completion time, then `currentCeremonyHashes` reaches `runtimeArtifactPath` in `scripts/lib/isolated-staging-evidence.mjs`, which checks it again at the current time. By then the ten-minute evidence has expired. Proposed: pass the observation's completion time down that one path. A unit test pins that the guard is called; keep it called.
+2. `verifyMetadataFinalization` reads three receipt files and three routes from the public domain. On a hosted runner the edge answers 403 (see the smoke output of run 51539769173). Proposed: compare exact bytes at the Pages deployment in that step; the operator's postflight already checks the public-domain headers and routes twice.
+
+After any change to a pinned file, refresh its pin in the same commit with the pin refresh tool (`refresh-website-pins.mjs --reviewed <files> --write`, in the ignored release scratch on the release workstation). The release tools and a dated log (`RUN.md`) are in the same scratch area; the first cycle's generated step scripts are kept beside them. The hosted compliance job on main is red at receipt ordering until the next candidate's receipts are captured.
+
+The paragraphs below describe the state before the window.
+
 State on December 24, 08:10 UTC: released twice. The second candidate `49f4a6329e` (tag `release-s436-website-49f4a63`) is on staging since 07:18 UTC and its public content is on production (run 51539769173, 1,559 paths, read back from the production origin). The first candidate `63521a668` went out earlier (run 51515442037). Main holds the second candidate plus later automated data. Production application code stays at `69b4772b1`. The audit is `docs/AUDIT_2026-12-24.json`; the order of work is `docs/IMPLEMENT_PLAN.md`; the session record is `context/LATEST_HANDOFF.md`.
 
 ## Tested on the candidate

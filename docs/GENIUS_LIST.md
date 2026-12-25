@@ -1,16 +1,16 @@
 # Genius Hit List — Session 436
 
-Generated: 2026-12-24
+Generated: 2026-12-25
 Project: `VaultSparkStudios.github.io`
 Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and LATEST_HANDOFF.md
 
 ## Score Summary
 
-- Overall opportunity pressure: **80/100**
+- Overall opportunity pressure: **81/100**
 - Health: **yellow**
 - Current SIL: **853/1000**
 - CI health: **check gh run list**
-- Current focus: Promote the application once the staging test account can complete a sign-in
+- Current focus: Settle two release-check defects, then promote the application with a new candidate
 
 ## Strategic Read
 
@@ -29,15 +29,15 @@ Why it matters: The current implementation is only complete once the remote brow
 
 First command: `gh run list --limit 10`
 
-#### 2. [REVENUE] Studio Owner: approve removing 14 bundled desk-art copies and three l…
-Final score: **95**
-Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts, and turning the desk-art task back on.
-Why it matters: Studio Owner: approve removing 14 bundled desk-art copies and three le is on the direct checkout path; unblocking it can activate income without building new features.
-
-#### 3. [PRODUCT] Promote the application. The staging test account's email is verified…
+#### 2. [PRODUCT] Promote the application. Open, Studio Owner decides: the postflight p…
 Final score: **90**
-[BLOCKER] Promote the application. The staging test account's email is verified (December 24). Open: prepare the candidate, install it on staging, then the Studio Owner signs in on production.
-Why it matters: Promote the application. The staging test account's email is verified  is open, local, and unblocked — can ship this session.
+[BLOCKER] Promote the application. Open, Studio Owner decides: the postflight path re-checks expired staging evidence, and the final step reads the public domain from a hosted runner (403). Then a new candidate and the production sign-ins. Details: handoff.
+Why it matters: Promote the application. Open, Studio Owner decides: the postflight pa is open, local, and unblocked — can ship this session.
+
+#### 3. [PRODUCT] Staging backend has no free successor slots (44 of 44); Studio Owner …
+Final score: **87**
+Staging backend has no free successor slots (44 of 44); Studio Owner approves removing old ones.
+Why it matters: Staging backend has no free successor slots (44 of 44); Studio Owner a is open, local, and unblocked — can ship this session.
 
 #### 4. [AI] Partial: Claude Haiku 5.5. Studio Hub callers done. The Ask IGNIS cha…
 Final score: **85**
@@ -53,44 +53,42 @@ Final score: **84**
 Partial: American spelling, 558 to 135. Open: seven on legal pages (Studio Owner); the search page list, the subscription page script, one investor message and the contact share image.
 Why it matters: Partial: American spelling, 558 to 135. Open: seven on legal pages (St is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Clear or version unversioned scripts at the staging edge after a deploy.
+#### 2. [PRODUCT] scripts/stage-test-account-signin.mjs idles after finishing (a child …
 Final score: **84**
-[SIL] Clear or version unversioned scripts at the staging edge after a deploy.
-Why it matters: Clear or version unversioned scripts at the staging edge after a deplo is open, local, and unblocked — can ship this session.
+scripts/stage-test-account-signin.mjs idles after finishing (a child keeps stdin open).
+Why it matters: scripts/stage-test-account-signin.mjs idles after finishing (a child k is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Feedback button: measure once per scroll cycle; return focus after a …
+#### 3. [REVENUE] Studio Owner: approve removing 14 bundled desk-art copies and three l…
+Final score: **83**
+Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts, and turning the desk-art task back on.
+Why it matters: Studio Owner: approve removing 14 bundled desk-art copies and three le is on the direct checkout path; unblocking it can activate income without building new features.
+
+#### 4. [PRODUCT] Add to the release tools: a clock-offset check before each dispatch, …
+Final score: **81**
+Add to the release tools: a clock-offset check before each dispatch, and a member-profile check in scripts/check-stage-test-account.mjs.
+Why it matters: Add to the release tools: a clock-offset check before each dispatch, a is open, local, and unblocked — can ship this session.
+
+#### 5. [PRODUCT] The hosted release ceremony names no failing browser test and keeps n…
 Final score: **78**
-[SIL] Feedback button: measure once per scroll cycle; return focus after a keyboard submit.
-Why it matters: Feedback button: measure once per scroll cycle; return focus after a k is open, local, and unblocked — can ship this session.
-
-#### 4. [PRODUCT] Review notes: card tests compare only four words; tests/micro-feedbac…
-Final score: **75**
-Review notes: card tests compare only four words; tests/micro-feedback.spec.js should accept a hidden button; identity-migration receipt is dated August 26.
-Why it matters: Review notes: card tests compare only four words; tests/micro-feedback is open, local, and unblocked — can ship this session.
-
-#### 5. [PRODUCT] Fix the PromoGrind text wrap.
-Final score: **72**
-Fix the PromoGrind text wrap.
-Why it matters: Fix the PromoGrind text wrap. is open, local, and unblocked — can ship this session.
+The hosted release ceremony names no failing browser test and keeps no report; add both.
+Why it matters: The hosted release ceremony names no failing browser test and keeps no is open, local, and unblocked — can ship this session.
 
 ### LATER
 
-#### 1. [VERIFY] Keep main green after a landing: run 51518616826 failed receipt order…
-Final score: **71**
-[SIL] Keep main green after a landing: run 51518616826 failed receipt ordering after the merge. Land on a skip-CI head or accept generated-only merges.
-Why it matters: Keep main green after a landing: run 51518616826 failed receipt orderi is a 436-session-old carry-forward; verify or close it so it stops polluting the hit list.
+#### 1. [PRODUCT] Clear or version unversioned scripts at the staging edge after a deploy.
+Final score: **72**
+[SIL] Clear or version unversioned scripts at the staging edge after a deploy.
+Why it matters: Clear or version unversioned scripts at the staging edge after a deplo is open, local, and unblocked — can ship this session.
 
-First command: `npm run build:check && node scripts/csp-audit.mjs`
-
-#### 2. [PRODUCT] After the production Worker is live, turn off GitHub Pages for the re…
-Final score: **69**
-After the production Worker is live, turn off GitHub Pages for the repository (approved).
-Why it matters: After the production Worker is live, turn off GitHub Pages for the rep is open, local, and unblocked — can ship this session.
-
-#### 3. [PRODUCT] After the release, write a proposal to simplify the release process f…
+#### 2. [PRODUCT] Feedback button: measure once per scroll cycle; return focus after a …
 Final score: **66**
-After the release, write a proposal to simplify the release process for the Owner. Removing a gate needs the Owner's approval.
-Why it matters: After the release, write a proposal to simplify the release process fo is open, local, and unblocked — can ship this session.
+[SIL] Feedback button: measure once per scroll cycle; return focus after a keyboard submit.
+Why it matters: Feedback button: measure once per scroll cycle; return focus after a k is open, local, and unblocked — can ship this session.
+
+#### 3. [PRODUCT] Review notes: card tests compare only four words; tests/micro-feedbac…
+Final score: **63**
+Review notes: card tests compare only four words; tests/micro-feedback.spec.js should accept a hidden button; identity-migration receipt is dated August 26.
+Why it matters: Review notes: card tests compare only four words; tests/micro-feedback is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -137,17 +135,17 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 ## Recommended Build Order
 
 1. Post-push CI confirmation
-2. Studio Owner: approve removing 14 bundled desk-art copies and three l…
-3. Promote the application. The staging test account's email is verified…
+2. Promote the application. Open, Studio Owner decides: the postflight p…
+3. Staging backend has no free successor slots (44 of 44); Studio Owner …
 4. Partial: Claude Haiku 5.5. Studio Hub callers done. The Ask IGNIS cha…
 5. Partial: American spelling, 558 to 135. Open: seven on legal pages (S…
-6. Clear or version unversioned scripts at the staging edge after a deploy.
-7. Feedback button: measure once per scroll cycle; return focus after a …
-8. Review notes: card tests compare only four words; tests/micro-feedbac…
-9. Fix the PromoGrind text wrap.
-10. Keep main green after a landing: run 51518616826 failed receipt order…
-11. After the production Worker is live, turn off GitHub Pages for the re…
-12. After the release, write a proposal to simplify the release process f…
+6. scripts/stage-test-account-signin.mjs idles after finishing (a child …
+7. Studio Owner: approve removing 14 bundled desk-art copies and three l…
+8. Add to the release tools: a clock-offset check before each dispatch, …
+9. The hosted release ceremony names no failing browser test and keeps n…
+10. Clear or version unversioned scripts at the staging edge after a deploy.
+11. Feedback button: measure once per scroll cycle; return focus after a …
+12. Review notes: card tests compare only four words; tests/micro-feedbac…
 
 ## Best Immediate Move
 

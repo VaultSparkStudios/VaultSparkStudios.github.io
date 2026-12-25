@@ -1809,3 +1809,15 @@ The staging test account still stops at email verification, so production receiv
 ### D-S436.6 Recorded deviations
 
 The premise check ran before any item was edited, but its timing report reads "after implementation" because the shared-script updates received at the start of the session count as edits. Heavy local runs were wrapped in the shared capacity queue by hand, because the propagated wrappers do not do it yet; Studio Ops accepted that as correct.
+
+### D-S436.7 The application window stopped before production
+
+On December 25 the window was stopped after an independent audit found three defects in release steps that have never run. Each fails after the production deployment, and the Pages workflow has no rollback. Starting a run that is known to fail its last steps was judged worse than waiting. The Desk publishing pause was removed rather than extended.
+
+### D-S436.8 Fix the readback address now; leave two evidence rules to the Studio Owner
+
+The file readback fix (d805638114) changes only the address asked of a Pages deployment. Redirects are still refused and every file must still match its exact length and SHA-256, so the claim the check makes is unchanged. It was measured on production and reviewed independently before it was pushed. The other two defects change a time rule and what the final record claims, so they were not changed without the Studio Owner: the postflight path re-checks expired staging evidence, and the final step reads the public domain from a hosted runner that the edge answers with 403.
+
+### D-S436.9 One-time profile for the staging test account
+
+The staging test account was given a member profile on staging only (handle `StageTestAccount`, a placeholder birth month and year that staging does not store, no newsletter), because the paired test needs the member dashboard and a first visit shows the profile form. Nothing was created on production.

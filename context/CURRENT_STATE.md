@@ -2,7 +2,7 @@
 
 Production public content was updated twice. Content release 51539769173 published the second candidate 49f4a6329e (tag release-s436-website-49f4a63) at about 08:00 UTC on December 24: 1,559 paths, read back from the origin. Run 51515442037 had published the first candidate 63521a668 at about 05:15 UTC. Application code, unversioned scripts, account pages and the Worker stay at 69b4772b1.
 
-Staging runs the full second candidate 49f4a6329e since 07:18 UTC on December 24. The staging edge can keep an older copy of an unversioned script for up to seven days; add a query string to read the origin. The staging data keys expire on December 29 at 05:47 UTC.
+Staging runs the application candidate 367ba54 (tag release-s436-website-367ba54) since 01:34 UTC on December 25; it replaced 49f4a6329e, which had run there since 07:18 UTC on December 24. The staging test account has a member profile on staging and passed the paired member and investor test. The staging edge can keep an older copy of an unversioned script for up to seven days; add a query string to read the origin. The staging data keys expire on December 29 at 05:47 UTC.
 
 Live on production now: project and game pages match their IGNIS reading by name and show a neutral line when no reading exists, and most of the site's own words on standing pages use American spelling.
 
@@ -10,7 +10,7 @@ On main and staging, waiting for the application release: the Feedback button st
 
 Two one-line corrections made after the first candidate went out in the second: the subscription confirmation page says "canceled" on staging and production, and the Studio Hub footer names Claude Haiku 5.5 on staging only.
 
-The application release did not happen. The staging test account still stops at email verification, checked at 01:39 and again at about 06:10 UTC on December 24.
+The application release did not reach production. An application window ran from 22:20 UTC on December 24 to 03:06 UTC on December 25: staging install and paired test passed, two hosted Worker runs stopped before any production step (clock offset, then a stale staging browser test), and an audit of the steps that have never run found three defects that would fail after a production deployment. Main (d805638114) holds the landing merge, the browser test fix and the file readback fix. Two defects are open and need the Studio Owner's decision; details are in the handoff. Production application code is still 69b4772b1.
 
 ## Session 435 — December 23, 2026
 
