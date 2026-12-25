@@ -124,8 +124,8 @@
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Promote the application. Open, Studio Owne  ║
-║        Promote the application. Open, Studio Owner decides: the  ║
+║   90  [PRODUCT]      Promote the application. Both release-chec  ║
+║        Promote the application. Both release-check fixes are ap  ║
 ║                                                                  ║
 ║   87  [PRODUCT]      The Worker workflow's step after its deplo  ║
 ║        The Worker workflow's step after its deployment checks t  ║

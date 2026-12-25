@@ -132,7 +132,7 @@
       "config/project-waitlists.json"
     ]
   },
-  "generatedAt": "2026-12-25T04:20:52.400Z",
+  "generatedAt": "2026-12-25T06:06:05.829Z",
   "project": {
     "name": "VaultSparkStudios.github.io",
     "slug": "vaultsparkstudios-website",
@@ -141,8 +141,8 @@
     "vaultStatus": "SPARKED",
     "currentSession": 436,
     "lastUpdated": "2026-12-24",
-    "currentFocus": "Settle two release-check defects, then promote the application with a new candidate",
-    "nextMilestone": "The Studio Owner decides the two open release-check fixes; a new candidate is then built, installed on staging and promoted, with the Studio Owner signing in on production.",
+    "currentFocus": "Build and test a new application candidate on staging, then promote it at the time the Studio Owner names for the sign-ins",
+    "nextMilestone": "A new candidate is built, installed and tested on staging by the release agent; the Studio Owner then signs in on production four times inside 15 minutes at a time the owner names.",
     "ignis": {
       "score": 44809,
       "grade": "FORGE",
@@ -1057,12 +1057,12 @@
   ],
   "ciHealth": {
     "allGreen": false,
-    "summary": "Deployment reconciliation ledger is stale (newest receipt 17 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
-    "checkedAt": "2026-12-25T03:53:58.720Z",
+    "summary": "Deployment reconciliation ledger is stale (newest receipt 17 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
+    "checkedAt": "2026-12-25T06:04:56.497Z",
     "workflows": [
       {
         "name": "E2E Test Suite",
-        "status": "failure"
+        "status": "in_progress"
       },
       {
         "name": "Accessibility Audit",
@@ -1070,7 +1070,7 @@
       },
       {
         "name": "Lighthouse CI",
-        "status": "success"
+        "status": "in_progress"
       },
       {
         "name": "Deploy Cloudflare Worker",
