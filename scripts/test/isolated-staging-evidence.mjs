@@ -15,7 +15,7 @@ import {buildContinuitySummary} from '../lib/staging-deploy-continuity.mjs';
 import {sha256,publisherCommitment,PRESERVATION_FLAGS,validatePublisherPolicy,validateStageNative,exactKeys} from '../lib/isolated-staging-contract.mjs';
 import {createVariantReceipt,validateInstallation,validateRequest,validateObservation,admitRuntime,findObservation,
   assertCurrentStageManifest,variantReadiness,evaluateVariantRoutes,assertAdmittedContext,canonical,runtimeContextArgs,
-  githubApi,encodeMetadataPayload,decodeMetadataPayload,makeRequest,publishMetadata,observationFromProtected,findRequest,
+  githubApi,encodeMetadataPayload,decodeMetadataPayload,makeRequest,publishMetadata,settleBeforePublish,OBSERVATION_PUBLISH_SETTLE_MS,observationFromProtected,findRequest,
   readBoundedResponse,verifierSourceClosure,CONTRACT_FILES,runtimeArtifactPath,historicalRuntimeArtifactPath,stageNativeAuthorization,
   stageNativeInstallationAuthorization,admitNativeInstallation,admitProductionPhaseRequest,productionPostflightAuthorization,
   assertProductionPostflightContext,admitProductionPostflightObservation,assertProductionPostflightCompletion,productionPostflightOutputs,
@@ -405,6 +405,25 @@ await test('native runtime authorization requires real admitted current marker a
  assert.throws(()=>stageNativeAuthorization(c));assertCurrentStageManifest(stageManifestRaw,c);const a=stageNativeAuthorization(c);assert.equal(a.mode,'affected-auth-stage-verified');assert.equal(a.productionNativePending,true);assert.equal(a.fullReleaseAccepted,false);
  assert.equal(c.observation.preservationProjection.nativeAcceptance,false);assert.throws(()=>stageNativeAuthorization(clone(c)));
  c.installation.stageNative.cases[0].ordinaryLogoutVerified=false;assert.throws(()=>stageNativeAuthorization(c));
+});
+await test('a workstation observation is published only after its stamp has settled, and both observer commands do so',async()=>{
+ const run=async(stamp,clock,opts={})=>{const slept=[];const wait=await settleBeforePublish(stamp,{now:()=>clock,sleep:async ms=>{slept.push(ms);},...opts});return{wait,slept};};
+ assert.equal(OBSERVATION_PUBLISH_SETTLE_MS,10000);
+ assert.deepEqual(await run(1000000,1000000),{wait:10000,slept:[10000]});
+ assert.deepEqual(await run(1000000,1004000),{wait:6000,slept:[6000]});
+ assert.deepEqual(await run(1000000,1010000),{wait:0,slept:[]});
+ assert.deepEqual(await run(1000000,1900000),{wait:0,slept:[]});
+ // A clock that jumped backwards never waits longer than the settle time.
+ assert.deepEqual(await run(1000000,400000),{wait:10000,slept:[10000]});
+ assert.deepEqual(await run(1000000,1000000,{settleMs:0}),{wait:0,slept:[]});
+ for(const bad of [0,-1,1.5,NaN,undefined,null,'1000000'])await assert.rejects(()=>run(bad,1000000),/publish-settle/);
+ for(const settleMs of [-1,60001,1.5,NaN])await assert.rejects(()=>run(1000000,1000000,{settleMs}),/publish-settle/);
+ const cli=fs.readFileSync(new URL('../isolated-staging-evidence.mjs',import.meta.url),'utf8');
+ const stage=cli.indexOf('await settleBeforePublish(observation.envelopeCompletedAtEpochMs??observation.observedAtEpochMs);'),stagePublish=cli.indexOf('await publishMetadata(api,policy,frozen,observation)');
+ assert.ok(stage>0&&stagePublish>stage&&stagePublish-stage<160);
+ const post=cli.indexOf('await settleBeforePublish(postflight.observedAtEpochMs);'),postPublish=cli.indexOf('await publishMetadata(api,policy,frozen,postflight)');
+ assert.ok(post>0&&postPublish>post&&postPublish-post<120);
+ assert.equal(cli.split('settleBeforePublish(').length-1,2);
 });
 await test('post-deployment receipt location checks an admitted context at its own completion time and nothing weaker',async()=>{
  const f=nativeApiFactory(),c=await admitRuntime({api:f.api,policy:nativePolicy,frozen,installationId:1,installationHash:nativeHash,requestId:2,requestHash:f.requestHash,observationId:3,observationHash:f.observationHash,baseHistoryText:'',now,runId:11,runAttempt:2});

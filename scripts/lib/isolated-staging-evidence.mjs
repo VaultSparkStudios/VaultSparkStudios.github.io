@@ -352,6 +352,20 @@ export function githubApi(token, fetchImpl = fetch) {
     return JSON.parse(bytes);
   };
 }
+/**
+ * A workstation stamps its observation with its own clock, and the receiving runner requires that
+ * stamp not to lie ahead of the runner's clock. A workstation clock a few seconds fast made a true
+ * observation look like a future one (2026-12-25, 2.7 s fast, refused as rollback-envelope-time).
+ * Publishing only once this long has passed since the stamp keeps it in the runner's past for any
+ * skew below the settle time. No stamp is changed and no check is relaxed.
+ */
+export const OBSERVATION_PUBLISH_SETTLE_MS = 10_000;
+export async function settleBeforePublish(stampEpochMs, {now = Date.now, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)), settleMs = OBSERVATION_PUBLISH_SETTLE_MS} = {}) {
+  need(positiveInteger(stampEpochMs) && Number.isSafeInteger(settleMs) && settleMs >= 0 && settleMs <= 60_000, 'publish-settle');
+  const wait = Math.min(settleMs, Math.max(0, stampEpochMs + settleMs - now()));
+  if (wait > 0) await sleep(wait);
+  return wait;
+}
 export async function publishMetadata(api, policy, frozen, payload) {
   need(publishable.get(payload)===sha256(canonical(payload)),'publication-producer-required');
   const wire = encodeMetadataPayload(payload),text=canonical(payload);

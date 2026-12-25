@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { publicFailureCode, REPOSITORY, sha256, requireFact as need, isHash, validatePublisherPolicy, parseBoundedJson } from './lib/isolated-staging-contract.mjs';
 import { canonical, readOwned, verifyFrozenSource, restoreStagedBuildView, githubApi, validateDeployment, validateInstallation, validateRequest,
-  makeRequest, publishMetadata, findObservation, findRequest, admitRuntime, invokeProtectedObserver, observationFromProtected, invokeInstallProjection, invokeNativeInstallProjection, invokeNativeInstallProjectionS418, validateObserverDescriptor, validateSelectedProtectedBroker, loadRuntimeContext, loadHistoricalStageContext, makeWorkerUploadRequest, makeProductionPostflightRequest, checkProductionWorkerUpload, admitProductionPhaseRequest, invokeProductionPostflight, admitProductionPostflightObservation, makeStagingRequest, nativeObservationFromProtected, makeProductionFinalizationObservation } from './lib/isolated-staging-evidence.mjs';
+  makeRequest, publishMetadata, settleBeforePublish, findObservation, findRequest, admitRuntime, invokeProtectedObserver, observationFromProtected, invokeInstallProjection, invokeNativeInstallProjection, invokeNativeInstallProjectionS418, validateObserverDescriptor, validateSelectedProtectedBroker, loadRuntimeContext, loadHistoricalStageContext, makeWorkerUploadRequest, makeProductionPostflightRequest, checkProductionWorkerUpload, admitProductionPhaseRequest, invokeProductionPostflight, admitProductionPostflightObservation, makeStagingRequest, nativeObservationFromProtected, makeProductionFinalizationObservation } from './lib/isolated-staging-evidence.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 import {invokeNativeInstallProjectionCurrent} from './lib/isolated-staging-evidence.mjs';
 const args=process.argv.slice(2);
@@ -141,7 +141,9 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
         if(args[0]==='--observe-production-postflight'){
           need(request.schemaVersion===2&&request.phase==='production-postflight'&&(!Object.hasOwn(flags,'channel')||['chrome','msedge','chromium'].includes(flags.channel)),'observer-fixed-production-phase');
           const context=await admitProductionPhaseRequest({api,policy,frozen,installationId,installationHash,requestId,requestHash,baseHistoryText,runId:request.workflowRunId,runAttempt:request.workflowRunAttempt});
-          console.log(JSON.stringify(await publishMetadata(api,policy,frozen,await invokeProductionPostflight(ROOT,policy,context,flags.channel??null,flags['actor-ready']))));return;
+          const postflight=await invokeProductionPostflight(ROOT,policy,context,flags.channel??null,flags['actor-ready']);
+          await settleBeforePublish(postflight.observedAtEpochMs);
+          console.log(JSON.stringify(await publishMetadata(api,policy,frozen,postflight)));return;
         }
         need(request.schemaVersion===1||request.schemaVersion===2&&request.phase==='staging-preflight','observer-fixed-stage-phase');
         const run=await api('GET',`/actions/runs/${request.workflowRunId}`);
@@ -150,6 +152,7 @@ if (!args.length || (args.length===1 && args[0]==='--help')) {
         const bindings=parseBoundedJson(readOwned(ROOT,flags['runtime-bindings'],65536),flags['runtime-bindings-sha256']);
         const raw=await invokeProtectedObserver(ROOT,policy,frozen,request,installation,bindings);
         const observation=installation.schemaVersion===2?await nativeObservationFromProtected(ROOT,api,raw,request,requestId,requestHash,installation,policy):observationFromProtected(raw,request,requestId,requestHash,installation,policy.protectedObserver);
+        await settleBeforePublish(observation.envelopeCompletedAtEpochMs??observation.observedAtEpochMs);
         console.log(JSON.stringify(await publishMetadata(api,policy,frozen,observation)));
       } else {
         need(request.workflowRunId===Number(process.env.GITHUB_RUN_ID) && request.workflowRunAttempt===Number(process.env.GITHUB_RUN_ATTEMPT),'receive-run-context');
