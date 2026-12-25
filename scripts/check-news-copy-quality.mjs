@@ -179,6 +179,9 @@ export const ACRONYMS = new Set([
   'TRELLIS', // 3D generation product name; NVIDIA's published house style.
   'WIRED', // Publisher house style, not a shouted adjective.
   'KEXAONE', // K-EXAONE model brand; punctuation is stripped by the caps rule.
+  // The astronomical object database that Discovery stories cite for their cross-checks. Its own
+  // spelling is all capitals; the rule rejected every late edition from 2026-12-21 to 12-24 for it.
+  'SIMBAD',
 ]);
 
 /** Brands and identifiers that legitimately begin a sentence in lowercase. */
@@ -760,6 +763,8 @@ function selfTest() {
       () => clean('The catalog records the Serpens Anchor (VS-ANOM-0002).')],
     ['a Discovery catalog ID breaks a run of acronyms',
       () => !fires('all-caps-run', 'NASA MIT VS-ANOM-12345 IEEE ACM.')],
+    ['the SIMBAD database name is not shouting; a shouted word beside it still fires',
+      () => clean('The object has no match in SIMBAD within two arcseconds.') && fires('all-caps-run', 'SIMBAD shows NOTHING there.')],
     ['a short catalog-like prefix does not bypass the all-caps rule',
       () => fires('all-caps-run', 'An editor pasted VS-ANOM-22.')],
     ['a catalog-like compound does not bypass the all-caps rule',
