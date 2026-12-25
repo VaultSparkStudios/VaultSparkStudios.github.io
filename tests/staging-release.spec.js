@@ -6,6 +6,14 @@ const { isTrustedTypesReportOnly } = require('./lib/tt-report-only.js');
 
 const BASE = (process.env.STAGING_RELEASE_URL || '').replace(/\/$/, '');
 const RELEASE_REQUIRED = process.env.STAGING_RELEASE_REQUIRED === '1';
+// Staging signs in only through the Obelisk staging service (owner decision of
+// 2026-12-21, scripts/lib/current-stage-native-provider.mjs); any other origin
+// under test must reach production Obelisk. A staging page that reached the
+// production provider, or the reverse, fails this gate.
+const STAGING_SITE = 'https://website.staging.vaultsparkstudios.com';
+const PROVIDER = BASE === STAGING_SITE ? 'https://staging.obeliskgate.com' : 'https://obeliskgate.com';
+const reachesProvider = (url) => url.origin === PROVIDER
+  && (url.pathname === '/auth' || url.pathname === '/auth/authorize') && url.search.length > 1;
 const THEMES = ['dark', 'light', 'ambient', 'warm', 'cool', 'lava', 'high-contrast'];
 
 function captureConsoleEvidence(page) {
@@ -159,7 +167,7 @@ test.describe('explicit staging release evidence', () => {
     await Promise.all([
       // Obelisk's discovery-backed authorization endpoint is /auth/authorize;
       // retain /auth for compatibility with older provider deployments.
-      page.waitForURL(/https:\/\/obeliskgate\.com\/auth(?:\/authorize)?\?/, { timeout: 20000 }),
+      page.waitForURL(reachesProvider, { timeout: 20000 }),
       signIn.click(),
     ]);
     await expect(page).toHaveTitle(/sign in/i);
