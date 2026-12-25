@@ -757,8 +757,22 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           POSTFLIGHT_CONTEXT: ${{ steps.production-postflight.outputs.context_file }}
           POSTFLIGHT_CONTEXT_SHA256: ${{ steps.production-postflight.outputs.context_sha256 }}
-        run: >-
-          node scripts/isolated-staging-evidence.mjs --publish-finalization
-          "--source-commit=$GITHUB_SHA"
-          "--isolated-staging-context=$POSTFLIGHT_CONTEXT"
-          "--isolated-staging-context-sha256=$POSTFLIGHT_CONTEXT_SHA256"
+        run: |
+          # A Pages deployment can be acknowledged a few seconds before every pages.dev
+          # edge serves it (the News step above retries for the same reason). This command
+          # only reads until every check has passed, then writes its record once with an
+          # exclusive create, so a bounded retry can neither publish twice nor accept
+          # different bytes. Each attempt gets its own request budget.
+          for attempt in 1 2 3 4; do
+            if node scripts/isolated-staging-evidence.mjs --publish-finalization \
+              "--source-commit=$GITHUB_SHA" \
+              "--isolated-staging-context=$POSTFLIGHT_CONTEXT" \
+              "--isolated-staging-context-sha256=$POSTFLIGHT_CONTEXT_SHA256"; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              echo "Production metadata not verified yet (attempt $attempt/4); retrying in 15s."
+              sleep 15
+            fi
+          done
+          exit 1
