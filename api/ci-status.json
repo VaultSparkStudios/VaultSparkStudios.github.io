@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T06:09:48.651Z",
+  "generatedAt": "2026-12-25T03:04:45.986Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -17,7 +17,7 @@
   },
   "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 16 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 17 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 388.9,
+    "newestAgeHours": 409.9,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -40,9 +40,9 @@
       "status": "failure",
       "rawStatus": "completed",
       "conclusion": "failure",
-      "updatedAt": "2026-12-24T05:52:34Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/51518616826",
-      "headSha": "e8b8095af1a12ec81798264bb87daae33abde15b",
+      "updatedAt": "2026-12-25T03:04:40Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/51711995334",
+      "headSha": "d43d53bf1acce5f516e0dc5a0ff976730d149b4e",
       "event": "push"
     },
     {
@@ -50,19 +50,19 @@
       "status": "success",
       "rawStatus": "completed",
       "conclusion": "success",
-      "updatedAt": "2026-12-24T05:37:57Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/51518616882",
-      "headSha": "e8b8095af1a12ec81798264bb87daae33abde15b",
+      "updatedAt": "2026-12-25T02:53:59Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/51711995280",
+      "headSha": "d43d53bf1acce5f516e0dc5a0ff976730d149b4e",
       "event": "push"
     },
     {
       "name": "Lighthouse CI",
-      "status": "success",
-      "rawStatus": "completed",
-      "conclusion": "success",
-      "updatedAt": "2026-12-24T05:53:40Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/51518616909",
-      "headSha": "e8b8095af1a12ec81798264bb87daae33abde15b",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
+      "conclusion": null,
+      "updatedAt": "2026-12-25T02:58:45Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/51711995582",
+      "headSha": "d43d53bf1acce5f516e0dc5a0ff976730d149b4e",
       "event": "push"
     },
     {
@@ -80,7 +80,7 @@
     {
       "name": "Website Membership Deletion Retry",
       "lastConclusion": "skipped",
-      "lastUpdatedAt": "2026-12-24T05:27:25Z",
+      "lastUpdatedAt": "2026-12-25T02:29:40Z",
       "recentConclusions": [
         "skipped",
         "skipped",
@@ -89,7 +89,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.71,
+      "ageHours": 0.58,
       "staleAfterHours": 48
     },
     {
@@ -117,14 +117,14 @@
     {
       "name": "The Desk Dispatch — Daily Digest",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-23T23:36:14Z",
+      "lastUpdatedAt": "2026-12-24T23:36:03Z",
       "recentConclusions": [
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 6.56,
+      "ageHours": 3.48,
       "staleAfterHours": 48
     },
     {
@@ -185,27 +185,29 @@
     {
       "name": "The Desk — Scheduled Publish",
       "lastConclusion": "failure",
-      "lastUpdatedAt": "2026-12-23T22:17:58Z",
+      "lastUpdatedAt": "2026-12-24T22:17:42Z",
       "recentConclusions": [
-        "failure"
+        "failure",
+        "success"
       ],
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 7.86,
+      "ageHours": 4.78,
       "staleAfterHours": 48
     },
     {
       "name": "Cloudflare Pages Deploy",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-24T00:53:01Z",
+      "lastUpdatedAt": "2026-12-25T01:01:27Z",
       "recentConclusions": [
+        "success",
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 5.28,
+      "ageHours": 2.06,
       "staleAfterHours": 48
     },
     {
@@ -222,15 +224,16 @@
     {
       "name": "Refresh Live Data",
       "lastConclusion": "success",
-      "lastUpdatedAt": "2026-12-24T04:33:30Z",
+      "lastUpdatedAt": "2026-12-25T00:47:25Z",
       "recentConclusions": [
+        "success",
         "success",
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.61,
+      "ageHours": 2.29,
       "staleAfterHours": 48
     },
     {
@@ -246,17 +249,17 @@
     },
     {
       "name": "uptime-probe",
-      "lastConclusion": "cancelled",
-      "lastUpdatedAt": "2026-12-24T06:07:56Z",
+      "lastConclusion": "success",
+      "lastUpdatedAt": "2026-12-25T03:01:49Z",
       "recentConclusions": [
+        "success",
         "cancelled",
-        "cancelled",
-        "cancelled"
+        "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.03,
+      "ageHours": 0.05,
       "staleAfterHours": 48
     },
     {
