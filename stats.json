@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-25T06:42:43.286Z",
+  "generatedAt": "2026-12-25T06:47:52.598Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -77,7 +77,7 @@
       "value": 980,
       "unitOrDenominator": "bot-excluded browser page loads",
       "period": "30 complete UTC days",
-      "computedAt": "2026-12-24T06:48:59.216Z",
+      "computedAt": "2026-12-25T06:47:52.546Z",
       "source": "/api/ecosystem-analytics.json",
       "sourceType": "cloudflare-web-analytics",
       "sourceDataset": "rumPageloadEventsAdaptiveGroups",
@@ -89,12 +89,12 @@
         "confidenceLevel": 0.95,
         "confidence": {
           "estimate": 980,
-          "lower": 108,
-          "upper": 2010,
+          "lower": 111,
+          "upper": 1996,
           "sampleSize": 98
         }
       },
-      "observedThrough": "2026-12-24",
+      "observedThrough": "2026-12-25",
       "freshnessState": "fresh",
       "category": "audience",
       "format": "integer",
@@ -102,8 +102,8 @@
       "available": true,
       "window": {
         "days": 30,
-        "start": "2026-11-24",
-        "endExclusive": "2026-12-24",
+        "start": "2026-11-25",
+        "endExclusive": "2026-12-25",
         "timezone": "UTC",
         "completeDaysOnly": true
       },
@@ -199,7 +199,7 @@
       "value": 0,
       "unitOrDenominator": "accepted anonymous route-performance observations",
       "period": "7 complete UTC days",
-      "computedAt": "2026-12-25T00:20:02.058Z",
+      "computedAt": "2026-12-25T06:47:52.598Z",
       "source": "/api/analytics-summary.json",
       "sourceType": "vaultspark-rum",
       "sourceDataset": "data/rum-history.ndjson",
@@ -316,12 +316,12 @@
       }
     ],
     "source": "/api/analytics-summary.json",
-    "computedAt": "2026-12-25T00:20:02.058Z",
+    "computedAt": "2026-12-25T06:47:52.598Z",
     "warning": "Performance samples are not an audience trend."
   },
   "reconciliation": {
     "source": "/api/ecosystem-analytics.json",
-    "computedAt": "2026-12-24T06:48:59.216Z",
+    "computedAt": "2026-12-25T06:47:52.546Z",
     "dimensions": [
       {
         "id": "human-page-loads",
