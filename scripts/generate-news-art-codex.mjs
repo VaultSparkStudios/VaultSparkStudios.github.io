@@ -490,6 +490,20 @@ export function rejectionNote(itemDir, kind) {
   return reasons.length ? `A previous render for this story was rejected by the reviewer. Avoid repeating: ${reasons.join('; ')}` : '';
 }
 
+/**
+ * 2026-12-25: a story set in "a dim concert hall" failed the real-art floor twice, because the retry sent
+ * the identical prompt and got the same dark, flat picture, and the missing banner stopped that edition.
+ * A render rejected as too flat now makes the next attempt ask for a clearly lit, detailed image, and
+ * earns one further attempt. The floor itself is unchanged.
+ */
+export const TOO_FLAT_NOTE = 'The previous render of this scene came out too dark and flat to read as an illustration. Light the scene clearly with a strong key light, show visible detail and texture across the whole frame, and use a varied color palette. Keep the same subject and composition.';
+export const tooFlat = (failure) => /entropy [\d.]+ below (?:real-art|cartoon) floor/.test(String(failure || ''));
+export function withPromptNote(prompt, note) {
+  if (!note) return prompt;
+  const tail = /\nAfter saving, reply with only the filename\.\n$/;
+  return tail.test(prompt) ? prompt.replace(tail, `\n${note}\nAfter saving, reply with only the filename.\n`) : `${prompt}\n${note}\n`;
+}
+
 /** Generate (or resume) one story's staged illustration. */
 export async function generateOne(target, {
   stagingDir = DEFAULT_STAGING_DIR,
@@ -522,11 +536,14 @@ export async function generateOne(target, {
   const prompt = note ? base.replace(/\nAfter saving, reply with only the filename\.\n$/, `\n${note}\nAfter saving, reply with only the filename.\n`) : base;
   fs.writeFileSync(path.join(itemDir, files.prompt), prompt);
   const errors = [];
-  for (let attempt = 1; attempt <= retries + 1; attempt += 1) {
+  let attemptPrompt = prompt;
+  let attempts = retries + 1;
+  let flatExtraGranted = false;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
     const workDir = path.join(workRoot, target.id, `${files.work}-${attempt}-${now().getTime()}`);
     fs.mkdirSync(workDir, { recursive: true });
     const started = Date.now();
-    const result = run('codex', [...execArgs], { cwd: workDir, input: prompt, timeoutMs });
+    const result = run('codex', [...execArgs], { cwd: workDir, input: attemptPrompt, timeoutMs });
     const log = `exit=${result.status} timedOut=${Boolean(result.timedOut)} error=${result.error || ''}\n--- stdout ---\n${String(result.stdout).slice(-20000)}\n--- stderr ---\n${String(result.stderr).slice(-20000)}\n`;
     fs.writeFileSync(path.join(itemDir, `${files.log}-${attempt}.log`), log);
     let failure = null;
@@ -541,7 +558,7 @@ export async function generateOne(target, {
         const meta = {
           id: target.id, ...tag, sha256: check.m.sha256, width: check.m.width, height: check.m.height, entropy: check.m.entropy, bytes: check.m.bytes,
           attempt, seconds: Math.round((Date.now() - started) / 1000), generatedAt: now().toISOString(), generator: GENERATOR_LABEL, codexVersion,
-          promptSha256: crypto.createHash('sha256').update(prompt).digest('hex'),
+          promptSha256: crypto.createHash('sha256').update(attemptPrompt).digest('hex'),
         };
         if (satire) {
           const brief = satireCartoonBrief({ story: target.story, persona });
@@ -552,6 +569,10 @@ export async function generateOne(target, {
       }
     }
     errors.push(`attempt ${attempt}: ${failure}`);
+    if (tooFlat(failure)) {
+      attemptPrompt = withPromptNote(prompt, TOO_FLAT_NOTE);
+      if (retries > 0 && !flatExtraGranted) { attempts += 1; flatExtraGranted = true; }
+    }
   }
   return { id: target.id, ...tag, status: 'failed', errors };
 }
@@ -783,6 +804,14 @@ async function selfTest() {
     t('timeout is recorded as a failure', timeout.status === 'failed' && /timeout/.test(timeout.errors[0]));
     const flat = await generateOne(target, { stagingDir: path.join(tmp, 'staging-5'), workRoot, retries: 0, run: writer(fallbackPng) });
     t('a low-entropy (flat/diagram) output is rejected', flat.status === 'failed' && /entropy/.test(flat.errors[0]));
+    const dimCalls = [];
+    const dimThenLit = (cmd, args, o) => { dimCalls.push(o.input); fs.writeFileSync(path.join(o.cwd, 'art.png'), dimCalls.length === 1 ? fallbackPng : realBuffer); return { status: 0, stdout: 'art.png', stderr: '' }; };
+    const relit = await generateOne(target, { stagingDir: path.join(tmp, 'staging-5b'), workRoot, run: dimThenLit });
+    t('a too-flat render makes the retry ask for a clearly lit image, and the receipt binds the prompt that was sent', relit.status === 'generated' && relit.attempt === 2 && dimCalls[0] === buildPrompt(target.story) && dimCalls[1].includes(TOO_FLAT_NOTE) && /After saving, reply with only the filename\.\n$/.test(dimCalls[1]) && relit.promptSha256 === crypto.createHash('sha256').update(dimCalls[1]).digest('hex'));
+    let dim = 0;
+    const alwaysDim = await generateOne(target, { stagingDir: path.join(tmp, 'staging-5c'), workRoot, run: (cmd, args, o) => { dim += 1; fs.writeFileSync(path.join(o.cwd, 'art.png'), fallbackPng); return { status: 0, stdout: 'art.png', stderr: '' }; } });
+    t('a scene that stays too flat gets exactly one further attempt and then fails', alwaysDim.status === 'failed' && dim === 3 && alwaysDim.errors.length === 3);
+    t('only the real-art and cartoon floors count as too flat', tooFlat('entropy 4.015 below real-art floor 5') && tooFlat('entropy 2.1 below cartoon floor 3 (blank or near-blank)') && !tooFlat('timeout after 540s') && !tooFlat('no PNG produced (exit 1)') && withPromptNote('x', '') === 'x' && withPromptNote('x', 'n') === 'x\nn\n');
 
     /* S386: a re-roll carries the reviewer's last rejection into the prompt. */
     const rejectedStaging = path.join(tmp, 'staging-6');
