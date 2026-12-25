@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:04:56.497Z",
+  "generatedAt": "2026-12-25T06:08:33.612Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -15,9 +15,9 @@
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "in_progress",
+  "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 17 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 17 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -57,10 +57,10 @@
     },
     {
       "name": "Lighthouse CI",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2026-12-25T05:57:28Z",
+      "status": "failure",
+      "rawStatus": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-25T06:06:57Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/51735660291",
       "headSha": "9873805057d906cafdf0171d631fc5a432f7cf97",
       "event": "push"
@@ -89,7 +89,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.61,
+      "ageHours": 0.67,
       "staleAfterHours": 48
     },
     {
@@ -223,7 +223,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.5,
+      "ageHours": 1.56,
       "staleAfterHours": 48
     },
     {
@@ -240,16 +240,16 @@
     {
       "name": "uptime-probe",
       "lastConclusion": "cancelled",
-      "lastUpdatedAt": "2026-12-25T06:02:06Z",
+      "lastUpdatedAt": "2026-12-25T06:07:37Z",
       "recentConclusions": [
         "cancelled",
-        "success",
-        "cancelled"
+        "cancelled",
+        "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.05,
+      "ageHours": 0.02,
       "staleAfterHours": 48
     },
     {
