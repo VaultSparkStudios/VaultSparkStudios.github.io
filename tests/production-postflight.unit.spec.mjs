@@ -23,7 +23,7 @@ test('protected rollback requires exact public and deployment sitemap equality',
   await assert.rejects(verifyRollbackSitemap(deployment+'.example.org', null, async () => new Response(xml)), /sitemap-origin/);
 });
 import {fileURLToPath} from 'node:url';
-import {POSTFLIGHT_PATHS,AUTH_INPUT_ROOTS,PREFLIGHT_CHECKS,deriveAuthInputClosure,productionAuthInputReport,authInputCutClassification,postflightOutputRoot,postflightHash,validateProductionDeployment,validateProductionPreflight,assertMetadataOnlyDelta,servedInventory,applyMetadataOverlay,readProductionWorker,uploadedSourceMapMatches,readProductionInventory,assertProductionWorkerUpload,readProductionPages,authReadbackBudget,pauseAuthReadbackBudget,resumeAuthReadbackBudget} from '../scripts/lib/production-postflight.mjs';
+import {POSTFLIGHT_PATHS,AUTH_INPUT_ROOTS,PREFLIGHT_CHECKS,deriveAuthInputClosure,productionAuthInputReport,authInputCutClassification,postflightOutputRoot,postflightHash,validateProductionDeployment,validateProductionPreflight,assertMetadataOnlyDelta,servedInventory,applyMetadataOverlay,readProductionWorker,uploadedSourceMapMatches,readProductionInventory,pagesServedPath,assertProductionWorkerUpload,readProductionPages,authReadbackBudget,pauseAuthReadbackBudget,resumeAuthReadbackBudget} from '../scripts/lib/production-postflight.mjs';
 import {assertProductionPostflightResult,runProductionPostflight,deriveProductionJourney,deriveJourney,expectedInvestorAllow} from '../scripts/verify-provider-journey.mjs';
 import {WEBSITE_SUPABASE_URL} from '../scripts/lib/website-supabase-probe-credential.mjs';
 import {deriveProductionIdentityReceipt} from '../scripts/build-identity-migration-receipt.mjs';
@@ -145,6 +145,23 @@ test('finite remote closure enforces counts, per-file/total caps, deadline and e
  await assert.rejects(()=>readProductionInventory(Array.from({length:129},(_,i)=>row('assets/'+i+'.js','x'))));
  await assert.rejects(()=>readProductionInventory([{...rows[0],bytes:4*1024*1024+1}]));await assert.rejects(()=>readProductionInventory(rows,{deadlineEpochMs:Date.now()-1}));
  await assert.rejects(()=>readProductionInventory(rows,{fetchImpl:async()=>new Response('different')}));
+});
+test('Pages deployment readback asks for clean addresses, compares exact bytes and still refuses redirects',async()=>{
+ // A Pages deployment answers a raw .html path with a 308; fetch with redirect:'error' rejects it.
+ const origin='https://0123abcd.vaultsparkstudios-website.pages.dev',served={'/':'home','/login':'login','/auth/callback':'callback','/vault-member/':'member','/assets/identity.js':'owned'};
+ const rows=[row('index.html','home'),row('login.html','login'),row('auth/callback.html','callback'),row('vault-member/index.html','member'),row('assets/identity.js','owned')],seen=[];
+ const pagesLike=async(u,init)=>{seen.push(u);assert.equal(init.redirect,'error');const p=new URL(u).pathname;if(p.endsWith('.html'))throw new TypeError('redirect refused');return new Response(served[p]??'not found',{status:served[p]?200:404});};
+ const r=await readProductionInventory(rows,{fetchImpl:pagesLike,immutableOrigin:origin});
+ assert.equal(r.rawByteAuthority,'raw-immutable-pages-deployment-origin');assert.equal(r.rows.length,5);
+ assert.deepEqual([...seen].sort(),Object.keys(served).map(p=>origin+p).sort());
+ // Different bytes at the clean address still fail, and so does a redirect from it.
+ await assert.rejects(()=>readProductionInventory([row('login.html','other')],{fetchImpl:pagesLike,immutableOrigin:origin}),/served-byte-mismatch/);
+ await assert.rejects(()=>readProductionInventory([row('login.html','login')],{fetchImpl:async()=>new Response(null,{status:308,headers:{location:'/elsewhere'}}),immutableOrigin:origin}),/readback-http/);
+ // Two rows that would be read from one address are refused before any request.
+ let asked=0;await assert.rejects(()=>readProductionInventory([row('foo.html','a'),row('foo','a')],{fetchImpl:async()=>{asked++;return new Response('a');},immutableOrigin:origin}),/readback-address-collision/);assert.equal(asked,0);
+ // The custom domain is read with the file path exactly as written, HTML included.
+ const custom=[];await readProductionInventory([row('login.html','login'),row('api/release-proof.json','{}')],{fetchImpl:async u=>{custom.push(u);return new Response(u.endsWith('.html')?'login':'{}');}});assert.deepEqual(custom.sort(),['https://vaultsparkstudios.com/api/release-proof.json','https://vaultsparkstudios.com/login.html']);
+ for(const [file,route]of [['index.html',''],['news/index.html','news/'],['auth/callback.html','auth/callback'],['assets/identity.js','assets/identity.js'],['api/build-sha.json','api/build-sha.json']])assert.equal(pagesServedPath(file),route);
 });
 test('reviewed auth closure includes real transitive code but cuts cache/manifest-only cosmetic strings',()=>{
  const files=new Map(AUTH_INPUT_ROOTS.map(f=>[f,Buffer.from(f.endsWith('.json')?'{}':'')]));

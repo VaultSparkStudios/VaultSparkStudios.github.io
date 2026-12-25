@@ -140,14 +140,21 @@ export async function productionSourceInventory(root,sourceCommit){return (await
 export function authReadbackBudget(deadlineEpochMs=Date.now()+120000){need(Number.isSafeInteger(deadlineEpochMs)&&deadlineEpochMs>Date.now(),'readback-deadline');const now=Date.now();return {deadline:Math.min(deadlineEpochMs,now+120000),absoluteDeadline:deadlineEpochMs,activeStartedAt:now,activeElapsedMs:0,paused:false,requests:0,bytes:0};}
 export function pauseAuthReadbackBudget(b){need(!b.paused,'readback-already-paused');b.activeElapsedMs+=Date.now()-b.activeStartedAt;need(b.activeElapsedMs<=120000,'readback-active-time');b.paused=true;}
 export function resumeAuthReadbackBudget(b){need(b.paused&&Date.now()<b.absoluteDeadline,'readback-resume-deadline');b.activeStartedAt=Date.now();b.deadline=Math.min(b.absoluteDeadline,Date.now()+120000-b.activeElapsedMs);b.paused=false;}
+/** A Cloudflare Pages deployment answers a raw `.html` path with a 308 to its clean address and serves the
+ * exact file bytes there (measured 2026-12-25 on the production deployment of commit 69b4772b1: its 7 HTML
+ * sign-in files redirected and all 84 files matched at the clean address). Same rule as routeFor in
+ * scripts/check-served-parity.mjs. Applied only to a Pages deployment origin; production callers read no HTML
+ * from the custom domain, whose Worker rewrites HTML, and a caller that did would still fail closed. */
+export function pagesServedPath(file){return file==='index.html'?'':file.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'');}
 export async function readProductionInventory(expectedRows,{fetchImpl=fetch,deadlineEpochMs=Date.now()+120000,immutableOrigin=null,budget=authReadbackBudget(deadlineEpochMs)}={}){
  need(immutableOrigin===null||/^https:\/\/[a-f0-9]{8,32}\.vaultsparkstudios-website\.pages\.dev$/.test(immutableOrigin),'readback-owned-origin');const origin=immutableOrigin||PRODUCTION_ORIGIN;
  need(Array.isArray(expectedRows)&&expectedRows.length>0&&expectedRows.length<=128&&new Set(expectedRows.map(x=>x.file)).size===expectedRows.length,'readback-inventory');
  need(Number.isSafeInteger(deadlineEpochMs)&&deadlineEpochMs>Date.now(),'readback-deadline');const deadline=Math.min(deadlineEpochMs,Date.now()+120000);
  for(const row of expectedRows)need(typeof row.file==='string'&&row.file.length<=512&&/^[a-zA-Z0-9_.\/-]+$/.test(row.file)&&!row.file.split('/').includes('..')&&hash(row.sha256)&&Number.isSafeInteger(row.bytes)&&row.bytes>=0&&row.bytes<=4*1024*1024,'readback-path');
+ need(!immutableOrigin||new Set(expectedRows.map(x=>pagesServedPath(x.file))).size===expectedRows.length,'readback-address-collision');
  need(expectedRows.reduce((n,r)=>n+r.bytes,0)<=32*1024*1024-budget.bytes,'readback-total');const rows=new Array(expectedRows.length);let next=0,actualBytes=0;
  await Promise.all(Array.from({length:Math.min(8,expectedRows.length)},async()=>{for(;;){const i=next++;if(i>=expectedRows.length)return;need(Date.now()<deadline,'readback-deadline');const row=expectedRows[i];
- need(++budget.requests<=128&&Date.now()<budget.deadline,'readback-request-budget');const response=await fetchImpl(origin+'/'+row.file,{redirect:'error',headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(Math.max(1,Math.min(15000,deadline-Date.now(),budget.deadline-Date.now())))});
+ need(++budget.requests<=128&&Date.now()<budget.deadline,'readback-request-budget');const response=await fetchImpl(origin+'/'+(immutableOrigin?pagesServedPath(row.file):row.file),{redirect:'error',headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(Math.max(1,Math.min(15000,deadline-Date.now(),budget.deadline-Date.now())))});
  const b=await bounded(response,row.bytes,budget);actualBytes+=b.length;need(actualBytes<=32*1024*1024&&Date.now()<=deadline&&Date.now()<=budget.deadline,'readback-budget');need(b.length===row.bytes&&postflightHash(b)===row.sha256,'served-byte-mismatch');rows[i]={...row};}}));
  return {rows,authInputClosureSha256:postflightHash(canonical(rows)),fullRemoteAuthClosureObserved:true,fullInventoryBytesObserved:false,observedBytes:actualBytes,rawByteAuthority:immutableOrigin?'raw-immutable-pages-deployment-origin':'custom-production-origin'};
 }
