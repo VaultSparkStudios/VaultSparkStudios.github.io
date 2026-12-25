@@ -87,7 +87,7 @@ Why it matters: The morning Desk edition loses its push to main when anything el
 
 #### 3. [PRODUCT] An art run that finds another run active exits and is not retried; a …
 Final score: **66**
-An art run that finds another run active exits and is not retried; a hand-started run across a scheduled time drops that slot. Follow-up: wait for the active run and then continue.
+An art run that finds another run active exits and is not retried; a hand-started run across a scheduled time drops that slot (seen at 07:45 UTC on December 25; the task was started again by hand). Follow-up: wait for the active run and then continue.
 Why it matters: An art run that finds another run active exits and is not retried; a h is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED

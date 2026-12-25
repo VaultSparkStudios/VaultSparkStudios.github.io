@@ -24,9 +24,10 @@ Audit docs/AUDIT_2026-12-24.json: four of six shipped, two partial. Details: con
 - [x] Daily art check fails after 24 hours without a banner and three days without a cartoon; a hand-started art run works from any shell path (2d24eb509d).
 - [x] Late Desk edition unblocked: the copy rule accepts the SIMBAD database name (a784a2a2d7).
 - [x] A render rejected as too dark and flat makes the retry ask for a clearly lit image and earns one further attempt (8bacfc31f5); the December 25 morning edition had stopped on such a banner.
+- [x] A failed image gets one second generation pass before the run stops (69833e5f51). The December 25 morning edition was then written by the art task and released with both images (run 51755797414).
 - [x] Pages receive step passes the archive inputs (da71db602b); hosted credential and staging browser checks proved by a hand-run workflow (d488708ed1); final production verification retries while a deployment settles (27fe6a8a77).
 - [ ] The morning Desk edition loses its push to main when anything else commits during its 13-minute run, and its two retries start inside the busiest bot window (06:30 to 06:55 UTC). The art task now writes a missed edition at 07:45 UTC. Follow-up: move the morning schedule to a quieter window or let scheduled data commits wait for a publish in progress.
-- [ ] An art run that finds another run active exits and is not retried; a hand-started run across a scheduled time drops that slot. Follow-up: wait for the active run and then continue.
+- [ ] An art run that finds another run active exits and is not retried; a hand-started run across a scheduled time drops that slot (seen at 07:45 UTC on December 25; the task was started again by hand). Follow-up: wait for the active run and then continue.
 - [ ] [SIL] Clear or version unversioned scripts at the staging edge after a deploy.
 - [x] [SIL] Games iPhone reference images refreshed for the 0 · 8 counts (fe32c955cf).
 - [ ] [SIL] Keep main green after a landing: run 51518616826 failed receipt ordering after the merge. Land on a skip-CI head or accept generated-only merges.
