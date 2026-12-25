@@ -36,7 +36,7 @@ Why it matters: Promote the application. Open, Studio Owner decides: the postfli
 
 #### 3. [PRODUCT] The Worker workflow's step after its deployment checks the staging ev…
 Final score: **87**
-The Worker workflow's step after its deployment checks the staging evidence at the current time; about seven to eight of the ten minutes are used by then, and a miss rolls back a healthy Worker. Decide with the two defects above.
+The Worker workflow's step after its deployment checks the staging evidence at the current time; measured December 21 it starts about two minutes after the evidence arrives, so this is low risk and needs no change now. Its source map comparison fix is on main and has not yet run on a hosted runner.
 Why it matters: The Worker workflow's step after its deployment checks the staging evi is open, local, and unblocked — can ship this session.
 
 #### 4. [AI] Partial: Claude Haiku 5.5. Studio Hub callers done. The Ask IGNIS cha…
