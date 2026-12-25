@@ -592,8 +592,9 @@ export function assertProductionPostflightCompletion(context){need(productionCom
 export function productionPostflightOutputs(context){assertProductionPostflightCompletion(context);return decodeProductionOutputs(context.observation.productionOutputs,context.observation.productionPostflight);}
 function validateFinalizationResult(v,context){
  exactKeys(v,['schemaVersion','publicSafe','environment','phase','sourceCommit','sourceTreeSha','runId','runAttempt','nativeObservationSha256','nativeFiveLegsReobserved',
-  'changes','unchangedApplicationSha256','beforeInventorySha256','afterInventorySha256','productionReadbackVerified','fullInventoryBytesObserved','wholeDistPreserved','fullRemoteAuthClosureObserved',
+  'changes','unchangedApplicationSha256','beforeInventorySha256','afterInventorySha256','productionReadbackVerified','publicDomainRead','publicDomainReadbackVerified','fullInventoryBytesObserved','wholeDistPreserved','fullRemoteAuthClosureObserved',
   'worker','pages','observedAt','composite','workerRedeployed','readbackBudget','metadataPublicationPending','fullReleaseAccepted'],'finalization-result-fields');
+ need(['verified','refused-http-403'].includes(v.publicDomainRead)&&v.publicDomainReadbackVerified===(v.publicDomainRead==='verified'),'finalization-result-public-domain-read');
  const r=context.request;
  need(v.schemaVersion===1&&v.publicSafe===true&&v.environment==='production'&&v.phase==='production-metadata-finalization'&&v.sourceCommit===r.sourceCommit&&v.sourceTreeSha===r.sourceTreeSha&&v.runId===r.workflowRunId&&v.runAttempt===r.workflowRunAttempt&&v.nativeObservationSha256===context.transport.observationHash,'finalization-result-source');
  need(v.nativeFiveLegsReobserved===false&&v.productionReadbackVerified===true&&v.fullInventoryBytesObserved===false&&v.wholeDistPreserved===true&&v.fullRemoteAuthClosureObserved===true&&v.workerRedeployed===false&&v.metadataPublicationPending===false&&v.fullReleaseAccepted===true&&v.composite==='source-G-plus-three-production-observation-JSON-rows','finalization-result-facts');

@@ -23,7 +23,7 @@ test('protected rollback requires exact public and deployment sitemap equality',
   await assert.rejects(verifyRollbackSitemap(deployment+'.example.org', null, async () => new Response(xml)), /sitemap-origin/);
 });
 import {fileURLToPath} from 'node:url';
-import {POSTFLIGHT_PATHS,AUTH_INPUT_ROOTS,PREFLIGHT_CHECKS,deriveAuthInputClosure,productionAuthInputReport,authInputCutClassification,postflightOutputRoot,postflightHash,validateProductionDeployment,validateProductionPreflight,assertMetadataOnlyDelta,servedInventory,applyMetadataOverlay,readProductionWorker,uploadedSourceMapMatches,readProductionInventory,pagesServedPath,assertProductionWorkerUpload,readProductionPages,authReadbackBudget,pauseAuthReadbackBudget,resumeAuthReadbackBudget} from '../scripts/lib/production-postflight.mjs';
+import {POSTFLIGHT_PATHS,readPublicDomainOrRefusal,PUBLIC_DOMAIN_READS,AUTH_INPUT_ROOTS,PREFLIGHT_CHECKS,deriveAuthInputClosure,productionAuthInputReport,authInputCutClassification,postflightOutputRoot,postflightHash,validateProductionDeployment,validateProductionPreflight,assertMetadataOnlyDelta,servedInventory,applyMetadataOverlay,readProductionWorker,uploadedSourceMapMatches,readProductionInventory,pagesServedPath,assertProductionWorkerUpload,readProductionPages,authReadbackBudget,pauseAuthReadbackBudget,resumeAuthReadbackBudget} from '../scripts/lib/production-postflight.mjs';
 import {assertProductionPostflightResult,runProductionPostflight,deriveProductionJourney,deriveJourney,expectedInvestorAllow} from '../scripts/verify-provider-journey.mjs';
 import {WEBSITE_SUPABASE_URL} from '../scripts/lib/website-supabase-probe-credential.mjs';
 import {deriveProductionIdentityReceipt} from '../scripts/build-identity-migration-receipt.mjs';
@@ -145,6 +145,33 @@ test('finite remote closure enforces counts, per-file/total caps, deadline and e
  await assert.rejects(()=>readProductionInventory(Array.from({length:129},(_,i)=>row('assets/'+i+'.js','x'))));
  await assert.rejects(()=>readProductionInventory([{...rows[0],bytes:4*1024*1024+1}]));await assert.rejects(()=>readProductionInventory(rows,{deadlineEpochMs:Date.now()-1}));
  await assert.rejects(()=>readProductionInventory(rows,{fetchImpl:async()=>new Response('different')}));
+});
+test('public-domain read is reported as refused only when every read failed and every finished answer was 403',async()=>{
+ const rows=[row('api/a.json','a'),row('api/b.json','b'),row('api/c.json','c')],good=u=>new Response(u.slice(-6,-5)),refusal=()=>new Response('blocked',{status:403}),wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const files=t=>readProductionInventory(rows,{fetchImpl:t}),page=async t=>{const r=await t('https://vaultsparkstudios.com/studio/',{});if(!r.ok)throw Error('route-http');await r.text();};
+ assert.deepEqual([...PUBLIC_DOMAIN_READS],['verified','refused-http-403']);
+ assert.equal(await readPublicDomainOrRefusal(async u=>good(u),[files,page]),'verified');
+ let asked=0;assert.equal(await readPublicDomainOrRefusal(async()=>{asked++;return refusal();},[files,page]),'refused-http-403');assert.equal(asked,4);
+ // The first answer is a 403 while the others are still unanswered; what they turn out to be decides the result.
+ const late=answer=>async u=>{if(u.endsWith('a.json'))return refusal();await wait(15);return answer(u);};let finished=0;
+ await assert.rejects(()=>readPublicDomainOrRefusal(late(u=>{finished++;return new Response('z');}),[files,page]),/readback-http/);assert.ok(finished>=2);
+ await assert.rejects(()=>readPublicDomainOrRefusal(late(()=>new Response('down',{status:503})),[files,page]),/readback-http/);
+ await assert.rejects(()=>readPublicDomainOrRefusal(late(()=>{throw Error('socket');}),[files,page]),/readback-http/);
+ assert.equal(await readPublicDomainOrRefusal(late(()=>refusal()),[files,page]),'refused-http-403');
+ // Files readable but pages refused, or the other way round, is not a refusal of the runner: the step stops.
+ await assert.rejects(()=>readPublicDomainOrRefusal(async u=>u.endsWith('.json')?good(u):refusal(),[files,page]),/route-http/);
+ await assert.rejects(()=>readPublicDomainOrRefusal(async u=>u.endsWith('.json')?refusal():new Response('page'),[files,page]),/readback-http/);
+ await assert.rejects(()=>readPublicDomainOrRefusal(async()=>new Response('z'),[files,page]),/served-byte-mismatch/);
+ // A read that fails before asking anything, and a request for any other origin, are never a refusal.
+ await assert.rejects(()=>readPublicDomainOrRefusal(async()=>refusal(),[files,async()=>{throw Error('before-any-request');}]),/readback-http/);
+ await assert.rejects(()=>readPublicDomainOrRefusal(async()=>refusal(),[t=>t('https://11223344.vaultsparkstudios-website.pages.dev/api/a.json',{})]),/public-domain-origin/);
+ await assert.rejects(()=>readPublicDomainOrRefusal(async()=>refusal(),[files,async t=>{await t('https://vaultsparkstudios.com/studio/',{});try{await t('https://vaultsparkstudios.com.example.org/',{});}catch{}throw Error('page');}]),/public-domain-origin/);
+ await assert.rejects(()=>readPublicDomainOrRefusal(async()=>refusal(),[]),/public-domain-reads/);
+ // The exact-byte read of the Pages deployment is outside the helper and fails on the same answer.
+ await assert.rejects(()=>readProductionInventory(rows,{immutableOrigin:'https://11223344.vaultsparkstudios-website.pages.dev',fetchImpl:async()=>refusal()}),/readback-http/);
+ const source=fs.readFileSync(new URL('../scripts/lib/production-postflight.mjs',import.meta.url),'utf8'),final=source.slice(source.indexOf('export async function verifyMetadataFinalization('),source.indexOf('const finalizations=new WeakMap()'));
+ assert.ok(final.includes('{fetchImpl,immutableOrigin:pagesBefore.pagesDeploymentUrl,budget});const publicDomainRead=await readPublicDomainOrRefusal(fetchImpl,[tracked=>readProductionInventory('));assert.equal(final.split('fetchImpl:tracked').length-1,2);
+ assert.ok(final.includes('publicDomainRead,publicDomainReadbackVerified:publicDomainRead==='+String.fromCharCode(39)+'verified'+String.fromCharCode(39)+','));
 });
 test('Pages deployment readback asks for clean addresses, compares exact bytes and still refuses redirects',async()=>{
  // A Pages deployment answers a raw .html path with a 308; fetch with redirect:'error' rejects it.
