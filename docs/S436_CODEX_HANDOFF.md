@@ -15,12 +15,12 @@ State on December 24, 08:10 UTC: released twice. The second candidate `49f4a6329
 1. Project voice card tests run everywhere (they were skipped on hosted runs). The card no longer shows a status it was not given.
 2. The feedback button steps aside when it would cover a link, button or field, and returns afterwards.
 3. American spelling in page sources, standing pages, the Desk author and the pages generated from them: 558 findings down to 135, of which 124 are published story text left on purpose.
-4. Claude Haiku 5.5 in the Ask IGNIS source and the Studio Hub callers. The function is deployed nowhere yet. The Hub footer label was corrected in the second candidate and is on staging. The migration `supabase/migrations/20261224010000_ignis_haiku_5_5_price.sql` is not applied to any database.
+4. Claude Haiku 5.5 in the Studio Hub callers. The Hub footer label was corrected in the second candidate and is on staging. The Ask IGNIS function change and its price migration were taken out of main on December 24 (18:55 UTC) and are kept on branch `s436-ask-ignis-haiku-5-5`. Reason: an application release compares the function source with what production runs, and the release records pin the earlier bytes of `supabase/functions/ask-ignis/index.ts` and `supabase/functions/_shared/modelPricing.ts`. The function was deployed nowhere and the migration was applied to no database. It needs its own function release, with Studio Owner approval for production.
 5. Thirty-seven owed Ark threads answered and their states recorded.
 
 ## Next
 
-- Run `node scripts/check-stage-test-account.mjs`. If it says ready, prepare an application candidate; if it still names the email, ship content only with the scripts in `.cache/s436/rel/`.
+- The staging test account reads ready since December 24, 18:38 UTC (the Studio Owner verified its email). Next is an application candidate: a clean base on staging, the backend preparation, the staging install and paired tests, then the production workflows with the Studio Owner signing in on production.
 - A production content release carries pages, feeds and fingerprinted scripts. It does not carry the feedback button script, the Studio Hub, the Ask IGNIS function or the membership page; those wait for an application release.
 - Hosted checks on the tag passed: E2E 51505218688, Lighthouse 51505234366, Accessibility 51505247921. 215 mobile checks passed locally.
 - The staging edge kept the old feedback script after the deploy (seven-day cache on unversioned scripts). Read the origin with a query string.

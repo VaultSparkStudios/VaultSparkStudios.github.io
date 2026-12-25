@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-24 (last closed Session 436; active/next Session 437) -->
+<!-- generated-at: 2026-12-25 (last closed Session 436; active/next Session 437) -->
 <!-- semantic-freshness: hash=1da073891c6d9ce0 next=437 silSession=436 silScore=853 handoff=436 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 436 · active/next Session 437 · generated 2026-12-24.
+> **Fast-boot brief** — last closed Session 436 · active/next Session 437 · generated 2026-12-25.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,7 +15,7 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 437 · 2026-12-24 · FOUNDER MODE                         ║
+║  Session 437 · 2026-12-25 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -43,7 +43,7 @@
 ║                                                                  ║
 ║    853/1000   ████████████████████░░░░   85%                     ║
 ║    SIL v3.0  ·  Avg3: 846.3  ·  Velocity 0↑                      ║
-║    Last active: 0d  ·  Last closeout: 0d  ·  (active = newest…   ║
+║    Last active: 1d  ·  Last closeout: 1d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  ↑  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -69,7 +69,7 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no session lock — agent identity unavailable, so there is…   ║
+║     no ledger measurement yet this session — a byte estimate…    ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -77,27 +77,27 @@
 ║  ⚠  Tests         Source UNVERIFIED: 173/570 steps; 1 failed;…   ║
 ║  ⛔  Velocity      0 ↑  ·  Debt: →                                ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ⛔  Context age   60d                                            ║
-║  ✓  IGNIS         44809 FORGE  ·  4d old                         ║
+║  ⛔  Context age   61d                                            ║
+║  ✓  IGNIS         44809 FORGE  ·  5d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
+║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.213  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
+║  ✓  Revenue sig.  4d old (2026-12-20)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  8/59 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ FOUNDER UNLOCKS ═════════════════════════════════════════════╗
 ║  Single founder actions that reopen sprint surface:              ║
-║   123d · Authorize or decline immutable warm-origin migrati      ║
-║   123d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
+║   124d · Authorize or decline immutable warm-origin migrati      ║
+║   124d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ ORCHESTRATOR ════════════════════════════════════════════════╗
@@ -127,11 +127,11 @@
 ║   95  [REVENUE]      Studio Owner: approve removing 14 bundled   ║
 ║        Studio Owner: approve removing 14 bundled desk-art copie  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Promote the application. The Studio Owner   ║
-║        Promote the application. The Studio Owner verifies the s  ║
+║   90  [PRODUCT]      Promote the application. The staging test   ║
+║        Promote the application. The staging test account's emai  ║
 ║                                                                  ║
-║   85  [AI]           Partial: Claude Haiku 5.5. Open: apply the  ║
-║        Partial: Claude Haiku 5.5. Open: apply the price migrati  ║
+║   85  [AI]           Partial: Claude Haiku 5.5. Studio Hub call  ║
+║        Partial: Claude Haiku 5.5. Studio Hub callers done. The   ║
 ║                                                                  ║
 ║   84  [PRODUCT]      Partial: American spelling, 558 to 135. Op  ║
 ║        Partial: American spelling, 558 to 135. Open: seven on l  ║
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 436 · active/next Session 437 · 2026-12-24*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 436 · active/next Session 437 · 2026-12-25*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*
