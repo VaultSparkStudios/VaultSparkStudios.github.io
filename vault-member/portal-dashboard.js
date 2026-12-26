@@ -46,7 +46,7 @@
       const query = document.getElementById('vault-destination-search').value.trim().toLocaleLowerCase();
       const visible = _vaultDestinations.filter(item => (_vaultHomeFilter === 'all' || item.kind === _vaultHomeFilter) && (item.name+' '+item.detail).toLocaleLowerCase().includes(query));
       directory.replaceChildren(...visible.map(item => vaultDestinationNode(item, favorites.includes(item.id))));
-      document.getElementById('vault-directory-status').textContent = visible.length ? visible.length+' destinations · star any to save' : 'No destinations match. Try another name or type.';
+      document.getElementById('vault-directory-status').textContent = visible.length ? visible.length+(visible.length===1?' destination':' destinations')+' · star any to save' : 'No destinations match. Try another name or type.';
       const recentItems = recent.map(id => _vaultDestinations.find(item => item.id === id)).filter(Boolean).slice(0,4);
       const recentRoot = document.getElementById('vault-recent'); recentRoot.replaceChildren();
       for (const item of recentItems) { const a=document.createElement('a');a.href=item.href;a.dataset.vaultVisit=item.id;a.textContent=item.name+' ↗';recentRoot.append(a); }
