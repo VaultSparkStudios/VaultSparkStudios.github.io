@@ -43,7 +43,7 @@
 ║                                                                  ║
 ║    853/1000   ████████████████████░░░░   85%                     ║
 ║    SIL v3.0  ·  Avg3: 846.3  ·  Velocity 0↑                      ║
-║    Last active: 2d  ·  Last closeout: 2d  ·  (active = newest…   ║
+║    Last active: 0d  ·  Last closeout: 2d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  ↑  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -69,7 +69,7 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no session lock — agent identity unavailable, so there is…   ║
+║     no ledger measurement yet this session — a byte estimate…    ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -80,16 +80,16 @@
 ║  ⛔  Context age   62d                                            ║
 ║  ✓  IGNIS         44809 FORGE  ·  6d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
+║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.213  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
+║  ✓  Revenue sig.  6d old (2026-12-20)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  8/59 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -124,8 +124,8 @@
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Promote the application. Both release-chec  ║
-║        Promote the application. Both release-check fixes are ap  ║
+║   90  [PRODUCT]      Promote the application. Candidate f30711a  ║
+║        Promote the application. Candidate f30711a248 passed eve  ║
 ║                                                                  ║
 ║   87  [PRODUCT]      The Worker workflow's step after its deplo  ║
 ║        The Worker workflow's step after its deployment checks t  ║

@@ -1,6 +1,6 @@
 # Genius Hit List — Session 436
 
-Generated: 2026-12-25
+Generated: 2026-12-26
 Project: `VaultSparkStudios.github.io`
 Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and LATEST_HANDOFF.md
 
@@ -10,7 +10,7 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 - Health: **yellow**
 - Current SIL: **853/1000**
 - CI health: **check gh run list**
-- Current focus: Build and test a new application candidate on staging, then promote it at the time the Studio Owner names for the sign-ins
+- Current focus: Install a new application candidate on staging after the midday Desk edition on December 26, then promote it at the Studio Owner's sign-ins
 
 ## Strategic Read
 
@@ -29,10 +29,10 @@ Why it matters: The current implementation is only complete once the remote brow
 
 First command: `gh run list --limit 10`
 
-#### 2. [PRODUCT] Promote the application. Both release-check fixes are approved and on…
+#### 2. [PRODUCT] Promote the application. Candidate f30711a248 passed every hosted che…
 Final score: **90**
-[BLOCKER] Promote the application. Both release-check fixes are approved and on main (December 25). Remaining: a new candidate, built and tested on staging by the release agent, then the Studio Owner's four production sign-ins at a time the owner names. Details: handoff.
-Why it matters: Promote the application. Both release-check fixes are approved and on  is open, local, and unblocked — can ship this session.
+[BLOCKER] Promote the application. Candidate f30711a248 passed every hosted check on December 26 but was not installed, because the next Desk edition would have replaced it on staging. Remaining: a same-day candidate installed and tested on staging after the midday edition, then the Studio Owner's four production sign-ins (proposed: Saturday, December 26, about 12:00 to 1:00 pm Eastern).
+Why it matters: Promote the application. Candidate f30711a248 passed every hosted chec is open, local, and unblocked — can ship this session.
 
 #### 3. [PRODUCT] The Worker workflow's step after its deployment checks the staging ev…
 Final score: **87**
@@ -63,32 +63,32 @@ Final score: **81**
 scripts/stage-test-account-signin.mjs idles after finishing (a child keeps stdin open).
 Why it matters: scripts/stage-test-account-signin.mjs idles after finishing (a child k is open, local, and unblocked — can ship this session.
 
-#### 4. [REVENUE] Studio Owner: approve removing 14 bundled desk-art copies and three l…
-Final score: **80**
-Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts.
-Why it matters: Studio Owner: approve removing 14 bundled desk-art copies and three le is on the direct checkout path; unblocking it can activate income without building new features.
-
-#### 5. [PRODUCT] Add to the release tools: a clock-offset check before each dispatch, …
+#### 4. [PRODUCT] Add to the release tools: a clock-offset check before each dispatch, …
 Final score: **78**
 Add to the release tools: a clock-offset check before each dispatch, and a member-profile check in scripts/check-stage-test-account.mjs.
 Why it matters: Add to the release tools: a clock-offset check before each dispatch, a is open, local, and unblocked — can ship this session.
 
-### LATER
-
-#### 1. [PRODUCT] The hosted release ceremony names no failing browser test and keeps n…
+#### 5. [PRODUCT] The hosted release ceremony names no failing browser test and keeps n…
 Final score: **75**
 The hosted release ceremony names no failing browser test and keeps no report; add both.
 Why it matters: The hosted release ceremony names no failing browser test and keeps no is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] The morning Desk edition loses its push to main when anything else co…
+### LATER
+
+#### 1. [PRODUCT] Confirm that fix on the first live late edition (December 26, 22:07 U…
+Final score: **72**
+Confirm that fix on the first live late edition (December 26, 22:07 UTC).
+Why it matters: Confirm that fix on the first live late edition (December 26, 22:07 UT is open, local, and unblocked — can ship this session.
+
+#### 2. [PRODUCT] A close edition the hosted editor rejects ends as a successful run th…
 Final score: **69**
+A close edition the hosted editor rejects ends as a successful run that published nothing. Follow-up: make the run say so.
+Why it matters: A close edition the hosted editor rejects ends as a successful run tha is open, local, and unblocked — can ship this session.
+
+#### 3. [PRODUCT] The morning Desk edition loses its push to main when anything else co…
+Final score: **66**
 The morning Desk edition loses its push to main when anything else commits during its 13-minute run, and its two retries start inside the busiest bot window (06:30 to 06:55 UTC). The art task now writes a missed edition at 07:45 UTC. Follow-up: move the morning schedule to a quieter window or let scheduled data commits wait for a publish in progress.
 Why it matters: The morning Desk edition loses its push to main when anything else com is open, local, and unblocked — can ship this session.
-
-#### 3. [PRODUCT] An art run that finds another run active exits and is not retried; a …
-Final score: **66**
-An art run that finds another run active exits and is not retried; a hand-started run across a scheduled time drops that slot (seen at 07:45 UTC on December 25; the task was started again by hand). Follow-up: wait for the active run and then continue.
-Why it matters: An art run that finds another run active exits and is not retried; a h is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -135,17 +135,17 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 ## Recommended Build Order
 
 1. Post-push CI confirmation
-2. Promote the application. Both release-check fixes are approved and on…
+2. Promote the application. Candidate f30711a248 passed every hosted che…
 3. The Worker workflow's step after its deployment checks the staging ev…
 4. Partial: Claude Haiku 5.5. Studio Hub callers done. The Ask IGNIS cha…
 5. Partial: American spelling, 558 to 135. Open: seven on legal pages (S…
 6. Follow-up: date-based values in the built pages (the homepage launch …
 7. scripts/stage-test-account-signin.mjs idles after finishing (a child …
-8. Studio Owner: approve removing 14 bundled desk-art copies and three l…
-9. Add to the release tools: a clock-offset check before each dispatch, …
-10. The hosted release ceremony names no failing browser test and keeps n…
-11. The morning Desk edition loses its push to main when anything else co…
-12. An art run that finds another run active exits and is not retried; a …
+8. Add to the release tools: a clock-offset check before each dispatch, …
+9. The hosted release ceremony names no failing browser test and keeps n…
+10. Confirm that fix on the first live late edition (December 26, 22:07 U…
+11. A close edition the hosted editor rejects ends as a successful run th…
+12. The morning Desk edition loses its push to main when anything else co…
 
 ## Best Immediate Move
 

@@ -2,8 +2,8 @@
 ║  ⚠  Tests         Source UNVERIFIED: 173/570 steps; 1 failed;…   ║
 ║  ⛔  Velocity      0 ↑  ·  Debt: →                                ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ⛔  Context age   61d                                            ║
-║  ✓  IGNIS         44809 FORGE  ·  5d old                         ║
+║  ⛔  Context age   62d                                            ║
+║  ✓  IGNIS         44809 FORGE  ·  6d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
 ║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
@@ -11,7 +11,7 @@
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  5d old (2026-12-20)                            ║
+║  ✓  Revenue sig.  6d old (2026-12-20)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
 ║  ✓  Codex trust   trusted project active                         ║

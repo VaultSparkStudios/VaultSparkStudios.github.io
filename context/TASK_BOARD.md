@@ -11,7 +11,7 @@ Audit docs/AUDIT_2026-12-24.json: four of six shipped, two partial. Details: con
 - [x] Application candidate 367ba54 installed on staging and paired test passed (December 25, 01:34 UTC). Not promoted.
 - [x] Staging release browser test expects the staging sign-in service (d43d53bf1a).
 - [x] Release file readback asks a Pages deployment for clean addresses (d805638114).
-- [ ] [BLOCKER] Promote the application. Both release-check fixes are approved and on main (December 25). Remaining: a new candidate, built and tested on staging by the release agent, then the Studio Owner's four production sign-ins at a time the owner names. Details: handoff.
+- [ ] [BLOCKER] Promote the application. Candidate f30711a248 passed every hosted check on December 26 but was not installed, because the next Desk edition would have replaced it on staging. Remaining: a same-day candidate installed and tested on staging after the midday edition, then the Studio Owner's four production sign-ins (proposed: Saturday, December 26, about 12:00 to 1:00 pm Eastern).
 - [ ] The Worker workflow's step after its deployment checks the staging evidence at the current time; measured December 21 it starts about two minutes after the evidence arrives, so this is low risk and needs no change now. Its source map comparison fix is on main and has not yet run on a hosted runner.
 - [x] Staging backend slots freed: the 18 stopped `-s433-old-` copies were removed on 2026-12-25 at 05:37 UTC with the Studio Owner's approval (26 containers remain; the same 25 run before and after). One other stopped successor is left in place.
 - [x] A workstation clock that runs fast can no longer get a staging observation refused: observer commands publish ten seconds after the stamp (9873805057).
@@ -19,7 +19,10 @@ Audit docs/AUDIT_2026-12-24.json: four of six shipped, two partial. Details: con
 - [ ] `scripts/stage-test-account-signin.mjs` idles after finishing (a child keeps stdin open).
 - [ ] Add to the release tools: a clock-offset check before each dispatch, and a member-profile check in `scripts/check-stage-test-account.mjs`.
 - [ ] The hosted release ceremony names no failing browser test and keeps no report; add both.
-- [ ] Studio Owner: approve removing 14 bundled desk-art copies and three leftover checkouts.
+- [x] 14 desk-art copies and three leftover checkouts removed on the Studio Owner's direct instruction (December 26); other proven duplicates cleared: 205.8 GiB on the workstation, 64 old staging folders moved to the server's archive disk.
+- [x] Desk author gets the copy check's findings before art is made; record numbers are not shouting; an unpublishable Discovery record is skipped (59bfd5c49e). Two December 25 editions were lost to this.
+- [ ] Confirm that fix on the first live late edition (December 26, 22:07 UTC).
+- [ ] A close edition the hosted editor rejects ends as a successful run that published nothing. Follow-up: make the run say so.
 - [x] Desk-art task on again (December 25, Studio Owner's instruction); it must stay on. Ten missing images for five stories made, reviewed and released to staging and production (run 51747828931).
 - [x] Daily art check fails after 24 hours without a banner and three days without a cartoon; a hand-started art run works from any shell path (2d24eb509d).
 - [x] Late Desk edition unblocked: the copy rule accepts the SIMBAD database name (a784a2a2d7).

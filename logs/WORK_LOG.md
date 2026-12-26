@@ -1092,3 +1092,11 @@ Checks for the two fixes: the staging release browser test passed in Chrome agai
 Not done: the production application is still 69b4772b1. The hosted compliance job on main is red at receipt ordering since d43d53bf1a and stays so until the next candidate's receipts are captured. The Desk publishing pause was removed at 03:06 UTC.
 
 December 25, Desk art: the Windows art task was off from December 22; five stories had no banner art and no cartoon. Task turned on at the Studio Owner's instruction; ten images generated, reviewed and released to staging and production (run 51747828931, byte-matched). Art check tightened to 24 hours and three days, a path check fixed, the SIMBAD copy rule fixed (2d24eb509d, a784a2a2d7). Release checks: receive-step inputs (da71db602b), hosted credential and staging browser proof (run 51741442160), finalization retry (27fe6a8a77). Not done: the production application is still 69b4772b1.
+
+## Session 436 continued (December 25–26, 2026)
+
+December 25 editions: morning and midday were published with art. The evening and late editions were lost to the copy check, which ran only after the art was made. Fixed in 59bfd5c49e (copy-quality self-test 106 of 106, author 49 of 49, edition draft 150 of 150). A live late edition has not tested it yet.
+
+Application candidate f30711a248 was built on main 59bfd5c49e: 215 phone checks, nine pages in seven themes on two screen sizes, a repeat build with the same bytes, and green hosted browser, performance and accessibility runs. It was not installed on staging and nothing in the production application changed; it is still 69b4772b1.
+
+Disk cleanup at the Studio Owner's instruction. The release workstation gained 205.8 GiB of free space (143.4 to 349.2 GiB). On the shared staging server, 64 old Website folders (29.8 GiB) were moved to its archive disk with matching file hashes, which raised free space on its system disk from 17 to 47 GiB; 17 folders stayed. The offline release-tool checks passed after the removals.

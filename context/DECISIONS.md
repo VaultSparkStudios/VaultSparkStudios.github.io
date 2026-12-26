@@ -1829,3 +1829,15 @@ On December 25 the Studio Owner asked for art on every Desk story, old and new, 
 ### D-S436.11 A relayed approval is not the owner's approval
 
 Studio Ops relayed an approval to remove the 14 saved desk-art copies and three leftover checkouts. The copies were not removed. Deleting files needs the Studio Owner's yes in the session that deletes them; a message from another project is evidence, not an approval. The question stays open with the owner.
+
+### D-S436.12 Desk-art copies removed on the owner's own word
+
+On December 26 the Studio Owner authorized, in this session, removing the 14 saved desk-art copies and three leftover checkouts, and clearing other old caches, staging folders and archives where they can be recovered. That answers the question D-S436.11 left open. The rule used: a file is removed only when the same bytes are proved to exist elsewhere at that moment; anything else is copied out first or stays. Commits that were on no branch keep their saved references.
+
+### D-S436.13 Old staging folders are moved, not deleted
+
+Old Website folders on the shared staging host go to that host's archive disk with a list of file hashes, checked after the copy. Folders stay in place when a container reads them, when the web server names them, when a Website file names them, or when they belong to Session 434 or later. A moved folder is restored by copying it back.
+
+### D-S436.14 A candidate is not installed when a Desk edition will replace it
+
+A checked candidate was held back on December 26 because the next edition would have reached staging before the production sign-in could happen. Installing it would have used the owner's time or a publishing pause for nothing. A window now starts right after the midday edition and its art have been delivered, and the candidate is built from main at that point so production does not lose that day's stories.
