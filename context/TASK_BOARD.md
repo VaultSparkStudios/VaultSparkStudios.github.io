@@ -172,7 +172,7 @@ Waves 1–9 done. Application promotion not done.
 Finished items: logs/WORK_LOG.md.
 
 - [ ] [SIL] Scripted tag-pinned release driver (candidate, stamp, capture, review, seal, tag, dispatch) replacing the hand-run .cache helpers.
-- [ ] Fix "1 destinations" grammar in vault-member/portal-dashboard.js.
+- [x] Fix "1 destinations" grammar in vault-member/portal-dashboard.js.
 - [ ] Founder: genuine Windows-passkey private/menu/account-choice/logout acceptance on staging; identity hold stays founder-reserved.
 - [ ] Review failed S421 staging roots.
 - [ ] Drain the Ark doorbell (obelisk handoff + answer, studio-ops council cargo).
