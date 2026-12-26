@@ -1,5 +1,7 @@
 ## Session 436 — December 23–24, 2026
 
+**December 26: the application release is live, its account check is not complete.** Staging and production both serve candidate f30711a248 (tag release-s436-website-f30711a). The production Worker was deployed at about 07:13 UTC and the pages at about 08:23 UTC; the same pages were deployed a second time at 08:46 UTC. Page checks after each deployment passed. The last step, member and investor sign-in on production by the Studio Owner, was not completed, so the release metadata on production still says "hold". Statements below that production application code is 69b4772b1 describe the time before this release.
+
 Production public content was updated twice. Content release 51539769173 published the second candidate 49f4a6329e (tag release-s436-website-49f4a63) at about 08:00 UTC on December 24: 1,559 paths, read back from the origin. Run 51515442037 had published the first candidate 63521a668 at about 05:15 UTC. Application code, unversioned scripts, account pages and the Worker stay at 69b4772b1.
 
 Staging runs the application candidate 367ba54 (tag release-s436-website-367ba54) since 01:34 UTC on December 25; it replaced 49f4a6329e, which had run there since 07:18 UTC on December 24. The staging test account has a member profile on staging and passed the paired member and investor test. The staging edge can keep an older copy of an unversioned script for up to seven days; add a query string to read the origin. The staging data keys expire on December 29 at 05:47 UTC.

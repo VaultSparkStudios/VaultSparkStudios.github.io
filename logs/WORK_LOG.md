@@ -1100,3 +1100,11 @@ December 25 editions: morning and midday were published with art. The evening an
 Application candidate f30711a248 was built on main 59bfd5c49e: 215 phone checks, nine pages in seven themes on two screen sizes, a repeat build with the same bytes, and green hosted browser, performance and accessibility runs. It was not installed on staging and nothing in the production application changed; it is still 69b4772b1.
 
 Disk cleanup at the Studio Owner's instruction. The release workstation gained 205.8 GiB of free space (143.4 to 349.2 GiB). On the shared staging server, 64 old Website folders (29.8 GiB) were moved to its archive disk with matching file hashes, which raised free space on its system disk from 17 to 47 GiB; 17 folders stayed. The offline release-tool checks passed after the removals.
+
+## Session 436 continued (December 26, 2026, application release)
+
+Application candidate f30711a248 went to staging at 06:53 UTC and to production at 08:23 UTC (Worker run 51912774262, Pages run 51919760121; the same pages again in run 51922494521 at 08:46 UTC). The production account check was not completed: its browser closed by itself after 15 seconds in the first run, and the second run's 15 minutes passed without a sign-in. The release is live and not recorded as verified.
+
+The cause was a refused prefetch of the sign-in link (Cloudflare Speed Brain). The check is fixed; the new test fails on the old check in both the staging and the production suite. Suites after the fix: observer 37 of 37, production 17 of 17, provider 7 of 7, offline staging contract 137 of 137.
+
+The Desk writer's retry message now asks for more text when a story is too short (author self-test passed). The publishing pause set for the release ended at 09:00 UTC and its variable is removed.

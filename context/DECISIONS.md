@@ -1841,3 +1841,7 @@ Old Website folders on the shared staging host go to that host's archive disk wi
 ### D-S436.14 A candidate is not installed when a Desk edition will replace it
 
 A checked candidate was held back on December 26 because the next edition would have reached staging before the production sign-in could happen. Installing it would have used the owner's time or a publishing pause for nothing. A window now starts right after the midday edition and its art have been delivered, and the candidate is built from main at that point so production does not lose that day's stories.
+
+### D-S436.15 The account check ignores a prefetch the edge refused
+
+The production account check stopped because it tried to read the answer to a prefetch of the sign-in link that Cloudflare had refused. The check already ignored prefetches that were answered. It now ignores any request to the sign-in address that is not a page visit, whatever the answer. A real visit must now answer with the expected redirect; before, a visit that failed with a readable error could go unreported. A second visit and a return without a real sign-in are still refused. Decided by the release agent under the working arrangement of December 25, with an independent review. Turning off Speed Brain for the whole domain was the alternative; it changes a setting for every site under the domain and is not needed.

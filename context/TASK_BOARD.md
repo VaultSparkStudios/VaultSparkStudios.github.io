@@ -11,7 +11,10 @@ Audit docs/AUDIT_2026-12-24.json: four of six shipped, two partial. Details: con
 - [x] Application candidate 367ba54 installed on staging and paired test passed (December 25, 01:34 UTC). Not promoted.
 - [x] Staging release browser test expects the staging sign-in service (d43d53bf1a).
 - [x] Release file readback asks a Pages deployment for clean addresses (d805638114).
-- [ ] [BLOCKER] Promote the application. Candidate f30711a248 passed every hosted check on December 26 but was not installed, because the next Desk edition would have replaced it on staging. Remaining: a same-day candidate installed and tested on staging after the midday edition, then the Studio Owner's four production sign-ins (proposed: Saturday, December 26, about 12:00 to 1:00 pm Eastern).
+- [ ] [BLOCKER] Finish the application release. Candidate f30711a248 is live on staging and production since December 26 (Worker run 51912774262, Pages runs 51919760121 and 51922494521), but the production account check was not completed, so the release is not recorded as verified. The check stopped before anyone could sign in; its cause is fixed in source. Remaining: a candidate that carries the fix, installed and tested on staging after the midday edition, then the Studio Owner's four production sign-ins.
+- [ ] Follow-up: the production account check allows one browser window per hosted run. A window that closes early costs a second production deployment. Allow a restart when no sign-in was observed.
+- [ ] Follow-up: rehearse the production sign-in page before asking for the owner: open both sign-in links on production without signing in and confirm the check would not stop.
+- [ ] Follow-up: an art run that cannot write a missing edition should continue to the art backlog; an edition that publishes nothing should not end as a success.
 - [ ] The Worker workflow's step after its deployment checks the staging evidence at the current time; measured December 21 it starts about two minutes after the evidence arrives, so this is low risk and needs no change now. Its source map comparison fix is on main and has not yet run on a hosted runner.
 - [x] Staging backend slots freed: the 18 stopped `-s433-old-` copies were removed on 2026-12-25 at 05:37 UTC with the Studio Owner's approval (26 containers remain; the same 25 run before and after). One other stopped successor is left in place.
 - [x] A workstation clock that runs fast can no longer get a staging observation refused: observer commands publish ten seconds after the stamp (9873805057).
@@ -134,7 +137,7 @@ Waves 1–9 done. Application promotion not done.
 
 - [x] Install and verify the Discovery links and redesigned Vault on staging.
 - [x] Move Discovery after Resources, balance the label size, and verify the exact staged candidate and its hosted checks.
-- [ ] [BLOCKER] Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging. Verify sign-in, account switching and sign-out for both portals before production promotion.
+- [ ] [BLOCKER] Superseded on December 26: production now serves f30711a248, with its account check still open (see the first item). Earlier text: Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging. Verify sign-in, account switching and sign-out for both portals before production promotion.
 - [ ] Coordinate an approved dedicated Obelisk test identity with the access needed for repeatable member and investor checks.
 - [ ] Verify a new member through account creation, Vault Handle selection, saved profile, sign-out, and sign-in. Record where the path fails if the check stops before profile creation.
 - [ ] Measure how many visitors start account creation and how many complete a Vault profile using aggregate events.
