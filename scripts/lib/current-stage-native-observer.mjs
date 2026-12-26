@@ -113,11 +113,16 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   const stage=u.origin===TARGET.stage,authPaths=['/login','/login/','/auth/callback','/auth/callback/','/api/auth/me','/api/auth/session','/api/auth/logout'];
   const memberBootstrap=!stage&&selected.audience==='member'&&u.pathname===MEMBER_BOOTSTRAP_PATH;
   if(!memberBootstrap&&!(stage?authPaths:dataPaths).includes(u.pathname))return;need(++seen<=160,'response-count-bound');
-  if(stage&&['/login','/login/'].includes(u.pathname)&&r.status()===302){
+  if(stage&&['/login','/login/'].includes(u.pathname)){
    need(typeof req.isNavigationRequest==='function','login-navigation-classification-required');const navigation=req.isNavigationRequest();need(typeof navigation==='boolean','login-navigation-classification-required');
    // A speculative prefetch can receive a flow cookie, but is never login authority.
    // Source speculation exclusions prevent that browser-side side effect as well.
+   // The edge can also refuse the prefetch (503, no readable body); that is equally
+   // no login. A real visit to the sign-in address must be the 302.
    if(!navigation)return;
+   need(r.status()===302||logoutArmed,'login-navigation-status');
+  }
+  if(stage&&['/login','/login/'].includes(u.pathname)&&r.status()===302){
    need(req.method()==='GET'&&typeof req.resourceType==='function'&&req.resourceType()==='document','login-document-navigation-required');
    need(!flow&&!callback&&r.frame()===page.mainFrame(),'single-same-page-login-required');need(u.searchParams.get('intent')===selected.intent,'selected-intent-mismatch');
    const a=new URL(await r.headerValue('location')),cookies=flags(await r.headersArray(),TARGET.flowCookie);need(a.origin===TARGET.issuer&&a.searchParams.get('client_id')===TARGET.client&&a.searchParams.get('redirect_uri')===TARGET.callback&&a.searchParams.get('response_type')==='code'&&a.searchParams.get('scope')==='openid email profile offline_access'&&a.searchParams.get('login_hint')===selected.intent&&a.searchParams.get('code_challenge_method')==='S256'&&a.searchParams.get('code_challenge')?.length===43&&a.searchParams.get('nonce')?.length===43&&a.searchParams.get('state')?.length===43,'native-authorize-contract');
