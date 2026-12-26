@@ -386,13 +386,19 @@ export function evaluate(draft) {
   return { ok: blanks.length === 0 && blocks.length === 0, blanks, blocks, findings };
 }
 
+const TOO_SHORT = /body is \d+ words — under \d+/;
+
 /** Turn a rejection into corrective instructions for the next attempt. */
 export function retryNote({ blanks, blocks }) {
   const lines = [];
   if (blocks.length) {
     lines.push('The standards desk BLOCKED your last draft:');
     for (const b of blocks) lines.push(`  · ${b.detail}`);
-    lines.push('Remove or rephrase every blocked assertion. Do not soften it — cut it.');
+    // A body under the minimum is not a blocked assertion. Told to cut, the model shortens it again:
+    // the 2026-12-26 wire edition was lost at 119 words of 120 after three attempts.
+    const short = blocks.filter((b) => TOO_SHORT.test(b.detail));
+    if (short.length) lines.push('The body is too short. Write 180 to 900 words. Explain more of what the facts in this brief already say; add no fact, number or quotation that is not in it.');
+    if (short.length < blocks.length) lines.push(`Remove or rephrase every ${short.length ? 'other ' : ''}blocked assertion. Do not soften it — cut it.`);
   }
   if (blanks.length) {
     lines.push('These required fields were missing or invalid:');
@@ -653,6 +659,11 @@ function selfTest() {
   add('an invented figure is blocked by standards', !inventedVerdict.ok && inventedVerdict.blocks.length > 0);
   add('a sourced figure is not blocked', evaluate(applied).blocks.length === 0);
   add('a rejection produces corrective instructions', /BLOCKED|missing/i.test(retryNote(inventedVerdict)));
+  const shortBody = { severity: 'block', detail: 'story x: body is 119 words — under 120, this is still a summary rather than a piece' };
+  const shortOnly = retryNote({ blanks: [], blocks: [shortBody] });
+  add('a short body is told to grow from the given facts, not to cut', /too short/.test(shortOnly) && /no fact, number or quotation/.test(shortOnly) && !/cut it/.test(shortOnly));
+  const shortAndBlocked = retryNote({ blanks: [], blocks: [shortBody, { severity: 'block', detail: 'unsupported number' }] });
+  add('a short body beside a blocked assertion gets both instructions', /too short/.test(shortAndBlocked) && /every other blocked assertion/.test(shortAndBlocked));
 
   // An incomplete proposal must fail closed, never publish partially.
   add('an incomplete proposal is not publishable', !evaluate(applyProposal(baseDraft, { headline: 'only this' })).ok);
