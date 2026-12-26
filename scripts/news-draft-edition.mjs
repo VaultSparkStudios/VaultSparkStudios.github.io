@@ -47,6 +47,7 @@ import {
   followUpBase,
 } from './lib/news-desk.mjs';
 import { evidencePack } from './lib/desk-report-author.mjs';
+import { checkText } from './check-news-copy-quality.mjs';
 import { isPaywalledUrl, isOwnPublisherFeed } from './lib/news-trends.mjs';
 
 import { DISCOVERY_SECTION, DISCOVERY_LAUNCH_SLUG, DISCOVERY_BLOCKS, buildLaunchStory, chooseDiscoveryStory, entryFacts, entryTopic, recordParagraphs, recordSummary, fetchDiscoveryFeeds, isDiscoveryStory, readDiscoveryConfig, storyDiscovery, verifyDiscoveryEvidence, verifyDiscoveryLaunch } from './lib/discovery-desk.mjs';
@@ -1057,6 +1058,20 @@ export function writePreparedDraft(draft,{directory=DRAFT_DIR,scoped=false}={}) 
   return out;
 }
 
+/**
+ * A Discovery story quotes its catalog record word for word, so no rewrite can repair a copy defect
+ * in the quoted text. Every late edition from 2026-12-21 to 12-25 was lost to one. A record that the
+ * release would refuse is passed over and named in the log; the next record runs instead.
+ */
+export function discoveryCopyFindings({ entry, event }) {
+  return recordParagraphs(entry, event).flatMap((block) => checkText(block.text));
+}
+const discoveryPublishable = (assignment) => {
+  const findings = discoveryCopyFindings(assignment);
+  if (findings.length) console.warn(`  ⚠ Discovery: ${assignment.entry.id} passed over; its quoted text fails the copy check (${findings.map((f) => `${f.rule}: ${String(f.text).slice(0, 40)}`).join('; ')})`);
+  return !findings.length;
+};
+
 export const DISCOVERY_SLOT_ALREADY_PUBLISHED = Symbol('discovery-slot-already-published');
 const hasPublishedDiscoverySlot = (stories, date, edition) => stories.some((story) => isDiscoveryStory(story)
   && !story.supersededBy && story.date === date && story.edition === edition);
@@ -1083,7 +1098,7 @@ export async function prepareDiscovery({ date, edition, scoped, fetchImpl = fetc
     const story = { ...buildLaunchStory(catalog, { date }), edition };
     draft = { schemaVersion: '1.0', generatedBy: 'scripts/news-draft-edition.mjs --prepare', publicSafe: false, status: 'draft', date, edition, topic: { title: story.headline, slug: story.slug, score: 100, beats: ['research'], reasons: ['Discovery section launch'] }, story };
   } else {
-    const assignment = chooseDiscoveryStory(catalog, activity, published, date);
+    const assignment = chooseDiscoveryStory(catalog, activity, published, date, { accept: discoveryPublishable });
     if (!assignment) { console.log('  Discovery: no material updates or uncovered public records — using the ordinary queue'); return false; }
     const { entry, prior, event } = assignment;
     const facts = entryFacts(entry, catalog, event), topic = entryTopic(entry);

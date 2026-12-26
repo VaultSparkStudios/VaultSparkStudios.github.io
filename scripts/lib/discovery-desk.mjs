@@ -223,8 +223,11 @@ function recordAssignment(entry, activity, prior, date) {
   return { entry, prior, event, evidenceSha256 };
 }
 
-/** The highest signal leads. Field rotation breaks ties among otherwise comparable records. */
-export function chooseDiscoveryStory(catalog, activity, published, date) {
+/**
+ * The highest signal leads. Field rotation breaks ties among otherwise comparable records.
+ * `accept` lets the caller pass over a record it could not publish, so the next one runs instead.
+ */
+export function chooseDiscoveryStory(catalog, activity, published, date, { accept = () => true } = {}) {
   if (!isDay(date) || catalog.asOf > date || (activity && activity.asOf !== catalog.asOf)) return null;
   const covered = new Set(published.map((story) => story?.discovery?.id).filter(Boolean));
   const ordered = published.filter(validHistory).sort((a, b) => a.date.localeCompare(b.date));
@@ -235,7 +238,8 @@ export function chooseDiscoveryStory(catalog, activity, published, date) {
   for (const entry of catalog.entries) if (entry?.id) counts.set(entry.id, (counts.get(entry.id) || 0) + 1);
   const choices = eligible.filter((entry) => counts.get(entry.id) === 1 && entry.updated <= date)
     .map((entry) => recordAssignment(entry, activity, priors.get(entry.id), date))
-    .filter(({ entry, prior, event }) => !covered.has(entry.id) || (prior && event));
+    .filter(({ entry, prior, event }) => !covered.has(entry.id) || (prior && event))
+    .filter(accept);
   const strength = (entry) => Math.min(3, Array.isArray(entry.measurements) ? entry.measurements.length : 0)
     + Math.min(3, publicNotes(entry.checksPassed).length) + Boolean(publicNotes(entry.checksOpen).length);
   return choices.sort((a, b) =>

@@ -182,6 +182,11 @@ export const ACRONYMS = new Set([
   // The astronomical object database that Discovery stories cite for their cross-checks. Its own
   // spelling is all capitals; the rule rejected every late edition from 2026-12-21 to 12-24 for it.
   'SIMBAD',
+  // Organizations, instruments and data services the Discovery catalog names in the passages the
+  // Desk quotes word for word (all public records read 2026-12-26): UFO report centers, the CHIME
+  // radio telescope, the ATLAS and ASAS-SN sky surveys, KAGRA and the gravitational wave archive,
+  // and the ocean and ice data services.
+  'MUFON', 'NUFORC', 'CHIME', 'ATLAS', 'ASASSN', 'KAGRA', 'GWOSC', 'ERDDAP', 'NSIDC',
 ]);
 
 /** Brands and identifiers that legitimately begin a sentence in lowercase. */
@@ -430,7 +435,9 @@ const RULES = [
       const out = [];
       // Discovery puts its catalog IDs in articles. Treat a complete ID as a
       // separator so its prefix cannot trigger or extend a run of acronyms.
-      const prose = String(text).replace(/(?<![\w-])VS-ANOM-\d{4,}(?![\w-])/g, ' record ');
+      const prose = String(text).replace(/(?<![\w-])VS-ANOM-\d{4,}(?![\w-])/g, ' record ')
+        // A database accession code (PRJNA1214983, SRR12345678.1) is an identifier, not a word.
+        .replace(/(?<![\w-])[A-Z]{2,6}\d{5,}(?:\.\d+)?(?![\w-])/g, ' record ');
       const tokens = prose.match(/[A-Za-z][A-Za-z'’-]*/g) || [];
       // A single shouted word.
       for (const token of tokens) {
@@ -536,6 +543,11 @@ export function bareSiBeforeExpansion(story) {
     if (expansions.length) return null;
   }
   return null;
+}
+
+/** Pure: one story → every defect the release would refuse. The author step runs this before art. */
+export function copyDefects(story) {
+  return evaluateCorpus([{ date: story?.date || '', stories: [story || {}] }]);
 }
 
 /** Pure: days → findings, each located by file + story + field. */
@@ -765,6 +777,12 @@ function selfTest() {
       () => !fires('all-caps-run', 'NASA MIT VS-ANOM-12345 IEEE ACM.')],
     ['the SIMBAD database name is not shouting; a shouted word beside it still fires',
       () => clean('The object has no match in SIMBAD within two arcseconds.') && fires('all-caps-run', 'SIMBAD shows NOTHING there.')],
+    ['a database accession code is an identifier; the same letters alone still fire',
+      () => clean('The runs were submitted by the university (PRJNA1214983, 2025-05-11).') && fires('all-caps-run', 'The runs were filed under PRJNA there.')],
+    ['a shouted word with a year or a short number attached still fires',
+      () => fires('all-caps-run', 'This is HUGELY2026 for the field.') && fires('all-caps-run', 'It is MASSIVE12345 news.')],
+    ['named surveys and data services in the Discovery catalog pass; shouting beside them fires',
+      () => clean('ATLAS and ASAS-SN saw nothing, and KAGRA was offline.') && fires('all-caps-run', 'ATLAS saw NOTHING.')],
     ['a short catalog-like prefix does not bypass the all-caps rule',
       () => fires('all-caps-run', 'An editor pasted VS-ANOM-22.')],
     ['a catalog-like compound does not bypass the all-caps rule',
@@ -869,4 +887,7 @@ function main() {
   process.exit(1);
 }
 
-main();
+// The author step and the Discovery record chooser import these rules, so only a direct run may
+// scan the corpus. The file name is compared, not the whole path: Windows can start this script
+// with a different spelling of the folder, and a missed match here would skip the gate silently.
+if (path.basename(process.argv[1] || '') === 'check-news-copy-quality.mjs') main();

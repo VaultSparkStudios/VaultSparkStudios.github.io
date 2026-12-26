@@ -44,6 +44,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { blankFields } from './news-draft-edition.mjs';
 import { composeDiscoveryStory } from './lib/discovery-desk.mjs';
+import { copyDefects } from './check-news-copy-quality.mjs';
 import {
   runStandards, personaById, trimLeadIn, VERDICTS, validateStance, validateDay,
   validateStoryVisual, repairVisualAnchors, normalizeVisualText, visualAnchorCorpus,
@@ -354,6 +355,11 @@ export function evaluate(draft) {
     }
   }
 
+  // The release refuses copy defects too, but only after the art is made. On 2026-12-25 a stance that
+  // was a bare link passed here, both images were drawn and approved, and the edition was then lost.
+  // The same rules run here so the model can correct its own text.
+  structural.push(...copyDefects(story).map((f) => `copy check, ${f.field}: ${f.detail} (${JSON.stringify(String(f.text).slice(0, 90))})`));
+
   const fullContract = Boolean(draft._authoring?.constraints?.body);
   if (fullContract) {
     // promote() runs validateDay() over the assembled day; run it over this one
@@ -595,7 +601,7 @@ function selfTest() {
   };
 
   const goodProposal = {
-    headline: 'A thing happened', hook: 'and it mattered', tldr: 'A paragraph.', memeLine: 'quotable',
+    headline: 'A thing happened', hook: 'And it mattered', tldr: 'A paragraph.', memeLine: 'Quotable',
     stances: [{ personaId: 'rex', position: 'A 42 percent jump is real.', verdict: 'fair', direction: 1, horizon: 0, confidence: 0.7 }],
     predictions: [{ id: 'p-1', claim: 'The benchmark still shows a 42 percent gain on 2026-03-01.', confidence: 0.6 }],
     transcript: [{ personaId: 'rex', text: 'Something said.' }],
@@ -721,6 +727,17 @@ function selfTest() {
   add('an all-valid anchor set is returned unchanged with no replacements', (() => {
     const r = repairVisualAnchors(['Claude model family', 'enterprise customers', 'co-founded Anthropic in 2021'], visualDraft.story);
     return r.replaced.size === 0 && r.anchors.join('|') === 'Claude model family|enterprise customers|co-founded Anthropic in 2021';
+  })());
+  add('a stance that is only a link is blocked, and the retry names the field', (() => {
+    const linked = structuredClone(applied);
+    linked.story.stances[0].position = 'https://example.com/a-report-about-the-company-and-its-numbers';
+    const verdict = evaluate(linked);
+    return !verdict.ok && /copy check, stances\[0\]\.position/.test(retryNote(verdict));
+  })());
+  add('shouted copy is blocked before any art is made', (() => {
+    const loud = structuredClone(applied);
+    loud.story.hook = 'This is ENORMOUS for the field.';
+    return evaluate(loud).blocks.some((b) => /copy check, hook: ALL-CAPS/.test(b.detail));
   })());
   add('repair never invents: every anchor lives in the fact corpus', repairedAnchors.every((a) => visualAnchorCorpus({ facts: visualApplied.story.facts }).includes(normalizeVisualText(a))));
 
