@@ -169,15 +169,16 @@ export const MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
  * still parsed (parseFeed is per-entry tolerant, so a truncated tail costs the
  * last entries rather than the whole feed).
  */
-export async function getText(url, { fetchImpl = fetch, maxBytes = MAX_RESPONSE_BYTES } = {}) {
+export async function getText(url, { fetchImpl = fetch, maxBytes = MAX_RESPONSE_BYTES, onFailure = () => {} } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
     const res = await fetchImpl(url, { headers: { 'user-agent': UA }, signal: controller.signal });
-    if (!res.ok) return null;
+    if (!res.ok) { onFailure(`HTTP ${Number(res.status) || 'error'}`); return null; }
     const declared = Number(res.headers?.get?.('content-length'));
     if (Number.isFinite(declared) && declared > maxBytes) {
       controller.abort();
+      onFailure('too large');
       return null;
     }
     const reader = res.body?.getReader?.();
@@ -204,7 +205,38 @@ export async function getText(url, { fetchImpl = fetch, maxBytes = MAX_RESPONSE_
     let at = 0;
     for (const chunk of chunks) { body.set(chunk, at); at += chunk.byteLength; }
     return new TextDecoder('utf-8').decode(body);
-  } catch { return null; } finally { clearTimeout(timer); }
+  } catch (error) {
+    onFailure(error?.name === 'AbortError' ? 'timeout' : 'network error');
+    return null;
+  } finally { clearTimeout(timer); }
+}
+
+/**
+ * 2026-12-26: the four Google News searches supply nearly every second outlet, and one
+ * refused request each was final. That evening's scan matched no story across outlets
+ * and three editions in a row had nothing to publish. A feed that failed is asked again
+ * twice, one request at a time with a pause between them; a feed that answered never is.
+ */
+export const FEED_RETRY_PAUSES_MS = [4_000, 15_000];
+export async function fetchFeeds(feeds, { get = getText, wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); }), pauses = FEED_RETRY_PAUSES_MS } = {}) {
+  const ask = async (feed) => {
+    let reason = 'empty response';
+    const xml = await get(feed.url, { onFailure: (why) => { reason = why; } });
+    return { f: feed, xml, reason: xml ? null : reason };
+  };
+  const results = await Promise.all(feeds.map(ask));
+  let recovered = 0;
+  for (const pause of pauses) {
+    const missing = results.flatMap((result, index) => (result.xml ? [] : [index]));
+    if (!missing.length) break;
+    await wait(pause);
+    for (const [position, index] of missing.entries()) {
+      if (position) await wait(1_000);
+      results[index] = await ask(feeds[index]);
+      if (results[index].xml) recovered++;
+    }
+  }
+  return { results, recovered };
 }
 
 /* ── Minimal RSS/Atom extraction ───────────────────────────────────────── */
@@ -432,9 +464,10 @@ async function scan() {
   const reached = [];
   const failed = [];
 
-  const results = await Promise.all(FEEDS.map(async (f) => ({ f, xml: await getText(f.url) })));
-  for (const { f, xml } of results) {
-    if (!xml) { failed.push(sourceDomain(f.url)); continue; }
+  const { results, recovered } = await fetchFeeds(FEEDS);
+  const failureReasons = [];
+  for (const { f, xml, reason } of results) {
+    if (!xml) { failed.push(sourceDomain(f.url)); failureReasons.push(`${sourceDomain(f.url)} (${reason})`); continue; }
     let parsed = parseFeed(xml, { primary: f.primary, now, feedUrl: f.url, publisherFromDescription: Boolean(f.publisherFromDescription) });
     // Reachability is judged on what the feed served, before relevance filtering,
     // so a quiet AI day on a general feed never reads as an outage.
@@ -493,6 +526,8 @@ async function scan() {
     rejected: queue.rejected,
   });
   console.log(`  sources reached ${queue.sourceHealth.reached.length}/${FEEDS.length + 1}${failed.length ? ` · failed: ${[...new Set(failed)].join(', ')}` : ''}`);
+  if (recovered) console.log(`  ${recovered} feed(s) answered on a second or third request`);
+  if (failureReasons.length) console.log(`  still unanswered: ${failureReasons.join(', ')}`);
   for (const t of queue.topics.slice(0, 8)) {
     console.log(`  ${String(t.score).padStart(3)} [${t.edition || '—'}] ${t.title.slice(0, 72)}`);
     console.log(`      ${t.reasons.join(' · ')}`);
@@ -897,6 +932,26 @@ async function selfTest() {
     .topics.filter((x) => x.edition === 'wire').length <= 3);
   t('overflow past capacity is queued unassigned, not dropped',
     deriveTopicQueue(many, { editions: EDITIONS, generatedAt: 'x' }).topics.some((x) => x.edition === null));
+
+  // a refused feed is asked again, politely, and a working one never is
+  const askedFeeds = async (answers) => {
+    const asked = [], waits = [], left = structuredClone(answers);
+    const outcome = await fetchFeeds(Object.keys(answers).map((url) => ({ url })), {
+      get: async (url, { onFailure }) => { asked.push(url); const next = left[url].shift(); if (!next) onFailure('HTTP 503'); return next || null; },
+      wait: async (ms) => { waits.push(ms); },
+    });
+    return { asked, waits, ...outcome };
+  };
+  const healthy = await askedFeeds({ a: ['x'], b: ['y'] });
+  t('feeds that answer are asked once, without a pause', healthy.asked.join() === 'a,b' && healthy.waits.length === 0 && healthy.recovered === 0);
+  const refused = await askedFeeds({ a: ['x'], b: [null, 'y'], c: [null, null, 'z'], d: [null, null, null] });
+  t('only refused feeds are asked again, at most twice', refused.asked.join() === 'a,b,c,d,b,c,d,c,d');
+  t('repeat requests are spaced out', refused.waits.join() === '4000,1000,1000,15000,1000');
+  t('a recovered feed keeps its place and its answer', refused.results.map((r) => r.xml).join() === 'x,y,z,' && refused.recovered === 2);
+  t('a feed that never answers says why', refused.results[3].reason === 'HTTP 503' && refused.results[1].reason === null);
+  const reasonOf = async (fetchImpl) => { let why = null; await getText('https://x.test/r', { fetchImpl, onFailure: (w) => { why = w; } }); return why; };
+  t('an HTTP refusal names its status', (await reasonOf(async () => ({ ok: false, status: 429, headers: { get: () => null } }))) === 'HTTP 429');
+  t('a connection failure is told apart from a refusal', (await reasonOf(async () => { throw new Error('socket'); })) === 'network error');
 
   // published-coverage memory reads real committed days
   t('published titles load from committed days', Array.isArray(publishedTitles()));
