@@ -3,7 +3,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {Pas
 import {assertControls,assertProbe,sdkProbeDom,dropdownLogout,assertAccountChoice,providerChoiceDom,controlsDom,assertBackendRecognition,eternalProbeDom} from '../scripts/lib/current-stage-native-controls.mjs';
 import {launchOptions} from '../scripts/lib/current-stage-native-launcher.mjs';
 import {ceremonyMode,manualPasskeyLaunchOptions,manualSigninLaunchOptions,waitForManualPasskey,waitForManualTotp,MANUAL_PASSKEY_READINESS,MANUAL_PASSKEY_TIMEOUT_MS,MANUAL_TOTP_READINESS} from '../scripts/lib/current-stage-native-manual.mjs';
-import {executeCurrentStageNativePair,openInvestorUpdates} from '../scripts/lib/current-stage-native-factory.mjs';
+import {executeCurrentStageNativePair,openInvestorUpdates,returnFromAdmin} from '../scripts/lib/current-stage-native-factory.mjs';
 import {validateTotpEnvelope,providerReturnBinding,readOneTimeTotp,validateProviderSwitch,providerSwitchDom,followProviderAccountSwitch,validateMethodEnvelope,validateEmailEnvelope,validateMagicLink,openManualTotpSignin} from '../scripts/lib/current-stage-native-entry.mjs';
 const controls=()=>({sdkSessionPresent:true,identityMatches:true,chipVisible:true,menuVisible:true,guestControlsVisible:false,badge:'MEMBER',dropdownSignoutVisible:true,anotherAccountLinkValid:true});
 const free=()=>({status:403,code:'membership_required',access:{authenticated:true,planKey:'free',isSparked:false}});
@@ -26,6 +26,28 @@ test('investor verification finishes dashboard reads before leaving and keeps th
  assert.equal(url,origin+'/investor-portal/');
  url='https://elsewhere.example/investor-portal/';
  await assert.rejects(openInvestorUpdates(page,observer,origin),/investor-return-origin/);
+});
+test('leaving the admin page waits for its last investor read and still fails closed',async()=>{
+ const source=fs.readFileSync(new URL('../scripts/lib/current-stage-native-factory.mjs',import.meta.url),'utf8');
+ assert.match(source,/await observer\.verifyAdminUi\(\);\s*await returnFromAdmin\(page,observer,PRODUCTION_TARGET\.stage\);/);
+ const origin='https://portal.example',admin=origin+'/investor-portal/admin/';
+ const run=async({idle=async()=>{},drain=async()=>{},from=admin}={})=>{
+  const events=[];let url=from;
+  const page={url:()=>url,async waitForLoadState(state,options){assert.equal(state,'networkidle');assert.ok(options.timeout<=15000);events.push('idle');await idle();},async goto(next){events.push('navigate');url=next;}};
+  const observer={async drain(){events.push('drain');await drain();}};
+  let error=null;try{await returnFromAdmin(page,observer,origin);}catch(e){error=e.message;}
+  return{events,url,error};
+ };
+ const good=await run();
+ assert.deepEqual(good,{events:['idle','drain','navigate'],url:origin+'/investor-portal/updates/',error:null});
+ const busy=await run({idle:async()=>{throw Object.assign(Error('still busy'),{name:'TimeoutError'});}});
+ assert.deepEqual(busy.events,['idle','drain','navigate']);
+ for(const bad of [{idle:async()=>{throw Error('page closed');}},{drain:async()=>{throw Error('unavailable');}}]){
+  const r=await run(bad);assert.ok(r.error);assert.equal(r.url,admin);assert.ok(!r.events.includes('navigate'));
+ }
+ for(const from of [origin+'/investor-portal/','https://elsewhere.example/investor-portal/admin/']){
+  const r=await run({from});assert.match(r.error,/admin-return-origin/);assert.deepEqual(r.events,[]);
+ }
 });
 test('synthetic changed controls and actual-tier probe shapes pass',()=>{assert.equal(assertControls(controls()).badge,'MEMBER');assert.equal(assertProbe(free(),'MEMBER').modelGenerationRequested,false);assert.ok(assertProbe({status:200,probe:true,access:{authenticated:true,planKey:'vault_sparked',isSparked:true}},'SPARKED'));});
 test('guest controls, wrong identity, pending tier, missing new actions refuse',()=>{for(const k of ['sdkSessionPresent','identityMatches','chipVisible','menuVisible','dropdownSignoutVisible','anotherAccountLinkValid']){const s=controls();s[k]=false;assert.throws(()=>assertControls(s));}for(const changes of [{guestControlsVisible:true},{badge:'ACCOUNT'},{badge:'UNKNOWN'}])assert.throws(()=>assertControls({...controls(),...changes}));});
