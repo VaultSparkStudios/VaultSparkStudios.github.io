@@ -17,7 +17,7 @@
     promogrind: { name: 'PromoGrind', url: 'https://vaultsparkstudios.com/promogrind', desc: 'Sportsbook promo conversion calculators — Vault Members only' },
     promogrind_local: { name: 'PromoGrind', url: 'http://localhost:5173', desc: 'PromoGrind local dev' },
     promogrind_local2: { name: 'PromoGrind', url: 'http://localhost:5174', desc: 'PromoGrind local dev' },
-    investor: { name: 'Investor Portal', url: 'https://vaultsparkstudios.com/investor-portal/', desc: 'VaultSpark Studios investor area — authorised access only' },
+    investor: { name: 'Investor Portal', url: 'https://vaultsparkstudios.com/investor-portal/', desc: 'VaultSpark Studios investor area — authorized access only' },
   };
 
   // The vendor SDK is absent on pages that load this client without the

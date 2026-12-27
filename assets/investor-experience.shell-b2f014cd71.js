@@ -46,7 +46,7 @@
     if (seal) seal.setAttribute('data-login-url', signin);
     var messages = {
       not_investor: 'Your identity is signed in. Investor access has not been approved for this account. You can request access below.',
-      provider_denied: 'Sign-in was cancelled. Your investor access has not changed. You can try again when ready.',
+      provider_denied: 'Sign-in was canceled. Your investor access has not changed. You can try again when ready.',
       state_invalid: 'This sign-in request expired or could not be verified. Start a fresh sign-in below.',
       flow_expired: 'This sign-in request expired. Start again below to return to your investor workspace.',
       bridge_failed: 'Identity sign-in completed, but the studio data connection could not be established. Please try again.',

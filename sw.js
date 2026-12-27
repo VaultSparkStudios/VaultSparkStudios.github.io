@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-265a24b04d21104b';
+const CACHE_NAME = 'vaultspark-shell-f55a5b486df0838d';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -40,7 +40,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/nav-toggle.shell-8c1f2155b5.js',
   '/assets/shell-health.shell-0995bd7945.js',
   '/assets/nav-sheet.shell-4c66388a8b.js',
-  '/assets/supabase-client.shell-bd7ccf3b3d.js',
+  '/assets/supabase-client.shell-445286c99f.js',
   '/vault-member/portal-logic.shell-7928261818.js',
   '/vault-member/portal-core.shell-e18d812d5d.js',
   '/vault-member/portal-loop.shell-4c8fb6da27.js',
@@ -51,7 +51,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/vault-member/portal.shell-ba09e7ffc8.css',
   '/assets/seasons-rivals.shell-b2374e4aef.js',
   '/assets/investor-theme.shell-683305d12f.css',
-  '/assets/investor-experience.shell-8bfcc878e1.js',
+  '/assets/investor-experience.shell-b2f014cd71.js',
   '/assets/member-access.shell-f81ea08d87.css',
   '/assets/account-entry.shell-c3ddf1fcd0.js',
   '/vault-member/portal-settings.shell-a00c0aa9c5.js',
