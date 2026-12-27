@@ -1,18 +1,18 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26",
+  "generatedAt": "2026-12-27",
   "generatedBy": "scripts/build-news-desk-stats.mjs",
   "publicSafe": true,
   "runtimeAiCost": 0,
   "honesty": "Accuracy is withheld until enough calls have been graded to mean anything.",
   "minGradedForAccuracy": 4,
   "desk": {
-    "days": 104,
+    "days": 105,
     "firstDate": "2026-08-07",
-    "latestDate": "2026-12-26",
-    "stories": 266,
-    "words": 113254,
-    "minutes": 548,
+    "latestDate": "2026-12-27",
+    "stories": 267,
+    "words": 113527,
+    "minutes": 549,
     "voices": 8,
     "voiceIds": [
       "dot",
@@ -156,12 +156,12 @@
       "yahoo.com"
     ],
     "sourceCount": 119,
-    "facts": 865,
-    "panels": 266,
+    "facts": 868,
+    "panels": 267,
     "formats": {
       "bit": 4,
       "roast": 8,
-      "quick": 57,
+      "quick": 58,
       "explainer": 63,
       "debate": 131,
       "deep": 1
@@ -169,13 +169,13 @@
     "editions": {
       "midday": 73,
       "wire": 67,
-      "close": 61,
+      "close": 62,
       "latenight": 63
     },
     "shapes": {
       "split": 76,
       "solo": 6,
-      "agree": 147,
+      "agree": 148,
       "lean": 37
     },
     "predictions": {
@@ -12041,6 +12041,49 @@
       "positions": [
         {
           "personaId": "rex",
+          "direction": 0,
+          "verdict": "fair"
+        },
+        {
+          "personaId": "dot",
+          "direction": 1,
+          "verdict": "underhyped"
+        }
+      ],
+      "predictions": {
+        "onRecord": 0,
+        "open": 0,
+        "graded": 0,
+        "correct": 0
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "slug": "claude-or-chatgpt-heres-why-you-should-actually-use",
+      "words": 273,
+      "minutes": 1,
+      "voices": [
+        "juno",
+        "dot"
+      ],
+      "voiceCount": 2,
+      "stanceCount": 2,
+      "sources": [
+        "engadget.com"
+      ],
+      "sourceCount": 1,
+      "factCount": 3,
+      "panels": 1,
+      "panelBy": "juno",
+      "format": "quick",
+      "edition": "close",
+      "isLead": true,
+      "shape": "agree",
+      "spread": 1,
+      "label": "2 voices, broadly agreed",
+      "positions": [
+        {
+          "personaId": "juno",
           "direction": 0,
           "verdict": "fair"
         },
