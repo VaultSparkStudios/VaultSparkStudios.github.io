@@ -1759,7 +1759,7 @@ function readerSignalSection() {
   const resets = (reactionsFeed.stories || []).filter((s) => s.state === 'reset').length;
 
   if (!rows.length) {
-    return `<div class="desk-section-head"><h2>What readers signalled</h2><p>No qualifying reader observations are published yet. A story total is shown only after ${MIN_SIGNALS_COPY} voluntary signals. Stories without observations remain unavailable.${resets ? ` ${resets} counter reset${resets === 1 ? '' : 's'} reported.` : ''} <a href="/api/news-desk-reactions.json">Check the dated observations</a>.</p></div>`;
+    return `<div class="desk-section-head"><h2>What readers signaled</h2><p>No qualifying reader observations are published yet. A story total is shown only after ${MIN_SIGNALS_COPY} voluntary signals. Stories without observations remain unavailable.${resets ? ` ${resets} counter reset${resets === 1 ? '' : 's'} reported.` : ''} <a href="/api/news-desk-reactions.json">Check the dated observations</a>.</p></div>`;
   }
   const ranked = [...rows].sort((a, b) => b.total - a.total).map((row) => {
     const top = Object.entries(row.reactions || {}).sort((a, b) => b[1] - a[1])[0];
@@ -1770,7 +1770,7 @@ function readerSignalSection() {
       <span class="desk-signal-d">${top ? escapeHtml(`most sent: ${top[0]} (${top[1]})`) : 'no story reaction'}${voices ? escapeHtml(` · top voice: ${personaById(voices[0])?.name || voices[0]} (${voices[1]})`) : ''}</span>
     </li>`;
   }).join('\n');
-  return `<div class="desk-section-head"><h2>What readers signalled</h2><p>Voluntary reactions, self-selected — not a rating and not a poll. ${pending} story${pending === 1 ? '' : 'ies'} below the ${MIN_SIGNALS_COPY}-signal floor ${pending === 1 ? 'is' : 'are'} withheld.${unavailable ? ` ${unavailable} stor${unavailable === 1 ? 'y has' : 'ies have'} no available observation.` : ''}${resets ? ` ${resets} counter reset detected and reported rather than smoothed.` : ''} <a href="/api/news-desk-reactions.json">Check the feed</a>.</p></div>
+  return `<div class="desk-section-head"><h2>What readers signaled</h2><p>Voluntary reactions, self-selected — not a rating and not a poll. ${pending} story${pending === 1 ? '' : 'ies'} below the ${MIN_SIGNALS_COPY}-signal floor ${pending === 1 ? 'is' : 'are'} withheld.${unavailable ? ` ${unavailable} stor${unavailable === 1 ? 'y has' : 'ies have'} no available observation.` : ''}${resets ? ` ${resets} counter reset detected and reported rather than smoothed.` : ''} <a href="/api/news-desk-reactions.json">Check the feed</a>.</p></div>
   <ul class="desk-signal-list">${ranked}</ul>`;
 }
 

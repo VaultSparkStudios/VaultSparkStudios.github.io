@@ -9,14 +9,13 @@
  *   COMPLEX  → claude-opus-5-5   (strategy, deep analysis; $4/$20 — S353)
  *   MODERATE → claude-sonnet-5-5 (implementation, code, Q&A, most work — 1M ctx,
  *                                  current published list price $2/$10 — S353)
- *   SIMPLE   → claude-haiku-4-5  (validations, lookups, quick checks)
+ *   SIMPLE   → claude-haiku-5-5  (validations, lookups, quick checks; 1M ctx,
+ *                                  $0.10/$0.50 to 100K prompt tokens, $0.50/$2.50 above — S469)
  *
- * Model currency (verified 2026-09-15, S342 — official Anthropic model pages):
- *   Opus 5 is current; Opus 4.8 is superseded (same $5/$25 list price).
- *   Sonnet 5 launched 2026-06-30 (1M ctx native, default in Claude Code).
- *   Dateless API IDs remain pinned versions; only Studio family selectors float.
- *   Fable 5.1 is available by explicit family selection; ordinary tiers do not escalate.
- *   Retired/retiring: Sonnet 4 + Opus 4 (retired 2026-06-15) · Opus 4.1 (2026-08-05).
+ * Model currency (verified 2026-12-11, S447 — official docs and authenticated Models API):
+ *   The four configured API selections remain on the account roster.
+ *   Haiku 5.5 adopted 2026-12-22 (founder direction, D-S469.8). Fable 5.2, Opus 5.6 and
+ *   Sonnet 5.6 stay unadopted pending request-compatibility and cost review. See MODEL_ROUTER_ROSTER_S447.md.
  *
  * Usage:
  *   import { selectModel, MODELS, buildCacheHeaders } from './lib/model-router.mjs';
@@ -60,7 +59,7 @@ export const MODELS = Object.freeze({
   fable:  'claude-fable-5-1',
   opus:   'claude-opus-5-5',
   sonnet: 'claude-sonnet-5-5',
-  haiku:  'claude-haiku-4-5',
+  haiku:  'claude-haiku-5-5',
 });
 
 /** Family names are Studio selectors, never unverified provider API aliases.
@@ -70,18 +69,26 @@ export function resolveModel(model = MODELS.sonnet) {
   return Object.hasOwn(MODELS, model) ? MODELS[model] : model;
 }
 
+// S471. These are explicit API pins, not promotions into MODELS. A version
+// boundary matters for dated IDs and for future generations such as 5-60.
+export const CLAUDE_API_PINS = Object.freeze({
+  opus56: 'claude-opus-5-6', sonnet56: 'claude-sonnet-5-6', fable52: 'claude-fable-5-2',
+});
+const matchesPin = (id, pin) => id === pin || id?.startsWith?.(pin + '-') || id?.startsWith?.(pin + '[');
+const adaptivePin = id => Object.values(CLAUDE_API_PINS).some(pin => matchesPin(id, pin));
+
 /** Models whose thinking cannot be switched off at all (explicit disabled = 400). */
 function cannotDisableThinking(id) {
-  return /^claude-(?:fable|mythos)-/.test(id || '') || String(id || '').startsWith('claude-opus-5-5');
+  return adaptivePin(id) || /^claude-(?:(?:fable|mythos)-|opus-5-5(?=$|-|\[))/.test(id);
 }
 
 /**
  * S353 — the `thinking` value that means "no thinking" for THIS model, or null when
  * the parameter must be omitted. Model-behavior knowledge lives at the chokepoint:
- *   Sonnet 5 / Opus 5            → { type: 'disabled' }   (accepted)
+ *   Sonnet 5 / Opus 5 / Haiku 5.5 → { type: 'disabled' }  (accepted)
  *   Sonnet 5.5                   → { type: 'between_tools' } (disabled is a 400;
  *                                  accepted at effort ≤ high, which is the default)
- *   Opus 5.5 / Fable / Mythos    → null — thinking cannot be disabled; omit it and
+ *   Opus 5.5, Opus and Sonnet 5.6, Fable, Mythos → null. Omit thinking and
  *                                  give the request token headroom instead
  *   everything else              → null (no thinking unless asked)
  */
@@ -96,6 +103,11 @@ export function thinkingOff(model) {
 export function normalizeThinking(model, thinking) {
   const id = resolveModel(model);
   const alwaysAdaptive = cannotDisableThinking(id);
+  if (adaptivePin(id) && thinking != null) {
+    if (thinking.budget_tokens !== undefined || thinking.budgetTokens !== undefined)
+      throw Error('This pin cannot honor a thinking budget. Select adaptive thinking and an explicit output_config.effort.');
+    if (thinking.type !== 'adaptive') throw Error('This pin requires adaptive thinking. Omit thinking or set type to adaptive.');
+  }
   if (thinking?.type === 'disabled') {
     if (alwaysAdaptive) throw new Error('Selected family requires adaptive thinking; choose an eligible lower tier for no-thinking work');
     // A caller asking for "off" gets this model's working spelling of off.
@@ -139,6 +151,84 @@ function validateClaudeThinkingEffort(model, thinking, config, messages) {
   if (!['low', 'medium', 'high'].includes(effort)) throw Error('Sonnet 5.5 between_tools thinking requires low, medium or high effort');
   if (Array.isArray(messages) && messages.some(m => m?.output_config?.effort !== undefined && m.output_config.effort !== effort))
     throw Error('Sonnet 5.5 between_tools cannot change effort mid-conversation');
+}
+
+// Shared by single calls, individual batch entries and raw Messages requests.
+// Never rewrite history, silently discard a caller budget or raise max_tokens.
+export function preparePinnedMessage(input, { batch = false, options } = {}) {
+  if (!adaptivePin(input?.model)) return input;
+  const body = { ...input };
+  // Pass the same options through the high-level single and batch builders.
+  // Raw messages already use wire names.
+  if (options) {
+    for (const [key, alias] of [['tool_choice','toolChoice'], ['temperature'], ['top_k','topK'], ['top_p','topP'],
+      ['prefix_mismatch_behavior','prefixMismatchBehavior'], ['output_config','outputConfig']]) {
+      if (alias && options[key] !== undefined && options[alias] !== undefined) throw Error('Duplicate option for ' + key);
+      const value = options[key] !== undefined ? options[key] : alias && options[alias];
+      if (value !== undefined) body[key] = value;
+    }
+    if (options.context_management !== undefined) {
+      if (body.context_management || options.compaction) throw Error('Duplicate context management options');
+      body.context_management = options.context_management;
+    }
+    if (batch && options.compaction) {
+      const plan = options.compaction === true ? buildCompactionConfig() : options.compaction;
+      if (!plan.context_management?.edits) throw Error('Missing compaction edits');
+      body.context_management = plan.context_management;
+    }
+  }
+  const cap = body.max_tokens;
+  if (!Number.isSafeInteger(cap) || cap < (batch ? 1 : 0) || cap > 128_000)
+    throw Error('Invalid max_tokens for the pinned model. Use an integer up to 128000. Batches require a positive limit.');
+  if (body.thinking != null) body.thinking = normalizeThinking(body.model, body.thinking);
+  else delete body.thinking;
+  if (body.messages?.at(-1)?.role === 'assistant') throw Error('This pin rejects assistant prefill. Use output_config.format.');
+  for (const key of ['temperature', 'top_p', 'top_k']) {
+    if (body[key] !== undefined) throw Error(`This pin does not support ${key}. Omit sampling controls.`);
+  }
+  if (body.tool_choice !== undefined && !['auto', 'none'].includes(body.tool_choice?.type))
+    throw Error('This pin accepts only auto or none for tool_choice.');
+  const binding = body.thinking?.block_binding;
+  if (body.prefix_mismatch_behavior !== undefined || body.block_binding !== undefined || options?.block_binding !== undefined)
+    throw Error('Use thinking.block_binding.prefix_mismatch_behavior to protect history.');
+  if (binding !== undefined && binding?.prefix_mismatch_behavior !== 'error')
+    throw Error('Keep the original thinking history and prefix_mismatch_behavior set to error.');
+  // Batch items without an explicit binding can silently lose earlier thinking.
+  // The original messages must stay byte-for-byte intact.
+  if (body.messages?.some(m => m?.role === 'assistant') && !binding) {
+    body.thinking = { type:'adaptive', ...body.thinking, block_binding:{ prefix_mismatch_behavior:'error' } };
+  }
+  const config = normalizeClaudeOutputConfig(body.output_config) ?? {};
+  // Small text jobs have little headroom for adaptive thinking. Zero is a
+  // cache warm-up. Preserve the caller's explicit effort and schema.
+  if (cap > 0 && cap < 4096 && config.effort === undefined) config.effort = 'low';
+  if (Object.keys(config).length) body.output_config = config;
+  else delete body.output_config;
+  const edits = body.context_management?.edits ?? [];
+  if (matchesPin(body.model, CLAUDE_API_PINS.opus56) && edits.some(edit => /^compact_/.test(edit?.type))) {
+    // Studio safeguard based on the Opus 5.6 migration guidance. The API
+    // itself can truncate the summary without an error.
+    const minimum = ['xhigh','max'].includes(config.effort) ? 64_000 : 16_000;
+    if (cap < minimum) throw Error(`Opus 5.6 compaction needs max_tokens of at least ${minimum}. Change the cap explicitly or disable compaction.`);
+  }
+  return body;
+}
+
+export function prepareBatch(requests) {
+  return requests.map(row => adaptivePin(row?.params?.model)
+    ? { ...row, params: preparePinnedMessage(row.params, { batch: true }) } : row);
+}
+
+function pinnedHeaders(headers, bodies) {
+  const betas = new Set((headers['anthropic-beta'] || '').split(',').map(s => s.trim()).filter(Boolean));
+  for (const body of bodies) {
+    if (!adaptivePin(body?.model)) continue;
+    if (body.thinking?.block_binding) betas.add('thinking-binding-controls-2026-08-01');
+    if (body.thinking?.display === 'updates') betas.add('thinking-display-updates-2026-08-18');
+    if (body.context_management?.edits?.some(edit => /^compact_/.test(edit?.type))) betas.add('compact-2026-01-12');
+  }
+  if (betas.size) headers['anthropic-beta'] = [...betas].join(',');
+  return headers;
 }
 
 export const MODEL_CURRENCY = Object.freeze({
@@ -191,7 +281,8 @@ export function adaptiveThinkingByDefault(model) {
   // and the call returns ZERO text. The model bump and this predicate are one
   // change, never two.
   const id = String(model || '');
-  return id.startsWith('claude-sonnet-5') || id.startsWith('claude-opus-5');
+  // S469: Haiku 5.5 thinks by default too; Haiku 4.5 did not.
+  return id.startsWith('claude-sonnet-5') || id.startsWith('claude-opus-5') || id.startsWith('claude-haiku-5');
 }
 
 /**
@@ -204,7 +295,8 @@ export const CONTEXT_WINDOWS = {
   [MODELS.fable]:  1_000_000,
   [MODELS.opus]:   1_000_000, // Opus 5: 1M ctx (verified 2026-08-31)
   [MODELS.sonnet]: 1_000_000, // Sonnet 5: 1M ctx native (verified 2026-07-01)
-  [MODELS.haiku]:  200_000,
+  [MODELS.haiku]:  1_000_000, // Haiku 5.5 (S469); the price rises above 100K prompt tokens
+  'claude-haiku-4-5': 200_000,
   'opus-1m':       1_000_000,
   // Codex CLI 0.144.6 corrected GPT-5.6 Sol/Terra/Luna context metadata to
   // 272K (official changelog, 2026-07-18). Keep this provider-specific: a
@@ -236,10 +328,17 @@ export function contextWindowForAgent(agent) {
 const SONNET5_PRICE = { input: 2.00, cacheWrite: 2.50, cacheRead: 0.20, output: 10.00 };
 // S353 — 5.5 generation list prices (Claude API catalog, cached 2026-09-25).
 // cacheWrite follows the 1.25× input rule the other rows use.
-// First-party pricing rechecked 2026-11-23: Sonnet 5.5 cache hits are 0.05x
-// input ($0.10/MTok); Sonnet 5 keeps its separate historical $0.20 rate.
+// The 5.5 and 5.6 rows share a rate. Claude list prices checked 2026-12-23.
+// cacheWrite is the five-minute rate. These figures are estimates, never invoices.
 const SONNET55_PRICE = { input: 2.00, cacheWrite: 2.50, cacheRead: 0.10, output: 10.00 };
 const OPUS55_PRICE   = { input: 4.00, cacheWrite: 5.00, cacheRead: 0.20, output: 20.00 };
+const FABLE52_PRICE  = { input: 8.00, cacheWrite: 10.0, cacheRead: 0.20, output: 40.00 };
+// S469 — Haiku 5.5 is priced per request by prompt length, cache reads and writes included.
+// https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22)
+const HAIKU55_LONG_PROMPT_TOKENS = 100_000;
+const HAIKU55_PRICE      = { input: 0.10, cacheWrite: 0.125, cacheRead: 0.01, output: 0.50 };
+const HAIKU55_LONG_PRICE = { input: 0.50, cacheWrite: 0.625, cacheRead: 0.05, output: 2.50 };
+const HAIKU45_PRICE      = { input: 1.00, cacheWrite: 1.25, cacheRead: 0.10, output: 5.00 };
 const OPUS5_PRICE    = { input: 5.00, cacheWrite: 6.25, cacheRead: 0.50, output: 25.00 };
 
 /**
@@ -335,6 +434,7 @@ export const SUPERSEDED_MODELS = Object.freeze({
   'claude-sonnet-4-5': MODELS.sonnet,
   'claude-opus-4-8':   MODELS.opus,
   'claude-opus-4-1':   MODELS.opus,
+  'claude-haiku-4-5':  MODELS.haiku,  // S469: a tenth of the price up to 100K prompt tokens
   'claude-haiku-3-5':  MODELS.haiku,
 });
 
@@ -371,7 +471,8 @@ export const MODEL_LIFECYCLE = Object.freeze({
   'claude-sonnet-5':   { status: 'active',  notBefore: '2027-06-30' },
   'claude-sonnet-4-6': { status: 'active',  notBefore: '2027-02-17' },
   'claude-sonnet-4-5': { status: 'deprecated', retiresOn: '2026-11-30', replacement: 'claude-sonnet-5-5', checkedAt: '2026-10-01' },
-  'claude-haiku-4-5':  { status: 'active',  notBefore: '2026-10-15' },
+  'claude-haiku-5-5':  { status: 'active',  notBefore: '2027-10-07', checkedAt: '2026-12-22' },
+  'claude-haiku-4-5':  { status: 'active',  notBefore: '2026-10-15', checkedAt: '2026-12-22' },
 });
 
 const DAY_MS = 86_400_000;
@@ -408,12 +509,15 @@ export const PRICING_PER_MTOK = {
   [MODELS.fable]:  { input: 10.00, cacheWrite: 12.50, cacheRead: 0.25, output: 50.00 },
   [MODELS.opus]:   OPUS55_PRICE,   // Opus 5.5 (S353)
   [MODELS.sonnet]: SONNET55_PRICE, // Sonnet 5.5 (S353)
-  [MODELS.haiku]:  { input:  1.00, cacheWrite:  1.25, cacheRead: 0.10, output:  5.00 },
+  [MODELS.haiku]:  HAIKU55_PRICE,  // Haiku 5.5 (S469); priceForModel() applies the long-prompt rate
 };
 
 // Exact-prefix per-generation overrides (single source of truth — consumers use
 // priceForModel(), never their own tables). Legacy generations keep their own price.
 export const PRICING_BY_ID = {
+  [CLAUDE_API_PINS.fable52]:  FABLE52_PRICE,
+  [CLAUDE_API_PINS.opus56]:   OPUS55_PRICE,
+  [CLAUDE_API_PINS.sonnet56]: SONNET55_PRICE,
   [MODELS.fable]: PRICING_PER_MTOK[MODELS.fable],
   'claude-fable-5':    { input: 10.00, cacheWrite: 12.50, cacheRead: 1.00, output: 50.00 },
   // S353: explicit rows — prefix matching would otherwise price claude-sonnet-5-5
@@ -425,7 +529,8 @@ export const PRICING_BY_ID = {
   'claude-opus-4-1':   { input: 15.00, cacheWrite: 18.75, cacheRead: 1.50, output: 75.00 }, // retires 2026-08-05
   'claude-sonnet-5':   SONNET5_PRICE,
   'claude-sonnet-4-6': { input:  3.00, cacheWrite:  3.75, cacheRead: 0.30, output: 15.00 },
-  'claude-haiku-4-5':  PRICING_PER_MTOK[MODELS.haiku],
+  'claude-haiku-5-5':  HAIKU55_PRICE,
+  'claude-haiku-4-5':  HAIKU45_PRICE,
 };
 
 /** Resolve price for any model ID: exact-prefix override first, tier substring fallback. */
@@ -437,8 +542,9 @@ export function priceForModel(modelId, options = {}) {
   }
   if (!modelId) return PRICING_PER_MTOK[MODELS.sonnet];
   modelId = resolveModel(modelId);
+  if (modelId.startsWith('claude-haiku-5-5') && options.inputTokens > HAIKU55_LONG_PROMPT_TOKENS) return HAIKU55_LONG_PRICE;
   for (const prefix of Object.keys(PRICING_BY_ID).sort((a, b) => b.length - a.length)) {
-    if (modelId === prefix || modelId.startsWith(prefix + '-') || modelId.startsWith(prefix + '[')) return PRICING_BY_ID[prefix];
+    if (matchesPin(modelId, prefix)) return PRICING_BY_ID[prefix];
   }
   if (modelId.includes('fable'))  return PRICING_PER_MTOK[MODELS.fable];
   if (modelId.includes('opus'))   return PRICING_PER_MTOK[MODELS.opus];
@@ -446,14 +552,65 @@ export function priceForModel(modelId, options = {}) {
   return PRICING_PER_MTOK[MODELS.sonnet];
 }
 
-// Batch API pricing: 50% discount on input/output (cache pricing unchanged)
+// The cache multiplier stacks with the batch discount (Claude pricing,
+// 2026-12-23). Keep caller caps and historical ledger entries untouched.
+const batchPrice = p => Object.fromEntries(Object.entries(p).map(([k, rate]) => [k, rate * 0.5]));
 export const BATCH_PRICING_PER_MTOK = Object.fromEntries(
-  Object.entries(PRICING_PER_MTOK).map(([model, p]) => [
-    model,
-    { ...p, input: p.input * 0.5, output: p.output * 0.5 },
-  ])
+  Object.entries(PRICING_BY_ID).map(([model, p]) => [model, batchPrice(p)])
 );
 export const FALLBACK_PRICE = PRICING_PER_MTOK[MODELS.sonnet];
+
+// Top-level input and output exclude compaction. Iterations include the
+// ordinary message too, so use one source for each counter, never both.
+function aggregateClaudeUsage(usage) {
+  const parts = usage?.iterations;
+  if (parts == null) return usage;
+  if (!Array.isArray(parts) || !parts.length) return null;
+  const result = {};
+  for (const key of ['input_tokens','output_tokens','cache_creation_input_tokens','cache_read_input_tokens']) {
+    const required = key === 'input_tokens' || key === 'output_tokens';
+    if (!required && !parts.some(p => p?.[key] != null)) {
+      if (usage[key] != null) result[key] = usage[key];
+      continue;
+    }
+    let total = 0;
+    for (const part of parts) {
+      const n = part?.[key] ?? (required ? null : 0);
+      if (!Number.isSafeInteger(n) || n < 0) return null;
+      total += n;
+    }
+    result[key] = total;
+  }
+  if (parts.some(p => p?.cache_creation)) {
+    result.cache_creation = {};
+    for (const ttl of ['ephemeral_5m_input_tokens','ephemeral_1h_input_tokens']) {
+      const values = parts.map(p => p?.cache_creation?.[ttl] ?? 0);
+      if (values.some(n => !Number.isSafeInteger(n) || n < 0)) return null;
+      result.cache_creation[ttl] = values.reduce((sum,n) => sum+n, 0);
+    }
+  } else if (usage.cache_creation) result.cache_creation = usage.cache_creation;
+  return result;
+}
+
+// List-price estimate only. Legacy usage without TTL detail assumes five
+// minutes. The aggregate includes both durations, so count the split only once.
+export function estimateClaudeUsageUsd(model, usage, { batch = false } = {}) {
+  const id = typeof model === 'string' ? resolveModel(model).replace(/-\d{8}$/, '') : '';
+  usage = aggregateClaudeUsage(usage);
+  if (!Object.hasOwn(PRICING_BY_ID, id) || usage?.input_tokens == null || usage?.output_tokens == null) return null;
+  const hour = usage.cache_creation?.ephemeral_1h_input_tokens ?? 0;
+  const five = usage.cache_creation?.ephemeral_5m_input_tokens ?? 0;
+  const created = usage.cache_creation_input_tokens ?? (hour + five);
+  const read = usage.cache_read_input_tokens ?? 0;
+  const input = usage.input_tokens;
+  const output = usage.output_tokens;
+  if (![hour, five, created, read, input, output].every(n => Number.isSafeInteger(n) && n >= 0) || created < hour + five)
+    throw Error('Invalid token totals for Claude usage estimate');
+  const sync = priceForModel(model, { inputTokens: input + read + created });
+  const p = batch ? batchPrice(sync) : sync;
+  return (input * p.input + output * p.output + read * p.cacheRead +
+    (created - hour) * p.cacheWrite + hour * 2 * p.input) / 1_000_000;
+}
 
 /**
  * Short human-friendly name for a model ID ("opus" / "sonnet" / "haiku").
@@ -581,7 +738,7 @@ export function buildHeaders(apiKey, opts = {}) {
  * the input window crosses `triggerTokens`. Replaces our handoff-trim heuristic
  * for `/go` passes and any multi-step agent loop.
  *
- * Only effective on Opus 4.6 / 4.7 + Sonnet 4.6. No-op on other models.
+ * The request limit also caps the summary. See preparePinnedMessage.
  *
  * @param {object} [opts]
  * @param {number} [opts.triggerTokens=50000] - min input tokens before compaction triggers (>=50k required)
@@ -809,7 +966,12 @@ export function buildMcpServers(servers) {
  *   object → reserved for future per-tool config. No-op for callers that don't set it.
  * @returns {Promise<object>} parsed API response
  */
-export function callClaude({ apiKey, model, maxTokens, system, messages, thinking, longCache = false, logAs = null, compaction = false, contextEditing = false, mcpServers = null, tools = null, memory = false, citations = false, webSearch = false, codeExecution = false, outputConfig = false, files = false, turnClassify = true, cachePrefix = null, cachePrefixTtl = '1h', qualityComparison = null, qualityContext = null, taskClass = null, experimentId = null }, httpsModule) {
+export function callClaude(options, httpsModule) {
+  const { apiKey, model, maxTokens, system, messages, thinking, longCache = false,
+    logAs = null, compaction = false, contextEditing = false, mcpServers = null, tools = null,
+    memory = false, citations = false, webSearch = false, codeExecution = false, outputConfig = false,
+    files = false, turnClassify = true, cachePrefix = null, cachePrefixTtl = '1h',
+    qualityComparison = null, qualityContext = null, taskClass = null, experimentId = null } = options;
   const selected = chooseMeasuredRoute({requestedModel:model,baselineModel:resolveModel(model),comparison:qualityComparison,context:qualityContext,familySelectors:Object.keys(MODELS)});
   const eligibleSurface = !selected.changed || (qualityComparison?.candidate?.surface === 'claude-api' && taskClass && taskClass === qualityComparison.taskClass && isClaudeModelId(selected.model));
   const routedModel = eligibleSurface ? selected.model : resolveModel(model);
@@ -824,7 +986,8 @@ export function callClaude({ apiKey, model, maxTokens, system, messages, thinkin
       if (!classifyTag) classifyTag = `proposal-only:${verdict.model}:${verdict.reason}`;
     } catch { /* classifier optional — never break callers */ }
   }
-  const body = { model: routedModel, max_tokens: maxTokens, messages };
+  if (options.max_tokens !== undefined && maxTokens !== undefined) throw Error('Duplicate max_tokens option');
+  const body = { model: routedModel, max_tokens: maxTokens === undefined ? options.max_tokens : maxTokens, messages };
   // S178 — prompt-caching on a stable canon/system prefix. The prefix is emitted
   // as a cache_control'd block (cached across calls); a string `system` is kept as
   // a non-cached per-call tail. An array `system` is preserved as-is after the prefix.
@@ -840,6 +1003,10 @@ export function callClaude({ apiKey, model, maxTokens, system, messages, thinkin
     body.system = system;
   }
   if (thinking) body.thinking = normalizeThinking(routedModel, thinking);
+  // S469: Haiku callers were written for a model that did not think unless asked. On Haiku 5.5
+  // a small limit could be spent on thinking and return no text, so small calls keep it off.
+  // A caller that sets thinking or effort has chosen, and is left alone.
+  else if (/^claude-haiku-5/.test(routedModel) && maxTokens < 4096 && !outputConfig?.effort) body.thinking = thinkingOff(routedModel);
 
   // G5/G9 — merge context_management edits (compaction + clear_tool_uses + clear_thinking)
   const cm = { edits: [] };
@@ -877,8 +1044,9 @@ export function callClaude({ apiKey, model, maxTokens, system, messages, thinkin
     || detectLong(messages?.flatMap?.(m => m?.content || []) || []);
 
   const useThinking = !!thinking;
+  const prepared = preparePinnedMessage(body, { options });
   const headers = buildHeaders(apiKey, {
-    useThinking,
+    useThinking: useThinking && !adaptivePin(routedModel),
     longCache:      autoLong,
     files,
     compaction:     !!compaction,
@@ -889,7 +1057,8 @@ export function callClaude({ apiKey, model, maxTokens, system, messages, thinkin
     webSearch:      !!webSearch,
     codeExecution:  !!codeExecution,
   });
-  const payload = JSON.stringify(body);
+  pinnedHeaders(headers, [prepared]);
+  const payload = JSON.stringify(prepared);
   const startedAt = Date.now();
 
   return new Promise((resolve, reject) => {
@@ -1083,12 +1252,8 @@ export function uploadFile({ apiKey, filename, content, mimeType = 'text/plain' 
  * Returns `{ spent, remaining, overBudget }`.
  */
 export function trackSessionBudget({ usage, model, cap = 5.0 }) {
-  const price = priceForModel(model, { inputTokens: (usage.input_tokens || 0) + (usage.cache_read_input_tokens || 0) + (usage.cache_creation_input_tokens || 0) });
-  const cost =
-    (usage.input_tokens || 0)                 * price.input       / 1_000_000 +
-    (usage.output_tokens || 0)                * price.output      / 1_000_000 +
-    (usage.cache_read_input_tokens || 0)      * price.cacheRead   / 1_000_000 +
-    (usage.cache_creation_input_tokens || 0)  * price.cacheWrite  / 1_000_000;
+  const cost = estimateClaudeUsageUsd(model, usage);
+  if (cost === null) throw Error('Unpriced model or incomplete session usage. Budget cannot be verified.');
 
   const file = path.resolve(__dirname, '..', '..', '.ops-cache', 'session-budget.json');
   let state;
@@ -1122,6 +1287,15 @@ export function logMetrics({ script, model, usage, mode = null, logPath = null,
   usageKind = 'api-response', billingSurface = 'metered-api', routing = null,
   taskClass = null, experimentId = null, elapsedMs = null, providerUsage = null, usageComplete = true, observedModel = null }) {
   if (!usage) return;
+  if (usage.iterations != null) {
+    const totals = aggregateClaudeUsage(usage);
+    if (!totals) usageComplete = false;
+    usage = totals || {};
+  }
+  if (isClaudeModelId(resolveModel(model)) &&
+      ![usage.input_tokens,usage.output_tokens].every(n => Number.isSafeInteger(n) && n >= 0)) {
+    usageComplete = false;
+  }
   const target = logPath || process.env.OPS_CACHE_LEDGER || LEDGER_DEFAULT;
   const entry = {
     ts:           new Date().toISOString(),
@@ -1144,6 +1318,7 @@ export function logMetrics({ script, model, usage, mode = null, logPath = null,
     output:       usage.output_tokens              ?? (usageComplete ? 0 : null),
     cache_read:   usage.cache_read_input_tokens    ?? (usageComplete ? 0 : null),
     cache_create: usage.cache_creation_input_tokens ?? (usageComplete ? 0 : null),
+    ...(usage.cache_creation ? {cache_create_1h: usage.cache_creation.ephemeral_1h_input_tokens ?? 0} : {}),
     // S117 + S121 G3: per-skill attribution. STUDIO_SKILL env first; falls back
     // to .cache/active-skill.json (set by `node scripts/set-active-skill.mjs <slug>`
     // at skill entry — file-based to survive across PowerShell subprocesses where
@@ -1171,6 +1346,17 @@ export function logMetrics({ script, model, usage, mode = null, logPath = null,
 export function callAnthropicRaw({ apiKey, method, path, body = null, betaHeader = null }, httpsModule) {
   const headers = buildHeaders(apiKey);
   if (betaHeader) headers['anthropic-beta'] = betaHeader;
+  if (body && String(method).toUpperCase() === 'POST') {
+    const endpoint = path.split(/[?#]/, 1)[0].replace(/\/$/, '');
+    if (endpoint === '/v1/messages') {
+      body = preparePinnedMessage(body);
+      pinnedHeaders(headers, [body]);
+    }
+    if (endpoint === '/v1/messages/batches' && Array.isArray(body.requests)) {
+      body = { ...body, requests: prepareBatch(body.requests) };
+      pinnedHeaders(headers, body.requests.map(row => row?.params));
+    }
+  }
   const payload = body ? JSON.stringify(body) : null;
   if (payload) headers['Content-Length'] = Buffer.byteLength(payload);
 
@@ -1197,8 +1383,9 @@ export function callAnthropicRaw({ apiKey, method, path, body = null, betaHeader
  * Returns batch object with id for polling.
  */
 export function submitBatch(apiKey, requests, httpsModule) {
-  const payload = JSON.stringify({ requests });
-  const headers = buildHeaders(apiKey);
+  const items = prepareBatch(requests);
+  const payload = JSON.stringify({ requests: items });
+  const headers = pinnedHeaders(buildHeaders(apiKey), items.map(row => row?.params));
 
   return new Promise((resolve, reject) => {
     const https = httpsModule;
