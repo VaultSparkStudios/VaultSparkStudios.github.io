@@ -1,7 +1,7 @@
 {
   "schemaVersion": "cloudflare-analytics-snapshot/v1",
-  "generatedAt": "2026-12-26T06:46:08.682Z",
-  "observedThrough": "2026-12-26",
+  "generatedAt": "2026-12-27T06:45:16.971Z",
+  "observedThrough": "2026-12-27",
   "publicSafe": true,
   "source": {
     "provider": "Cloudflare",
@@ -13,15 +13,15 @@
   "windows": {
     "seven": {
       "days": 7,
-      "start": "2026-12-19",
-      "endExclusive": "2026-12-26",
+      "start": "2026-12-20",
+      "endExclusive": "2026-12-27",
       "timezone": "UTC",
       "completeDaysOnly": true
     },
     "thirty": {
       "days": 30,
-      "start": "2026-11-26",
-      "endExclusive": "2026-12-26",
+      "start": "2026-11-27",
+      "endExclusive": "2026-12-27",
       "timezone": "UTC",
       "completeDaysOnly": true
     }
@@ -36,10 +36,10 @@
   "coverage": {
     "zonesRegistered": 31,
     "zonesMeasured30": 30,
-    "productionHostsMeasured30": 12,
-    "projectsWithAudience30": 10,
+    "productionHostsMeasured30": 8,
+    "projectsWithAudience30": 8,
     "projectsWithEdge30": 21,
-    "excludedHosts30": 6,
+    "excludedHosts30": 3,
     "unmappedHosts30": [
       "discovery.vaultsparkstudios.com"
     ],
@@ -51,44 +51,44 @@
       "audience": {
         "human": {
           "pageLoads": {
-            "estimate": 1030,
-            "lower": 297,
-            "upper": 1838,
-            "sampleSize": 103
+            "estimate": 900,
+            "lower": 0,
+            "upper": 2427,
+            "sampleSize": 9
           },
           "visits": {
-            "estimate": 670,
-            "lower": 89,
-            "upper": 1331,
-            "sampleSize": 67
+            "estimate": 500,
+            "lower": 0,
+            "upper": 1475,
+            "sampleSize": 5
           },
-          "sampleIntervalMax": 10,
+          "sampleIntervalMax": 100,
           "sampled": true
         },
         "bots": {
           "pageLoads": {
-            "estimate": 490,
-            "lower": 272,
-            "upper": 728,
-            "sampleSize": 49
+            "estimate": 500,
+            "lower": 10,
+            "upper": 1085,
+            "sampleSize": 5
           },
           "visits": {
-            "estimate": 390,
-            "lower": 189,
-            "upper": 610,
-            "sampleSize": 39
+            "estimate": 500,
+            "lower": 10,
+            "upper": 1085,
+            "sampleSize": 5
           },
-          "sampleIntervalMax": 10,
+          "sampleIntervalMax": 100,
           "sampled": true
         },
-        "productionHostsMeasured": 7
+        "productionHostsMeasured": 4
       },
       "infrastructure": {
-        "edgeRequests": 962813,
-        "htmlPageViews": 229740,
-        "cachedRequests": 125567,
-        "bytes": 11360783619,
-        "threats": 5543,
+        "edgeRequests": 999140,
+        "htmlPageViews": 236785,
+        "cachedRequests": 130916,
+        "bytes": 12060319848,
+        "threats": 5730,
         "zonesMeasured": 29
       }
     },
@@ -96,44 +96,44 @@
       "audience": {
         "human": {
           "pageLoads": {
-            "estimate": 5490,
-            "lower": 1956,
-            "upper": 9473,
-            "sampleSize": 548
+            "estimate": 5000,
+            "lower": 0,
+            "upper": 13209,
+            "sampleSize": 50
           },
           "visits": {
-            "estimate": 3660,
-            "lower": 934,
-            "upper": 6881,
-            "sampleSize": 365
+            "estimate": 3200,
+            "lower": 0,
+            "upper": 8850,
+            "sampleSize": 32
           },
-          "sampleIntervalMax": 10.833333333333334,
+          "sampleIntervalMax": 100,
           "sampled": true
         },
         "bots": {
           "pageLoads": {
-            "estimate": 4380,
-            "lower": 3023,
-            "upper": 5814,
-            "sampleSize": 432
+            "estimate": 4500,
+            "lower": 1860,
+            "upper": 8033,
+            "sampleSize": 45
           },
           "visits": {
-            "estimate": 4100,
-            "lower": 2867,
-            "upper": 5422,
-            "sampleSize": 409
+            "estimate": 4400,
+            "lower": 1860,
+            "upper": 7738,
+            "sampleSize": 44
           },
-          "sampleIntervalMax": 15.555555555555555,
+          "sampleIntervalMax": 100,
           "sampled": true
         },
-        "productionHostsMeasured": 12
+        "productionHostsMeasured": 8
       },
       "infrastructure": {
-        "edgeRequests": 4619487,
-        "htmlPageViews": 749346,
-        "cachedRequests": 596084,
-        "bytes": 50497296414,
-        "threats": 19724,
+        "edgeRequests": 4655055,
+        "htmlPageViews": 764959,
+        "cachedRequests": 604254,
+        "bytes": 51376099130,
+        "threats": 19545,
         "zonesMeasured": 30
       }
     }
@@ -145,8 +145,7 @@
       "vaultsparkstudios.com"
     ],
     "hostsMeasured": [
-      "vaultsparkstudios.com",
-      "www.vaultsparkstudios.com"
+      "vaultsparkstudios.com"
     ],
     "zoneRoles": [
       "mixed-host-zone"
@@ -155,90 +154,64 @@
     "windows": {
       "seven": {
         "audience": {
-          "pageLoads": {
-            "estimate": 220,
-            "lower": 17,
-            "upper": 443,
-            "sampleSize": 22
-          },
-          "visits": {
-            "estimate": 210,
-            "lower": 14,
-            "upper": 428,
-            "sampleSize": 21
-          },
-          "sampleIntervalMax": 10,
-          "sampled": true,
-          "available": true
+          "available": false,
+          "reason": "No Cloudflare Web Analytics page-load rows observed for a mapped production host."
         },
         "bots": {
-          "pageLoads": {
-            "estimate": 50,
-            "lower": 0,
-            "upper": 119,
-            "sampleSize": 5
-          },
-          "visits": {
-            "estimate": 50,
-            "lower": 0,
-            "upper": 119,
-            "sampleSize": 5
-          },
-          "sampleIntervalMax": 10,
-          "sampled": true,
-          "available": true
+          "available": false,
+          "reason": "No bot-attributed Web Analytics rows observed."
         },
         "infrastructure": {
           "available": true,
-          "edgeRequests": 323086,
-          "htmlPageViews": 76092,
-          "cachedRequests": 16213,
-          "bytes": 5767154944,
-          "threats": 1166
+          "edgeRequests": 350889,
+          "htmlPageViews": 86885,
+          "cachedRequests": 20917,
+          "bytes": 6357280722,
+          "threats": 1164
         }
       },
       "thirty": {
         "audience": {
           "pageLoads": {
-            "estimate": 990,
-            "lower": 111,
-            "upper": 2012,
-            "sampleSize": 99
+            "estimate": 400,
+            "lower": 0,
+            "upper": 1180,
+            "sampleSize": 4
           },
           "visits": {
-            "estimate": 600,
-            "lower": 17,
-            "upper": 1382,
-            "sampleSize": 60
+            "estimate": 200,
+            "lower": 0,
+            "upper": 590,
+            "sampleSize": 2
           },
-          "sampleIntervalMax": 10,
+          "sampleIntervalMax": 100,
           "sampled": true,
           "available": true
         },
         "bots": {
           "pageLoads": {
-            "estimate": 3020,
-            "lower": 2501,
-            "upper": 3577,
-            "sampleSize": 301
+            "estimate": 3300,
+            "lower": 1850,
+            "upper": 5130,
+            "sampleSize": 33
           },
           "visits": {
-            "estimate": 3010,
-            "lower": 2501,
-            "upper": 3560,
-            "sampleSize": 300
+            "estimate": 3300,
+            "lower": 1850,
+            "upper": 5130,
+            "sampleSize": 33
           },
-          "sampleIntervalMax": 10.036630036630036,
+          "sampleIntervalMax": 100,
           "sampled": true,
           "available": true
         },
         "infrastructure": {
           "available": true,
-          "edgeRequests": 1205925,
-          "htmlPageViews": 207233,
-          "cachedRequests": 44044,
-          "bytes": 21298178455,
-          "threats": 3744
+          "edgeRequests": 1235929,
+          "htmlPageViews": 220927,
+          "cachedRequests": 48959,
+          "bytes": 21994368897,
+          "threats": 3788
         }
       }
     }
@@ -250,13 +223,11 @@
       "zones": [
         "atlasaipaths.com"
       ],
-      "hostsMeasured": [
-        "atlasaipaths.com"
-      ],
+      "hostsMeasured": [],
       "zoneRoles": [
         "canonical"
       ],
-      "measurementState": "audience-and-edge",
+      "measurementState": "edge-only",
       "windows": {
         "seven": {
           "audience": {
@@ -269,55 +240,29 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 20275,
-            "htmlPageViews": 5230,
-            "cachedRequests": 939,
-            "bytes": 86648077,
-            "threats": 187
+            "edgeRequests": 22245,
+            "htmlPageViews": 5176,
+            "cachedRequests": 964,
+            "bytes": 87055179,
+            "threats": 171
           }
         },
         "thirty": {
           "audience": {
-            "pageLoads": {
-              "estimate": 10,
-              "lower": 0,
-              "upper": 29,
-              "sampleSize": 1
-            },
-            "visits": {
-              "estimate": 10,
-              "lower": 0,
-              "upper": 29,
-              "sampleSize": 1
-            },
-            "sampleIntervalMax": 10,
-            "sampled": true,
-            "available": true
+            "available": false,
+            "reason": "No Cloudflare Web Analytics page-load rows observed for a mapped production host."
           },
           "bots": {
-            "pageLoads": {
-              "estimate": 10,
-              "lower": 0,
-              "upper": 29,
-              "sampleSize": 1
-            },
-            "visits": {
-              "estimate": 10,
-              "lower": 0,
-              "upper": 29,
-              "sampleSize": 1
-            },
-            "sampleIntervalMax": 10,
-            "sampled": true,
-            "available": true
+            "available": false,
+            "reason": "No bot-attributed Web Analytics rows observed."
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 85892,
-            "htmlPageViews": 16309,
-            "cachedRequests": 2364,
-            "bytes": 298484975,
-            "threats": 821
+            "edgeRequests": 83574,
+            "htmlPageViews": 16421,
+            "cachedRequests": 2235,
+            "bytes": 292337657,
+            "threats": 816
           }
         }
       }
@@ -349,28 +294,28 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 26324,
-            "htmlPageViews": 10644,
-            "cachedRequests": 478,
-            "bytes": 124949963,
-            "threats": 146
+            "edgeRequests": 27467,
+            "htmlPageViews": 10555,
+            "cachedRequests": 484,
+            "bytes": 125898194,
+            "threats": 150
           }
         },
         "thirty": {
           "audience": {
             "pageLoads": {
-              "estimate": 90,
+              "estimate": 400,
               "lower": 0,
-              "upper": 223,
-              "sampleSize": 9
+              "upper": 1180,
+              "sampleSize": 4
             },
             "visits": {
-              "estimate": 90,
+              "estimate": 400,
               "lower": 0,
-              "upper": 223,
-              "sampleSize": 9
+              "upper": 1180,
+              "sampleSize": 4
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
@@ -380,11 +325,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 75523,
-            "htmlPageViews": 36685,
-            "cachedRequests": 505,
-            "bytes": 422039017,
-            "threats": 345
+            "edgeRequests": 74982,
+            "htmlPageViews": 36703,
+            "cachedRequests": 510,
+            "bytes": 422103455,
+            "threats": 332
           }
         }
       }
@@ -406,89 +351,89 @@
         "seven": {
           "audience": {
             "pageLoads": {
-              "estimate": 40,
-              "lower": 3,
-              "upper": 77,
-              "sampleSize": 4
-            },
-            "visits": {
-              "estimate": 10,
+              "estimate": 100,
               "lower": 0,
-              "upper": 29,
+              "upper": 295,
               "sampleSize": 1
             },
-            "sampleIntervalMax": 10,
+            "visits": {
+              "estimate": 0,
+              "lower": 0,
+              "upper": 0,
+              "sampleSize": null
+            },
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "bots": {
             "pageLoads": {
-              "estimate": 440,
-              "lower": 272,
-              "upper": 608,
-              "sampleSize": 44
+              "estimate": 500,
+              "lower": 10,
+              "upper": 1085,
+              "sampleSize": 5
             },
             "visits": {
-              "estimate": 340,
-              "lower": 189,
-              "upper": 491,
-              "sampleSize": 34
+              "estimate": 500,
+              "lower": 10,
+              "upper": 1085,
+              "sampleSize": 5
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 45017,
-            "htmlPageViews": 8232,
-            "cachedRequests": 10386,
-            "bytes": 430397608,
-            "threats": 240
+            "edgeRequests": 45240,
+            "htmlPageViews": 7996,
+            "cachedRequests": 10262,
+            "bytes": 452825156,
+            "threats": 263
           }
         },
         "thirty": {
           "audience": {
             "pageLoads": {
-              "estimate": 110,
-              "lower": 6,
-              "upper": 240,
-              "sampleSize": 11
+              "estimate": 100,
+              "lower": 0,
+              "upper": 295,
+              "sampleSize": 1
             },
             "visits": {
-              "estimate": 80,
-              "lower": 3,
-              "upper": 192,
-              "sampleSize": 8
+              "estimate": 0,
+              "lower": 0,
+              "upper": 0,
+              "sampleSize": null
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "bots": {
             "pageLoads": {
-              "estimate": 630,
-              "lower": 350,
-              "upper": 910,
-              "sampleSize": 63
+              "estimate": 600,
+              "lower": 10,
+              "upper": 1380,
+              "sampleSize": 6
             },
             "visits": {
-              "estimate": 520,
-              "lower": 261,
-              "upper": 779,
-              "sampleSize": 52
+              "estimate": 600,
+              "lower": 10,
+              "upper": 1380,
+              "sampleSize": 6
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 105539,
-            "htmlPageViews": 20573,
-            "cachedRequests": 16878,
-            "bytes": 1011524803,
-            "threats": 1247
+            "edgeRequests": 104563,
+            "htmlPageViews": 20677,
+            "cachedRequests": 16917,
+            "bytes": 1031728597,
+            "threats": 1153
           }
         }
       }
@@ -518,11 +463,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 67949,
-            "htmlPageViews": 10977,
-            "cachedRequests": 19401,
-            "bytes": 532834517,
-            "threats": 538
+            "edgeRequests": 72836,
+            "htmlPageViews": 12162,
+            "cachedRequests": 21877,
+            "bytes": 590718141,
+            "threats": 558
           }
         },
         "thirty": {
@@ -536,11 +481,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 299368,
-            "htmlPageViews": 45056,
-            "cachedRequests": 101012,
-            "bytes": 2525361881,
-            "threats": 1482
+            "edgeRequests": 309736,
+            "htmlPageViews": 46667,
+            "cachedRequests": 103464,
+            "bytes": 2612401373,
+            "threats": 1534
           }
         }
       }
@@ -552,8 +497,7 @@
         "playfranchisearchitect.com"
       ],
       "hostsMeasured": [
-        "playfranchisearchitect.com",
-        "www.playfranchisearchitect.com"
+        "playfranchisearchitect.com"
       ],
       "zoneRoles": [
         "canonical"
@@ -562,21 +506,8 @@
       "windows": {
         "seven": {
           "audience": {
-            "pageLoads": {
-              "estimate": 30,
-              "lower": 0,
-              "upper": 86,
-              "sampleSize": 3
-            },
-            "visits": {
-              "estimate": 20,
-              "lower": 0,
-              "upper": 57,
-              "sampleSize": 2
-            },
-            "sampleIntervalMax": 10,
-            "sampled": true,
-            "available": true
+            "available": false,
+            "reason": "No Cloudflare Web Analytics page-load rows observed for a mapped production host."
           },
           "bots": {
             "available": false,
@@ -584,55 +515,55 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 33549,
-            "htmlPageViews": 4576,
-            "cachedRequests": 403,
-            "bytes": 548133844,
-            "threats": 115
+            "edgeRequests": 34225,
+            "htmlPageViews": 4665,
+            "cachedRequests": 397,
+            "bytes": 564630552,
+            "threats": 156
           }
         },
         "thirty": {
           "audience": {
             "pageLoads": {
-              "estimate": 150,
+              "estimate": 100,
               "lower": 0,
-              "upper": 407,
-              "sampleSize": 15
+              "upper": 295,
+              "sampleSize": 1
             },
             "visits": {
-              "estimate": 90,
+              "estimate": 0,
               "lower": 0,
-              "upper": 257,
-              "sampleSize": 9
+              "upper": 0,
+              "sampleSize": null
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "bots": {
             "pageLoads": {
-              "estimate": 300,
-              "lower": 89,
-              "upper": 517,
-              "sampleSize": 30
+              "estimate": 200,
+              "lower": 0,
+              "upper": 590,
+              "sampleSize": 2
             },
             "visits": {
-              "estimate": 280,
-              "lower": 76,
-              "upper": 491,
-              "sampleSize": 28
+              "estimate": 100,
+              "lower": 0,
+              "upper": 295,
+              "sampleSize": 1
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 817170,
-            "htmlPageViews": 22305,
-            "cachedRequests": 5531,
-            "bytes": 7434223217,
-            "threats": 740
+            "edgeRequests": 816427,
+            "htmlPageViews": 22372,
+            "cachedRequests": 5527,
+            "bytes": 7390175501,
+            "threats": 751
           }
         }
       }
@@ -660,11 +591,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 23771,
-            "htmlPageViews": 4261,
-            "cachedRequests": 827,
-            "bytes": 144290724,
-            "threats": 597
+            "edgeRequests": 27199,
+            "htmlPageViews": 4230,
+            "cachedRequests": 849,
+            "bytes": 177210921,
+            "threats": 627
           }
         },
         "thirty": {
@@ -678,11 +609,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 111608,
-            "htmlPageViews": 15821,
-            "cachedRequests": 2278,
-            "bytes": 643052709,
-            "threats": 1495
+            "edgeRequests": 113815,
+            "htmlPageViews": 15862,
+            "cachedRequests": 2297,
+            "bytes": 671174568,
+            "threats": 1500
           }
         }
       }
@@ -711,10 +642,10 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 11,
+            "edgeRequests": 10,
             "htmlPageViews": 0,
             "cachedRequests": 0,
-            "bytes": 31843,
+            "bytes": 28960,
             "threats": 0
           }
         },
@@ -729,10 +660,10 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 22,
+            "edgeRequests": 23,
             "htmlPageViews": 0,
             "cachedRequests": 0,
-            "bytes": 63771,
+            "bytes": 66683,
             "threats": 0
           }
         }
@@ -755,18 +686,18 @@
         "seven": {
           "audience": {
             "pageLoads": {
-              "estimate": 680,
-              "lower": 277,
-              "upper": 1083,
-              "sampleSize": 68
+              "estimate": 600,
+              "lower": 0,
+              "upper": 1542,
+              "sampleSize": 6
             },
             "visits": {
-              "estimate": 370,
-              "lower": 75,
-              "upper": 668,
-              "sampleSize": 37
+              "estimate": 300,
+              "lower": 0,
+              "upper": 885,
+              "sampleSize": 3
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
@@ -776,55 +707,42 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 135805,
-            "htmlPageViews": 18431,
-            "cachedRequests": 40850,
-            "bytes": 1646819658,
-            "threats": 286
+            "edgeRequests": 131954,
+            "htmlPageViews": 18507,
+            "cachedRequests": 39799,
+            "bytes": 1638932560,
+            "threats": 289
           }
         },
         "thirty": {
           "audience": {
             "pageLoads": {
-              "estimate": 3620,
-              "lower": 1717,
-              "upper": 5523,
-              "sampleSize": 362
+              "estimate": 3300,
+              "lower": 0,
+              "upper": 8194,
+              "sampleSize": 33
             },
             "visits": {
-              "estimate": 2370,
-              "lower": 859,
-              "upper": 3891,
-              "sampleSize": 237
+              "estimate": 2000,
+              "lower": 0,
+              "upper": 5310,
+              "sampleSize": 20
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "bots": {
-            "pageLoads": {
-              "estimate": 90,
-              "lower": 14,
-              "upper": 168,
-              "sampleSize": 9
-            },
-            "visits": {
-              "estimate": 90,
-              "lower": 14,
-              "upper": 168,
-              "sampleSize": 9
-            },
-            "sampleIntervalMax": 10,
-            "sampled": true,
-            "available": true
+            "available": false,
+            "reason": "No bot-attributed Web Analytics rows observed."
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 815619,
-            "htmlPageViews": 82095,
-            "cachedRequests": 313038,
-            "bytes": 9519680712,
-            "threats": 1139
+            "edgeRequests": 815717,
+            "htmlPageViews": 82720,
+            "cachedRequests": 313379,
+            "bytes": 9551002376,
+            "threats": 1120
           }
         }
       }
@@ -852,11 +770,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 17097,
-            "htmlPageViews": 4065,
-            "cachedRequests": 791,
-            "bytes": 325038303,
-            "threats": 12
+            "edgeRequests": 16472,
+            "htmlPageViews": 4111,
+            "cachedRequests": 635,
+            "bytes": 333145494,
+            "threats": 15
           }
         },
         "thirty": {
@@ -870,11 +788,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 68944,
-            "htmlPageViews": 15942,
-            "cachedRequests": 2327,
-            "bytes": 1077831423,
-            "threats": 165
+            "edgeRequests": 70158,
+            "htmlPageViews": 16288,
+            "cachedRequests": 2386,
+            "bytes": 1108157712,
+            "threats": 159
           }
         }
       }
@@ -898,18 +816,18 @@
         "seven": {
           "audience": {
             "pageLoads": {
-              "estimate": 30,
+              "estimate": 100,
               "lower": 0,
-              "upper": 75,
-              "sampleSize": 3
+              "upper": 295,
+              "sampleSize": 1
             },
             "visits": {
-              "estimate": 30,
+              "estimate": 100,
               "lower": 0,
-              "upper": 75,
-              "sampleSize": 3
+              "upper": 295,
+              "sampleSize": 1
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
@@ -919,55 +837,55 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 30615,
-            "htmlPageViews": 15560,
-            "cachedRequests": 2407,
-            "bytes": 169500893,
-            "threats": 118
+            "edgeRequests": 31244,
+            "htmlPageViews": 15570,
+            "cachedRequests": 2354,
+            "bytes": 167131609,
+            "threats": 131
           }
         },
         "thirty": {
           "audience": {
             "pageLoads": {
               "estimate": 400,
-              "lower": 101,
-              "upper": 788,
-              "sampleSize": 39
+              "lower": 0,
+              "upper": 1180,
+              "sampleSize": 4
             },
             "visits": {
-              "estimate": 330,
-              "lower": 52,
-              "upper": 698,
-              "sampleSize": 32
+              "estimate": 400,
+              "lower": 0,
+              "upper": 1180,
+              "sampleSize": 4
             },
-            "sampleIntervalMax": 10.833333333333334,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "bots": {
             "pageLoads": {
-              "estimate": 170,
-              "lower": 47,
+              "estimate": 100,
+              "lower": 0,
               "upper": 295,
-              "sampleSize": 12
+              "sampleSize": 1
             },
             "visits": {
-              "estimate": 40,
+              "estimate": 100,
               "lower": 0,
-              "upper": 91,
-              "sampleSize": 4
+              "upper": 295,
+              "sampleSize": 1
             },
-            "sampleIntervalMax": 15.555555555555555,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 95872,
-            "htmlPageViews": 49305,
-            "cachedRequests": 7851,
-            "bytes": 641879078,
-            "threats": 328
+            "edgeRequests": 95039,
+            "htmlPageViews": 49442,
+            "cachedRequests": 7924,
+            "bytes": 641997872,
+            "threats": 341
           }
         }
       }
@@ -995,11 +913,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 42051,
-            "htmlPageViews": 9322,
-            "cachedRequests": 7813,
-            "bytes": 362493707,
-            "threats": 201
+            "edgeRequests": 40939,
+            "htmlPageViews": 8697,
+            "cachedRequests": 7404,
+            "bytes": 360960607,
+            "threats": 207
           }
         },
         "thirty": {
@@ -1013,11 +931,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 129892,
-            "htmlPageViews": 34007,
-            "cachedRequests": 18261,
-            "bytes": 1207935425,
-            "threats": 1179
+            "edgeRequests": 128705,
+            "htmlPageViews": 34085,
+            "cachedRequests": 18444,
+            "bytes": 1213582713,
+            "threats": 1144
           }
         }
       }
@@ -1029,14 +947,12 @@
         "shadowforartists.com",
         "yourshadow.io"
       ],
-      "hostsMeasured": [
-        "yourshadow.io"
-      ],
+      "hostsMeasured": [],
       "zoneRoles": [
         "alias",
         "canonical"
       ],
-      "measurementState": "audience-and-edge",
+      "measurementState": "edge-only",
       "windows": {
         "seven": {
           "audience": {
@@ -1049,30 +965,17 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 26295,
-            "htmlPageViews": 13270,
-            "cachedRequests": 14247,
-            "bytes": 91970754,
-            "threats": 388
+            "edgeRequests": 28795,
+            "htmlPageViews": 13461,
+            "cachedRequests": 14417,
+            "bytes": 97090423,
+            "threats": 396
           }
         },
         "thirty": {
           "audience": {
-            "pageLoads": {
-              "estimate": 10,
-              "lower": 0,
-              "upper": 29,
-              "sampleSize": 1
-            },
-            "visits": {
-              "estimate": 10,
-              "lower": 0,
-              "upper": 29,
-              "sampleSize": 1
-            },
-            "sampleIntervalMax": 10,
-            "sampled": true,
-            "available": true
+            "available": false,
+            "reason": "No Cloudflare Web Analytics page-load rows observed for a mapped production host."
           },
           "bots": {
             "available": false,
@@ -1080,11 +983,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 126207,
-            "htmlPageViews": 36701,
-            "cachedRequests": 38864,
-            "bytes": 340659101,
-            "threats": 1304
+            "edgeRequests": 126632,
+            "htmlPageViews": 36992,
+            "cachedRequests": 39162,
+            "bytes": 345639067,
+            "threats": 1276
           }
         }
       }
@@ -1114,11 +1017,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 2532,
+            "edgeRequests": 2583,
             "htmlPageViews": 1,
             "cachedRequests": 0,
-            "bytes": 5051165,
-            "threats": 2
+            "bytes": 5527391,
+            "threats": 3
           }
         },
         "thirty": {
@@ -1132,11 +1035,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 11642,
+            "edgeRequests": 11718,
             "htmlPageViews": 1,
             "cachedRequests": 1,
-            "bytes": 24618771,
-            "threats": 84
+            "bytes": 25120766,
+            "threats": 85
           }
         }
       }
@@ -1160,18 +1063,18 @@
         "seven": {
           "audience": {
             "pageLoads": {
-              "estimate": 20,
+              "estimate": 100,
               "lower": 0,
-              "upper": 46,
-              "sampleSize": 2
+              "upper": 295,
+              "sampleSize": 1
             },
             "visits": {
-              "estimate": 20,
+              "estimate": 100,
               "lower": 0,
-              "upper": 46,
-              "sampleSize": 2
+              "upper": 295,
+              "sampleSize": 1
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
@@ -1181,28 +1084,28 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 37792,
-            "htmlPageViews": 15585,
+            "edgeRequests": 37185,
+            "htmlPageViews": 12449,
             "cachedRequests": 649,
-            "bytes": 260598555,
-            "threats": 374
+            "bytes": 224960124,
+            "threats": 386
           }
         },
         "thirty": {
           "audience": {
             "pageLoads": {
-              "estimate": 90,
-              "lower": 21,
-              "upper": 165,
-              "sampleSize": 9
+              "estimate": 200,
+              "lower": 0,
+              "upper": 590,
+              "sampleSize": 2
             },
             "visits": {
-              "estimate": 60,
-              "lower": 3,
-              "upper": 123,
-              "sampleSize": 6
+              "estimate": 100,
+              "lower": 0,
+              "upper": 295,
+              "sampleSize": 1
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
@@ -1212,11 +1115,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 153072,
-            "htmlPageViews": 35114,
-            "cachedRequests": 1962,
-            "bytes": 737044080,
-            "threats": 1337
+            "edgeRequests": 150366,
+            "htmlPageViews": 34381,
+            "cachedRequests": 1975,
+            "bytes": 724917270,
+            "threats": 1297
           }
         }
       }
@@ -1244,11 +1147,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 18630,
-            "htmlPageViews": 4300,
-            "cachedRequests": 1712,
-            "bytes": 260297086,
-            "threats": 162
+            "edgeRequests": 20158,
+            "htmlPageViews": 4329,
+            "cachedRequests": 1748,
+            "bytes": 290448709,
+            "threats": 167
           }
         },
         "thirty": {
@@ -1258,28 +1161,28 @@
           },
           "bots": {
             "pageLoads": {
-              "estimate": 150,
-              "lower": 21,
-              "upper": 290,
-              "sampleSize": 15
+              "estimate": 300,
+              "lower": 0,
+              "upper": 638,
+              "sampleSize": 3
             },
             "visits": {
-              "estimate": 140,
-              "lower": 14,
-              "upper": 276,
-              "sampleSize": 14
+              "estimate": 300,
+              "lower": 0,
+              "upper": 638,
+              "sampleSize": 3
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 68976,
-            "htmlPageViews": 15260,
-            "cachedRequests": 5472,
-            "bytes": 835990238,
-            "threats": 653
+            "edgeRequests": 71129,
+            "htmlPageViews": 15339,
+            "cachedRequests": 5445,
+            "bytes": 883348627,
+            "threats": 640
           }
         }
       }
@@ -1307,11 +1210,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 9711,
-            "htmlPageViews": 1545,
-            "cachedRequests": 164,
-            "bytes": 59536483,
-            "threats": 184
+            "edgeRequests": 9790,
+            "htmlPageViews": 833,
+            "cachedRequests": 167,
+            "bytes": 42530786,
+            "threats": 186
           }
         },
         "thirty": {
@@ -1325,11 +1228,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 41054,
-            "htmlPageViews": 5289,
-            "cachedRequests": 270,
-            "bytes": 168174886,
-            "threats": 508
+            "edgeRequests": 41231,
+            "htmlPageViews": 4922,
+            "cachedRequests": 275,
+            "bytes": 166616442,
+            "threats": 497
           }
         }
       }
@@ -1341,8 +1244,7 @@
         "vaultsparkstudios.com"
       ],
       "hostsMeasured": [
-        "vaultsparkstudios.com",
-        "www.vaultsparkstudios.com"
+        "vaultsparkstudios.com"
       ],
       "zoneRoles": [
         "mixed-host-zone"
@@ -1351,90 +1253,64 @@
       "windows": {
         "seven": {
           "audience": {
-            "pageLoads": {
-              "estimate": 220,
-              "lower": 17,
-              "upper": 443,
-              "sampleSize": 22
-            },
-            "visits": {
-              "estimate": 210,
-              "lower": 14,
-              "upper": 428,
-              "sampleSize": 21
-            },
-            "sampleIntervalMax": 10,
-            "sampled": true,
-            "available": true
+            "available": false,
+            "reason": "No Cloudflare Web Analytics page-load rows observed for a mapped production host."
           },
           "bots": {
-            "pageLoads": {
-              "estimate": 50,
-              "lower": 0,
-              "upper": 119,
-              "sampleSize": 5
-            },
-            "visits": {
-              "estimate": 50,
-              "lower": 0,
-              "upper": 119,
-              "sampleSize": 5
-            },
-            "sampleIntervalMax": 10,
-            "sampled": true,
-            "available": true
+            "available": false,
+            "reason": "No bot-attributed Web Analytics rows observed."
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 323086,
-            "htmlPageViews": 76092,
-            "cachedRequests": 16213,
-            "bytes": 5767154944,
-            "threats": 1166
+            "edgeRequests": 350889,
+            "htmlPageViews": 86885,
+            "cachedRequests": 20917,
+            "bytes": 6357280722,
+            "threats": 1164
           }
         },
         "thirty": {
           "audience": {
             "pageLoads": {
-              "estimate": 990,
-              "lower": 111,
-              "upper": 2012,
-              "sampleSize": 99
+              "estimate": 400,
+              "lower": 0,
+              "upper": 1180,
+              "sampleSize": 4
             },
             "visits": {
-              "estimate": 600,
-              "lower": 17,
-              "upper": 1382,
-              "sampleSize": 60
+              "estimate": 200,
+              "lower": 0,
+              "upper": 590,
+              "sampleSize": 2
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "bots": {
             "pageLoads": {
-              "estimate": 3020,
-              "lower": 2501,
-              "upper": 3577,
-              "sampleSize": 301
+              "estimate": 3300,
+              "lower": 1850,
+              "upper": 5130,
+              "sampleSize": 33
             },
             "visits": {
-              "estimate": 3010,
-              "lower": 2501,
-              "upper": 3560,
-              "sampleSize": 300
+              "estimate": 3300,
+              "lower": 1850,
+              "upper": 5130,
+              "sampleSize": 33
             },
-            "sampleIntervalMax": 10.036630036630036,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 1205925,
-            "htmlPageViews": 207233,
-            "cachedRequests": 44044,
-            "bytes": 21298178455,
-            "threats": 3744
+            "edgeRequests": 1235929,
+            "htmlPageViews": 220927,
+            "cachedRequests": 48959,
+            "bytes": 21994368897,
+            "threats": 3788
           }
         }
       }
@@ -1457,19 +1333,37 @@
       "windows": {
         "seven": {
           "audience": {
+            "available": false,
+            "reason": "No Cloudflare Web Analytics page-load rows observed for a mapped production host."
+          },
+          "bots": {
+            "available": false,
+            "reason": "No bot-attributed Web Analytics rows observed."
+          },
+          "infrastructure": {
+            "available": true,
+            "edgeRequests": 52357,
+            "htmlPageViews": 19119,
+            "cachedRequests": 2864,
+            "bytes": 452578036,
+            "threats": 169
+          }
+        },
+        "thirty": {
+          "audience": {
             "pageLoads": {
-              "estimate": 10,
+              "estimate": 100,
               "lower": 0,
-              "upper": 29,
+              "upper": 295,
               "sampleSize": 1
             },
             "visits": {
-              "estimate": 10,
+              "estimate": 100,
               "lower": 0,
-              "upper": 29,
+              "upper": 295,
               "sampleSize": 1
             },
-            "sampleIntervalMax": 10,
+            "sampleIntervalMax": 100,
             "sampled": true,
             "available": true
           },
@@ -1479,55 +1373,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 53670,
-            "htmlPageViews": 19639,
-            "cachedRequests": 2871,
-            "bytes": 453092849,
-            "threats": 172
-          }
-        },
-        "thirty": {
-          "audience": {
-            "pageLoads": {
-              "estimate": 20,
-              "lower": 0,
-              "upper": 57,
-              "sampleSize": 2
-            },
-            "visits": {
-              "estimate": 20,
-              "lower": 0,
-              "upper": 57,
-              "sampleSize": 2
-            },
-            "sampleIntervalMax": 10,
-            "sampled": true,
-            "available": true
-          },
-          "bots": {
-            "pageLoads": {
-              "estimate": 10,
-              "lower": 0,
-              "upper": 29,
-              "sampleSize": 1
-            },
-            "visits": {
-              "estimate": 10,
-              "lower": 0,
-              "upper": 29,
-              "sampleSize": 1
-            },
-            "sampleIntervalMax": 10,
-            "sampled": true,
-            "available": true
-          },
-          "infrastructure": {
-            "available": true,
-            "edgeRequests": 192837,
-            "htmlPageViews": 79318,
-            "cachedRequests": 14566,
-            "bytes": 1930509860,
-            "threats": 671
+            "edgeRequests": 190949,
+            "htmlPageViews": 78617,
+            "cachedRequests": 14544,
+            "bytes": 1919972640,
+            "threats": 653
           }
         }
       }
@@ -1555,11 +1405,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 4730,
-            "htmlPageViews": 3478,
-            "cachedRequests": 96,
-            "bytes": 16831963,
-            "threats": 19
+            "edgeRequests": 5022,
+            "htmlPageViews": 3749,
+            "cachedRequests": 98,
+            "bytes": 17768106,
+            "threats": 20
           }
         },
         "thirty": {
@@ -1573,11 +1423,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 19747,
-            "htmlPageViews": 14309,
-            "cachedRequests": 210,
-            "bytes": 60851105,
-            "threats": 60
+            "edgeRequests": 20023,
+            "htmlPageViews": 14554,
+            "cachedRequests": 212,
+            "bytes": 61812017,
+            "threats": 61
           }
         }
       }
@@ -1608,11 +1458,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 43903,
-            "htmlPageViews": 4532,
-            "cachedRequests": 5320,
-            "bytes": 75110683,
-            "threats": 636
+            "edgeRequests": 42530,
+            "htmlPageViews": 4290,
+            "cachedRequests": 5031,
+            "bytes": 73598178,
+            "threats": 672
           }
         },
         "thirty": {
@@ -1626,11 +1476,11 @@
           },
           "infrastructure": {
             "available": true,
-            "edgeRequests": 194576,
-            "htmlPageViews": 18022,
-            "cachedRequests": 20650,
-            "bytes": 319173650,
-            "threats": 2422
+            "edgeRequests": 194337,
+            "htmlPageViews": 17988,
+            "cachedRequests": 20598,
+            "bytes": 319555640,
+            "threats": 2398
           }
         }
       }
@@ -1685,124 +1535,104 @@
   "history": {
     "humanPageLoadsDaily": [
       {
-        "date": "2026-11-26",
-        "estimate": 80
-      },
-      {
         "date": "2026-11-27",
-        "estimate": 130
-      },
-      {
-        "date": "2026-11-28",
-        "estimate": 150
-      },
-      {
-        "date": "2026-11-29",
-        "estimate": 150
-      },
-      {
-        "date": "2026-11-30",
-        "estimate": 190
-      },
-      {
-        "date": "2026-12-01",
-        "estimate": 270
-      },
-      {
-        "date": "2026-12-02",
         "estimate": 200
       },
       {
-        "date": "2026-12-03",
-        "estimate": 260
+        "date": "2026-11-29",
+        "estimate": 200
       },
       {
-        "date": "2026-12-04",
-        "estimate": 350
+        "date": "2026-11-30",
+        "estimate": 200
       },
       {
-        "date": "2026-12-05",
-        "estimate": 230
-      },
-      {
-        "date": "2026-12-06",
-        "estimate": 250
-      },
-      {
-        "date": "2026-12-07",
-        "estimate": 230
-      },
-      {
-        "date": "2026-12-08",
-        "estimate": 210
-      },
-      {
-        "date": "2026-12-09",
-        "estimate": 140
-      },
-      {
-        "date": "2026-12-10",
-        "estimate": 170
-      },
-      {
-        "date": "2026-12-11",
-        "estimate": 180
-      },
-      {
-        "date": "2026-12-12",
+        "date": "2026-12-01",
         "estimate": 300
       },
       {
+        "date": "2026-12-02",
+        "estimate": 100
+      },
+      {
+        "date": "2026-12-03",
+        "estimate": 400
+      },
+      {
+        "date": "2026-12-04",
+        "estimate": 200
+      },
+      {
+        "date": "2026-12-05",
+        "estimate": 300
+      },
+      {
+        "date": "2026-12-06",
+        "estimate": 200
+      },
+      {
+        "date": "2026-12-07",
+        "estimate": 300
+      },
+      {
+        "date": "2026-12-10",
+        "estimate": 100
+      },
+      {
+        "date": "2026-12-11",
+        "estimate": 100
+      },
+      {
+        "date": "2026-12-12",
+        "estimate": 200
+      },
+      {
         "date": "2026-12-13",
-        "estimate": 80
+        "estimate": 100
       },
       {
         "date": "2026-12-14",
-        "estimate": 180
+        "estimate": 100
       },
       {
         "date": "2026-12-15",
-        "estimate": 280
+        "estimate": 400
       },
       {
         "date": "2026-12-16",
-        "estimate": 130
+        "estimate": 100
       },
       {
         "date": "2026-12-17",
-        "estimate": 180
+        "estimate": 300
       },
       {
         "date": "2026-12-18",
-        "estimate": 120
+        "estimate": 100
       },
       {
         "date": "2026-12-19",
-        "estimate": 110
-      },
-      {
-        "date": "2026-12-20",
-        "estimate": 180
-      },
-      {
-        "date": "2026-12-21",
-        "estimate": 150
+        "estimate": 200
       },
       {
         "date": "2026-12-22",
-        "estimate": 130
+        "estimate": 200
       },
       {
         "date": "2026-12-23",
-        "estimate": 210
+        "estimate": 300
       },
       {
         "date": "2026-12-24",
-        "estimate": 120
+        "estimate": 100
       },
       {
         "date": "2026-12-25",
-        "estimate": 130
+        "estimate": 100
+      },
+      {
+        "date": "2026-12-26",
+        "estimate": 200
       }
     ]
   },
@@ -1812,5 +1642,5 @@
     "edgeRequests": "All request traffic through the registered zones, including assets and automated traffic.",
     "performanceSamples": "VaultSpark RUM observations accepted for performance analysis. These are not page views."
   },
-  "receiptId": "820c9362ca6dc77fffde3362"
+  "receiptId": "3684ff209dbfe0e85e092a56"
 }
