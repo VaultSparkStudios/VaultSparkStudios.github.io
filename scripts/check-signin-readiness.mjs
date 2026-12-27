@@ -5,6 +5,7 @@
 // Advisory only. No sign-in windows, provider requests, receipt writes or publishing.
 import fs from 'node:fs';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { ROOT, hash, readDescriptor, readOwned, readRef } from './lib/current-stage-install-contract.mjs';
 import { CURRENT_RUNTIME_PREFIX } from './lib/current-stage-admission.mjs';
@@ -68,6 +69,50 @@ export function compareInstallation(expected, observed) {
   return missing;
 }
 
+// Diagnostic only. Even a timestamp-only difference invalidates the installation.
+// Never include server paths, configuration contents or file identities in the report.
+function changedTimestampCount(before, after) {
+  const sha = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+  const unsigned = value => typeof value === 'string' && /^\d+$/.test(value);
+  const graph = host => host?.sourceGraph && typeof host.sourceGraph === 'object' &&
+    !Array.isArray(host.sourceGraph) && sha(host.sourceGraphSha256);
+  if (!graph(before) || !graph(after) || before.sourceGraphSha256 === after.sourceGraphSha256) return 0;
+  for (const key of ['adaptedConfigSha256', 'liveConfigSha256']) {
+    if (!sha(before[key]) || before[key] !== after[key]) return 0;
+  }
+  const files = Object.keys(before.sourceGraph);
+  if (files.length !== Object.keys(after.sourceGraph).length) return 0;
+  let changed = 0;
+  for (const file of files) {
+    if (!Object.hasOwn(after.sourceGraph, file)) return 0;
+    const previous = before.sourceGraph[file], current = after.sourceGraph[file];
+    for (const row of [previous, current]) {
+      // Readback identity order is device, inode, mode, uid, gid, size, mtime, ctime, links.
+      const id = row?.identity;
+      if (!sha(row?.sha256) || !Array.isArray(id) || id.length !== 9 ||
+          ![0, 1, 6, 7].every(i => unsigned(id[i])) ||
+          ![2, 3, 4, 5, 8].every(i => Number.isSafeInteger(id[i]) && id[i] >= 0)) return 0;
+    }
+    if (isDeepStrictEqual(previous, current)) continue;
+    const identity = previous.identity.slice();
+    identity.splice(6, 2, current.identity[6], current.identity[7]);
+    if (!isDeepStrictEqual({ ...previous, identity }, current)) return 0;
+    changed++;
+  }
+  return changed;
+}
+
+export function describeInstallationDrift(drift, installed, observed) {
+  if (drift.length === 1 && drift[0] === 'sourceGraphSha256') {
+    const count = changedTimestampCount(installed, observed);
+    if (count) {
+      const files = count === 1 ? 'one configuration file' : count + ' configuration files';
+      return `Only timestamps differ in the staging server configuration (${files}). The original snapshot no longer matches. Verify a fresh staging installation before requesting sign-in.`;
+    }
+  }
+  return 'Requalify the changed staging installation before sign-in.';
+}
+
 export function describeBlocker(error, step) {
   switch (error?.message) {
     case 'current-stage-install:current-source-installation-runtime-bracket':
@@ -116,7 +161,7 @@ async function check(live) {
       report.drift = compareInstallation({
         ...result.expectedBracket, sourceGraphSha256: installed.sourceGraphSha256,
       }, observed);
-      if (report.drift.length) report.blockers.push('Requalify the changed staging installation before sign-in.');
+      if (report.drift.length) report.blockers.push(describeInstallationDrift(report.drift, installed, observed.host));
     }
     step = 'Restore the exact compiled checkout for the installed source';
     const frozen = verifyFrozenSource(ROOT, report.source, { candidateArtifact: 'compiled-build' });
