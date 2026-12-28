@@ -1,11 +1,11 @@
-# Canon Adoption — vaultsparkstudios.github.io
+# Canon Adoption — VaultSparkStudios.github.io
 
 > ACTIVELY CHECKED against the live `vaultspark-studio-ops/docs/STUDIO_CANON.md` (founder directive S183).
 > Refresh: `node ../vaultspark-studio-ops/scripts/check-canon-adoption.mjs --project . --write`.
 > Suggest: `node ../vaultspark-studio-ops/scripts/check-canon-adoption.mjs --project . --suggest` uses conformance evidence to pre-fill safe suggestions.
 > Mark each: **adopted** · **pending** · **review** · **exempt (reason)**. This file is maintained, not auto-trusted.
 
-Audience: public-live · Live ACTIVE canons: 59 · Pending review: 8
+Audience: public-live · Live ACTIVE canons: 60 · Pending review: 9
 
 | Canon | Title | Status | Evidence / note |
 |---|---|---|---|
@@ -68,4 +68,5 @@ Audience: public-live · Live ACTIVE canons: 59 · Pending review: 8
 | CANON-058 | American English: U.S. spelling, units and formats in everyt | review |  |
 | CANON-059 | Shared Capacity and Live Coordination: heavy work takes turn | review |  |
 | CANON-060 | Studio Focus and Residency: one founder-set focus list decid | review |  |
+| CANON-062 | Open Record: we credit our own work, state our outreach, and | review |  |
 
