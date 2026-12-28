@@ -40,12 +40,12 @@
     "directPublisherDeploys": false,
     "note": "Scheduled [skip ci] publisher commits may be repository-fresh before production; refresh-live-data coalesces and dispatches pages-deploy within four hours."
   },
-  "retainedForHours": 3.5,
+  "retainedForHours": 4,
   "quorum": {
     "state": "disagreed",
     "required": 2,
     "agreementCount": 1,
-    "observedAt": "2026-12-28T14:34:54.161Z",
+    "observedAt": "2026-12-28T15:04:55.729Z",
     "agreedShaShort": null,
     "agreedSha256": null,
     "evidence": [
@@ -53,7 +53,7 @@
         "id": "routed-apex",
         "evidenceClass": "routed-http",
         "state": "challenged",
-        "observedAt": "2026-12-28T14:34:54.161Z",
+        "observedAt": "2026-12-28T15:04:55.729Z",
         "shaShort": null,
         "sha256": null,
         "httpStatus": 403,
@@ -67,7 +67,7 @@
         "id": "provider-origin",
         "evidenceClass": "provider-origin-http",
         "state": "observed",
-        "observedAt": "2026-12-28T14:34:54.190Z",
+        "observedAt": "2026-12-28T15:04:55.759Z",
         "shaShort": "64aded5076c0",
         "sha256": "518e81cfe8e39cd3dd4b6c13f02494e0556e5240faab0bce67b2e3a75df637ae",
         "httpStatus": 200,
@@ -81,7 +81,7 @@
         "id": "cloudflare-pages-api",
         "evidenceClass": "provider-metadata",
         "state": "observed",
-        "observedAt": "2026-12-28T14:34:54.191Z",
+        "observedAt": "2026-12-28T15:04:55.761Z",
         "shaShort": "3b24e94d9483",
         "sha256": "8fb3008954767f23792d4a42d8e87aeb83170848bc47ca908084adbe06f7a4c3",
         "httpStatus": 200,
@@ -94,24 +94,19 @@
       {
         "id": "github-deploy-step",
         "evidenceClass": "workflow-attestation",
-        "state": "observed",
-        "observedAt": "2026-12-28T14:34:54.193Z",
-        "shaShort": "0594b70f1641",
-        "sha256": "6290b72c0837ca8d16873663c1e0d604ba4238258a1a3c60ff29dc0b762b90fc",
+        "state": "unobserved",
+        "observedAt": "2026-12-28T15:04:55.762Z",
+        "shaShort": null,
+        "sha256": null,
         "httpStatus": 200,
-        "reason": null,
-        "evidenceIdSha256": "82431b39c75ce5a7cb510229a38b35349ffe2a66e75e7d4f80a84a2ea1244837",
+        "reason": "no-successful-deploy-step",
+        "evidenceIdSha256": null,
         "contentLaneHeadShort": null,
         "contentLaneHeadSha256": null,
         "contentLanePathSetSha256": null
       }
     ],
     "disagreements": [
-      {
-        "shaShort": "0594b70f1641",
-        "sha256": "6290b72c0837ca8d16873663c1e0d604ba4238258a1a3c60ff29dc0b762b90fc",
-        "count": 1
-      },
       {
         "shaShort": "3b24e94d9483",
         "sha256": "8fb3008954767f23792d4a42d8e87aeb83170848bc47ca908084adbe06f7a4c3",
@@ -127,7 +122,7 @@
   "shellParity": {
     "state": "matched",
     "route": "/",
-    "observedAt": "2026-12-28T14:34:54.160Z",
+    "observedAt": "2026-12-28T15:04:55.729Z",
     "expectedFrom": "b68f5cb30d55df48a8aac9de833ab2ffd89a555e7b3d7c45a048c31a60ab8bc2",
     "supersededBy": null,
     "ageHours": 0,
@@ -181,7 +176,7 @@
   "honesty": {
     "frozenAtProbeTime": true,
     "note": "commitsBehind and ageHours are recorded at probe time against the then-current repo tip, not recomputed against a moving HEAD. An unobserved state means no probe has run — it is never reported as current.",
-    "challengedAt": "2026-12-28T14:34:54.160Z",
+    "challengedAt": "2026-12-28T15:04:55.729Z",
     "challengeError": "deploy quorum disagreed",
     "challengeIsNotAnObservation": true,
     "retentionExpires": true,
