@@ -40,20 +40,20 @@
     "directPublisherDeploys": false,
     "note": "Scheduled [skip ci] publisher commits may be repository-fresh before production; refresh-live-data coalesces and dispatches pages-deploy within four hours."
   },
-  "retainedForHours": null,
+  "retainedForHours": 0.4,
   "quorum": {
-    "state": "agreed",
+    "state": "disagreed",
     "required": 2,
-    "agreementCount": 2,
-    "observedAt": "2026-12-28T03:40:22.246Z",
-    "agreedShaShort": "2d04de1b92e3",
-    "agreedSha256": "df3f40f84273c08fd52faf2e28f3cc0b0a70c55437f970093f102378abd0f5b7",
+    "agreementCount": 1,
+    "observedAt": "2026-12-28T04:05:09.338Z",
+    "agreedShaShort": null,
+    "agreedSha256": null,
     "evidence": [
       {
         "id": "routed-apex",
         "evidenceClass": "routed-http",
         "state": "challenged",
-        "observedAt": "2026-12-28T03:40:22.246Z",
+        "observedAt": "2026-12-28T04:05:09.339Z",
         "shaShort": null,
         "sha256": null,
         "httpStatus": 403,
@@ -67,7 +67,7 @@
         "id": "provider-origin",
         "evidenceClass": "provider-origin-http",
         "state": "observed",
-        "observedAt": "2026-12-28T03:40:22.269Z",
+        "observedAt": "2026-12-28T04:05:09.370Z",
         "shaShort": "2d04de1b92e3",
         "sha256": "df3f40f84273c08fd52faf2e28f3cc0b0a70c55437f970093f102378abd0f5b7",
         "httpStatus": 200,
@@ -81,12 +81,12 @@
         "id": "cloudflare-pages-api",
         "evidenceClass": "provider-metadata",
         "state": "observed",
-        "observedAt": "2026-12-28T03:40:22.270Z",
-        "shaShort": "2d04de1b92e3",
-        "sha256": "df3f40f84273c08fd52faf2e28f3cc0b0a70c55437f970093f102378abd0f5b7",
+        "observedAt": "2026-12-28T04:05:09.372Z",
+        "shaShort": "64aded5076c0",
+        "sha256": "518e81cfe8e39cd3dd4b6c13f02494e0556e5240faab0bce67b2e3a75df637ae",
         "httpStatus": 200,
         "reason": null,
-        "evidenceIdSha256": "b2135d877e9aa895a19a060340a080a0cf148f46812add33164b21f66303cf17",
+        "evidenceIdSha256": "2678fac892e056df0b58def9f450ba2d0d2ff40c352fb2375d6de8fe36e6d3c3",
         "contentLaneHeadShort": null,
         "contentLaneHeadSha256": null,
         "contentLanePathSetSha256": null
@@ -95,7 +95,7 @@
         "id": "github-deploy-step",
         "evidenceClass": "workflow-attestation",
         "state": "unobserved",
-        "observedAt": "2026-12-28T03:40:22.272Z",
+        "observedAt": "2026-12-28T04:05:09.374Z",
         "shaShort": null,
         "sha256": null,
         "httpStatus": 200,
@@ -110,14 +110,19 @@
       {
         "shaShort": "2d04de1b92e3",
         "sha256": "df3f40f84273c08fd52faf2e28f3cc0b0a70c55437f970093f102378abd0f5b7",
-        "count": 2
+        "count": 1
+      },
+      {
+        "shaShort": "64aded5076c0",
+        "sha256": "518e81cfe8e39cd3dd4b6c13f02494e0556e5240faab0bce67b2e3a75df637ae",
+        "count": 1
       }
     ]
   },
   "shellParity": {
     "state": "matched",
     "route": "/",
-    "observedAt": "2026-12-28T03:40:22.246Z",
+    "observedAt": "2026-12-28T04:05:09.338Z",
     "expectedFrom": "b68f5cb30d55df48a8aac9de833ab2ffd89a555e7b3d7c45a048c31a60ab8bc2",
     "supersededBy": null,
     "ageHours": 0,
@@ -171,8 +176,8 @@
   "honesty": {
     "frozenAtProbeTime": true,
     "note": "commitsBehind and ageHours are recorded at probe time against the then-current repo tip, not recomputed against a moving HEAD. An unobserved state means no probe has run — it is never reported as current.",
-    "challengedAt": null,
-    "challengeError": null,
+    "challengedAt": "2026-12-28T04:05:09.338Z",
+    "challengeError": "deploy quorum disagreed",
     "challengeIsNotAnObservation": true,
     "retentionExpires": true,
     "observationMaxAgeHours": 12,
