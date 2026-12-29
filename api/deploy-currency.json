@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-deploy-currency.mjs",
-  "generatedAt": "2026-12-29T22:34:03.817Z",
+  "generatedAt": "2026-12-29T23:04:22.194Z",
   "publicSafe": true,
   "privacy": {
     "responseBodiesRecorded": false,
@@ -14,17 +14,17 @@
     ]
   },
   "state": "content-current",
-  "observedAt": "2026-12-29T22:34:03.817Z",
+  "observedAt": "2026-12-29T23:04:22.194Z",
   "observedOrigin": "multi-vantage-quorum",
   "deployedSha": "e556070a069be312a96ca26e5eaf0d42ee601d6a",
   "deployedShaShort": "e556070a069b",
-  "repoTipShaShort": "e64b1195176d",
-  "commitsBehind": 51,
+  "repoTipShaShort": "a83a23c493b2",
+  "commitsBehind": 52,
   "deployedCommitAt": "2026-12-29T05:43:29.000Z",
-  "ageHours": 16.7,
-  "undeployedContentCommits": 2,
-  "oldestUndeployedContentAt": "2026-12-29T20:40:32Z",
-  "contentLagHours": 1.9,
+  "ageHours": 16.8,
+  "undeployedContentCommits": 4,
+  "oldestUndeployedContentAt": "2026-12-29T18:31:40Z",
+  "contentLagHours": 4.5,
   "ageDays": 0.7,
   "thresholds": {
     "warnHours": 12,
@@ -42,22 +42,18 @@
   },
   "retainedForHours": null,
   "quorum": {
-    "state": "overlay-agreed",
+    "state": "agreed",
     "required": 2,
     "agreementCount": 2,
-    "observedAt": "2026-12-29T22:34:03.817Z",
+    "observedAt": "2026-12-29T23:04:22.195Z",
     "agreedShaShort": "e556070a069b",
     "agreedSha256": "51622fa64abf676c391738dbfb6933d0c42284e5149e2170c8c6498656130b73",
-    "contentLaneHeadShort": "d8414348bb50",
-    "contentLaneHeadSha256": "b4525df5be22349edff85229d07b48bc67e6bf061459ec6003a68969b4c339dd",
-    "contentLanePathSetSha256": "79980b4d8cbff50f523709c331b173721483e81fe4fbf60a7a19e09d764bbee9",
-    "interpretation": "provider baseline plus workflow-attested content overlay",
     "evidence": [
       {
         "id": "routed-apex",
         "evidenceClass": "routed-http",
         "state": "challenged",
-        "observedAt": "2026-12-29T22:34:03.817Z",
+        "observedAt": "2026-12-29T23:04:22.195Z",
         "shaShort": null,
         "sha256": null,
         "httpStatus": 403,
@@ -71,7 +67,7 @@
         "id": "provider-origin",
         "evidenceClass": "provider-origin-http",
         "state": "observed",
-        "observedAt": "2026-12-29T22:34:03.847Z",
+        "observedAt": "2026-12-29T23:04:22.212Z",
         "shaShort": "e556070a069b",
         "sha256": "51622fa64abf676c391738dbfb6933d0c42284e5149e2170c8c6498656130b73",
         "httpStatus": 200,
@@ -85,12 +81,12 @@
         "id": "cloudflare-pages-api",
         "evidenceClass": "provider-metadata",
         "state": "observed",
-        "observedAt": "2026-12-29T22:34:03.848Z",
-        "shaShort": "d8414348bb50",
-        "sha256": "b4525df5be22349edff85229d07b48bc67e6bf061459ec6003a68969b4c339dd",
+        "observedAt": "2026-12-29T23:04:22.213Z",
+        "shaShort": "e556070a069b",
+        "sha256": "51622fa64abf676c391738dbfb6933d0c42284e5149e2170c8c6498656130b73",
         "httpStatus": 200,
         "reason": null,
-        "evidenceIdSha256": "f29056a444fe5bd105998a694c444dbf82d8a31b3da93de945e97a06b6fa5c85",
+        "evidenceIdSha256": "fbc2c49c4ce79d29ac0c05bb96b70c63c4e3fa4acea59fcd497f0228fa673b98",
         "contentLaneHeadShort": null,
         "contentLaneHeadSha256": null,
         "contentLanePathSetSha256": null
@@ -99,7 +95,7 @@
         "id": "github-deploy-step",
         "evidenceClass": "workflow-attestation",
         "state": "observed",
-        "observedAt": "2026-12-29T22:34:03.850Z",
+        "observedAt": "2026-12-29T23:04:22.214Z",
         "shaShort": "926401b2c23b",
         "sha256": "c7040e47069b999869205675c743ea80c4e10d331729553b83ee366ff1805387",
         "httpStatus": 200,
@@ -112,18 +108,13 @@
     ],
     "disagreements": [
       {
-        "shaShort": "926401b2c23b",
-        "sha256": "c7040e47069b999869205675c743ea80c4e10d331729553b83ee366ff1805387",
-        "count": 1
-      },
-      {
-        "shaShort": "d8414348bb50",
-        "sha256": "b4525df5be22349edff85229d07b48bc67e6bf061459ec6003a68969b4c339dd",
-        "count": 1
-      },
-      {
         "shaShort": "e556070a069b",
         "sha256": "51622fa64abf676c391738dbfb6933d0c42284e5149e2170c8c6498656130b73",
+        "count": 2
+      },
+      {
+        "shaShort": "926401b2c23b",
+        "sha256": "c7040e47069b999869205675c743ea80c4e10d331729553b83ee366ff1805387",
         "count": 1
       }
     ]
@@ -131,7 +122,7 @@
   "shellParity": {
     "state": "matched",
     "route": "/",
-    "observedAt": "2026-12-29T22:34:03.817Z",
+    "observedAt": "2026-12-29T23:04:22.194Z",
     "expectedFrom": "b68f5cb30d55df48a8aac9de833ab2ffd89a555e7b3d7c45a048c31a60ab8bc2",
     "supersededBy": null,
     "ageHours": 0,
