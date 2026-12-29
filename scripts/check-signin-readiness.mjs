@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { ROOT, hash, readDescriptor, readOwned, readRef } from './lib/current-stage-install-contract.mjs';
 import { CURRENT_RUNTIME_PREFIX } from './lib/current-stage-admission.mjs';
 import { CURRENT_NATIVE_SCOPE } from './lib/current-stage-native-contract.mjs';
-import { currentReadback } from './lib/current-stage-install-readback.mjs';
+import { currentReadback, verifiedInstallationBracket } from './lib/current-stage-install-readback.mjs';
 import { admitCurrentStageInstallation } from './lib/current-stage-install-runtime.mjs';
 import { validatePublisherPolicy } from './lib/isolated-staging-contract.mjs';
 import { verifyFrozenSource, validateCurrentRuntimeBindings, validateSelectedProtectedBroker } from './lib/isolated-staging-evidence.mjs';
@@ -69,7 +69,7 @@ export function compareInstallation(expected, observed) {
   return missing;
 }
 
-// Diagnostic only. Even a timestamp-only difference invalidates the installation.
+// Diagnostic only. Admission requires the independently verified live pair.
 // Never include server paths, configuration contents or file identities in the report.
 function changedTimestampCount(before, after) {
   const sha = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
@@ -154,14 +154,24 @@ async function check(live) {
       step = 'Verify the staging host, Worker and backend';
       const native = JSON.parse(readRef(result.nativeReceipt));
       const preimage = JSON.parse(readRef(result.preimage));
-      const observed = await currentReadback(descriptor, {
-        expectedRoot: native.deploy.remoteRoot, retainedRoot: preimage.host.origin.root,
-      });
+      const options = {expectedRoot: native.deploy.remoteRoot, retainedRoot: preimage.host.origin.root};
+      const observed = await currentReadback(descriptor, options);
       const installed = JSON.parse(readRef(result.post)).after.host;
       report.drift = compareInstallation({
         ...result.expectedBracket, sourceGraphSha256: installed.sourceGraphSha256,
       }, observed);
-      if (report.drift.length) report.blockers.push(describeInstallationDrift(report.drift, installed, observed.host));
+      if (report.drift.length === 1 && report.drift[0] === 'sourceGraphSha256') {
+        const confirmation = await currentReadback(descriptor, options);
+        try {
+          const {changedFiles} = verifiedInstallationBracket({sourceCommit: report.source}, installed,
+            observed, confirmation, descriptor.migrationReceipt.sha256, result.expectedBracket, 'readiness-drift');
+          report.verifiedTimestampChanges = changedFiles;
+        } catch {
+          report.blockers.push('The two live staging checks did not verify the installed configuration. Recheck staging before signing in.');
+        }
+      } else if (report.drift.length) {
+        report.blockers.push(describeInstallationDrift(report.drift, installed, observed.host));
+      }
     }
     step = 'Restore the exact compiled checkout for the installed source';
     const frozen = verifyFrozenSource(ROOT, report.source, { candidateArtifact: 'compiled-build' });
