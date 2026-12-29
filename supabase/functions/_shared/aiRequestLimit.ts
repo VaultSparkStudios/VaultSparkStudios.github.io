@@ -46,8 +46,10 @@ export async function consumeAiRequestLimit(input: {
   const controller = new AbortController();
   try {
     const principal = await aiPrincipalHash(req, verifiedUserId, serverKey);
-    const timeoutMs = input.timeoutMs ?? 3000;
-    if (!Number.isFinite(timeoutMs) || timeoutMs <= 0 || timeoutMs > 3000) return 'unavailable';
+    // Allow a slower database response on Ask without retrying a claim that may have committed.
+    const maxTimeoutMs = endpoint === 'ask-ignis' ? 8000 : 3000;
+    const timeoutMs = input.timeoutMs ?? maxTimeoutMs;
+    if (!Number.isFinite(timeoutMs) || timeoutMs <= 0 || timeoutMs > maxTimeoutMs) return 'unavailable';
     let operation = supabase.rpc('claim_website_ai_request', {
       p_endpoint: endpoint, p_principal_hash: principal, p_anonymous: verifiedUserId === null,
     });

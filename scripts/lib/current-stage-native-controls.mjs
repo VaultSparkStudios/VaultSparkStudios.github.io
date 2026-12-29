@@ -15,6 +15,7 @@ export function assertControls(s){
 export function assertProbe(p,badge){
  // Paid cap0 responses are deliberately INCOMPLETE, even though source ordering
  // suggests eligibility was checked. Do not reopen budgets or move handler code.
+ need(!(p?.status===503&&p.code==='ai_request_limit_unavailable'),'ask-limiter-unavailable');
  need(p?.status!==503,'paused-probe-incomplete');
  need(p?.access?.authenticated===true,'backend-authentication-unproved');
  need(['free','vault_member','vault_sparked','vault_sparked_pro'].includes(p.access.planKey),'backend-tier-unresolved');
@@ -45,19 +46,64 @@ export async function controlsDom(){
  const guest=[...document.querySelectorAll('.nav-right a,.site-header .nav-end a,.inv-nav-actions a,.inv-entry-mast a,#auth-view #obelisk-sign-in,#auth-view #obelisk-create-account')].filter(a=>/^(Sign in|Create account|Create your free account|Sign in to the Vault|Join the Vault)$/i.test(a.textContent.trim()));
  return {sdkSessionPresent:!!session?.access_token&&!!session?.user?.id,identityMatches,chipVisible:visible(chip),menuVisible:visible(menu),guestControlsVisible:guest.some(visible),badge:chip?.querySelector('.vs-account-chip__tier')?.textContent?.trim()||null,dropdownSignoutVisible:visible(menu?.querySelector('[data-vs-signout]')),anotherAccountLinkValid:u?.origin===location.origin&&u?.pathname==='/login'&&u?.searchParams.get('intent')==='signin'&&typeof ret==='string'&&ret.startsWith('/')&&!ret.startsWith('//')};
 }
-export async function sdkProbeDom(){
- const bounded=async p=>{let t;try{return await Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>reject(Error('sdk-probe-timeout')),15000);})]);}finally{clearTimeout(t);}};
- const sb=window.VSSupabase,session=(await bounded(sb?.auth?.getSession()))?.data?.session;
- if(!session?.access_token||!session?.user?.id)throw Error('actual-sdk-session-required');
- // The installed SDK supplies its actual current session. No token argument,
- // token injection, refresh setter, fabricated JWT or returned credential.
- const {data,error}=await bounded(sb.functions.invoke('ask-ignis',{body:{probe:true}}));
- const response=error?.context;
- const received=Number.isInteger(response?.status)&&typeof response?.text==='function';
- const status=received?response.status:error?null:200;
- let sdkError=['FunctionsHttpError','FunctionsFetchError','FunctionsRelayError'].includes(error?.name)?error.name:null,b=data;
- if(received){const raw=await bounded(response.text());if(raw.length>65536)throw Error('probe-response-bound');try{b=JSON.parse(raw);}catch{sdkError='invalid-json';b=null;}}
- return {status,sdkError,stageDispatcherHeaderVisible:!!response?.headers?.get?.('x-vss-stage-worker'),code:['membership_required','global_pause','cap_exceeded','auth_required','membership_unavailable','rate_limited'].includes(b?.code)?b.code:null,probe:b?.probe===true,access:b?.access?{authenticated:b.access.authenticated===true,planKey:['free','vault_member','vault_sparked','vault_sparked_pro'].includes(b.access.planKey)?b.access.planKey:null,isSparked:b.access.isSparked===true}:null};
+export async function sdkProbeDom(requestDeadlineEpochMs=Number.MAX_SAFE_INTEGER){
+ // Playwright serializes this function into the page. Both attempts and the
+ // backoff share one budget, capped by the existing production request window.
+ const attemptMs=20000,minimumWaitMs=5000;
+ const deadline=Math.min(requestDeadlineEpochMs,Date.now()+2*attemptMs+minimumWaitMs);
+ const bounded=async (until,run)=>{
+  const remaining=until-Date.now();
+  if(!(remaining>0))throw Error('sdk-probe-timeout');
+  let timer;
+  try{
+   const value=await Promise.race([run(),new Promise((_,reject)=>{
+    timer=setTimeout(()=>reject(Error('sdk-probe-timeout')),remaining);
+   })]);
+   if(Date.now()>=until)throw Error('sdk-probe-timeout');
+   return value;
+  }finally{clearTimeout(timer);}
+ };
+ const sb=window.VSSupabase,subject=window.VSObeliskIdentity?.sub;
+ let firstUser;
+ const requireSameSubject=()=>{
+  const live=window.VSObeliskIdentity;
+  if(window.VSSupabase!==sb||typeof subject!=='string'||!subject||live?.sub!==subject||
+     live.supabaseUserId!==firstUser)throw Error('actual-sdk-session-required');
+ };
+ for(let attempt=0;attempt<2;attempt++){
+  const until=Math.min(deadline,Date.now()+attemptMs);
+  const auth=await bounded(until,()=>sb?.auth?.getSession());
+  const session=auth?.data?.session,id=session?.user?.id;
+  if(auth?.error||window.VSSupabase!==sb||!session?.access_token||typeof id!=='string'||!id||
+     session.user.is_anonymous===true||(attempt===1&&id!==firstUser))throw Error('actual-sdk-session-required');
+  if(attempt===0)firstUser=id;
+  else requireSameSubject();
+  // The SDK supplies its current session. Never replay a sign-in, pass a
+  // token, request generation, or export identifiers from the page.
+  const {data,error}=await bounded(until,()=>sb.functions.invoke('ask-ignis',{body:{probe:true}}));
+  const response=error?.context;
+  const received=Number.isInteger(response?.status)&&typeof response?.text==='function';
+  const status=received?response.status:error?null:200;
+  let sdkError=['FunctionsHttpError','FunctionsFetchError','FunctionsRelayError'].includes(error?.name)?error.name:null,b=data;
+  if(received){
+   const raw=await bounded(until,()=>response.text());
+   if(raw.length>65536)throw Error('probe-response-bound');
+   try{b=JSON.parse(raw);}catch{sdkError='invalid-json';b=null;}
+  }
+  if(attempt===1)requireSameSubject();
+  if(attempt===0&&status===503&&sdkError==='FunctionsHttpError'&&b?.code==='ai_request_limit_unavailable'){
+   // Cross-origin responses may hide Retry-After. The limiter specifies five
+   // seconds. Never shorten a longer visible delay or guess a malformed one.
+   const header=response.headers?.get?.('retry-after')??'5';
+   const delay=Math.max(minimumWaitMs,Number(header)*1000);
+   if(/^\d+$/.test(header)&&delay<deadline-Date.now()){
+    requireSameSubject();
+    await bounded(deadline,()=>new Promise(resolve=>setTimeout(resolve,delay)));
+    continue;
+   }
+  }
+  return {status,sdkError,stageDispatcherHeaderVisible:!!response?.headers?.get?.('x-vss-stage-worker'),code:['membership_required','global_pause','cap_exceeded','auth_required','membership_unavailable','rate_limited','ai_request_limit_unavailable'].includes(b?.code)?b.code:null,probe:b?.probe===true,access:b?.access?{authenticated:b.access.authenticated===true,planKey:['free','vault_member','vault_sparked','vault_sparked_pro'].includes(b.access.planKey)?b.access.planKey:null,isSparked:b.access.isSparked===true}:null};
+ }
 }
 export async function eternalProbeDom(){
  const bounded=async p=>{let t;try{return await Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>reject(Error('eternal-probe-timeout')),15000);})]);}finally{clearTimeout(t);}};
@@ -66,12 +112,12 @@ export async function eternalProbeDom(){
  if(error?.context){const raw=await bounded(error.context.text());if(raw.length>65536)throw Error('eternal-probe-response-bound');try{b=JSON.parse(raw);}catch{throw Error('eternal-probe-json');}}
  return {endpoint:'eternal-intelligence',status,ok:b?.ok===true,probe:b?.probe===true,code:['eternal_required','auth_required','membership_unavailable'].includes(b?.code)?b.code:null,planKey:['free','vault_sparked','vault_sparked_pro'].includes(b?.planKey)?b.planKey:null,access:b?.access?{authenticated:b.access.authenticated===true,planKey:['free','vault_sparked','vault_sparked_pro'].includes(b.access.planKey)?b.access.planKey:null,isPro:b.access.isPro===true}:null};
 }
-async function checkControlsAndProbeAt(page,origin){
+async function checkControlsAndProbeAt(page,origin,requestDeadlineEpochMs){
  need(new URL(page.url()).origin===origin,'fixed-origin');
  await page.waitForFunction(()=>['MEMBER','SPARKED','ETERNAL'].includes(document.querySelector('.vs-account-chip__tier')?.textContent?.trim()),null,{timeout:20000});
  await page.locator('.vs-account-chip').click();
  const controls=assertControls(await page.evaluate(controlsDom));
- const ask=await page.evaluate(sdkProbeDom),fallback=['SPARKED','ETERNAL'].includes(controls.badge)&&ask.status===503&&['global_pause','cap_exceeded'].includes(ask.code);
+ const ask=await page.evaluate(sdkProbeDom,requestDeadlineEpochMs),fallback=['SPARKED','ETERNAL'].includes(controls.badge)&&ask.status===503&&['global_pause','cap_exceeded'].includes(ask.code);
  const eternal=fallback?await page.evaluate(eternalProbeDom):null;
  try{return {controls,probe:assertBackendRecognition(ask,eternal,controls.badge)};}
  catch(error){
@@ -134,7 +180,7 @@ async function observeAccountChoiceAt(page,observer,origin,mode='headless-totp',
 }
 
 export const checkControlsAndProbe=page=>checkControlsAndProbeAt(page,STAGE);
-export const checkProductionControlsAndProbe=page=>checkControlsAndProbeAt(page,PRODUCTION);
+export const checkProductionControlsAndProbe=(page,requestDeadlineEpochMs)=>checkControlsAndProbeAt(page,PRODUCTION,requestDeadlineEpochMs);
 export const dropdownLogout=(page,observer,context)=>dropdownLogoutAt(page,observer,context,STAGE);
 export const productionDropdownLogout=(page,observer,context)=>dropdownLogoutAt(page,observer,context,PRODUCTION);
 export const observeAccountChoice=(page,observer,mode)=>observeAccountChoiceAt(page,observer,STAGE,mode,STAGE_PROVIDER);

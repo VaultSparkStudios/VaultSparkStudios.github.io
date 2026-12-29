@@ -121,7 +121,8 @@ export async function openInvestorUpdates(page,observer,origin){
 }
 async function runCase(runtime,installer,audience,pair,directory,channel,phase='stage',actorReadiness){
  const mode=ceremonyMode(actorReadiness);const production=phase==='production';need(production||phase==='stage','fixed-phase');const site=production?PRODUCTION_TARGET:TARGET;
- const attach=production?attachProductionObserver:attachSelectedObserver,check=production?checkProductionControlsAndProbe:checkControlsAndProbe,choose=production?observeProductionAccountChoice:observeAccountChoice,signout=production?productionDropdownLogout:dropdownLogout,enter=production?continueOrdinaryProductionSignin:continueOrdinaryProviderSignin;
+ const check=production?page=>checkProductionControlsAndProbe(page,runtime.context.request.deadlineEpochMs):checkControlsAndProbe;
+ const attach=production?attachProductionObserver:attachSelectedObserver,choose=production?observeProductionAccountChoice:observeAccountChoice,signout=production?productionDropdownLogout:dropdownLogout,enter=production?continueOrdinaryProductionSignin:continueOrdinaryProviderSignin;
  const startedAt=new Date().toISOString(),report={schemaVersion:1,scope:production?'s419-current-production-postflight-v1':CURRENT_NATIVE_SCOPE,...runtime.frozen,audience,intent:'signin',startedAt,ceremonyMode:mode,completed:false,rawAuthMaterialPersisted:false};
  let live,observer,logout,positive,controls,choice,boundaries,finished=false,stageActorId=null;
  const bracket=async()=>{verifySources(runtime);const value=production?await installer.assertCurrentProductionInstallation(runtime):await installer.assertCurrentStageInstallation(runtime);(production?assertProductionBracket:assertBracket)(value,runtime.expectedBracket);return value;};
