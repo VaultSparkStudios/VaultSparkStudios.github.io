@@ -4,7 +4,7 @@ import {ROOT,PREFIX,WORKER_VERSION,hash,digest,canonical,need,exact,readOwned,re
 import {verifyFrozenSource,validateInstallation} from './isolated-staging-evidence.mjs';
 import {validateCurrentAdmissionShape,verifyCurrentProducerSource} from './current-stage-admission.mjs';
 import {assertProtectedBrowserRuntime} from './current-stage-native-browser-runtime.mjs';
-import {currentReadback,bracketFor} from './current-stage-install-readback.mjs';
+import {currentReadback,verifiedInstallationBracket} from './current-stage-install-readback.mjs';
 import {currentManifest,assertPredecessorNative,installationPreservation} from './current-stage-install-producer.mjs';
 export {consumeCurrentProductionInstallation,assertCurrentProductionInstallation} from './current-stage-install-production.mjs';
 const BINDING='.cache/S419/current-stage-runtime/INSTALLATION_BINDING.json',caps=new WeakMap(),runtimes=new WeakMap();
@@ -28,4 +28,20 @@ export async function admitCurrentStageInstallation({root,frozen,runtimeBindings
 }
 export function consumeCurrentStageInstallation(cap){const runtime=caps.get(cap);need(runtime,'source-admitted-one-use-installation-capability');caps.delete(cap);need(runtimes.has(runtime),'owned-runtime');return runtime;}
 export async function assertCurrentStageInstallation(runtime){const row=runtimes.get(runtime);need(row&&row.digest===digest(runtime),'source-owned-unmodified-runtime');const {state}=row;need(canonical(verifyFrozenSource(ROOT,runtime.frozen.sourceCommit,{candidateArtifact:'compiled-build'}))===canonical(runtime.frozen),'current-frozen-source-drift');assertSourceRows(state.execution.sourceRows);verifyCurrentProducerSource(ROOT,state.descriptor);
- const native=JSON.parse(readRef(state.result.nativeReceipt)),preimage=recheckStoredEvidence(state),proof=await currentReadback(state.execution,{expectedRoot:native.deploy.remoteRoot,retainedRoot:preimage.host.origin.root});need(proof.host.retainedInventory?.sha256===preimage.host.staticInventory.sha256,'fresh-retained-predecessor-inventory');const actual=assertBracket(bracketFor(runtime.frozen,proof,state.execution.migrationReceipt.sha256));need(canonical(actual)===canonical(runtime.expectedBracket),'current-source-installation-runtime-bracket');need(currentManifest(proof.host).length===runtime.preservationRelationCount&&digest(currentManifest(proof.host))===runtime.preservationManifestSha256,'current-catalog-manifest-drift');return Object.freeze({...actual});}
+ const native = JSON.parse(readRef(state.result.nativeReceipt));
+ const preimage = recheckStoredEvidence(state);
+ const installed = JSON.parse(readRef(state.result.post)).after.host;
+ const options = {expectedRoot:native.deploy.remoteRoot, retainedRoot:preimage.host.origin.root};
+ const first = await currentReadback(state.execution, options);
+ const second = first.host.sourceGraphSha256 === installed.sourceGraphSha256
+   ? null : await currentReadback(state.execution, options);
+ for (const proof of second ? [first, second] : [first]) {
+   need(proof.host.retainedInventory?.sha256 === preimage.host.staticInventory.sha256, 'fresh-retained-predecessor-inventory');
+   const manifest = currentManifest(proof.host);
+   need(manifest.length === runtime.preservationRelationCount && digest(manifest) === runtime.preservationManifestSha256,
+     'current-catalog-manifest-drift');
+ }
+ const {bracket} = verifiedInstallationBracket(runtime.frozen, installed, first, second,
+   state.execution.migrationReceipt.sha256, runtime.expectedBracket, 'current-source-installation-runtime-bracket');
+ return Object.freeze({...assertBracket(bracket)});
+}

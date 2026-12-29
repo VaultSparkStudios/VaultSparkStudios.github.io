@@ -59,7 +59,7 @@ export async function readCurrentWorker(descriptor){
  const {withDeployEnv}=await import(pathToFileURL(path.resolve(ROOT,'../vaultspark-studio-ops/scripts/lib/cf-deploy.mjs')).href);
  const expected=JSON.parse(readRef(descriptor.workerActivation)),qualification=JSON.parse(readRef(descriptor.workerQualification));
  need(expected.verdict==='PASS_CURRENT_STAGING_WORKER_ONLY'&&expected.activeCandidate===WORKER_VERSION&&expected.immutableVersionModuleProofs===true&&expected.qualificationSha256===descriptor.workerQualification.sha256&&qualification.version===WORKER_VERSION,'actual-worker-proof');
- const sourcePreparationRaw=readOwned('.cache/s433/role-renewal/worker/PREPARATION.json');need(hash(sourcePreparationRaw)===qualification.preparationSha256,'actual-worker-upload-preparation');const sourcePreparation=JSON.parse(sourcePreparationRaw);for(const r of sourcePreparation.sourceRows)need(hash(readOwned(r.file))===r.sourceSha256,'current-G-worker-original-source-byte-association');for(const r of sourcePreparation.generatedDependencies)need(hash(readOwned(r.file))===r.sha256,'qualified-worker-generated-input-bytes');
+ const sourcePreparationRaw=readOwned('.cache/s436/role-renewal-measured/worker/PREPARATION.json');need(hash(sourcePreparationRaw)===qualification.preparationSha256,'actual-worker-upload-preparation');const sourcePreparation=JSON.parse(sourcePreparationRaw);for(const r of sourcePreparation.sourceRows)need(hash(readOwned(r.file))===r.sourceSha256,'current-G-worker-original-source-byte-association');for(const r of sourcePreparation.generatedDependencies)need(hash(readOwned(r.file))===r.sha256,'qualified-worker-generated-input-bytes');
  return withDeployEnv('website-current-install-worker-readonly',async env=>{
   async function get(route) {
     const transfer = workerReadWindow(route);
@@ -100,6 +100,7 @@ export async function readCurrentHost(descriptor,retainedRoot=null,expectedRoot=
   need(retainedRoot === null || retainedRoot === predecessorRoot, 'same-reviewed-retained-static-root');
   need(typeof activeRoot === 'string' && (activeRoot === predecessorRoot || activeRoot.startsWith(`/opt/studio/staging/website-variant-S${descriptor.operationalLock.sessionId}-`)), 'admitted-static-root-session');
   code = scopeCurrentHostReadback(code, [activeRoot, ...(retainedRoot === null ? [] : [retainedRoot])]);
+  code = includePinnedAccessMetadata(code);
  }
  const {hetznerSsh}=await import(pathToFileURL(path.resolve(ROOT,'../vaultspark-studio-ops/scripts/lib/hetzner-ssh.mjs')).href);
  const command="python3 -B -c 'import json,base64,sys,io;raw=sys.stdin.buffer.read(16777217);assert len(raw)<=16777216;p=json.loads(raw.decode(\"utf-8\"));sys.stdin=io.TextIOWrapper(io.BytesIO(json.dumps(p[\"request\"]).encode(\"utf-8\")),encoding=\"utf-8\");exec(compile(base64.b64decode(p[\"code\"],validate=True),\"<current-owned-install-readback>\",\"exec\"))'";
@@ -186,3 +187,104 @@ export function assertInstallPreservation(p){
  need(Object.keys(p.workloadObservations).sort().join('|')===['beforeAllSha256','afterAllSha256','beforeForeignSha256','afterForeignSha256'].sort().join('|')&&Object.values(p.workloadObservations).every(hash64),'website-workload-observations');return p;
 }
 export function bracketFor(frozen,proof,migrationReceiptSha256){const stable={sourceCommit:frozen.sourceCommit,workerVersionId:proof.worker.workerVersionId,workerResourcesSha256:proof.worker.resourcesSha256,stageManifestSha256:null,fullInventorySha256:proof.host.staticInventory.sha256,backendSourceClosureSha256:proof.host.backend.sourceClosureSha256,migrationReceiptSha256};const manifest=proof.host.staticInventory.rows.find(r=>r.file==='api/candidate-artifact-manifest.json');need(manifest,'actual-stage-manifest-file');stable.stageManifestSha256=manifest.sha256;return{...stable,stableBracketSha256:digest({...stable,sourceGraphSha256:proof.host.sourceGraphSha256,websiteDependenciesSha256:websiteDependencyDigest(proof.host),gatewaySha256:proof.host.gateway.sha256,binarySha256:proof.host.binary.sha256,databasePolicyCatalogSha256:proof.host.database.policyCatalogSha256})};}
+
+/**
+ * These five pins identify exact absolute paths in the shared host's configuration.
+ * Keep third-party service names out of public logs and the source tree. Only stat
+ * mtime and ctime can differ here, and only between installation and verification.
+ * The installer, the raw records and comparisons within a live pair stay strict.
+ */
+const timestampOnlyPathPins = new Set([
+  '32ed9af400192b48256975f4962b58a13dc9e27a2d23fdf50abc4efebdaf2949',
+  '040714793b3c791978188df956a2479ae9e80827f93e314753c0b12eaa10b1df',
+  '15799aeb92eb58078a796055f2fbb827bdc1d9f8056e01268379fdb850400592',
+  '548c4303143fc0bae1071e281167264f9a1b49cdb03600e444cfe266a8be1292',
+  '69e4e6e76754392a3fd67ca8854b1ab76edc8c12fa0ca889808f7c75fb435e59',
+]);
+
+// Bind extended permissions to the same file identity as the content readback.
+// Only digests leave the host. Missing support and read failures stop admission.
+export function includePinnedAccessMetadata(raw) {
+  const source = raw.toString('utf8');
+  const capture = "rows[path]=record(path); raw[path]=open(path,'rb').read()";
+  need(Buffer.from(source).equals(raw) && source.split(capture).length === 2, 'exact-host-graph-reader');
+  const metadata = `
+        if sha(os.fsencode(path)) in ${JSON.stringify([...timestampOnlyPathPins])}:
+            import errno
+            fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+            try:
+                need(identity(os.fstat(fd))==rows[path]['identity'],'metadata-open-drift')
+                attrs={k:sha(os.getxattr(fd,k)) for k in os.listxattr(fd)}
+                acl='system.posix_acl_access'
+                try:
+                    access=os.getxattr(fd,acl)
+                except OSError as error:
+                    if error.errno!=errno.ENODATA: raise
+                    need(acl not in attrs,'acl-missing')
+                else:
+                    need(attrs.get(acl)==sha(access),'acl-read-drift')
+                need(identity(os.fstat(fd))==rows[path]['identity']==identity(os.lstat(path)),'metadata-read-drift')
+                rows[path]['xattrsSha256']=sha(canonical(attrs))
+            finally: os.close(fd)`;
+  return Buffer.from(source.replace(capture, capture + metadata));
+}
+
+function verifiedGraph(host) {
+  const graph = host?.sourceGraph;
+  need(graph && typeof graph === 'object' && !Array.isArray(graph), 'missing-configuration-graph');
+  need(hash64(host.liveConfigSha256) && host.adaptedConfigSha256 === host.liveConfigSha256, 'configuration-routing');
+  // The host emits sorted compact UTF-8 JSON. Locale sorting changes its digest.
+  const files = Object.keys(graph).sort((a,b) => Buffer.compare(Buffer.from(a), Buffer.from(b)));
+  need(files.length > 0, 'empty-configuration-graph');
+  const rows = files.map(file => {
+    const row = graph[file], id = row?.identity;
+    const pinned = timestampOnlyPathPins.has(hash(file));
+    const fields = pinned ? 'identity|sha256|xattrsSha256' : 'identity|sha256';
+    need(file.startsWith('/') && hash64(row?.sha256) && (!pinned || hash64(row.xattrsSha256)) &&
+      Object.keys(row).sort().join('|') === fields,
+      'configuration-file-fields');
+    need(Array.isArray(id) && id.length === 9 &&
+      [0,1,6,7].every(i => typeof id[i] === 'string' && /^(0|[1-9]\d*)$/.test(id[i])) &&
+      [2,3,4,5].every(i => Number.isSafeInteger(id[i]) && id[i] >= 0) && id[8] === 1,
+      'configuration-file-identity');
+    return [file, {identity: id, sha256: row.sha256, ...(pinned ? {xattrsSha256:row.xattrsSha256} : {})}];
+  });
+  const raw = JSON.stringify(Object.fromEntries(rows));
+  need(hash(raw) === host.sourceGraphSha256, 'configuration-graph-digest');
+  return {files, raw};
+}
+
+export function verifiedInstallationBracket(frozen, installed, first, second, migration, expected, reason) {
+  const prior = verifiedGraph(installed), fresh = verifiedGraph(first.host);
+  need(installed.liveConfigSha256 === first.host.liveConfigSha256, 'installed-routing-drift');
+  const original = bracketFor(frozen, first, migration);
+  if (second) {
+    const next = verifiedGraph(second.host);
+    need(first !== second && first.host !== second.host && fresh.raw === next.raw &&
+      first.host.liveConfigSha256 === second.host.liveConfigSha256, 'live-configuration-drift');
+    need(canonical(original) === canonical(bracketFor(frozen, second, migration)), reason);
+  }
+
+  let bracket = original, changedFiles = 0;
+  if (prior.raw !== fresh.raw) {
+    need(second && JSON.stringify(prior.files) === JSON.stringify(fresh.files), 'configuration-pair-required');
+    for (const file of prior.files) {
+      const before = installed.sourceGraph[file], after = first.host.sourceGraph[file];
+      if (canonical(before) === canonical(after)) continue;
+      const identity = before.identity.slice();
+      identity.splice(6, 2, after.identity[6], after.identity[7]);
+      need(timestampOnlyPathPins.has(hash(file)) && before.sha256 === after.sha256 &&
+        before.xattrsSha256 === after.xattrsSha256 &&
+        JSON.stringify(identity) === JSON.stringify(after.identity), 'installed-configuration-drift');
+      changedFiles++;
+    }
+    need(changedFiles > 0 && changedFiles <= timestampOnlyPathPins.size, 'configuration-change-count');
+    // Compare all other components against the signed installation. No host or
+    // stored proof is modified. Each live digest was checked before this step.
+    const comparison = {...first, host: {...first.host, sourceGraphSha256: installed.sourceGraphSha256}};
+    bracket = bracketFor(frozen, comparison, migration);
+  }
+  need(canonical(bracket) === canonical(expected), reason);
+  return {bracket, changedFiles};
+}
+// End of the installed configuration comparison.
