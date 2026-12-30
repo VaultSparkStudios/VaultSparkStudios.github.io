@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
   "simulated": false,
-  "leadSlug": "ai-agents-could-be-tasked-with-running-disinformation-drives",
+  "leadSlug": "when-ai-agents-call-south-korea-says-it-039",
   "stories": [
     {
       "slug": "niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining",
@@ -637,6 +637,132 @@
           "at": "2026-12-30T12:25:30.051Z",
           "calls": 6
         }
+      }
+    },
+    {
+      "slug": "when-ai-agents-call-south-korea-says-it-039",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "close",
+      "headline": "When AI Calls, Hang Up",
+      "hook": "South Korea says it's OK to hang up on AI agents",
+      "tldr": "South Korea allows hanging up on AI calls, except in emergencies, as the country plans to address AI agent liability next year",
+      "facts": [
+        {
+          "text": "By early December, the AI agent app Pickle alone had about 1.17 million weekly users, 50 times as many as in late October.",
+          "sourceUrl": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/"
+        },
+        {
+          "text": "A broader set of measures planned for next year will also address the legal status of AI agents and clarify who's liable for their actions.",
+          "sourceUrl": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/"
+        },
+        {
+          "text": "But if someone's life or physical safety is at risk, staff will take the call and route it immediately without verifying the caller's identity first.",
+          "sourceUrl": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "vera",
+          "direction": 0,
+          "horizon": 1,
+          "verdict": "fair",
+          "confidence": 0.8,
+          "position": "AI calls are a nuisance",
+          "sources": [
+            "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": -1,
+          "horizon": 2,
+          "verdict": "overhyped",
+          "confidence": 0.6,
+          "position": "AI calls will become common",
+          "sources": [
+            "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "vera",
+          "text": "One thing that might break in production is the AI agent's ability to handle emergency calls correctly, as the system will route them without verifying the caller's identity first."
+        },
+        {
+          "personaId": "rex",
+          "text": "You're going to see AI agents become a norm in customer service, and companies will need to adapt to this new technology."
+        }
+      ],
+      "memeLine": {
+        "text": "Hang up on AI, unless you're on fire",
+        "personaId": "vera"
+      },
+      "body": [
+        {
+          "voice": "vera",
+          "text": "The fact that South Korea is allowing people to hang up on AI calls, except in emergencies, raises concerns about the potential consequences of such interactions. For instance, what if someone's life is at risk, but the AI agent is not able to route the call correctly?"
+        },
+        {
+          "voice": "rex",
+          "text": "The growth of AI agent apps like Pickle is notable, with 1.17 million weekly users by early December. My bet: this technology will continue to evolve."
+        },
+        {
+          "voice": "vera",
+          "text": "However, as the country plans to address the legal status of AI agents and clarify who's liable for their actions next year, it's essential to consider the potential risks and consequences of this technology. A broader set of measures is needed to ensure that AI agents are used responsibly and safely."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2026-12-30--when-ai-agents-call-south-korea-says-it-039.png",
+        "scene": "A person answering a phone call from an AI agent, with a cityscape in the background The composition shows person answering phone call.",
+        "alt": "A person looking frustrated while talking to an AI agent on the phone The composition shows person answering phone call.",
+        "anchors": [
+          "AI agent app",
+          "weekly users",
+          "legal status"
+        ],
+        "relationships": [
+          {
+            "id": "ai-calls",
+            "subject": [
+              "person"
+            ],
+            "action": [
+              "answering"
+            ],
+            "object": [
+              "phone call"
+            ],
+            "evidenceAnchorRefs": [
+              "AI agent app"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "c253748d245f78094eeb846dc53143ab328d7181443af84b03d7d9b2a6fa2bdf",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.14
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "South Korean Ministry of Science and ICT",
+          "setup": "companies using AI agents to cut costs",
+          "payoff": "customers getting frustrated with AI agents and hanging up",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 2,
+        "at": "2026-12-30T18:22:10.673Z",
+        "route": "cloudflare-workers-ai-free"
       }
     }
   ]
