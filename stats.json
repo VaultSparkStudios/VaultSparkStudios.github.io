@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-29T23:06:46.584Z",
+  "generatedAt": "2026-12-30T00:07:24.146Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -31,10 +31,10 @@
     {
       "id": "public-projects",
       "label": "Public projects",
-      "value": 26,
+      "value": 25,
       "unitOrDenominator": "public portfolio projects",
       "period": "current snapshot",
-      "computedAt": "2026-12-29T03:58:47.905Z",
+      "computedAt": "2026-12-29T07:24:13.709Z",
       "source": "/api/ecosystem-state.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/ecosystem-state.json",
@@ -43,16 +43,16 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-29T03:58:47.905Z",
+      "observedThrough": "2026-12-29T07:24:13.709Z",
       "freshnessState": "fresh",
       "category": "portfolio",
       "format": "integer",
-      "interpretation": "11 are currently green and 12 yellow; private and sealed work is excluded."
+      "interpretation": "10 are currently green and 12 yellow; private and sealed work is excluded."
     },
     {
       "id": "sparked-projects",
       "label": "Sparked projects",
-      "value": 3,
+      "value": 2,
       "unitOrDenominator": "projects marked SPARKED",
       "period": "current snapshot",
       "computedAt": "2026-12-29T00:00:00.000Z",
@@ -69,7 +69,7 @@
       "category": "portfolio",
       "format": "integer",
       "smallCountOk": true,
-      "interpretation": "3 of 32 tracked initiatives are live and active; FORGE work is reported separately."
+      "interpretation": "2 of 31 tracked initiatives are live and active; FORGE work is reported separately."
     },
     {
       "id": "human-page-loads-30d",
@@ -178,7 +178,7 @@
       "value": 72,
       "unitOrDenominator": "percent of proof feeds fresh",
       "period": "current proof snapshot",
-      "computedAt": "2026-12-29T23:06:46.584Z",
+      "computedAt": "2026-12-30T00:07:24.146Z",
       "source": "/api/status-proof.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/status-proof.json",
@@ -187,7 +187,7 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-29T23:06:46.584Z",
+      "observedThrough": "2026-12-30T00:07:24.146Z",
       "freshnessState": "fresh",
       "category": "trust",
       "format": "percent",
@@ -227,14 +227,14 @@
       "source": "/api/public-status.json",
       "computedAt": "2026-12-29T00:00:00.000Z",
       "values": {
-        "sparked": 3,
+        "sparked": 2,
         "forge": 23,
         "vaulted": 4
       }
     },
     "proofFreshness": {
       "source": "/api/status-proof.json",
-      "computedAt": "2026-12-29T23:06:46.584Z",
+      "computedAt": "2026-12-30T00:07:24.146Z",
       "values": {
         "fresh": 13,
         "stale": 5,

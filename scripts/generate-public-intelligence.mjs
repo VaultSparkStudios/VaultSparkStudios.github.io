@@ -6,7 +6,7 @@ import { buildPublicContracts } from './lib/public-intelligence-contracts.mjs';
 import { matchesProjectSlug, normalizeProjectSlug, readPortfolioEvents } from './lib/public-activity.mjs';
 import { portfolioTotalFromRegistry } from './lib/project-activity.mjs';
 import { readAvailability } from './lib/public-availability.mjs';
-import { loadContract, storefrontEntry } from './lib/storefront-contract.mjs';
+import { isExcludedProject, loadContract, storefrontEntry } from './lib/storefront-contract.mjs';
 
 const root = process.cwd();
 const projectStatusPath = path.join(root, 'context', 'PROJECT_STATUS.json');
@@ -25,7 +25,7 @@ const outputTargets = [
 ];
 
 // Portfolio scale is derived from the in-repo registry mirror
-// (studio-hub/src/data/studioRegistry.js PROJECTS.length) via
+// (studio-hub/src/data/studioRegistry.js, excluding withdrawn listings) via
 // portfolioTotalFromRegistry() in lib/project-activity.mjs. It used to be a
 // hand-kept literal (27) that could silently drift from the registry. The in-repo
 // mirror is the source, not the sibling studio-ops registry: CI never checks
@@ -57,7 +57,6 @@ const CATALOG_NOTES = {
   'sparkraid': 'Every tip is an event.',
   'syntha': 'AI-accepted music, with rights made clear.',
   'obelisk': 'Trust and capability for the AI era.',
-  'scriptorium': 'Where the studio’s worlds get written.',
   'atlas': 'The foundation that carries the ecosystem.',
   'voidfall-companion': 'A companion app for readers of the Voidfall saga. In development.',
   'envolt': 'An email platform. In development.',
@@ -92,7 +91,6 @@ const CATALOG_CATEGORIES = {
   'sparkraid': 'Creator Economy',
   'syntha': 'Music Platform',
   'obelisk': 'Trust Protocol',
-  'scriptorium': 'Writing Studio',
   'atlas': 'AI Foundation',
   'voidfall-companion': 'Reader Companion',
   'envolt': 'Email Platform',
@@ -137,11 +135,7 @@ function progressForPhase(phase, vaultStatus) {
 // follows the studio focus list. check-storefront-contract compares this with the contract.
 const HERO_SPOTLIGHT = ['obelisk', 'vaultspark-discovery', 'statvault', 'mindframe', 'vorn'];
 
-async function loadRegistryCatalog() {
-  const registryUrl = pathToFileURL(
-    path.join(process.cwd(), 'studio-hub', 'src', 'data', 'studioRegistry.js')
-  ).href;
-  const { PROJECTS } = await import(registryUrl);
+function loadRegistryCatalog(projects) {
   const storefront = loadContract(process.cwd());
   const catalog = [];
   // PRIVACY (CANON-028): catalog entries carry NO work-recency evidence. They
@@ -150,7 +144,7 @@ async function loadRegistryCatalog() {
   // rendered as dated last-touched / quiet-since lines — a public record
   // of when a private individual was working. Status and progress come from the
   // registry and carry no timing; keep it that way.
-  for (const project of PROJECTS) {
+  for (const project of projects) {
     if (!project || !project.id) continue;
     if (project.id === 'website') continue; // this very site
     // Visibility and status come from the Studio Ops storefront contract. A project it does
@@ -192,7 +186,9 @@ async function loadRegistryCatalog() {
   return catalog;
 }
 
-const CATALOG = await loadRegistryCatalog();
+const registryModule = await import(pathToFileURL(path.join(root, 'studio-hub', 'src', 'data', 'studioRegistry.js')).href);
+const publishableRegistry = registryModule.PROJECTS.filter((p) => !isExcludedProject(p));
+const CATALOG = loadRegistryCatalog(publishableRegistry);
 
 const checkMode = process.argv.includes('--check');
 
@@ -452,8 +448,7 @@ const pulse = {
   shipped,
 };
 
-const registryModule = await import(pathToFileURL(path.join(process.cwd(), 'studio-hub', 'src', 'data', 'studioRegistry.js')).href);
-const normalizedActivity = buildNormalizedActivity(registryModule.PROJECTS || []);
+const normalizedActivity = buildNormalizedActivity(publishableRegistry);
 const contracts = await buildPublicContracts(runtimePack, projectStatus, pulse, CATALOG, normalizedActivity);
 const availability = readAvailability(root);
 contracts.websitePublic.availability = availability;
@@ -704,7 +699,7 @@ const publicPulse = {
   next: [],
   shipped: pulse.shipped,
 };
-const PORTFOLIO_TOTAL = portfolioTotalFromRegistry(registryModule.PROJECTS);
+const PORTFOLIO_TOTAL = portfolioTotalFromRegistry(publishableRegistry);
 
 const payload = {
   schemaVersion: '1.2',
@@ -778,7 +773,7 @@ const payload = {
         const reg = JSON.parse(fs.readFileSync(regPath, 'utf8'));
         const list = Array.isArray(reg) ? reg : (reg.projects || []);
         const dates = list
-          .filter((p) => p && p.estimatedRevealAt && (p.vaultStatus === 'SEALED' || p.sealed === true))
+          .filter((p) => p && !isExcludedProject(p) && p.estimatedRevealAt && (p.vaultStatus === 'SEALED' || p.sealed === true))
           .map((p) => p.estimatedRevealAt)
           .sort();
         return dates[0] || null;

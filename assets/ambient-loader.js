@@ -188,9 +188,7 @@
       // S356: The Desk wire strip — swaps the newest Desk headline into the
       // server-rendered, fixed-height slot at the bottom of .site-header
       // (propagate-nav buildNav). Skips portals/admin/api, /news/<date>/ article
-      // pages (the reader is already on the Desk), [data-no-strip] pages, pages
-      // without the slot, and <=430px where the strip is display:none — no fetch
-      // for a surface nobody can see. The static fallback link stays everywhere.
+      // pages, explicit opt-outs and pages without a news slot.
       src: '/assets/desk-wire.js',
       when: function () {
         var p = location.pathname || '/';
@@ -198,8 +196,7 @@
         if (/^\/news\/\d{4}-\d{2}-\d{2}\//.test(p)) return false;
         if (document.documentElement.hasAttribute('data-no-strip')) return false;
         if (document.body && document.body.hasAttribute('data-no-strip')) return false;
-        if (!document.querySelector('.site-header [data-desk-wire]')) return false;
-        return !(window.matchMedia && window.matchMedia('(max-width: 430px)').matches);
+        return !!document.querySelector('.site-header [data-desk-wire]');
       },
       idle: true
     },
@@ -214,14 +211,13 @@
       idle: true
     },
     {
-      // S210 #2: returning-visitor signal strip — voice-driven changelog headlines
-      // "What sparked since your last visit" on the homepage for ≥2 visits.
-      // Additive to the digest (count vs narrative); homepage-only; idle-loaded.
+      // One eligible studio update on return. The close button and the
+      // article link both remember the reader's choice.
       src: '/assets/returning-signal-strip.js',
       when: function () {
         try {
           var p = (window.location.pathname || '/').replace(/\/?$/, '/');
-          return p === '/' && parseInt(localStorage.getItem('vs_visit_count') || '0', 10) >= 2;
+          return p === '/' && Number(localStorage.getItem('vs_visit_count')) >= 1;
         } catch (_) { return false; }
       },
       idle: true

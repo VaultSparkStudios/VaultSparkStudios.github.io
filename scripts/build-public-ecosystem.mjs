@@ -30,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
 import { composeReading, readFreshSignals, normalizeHealth, checkReadings } from './lib/public-ignis-reading.mjs';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -80,7 +81,7 @@ const LEAK = /\bS\d{2,3}\b|goal[\s-]*chain|\/(start|audit|implement|closeout)\b|
 function isPublic(p) {
   const aud = String(p.audience || '').toLowerCase();
   const status = String(p.vaultStatus || '').toLowerCase();
-  if (status === 'vaulted' || p.sealed) return false;
+  if (status === 'vaulted' || p.sealed || isExcludedProject(p)) return false;
   return aud.startsWith('public');
 }
 
@@ -141,7 +142,7 @@ function sanitizeProject(p, publicNote, catalogEntry = null) {
 const RECENCY_KEYS = ['lastUpdated', 'staleDays', 'ignisLastComputed', 'lastActivityAt', 'lastCommitAt', 'updatedAt'];
 
 function build(srcJson, publicCatalog, readingCtx = {}) {
-  const byId = new Map((publicCatalog || []).map((c) => [c.id, c]));
+  const byId = new Map((publicCatalog || []).filter((c) => !isExcludedProject(c)).map((c) => [c.id, c]));
   const catalogFor = (slug) => byId.get(PI_ALIAS[slug] || slug) || null;
   const publicProjects = (srcJson.projects || []).filter(isPublic)
     .map((p) => sanitizeProject(p, (catalogFor(p.slug) || {}).note || '', catalogFor(p.slug)))
@@ -263,7 +264,9 @@ if (CHECK) {
   const errs = [];
   if (!art.publicSafe) errs.push('publicSafe flag missing/false');
   if (!Array.isArray(art.projects)) errs.push('projects[] missing');
+  if (Object.keys(art.rankBaseline?.scores || {}).some(isExcludedProject)) errs.push('withheld project in historical scores');
   for (const p of art.projects || []) {
+    if (isExcludedProject(p)) errs.push('withheld project in public feed');
     if (String(p.vaultStatus || '').toLowerCase() === 'vaulted') errs.push(`sealed/VAULTED project leaked: ${p.slug}`);
     if (p.blockerCount) errs.push(`internal blockerCount leaked: ${p.slug}`);
     if ('blockers' in p || 'stagingUrl' in p) errs.push(`internal field leaked: ${p.slug}`);
@@ -314,12 +317,13 @@ const scoresOf = (art) => Object.fromEntries((art?.projects || []).map((p) => [p
 const rankBaseline = existing && existing.generatedAt === srcJson.generatedAt && existing.rankBaseline?.scores
   ? existing.rankBaseline
   : (existing ? { generatedAt: existing.generatedAt || null, scores: scoresOf(existing) } : null);
-const prevScores = new Map(Object.entries(rankBaseline?.scores || {}));
+// A historical score key is a public listing, too, even on a same-generation rebuild.
+const prevScores = new Map(Object.entries(rankBaseline?.scores || {}).filter(([slug]) => !isExcludedProject(slug)));
 let dirs = new Map();
 try { dirs = new Map((JSON.parse(fs.readFileSync(REGISTRY, 'utf8')).projects || []).map((p) => [p.slug, p.localPath ? path.resolve(OPS_ROOT, '..', path.basename(String(p.localPath).replace(/\\/g, '/'))) : null])); } catch { /* none */ }
 let publicCatalog = [];
 try { publicCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'api', 'public-intelligence.json'), 'utf8')).catalog || []; } catch { /* none */ }
 const artifact = build(srcJson, publicCatalog, { prevScores, signalsFor: (slug) => readFreshSignals(dirs.get(slug)) });
-if (rankBaseline) artifact.rankBaseline = rankBaseline;
+if (rankBaseline) artifact.rankBaseline = { ...rankBaseline, scores: Object.fromEntries(prevScores) };
 fs.writeFileSync(OUT, JSON.stringify(artifact, null, 2) + '\n');
 console.log(`build-public-ecosystem -> api/ecosystem-state.json (${artifact.projects.length} public projects, sealed/internal excluded; source ${path.relative(ROOT, source.p)} @ ${srcJson.generatedAt})`);

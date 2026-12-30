@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const ROOT = process.cwd();
 const CHECK = process.argv.includes('--check');
@@ -10,10 +11,10 @@ const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8
 const stable = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
 export function deriveEcosystemStats({ analytics, ecosystem }) {
-  const analyticsBySlug = new Map(analytics.projects.map((project) => [project.slug, project]));
+  const analyticsBySlug = new Map(analytics.projects.filter((p) => !isExcludedProject(p)).map((project) => [project.slug, project]));
   const unavailableAudience = { available: false, reason: 'No mapped production Web Analytics host was observed.' };
   const unavailableInfrastructure = { available: false, reason: 'No registered zone traffic was observed.' };
-  const projects = ecosystem.projects.map((publicProject) => {
+  const projects = ecosystem.projects.filter((p) => !isExcludedProject(p)).map((publicProject) => {
     const project = analyticsBySlug.get(publicProject.slug);
     return {
       slug: publicProject.slug,
@@ -24,12 +25,12 @@ export function deriveEcosystemStats({ analytics, ecosystem }) {
       liveUrl: publicProject.liveUrl,
       measurementState: project?.measurementState || 'unobserved',
       zones: project?.zones || [],
-      hostsMeasured: project?.hostsMeasured || [],
+      hostsMeasured: (project?.hostsMeasured || []).filter((host) => !isExcludedProject(host)),
       audience30: project?.windows.thirty.audience || unavailableAudience,
       infrastructure30: project?.windows.thirty.infrastructure || unavailableInfrastructure,
     };
   });
-  const totalPublic = ecosystem.studioTotals.publicProjects;
+  const totalPublic = projects.length;
   const measuredAudience = projects.filter((project) => project.audience30.available).length;
   const measuredEdge = projects.filter((project) => project.infrastructure30.available).length;
   return {
@@ -55,6 +56,8 @@ export function deriveEcosystemStats({ analytics, ecosystem }) {
     },
     coverage: {
       ...analytics.coverage,
+      ...(Array.isArray(analytics.coverage.unmappedHosts30)
+        ? { unmappedHosts30: analytics.coverage.unmappedHosts30.filter((host) => !isExcludedProject(host)) } : {}),
       publicProjects: totalPublic,
       audienceProjectCoveragePct: totalPublic ? Math.round(measuredAudience / totalPublic * 100) : 0,
       edgeProjectCoveragePct: totalPublic ? Math.round(measuredEdge / totalPublic * 100) : 0,

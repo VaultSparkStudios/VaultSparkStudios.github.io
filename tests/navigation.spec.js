@@ -6,7 +6,7 @@ const path = require('path');
 // leaves the Games nav and footer, exactly as propagate-nav's deriveGameNav() renders them.
 const hasGamePage = (slug) => fs.existsSync(path.join(__dirname, '..', 'games', slug, 'index.html'));
 
-for (const width of [1280, 1366, 1440, 1450, 1451, 1920]) {
+for (const width of [1232, 1280, 1366, 1440, 1450, 1451, 1536, 1920]) {
  for (const theme of ['dark', 'light', 'ambient', 'warm', 'cool', 'lava', 'high-contrast']) {
   test(`Desktop header keeps every control inside its container at ${width}px · ${theme}`, async ({ page }, testInfo) => {
     test.setTimeout(45000);
@@ -34,14 +34,26 @@ for (const width of [1280, 1366, 1440, 1450, 1451, 1920]) {
           const r = el.getBoundingClientRect();
           return { label: (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 40), width: r.width, middle: r.top + r.height / 2 };
         }).filter(item => item.width > 0);
-        return { left: bounds.left, right: bounds.right, width: bounds.width, controls, row,
+        const primary = [...nav.querySelectorAll('.nav-center > a:not(.nav-discovery), .nav-center > .nav-item > a')].map(el => {
+          const text = document.createRange();
+          text.selectNodeContents(el);
+          const glyphs = text.getBoundingClientRect(), box = el.getBoundingClientRect();
+          return { left: glyphs.left, right: glyphs.right, height: box.height, font: parseFloat(getComputedStyle(el).fontSize) };
+        });
+        return { left: bounds.left, right: bounds.right, width: bounds.width, controls, row, primary,
           groups: [...nav.querySelectorAll('.brand, .nav-center, .nav-right, .theme-picker')].map(el => {
             const r = el.getBoundingClientRect(), s = getComputedStyle(el);
             return { className: el.className, left: r.left, right: r.right, width: r.width, gap: s.gap, font: s.font };
           }) };
       });
       await testInfo.attach('header-geometry.json', { body: Buffer.from(JSON.stringify({ viewportWidth: width, theme, ...geometry })), contentType: 'application/json' });
-      expect(geometry.width).toBe(Math.min(width - 32, 1420));
+      expect(geometry.width).toBe(Math.min(width - 32, 1520));
+      expect(geometry.primary).toHaveLength(7);
+      for (const [i, item] of geometry.primary.entries()) {
+        expect(item.font).toBeGreaterThanOrEqual(width >= 1451 ? 16 : 14);
+        expect(item.height).toBeGreaterThanOrEqual(44);
+        if (i) expect(item.left - geometry.primary[i - 1].right).toBeGreaterThanOrEqual(10);
+      }
       expect(geometry.row.length).toBeGreaterThan(7);
       const middle = geometry.row[0].middle;
       for (const item of geometry.row) expect(Math.abs(item.middle - middle), `${theme}: ${item.label} is on the first row`).toBeLessThan(12);
@@ -95,6 +107,58 @@ test('Anonymous header rank cue and tooltip have readable contrast in light them
   expect.soft(ratios.ring, 'anonymous rank ring contrast').toBeGreaterThanOrEqual(3);
   expect.soft(ratios.tooltip, 'rank tooltip text contrast').toBeGreaterThanOrEqual(4.5);
 });
+
+test('The Desk keeps a readable headline and a direct subscription target on phones and tablets', async ({ page }) => {
+  await page.goto(BASE + '/');
+  const subscribe = page.locator('.desk-wire__subscribe');
+  await expect(subscribe).toHaveAccessibleName('Subscribe to The Desk');
+  const href = '/dispatch/#dispatch-h-dispatch-page';
+  await expect(subscribe).toHaveAttribute('href', href);
+  for (const width of [1024, 981, 768, 641, 640, 430, 390, 360, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const picker = page.locator('#theme-picker-btn');
+    if (width > 640) {
+      await expect(picker.locator('.theme-picker-label')).toBeVisible();
+      await expect(picker.locator('.theme-picker-arrow')).toBeVisible();
+      await expect(picker).toHaveCSS('width', '92px');
+    } else await expect(picker).toBeHidden();
+    const result = await page.locator('.desk-wire').evaluate(wire => {
+      const boxes = ['brand', 'headline', 'subscribe'].map(name => wire.querySelector('.desk-wire__' + name).getBoundingClientRect());
+      const [brand, headline, action] = boxes;
+      return {
+        height: action.height, text: headline.width,
+        fits: brand.left >= 0 && brand.right <= headline.left && headline.right <= action.left &&
+          action.right <= document.documentElement.clientWidth && wire.scrollWidth <= wire.clientWidth,
+      };
+    });
+    expect(result.fits, 'The Desk at ' + width + 'px').toBe(true);
+    expect(result.height).toBeGreaterThanOrEqual(44);
+    expect(result.text).toBeGreaterThan(60);
+  }
+  await subscribe.click();
+  await expect(page).toHaveURL(new URL(href, BASE).href);
+  await expect(page.locator('[data-desk-dispatch="dispatch-page"] input[type="email"]')).toBeVisible();
+});
+
+for (const route of ['/atlas/', '/membership/', '/invite/', '/evidence/', '/pathways/', '/stats/ecosystem/', '/vault/tombstones/']) {
+  test('Mobile menu opens and returns keyboard focus on ' + route, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(BASE + route, { waitUntil: 'load' });
+    const trigger = page.locator('#hamburger');
+    const nav = page.locator('#nav-menu');
+    await trigger.press('Enter');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav).toBeVisible();
+    await expect(nav.locator(':focus')).toHaveCount(1);
+    const projects = nav.locator('.nav-item > a[href="/projects/"]');
+    await projects.click();
+    await expect(projects).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav.locator('.nav-dropdown a[href="/projects/veilos/"]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(nav).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+}
 
 test.describe('Site navigation', () => {
   test.describe.configure({ mode: 'serial' });

@@ -27,6 +27,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -138,7 +139,8 @@ function primaryLabel(item, hasLive, featured) {
 // auto-rank. With NO spotlight in the feed, behaviour is identical to the original
 // auto-rank — a pure, backward-compatible fallback. COUNTS are always the true
 // catalog-wide live/forge/total totals, unaffected by curation (no lying surface).
-export function planPortfolio(catalog) {
+export function planPortfolio(entries) {
+  const catalog = entries.filter((p) => !isExcludedProject(p));
   const live = catalog.filter((c) => c.status === 'SPARKED');
   const forge = catalog.filter((c) => c.status === 'FORGE');
   const vaulted = catalog.filter((c) => c.status === 'VAULTED');

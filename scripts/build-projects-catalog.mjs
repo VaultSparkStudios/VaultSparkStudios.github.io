@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderProjectIdentity } from './lib/project-card-identities.mjs';
-import { profileDirFor } from './lib/storefront-contract.mjs';
+import { isExcludedProject, profileDirFor } from './lib/storefront-contract.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE = path.join(ROOT, 'projects', 'index.html');
@@ -33,7 +33,7 @@ const STATUS_BADGE = { sparked: '🔥 Sparked', forge: '⚒️ Forge', vaulted: 
 const STATUS_ARIA = { sparked: 'Sparked', forge: 'In The Forge', vaulted: 'Vaulted' };
 
 export function isCatalogProject(project) {
-  return project && project.type !== 'game' && project.id !== 'mindframe';
+  return project && project.type !== 'game' && project.id !== 'mindframe' && !isExcludedProject(project);
 }
 
 function defaultExists(rel) {
@@ -41,6 +41,7 @@ function defaultExists(rel) {
 }
 
 export function routeFor(project, exists = defaultExists) {
+  if (isExcludedProject(project)) return null;
   const local = '/projects/' + profileDirFor(project.id) + '/';
   return exists(local.slice(1) + 'index.html') ? local : (project.deployedUrl || null);
 }
@@ -55,7 +56,7 @@ export function offRegistryPages(catalog, root = ROOT) {
   const dir = path.join(root, 'projects');
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (!entry.isDirectory() || entry.name.startsWith('.') || listed.has(entry.name)) continue;
+    if (!entry.isDirectory() || entry.name.startsWith('.') || listed.has(entry.name) || isExcludedProject(entry.name)) continue;
     const page = path.join(dir, entry.name, 'index.html');
     if (!fs.existsSync(page)) continue;
     const html = fs.readFileSync(page, 'utf8');
@@ -83,9 +84,10 @@ export function renderCatalog(catalog, { extraPages = [], exists = defaultExists
       + '<p>' + esc(project.note || 'A VaultSpark Studios initiative.') + '</p>'
       + '<div class="project-card-actions">' + action + '</div></div></article>';
   }).join('\n');
-  const extras = extraPages.length
-    ? '\n<p class="projects-also" data-registry-off-catalog="' + extraPages.length + '">Also on file: '
-      + extraPages.map((p) => '<a href="' + esc(p.href) + '">' + esc(p.name) + '</a>').join(' &middot; ')
+  const publicExtras = extraPages.filter((p) => !isExcludedProject(p));
+  const extras = publicExtras.length
+    ? '\n<p class="projects-also" data-registry-off-catalog="' + publicExtras.length + '">Also on file: '
+      + publicExtras.map((p) => '<a href="' + esc(p.href) + '">' + esc(p.name) + '</a>').join(' &middot; ')
       + '</p>'
     : '';
   return CATALOG_START
@@ -102,10 +104,12 @@ export function injectCatalog(html, block) {
 }
 
 function selfTest() {
+  const withdrawn = { id: 'scriptorium', name: 'The Scriptorium', type: 'tool', status: 'SPARKED' };
   const rendered = renderCatalog(
-    [{ id: 'x', name: 'X', type: 'tool', status: 'FORGE', note: '<safe>', deployedUrl: null }, { id: 'g', name: 'G', type: 'game', status: 'FORGE' }],
-    { extraPages: [{ href: '/projects/y/', name: 'Y' }], exists: () => false },
+    [{ id: 'x', name: 'X', type: 'tool', status: 'FORGE', note: '<safe>', deployedUrl: null }, { id: 'g', name: 'G', type: 'game', status: 'FORGE' }, withdrawn],
+    { extraPages: [{ href: '/projects/y/', name: 'Y' }, { href: '/projects/scriptorium/', name: 'Old link' }], exists: () => false },
   );
+  if (/scriptorium/i.test(rendered) || !rendered.includes('data-registry-off-catalog="1"') || routeFor(withdrawn, () => true)) throw new Error('withdrawn projects must not return via stale cards, profiles or extra links');
   if (!rendered.includes('&lt;safe&gt;') || rendered.includes('>G<') || !rendered.includes('data-registry-project-count="1"')) throw new Error('catalog filter/escaping contract failed');
   if (!rendered.includes('id="projects-grid"')) throw new Error('catalog grid must carry id="projects-grid" so the status filter drives it');
   if (!rendered.includes('Also on file: <a href="/projects/y/">Y</a>')) throw new Error('off-registry pages must render as a status-free link row');

@@ -2,9 +2,9 @@
 // check-critical-shell-geometry.mjs — guards first-paint geometry that prevents
 // async stylesheet CLS regressions on desktop/tablet/mobile shells.
 //
-// S356: also guards The Desk wire strip — a fixed 36px slot rendered as the last
+// S356: also guards The Desk wire strip — a fixed 44px slot rendered as the last
 // child of .site-header by propagate-nav buildNav. Its height, fixed label basis,
-// flex:1 headline and <=430px hide must exist in BOTH the critical shell and
+// flexible headline and compact phone label must exist in both the critical shell and
 // style.css, the drawer must be offset below it, and buildNav must still render
 // the static slot. Any one of those missing turns a zero-CLS strip into a shift.
 
@@ -15,9 +15,17 @@ import { resolve } from 'node:path';
 const ROOT = process.cwd();
 const SELF_TEST = process.argv.includes('--self-test');
 // Keeps every primary link on one row when the visitor's system font is wide.
-const ROW_CONTRACT = '.site-header .container{width:min(calc(100% - 2rem),1420px)}.site-header .nav-center>a:not(.nav-discovery),.site-header .nav-center>.nav-item>a{padding-inline:.1rem}.site-header .nav-center>.nav-item>a{gap:.2rem}.site-header .nav-center .caret{font-size:.55rem}';
-const WIDE_HEADER_CONTRACT = '@media(min-width:1451px){.site-header .nav-center a{font-size:.875rem}.site-header .brand small{display:block}.site-header .brand .brand-suffix{display:inline}}';
+const NAV_SIZE = '@media(min-width:1025px){.nav{gap:.8rem}.nav-center{gap:.25rem}.nav-right{gap:.45rem}.nav-center>a,.nav-center>.nav-item>a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.6rem}}';
+const PHONE_DESK = '@media(max-width:640px){.desk-wire__inner{gap:.5rem}.desk-wire__brand,.desk-wire__label{flex-basis:5rem}.desk-wire__short{display:inline}.desk-wire__label [data-desk-wire-label],.desk-wire__cta,.desk-wire__long{display:none}.desk-wire__link,.desk-wire__subscribe{font-size:.8125rem}.desk-wire__button{gap:.3rem;padding-inline:.55rem}}';
+const ROW_CONTRACT = '.site-header .container{width:min(calc(100% - 2rem),1520px)}.site-header .nav-center{min-width:0;max-width:54rem;justify-content:space-evenly;flex-wrap:wrap}.site-header .nav-center>a:not(.nav-discovery),.site-header .nav-center>.nav-item>a{padding-inline:.35rem}.site-header .nav-center>.nav-item>a{gap:.26rem}.site-header .nav-center .caret{font-size:.57rem}';
+const WIDE_HEADER_CONTRACT = '@media(min-width:1451px){.site-header .nav-center a{font-size:1rem}.site-header .brand small{display:block}.site-header .brand .brand-suffix{display:inline}}';
 const normalizeCss = value => String(value || '').replace(/\s+/g, '').replace(/;}/g, '}');
+
+function hasPhoneDesk(css) {
+  const normalized = normalizeCss(css);
+  return normalized.includes(normalizeCss(PHONE_DESK)) &&
+    !/\.desk-wire\{[^}]*display:none|--desk-wire-height:0(?:px)?[;}]/.test(normalized);
+}
 
 function paletteCompactRule(source = '') {
   const match = source.match(/@media\s*\(min-width:\s*1025px\)\s*and\s*\(max-width:\s*1450px\)/);
@@ -75,12 +83,12 @@ const REQUIRED_CRITICAL_PATTERNS = [
   // overflowed and pushed .nav-right 71.1px right of its settled x — measured
   // on the async-CSS routes (/ and /status/) as a ~0.0021 shift naming
   // .nav-right as a source even though its own width never changed.
-  { id: 'desktop-nav-compaction', pattern: /@media\(min-width:1025px\)\{\.nav\{gap:\.6rem\}\.nav-center\{gap:\.1rem\}\.nav-right\{gap:\.35rem\}\.nav-center>a,\.nav-center>\.nav-item>a\{padding-inline:\.2rem\}\}/ },
+  { id: 'desktop-nav-compaction', pattern: { test: value => value.includes(NAV_SIZE) } },
   { id: 'desktop-brand-fit', pattern: /@media\(min-width:1025px\)\{\.site-header \.brand small,\.site-header \.brand \.brand-suffix\{display:none\}\}/ },
-  { id: 'desk-wire-height-reservation', pattern: /\.desk-wire\{height:36px;overflow:hidden;/ },
+  { id: 'desk-wire-height-reservation', pattern: /\.desk-wire\{height:44px;overflow:hidden;/ },
   { id: 'desk-wire-label-fixed-basis', pattern: /\.desk-wire__label\{flex:0 0 9\.5rem;/ },
   { id: 'desk-wire-headline-flex-ellipsis', pattern: /\.desk-wire__headline\{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\}/ },
-  { id: 'desk-wire-mobile-hide', pattern: /@media\(max-width:430px\)\{\.desk-wire\{display:none\}\}/ },
+  { id: 'desk-wire-compact-row', pattern: { test: hasPhoneDesk } },
 ];
 
 const REQUIRED_STYLE_PATTERNS = [
@@ -88,10 +96,10 @@ const REQUIRED_STYLE_PATTERNS = [
     id: 'hero-ticker-full-css',
     pattern: /\.hero-ticker\s*\{[\s\S]*?min-height:\s*44px;[\s\S]*?display:\s*flex;[\s\S]*?align-items:\s*center;[\s\S]*?justify-content:\s*center;[\s\S]*?\}/,
   },
-  { id: 'desk-wire-height-full-css', pattern: /\.desk-wire\s*\{[^}]*?height:\s*36px;[^}]*?overflow:\s*hidden;/ },
+  { id: 'desk-wire-height-full-css', pattern: /\.desk-wire\s*\{[^}]*?height:\s*44px;[^}]*?overflow:\s*hidden;/ },
   { id: 'desk-wire-label-basis-full-css', pattern: /\.desk-wire__label\s*\{[^}]*?flex:\s*0 0 9\.5rem;/ },
-  { id: 'desk-wire-mobile-hide-full-css', pattern: /@media \(max-width: 430px\)\s*\{\s*\.desk-wire\s*\{\s*display:\s*none;\s*\}/ },
-  { id: 'desk-wire-drawer-offset', pattern: /body:has\(\.site-header \.desk-wire\) \.nav-center\.open\s*\{\s*top:\s*calc\(var\(--nav-height\) \+ 36px\);/ },
+  { id: 'desk-wire-compact-row-full-css', pattern: { test: hasPhoneDesk } },
+  { id: 'desk-wire-drawer-offset', pattern: /body:has\(\.site-header \.desk-wire\) \.nav-center\.open\s*\{\s*top:\s*calc\(var\(--nav-height\) \+ var\(--desk-wire-height\)\);/ },
   // S358. `.theme-picker` must claim the same 92px that `.nav-right::after`
   // reserves. style.css declared no basis, so routes generated without a
   // critical block (/news/) rendered an 81px picker into the 92px hole.
@@ -103,13 +111,14 @@ const REQUIRED_STYLE_PATTERNS = [
   { id: 'nav-right-tablet-reservation-full-css', pattern: /@media \(min-width: 721px\) and \(max-width: 1024px\)\s*\{\s*\.nav-right\s*\{\s*min-width:\s*145\.6px;/ },
   // The critical shell mirrors this block verbatim; if it is edited here and
   // not there, first paint diverges from the stylesheet again.
-  { id: 'desktop-nav-compaction-full-css', pattern: /@media \(min-width: 1025px\)\s*\{\s*\.nav \{ gap: 0\.6rem; \}\s*\.nav-center \{ gap: 0\.1rem; \}\s*\.nav-right \{ gap: 0\.35rem; \}\s*\.nav-center > a,\s*\.nav-center > \.nav-item > a \{ padding-inline: 0\.2rem; \}/ },
+  { id: 'desktop-nav-compaction-full-css', pattern: { test: value => normalizeCss(value).includes(normalizeCss(NAV_SIZE)) } },
   { id: 'desktop-brand-fit-full-css', pattern: /@media \(min-width: 1025px\)\s*\{\s*\.site-header \.brand small, \.site-header \.brand \.brand-suffix \{ display: none; \}\s*\}/ },
 ];
 
 const REQUIRED_NAV_PATTERNS = [
-  { id: 'desk-wire-static-slot', pattern: /<div class="desk-wire" data-desk-wire>[\s\S]{0,900}?<\/div>\n {4}<\/div>\n {2}<\/header>`;/ },
+  { id: 'desk-wire-static-slot', pattern: /<div class="desk-wire" data-desk-wire>[\s\S]{0,1500}?<\/div>\n {4}<\/div>\n {2}<\/header>`;/ },
   { id: 'desk-wire-no-js-fallback-link', pattern: /<a class="desk-wire__link" href="\/news\/" data-desk-wire-link/ },
+  { id: 'desk-wire-subscribe', pattern: /<a class="desk-wire__subscribe" href="\/dispatch\/#dispatch-h-dispatch-page" aria-label="Subscribe to The Desk">/ },
 ];
 
 const REQUIRED_MATRIX_PATTERNS = [
@@ -213,29 +222,29 @@ function collectFailures({ shellSource, styleSource, perfSource, membershipSourc
 }
 
 function runSelfTest() {
-  const compactHeaderCritical = "@media(min-width:1025px) and (max-width:1450px){.site-header .brand{gap:.45rem}.site-header .brand img{width:36px;height:36px}.site-header .brand>span{font-size:.9rem}.site-header .brand small{font-size:.6rem;letter-spacing:.04em}.site-header .nav{gap:.4rem}.site-header .nav-center a{font-size:.82rem;padding-inline:.25rem}.site-header .nav-right{gap:.35rem}.site-header .nav-signin{padding-inline:.35rem}}";
+  const compactHeaderCritical = "@media(min-width:1025px) and (max-width:1450px){.site-header .brand{gap:.5rem}.site-header .brand img{width:36px;height:36px}.site-header .brand>span{font-size:.96rem}.site-header .nav{gap:.6rem}.site-header .nav-center a{font-size:.9375rem}.site-header .nav-right{gap:.4rem}.site-header .nav-signin{padding-inline:.4rem}}";
   const wideHeaderCritical = WIDE_HEADER_CONTRACT;
   const rowCritical = ROW_CONTRACT;
-  const deskCritical = '.desk-wire{height:36px;overflow:hidden;border-top:1px solid var(--header-border)}.desk-wire__label{flex:0 0 9.5rem;display:inline-flex}.desk-wire__headline{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:430px){.desk-wire{display:none}}';
-  const navRightCritical = '.nav-icon-link{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:var(--muted);flex-shrink:0}.nav-signin{color:var(--muted);font-size:.88rem;font-weight:600;padding:.44rem .8rem;border-radius:8px;white-space:nowrap}.nav-right .vs-palette-loader-trigger{flex:0 0 86px}@media(max-width:640px){.nav-right{min-width:139.6px}}@media(min-width:641px) and (max-width:720px){.nav-right{min-width:241.2px}}@media(min-width:721px) and (max-width:1024px){.nav-right{min-width:145.6px}}@media(min-width:1025px){.nav{gap:.6rem}.nav-center{gap:.1rem}.nav-right{gap:.35rem}.nav-center>a,.nav-center>.nav-item>a{padding-inline:.2rem}}@media(min-width:1025px){.site-header .brand small,.site-header .brand .brand-suffix{display:none}}';
+  const deskCritical = '.desk-wire{height:44px;overflow:hidden;border-top:1px solid var(--header-border)}.desk-wire__label{flex:0 0 9.5rem;display:inline-flex}.desk-wire__headline{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' + PHONE_DESK;
+  const navRightCritical = '.nav-icon-link{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:var(--muted);flex-shrink:0}.nav-signin{color:var(--muted);font-size:.88rem;font-weight:600;padding:.44rem .8rem;border-radius:8px;white-space:nowrap}.nav-right .vs-palette-loader-trigger{flex:0 0 86px}@media(max-width:640px){.nav-right{min-width:139.6px}}@media(min-width:641px) and (max-width:720px){.nav-right{min-width:241.2px}}@media(min-width:721px) and (max-width:1024px){.nav-right{min-width:145.6px}}' + NAV_SIZE + '@media(min-width:1025px){.site-header .brand small,.site-header .brand .brand-suffix{display:none}}';
   const goodShell = "const CRITICAL_SHELL_CSS = '@media(max-width:1024px){.nav-center{display:none}.hamburger{display:flex}.nav-right{min-width:0}.nav-right::after{display:none}.nav-right .nav-signin,.nav-right .button.button-sm,.nav-right .nav-icon-link{display:none}}@media(min-width:641px) and (max-width:1024px){.container{padding-left:1.5rem;padding-right:1.5rem}}@media(max-width:768px){.brand small,.brand .brand-suffix{display:none}.brand>span{font-size:.85rem;letter-spacing:-.01em}.brand{gap:.45rem}.brand img{width:32px;height:32px}}.hero-ticker{min-height:44px;display:flex;align-items:center;justify-content:center}.theme-picker{position:relative;flex:0 0 92px;min-width:0}.theme-picker-btn{display:flex;width:100%;min-width:92px}.forge-letter{opacity:1}" + deskCritical + navRightCritical + compactHeaderCritical + rowCritical + wideHeaderCritical + "';\nconst emitted = `<style data-vs-critical-shell>${RESPONSIVE_CRITICAL_SHELL_CSS}</style>`;";
   const goodStyle = [
     '.hero-ticker { min-height: 44px; display: flex; align-items: center; justify-content: center; }',
-    '.desk-wire { height: 36px; overflow: hidden; }',
+    '.desk-wire { height: 44px; overflow: hidden; }',
     '.desk-wire__label { flex: 0 0 9.5rem; }',
-    '@media (max-width: 1024px) { body:has(.site-header .desk-wire) .nav-center.open { top: calc(var(--nav-height) + 36px); } }',
-    '@media (max-width: 430px) { .desk-wire { display: none; } }',
+    '@media (max-width: 1024px) { body:has(.site-header .desk-wire) .nav-center.open { top: calc(var(--nav-height) + var(--desk-wire-height)); } }',
+    PHONE_DESK,
     '.theme-picker { position: relative; flex: 0 0 92px; min-width: 0; }',
     '.theme-picker-btn { width: 100%; min-width: 92px; }',
     '.nav-right .vs-palette-loader-trigger { flex: 0 0 86px; }',
     '@media (max-width: 640px) { .nav-right { min-width: 139.6px; } }',
     '@media (min-width: 641px) and (max-width: 720px) { .nav-right { min-width: 241.2px; } }',
     '@media (min-width: 721px) and (max-width: 1024px) { .nav-right { min-width: 145.6px; } }',
-    '@media (min-width: 1025px) { .nav { gap: 0.6rem; } .nav-center { gap: 0.1rem; } .nav-right { gap: 0.35rem; }\n  .nav-center > a,\n  .nav-center > .nav-item > a { padding-inline: 0.2rem; } }',
+    NAV_SIZE,
     '@media (min-width: 1025px) { .site-header .brand small, .site-header .brand .brand-suffix { display: none; } }',
     compactHeaderCritical, rowCritical, wideHeaderCritical,
   ].join('\n');
-  const goodNav = 'return `<header class="site-header">\n    <div class="container nav"></div>\n    <div class="desk-wire" data-desk-wire>\n      <div class="container desk-wire__inner">\n        <a class="desk-wire__link" href="/news/" data-desk-wire-link>x</a>\n      </div>\n    </div>\n  </header>`;';
+  const goodNav = 'return `<header class="site-header">\n    <div class="container nav"></div>\n    <div class="desk-wire" data-desk-wire>\n      <div class="container desk-wire__inner">\n        <a class="desk-wire__link" href="/news/" data-desk-wire-link>x</a><a class="desk-wire__subscribe" href="/dispatch/#dispatch-h-dispatch-page" aria-label="Subscribe to The Desk">Subscribe</a>\n      </div>\n    </div>\n  </header>`;';
   const goodPerf = "const MATRIX_PROFILES = ['tablet:768x1024:dark:2200:250', 'tablet-light:768x1024:light:2400:250']; valueFor('--batch-size'); valueFor('--min-disk-mb');";
   const goodMembership = '<script src="/assets/membership-idle-loader.js" defer></script>';
   const badShell = "const CRITICAL_SHELL_CSS = '.hero-ticker{min-height:0}';";
@@ -243,8 +252,13 @@ function runSelfTest() {
 
   const goodFailures = collectFailures(base);
   const badFailures = collectFailures({ ...base, shellSource: badShell });
-  const noDeskShell = collectFailures({ ...base, shellSource: goodShell.replace('.desk-wire{height:36px;', '.desk-wire{') });
-  const noDrawerOffset = collectFailures({ ...base, styleSource: goodStyle.replace('+ 36px', '+ 0px') });
+  const noDeskShell = collectFailures({ ...base, shellSource: goodShell.replace('.desk-wire{height:44px;', '.desk-wire{') });
+  const noDrawerOffset = collectFailures({ ...base, styleSource: goodStyle.replace('+ var(--desk-wire-height)', '+ 0px') });
+  const hiddenNews = collectFailures({ ...base, styleSource: goodStyle + '@media (max-width: 430px){ .desk-wire{ display: none; } }' });
+  const hiddenBeforePaint = collectFailures({ ...base, shellSource: goodShell.replace(PHONE_DESK, '') });
+  const wrongForm = collectFailures({ ...base, navSource: goodNav.replace('#dispatch-h-dispatch-page', '#other') });
+  if (!wrongForm.includes('propagate-nav buildNav: missing desk-wire-subscribe')) throw new Error('self-test accepted a link to a different form');
+  if (!hiddenNews.includes('style.css: missing desk-wire-compact-row-full-css') || !hiddenBeforePaint.includes('critical-shell: missing desk-wire-compact-row')) throw new Error('self-test accepted hidden mobile news');
   const noSlot = collectFailures({ ...base, navSource: goodNav.replace('data-desk-wire>', '>') });
   const fallbackToOtherRoute = collectFailures({ ...base, navSource: goodNav.replace('href="/news/"', 'href="#"') });
 
@@ -271,8 +285,8 @@ function runSelfTest() {
   const unfilledPickerStyle = collectFailures({ ...base, styleSource: goodStyle.replace('.theme-picker-btn { width: 100%; min-width: 92px; }', '.theme-picker-btn { width: auto; min-width: 92px; }') });
   if (!uncappedPicker.includes('critical-shell: missing theme-picker-critical-slot') || !unfilledPicker.includes('critical-shell: missing theme-picker-button-fill')) throw new Error('self-test accepted an uncapped or unfilled critical theme slot');
   if (!uncappedPickerStyle.includes('style.css: missing theme-picker-slot-full-css') || !unfilledPickerStyle.includes('style.css: missing theme-picker-button-fill-full-css')) throw new Error('self-test accepted an uncapped or unfilled full theme slot');
-  const noCompaction = collectFailures({ ...base, shellSource: goodShell.replace('@media(min-width:1025px){.nav{gap:.6rem}.nav-center{gap:.1rem}.nav-right{gap:.35rem}.nav-center>a,.nav-center>.nav-item>a{padding-inline:.2rem}}', '') });
-  const noCompactionStyle = collectFailures({ ...base, styleSource: goodStyle.replace('padding-inline: 0.2rem', 'padding-inline: 0.8rem') });
+  const noCompaction = collectFailures({ ...base, shellSource: goodShell.replace(NAV_SIZE, '') });
+  const noCompactionStyle = collectFailures({ ...base, styleSource: goodStyle.replace('padding-inline:.6rem', 'padding-inline: 0.8rem') });
   if (!noCompaction.includes('critical-shell: missing desktop-nav-compaction')) throw new Error('self-test did not catch a critical shell missing the desktop nav compaction block');
   if (!noCompactionStyle.includes('style.css: missing desktop-nav-compaction-full-css')) throw new Error('self-test did not catch style.css losing the desktop nav compaction block');
   const noDesktopBrand = collectFailures({ ...base, shellSource: goodShell.replace('@media(min-width:1025px){.site-header .brand small,.site-header .brand .brand-suffix{display:none}}', '') });
@@ -290,15 +304,15 @@ function runSelfTest() {
   const baseOnlyEmission = collectFailures({ ...base, shellSource: goodShell.replaceAll('${RESPONSIVE_CRITICAL_SHELL_CSS}', '${CRITICAL_SHELL_CSS}') });
   if (!baseOnlyEmission.includes('critical-shell: composed CSS not consumed by every style emission')) throw new Error('self-test accepted base-only HTML style emission');
   const lateOnlyCompact = collectFailures({ ...base, shellSource: goodShell.replace(compactHeaderCritical, '') });
-  const changedCompactStyle = collectFailures({ ...base, styleSource: goodStyle.replace(compactHeaderCritical, compactHeaderCritical.replace('font-size:.82rem', 'font-size:.9rem')) });
-  const changedPaletteAuthority = collectFailures({ ...base, paletteSource: compactHeaderCritical.replace('font-size:.82rem', 'font-size:.9rem') });
+  const changedCompactStyle = collectFailures({ ...base, styleSource: goodStyle.replace(compactHeaderCritical, compactHeaderCritical.replace('font-size:.9375rem', 'font-size:.9rem')) });
+  const changedPaletteAuthority = collectFailures({ ...base, paletteSource: compactHeaderCritical.replace('font-size:.9375rem', 'font-size:.9rem') });
   if (!lateOnlyCompact.includes('critical-shell: palette header compaction diverges') || !changedCompactStyle.includes('style.css: palette header compaction diverges')) throw new Error('self-test accepted first-paint compaction drift');
   if (!changedPaletteAuthority.includes('critical-shell: palette header compaction diverges') || !changedPaletteAuthority.includes('style.css: palette header compaction diverges')) throw new Error('self-test ignored changed palette header authority');
   const noRowShell = collectFailures({ ...base, shellSource: goodShell.replace(rowCritical, '') });
-  const narrowRowStyle = collectFailures({ ...base, styleSource: goodStyle.replace(rowCritical, rowCritical.replace('1420px', '1200px')) });
+  const narrowRowStyle = collectFailures({ ...base, styleSource: goodStyle.replace(rowCritical, rowCritical.replace('1520px', '1200px')) });
   if (!noRowShell.includes('critical-shell: one-row header contract missing') || !narrowRowStyle.includes('style.css: one-row header contract missing')) throw new Error('self-test accepted a missing or narrowed one-row header');
   const noWideShell = collectFailures({ ...base, shellSource: goodShell.replace(wideHeaderCritical, '') });
-  const narrowWideStyle = collectFailures({ ...base, styleSource: goodStyle.replace(wideHeaderCritical, wideHeaderCritical.replace('.875rem', '.91rem')) });
+  const narrowWideStyle = collectFailures({ ...base, styleSource: goodStyle.replace(wideHeaderCritical, wideHeaderCritical.replace('1rem', '.91rem')) });
   const noWideBrandStyle = collectFailures({ ...base, styleSource: goodStyle.replace(wideHeaderCritical, wideHeaderCritical.replace('display:block', 'display:none')) });
   if (!noWideShell.includes('critical-shell: wide header contract missing') || !narrowWideStyle.includes('style.css: wide header contract missing') || !noWideBrandStyle.includes('style.css: wide header contract missing')) throw new Error('self-test accepted a missing or narrowed wide header variant');
   // Use producer-shaped fixtures; arbitrary fingerprint-looking URLs must fail.

@@ -2,7 +2,6 @@ const escapeHtml = value => String(value ?? '').replaceAll('&', '&amp;').replace
 
 // Decorative identity artwork. Product names, categories and status remain live text.
 const MARKS = {
-  scriptorium: '<path d="M280 62c-24-15-52-18-82-12v102c30-6 58-3 82 12 24-15 52-18 82-12V50c-30-6-58-3-82 12z"/><path d="M280 62v102M216 76c16-2 30 0 44 6m-44 18c16-2 30 0 44 6m40-24c14-6 28-8 44-6m-44 30c14-6 28-8 44-6"/>',
   'living-protocol': '<path d="M280 174V92"/><path d="M280 112c-8-40-36-58-74-58 2 40 30 62 74 58z"/><path d="M280 92c6-34 30-50 66-52 0 36-24 56-66 52z"/><path d="M216 174h128M236 190h88"/>',
   atlas: '<circle cx="280" cy="107" r="72"/><ellipse cx="280" cy="107" rx="30" ry="72"/><path d="M208 107h144M219 70h122M219 144h122"/><circle cx="312" cy="70" r="6" fill="currentColor"/>',
   'vaultspark-discovery': '<circle cx="262" cy="92" r="52"/><path d="m300 130 50 50"/><path d="M222 94h18l10-26 18 50 10-24h24"/><path d="M336 44v20m-10-10h20"/>',

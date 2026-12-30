@@ -56,10 +56,8 @@
     }
   }
 
-  // A page names its project the way visitors read it ("The Scriptorium",
-  // "Living Protocol"); the feed names it the way the registry does
-  // ("Scriptorium", "The Living Protocol"). Compare without spacing, case or a
-  // leading "The", and accept the page's voice key when it is the feed's slug.
+  // "Living Protocol" and "The Living Protocol" identify the same project.
+  // Ignore spacing, case and a leading "The". The voice key can also match a slug.
   function nameKey(s) {
     return String(s || '').toLowerCase().replace(/[\s_-]/g, '').replace(/^the(?=.)/, '');
   }

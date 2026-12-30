@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 // The project and ecosystem surfaces form one publication transaction. The
 // child builder inherits --check so neither JSON contract can drift alone.
 import './build-ecosystem-stats-page.mjs';
@@ -16,6 +17,7 @@ const iso = (value) => {
 };
 
 export function deriveStatsSurface({ ecosystem, publicStatus, analytics, cloudflare, proof, news, rum }) {
+  if (ecosystem.projects?.some(isExcludedProject)) throw new Error('Rebuild the public ecosystem before publishing statistics. It includes a withdrawn project.');
   const sources = {
     ecosystem: '/api/ecosystem-state.json',
     portfolio: '/api/public-status.json',

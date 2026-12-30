@@ -16,13 +16,19 @@ const FIXTURE = html({
     #nav-backdrop.visible { display: block; position: fixed; inset: 0; z-index: 15; }
     #nav-menu.open { position: fixed; top: 50px; left: 0; right: 0; z-index: 30; background: #fff; }
     .nav-dropdown { display: none; }
-    .nav-item.dropdown-open > .nav-dropdown, .nav-item:focus-within > .nav-dropdown { display: block; }
+    .nav-item.dropdown-open > .nav-dropdown { display: block; }
+    @media (min-width: 900px) {
+      .nav-item:not(.dropdown-dismissed):is(:hover,:focus-within) > .nav-dropdown { display: block; }
+    }
   </style>`,
   body: `<header class="site-header" id="site-header"><a href="#home" id="logo">VS</a>
 <button id="hamburger" class="hamburger" type="button" aria-expanded="false">Menu</button>
 <ul id="nav-menu">
   <li class="nav-item has-dropdown"><a href="/games/" id="games">Games</a>
     <ul class="nav-dropdown"><li><a href="#g1" id="g1">One</a></li><li><a href="#g2" id="g2">Two</a></li><li><a href="#g3" id="g3">Three</a></li></ul>
+  </li>
+  <li class="nav-item has-dropdown"><a href="/projects/" id="projects">Projects</a>
+    <ul class="nav-dropdown"><li><a href="#p1" id="p1">Project</a></li></ul>
   </li>
   <li class="nav-item"><a href="#plain" id="plain">Plain</a></li>
 </ul></header>
@@ -59,6 +65,16 @@ test('mobile: hamburger opens the drawer (portaled + scroll-locked) and closes i
     await f.page.click('#hamburger');
     assert.deepEqual(await snap(f.page), { open: true, expanded: 'true', parent: 'BODY', backdrop: true, bodyPosition: 'fixed' });
     await f.page.click('#hamburger');
+    assert.deepEqual(await snap(f.page), { open: false, expanded: 'false', parent: 'site-header', backdrop: false, bodyPosition: '' });
+  } finally { await f.close(); }
+});
+
+test('rotating an open drawer into desktop width restores scrolling and inline links', async () => {
+  const f = await setup(MOBILE);
+  try {
+    await f.page.click('#hamburger');
+    await f.page.setViewportSize(DESKTOP);
+    await f.page.waitForFunction(() => document.getElementById('hamburger').getAttribute('aria-expanded') === 'false');
     assert.deepEqual(await snap(f.page), { open: false, expanded: 'false', parent: 'site-header', backdrop: false, bodyPosition: '' });
   } finally { await f.close(); }
 });
@@ -132,6 +148,11 @@ test('desktop: dropdown ARIA wiring, arrow-key roving focus with wrap, Escape re
 
     await f.page.keyboard.press('Escape');
     assert.equal(await active(), 'games');
+    assert.equal(await f.page.getAttribute('#games', 'aria-expanded'), 'false');
+    assert.equal(await f.page.isVisible('#g1'), false, 'Escape really hides the focused dropdown');
+    await f.page.keyboard.press('ArrowDown');
+    assert.equal(await active(), 'g1');
+    await f.page.keyboard.press('Escape');
     assert.equal(await f.page.evaluate(() => document.querySelector('.has-dropdown').classList.contains('dropdown-open')), false);
   } finally { await f.close(); }
 });
@@ -147,6 +168,41 @@ test('desktop: focus leaving the item collapses it; the drawer never opens on de
       document.getElementById('games').getAttribute('aria-expanded'),
     ]), [false, 'false']);
     assert.equal((await snap(f.page)).open, false);
+  } finally { await f.close(); }
+});
+
+test('mobile: keyboard focus cycles through open drawer controls and the header close button', async () => {
+  const f = await setup(MOBILE);
+  try {
+    const active = () => f.page.evaluate(() => document.activeElement.id);
+    await f.page.focus('#hamburger');
+    await f.page.keyboard.press('Enter');
+    assert.equal(await active(), 'games');
+    for (const [key, expected] of [['Shift+Tab', 'hamburger'], ['Shift+Tab', 'plain'], ['Tab', 'hamburger'], ['Tab', 'games']]) {
+      await f.page.keyboard.press(key);
+      assert.equal(await active(), expected);
+    }
+    await f.page.keyboard.press('Escape');
+    assert.equal(await active(), 'hamburger');
+  } finally { await f.close(); }
+});
+
+test('desktop: Escape dismisses hover alone and keyboard focus takes priority over a parked pointer', async () => {
+  const f = await setup(DESKTOP);
+  try {
+    await f.page.focus('#logo');
+    await f.page.hover('#games');
+    assert.equal(await f.page.getAttribute('#games', 'aria-expanded'), 'true');
+    await f.page.keyboard.press('Escape');
+    assert.equal(await f.page.evaluate(() => document.activeElement.id), 'logo');
+    assert.equal(await f.page.isVisible('#g1'), false);
+    await f.page.hover('#logo');
+    await f.page.hover('#games');
+    await f.page.focus('#projects');
+    await f.page.keyboard.press('ArrowDown');
+    assert.equal(await f.page.isVisible('#g1'), false);
+    assert.equal(await f.page.isVisible('#p1'), true);
+    assert.equal(await f.page.getAttribute('#games', 'aria-expanded'), 'false');
   } finally { await f.close(); }
 });
 

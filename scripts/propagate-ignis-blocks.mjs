@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -50,7 +51,6 @@ const PAGES = [
   { page: 'projects/vorn',                slug: 'vorn',                   folder: 'Vorn',                   pulse: 'Vorn',                          voice: 'vorn' },
   { page: 'projects/voidfall',            slug: 'voidfall',               folder: 'Voidfall',               pulse: 'Voidfall',                      voice: 'voidfall' },
   { page: 'projects/voidfall-companion',  slug: 'voidfall-companion',     folder: null,                     pulse: 'Voidfall Companion App',        voice: 'voidfall-companion' },
-  { page: 'projects/scriptorium',         slug: 'scriptorium',            folder: 'Scriptorium',            pulse: 'The Scriptorium',               voice: 'scriptorium' },
   { page: 'projects/sparkraid',           slug: 'sparkraid',              folder: null,                     pulse: 'SparkRaid',                     voice: 'sparkraid' },
   { page: 'projects/seamline',            slug: 'seamline',               folder: 'Seamline',               pulse: 'Seamline',                      voice: 'seamline' },
   { page: 'projects/sparkfunnel',         slug: 'sparkfunnel',            folder: 'SparkFunnel',            pulse: 'SparkFunnel',                   voice: 'sparkfunnel' },
@@ -86,7 +86,8 @@ const publicCatalog = readJSON(path.join(repoRoot, 'api', 'public-intelligence.j
 const deployedUrlById = new Map(publicCatalog.filter((c) => c && c.deployedUrl).map((c) => [c.id, c.deployedUrl]));
 
 function canonicalUrl(slug, folder) {
-  return deployedUrlById.get(PI_ALIAS[slug] || slug) || siblingLiveUrl(folder) || projectsBySlug[slug]?.runtimeUrl || null;
+  const url = deployedUrlById.get(PI_ALIAS[slug] || slug) || siblingLiveUrl(folder) || projectsBySlug[slug]?.runtimeUrl || null;
+  return isExcludedProject(url) ? null : url;
 }
 
 function ensureAsset(html, tag, href) {

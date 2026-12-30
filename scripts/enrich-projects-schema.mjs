@@ -9,6 +9,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertCanonicalSpeculationBlock } from './lib/speculation-rules.mjs';
 import { ORG_REF } from './lib/org-entity.mjs';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const root = join(__dir, '..');
@@ -48,7 +49,7 @@ function ogMeta(html, key) {
 // ── 1. Build ItemList for projects/index.html ─────────────────────────────────
 function buildProjectsItemList() {
   const pRoot = join(root, 'projects');
-  const dirs = readdirSync(pRoot).filter(d => statSync(join(pRoot, d)).isDirectory());
+  const dirs = readdirSync(pRoot).filter(d => !isExcludedProject(d) && statSync(join(pRoot, d)).isDirectory()).sort();
   const items = [];
 
   dirs.forEach((slug, i) => {
@@ -57,6 +58,7 @@ function buildProjectsItemList() {
     const html = readFileSync(file, 'utf8');
     const nameM = html.match(/property="og:title"[^>]*content="([^"]+)"/);
     const name = nameM ? nameM[1].split('|')[0].split('—')[0].trim() : slug;
+    if (isExcludedProject(name)) return;
     items.push({
       '@type': 'ListItem',
       position: i + 1,
@@ -124,24 +126,27 @@ let warnings = 0;
 
   const html = readFileSync(file, 'utf8');
   const blocks = parseSchemaBlocks(html);
-  const hasCollection = blocks.some(b => b.data['@type'] === 'CollectionPage');
+  const collections = blocks.filter(b => b.data['@type'] === 'CollectionPage');
+  if (collections.length > 1) throw new Error('Duplicate project collections');
+  const [existing] = collections;
+  const schema = buildProjectsItemList();
 
-  if (hasCollection) {
-    if (CHECK) console.log('OK   projects/index.html: CollectionPage already present');
-    else console.log('OK   projects/index.html: already enriched');
+  if (existing && JSON.stringify(existing.data.hasPart) === JSON.stringify(schema.hasPart)) {
+    console.log('OK   projects/index.html: project links are current');
     upToDate++;
     return;
   }
 
   if (CHECK) {
-    console.error('FAIL projects/index.html: missing CollectionPage JSON-LD');
+    console.error('FAIL projects/index.html: missing or stale CollectionPage JSON-LD');
     warnings++;
     return;
   }
 
-  const schema = buildProjectsItemList();
-  const block = '<script type="application/ld+json">\n' + JSON.stringify(schema, null, 2) + '\n</script>';
-  const newHtml = insertSchemaAfterBreadcrumb(html, block);
+  // Preserve editorial fields when refreshing the generated links.
+  const updated = existing ? { ...existing.data, hasPart: schema.hasPart } : schema;
+  const block = '<script type="application/ld+json">\n' + JSON.stringify(updated, null, 2).replace(/</g, '\\u003c') + '\n</script>';
+  const newHtml = existing ? html.replace(existing.raw, () => block) : insertSchemaAfterBreadcrumb(html, block);
 
   if (newHtml === html) {
     console.warn('WARN projects/index.html: no insertion point found');
@@ -150,7 +155,7 @@ let warnings = 0;
   }
 
   writeFileSync(file, newHtml, 'utf8');
-  console.log('PATCHED projects/index.html: added CollectionPage with ' + schema.hasPart.length + ' projects');
+  console.log('PATCHED projects/index.html: updated CollectionPage with ' + schema.hasPart.length + ' projects');
   patched++;
 }());
 

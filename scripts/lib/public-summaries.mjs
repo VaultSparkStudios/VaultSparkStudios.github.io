@@ -20,7 +20,6 @@ export const PUBLIC_SUMMARY = Object.freeze({
   sparkraid: 'A creator-economy tipping and payments platform. Every tip is an event.',
   statvault: 'A sports analytics platform with live stats and clear data labels, live at statvault.org.',
   shadow: 'An AI artist-agent and operating system for artists, with a private beta and waitlist at yourshadow.io.',
-  scriptorium: 'A manuscript scoring and editing tool. Detailed, multi-dimension feedback that helps writers revise with intent.',
 });
 
 /** Registry summary with the visitor-safe override applied. */

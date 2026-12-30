@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { STUDIO_DESCRIPTION, STUDIO_CONTEXT_LINE, STUDIO_SLOGAN } from './lib/org-entity.mjs';
 import { featuredStudioProjects } from './build-hero-portfolio.mjs';
 import { DISCOVERY_PUBLIC_LINKS } from './lib/discovery-desk.mjs';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -226,7 +227,7 @@ function main() {
     console.error('[llms-shards] public source must declare publicSafe:true and contain a projects array');
     process.exit(1);
   }
-  const projects = (state.projects || []).filter(p => p && p.slug);
+  const projects = (state.projects || []).filter(p => p && p.slug && !isExcludedProject(p));
   const writes = [];
   let drift = 0;
 
