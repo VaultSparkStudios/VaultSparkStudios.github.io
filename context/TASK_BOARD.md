@@ -1,16 +1,20 @@
-## Current work after Session 436
+## Current work after Session 437
 
 - [ ] Keep the temporary redirects and verify cache expiry before removing them. Three original provider addresses now reach the Studio 404 page.
 - [x] Check removal through all three hosting addresses and compare two News editions against both environments.
-- [ ] Keep release evidence separate from later edits on main. Explain any mismatch before asking the owner to attend.
+- [x] Show Pages publishing, the account result and final records separately. The previous release reported a failed workflow after successful delivery.
+- [x] Compare application and News revisions, both reports and all sitemap addresses with the [read-only command](../docs/RELEASE_STATUS.md).
 
 - [ ] At the next attended production check, run once when the owner is ready. Verify the deployed version, the service and both provider forms first. Stop after a failure, preserve the exact failed step and diagnose it before requesting another sign-in.
 - [ ] Confirm both production journeys and final release records on the tested version. Keep the previous Pages site available for rollback until this passes.
 - [x] Increase the wait for the request-limit check to eight seconds and allow a single nonbillable probe retry when that service is temporarily unavailable. All spending and request limits are unchanged.
 - [x] Verify the staging publisher exits after the signed result and still reports an unsuccessful exit. Keep incomplete sign-ins out of the release record.
 - [ ] Review the readability of the phone Feedback panel over busy backgrounds. Preserve its tap clearance and keyboard behavior.
-- [ ] [SIL] Preserve the deployed reports in the News workflow. Production restored six older files. Check for this mismatch without opening a sign-in window.
+- [ ] [SIL] Preserve the deployed reports in the News workflow. Production restored six older files. Detection now works without a sign-in window. Preserving the reports still needs a publisher change.
 - [ ] [SIL] Make a no-story edition report its actual outcome. Verify the editor, art backlog and delivery queue separately.
+
+- [ ] [SIL] Test a content-only publication with an older report in the source tree. Confirm the deployed application reports stay intact.
+- [ ] [SIL] Add the offline diagnostic cases to the project test recipe when it is defined. Keep the live lookup separate.
 
 ## Completed in recovery on 2026-12-30
 

@@ -1,5 +1,13 @@
 Last updated: 2026-12-30
 
+## Release check on 2026-12-30 · Session 437
+
+Run `node scripts/release-status.mjs --live` to read the recorded GitHub run and both public sites. It cannot dispatch a workflow or start an account session. Twelve offline tests passed. Both audit items passed independent review. This session changed diagnostic tools and records only.
+
+Staging and production serve application 413b349d0a and News f3f3ccab8d. Both sitemaps list the same 445 addresses. The Pages publish step succeeded. The account result was incomplete and the three final record steps were skipped.
+
+The production release report names 6434bc8d90 and remains on hold. The staging report names the current application and is also on hold. The News update restored older generated reports. Preserve the original release evidence. The owner deferred production account verification. Keep the fallback available until both journeys and the final records pass. No sign-in window opened in this follow-up.
+
 ## Website deployed on 2026-12-30 · S436
 
 Cloudflare serves 413b349d0a. Both staging journeys passed. Pages published the website, then the account step timed out. Production sign-ins, final release records and retirement of the old site remain open. The production Worker and Pages runs were 52735503565 and 52741345965. [Release evidence](../audits/2026-12-30-S436.json) records the inventory and tests.

@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "2.1",
+  "session": 437,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "releaseTarget": null,
+    "mode": "supported-release",
+    "readiness": false,
+    "areas": [],
+    "stageConflict": null,
+    "statusSource": "project-status",
+    "stageSource": "registry"
+  },
+  "scope": "Read-only release reporting after the website deployment. Production account verification stays deferred.",
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 2.5,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "missing-deploy-id",
+          "premise": "The release has no recorded source.",
+          "evidence": "PROJECT_STATUS already records the application and run."
+        },
+        {
+          "slug": "new-publisher",
+          "premise": "A new publisher is required.",
+          "evidence": "The deploy step succeeded."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-banner",
+          "premise": "The site needs another release banner.",
+          "evidence": "The header review removed excess announcements."
+        },
+        {
+          "slug": "new-account-dialog",
+          "premise": "An extra dialog would explain the timeout.",
+          "evidence": "The browser closed in the test runner after sign-in."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-reward",
+          "premise": "Member rewards would solve the repeat checks.",
+          "evidence": "The failing stage is in the workflow."
+        },
+        {
+          "slug": "new-news-cta",
+          "premise": "The Desk needs a signup action.",
+          "evidence": "The header already includes Subscribe."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "ai-diagnosis",
+          "premise": "A model must classify workflow steps.",
+          "evidence": "The workflow uses stable step names."
+        },
+        {
+          "slug": "ai-summary",
+          "premise": "An inference is needed to compare versions.",
+          "evidence": "The public records include exact revision identifiers."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "reuse-session",
+          "premise": "A prior account result can cover a different run.",
+          "evidence": "Account acceptance is specific to the tested release."
+        },
+        {
+          "slug": "weaken-limiter",
+          "premise": "Delivery requires disabling request limits.",
+          "evidence": "The website was delivered with the limiter enabled."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "news-report-drift"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "count-only",
+          "premise": "Equal sitemap counts prove both URL lists agree.",
+          "evidence": "A single substitution preserves the count."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "paid-probe",
+          "premise": "Checking release delivery needs a model call.",
+          "evidence": "Pages and both public hosts record the result."
+        },
+        {
+          "slug": "new-service",
+          "premise": "A monitoring subscription is needed.",
+          "evidence": "The existing command line client and built-in fetch can read the evidence."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "pages-step-status"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "workflow-only",
+          "premise": "A failed workflow means publishing failed.",
+          "evidence": "Run 52741345965 completed the publish step."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "relabel-verified",
+          "premise": "Staging sign-ins also verify production.",
+          "evidence": "The production account receipt remains absent."
+        },
+        {
+          "slug": "rebuild-for-notes",
+          "premise": "A documentation update needs another website release.",
+          "evidence": "The shipped application is already identified separately from main."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "slug": "pages-step-status",
+      "axis": "observability-honesty",
+      "title": "Show where the release stopped",
+      "insight": "Find out whether Pages published the site before anyone signs in.",
+      "impact": 10,
+      "innovation": 7,
+      "evidence": "Run 52741345965 published the site at step 27. Step 36 failed and steps 37 through 39 were skipped.",
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": ".github/workflows/pages-deploy.yml",
+          "pattern": "Deploy to Cloudflare Pages",
+          "operator": "eq",
+          "expected": true,
+          "claim": "Pages has a separate publishing step."
+        },
+        {
+          "adapter": "grep",
+          "target": ".github/workflows/pages-deploy.yml",
+          "pattern": "Receive actual production native postflight",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The workflow records the account result after delivery."
+        },
+        {
+          "adapter": "grep",
+          "target": "context/PROJECT_STATUS.json",
+          "pattern": "pagesRun",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The deployment record identifies the run."
+        }
+      ],
+      "done": "A live read shows the published version and incomplete account step separately. Offline cases reject unrelated runs and false completion. The command cannot start an account check.",
+      "id": 1,
+      "tier": "🔥",
+      "effortHours": 2,
+      "priority": 35,
+      "recipe": "Read the recorded Pages run and the two live application versions. Match the source and ordered workflow steps, then show publication, account evidence and final records separately. Treat missing, mismatched and interrupted results as incomplete.",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Explain the workflow steps in the handoff."
+        },
+        "L2": {
+          "effortHours": 2,
+          "recipe": "Read the recorded Pages run and the two live application versions. Match the source and ordered workflow steps, then show publication, account evidence and final records separately. Treat missing, mismatched and interrupted results as incomplete."
+        },
+        "L3": {
+          "effortHours": 5,
+          "recipe": "Add a timeline of repeat attempts, including superseded observations."
+        }
+      },
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2026-12-30T13:15:50.600Z",
+          "status": "shipped",
+          "note": "The read-only command matches the recorded Pages job. Publication succeeded and receipt of the account result failed. All three metadata steps were skipped. No owner action, prompt, account acceptance or release dispatch. Independent review passed. Twelve offline tests passed with zero skips. See scripts/test/release-status.mjs and audits/2026-12-30-S437.json."
+        }
+      ]
+    },
+    {
+      "slug": "news-report-drift",
+      "axis": "speed-organization-efficiency",
+      "title": "Compare News and the public release reports",
+      "insight": "Identify which release report is old and whether both sites list the same pages.",
+      "impact": 9,
+      "innovation": 6,
+      "evidence": "The production report names 6434bc8d while both application stamps name 413b349d. Both sitemaps include 445 addresses.",
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "scripts/check-staging-desk-content.mjs",
+          "pattern": "contentLaneHead",
+          "operator": "eq",
+          "expected": true,
+          "claim": "News has its own source reference."
+        },
+        {
+          "adapter": "grep",
+          "target": "sitemap.xml",
+          "pattern": "<urlset",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The website publishes a list of page addresses."
+        }
+      ],
+      "done": "Both live reports and both URL sets are compared. Tests detect equal counts with different addresses, stale stamps, missing evidence, redirects and invalid maps. No check writes release evidence.",
+      "id": 2,
+      "tier": "⚡",
+      "effortHours": 2,
+      "priority": 27,
+      "recipe": "Compare News revisions, release reports and complete sitemap address sets on both hosts. Flag stale reports, invalid data and differences without exposing addresses.",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Print both public report revisions."
+        },
+        "L2": {
+          "effortHours": 2,
+          "recipe": "Compare News revisions, release reports and complete sitemap address sets on both hosts. Flag stale reports, invalid data and differences without exposing addresses."
+        },
+        "L3": {
+          "effortHours": 5,
+          "recipe": "Track changes between multiple editions in a persistent report."
+        }
+      },
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2026-12-30T13:15:50.613Z",
+          "status": "shipped",
+          "note": "The two application and News revisions match. All 445 addresses agree. The older production report remains on hold. Tests cover explicit nulls, missing data and substitutions. Independent review passed after one correction. Twelve offline tests passed with zero skips. See scripts/test/release-status.mjs and audits/2026-12-30-S437.json."
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "count": 2,
+    "selected": 2,
+    "deferred": 0,
+    "top3": [
+      "pages-step-status",
+      "news-report-drift"
+    ],
+    "priority": 62
+  },
+  "generatedAt": "2026-12-30T13:09:34.500Z",
+  "premiseGate": {
+    "schema": "premise-gate/v1",
+    "at": "2026-12-30T13:10:20.830Z",
+    "head": "aa0a6ccf75ad467c76b2f85c501251ad5f501edc",
+    "sidecar": "docs/AUDIT_2026-12-30.json",
+    "selectionMode": "explicit",
+    "recordPathPolicy": "project",
+    "strict": true,
+    "exit": 0,
+    "verified": 5,
+    "contradicted": 0,
+    "unverified": 0,
+    "premiseDigest": "22f68a3f472224d11e418e775dc260a7cc08381f3357e9241cb71984e70f317e",
+    "implementationDirty": []
+  },
+  "executionUpdatedAt": "2026-12-30T13:15:50.613Z"
+}

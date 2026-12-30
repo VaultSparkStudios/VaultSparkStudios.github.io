@@ -1,3 +1,9 @@
+## Session 437 — December 30, 2026
+
+Run `node scripts/release-status.mjs --live` to read the recorded GitHub run and both public sites. It cannot dispatch a workflow or start an account session. Staging and production serve application 413b349d0a and News f3f3ccab8d. Both sitemaps list the same 445 addresses. The Pages publish step succeeded. The account result was incomplete and the three final record steps were skipped. The owner deferred production account verification. Keep the fallback available until both journeys and the final records pass. No sign-in window opened in this follow-up.
+
+Routine sessions need no attended login. For a release that requires it, check the exact source, the service and the provider forms before coordinating one attended run. If the runner stops, diagnose that step before requesting another sign-in. CDR reviewed — no new entries this session. The website direction was recorded in Session 436.
+
 ## Session 436 recovery — 2026-12-30
 
 The Studio site returned 404. Three cached provider responses were still visible at the first read. Three cached provider addresses now redirect to the Studio 404 page. The 87 checks covered staging, production, the provider and unaffected pages. Twelve additional requests followed the redirects to the 404 page. Keep the redirects and the site rewrite until cache expiry can be verified safely. A later scheduled News delivery passed in runs 52750446270 and 52752002670. We verified 622 entries and made 21 live checks. Both sites still reported application 413b349d0a.

@@ -1117,3 +1117,11 @@ Restored membership status, protected the account menu, fixed seven legal spelli
 
 
 A later scheduled News delivery passed in runs 52750446270 and 52752002670. We verified 622 entries and made 21 live checks. Both sites still reported application 413b349d0a. The local closeout check on main stopped at step 179 of 578. The scheduled News edition changed the home and News pages. The local publisher regenerated the public intelligence report. Those files and the current main commit differ from the reviewed application. The original receipts remain bound to the deployed release. No full local main pass is claimed.
+
+## Session 437 — December 30, 2026
+
+Two diagnostic improvements passed a new audit and independent review. The command reads the recorded Pages job and six public resources. It compares exact URL sets and keeps application, News, release reports and account evidence separate. All 12 offline tests passed. The diagnostic used no browser or member credentials. We ran no model requests or deployments.
+
+Staging and production serve application 413b349d0a and News f3f3ccab8d. Both sitemaps list the same 445 addresses. The Pages publish step succeeded. The account result was incomplete and the three final record steps were skipped. The production release report names 6434bc8d90 and remains on hold. The staging report names the current application and is also on hold. The News update restored older generated reports. Preserve the original release evidence.
+
+During closeout the provider preview lacked eight Worker responses. A separate signed-out browser check of the same three pages on the public domain recorded all eight responses as successful and zero console or runtime errors. The optional performance sample was skipped. The wider check on main stopped at step 179 of 578. The visual evidence belongs to the application release. Newer News and generated files differ. No later step is counted as passed.

@@ -1814,3 +1814,19 @@ We changed only the dedicated list to cover the three retired addresses. It matc
 The local closeout check on main stopped at step 179 of 578. The scheduled News edition changed the home and News pages. The local publisher regenerated the public intelligence report. Those files and the current main commit differ from the reviewed application. The original receipts remain bound to the deployed release. No full local main pass is claimed.
 
 The startup score now exposes the expected date, averages and velocity. The local index needed the newer editorial timestamp. The scheduled feed publisher subsequently refreshed that file on main. We preserved the earlier decisions in the quarterly archives. The three checks that originally stopped at steps 83, 113 and 154 passed when resumed after their respective corrections. The separate main write-back follows D-S421.4 with normal Git hooks. It excludes generated production files and preserves all release gates.
+
+### D-S437.1 Separate deployment evidence from a request to sign in
+
+The workflow can fail after Pages finishes. Check the recorded run, candidate and public sites before diagnosing that failure. A missing or skipped result gives no account acceptance. Never dispatch a retry from the diagnostic. Keep the owner’s deferral in effect for this session.
+
+### D-S437.2 Compare the public records independently
+
+A full build explicitly declares empty News fields. Missing fields and partial updates leave News unknown. Compare both directions of the sitemap address lists. A report naming a different application cannot establish the status of the current one. An initial audit render moved two historical files, so we restored the exact originals and repeated the premise check before implementation. All five claims passed on the clean starting source.
+
+### D-S437.3 Keep the follow-up limited to release diagnosis
+
+Startup identified five strong review gaps in tool parity, identity reporting, local agent settings, spelling and shared test capacity. No absolute gap was reported. The read-only command uses existing tools and performs no identity action. Retain the settings and identity reviews for their owners. Avoid mixing an incomplete shared tooling update or site-wide copy edits into this change. Use the shared capacity runner for the full check. Keep deployment evidence under D-S436.36.
+
+### D-S437.4 Preserve application review evidence at closeout
+
+The new main check passed the earlier startup, API index and archive checks, then stopped at step 179 of 578 on the release-bound visual and mobile evidence. The application remains the one deployed in Session 436. Following D-S421.4, publish only the reviewed diagnostic, project records and required summaries with normal Git hooks. Keep the failed result and preserve the release receipts.

@@ -1,3 +1,9 @@
+## Release evidence on December 30, 2026 — Session 437
+
+Staging and production serve application 413b349d0a and News f3f3ccab8d. Both sitemaps list the same 445 addresses. The Pages publish step succeeded. The account result was incomplete and the three final record steps were skipped. The production release report names 6434bc8d90 and remains on hold. The staging report names the current application and is also on hold. The News update restored older generated reports. Preserve the original release evidence.
+
+The [diagnostic record](../audits/2026-12-30-S437.json) is an observation. Only the production workflow can supply the missing account result and final records. The comparison checks sitemap membership rather than page content. The complete earlier file delivery review belongs to Session 436.
+
 ## Public deployment on 2026-12-30 — Session 436 recovery
 
 Cloudflare serves 413b349d0a. Both staging journeys passed. Pages published the website, then the account step timed out. Production sign-ins, final release records and retirement of the old site remain open. Pages run 52741345965 published the site before the account check timed out. We verified 5,229 inventory entries. [Delivery evidence](../audits/2026-12-30-S436.json)

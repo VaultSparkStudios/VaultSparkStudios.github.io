@@ -1,3 +1,7 @@
+## Interpreting release status · S437 — 2026-12-30
+
+Run `node scripts/release-status.mjs --live` to read the recorded GitHub run and both public sites. It cannot dispatch a workflow or start an account session. A later News revision can coexist with the deployed application. Check the workflow step, both live build stamps and the source named by each report. A missing News field has a different meaning from the explicit empty fields on a full build.
+
 ## Account checks and public delivery · S436 — 2026-12-30
 
 Session 436 supersedes the older release checkpoints below. Check CURRENT_STATE and LATEST_HANDOFF for the active version. Treat publication, public file verification, signed-in verification and final metadata as separate results.
