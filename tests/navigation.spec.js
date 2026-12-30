@@ -69,6 +69,34 @@ for (const width of [1232, 1280, 1366, 1440, 1450, 1451, 1536, 1920]) {
  }
 }
 
+test('Desktop navigation stays on one line across font fallbacks and breakpoint changes', async ({ page }) => {
+  await page.goto(BASE + '/');
+  await page.keyboard.press('Shift');
+  await page.waitForFunction(() => document.fonts.status === 'loaded' &&
+    window.VSAfterPaint?.done && document.querySelector('.nav-right .vs-rank-orb') &&
+    document.querySelector('.nav-right .vs-palette-loader-trigger'));
+  const nav = page.locator('.site-header .container.nav');
+  for (const font of ['"DejaVu Sans", system-ui', 'Arial, sans-serif']) {
+    await nav.evaluate((row, family) => { row.style.fontFamily = family; }, font);
+    for (const width of [1232, 1264, 1280, 1301, 1360, 1392, 1451, 1521, 1552]) {
+      await page.setViewportSize({ width, height: 800 });
+      const layout = await nav.evaluate(async row => {
+        await document.fonts.ready;
+        const links = [...row.querySelectorAll('#nav-menu > a, #nav-menu > .nav-item > a')];
+        const boxes = links.map(link => link.getBoundingClientRect()).filter(rect => rect.width > 0);
+        const middle = rect => rect.top + rect.height / 2;
+        const center = middle(row.querySelector('.brand').getBoundingClientRect());
+        return {
+          count: boxes.length,
+          aligned: boxes.every(box => Math.abs(middle(box) - center) < 4),
+          clear: boxes.at(-1).right <= row.querySelector('.nav-right').getBoundingClientRect().left,
+        };
+      });
+      expect(layout, width + 'px with ' + font).toEqual({ count: 8, aligned: true, clear: true });
+    }
+  }
+});
+
 test('Anonymous header rank cue and tooltip have readable contrast in light theme', async ({ page }) => {
   test.setTimeout(45000);
   await page.setViewportSize({ width: 1280, height: 900 });

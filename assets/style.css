@@ -2068,6 +2068,25 @@ body.light-mode .text-white { color: var(--text); }
   .site-header .nav-right .vs-palette-loader-trigger { flex-basis: 44px; padding: 0; justify-content: center; }
   .site-header .nav-right .vs-palette-loader-trigger > .spark-mini + span { display: none; }
 }
+/* A wide system font can push Discovery below the rest of the menu.
+   Align the width of a digit across desktop fonts while allowing text zoom.
+   Keep dropdown typography independent from the space available in the row. */
+@media (min-width: 1232px) {
+  .site-header .container.nav { font-size-adjust: ch-width .55; }
+  #nav-menu > a.nav-discovery { letter-spacing: .005em; font-size: .875rem; text-transform: none; }
+  .site-header .nav-dropdown,
+  .site-header .vs-account-menu,
+  .site-header .theme-picker-dropdown { font-size-adjust: none; }
+}
+@media (min-width: 1392px) {
+  .site-header .container.nav { font-size-adjust: ch-width .56; }
+}
+@media (min-width: 1451px) {
+  #nav-menu > a.nav-discovery { font-size: .9375rem; }
+}
+@media (min-width: 1552px) {
+  .site-header .container.nav { font-size-adjust: ch-width .57; }
+}
 @media (max-width: 360px) {
   .site-header .nav { width: calc(100% - 1rem); }
   .site-header .nav:has(.vs-account-chip) .brand { gap: .25rem; }
