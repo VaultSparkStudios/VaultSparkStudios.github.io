@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T11:33:56.136Z",
+  "generatedAt": "2026-12-30T12:04:28.778Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
@@ -77,14 +77,14 @@
     "sourceContractSha256": "78b400726c9cfcf7163a28792fbcdb507a3d619e5e2672cf3563bc1c901a237e"
   },
   "productionDeploy": {
-    "state": "behind",
-    "commitsBehind": 109,
-    "ageHours": 28.8,
-    "observedAt": "2026-12-30T11:04:31.433Z",
+    "state": "content-current",
+    "commitsBehind": 36,
+    "ageHours": 2.6,
+    "observedAt": "2026-12-30T12:04:28.778Z",
     "shellParity": {
-      "state": "drift",
+      "state": "matched",
       "route": "/",
-      "observedAt": "2026-12-30T11:33:56.211Z",
+      "observedAt": "2026-12-30T12:04:28.778Z",
       "expectedFrom": "1d1c8a361d1143edae9c7d8be890565083b4eebf9a121382298bf30d559612ab",
       "supersededBy": null,
       "ageHours": 0,
@@ -112,13 +112,13 @@
       ],
       "actual": [
         "assets/after-paint.shell-0392b76d45.js",
-        "assets/ambient-core.shell-c98bd9ed3b.js",
+        "assets/ambient-core.shell-56374e7b88.js",
         "assets/ambient-feature.shell-dbfd95a4bb.js",
         "assets/hero-choice-tracking.shell-8dd57eb3a3.js",
         "assets/hero-ticker.shell-550971e267.js",
         "assets/home-idle-loader.shell-9b7ed059c9.js",
         "assets/nav-sheet.shell-4c66388a8b.js",
-        "assets/nav-toggle.shell-8c1f2155b5.js",
+        "assets/nav-toggle.shell-4575e28d41.js",
         "assets/public-intelligence.shell-c86a6ecc39.js",
         "assets/pwa-install.shell-30b48f0ae6.js",
         "assets/pwa-nav.shell-5f63b6b75a.js",
@@ -126,20 +126,12 @@
         "assets/sentry-init.shell-64fc9a90a4.js",
         "assets/shell-health.shell-0995bd7945.js",
         "assets/stats-surface.shell-35c8e8edc9.js",
-        "assets/style.shell-bf3af9c7bb.css",
+        "assets/style.shell-3614bbe539.css",
         "assets/theme-toggle.shell-c2c9a3a78c.js",
         "assets/vault-door.shell-20bb2584bc.js"
       ],
-      "missing": [
-        "assets/ambient-core.shell-56374e7b88.js",
-        "assets/nav-toggle.shell-4575e28d41.js",
-        "assets/style.shell-3614bbe539.css"
-      ],
-      "unexpected": [
-        "assets/ambient-core.shell-c98bd9ed3b.js",
-        "assets/nav-toggle.shell-8c1f2155b5.js",
-        "assets/style.shell-bf3af9c7bb.css"
-      ],
+      "missing": [],
+      "unexpected": [],
       "challengedAt": null,
       "challengeError": null
     }
@@ -199,7 +191,7 @@
     "stagingDeployHistoryBound": true,
     "automaticWorkerRollback": true,
     "productionWorkerRoutesMatched": true,
-    "productionShellParityMatched": false,
+    "productionShellParityMatched": true,
     "shellManifestPresent": true,
     "deployPointerPresent": true,
     "identityMigrationVerified": false,
@@ -212,7 +204,6 @@
     "stagingCandidateShaBound",
     "stagingArtifactManifestBound",
     "stagingDeployAttested",
-    "productionShellParityMatched",
     "identityMigrationVerified",
     "productionPromotionReady",
     "promotion:real-provider-e2e-pending",
