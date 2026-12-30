@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-deploy-currency.mjs",
-  "generatedAt": "2026-12-30T10:33:21.563Z",
+  "generatedAt": "2026-12-30T11:04:31.433Z",
   "publicSafe": true,
   "privacy": {
     "responseBodiesRecorded": false,
@@ -14,17 +14,17 @@
     ]
   },
   "state": "behind",
-  "observedAt": "2026-12-30T10:33:21.563Z",
+  "observedAt": "2026-12-30T11:04:31.433Z",
   "observedOrigin": "multi-vantage-quorum",
   "deployedSha": "e556070a069be312a96ca26e5eaf0d42ee601d6a",
   "deployedShaShort": "e556070a069b",
-  "repoTipShaShort": "750598b6f5a5",
-  "commitsBehind": 92,
+  "repoTipShaShort": "cd048ec650e4",
+  "commitsBehind": 109,
   "deployedCommitAt": "2026-12-29T05:43:29.000Z",
-  "ageHours": 28.4,
-  "undeployedContentCommits": 4,
-  "oldestUndeployedContentAt": "2026-12-30T00:46:03Z",
-  "contentLagHours": 9.8,
+  "ageHours": 28.8,
+  "undeployedContentCommits": 9,
+  "oldestUndeployedContentAt": "2026-12-29T18:17:52-05:00",
+  "contentLagHours": 11.8,
   "ageDays": 1.2,
   "thresholds": {
     "warnHours": 12,
@@ -45,7 +45,7 @@
     "state": "overlay-agreed",
     "required": 2,
     "agreementCount": 2,
-    "observedAt": "2026-12-30T10:33:21.564Z",
+    "observedAt": "2026-12-30T11:04:31.433Z",
     "agreedShaShort": "e556070a069b",
     "agreedSha256": "51622fa64abf676c391738dbfb6933d0c42284e5149e2170c8c6498656130b73",
     "contentLaneHeadShort": "9a902669e7db",
@@ -57,21 +57,21 @@
         "id": "routed-apex",
         "evidenceClass": "routed-http",
         "state": "challenged",
-        "observedAt": "2026-12-30T10:33:21.564Z",
+        "observedAt": "2026-12-30T11:04:31.433Z",
         "shaShort": null,
         "sha256": null,
         "httpStatus": 403,
         "reason": "http-403",
         "evidenceIdSha256": null,
-        "contentLaneHeadShort": "9a902669e7db",
-        "contentLaneHeadSha256": "7df2e8cb9ec5abc2131299f7c584440168769c1503432c9dee4c900fd07db0f7",
-        "contentLanePathSetSha256": "ecfec6516f2618f1c41f285ee83101f36c5f24e58c36cadb31c1e53ea2c7d054"
+        "contentLaneHeadShort": null,
+        "contentLaneHeadSha256": null,
+        "contentLanePathSetSha256": null
       },
       {
         "id": "provider-origin",
         "evidenceClass": "provider-origin-http",
         "state": "observed",
-        "observedAt": "2026-12-30T10:33:21.586Z",
+        "observedAt": "2026-12-30T11:04:31.460Z",
         "shaShort": "e556070a069b",
         "sha256": "51622fa64abf676c391738dbfb6933d0c42284e5149e2170c8c6498656130b73",
         "httpStatus": 200,
@@ -85,7 +85,7 @@
         "id": "cloudflare-pages-api",
         "evidenceClass": "provider-metadata",
         "state": "observed",
-        "observedAt": "2026-12-30T10:33:21.587Z",
+        "observedAt": "2026-12-30T11:04:31.462Z",
         "shaShort": "9a902669e7db",
         "sha256": "7df2e8cb9ec5abc2131299f7c584440168769c1503432c9dee4c900fd07db0f7",
         "httpStatus": 200,
@@ -99,7 +99,7 @@
         "id": "github-deploy-step",
         "evidenceClass": "workflow-attestation",
         "state": "unobserved",
-        "observedAt": "2026-12-30T10:33:21.589Z",
+        "observedAt": "2026-12-30T11:04:31.463Z",
         "shaShort": null,
         "sha256": null,
         "httpStatus": 200,
@@ -112,18 +112,23 @@
     ],
     "disagreements": [
       {
+        "shaShort": "9a902669e7db",
+        "sha256": "7df2e8cb9ec5abc2131299f7c584440168769c1503432c9dee4c900fd07db0f7",
+        "count": 1
+      },
+      {
         "shaShort": "e556070a069b",
         "sha256": "51622fa64abf676c391738dbfb6933d0c42284e5149e2170c8c6498656130b73",
-        "count": 2
+        "count": 1
       }
     ]
   },
   "shellParity": {
-    "state": "superseded",
+    "state": "drift",
     "route": "/",
-    "observedAt": "2026-12-30T10:33:21.563Z",
-    "expectedFrom": "b68f5cb30d55df48a8aac9de833ab2ffd89a555e7b3d7c45a048c31a60ab8bc2",
-    "supersededBy": "1d1c8a361d1143edae9c7d8be890565083b4eebf9a121382298bf30d559612ab",
+    "observedAt": "2026-12-30T11:04:31.433Z",
+    "expectedFrom": "1d1c8a361d1143edae9c7d8be890565083b4eebf9a121382298bf30d559612ab",
+    "supersededBy": null,
     "ageHours": 0,
     "stale": false,
     "observedOrigin": "https://vaultsparkstudios-website.pages.dev",
