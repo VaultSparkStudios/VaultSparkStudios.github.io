@@ -1,3 +1,19 @@
+Last updated: 2026-12-30
+
+## Website deployed on 2026-12-30 · S436
+
+Cloudflare serves 413b349d0a. Both staging journeys passed. Pages published the website, then the account step timed out. Production sign-ins, final release records and retirement of the old site remain open. The production Worker and Pages runs were 52735503565 and 52741345965. [Release evidence](../audits/2026-12-30-S436.json) records the inventory and tests.
+
+After the News update, both sites still reported application 413b349d0a. The identity and promotion records matched the original delivery. Six generated reports on production reverted to the versions stored in the application commit. The release report still says hold and cites an earlier build. Use the live build marker and the dated deployment evidence to identify the application. The older report cannot certify the deferred account checks.
+
+The member dashboard now waits to show an update while someone is using the account menu. The status service checks the signed-in member’s own membership. Cancellation, deletion, exports, marketing and billing remain outside that service. The Feedback control yields when it would cover a link, field or button.
+
+The Owner approved spelling corrections on five legal pages. Seven spellings changed. The terms and prices are unchanged. The Hub and Ask IGNIS use the same Haiku 5.5 identifier as the usage meter. The spending limits stayed in place. Recovery made no billable model request.
+
+The header makes room for account controls. The Desk remains visible with a direct signup link. Returning readers can dismiss the studio update. The full changelog remains available. Public project lists, discovery pages, counts, illustrations and search now follow the same public inventory.
+
+Staging data access was renewed. The site and the current deployment return 404 on the removed paths. Two original pages and a share image remained cached upstream after a successful purge. A narrow URL rewrite now covers only the retired files and their directory variants. It passed 24 checks on staging and 24 in production, including unaffected pages. Three cached provider addresses now redirect to the Studio 404 page. The 87 checks covered staging, production, the provider and unaffected pages. Twelve additional requests followed the redirects to the 404 page. Keep the redirects and the site rewrite until cache expiry can be verified safely. A later scheduled News delivery passed in runs 52750446270 and 52752002670. We verified 622 entries and made 21 live checks. Both sites still reported application 413b349d0a. The December 29 stories and illustrations were included in the release. December 30 News run 52739620833 verified staging. Pages run 52748025523 published 616 content files. Both sites retained application 413b349d0a. We verified the new story and artwork on both sites and removed the temporary publishing hold. Earlier release reports below describe prior attempts.
+
 ## Session 436 — December 23–24, 2026
 
 **December 26: the application release is live, its account check is not complete.** Staging and production both serve candidate f30711a248 (tag release-s436-website-f30711a). The production Worker was deployed at about 07:13 UTC and the pages at about 08:23 UTC; the same pages were deployed a second time at 08:46 UTC. Page checks after each deployment passed. The last step, member and investor sign-in on production by the Studio Owner, was not completed, so the release metadata on production still says "hold". Statements below that production application code is 69b4772b1 describe the time before this release.

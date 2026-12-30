@@ -1108,3 +1108,12 @@ Application candidate f30711a248 went to staging at 06:53 UTC and to production 
 The cause was a refused prefetch of the sign-in link (Cloudflare Speed Brain). The check is fixed; the new test fails on the old check in both the staging and the production suite. Suites after the fix: observer 37 of 37, production 17 of 17, provider 7 of 7, offline staging contract 137 of 137.
 
 The Desk writer's retry message now asks for more text when a story is too short (author self-test passed). The publishing pause set for the release ended at 09:00 UTC and its variable is removed.
+
+## Session 436 recovery — 2026-12-30
+
+Main received the application in 4048ab5099. Cloudflare serves 413b349d0a. Both staging journeys passed. Pages published the website, then the account step timed out. Production sign-ins, final release records and retirement of the old site remain open. The public deployment accounted for 5,229 entries. The owner deferred the production check. No sign-in prompt was opened for this run.
+
+Restored membership status, protected the account menu, fixed seven legal spellings and published the approved Feedback entry. Aligned Ask IGNIS with its meter and improved recovery from temporary request-limit errors. Updated navigation and The Desk, retired the stacked announcement and reconciled the public project inventory. The site returns 404 for withdrawn project URLs. Three cached provider addresses now redirect to the Studio 404 page. The 87 checks covered staging, production, the provider and unaffected pages. Twelve additional requests followed the redirects to the 404 page. Keep the redirects and the site rewrite until cache expiry can be verified safely. Earlier application attempts remain recorded as incomplete. [Checks](../audits/2026-12-30-S436.json)
+
+
+A later scheduled News delivery passed in runs 52750446270 and 52752002670. We verified 622 entries and made 21 live checks. Both sites still reported application 413b349d0a. The local closeout check on main stopped at step 179 of 578. The scheduled News edition changed the home and News pages. The local publisher regenerated the public intelligence report. Those files and the current main commit differ from the reviewed application. The original receipts remain bound to the deployed release. No full local main pass is claimed.

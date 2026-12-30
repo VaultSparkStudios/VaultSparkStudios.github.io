@@ -1,3 +1,9 @@
+## Public deployment on 2026-12-30 — Session 436 recovery
+
+Cloudflare serves 413b349d0a. Both staging journeys passed. Pages published the website, then the account step timed out. Production sign-ins, final release records and retirement of the old site remain open. Pages run 52741345965 published the site before the account check timed out. We verified 5,229 inventory entries. [Delivery evidence](../audits/2026-12-30-S436.json)
+
+A delayed update could interrupt the old account menu. Two subsequent attempts advanced beyond the menu and stopped when the request limiter was unavailable. The browser closed at that step before the next sign-in could start. The status service, model selection and internal meter have independent deployment records. No live model output was measured in recovery.
+
 ## Session 436 truth refresh — December 24, 2026
 
 Production application is 69b4772b1. Production public content comes from 49f4a6329e (content release 51539769173, 1,559 paths, read back from Cloudflare Pages on December 24 at about 08:05 UTC) plus later Desk editions. Staging runs the whole of 49f4a6329e since 07:18 UTC on December 24. Main holds that candidate plus later automated data. The staging test account stops at email verification, observed on December 24 at 01:39 and 06:10 UTC. The Feedback button fix, the Studio Hub's Claude Haiku 5.5 callers and the Membership page spelling are on main and staging only. The Haiku 5.5 price migration is applied to no database, and the deployed Ask IGNIS function is unchanged.
@@ -2243,3 +2249,8 @@ Production application code is 69b4772b1 and staging serves 04bdbf005. After the
 ## Session 435 truth refresh (December 23, 2026)
 
 Production application is 69b4772b1. Production public content and staging are both 0594b70f1, read back after release. The staging test account stops at email verification, observed at 21:23 UTC. The desk-art task is disabled, and the 14 saved copies and three leftover checkouts are still on disk.
+
+
+### S436 final delivery checks
+
+The Studio site returned 404. Three cached provider responses were still visible at the first read. Three cached provider addresses now redirect to the Studio 404 page. The 87 checks covered staging, production, the provider and unaffected pages. Twelve additional requests followed the redirects to the 404 page. Keep the redirects and the site rewrite until cache expiry can be verified safely. A later scheduled News delivery passed in runs 52750446270 and 52752002670. We verified 622 entries and made 21 live checks. Both sites still reported application 413b349d0a. The local closeout check on main stopped at step 179 of 578. The scheduled News edition changed the home and News pages. The local publisher regenerated the public intelligence report. Those files and the current main commit differ from the reviewed application. The original receipts remain bound to the deployed release. No full local main pass is claimed.

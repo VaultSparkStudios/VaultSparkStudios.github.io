@@ -1,3 +1,15 @@
+## Session 436 recovery — 2026-12-30
+
+The Studio site returned 404. Three cached provider responses were still visible at the first read. Three cached provider addresses now redirect to the Studio 404 page. The 87 checks covered staging, production, the provider and unaffected pages. Twelve additional requests followed the redirects to the 404 page. Keep the redirects and the site rewrite until cache expiry can be verified safely. A later scheduled News delivery passed in runs 52750446270 and 52752002670. We verified 622 entries and made 21 live checks. Both sites still reported application 413b349d0a.
+
+The application in 413b349d0a reached both environments through main commit 4048ab5099. The hosted browser, accessibility and performance checks passed. We verified all 5,229 production entries and checked 126 paths and six retired addresses in each environment.
+
+The two staging account paths passed. The owner deferred the production account check until a future session. Pages published the application before it timed out waiting for those sign-ins. Final account acceptance, updated release records and GitHub Pages retirement remain open. Keep the rollback copy.
+
+The new header balances account controls, keeps The Desk visible and links straight to signup. The full changelog remains accessible without a second announcement row. The standalone studio update has an independent dismissal. Use the public project list for catalog, counts, search, discovery, feeds and images.
+
+See [delivery evidence](../audits/2026-12-30-S436.json). The earlier checkpoints below describe their own builds.
+
 ## Session 428 — December 15, 2026
 
 Staging serves d23d3d5fc from install 20261216233928. Build 66e2b656 passed both staging account checks. Temporary records were removed. Its Worker upload stopped at sitemap comparison. The revised check verifies the production sitemap against the immutable deployment before accepting a signed fallback for a Cloudflare challenge. Access controls remain unchanged. Production serves application 69b4772b1. All three production functions match the reviewed code. Both roles passed on 37c7ccd. Temporary records were removed. The signed sitemap comparison passed, but staging browser errors stopped the Worker before upload. Run all six hosted staging browser checks before requesting sign-in. Staging now skips unavailable anonymous feeds. The homepage requests the current client and defers membership bar layout updates until the next frame. All six browser tests now pass. Scheduled Desk publications changed the previous staging installation. The search index and staging site now include the published articles. All six public browser checks and 90 local identity and recovery tests passed. The task board archive and project score now pass release checks. Separate signup testing awaits confirmation from the identity provider. No new sign-ins were attempted. Production promotion remains pending.

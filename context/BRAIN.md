@@ -1,3 +1,15 @@
+## Account checks and public delivery · S436 — 2026-12-30
+
+Session 436 supersedes the older release checkpoints below. Check CURRENT_STATE and LATEST_HANDOFF for the active version. Treat publication, public file verification, signed-in verification and final metadata as separate results.
+
+Verify redirects on a proxied host as well as on the staging server. The latter serves the site directly.
+
+Routine work does not need a person at a browser. When a release needs a live account test, verify the service and the sign-in page first. Explain the initial sign-in and account-choice steps for the member and investor pages. If a check fails after sign-in, preserve the failure and fix the cause before requesting a new run. Never request a code in chat.
+
+A successful staging publication and a successful publisher exit are separate checks. Retain the receipt and require both. Keep membership status separate from billing, deletion and access-level changes.
+
+Derive public listings only from the public inventory. Keep editorial text unchanged when a shared header refreshes article hashes. Check the initial view and the settled layout on desktop, phone and tablet with each theme.
+
 <!-- S420-E6-staging-checkpoint-20261209 -->
 ## Continuation checkpoint — staging updated, release unfinished — December 9, 2026
 

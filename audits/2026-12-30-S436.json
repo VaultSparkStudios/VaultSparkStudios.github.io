@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.3",
+  "session": 436,
+  "date": "2026-12-30",
+  "agent": "codex",
+  "kind": "recovery",
+  "selectedAudit": "docs/AUDIT_2026-12-24.json",
+  "intentOutcome": "Partial",
+  "candidate": "413b349d0a59600773266bdf8965c96be93d2c39",
+  "releaseTag": "release-s436-website-413b349",
+  "mainLanding": "4048ab5099e3eec9c1883e3f3a4b6c743aba0b58",
+  "scope": "Deliver the website to both environments, verify public files and staging account paths, and defer production account testing to the next session.",
+  "items": [
+    {
+      "slug": "feedback-button-yield",
+      "status": "shipped"
+    },
+    {
+      "slug": "owed-replies",
+      "status": "shipped"
+    },
+    {
+      "slug": "application-release",
+      "status": "shipped"
+    },
+    {
+      "slug": "american-spelling",
+      "status": "shipped"
+    },
+    {
+      "slug": "haiku-5-5-move",
+      "status": "shipped"
+    },
+    {
+      "slug": "hidden-voice-tests",
+      "status": "shipped"
+    }
+  ],
+  "local": {
+    "total": 1998,
+    "pass": 1992,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 5,
+    "todo": 1
+  },
+  "hostedChecks": [
+    {
+      "name": "Accessibility Audit",
+      "run": 52716832230,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Lighthouse CI",
+      "run": 52716824640,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "E2E Test Suite",
+      "run": 52716817595,
+      "attempt": 3,
+      "conclusion": "success"
+    }
+  ],
+  "visualFollowup": {
+    "linuxComparisons": 70,
+    "windowsComparisons": 70,
+    "reviewedReferences": 144,
+    "linuxFirstPass": 68,
+    "linuxTimeoutsRechecked": 2,
+    "themes": 7,
+    "layoutCases": 532
+  },
+  "browser": {
+    "failed": 0,
+    "flaky": 2,
+    "skipped": 48,
+    "passed": 812,
+    "retried": [
+      {
+        "surface": "games",
+        "device": "iphone-13",
+        "theme": "light",
+        "initialDifference": 4803,
+        "focused": 4
+      },
+      {
+        "surface": "games",
+        "device": "pixel-5",
+        "theme": "dark",
+        "initialDifference": 4338,
+        "focused": 4
+      }
+    ]
+  },
+  "accessibility": {
+    "failed": 0,
+    "skipped": 3,
+    "passed": 20
+  },
+  "lighthouse": {
+    "urls": 9,
+    "total": 27
+  },
+  "visualReview": 182,
+  "memberMenuViews": 84,
+  "comparisonPairs": 42,
+  "staging": {
+    "servedCommit": "413b349d0a59600773266bdf8965c96be93d2c39",
+    "isolatedData": true,
+    "liveSamples": 126,
+    "retiredPaths": 6,
+    "accountJourneysVerified": true,
+    "temporaryProfilesRemoved": 2
+  },
+  "production": {
+    "application": "413b349d0a59600773266bdf8965c96be93d2c39",
+    "lane": "application",
+    "workerRun": 52735503565,
+    "pagesRun": 52741345965,
+    "liveSamples": 126,
+    "retiredPaths": 6,
+    "inventory": 5229,
+    "matched": 5219,
+    "expectedRedirects": 8,
+    "deploymentControls": 2,
+    "verifiedAt": "2026-12-30T11:52:12.220Z",
+    "initialReleaseRecordsChecked": 3,
+    "pagesWorkflow": "failure",
+    "accountCheck": "deferred",
+    "metadataFinalized": false
+  },
+  "accountJourneysVerified": false,
+  "applicationPromoted": true,
+  "fullReleaseAccepted": false,
+  "legacyPagesRetired": false,
+  "protectedHubVerified": true,
+  "limitations": [
+    "Both journeys passed on staging. The production account step timed out after publication. The owner deferred that check until the next session. GitHub Pages retirement awaits the result.",
+    "The Ask IGNIS request limiter intermittently returned an unavailable response. The timing data did not establish its cause.",
+    "The tests do not measure changes in visitor behavior.",
+    "Membership status only. No cancellation, deletion or exports were enabled.",
+    "The model and usage meter were checked without a billable model request during recovery.",
+    "Historical editorial spellings and the separate contact share image are preserved."
+  ],
+  "news": {
+    "application": "413b349d0a59600773266bdf8965c96be93d2c39",
+    "head": "618fecd800a1b840f759c815eaed41f2db808d81",
+    "stagingRun": 52739620833,
+    "pagesRun": 52748025523,
+    "entries": 616,
+    "verifiedInBothEnvironments": true,
+    "holdReleased": true,
+    "generatedReports": {
+      "unchanged": [
+        "identity-migration-receipt",
+        "promotion-receipt"
+      ],
+      "fromSourceSnapshot": [
+        "api/candidate-artifact-manifest.json",
+        "api/release-dependencies.json",
+        "api/status-proof.json",
+        "data/stats-surface.json",
+        "stats.json",
+        "api/release-proof.json"
+      ],
+      "finding": "After the News update, both sites still reported application 413b349d0a. The identity and promotion records matched the original delivery. Six generated reports on production reverted to the versions stored in the application commit. The release report still says hold and cites an earlier build. Use the live build marker and the dated deployment evidence to identify the application. The older report cannot certify the deferred account checks."
+    },
+    "subsequent": {
+      "at": "2026-12-30T12:55:49.372Z",
+      "source": "f3f3ccab8d726374eecd62cfb936048f90d83547",
+      "baseline": "413b349d0a59600773266bdf8965c96be93d2c39",
+      "stagingRun": 52750446270,
+      "productionRun": 52752002670,
+      "verifiedEntries": 622,
+      "readbacks": 21
+    }
+  },
+  "routing": {
+    "stagingChecks": 24,
+    "productionChecks": 24,
+    "publicRemoved": true,
+    "providerAliasOldResponses": 0,
+    "followUp": "Keep the temporary redirects and verify cache expiry before removing them. Three original provider addresses now reach the Studio 404 page.",
+    "providerAliasOldResponsesAtFirstRead": 3,
+    "providerChecks": 87,
+    "followedRedirects": 12,
+    "upstreamEvictionVerified": false
+  },
+  "inviteFeedback": {
+    "widths": [
+      320,
+      360,
+      375,
+      390,
+      428
+    ],
+    "layouts": 9,
+    "centerBelowFoldAtPhoneHeights": 4,
+    "firstVisibleTaps": 45,
+    "visiblePixelCenters": 67594,
+    "blocked": 0,
+    "panelReopened": 9,
+    "environment": "Offline Chromium using files verified against the production deployment."
+  },
+  "closeoutOnMain": {
+    "head": "f3f3ccab8d726374eecd62cfb936048f90d83547",
+    "stepsResolvedOnContinuation": [
+      83,
+      113,
+      154
+    ],
+    "stoppedAt": 179,
+    "fullPass": false,
+    "explanation": "The local closeout check on main stopped at step 179 of 578. The scheduled News edition changed the home and News pages. The local publisher regenerated the public intelligence report. Those files and the current main commit differ from the reviewed application. The original receipts remain bound to the deployed release. No full local main pass is claimed."
+  }
+}

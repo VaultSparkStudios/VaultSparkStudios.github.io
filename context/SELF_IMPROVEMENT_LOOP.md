@@ -8,13 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 8 totals): 829 · 838 · 835 · 840 · 837 · 839 · 847 · 853
-Avgs — 3: 846.3 | 5: 843.2 | 10: 837.6 | Longer windows unmeasured
-Velocity trend: ↑ | Protocol velocity: → | Debt: →
+Sparkline (last 8): ▁▃▂▄▃▃▆█ | 829 · 838 · 835 · 840 · 837 · 839 · 847 · 853
+Avgs — 3: 846.3 | 5: 843.2 | 10: 837.6 | 25: 862 | All 57 scored sessions on the 1,000-point scale: 904.9
+Velocity: 6 | Debt: →
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-24 | Session 436 | Total: 853/1000
-  └ Feedback button, card tests, owed messages and public content released. Application candidate on staging; promotion remains open.
-─────────────────────────────────────────────────────────────────────
+Last session: 2026-12-30 | Session 436 | Total: 853/1000
+  └ Both sites serve the application. The six audit items passed. Production account verification remains open.
 <!-- rolling-status-end -->
 
 > Older entries through S401 live verbatim in `context/archive/SIL_S1-S401.md` (exact committed pre-rotation snapshot). Recent complete entries follow.
@@ -2970,3 +2969,17 @@ The score above is unchanged; this records what the window taught.
 3. Make the hosted ceremony name the failing browser test and keep its report. Medium probability.
 
 **Committed to the task board:** the preflight checks (clock, profile) and the ceremony report.
+
+### Session 436 addendum — 2026-12-30 recovery
+
+Retain the existing 853/1000 once for this session. The ten original scores still sum to 853. Restoring account access and finishing all six audit items improved delivery. The repeated release attempts and the time required from the Studio Owner still weigh on process quality and efficiency. There is no measured visitor uplift.
+
+The last five scores are 840 · 837 · 839 · 847 · 853. Six audit outcomes shipped. Carry production sign-ins and retirement of the old site separately.
+
+The menu, status service and publisher each needed a separate repair. Repeating timed owner sign-ins before proving the next dependency wasted time. Check the service and browser first, report the exact failure and preserve the tested files across routine updates.
+
+**Ideas from the release**
+
+1. Give the next content-only release a test that verifies the application and its original receipts stay intact. Added to the task board.
+2. Report a skipped edition separately from a published edition and test that the art queue still runs. Added to the task board.
+3. A pipe test reproduced the idle publisher and now checks both exit codes. Keep it with the staging rehearsal.
