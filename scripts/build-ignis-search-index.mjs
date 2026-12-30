@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
 import { checkHash, saveHash } from './lib/build-cache.mjs';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -142,6 +143,7 @@ function build() {
     add('Current studio focus', '/studio/', focusSummary || 'The studio ships in public, week over week.');
 
     (intel.catalog || []).forEach((p) => {
+      if (isExcludedProject(p)) return;
       const entityMeta = ENTITY_RELATIONS[p.id] || (p.type === 'game'
         ? { entityType: 'game', relatedEntities: [{ slug: 'games', label: 'All games', type: 'page' }] }
         : { entityType: 'project', relatedEntities: [{ slug: 'studio', label: 'The Studio', type: 'page' }] });
@@ -191,7 +193,7 @@ function build() {
   const factSheetProjects = readJson('agents.json');
   let factSheets = 0;
   for (const p of (factSheetProjects && factSheetProjects.projects) || []) {
-    if (!p.aiFactSheet) continue;
+    if (!p.aiFactSheet || isExcludedProject(p) || isExcludedProject(p.aiFactSheet)) continue;
     const rel = p.aiFactSheet.replace('https://vaultsparkstudios.com/', '') + 'index.html';
     const html = read(rel);
     if (!html) continue;
@@ -230,6 +232,7 @@ const IGNIS_INPUTS = [
   // A warm hash must never conceal a logic or canonical fact-sheet change.
   url.fileURLToPath(import.meta.url),
   path.join(ROOT, 'scripts', 'lib', 'build-cache.mjs'),
+  path.join(ROOT, 'scripts', 'lib', 'storefront-contract.mjs'),
   path.join(ROOT, 'agents.json'),
   path.join(ROOT, 'api', 'public-intelligence.json'),
   path.join(ROOT, 'api', 'feedback-provenance.json'),
@@ -238,7 +241,7 @@ const IGNIS_INPUTS = [
   path.join(ROOT, 'llms-full.txt'),
   ...PUBLIC_PAGES.map((r) => path.join(ROOT, r)),
   ...((readJson('agents.json') || {}).projects || [])
-    .filter((project) => project.aiFactSheet)
+    .filter((project) => project.aiFactSheet && !isExcludedProject(project) && !isExcludedProject(project.aiFactSheet))
     .map((project) => path.join(ROOT, project.aiFactSheet.replace('https://vaultsparkstudios.com/', '') + 'index.html')),
 ];
 const ignisCache = checkHash('ignis-index', IGNIS_INPUTS);

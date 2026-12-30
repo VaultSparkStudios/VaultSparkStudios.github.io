@@ -1,23 +1,7 @@
-// desk-wire.js — The Desk wire strip (site-wide, inside <header class="site-header">).
-//
-// The label is EVIDENCE-BOUND: "Live on The Desk" with a pulsing dot is only
-// used when /api/news-desk-freshness.json measures the cadence as daily;
-// otherwise the strip says "Latest · The Desk" with a still dot. Both strings
-// fit the fixed label box, so the claim changes without any geometry changing.
-//
-// The slot is SERVER-RENDERED by scripts/propagate-nav.mjs buildNav() as a
-// fixed-height (36px) strip with a working fallback link to /news/, and its
-// height is reserved in both the critical shell and assets/style.css. This
-// script only swaps TEXT inside boxes whose geometry never changes:
-//   · the label box has a fixed flex-basis, so "The Desk" -> "Live on The Desk"
-//     cannot move the headline;
-//   · the headline box is flex:1 with ellipsis, so a longer/shorter headline
-//     cannot move the "Read" affordance.
-// Result: zero layout shift by construction, and the strip still works without JS.
-//
-// Loaded by an assets/ambient-loader.js predicate (idle), never on portals,
-// /news/<date>/ article pages, [data-no-strip] pages or where the strip is hidden.
-// DOM writes are textContent/setAttribute only (Trusted Types safe).
+// The Desk news row is visible at every width. Static links work without
+// JavaScript. Replace only the headline and its destination when news is
+// available. The daily feed controls the dot, never the layout.
+// Portal and article pages retain their static links.
 (function () {
   'use strict';
 

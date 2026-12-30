@@ -373,11 +373,6 @@ export const PROJECTS = [
     githubRepo: "VaultSparkStudios/obelisk", supabaseGameSlug: null, deployedUrl: null, localFolder: "obelisk", color: "#7dd3fc", studioOsApplied: false,
   },
   {
-    id: "scriptorium", name: "Scriptorium", type: "tool", status: "in-development", statusLabel: "Live",
-    developmentPhase: "live-beta", vaultStatus: "sparked", description: "Where the studio’s worlds get written.",
-    githubRepo: "VaultSparkStudios/scriptorium", supabaseGameSlug: null, deployedUrl: null, localFolder: "scriptorium", color: "#d6b370", studioOsApplied: true,
-  },
-  {
     id: "living-protocol", name: "The Living Protocol", type: "platform", status: "in-development", statusLabel: "In Development",
     developmentPhase: "integration", vaultStatus: "forge", description: "Generational wellness OS.",
     githubRepo: "VaultSparkStudios/living-protocol", supabaseGameSlug: null, deployedUrl: "https://thelivingprotocol.life", localFolder: "living-protocol", color: "#6ee7b7", studioOsApplied: true,

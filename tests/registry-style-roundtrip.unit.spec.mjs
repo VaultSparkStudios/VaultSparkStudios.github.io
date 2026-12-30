@@ -20,7 +20,9 @@ test('actual raw owner WRITE then unmodified normal postbuild extractor then str
 });
 
 test('strict comparison rejects actual catalog fact, link, style-class or raw declaration edits instead of normalizing actual HTML',()=>{
- for(const [from,to]of [['🔥 Sparked — Live Now (3)','🔥 Sparked — Live Now (99)'],['href="https://veilos.io"','href="https://example.invalid"'],['game-press-thumb vsx-5469cd65aa','game-press-thumb vsx-0000000000']]){
+ const liveCount=inputs.pi.catalog.filter(item=>item.status.toLowerCase()==='sparked').length;
+ assert.equal(liveCount,inputs.pi.portfolio.sparked);
+ for(const [from,to]of [[`🔥 Sparked — Live Now (${liveCount})`,`🔥 Sparked — Live Now (${liveCount+1})`],['href="https://veilos.io"','href="https://example.invalid"'],['game-press-thumb vsx-5469cd65aa','game-press-thumb vsx-0000000000']]){
   const root=fixture(),file=root+'/press/index.html',text=fs.readFileSync(file,'utf8');assert.ok(text.includes(from));fs.writeFileSync(file,text.replace(from,to));assert.equal(check(root).ok,false);
  }
  const root=fixture();proposed.applyAll(root,inputs,{surfaces});const file=root+'/press/index.html',text=fs.readFileSync(file,'utf8');assert.ok(text.includes('style="padding:1.25rem;"'));fs.writeFileSync(file,text.replace('style="padding:1.25rem;"','style="padding:1.37rem;"'));assert.equal(check(root).ok,false);

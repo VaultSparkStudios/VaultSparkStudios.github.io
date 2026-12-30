@@ -22,6 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
 import { PUBLIC_SUMMARY } from './lib/public-summaries.mjs';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 import { ORG_REF } from './lib/org-entity.mjs';
 import { stringifyForScript } from './lib/safe-inline-json.mjs';
 
@@ -275,7 +276,7 @@ function main() {
     // A vaulted project gets no NEW sheet, but a sheet already published for it must keep
     // telling agents the truth. S422: projects/sparkraid/.ai was frozen saying "FORGE" (and
     // missing every later style fix) because vaulting dropped it from this list entirely.
-    .filter((p) => p.audience && p.audience.startsWith('public')
+    .filter((p) => p.audience && p.audience.startsWith('public') && !isExcludedProject(p)
       && (p.vaultStatus !== 'vaulted' || (() => { const f = findProjectDir(p.slug); return !!f && fs.existsSync(path.join(f.dir, '.ai', 'index.html')); })()))
     .map((p) => (PUBLIC_SUMMARY[p.slug] ? { ...p, summary: PUBLIC_SUMMARY[p.slug] } : p));
 

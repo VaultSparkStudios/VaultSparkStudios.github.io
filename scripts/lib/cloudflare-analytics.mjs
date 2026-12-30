@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { isExcludedProject } from './storefront-contract.mjs';
 
 const DAY_MS = 86_400_000;
 const round = (value) => Math.round(Number(value) || 0);
@@ -36,6 +37,8 @@ export function classifyHost(input, config) {
   const host = String(input || '').trim().toLowerCase().replace(/:\d+$/, '');
   if (!host) return { host, state: 'invalid', public: false };
   const exact = (config.hosts || []).find((entry) => entry.host === host);
+  // A withdrawn host must not turn up in either public metrics or unmappedHosts30.
+  if (isExcludedProject(host) || isExcludedProject(exact)) return { host, state: 'internal', public: false };
   if (exact) return { ...exact, host, state: exact.public && exact.environment === 'production' ? 'public-production' : exact.environment };
   if ((config.excludedHostPatterns || []).some((pattern) => new RegExp(pattern, 'i').test(host))) {
     return { host, state: 'excluded-environment', public: false, environment: 'non-production' };
@@ -235,6 +238,9 @@ export function assertPublicSnapshot(snapshot) {
   if (!snapshot?.windows?.seven?.endExclusive || !snapshot?.windows?.thirty?.endExclusive) errors.push('missing exclusive windows');
   if (snapshot?.policy?.environment !== 'production' || snapshot?.policy?.excludeBots !== true) errors.push('public audience policy must be production-only and bot-excluded');
   if (!Array.isArray(snapshot?.projects)) errors.push('missing projects array');
+  if ([snapshot?.projects, snapshot?.coverage?.unmappedHosts30].some(list => Array.isArray(list) && list.some(isExcludedProject))) {
+    errors.push('withdrawn project in public analytics');
+  }
   if (snapshot?.website?.windows?.thirty?.audience?.available && snapshot.website.windows.thirty.audience.pageLoads?.estimate == null) errors.push('website audience lacks estimate');
   return { ok: errors.length === 0, errors };
 }

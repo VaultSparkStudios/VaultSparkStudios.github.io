@@ -58,7 +58,6 @@ const PAGES = [
   { folder: 'Velaxis',                voice: 'velaxis',                 name: 'Velaxis' },
   { folder: 'Vorn',                   voice: 'vorn',                    name: 'Vorn' },
   { folder: 'Voidfall',               voice: 'voidfall',                name: 'Voidfall' },
-  { folder: 'Scriptorium',            voice: 'scriptorium',             name: 'Scriptorium' },
   { folder: 'Seamline',               voice: 'seamline',                name: 'Seamline' },
   { folder: 'SparkFunnel',            voice: 'sparkfunnel',             name: 'SparkFunnel' },
   { folder: 'vaultspark-studio-ops',  voice: 'studio-ops',              name: 'Studio Ops' },

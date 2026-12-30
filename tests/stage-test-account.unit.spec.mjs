@@ -1,7 +1,7 @@
 // Synthetic UNIT inputs only: the RFC 6238 published test key, never a real account.
 import test from 'node:test';import assert from 'node:assert/strict';
 import {base32Decode,hotp,freshStep,stepAt,STEP_MS,MIN_REMAINING_MS} from '../scripts/lib/stage-test-account-totp.mjs';
-import {parseArgs,stageCommand,classifyLine,STAGE_MODE,CAPABILITY} from '../scripts/stage-test-account-signin.mjs';
+import {parseArgs,stageCommand,classifyLine,finishPublishedInput,STAGE_MODE,CAPABILITY} from '../scripts/stage-test-account-signin.mjs';
 
 const RFC_KEY=Buffer.from('12345678901234567890','ascii');
 
@@ -49,4 +49,29 @@ test('only the code prompt is answered and an email prompt stops the run',()=>{
  assert.equal(classifyLine(JSON.stringify({scope:'current-stage-provider-email-send',ready:true})),'email-prompt');
  assert.equal(classifyLine(JSON.stringify({scope:'current-stage-provider-email-link',ready:true})),'email-prompt');
  assert.equal(classifyLine('plain text'),'other');
+});
+
+test('a final staging publication closes the waiting input pipe exactly once',()=>{
+ const receipt=JSON.stringify({id:12345678901,sha256:'a'.repeat(64)});
+ let ends=0;
+ const input={end(){this.writableEnded=true;ends++;}};
+ assert.equal(finishPublishedInput(receipt,input),true);
+ assert.equal(finishPublishedInput(receipt,input),false);
+ assert.equal(ends,1);
+});
+
+test('prompts, partial output and unrelated records leave staging input open',()=>{
+ const sha256='b'.repeat(64);
+ const input={end(){assert.fail('premature end of input');}};
+ for(const value of [{scope:'current-stage-provider-totp',oneUse:true,ready:true},
+  {id:42},{sha256},{id:'42',sha256},{id:0,sha256},{id:-1,sha256},
+  {id:Number.MAX_SAFE_INTEGER+1,sha256},{id:42,sha256:sha256.slice(1)},
+  {id:42,sha256:'x'.repeat(64)},{id:42,sha256,partial:true}]){
+  assert.equal(finishPublishedInput(JSON.stringify(value),input),false);
+ }
+ const receipt=JSON.stringify({id:42,sha256});
+ for(const line of ['','progress',receipt.slice(0,-1),receipt+receipt]){
+  assert.equal(finishPublishedInput(line,input),false);
+ }
+ assert.equal(finishPublishedInput(receipt,{...input,destroyed:true}),false);
 });

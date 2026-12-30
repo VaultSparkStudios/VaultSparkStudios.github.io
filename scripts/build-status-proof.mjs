@@ -21,6 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -95,6 +96,11 @@ export function buildManifest(nowMs, readFeed = (key) => readJson(path.join(API,
 
   for (const feed of FEEDS) {
     const data = readFeed(feed.key);
+    // Preserve the sampler's evidence and digest together. A stale receipt must
+    // be regenerated, since dropping one observation would invalidate the proof.
+    if (feed.key === 'canonical-destination-reachability' && data?.results?.some(isExcludedProject)) {
+      throw new Error('Refresh the canonical destination receipt before publishing status proof. It contains a withdrawn project.');
+    }
     if (data === null) {
       proofs[feed.key] = { present: false, source: `/api/${feed.key}.json`, staleAfterH: feed.staleAfterH };
       continue;
@@ -229,6 +235,9 @@ function main() {
   warnSeedRot(fresh.summary.seedRisk);
   if (check) {
     const existing = readJson(OUT);
+    if (existing?.proofs?.['canonical-destination-reachability']?.data?.results?.some(isExcludedProject)) {
+      throw new Error('Rebuild status proof. Its embedded destination receipt includes a withdrawn project.');
+    }
     if (!existing) { console.error('status-proof: manifest missing — run without --check'); process.exit(1); }
     if (structure(existing) !== structure(fresh)) {
       console.error('status-proof: STRUCTURAL DRIFT — feed set / keys changed. Re-render: node scripts/build-status-proof.mjs');

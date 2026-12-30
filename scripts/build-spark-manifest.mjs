@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {parseRedirects} from './build-route-consolidation.mjs';
+import {isExcludedProject} from './lib/storefront-contract.mjs';
 export function writeSparkManifest({check=false}={}){
 const root=process.cwd();
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
@@ -27,7 +28,7 @@ function gameMetadata(id){
 }
 function add(d){if(!exists(d.path))return;var change=(intel.normalizedActivity?.latest||[]).find(e=>e.type==='public_ship'&&d.id.endsWith(e.projectId)&&Number.isFinite(Date.parse(e.occurredAt)));destinations.push({...d,recentChange:change?{title:change.title,occurredAt:change.occurredAt,url:canonical(change.url)}:null,url:canonical(d.path),action:{capability:'navigate',method:'GET'},prerequisites:[],freshness:{observedAt:d.observedAt,maxAgeHours:168},evidence:[{url:canonical(d.source),observedAt:d.observedAt}]});}
 for(const [id,g] of Object.entries(games).filter(([,g])=>g.status!=='sealed'))add({id:'game-'+id,label:g.name,region:'play',path:'/games/'+id+'/',availability:g.status==='vaulted'?'vaulted':g.status==='sparked'&&g.playUrl?'play-now':g.playUrl?'playable-preview':'in-the-forge',status:g.status.toUpperCase(),description:gameMetadata(id).description|| (g.status==='vaulted'?'An archived world from the Vault.':g.playUrl?'Open the world page for its playable build and development status.':'Explore the world and its development plans.'),tags:['games',...id.split('-'),...gameMetadata(id).tags],source:'/data/game-registry.json',observedAt:stamp});
-for(const p of intel.catalog||[]){if(p.type==='game')continue;const route='/projects/'+p.id+'/';add({id:'project-'+p.id,label:p.name,region:'build',path:route,availability:p.status==='VAULTED'?'vaulted':p.status==='SPARKED'?'available':'in-the-forge',status:p.status,description:p.note||p.category,tags:['tools','building',String(p.category||'').toLowerCase()],source:'/api/public-intelligence.json',observedAt:stamp});}
+for(const p of intel.catalog||[]){if(p.type==='game'||isExcludedProject(p))continue;const route='/projects/'+p.id+'/';add({id:'project-'+p.id,label:p.name,region:'build',path:route,availability:p.status==='VAULTED'?'vaulted':p.status==='SPARKED'?'available':'in-the-forge',status:p.status,description:p.note||p.category,tags:['tools','building',String(p.category||'').toLowerCase()],source:'/api/public-intelligence.json',observedAt:stamp});}
 for(const d of [
  {id:'explore-universe',label:'The Vault Universe',region:'explore',path:'/universe/',description:'Enter the stories and worlds taking shape in the Vault.',tags:['lore','worldbuilding']},
  {id:'explore-news',label:'The Desk',region:'explore',path:'/news/',description:'Read the latest editions from the studio’s fictional AI correspondents.',tags:['news','reading']},

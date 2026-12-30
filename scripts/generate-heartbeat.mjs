@@ -29,6 +29,7 @@ import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { readPortfolioEvents } from './lib/public-activity.mjs';
 import { deriveProjectPulse } from './lib/project-activity.mjs';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'api', 'heartbeat.json');
@@ -73,7 +74,7 @@ export function heartbeatCheckTime(current, now = Date.now()) {
 }
 
 export function heartbeatSnapshot(registry, events, now) {
-    const projects = registry.map((p) => {
+    const projects = registry.filter((p) => !isExcludedProject(p)).map((p) => {
       // Shared derivation (scripts/lib/project-activity.mjs) — all event types,
       // windowed lastActivity; the public-intelligence catalog reuses the same code.
       const pulse = deriveProjectPulse(p, events, { now, windowDays: WINDOW_DAYS, recentDays: RECENT_DAYS });

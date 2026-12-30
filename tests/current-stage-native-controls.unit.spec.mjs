@@ -1,6 +1,7 @@
 // Synthetic UNIT input/DOM/SDK fixtures, never authenticated acceptance.
 import test from 'node:test';import assert from 'node:assert/strict';import {PassThrough} from 'node:stream';import fs from 'node:fs';
-import {assertControls,assertProbe,sdkProbeDom,dropdownLogout,assertAccountChoice,providerChoiceDom,controlsDom,assertBackendRecognition,eternalProbeDom} from '../scripts/lib/current-stage-native-controls.mjs';
+import {runInNewContext} from 'node:vm';
+import {assertControls,assertProbe,sdkProbeDom,checkProductionControlsAndProbe,dropdownLogout,assertAccountChoice,providerChoiceDom,controlsDom,assertBackendRecognition,eternalProbeDom} from '../scripts/lib/current-stage-native-controls.mjs';
 import {launchOptions} from '../scripts/lib/current-stage-native-launcher.mjs';
 import {ceremonyMode,manualPasskeyLaunchOptions,manualSigninLaunchOptions,waitForManualPasskey,waitForManualTotp,MANUAL_PASSKEY_READINESS,MANUAL_PASSKEY_TIMEOUT_MS,MANUAL_TOTP_READINESS} from '../scripts/lib/current-stage-native-manual.mjs';
 import {executeCurrentStageNativePair,openInvestorUpdates,returnFromAdmin} from '../scripts/lib/current-stage-native-factory.mjs';
@@ -69,6 +70,146 @@ test('probe diagnostics distinguish a gateway response from a transport failure 
   assert.deepEqual(transport,{status:null,sdkError:'FunctionsFetchError',stageDispatcherHeaderVisible:false,code:null,probe:false,access:null});
   assert.throws(()=>assertProbe(transport,'MEMBER'),/backend-authentication-unproved/);
  } finally {globalThis.window=prior;}
+});
+// Run the same self-contained function Playwright serializes, with a fresh
+// synthetic SDK and browser clock. No real browser, credential or network.
+const limiterCode='ai_request_limit_unavailable';
+const probeHttp=(status=503,body={code:limiterCode},retryAfter=null,name='FunctionsHttpError')=>({
+ error:{name,context:new Response(typeof body==='string'?body:JSON.stringify(body),{
+  status,headers:retryAfter===null?{}:{'Retry-After':retryAfter},
+ })},
+});
+const probeSession=number=>({data:{session:{user:{id:'UNIT-USER'},access_token:'UNIT-TOKEN-'+number}}});
+function probeClock(t){
+ t.mock.timers.enable({apis:['setTimeout','Date'],now:100000});
+ return async ms=>{t.mock.timers.tick(ms);await new Promise(resolve=>setImmediate(resolve));};
+}
+function probeBrowser(invoke,getSession=probeSession){
+ const calls=[],reads=[],window={VSObeliskIdentity:{sub:'UNIT-SUBJECT',supabaseUserId:'UNIT-USER'}};
+ window.VSSupabase={
+  auth:{getSession:async()=>{reads.push(Date.now());return getSession(reads.length,window);}},
+  functions:{invoke:async(...args)=>{
+   assert.deepEqual(structuredClone(args),['ask-ignis',{body:{probe:true}}]);
+   calls.push(Date.now());
+   return invoke(calls.length,window);
+  }},
+ };
+ const run=runInNewContext('('+sdkProbeDom.toString()+')',{window,Date,setTimeout,clearTimeout});
+ const check=(deadline,badge='MEMBER',eternal=null)=>checkProductionControlsAndProbe({
+  url:()=> 'https://vaultsparkstudios.com/vault-member/',
+  waitForFunction:async()=>{},locator:()=>({click:async()=>{}}),
+  evaluate:async(fn,arg)=>{
+   if(fn===controlsDom)return {...controls(),badge};
+   if(fn===eternalProbeDom&&eternal)return eternal();
+   assert.equal(fn,sdkProbeDom);
+   assert.equal(arg,deadline);
+   return run(arg);
+  },
+ },deadline);
+ return {run,check,calls,reads,window};
+}
+test('only a temporary Ask limiter refusal retries the same non-billable probe after the service delay',async t=>{
+ const tick=probeClock(t);
+ for(const [header,wait] of [[null,5000],['5',5000],['1',5000],['7',7000]]){
+  const before=Date.now();
+  const f=probeBrowser(n=>n===1?probeHttp(503,{code:limiterCode,message:'UNIT-PRIVATE'},header):probeHttp(403,free()));
+  const proof=f.check(before+45000);
+  await tick(0);await tick(wait-1);
+  assert.deepEqual(f.reads,[before]);assert.deepEqual(f.calls,[before]);
+  await tick(1);
+  const result=await proof;
+  assert.deepEqual(f.reads,[before,before+wait]);assert.deepEqual(f.calls,f.reads);
+  assert.equal(result.probe.askProbeSucceeded,true);assert.equal(result.probe.modelGenerationRequested,false);
+  assert.doesNotMatch(JSON.stringify(result),/UNIT-/);
+ }
+});
+test('the second limiter refusal is final, sanitized and never eligible for Eternal fallback',async t=>{
+ const tick=probeClock(t),f=probeBrowser(()=>probeHttp(503,{code:limiterCode,message:'UNIT-RAW'}));
+ const refused=assert.rejects(f.check(Date.now()+45000,'ETERNAL'),error=>{
+  assert.equal(error.message,'current-controls:ask-limiter-unavailable');
+  assert.deepEqual(structuredClone(error.probeDiagnostics),{
+   ask:{status:503,sdkError:'FunctionsHttpError',stageDispatcherHeaderVisible:false,code:limiterCode,probe:false,access:null},
+   eternal:null,
+  });
+  return true;
+ });
+ await tick(0);await tick(5000);await refused;await tick(60000);
+ assert.deepEqual(f.calls,[100000,105000]);assert.deepEqual(f.reads,f.calls);
+});
+test('stale, missing, anonymous or changed sessions and changed Obelisk subjects cannot retry Ask',async t=>{
+ const tick=probeClock(t);
+ for(const change of [
+  s=>{s.error={message:'UNIT-ERROR'};},s=>{s.data.session=null;},s=>{s.data.session.access_token='';},
+  s=>{s.data.session.user.id='UNIT-OTHER';},s=>{s.data.session.user.is_anonymous=true;},
+  (_,w)=>{w.VSObeliskIdentity.sub='UNIT-OTHER';},(_,w)=>{w.VSObeliskIdentity.supabaseUserId='UNIT-OTHER';},
+  (_,w)=>{w.VSObeliskIdentity=null;},(_,w)=>{w.VSSupabase={...w.VSSupabase};},
+ ]){
+  const f=probeBrowser(()=>probeHttp(),(n,w)=>{const s=probeSession(n);if(n===2)change(s,w);return s;});
+  const refused=assert.rejects(f.run(),/^Error: actual-sdk-session-required$/);
+  await tick(0);await tick(5000);await refused;
+  assert.equal(f.calls.length,1);assert.equal(f.reads.length,2);
+ }
+ const f=probeBrowser((n,w)=>{if(n===1)return probeHttp();w.VSObeliskIdentity=null;return probeHttp(403,free());});
+ const refused=assert.rejects(f.run(),/actual-sdk-session-required/);
+ await tick(0);await tick(5000);await refused;
+ assert.equal(f.calls.length,2);
+});
+test('other statuses, security errors, invalid replies and transport errors never retry Ask',async t=>{
+ const tick=probeClock(t);
+ for(const response of [
+  ...[400,401,402,403,429,500,502,504].map(status=>probeHttp(status)),
+  ...[null,'unknown','global_pause','cap_exceeded','auth_required','membership_unavailable','ai_request_rate_limited','rate_limited'].map(code=>probeHttp(503,{code})),
+  probeHttp(503,'invalid-json'),probeHttp(503,undefined,'malformed'),probeHttp(503,undefined,'60'),
+  probeHttp(503,undefined,null,'FunctionsRelayError'),probeHttp(503,undefined,null,'FunctionsFetchError'),
+  {error:{name:'FunctionsFetchError',context:new TypeError('UNIT-RAW')}},{data:{code:limiterCode}},
+ ]){
+  const f=probeBrowser(()=>response);
+  const result=await f.run();await tick(60000);
+  assert.equal(f.calls.length,1);assert.equal(f.reads.length,1);
+  assert.throws(()=>assertProbe(result,'MEMBER'));assert.doesNotMatch(JSON.stringify(result),/UNIT-/);
+ }
+ const failure=probeBrowser(()=>{throw Error('network-failed');});
+ await assert.rejects(failure.run(),/network-failed/);assert.equal(failure.calls.length,1);
+ const oversized=probeBrowser(()=>probeHttp(503,'x'.repeat(65537)));
+ await assert.rejects(oversized.run(),/probe-response-bound/);assert.equal(oversized.calls.length,1);
+});
+test('paid pause and cap still require the separate Eternal check with no Ask retry',async t=>{
+ probeClock(t);
+ for(const code of ['global_pause','cap_exceeded']){
+  let fallback=0;
+  const f=probeBrowser(()=>probeHttp(503,{code}));
+  const result=await f.check(Date.now()+45000,'SPARKED',()=>{
+   fallback++;return {endpoint:'eternal-intelligence',status:403,code:'eternal_required',planKey:'vault_sparked'};
+  });
+  assert.equal(f.calls.length,1);assert.equal(fallback,1);assert.equal(result.probe.askProbeSucceeded,false);
+  assert.equal(result.probe.askCode,code);assert.equal(result.probe.modelGenerationRequested,false);
+ }
+});
+test('Ask shares the production deadline across both attempts, backoff and parsing',async t=>{
+ const tick=probeClock(t),expired=probeBrowser(()=>probeHttp());
+ await assert.rejects(expired.check(Date.now()),/sdk-probe-timeout/);
+ assert.deepEqual(expired.reads,[]);assert.deepEqual(expired.calls,[]);
+ const short=probeBrowser(()=>probeHttp());
+ await assert.rejects(short.check(Date.now()+5000),/ask-limiter-unavailable/);
+ assert.equal(short.calls.length,1);
+ const stalled=probeBrowser(n=>n===1?probeHttp():{error:{name:'FunctionsHttpError',context:{status:403,text:()=>new Promise(()=>{})}}});
+ const held=assert.rejects(stalled.check(Date.now()+6000),/sdk-probe-timeout/);
+ await tick(0);await tick(5000);await tick(1000);await held;
+ assert.deepEqual(stalled.calls,[100000,105000]);
+ const late=probeBrowser(()=>probeHttp());
+ const lateFailure=assert.rejects(late.check(Date.now()+6000),/sdk-probe-timeout/);
+ await tick(0);await tick(7000);await lateFailure;
+ assert.equal(late.calls.length,1);
+});
+test('one slow eligible attempt can complete, while a stalled request never gets an overlapping retry',async t=>{
+ const tick=probeClock(t);
+ const slow=probeBrowser(n=>new Promise(resolve=>setTimeout(()=>resolve(n===1?probeHttp():probeHttp(403,free())),16000)));
+ const proof=slow.check(Date.now()+900000);
+ await tick(0);await tick(16000);await tick(5000);await tick(16000);
+ assert.equal((await proof).probe.askProbeSucceeded,true);assert.deepEqual(slow.calls,[100000,121000]);
+ const stalled=probeBrowser(()=>new Promise(()=>{}));
+ const refusal=assert.rejects(stalled.run(),/sdk-probe-timeout/);
+ await tick(0);await tick(20000);await refusal;assert.equal(stalled.calls.length,1);
 });
 test('new dropdown signout is used and every cleanup dimension is required',async()=>{const seen=[],page={url:()=> 'https://website.staging.vaultsparkstudios.com/vault-member/',locator:s=>({getAttribute:async()=> 'false',click:async()=>seen.push(s)})};const context={request:{}},e={edgeProviderLogoutObserved:true,nativeLocalLogoutObserved:true,stageCookieAbsent:true,meNullObserved:true,session401Observed:true},observer={prepareLogout:async()=>seen.push("armed"),waitLogout:async()=>{},confirmLoggedOut:async()=>{},logoutEvidence:async()=>e};assert.ok((await dropdownLogout(page,observer,context)).newDropdownSignoutUsed);assert.deepEqual(seen,['.vs-account-chip','armed','.vs-account-menu [data-vs-signout]']);for(const k of Object.keys(e)){e[k]=false;await assert.rejects(()=>dropdownLogout(page,observer,context));e[k]=true;}});
 test('provider href/redirect alone never proves actual account choice',()=>{assert.throws(()=>assertAccountChoice({providerOrigin:'https://obeliskgate.com',normalSigninIntent:true,explicitAccountChoiceVisible:false}),/choice-unproved/);assert.throws(()=>assertAccountChoice({providerOrigin:'https://example.invalid',normalSigninIntent:true,explicitAccountChoiceVisible:true}));assert.equal(assertAccountChoice({providerOrigin:'https://obeliskgate.com',normalSigninIntent:true,explicitAccountChoiceVisible:true}).rememberedSwitcherClaimed,false);});

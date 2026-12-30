@@ -39,9 +39,9 @@ test.describe('IGNIS project block widget', () => {
   });
 
   test('a page named differently from the feed still gets its own row', async ({ page }) => {
-    // "The Scriptorium" on the page is "Scriptorium" in the feed; "Living Protocol"
-    // on the page is "The Living Protocol" in the feed, under another slug.
-    for (const [url, slug] of [['/projects/scriptorium/', 'scriptorium'], ['/projects/the-living-protocol/', 'living-protocol']]) {
+    // Franchise Architect uses a longer feed slug. Living Protocol also
+    // gains a leading "The" in the feed's display name.
+    for (const [url, slug] of [['/games/franchise-architect/', 'franchise-architect-football'], ['/projects/the-living-protocol/', 'living-protocol']]) {
       const row = feedRow(slug);
       expect(row, `the public feed lists ${slug}`).toBeTruthy();
       const block = await openCard(page, url);

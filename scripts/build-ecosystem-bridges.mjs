@@ -25,6 +25,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -41,7 +42,7 @@ function loadCatalog() {
   const pi = JSON.parse(readFileSync(join(ROOT, 'api/public-intelligence.json'), 'utf8'));
   const raw = pi.catalog ? Object.values(pi.catalog) : [];
   // Resolve each catalog item to its real on-disk page URL (games first, then projects).
-  return raw.map((c) => {
+  return raw.filter((c) => !isExcludedProject(c)).map((c) => {
     let url = null;
     if (existsSync(join(ROOT, 'games', c.id, 'index.html'))) url = `/games/${c.id}/`;
     else if (existsSync(join(ROOT, 'projects', c.id, 'index.html'))) url = `/projects/${c.id}/`;

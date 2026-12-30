@@ -7,7 +7,7 @@
  */
 
 import { renderSpeculationBlock } from './lib/speculation-rules.mjs';
-import { profileDirFor } from './lib/storefront-contract.mjs';
+import { isExcludedProject, profileDirFor } from './lib/storefront-contract.mjs';
 import { DISCOVERY_ORIGIN } from './lib/discovery-desk.mjs';
 import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
 import { join, relative, dirname } from 'path';
@@ -150,7 +150,7 @@ function deriveProjectNav() {
   const games = new Set(Object.keys(GAME_REGISTRY.games || {}));
   const groups = new Map();
   for (const project of PUBLIC_INTELLIGENCE.catalog || []) {
-    if (project.type === 'game' || games.has(project.id)) continue;
+    if (project.type === 'game' || games.has(project.id) || isExcludedProject(project)) continue;
     const status = String(project.status || '').toUpperCase();
     const presentation = STATUS_PRESENTATION[status];
     if (!presentation) continue;
@@ -175,7 +175,7 @@ const NAV_PROJECTS = deriveProjectNav();
 // the same catalog feed the hero uses (api/public-intelligence.json).
 function forgeCatalogCount() {
   const feed = JSON.parse(readFileSync(join(ROOT, 'api/public-intelligence.json'), 'utf-8'));
-  const n = (feed.catalog || []).filter((c) => c.status === 'FORGE').length;
+  const n = (feed.catalog || []).filter((c) => c.status === 'FORGE' && !isExcludedProject(c)).length;
   if (!n) throw new Error('forgeCatalogCount: catalog has zero FORGE projects — feed missing or malformed');
   return n;
 }
@@ -300,20 +300,21 @@ function buildNav(assetPrefix, activeHref) {
     </div>
     <div class="desk-wire" data-desk-wire>
       <div class="container desk-wire__inner">
-        <a class="desk-wire__brand" href="/news/"><span class="desk-wire__label"><span class="desk-wire__dot" aria-hidden="true"></span><span data-desk-wire-label>The Desk · AI News</span></span></a>
+        <a class="desk-wire__brand" href="/news/" aria-label="The Desk · AI News">
+          <span class="desk-wire__label"><span class="desk-wire__dot" aria-hidden="true"></span><span data-desk-wire-label>The Desk · AI News</span><span class="desk-wire__short" aria-hidden="true">The Desk</span></span>
+        </a>
         <a class="desk-wire__link" href="/news/" data-desk-wire-link data-track-event="desk_wire_click">
-          <span class="desk-wire__headline" data-desk-wire-headline>Latest AI signal from the newsroom</span>
+          <span class="desk-wire__headline" data-desk-wire-headline>Latest from the newsroom</span>
           <span class="desk-wire__cta" aria-hidden="true">Read &rarr;</span>
         </a>
-        <a class="desk-wire__subscribe" href="/dispatch/#dispatch-h-dispatch-page">Subscribe &rarr;</a>
+        <a class="desk-wire__subscribe" href="/dispatch/#dispatch-h-dispatch-page" aria-label="Subscribe to The Desk">
+          <span class="desk-wire__button"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="1.75" y="4" width="16.5" height="12" rx="2.25"/><path d="m2.5 5 7.5 6 7.5-6"/></svg><span>Subscribe<span class="desk-wire__long"> to The Desk</span></span></span>
+        </a>
       </div>
     </div>
   </header>`;
-  // S356 — The Desk wire strip (founder: "a separate spot on the top of the
-  // website"). Last child of .site-header, fixed 36px (reserved in the critical
-  // shell + style.css, guarded by check-critical-shell-geometry), hidden at
-  // <=430px. The static link works without JS; assets/desk-wire.js (ambient-loader
-  // predicate) swaps in the newest headline without moving any box.
+  // Reserve this row at every width. The static links work before the latest
+  // headline arrives and on pages that don't load the news feed.
 }
 
 // ─── Footer social icons row ───────────────────────────
