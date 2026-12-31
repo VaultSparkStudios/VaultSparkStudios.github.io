@@ -57,7 +57,7 @@ console.log('S98 scripts smoke test');
   const liveFile = path.join(ROOT, 'api', 'heartbeat.json');
   const liveBefore = fs.readFileSync(liveFile);
   try {
-    for (const file of ['scripts/generate-heartbeat.mjs', 'scripts/lib/public-activity.mjs', 'scripts/lib/project-activity.mjs']) {
+    for (const file of ['scripts/generate-heartbeat.mjs', 'scripts/lib/public-activity.mjs', 'scripts/lib/project-activity.mjs', 'scripts/lib/storefront-contract.mjs']) {
       const target = path.join(fixtureRoot, file);
       fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.copyFileSync(path.join(ROOT, file), target);

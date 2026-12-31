@@ -403,7 +403,7 @@ export const SATIRE_CARTOON_STYLES = Object.freeze({
   receipt: Object.freeze({
     label: 'highlighted-document gag',
     style: 'a flat-colour gag cartoon in which an enormous document or contract dominates the scene and one paragraph is highlighted in bright cyan (drawn as a highlighted block of illegible squiggle lines, never real words) while the characters around it are oblivious.',
-    scene: 'A flat-colour cartoon shows an enormous document with one paragraph highlighted',
+    scene: 'A flat-color cartoon shows an enormous document with one paragraph highlighted',
   }),
   thenNow: Object.freeze({
     label: 'then-and-now split',
@@ -428,7 +428,7 @@ export const SATIRE_CARTOON_STYLES = Object.freeze({
   frame: Object.freeze({
     label: 'tool-frame',
     style: 'a flat-colour gag cartoon where an oversized creative-tool window (blank panels and an export button drawn as unlabeled shapes) frames the thing it helped make, contrasting the cinematic promise with a stubbornly ordinary result. Pink accent.',
-    scene: 'A flat-colour cartoon frames a stubbornly ordinary result inside an oversized creative-tool window',
+    scene: 'A flat-color cartoon frames a stubbornly ordinary result inside an oversized creative-tool window',
   }),
 });
 

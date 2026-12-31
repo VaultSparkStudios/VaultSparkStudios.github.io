@@ -43,6 +43,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { matchesProjectSlug, normalizeProjectSlug } from './lib/public-activity.mjs';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'api', 'studio-timeline.json');
@@ -151,13 +152,14 @@ export function isProcessWork(title) {
 export function publicRepoName(repoFullName, registry, catalog) {
   const full = String(repoFullName || '').toLowerCase();
   const short = full.split('/').pop();
+  if (isExcludedProject(short)) return null;
   const entry = (registry || []).find((p) => p && String(p.githubRepo || '').toLowerCase() === full)
     || (registry || []).find((p) => p && p.id && matchesProjectSlug(p, short))
     || null;
   const id = entry ? normalizeProjectSlug(entry.id) : normalizeProjectSlug(short);
   if (id === 'website') return 'Studio Website';
   const item = (catalog || []).find((c) => c && c.id && matchesProjectSlug({ id: c.id }, id));
-  return item ? item.name : null;
+  return item && !isExcludedProject(entry) && !isExcludedProject(item) ? item.name : null;
 }
 
 /** Commit timestamp in ms, or NaN when neither date parses. */

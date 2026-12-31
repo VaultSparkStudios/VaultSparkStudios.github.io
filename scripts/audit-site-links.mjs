@@ -117,7 +117,6 @@ const PAGE_TO_PROJECT = {
   'projects/vorn':                   { slug: 'vorn',                  folder: 'Vorn' },
   'projects/voidfall':               { slug: 'voidfall',              folder: 'Voidfall' },
   'projects/voidfall-companion':     { slug: 'voidfall-companion',    folder: null },
-  'projects/scriptorium':            { slug: 'scriptorium',           folder: 'Scriptorium' },
   'projects/seamline':               { slug: 'seamline',              folder: 'Seamline' },
   'projects/sparkfunnel':            { slug: 'sparkfunnel',           folder: 'SparkFunnel' },
   'projects/studio-ops':             { slug: 'studio-ops',            folder: 'vaultspark-studio-ops' },

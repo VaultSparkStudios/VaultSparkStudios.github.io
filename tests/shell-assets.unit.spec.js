@@ -16,6 +16,19 @@ const swBefore = fs.readFileSync(SW, 'utf8');
 const { predicatesMissingShellAsset, findHtmlFiles, updateHtmlReferences } = await import('../scripts/build-shell-assets.mjs');
 const bundle = (entries) => `const CONTENT_ADDRESSED_PREDICATE_SRCS = [\n${entries}\n];`;
 
+test('the shared drawer loads once on header pages, except where the portal owns it', () => {
+  const manifest = JSON.parse(before);
+  manifest.generatedFiles = [{ outputRelPath: manifest.assets.ambientCore.path, content: fs.readFileSync(path.join(ROOT, manifest.assets.ambientCore.path)) }];
+  const header = '<body><nav id="nav-menu"></nav><button id="hamburger"></button>';
+  const processPage = (markup) => updateHtmlReferences(markup, manifest, 'atlas/index.html');
+  const result = processPage(header + '</body>');
+  const toggle = '/' + manifest.assets.navToggle.path;
+  assert.ok(result.includes(toggle) && result.indexOf(toggle) < result.indexOf('/' + manifest.assets.navSheet.path));
+  assert.equal(processPage(result).split(toggle).length, 2);
+  assert.ok(!processPage('<body></body>').includes(toggle));
+  assert.ok(!processPage(header + '<script src="/vault-member/portal-core.js" defer></script></body>').includes(toggle));
+});
+
 test('Desk stylesheet updates reach a new cache key in page and service-worker references', () => {
   const manifest = JSON.parse(before);
   const asset = manifest.assets.newsDeskStyle;

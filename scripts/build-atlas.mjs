@@ -16,7 +16,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
-import { profileDirFor } from './lib/storefront-contract.mjs';
+import { isExcludedProject, profileDirFor } from './lib/storefront-contract.mjs';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -253,7 +253,7 @@ if (SELF_TEST) {
   process.exit(0);
 }
 
-const catalog = JSON.parse(readFileSync(FEED, 'utf8')).catalog;
+const catalog = JSON.parse(readFileSync(FEED, 'utf8')).catalog.filter((p) => !isExcludedProject(p));
 const fileExists = (rel) => existsSync(path.join(ROOT, rel));
 const html = readFileSync(PAGE, 'utf8');
 const next = inject(html, renderAtlas(catalog, fileExists));

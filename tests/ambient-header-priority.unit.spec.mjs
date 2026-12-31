@@ -55,7 +55,8 @@ test('actual header predicates retain desktop, mobile, excluded-route and no-str
   const start = source.indexOf('const modules = ['), end = source.indexOf('\n  ];', start);
   const definitions = source.slice(start + 'const modules = '.length, end + 5);
   for (const [pathname, mobile, noStrip, expected] of [
-    ['/games/', false, false, [true, true]], ['/changelog/', true, false, [false, true]],
+    ['/games/', false, false, [true, true]], ['/changelog/', true, false, [true, true]],
+    ['/changelog/', true, true, [false, true]],
     ['/api/', false, false, [false, false]], ['/vault-member/', false, false, [false, false]],
     ['/investor-portal/', false, false, [false, false]], ['/admin/', false, false, [false, false]],
     ['/games/', false, true, [false, true]], ['/news/2026-11-10/story/', false, false, [false, true]],

@@ -281,6 +281,11 @@
           "at": "2026-12-24T05:34:08.346Z",
           "status": "shipped",
           "note": "Candidate 63521a668 (tag release-s436-website-63521a6). Hosted checks on the tag passed: E2E 51505218688, Lighthouse 51505234366, Accessibility 51505247921. Staging serves the whole candidate since 05:05 UTC on December 24 (deploy 20261224050133, 5,009 files, receipt verified). Production serves its public content only: run 51515442037 published 1,559 paths; a separate readback from Cloudflare Pages matched 1,546 files, 12 expected redirects and one build stamp the workflow rewrites. Production application code stays at 69b4772b1 because the staging test account still needs its email verified by the Studio Owner. Main is e8b8095af1."
+        },
+        {
+          "at": "2026-12-30T12:07:51.299Z",
+          "status": "shipped",
+          "note": "413b349d0a passed the three hosted checks and both staging account journeys. Worker run 52735503565 succeeded. Pages run 52741345965 deployed and then timed out waiting for the deferred production account test. The public build matched on staging and production. The deployment inventory covered 5219 files, 8 expected redirects and 2 controls. Final account acceptance and metadata publication remain open."
         }
       ],
       "premises": [
@@ -325,12 +330,17 @@
       "priority": 27.65,
       "tier": "🔥",
       "selectedRung": "L2",
-      "status": "blocked",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-24T03:34:34.135Z",
           "status": "blocked",
           "note": "f3aa05fac2. Partial. The check went from 558 British spellings to 135; 124 of those are published story text and headlines, left on purpose. Eleven remain outside story text: seven on the legal pages (wait for the Studio Owner), two in the search page inline list and one investor message (ship with application code), and the contact share image. Review found two faults; the structured-data one is fixed on three of four pages and the generated pages are rebuilt."
+        },
+        {
+          "at": "2026-12-30T12:07:51.300Z",
+          "status": "shipped",
+          "note": "The initial scan found 558 spelling matches. The final scan covered 482 files and traced the remaining 136 matches to published News stories, captions, excerpts, indexes and reports. The approved corrections included seven spellings on five legal pages. Standing pages and shared copy were corrected. Desktop and mobile views across all seven themes were inspected. The separate contact share image is reserved for its planned regeneration under D-S436.3."
         }
       ],
       "premises": [
@@ -375,12 +385,17 @@
       "priority": 17.23,
       "tier": "🔥",
       "selectedRung": "L2",
-      "status": "blocked",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-24T05:34:08.346Z",
           "status": "blocked",
           "note": "f3aa05fac2. Partial. Ask IGNIS and every Studio Hub caller now name claude-haiku-5-5; the price test passes 25 of 25 in both places; one real Hub call returned text; independent review passed; Studio Ops has the commit and result. Not finished: scripts/lib/model-router.mjs still maps the small tier to the older model and is a shared file Studio Ops propagates, so the change was asked of them; the Hub callers are on staging only, the Ask IGNIS function is deployed nowhere, and the Hub footer label still names the old model; the price migration is not applied to any database and needs the Studio Owner for production."
+        },
+        {
+          "at": "2026-12-30T12:07:51.300Z",
+          "status": "shipped",
+          "note": "The four Hub callers, label, shared router and Ask IGNIS use Haiku 5.5. All 25 pricing tests passed. Studio Ops received the commit and results. Both meter paths passed a staging rollback in a transaction. The live meter retained its previous Sonnet rate and paused budgets. Production Ask version 21 matched all six source files. Version 22 extended the request-limit check and passed verification with the other two services. The release checks made no billable model request."
         }
       ],
       "premises": [

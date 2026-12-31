@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -37,17 +38,7 @@ const PROJECTS = [
   { id: 'sparkraid', name: 'SparkRaid', category: 'Creator Economy', teaser: 'Every tip is an event.', liveUrl: null },
   { id: 'syntha', name: 'Syntha', category: 'Music Platform', teaser: 'AI-accepted music, with rights made clear.', liveUrl: null },
   { id: 'obelisk', name: 'Obelisk', category: 'Trust Protocol', teaser: 'Trust and capability for the AI era.', liveUrl: 'https://obeliskgate.com' },
-  // S275: registry flipped atlas + scriptorium to public audiences — the
-  // portfolio-coherence gate requires an on-site page for every public entry.
-  // Teasers follow the sanitized one-liner pattern (founder review noted in
-  // DECISIONS D-S275).
   { id: 'atlas', name: 'ATLAS', category: 'Studio Foundation', teaser: 'The foundation that carries the ecosystem.', liveUrl: null },
-  // S329: scriptorium is SPARKED (live at scriptorium.vaultsparkstudios.com,
-  // auth-gated studio-internal) — the page said "Forging" while the registry,
-  // llms.txt, and the running service all said sparked. sparked:true swaps the
-  // forge framing for honest in-studio-use copy; liveUrl stays null because a
-  // 401 wall is not a public destination.
-  { id: 'scriptorium', name: 'Scriptorium', category: 'Writing OS', teaser: 'Where the studio’s worlds get written.', liveUrl: null, sparked: true },
   // S368 registry-truth-everywhere: VEILOS is SPARKED in canon (studio-ops registry +
   // api/public-intelligence.json) and live at its own domain, but had no on-site page —
   // the nav, hero tile and /projects/ all linked straight off-site. publicLive switches
@@ -154,7 +145,8 @@ if (SELF_TEST) {
   a(!out.replace(/<header class="site-header">[\s\S]*?<\/header>|<footer class="site-footer"[\s\S]*?<\/footer>/g, '').includes('Seamline'), 'no residual template name outside the sitewide shell');
   a(out.includes('Sports AI · In the Forge'), 'category eyebrow injected');
   a(out.includes('data-live-url="https://hashmark.football"'), 'live url set');
-  const sparkedOut = renderPage(tpl, PROJECTS.find((p) => p.sparked));
+  a(!PROJECTS.some(isExcludedProject), 'only public projects get profile pages');
+  const sparkedOut = renderPage(tpl, { id: 'sample', name: 'Sample', category: 'Tool', teaser: 'Sample project.', liveUrl: null, sparked: true });
   a(!sparkedOut.includes('Forging'), 'sparked variant: no residual "Forging" token');
   a(sparkedOut.includes('Sparked — in studio use'), 'sparked variant: honest eyebrow');
   a(sparkedOut.includes('live and in daily studio use'), 'sparked variant: prose flipped');
@@ -177,6 +169,7 @@ if (!existsSync(TEMPLATE)) { console.error('✗ template missing: projects/seaml
 const template = readFileSync(TEMPLATE, 'utf8');
 let created = 0, skipped = 0, missing = [];
 for (const p of PROJECTS) {
+  if (isExcludedProject(p)) continue;
   const rel = `${p.section || 'projects'}/${p.id}/index.html`;
   const abs = join(ROOT, rel);
   if (existsSync(abs) && !FORCE) { skipped++; continue; }

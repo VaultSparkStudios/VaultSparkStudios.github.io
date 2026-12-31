@@ -95,12 +95,23 @@ test('cold visit retains no early header fetch and the 12000ms quiet fallback', 
 
 test.describe('mobile header eligibility', () => {
   test.use({ viewport: { width: 393, height: 727 } });
-  test('mobile Games mounts rank without fetching hidden Desk wire', async ({ page, baseURL }, testInfo) => {
+  test('mobile Games loads the visible Desk and rank once after engagement', async ({ page, baseURL }, testInfo) => {
     await prepare(page, true);
     await page.goto((process.env.BASE_URL || baseURL) + '/games/', { waitUntil: 'load' });
     await snapshotStyles(page);
-    const samples = await actualReadiness(page, 'games'), requests = (await records(page)).filter(row => row.event === 'header-request');
-    expect(requests.map(row => row.file)).toEqual(['/assets/rank-orb.js']);
+    const samples = await actualReadiness(page, 'games');
+    const observed = await records(page);
+    const engagement = observed.find(row => row.event === 'engagement' && row.trusted);
+    expect(engagement).toBeDefined();
+    const requests = observed.filter(row => row.event === 'header-request');
+    const { assets } = JSON.parse(fs.readFileSync(path.join(__dirname, '../assets/shell-manifest.json'), 'utf8'));
+    expect(requests.map(row => row.file).sort()).toEqual(['/' + assets.deskWire.path, '/assets/rank-orb.js'].sort());
+    for (const request of requests) expect(request.at - engagement.at).toBeGreaterThanOrEqual(1190);
+    const desk = page.locator('.site-header [data-desk-wire]');
+    await expect(desk).toBeVisible();
+    const subscribe = desk.getByRole('link', { name: 'Subscribe to The Desk' });
+    await expect(subscribe).toBeVisible();
+    await expect(subscribe).toHaveAttribute('href', '/dispatch/#dispatch-h-dispatch-page');
     await expect(page.locator('.nav-right .vs-rank-orb')).toHaveCount(1);
     await report(page, testInfo, samples);
   });

@@ -17,7 +17,7 @@ test('actual read-only SSH bootstrap preserves binary stdin for the bounded Pyth
 });
 import{ROOT,WORKER,WORKER_VERSION,BRACKET_KEYS,assertBracket,readOwned,readRef,hash,assertSourceRows,validateDescriptor,tarToolLinksAllowed,assertCurrentInstallLock}from'../scripts/lib/current-stage-install-contract.mjs';
 import{installationPreservation,normalizeCurrentCsp,currentManifest,assertPredecessorNative,installedServedProjection}from'../scripts/lib/current-stage-install-producer.mjs';
-import{bracketFor,assertBackendAssociation,assertCurrentBackendSourceRows,assertWebsiteDependencies,websiteDependencyDigest,WEBSITE_NETWORK,assertInstallPreservation,scopeCurrentHostReadback}from'../scripts/lib/current-stage-install-readback.mjs';
+import{bracketFor,verifiedInstallationBracket,includePinnedAccessMetadata,assertBackendAssociation,assertCurrentBackendSourceRows,assertWebsiteDependencies,websiteDependencyDigest,WEBSITE_NETWORK,assertInstallPreservation,scopeCurrentHostReadback}from'../scripts/lib/current-stage-install-readback.mjs';
 const modulesRoute = `workers/${WORKER}/versions/${WORKER_VERSION}?include=modules,sourcemaps`;
 
 test('only the exact pinned module transfer can outlast the metadata deadline', t => {
@@ -163,10 +163,10 @@ function dependencyFixture(){
 async function runActualObserver(mutate){
  const source=fs.readFileSync(new URL('../scripts/lib/current-stage-install-observer.mjs',import.meta.url),'utf8');
  const start=source.indexOf('export async function observeCurrentInstallation(');assert.ok(start>=0);
- const frozen={sourceCommit:'b'.repeat(40),sourceTreeSha:'c'.repeat(40),verifierContractSha256:H},before={worker:{workerVersionId:WORKER_VERSION,resourcesSha256:H,observedAt:new Date().toISOString()},host:{...dependencyFixture().host,backend:{sourceClosureSha256:H},retainedInventory:{sha256:H},staticInventory:{sha256:H,rows:[{file:'api/candidate-artifact-manifest.json',sha256:H}]},sourceGraphSha256:H,gateway:{sha256:H},binary:{sha256:H},database:{policyCatalogSha256:H,tables:[{schema:'public',name:'fixture'}]}}},after=structuredClone(before);
+ const frozen={sourceCommit:'b'.repeat(40),sourceTreeSha:'c'.repeat(40),verifierContractSha256:H},before={worker:{workerVersionId:WORKER_VERSION,resourcesSha256:H,observedAt:new Date().toISOString()},host:{...dependencyFixture().host,backend:{sourceClosureSha256:H},retainedInventory:{sha256:H},staticInventory:{sha256:H,rows:[{file:'api/candidate-artifact-manifest.json',sha256:H}]},...configurationFixture(),gateway:{sha256:H},binary:{sha256:H},database:{policyCatalogSha256:H,tables:[{schema:'public',name:'fixture'}]}}},after=structuredClone(before);
  mutate(after);const receipt={stageVariant:{fullInventorySha256:H},installationEvidence:{installReceiptSha256:H,postReceiptSha256:H}},installation={schemaVersion:2,receipt,stageNative:{scope:'s419-current-existing-actor-pair-v1',finishedAt:new Date(Date.now()-1000).toISOString()}},state={execution:{migrationReceipt:{sha256:H}},result:{installation:{receipt},expectedBracket:bracketFor(frozen,before,H),preimage:{file:'preimage'},post:{file:'post',sha256:H},nativeReceipt:{file:'native'}}};
- const artifacts={preimage:{host:{origin:{root:'/prior'},staticInventory:{sha256:H}}},post:{preservation:installationPreservation(...pair())},native:{deploy:{remoteRoot:'/current'}}};let reads=0;
- const context={Date,Buffer,hash,digest,canonical,need,websiteDependencyDigest,workloadObservations,assertInstallPreservation,currentManifest,CURRENT_PRESERVATION_SCOPE,validateCurrentPreservationProjection,bracketFor,
+ const artifacts={preimage:{host:{origin:{root:'/prior'},staticInventory:{sha256:H}}},post:{after:before,preservation:installationPreservation(...pair())},native:{deploy:{remoteRoot:'/current'}}};let reads=0;
+ const context={Date,Buffer,hash,digest,canonical,need,websiteDependencyDigest,workloadObservations,assertInstallPreservation,currentManifest,CURRENT_PRESERVATION_SCOPE,validateCurrentPreservationProjection,verifiedInstallationBracket,
   readCurrentInstallationState:()=>state,readRef:ref=>{assert.ok(Object.hasOwn(artifacts,ref.file));return Buffer.from(JSON.stringify(artifacts[ref.file]));},
   readOwned:file=>{assert.equal(file,'scripts/lib/current-stage-install-observer.mjs');return Buffer.from(source);},
   currentReadback:async(execution,options)=>{assert.equal(execution,state.execution);assert.equal(canonical(options),canonical({expectedRoot:'/current',retainedRoot:'/prior'}));return[before,after][reads++];}};
@@ -286,4 +286,112 @@ test('native install runner refuses output exceeding the existing capture bound 
 test('failure telemetry exposes only allowlisted cause codes, never arbitrary values',()=>{
  const source=fs.readFileSync(new URL('../scripts/lib/current-stage-install-producer.mjs',import.meta.url),'utf8'),start=source.indexOf('function safeFailureCauseCode('),end=source.indexOf('function sameFrozen(',start);
  const safe=vm.runInNewContext('('+source.slice(start,end).trim()+')');assert.equal(safe({cause:{code:'ECONNRESET'}}),'ECONNRESET');assert.equal(safe({code:'ENOENT'}),'ENOENT');assert.equal(safe({cause:{code:'private-value'},code:'private-value'}),null);assert.equal(safe({message:'private-value'}),null);
+});
+
+function configurationFixture() {
+ const row = {identity:['42','17',33188,0,0,100,'1772223334445556667','1772223334445556668',1], sha256:H};
+ const sourceGraph = {'/etc/caddy/conf.d/example.caddy':row};
+ return {sourceGraph, sourceGraphSha256:hash(JSON.stringify(sourceGraph)), liveConfigSha256:H, adaptedConfigSha256:H};
+}
+
+function configurationProof() {
+ const host = {...dependencyFixture().host, ...configurationFixture(), backend:{sourceClosureSha256:H},
+   gateway:{sha256:H}, binary:{sha256:H}, database:{policyCatalogSha256:H},
+   staticInventory:{sha256:H, rows:[{file:'api/candidate-artifact-manifest.json',sha256:H}]}};
+ return {worker:{workerVersionId:WORKER_VERSION, resourcesSha256:H}, host};
+}
+
+test('configuration verification binds raw installation, routing and each live read', () => {
+ const frozen = {sourceCommit:'b'.repeat(40)}, proof = configurationProof();
+ const expected = bracketFor(frozen, proof, H);
+ const verify = (a,b) => verifiedInstallationBracket(frozen, proof.host, a, b, H, expected, 'changed-bracket');
+ const first = structuredClone(proof);
+ assert.deepEqual(verify(first, null), {bracket:expected, changedFiles:0});
+ assert.deepEqual(verify(first, structuredClone(first)), {bracket:expected, changedFiles:0});
+ assert.throws(() => verify(first, first), /live-configuration-drift/);
+ for (const change of [
+   p => {p.host.sourceGraphSha256 = 'd'.repeat(64);},
+   p => {p.host.adaptedConfigSha256 = p.host.liveConfigSha256 = 'd'.repeat(64);},
+   p => {p.host.liveConfigSha256 = 'd'.repeat(64);},
+   p => {p.host.gateway.sha256 = 'd'.repeat(64);},
+   p => {p.worker.resourcesSha256 = 'd'.repeat(64);},
+   p => {delete p.host.sourceGraph;},
+   p => {Object.values(p.host.sourceGraph)[0].identity.length = 8;},
+   p => {Object.values(p.host.sourceGraph)[0].other = true;},
+   p => {
+     Object.values(p.host.sourceGraph)[0].identity[6] = '300';
+     p.host.sourceGraphSha256 = hash(JSON.stringify(p.host.sourceGraph));
+   },
+ ]) {
+   const changed = structuredClone(proof);
+   change(changed);
+   assert.throws(() => verify(changed, null));
+   assert.throws(() => verify(first, changed));
+   assert.throws(() => verify(changed, structuredClone(changed)));
+ }
+});
+
+test('two fresh reads allow only the two timestamp slots at a pinned path', () => {
+ // Use one synthetic path in a local test copy. The production verifier accepts
+ // no configuration override. The actual host pins are checked in release review.
+ const source = fs.readFileSync(new URL('../scripts/lib/current-stage-install-readback.mjs', import.meta.url),'utf8');
+ const start = source.indexOf('const timestampOnlyPathPins = new Set([');
+ assert.ok(start > 0);
+ const end = source.indexOf('// End of the installed configuration comparison.', start);
+ assert.ok(end > start);
+ const block = source.slice(start, end).replaceAll('export function ', 'function ');
+ const pins = [...block.slice(0, block.indexOf(']);')).matchAll(/'([a-f0-9]{64})'/g)].map(m => m[1]);
+ assert.equal(new Set(pins).size, 5);
+ const context = {hash, Buffer, canonical, need, bracketFor, hash64:v=>/^[a-f0-9]{64}$/.test(v)};
+ vm.createContext(context);
+ vm.runInContext(block.replace(pins[0], hash('/etc/caddy/conf.d/example.caddy')), context);
+ const frozen = {sourceCommit:'b'.repeat(40)}, proof = configurationProof();
+ Object.values(proof.host.sourceGraph)[0].xattrsSha256 = H;
+ proof.host.sourceGraphSha256 = hash(JSON.stringify(proof.host.sourceGraph));
+ const expected = bracketFor(frozen,proof,H);
+ const verify = (a,b) => context.verifiedInstallationBracket(frozen,proof.host,a,b,H,expected,'changed-bracket');
+ const edited = (index,value) => {
+   const copy = structuredClone(proof);
+   const row = Object.values(copy.host.sourceGraph)[0];
+   if (index === 'sha256') row.sha256 = value;
+   else row.identity[index] = value;
+   copy.host.sourceGraphSha256 = hash(JSON.stringify(copy.host.sourceGraph));
+   return copy;
+ };
+ for (const i of [6,7]) {
+   const a = edited(i,'299'), b = structuredClone(a), saved = JSON.stringify([proof,a,b]);
+   const result = verify(a,b);
+   assert.equal(result.changedFiles,1);
+   assert.deepEqual(result.bracket, expected);
+   assert.equal(JSON.stringify([proof,a,b]), saved);
+   assert.throws(() => verify(a,null), /configuration-pair-required/);
+   assert.throws(() => verify(a,edited(i,'298')), /live-configuration-drift/);
+   assert.throws(() => verify(a,edited(i,299)), /configuration-file-identity/);
+   assert.throws(() => verify(a,edited(i,'-1')), /configuration-file-identity/);
+   b.host.binary.sha256 = '9'.repeat(64);
+   assert.throws(() => verify(a,b), /changed-bracket/);
+ }
+ for (const value of [undefined, '3'.repeat(64), '', null]) {
+   const a = edited(7,'301');
+   const row = Object.values(a.host.sourceGraph)[0];
+   if (value === undefined) delete row.xattrsSha256;
+   else row.xattrsSha256 = value;
+   a.host.sourceGraphSha256 = hash(JSON.stringify(a.host.sourceGraph));
+   assert.throws(() => verify(a,structuredClone(a)), /configuration/);
+ }
+ for (const i of [0,1,2,3,4,5,8,'sha256']) {
+   const a = edited(i,i === 'sha256' ? '5'.repeat(64) : i < 2 ? '71' : 71);
+   assert.throws(() => verify(a,structuredClone(a)), /configuration/);
+ }
+});
+
+test('access metadata is required only for the pinned graph paths in the fixed reader', () => {
+ const capture = "rows[path]=record(path); raw[path]=open(path,'rb').read()";
+ const code = includePinnedAccessMetadata(Buffer.from('def visit(path):\n    if path:\n        ' + capture)).toString();
+ assert.match(code,/os\.getxattr\(fd,acl\)/);
+ assert.match(code,/os\.listxattr\(fd\)/);
+ assert.match(code,/error\.errno!=errno\.ENODATA: raise/);
+ assert.match(code,/metadata-read-drift/);
+ assert.throws(() => includePinnedAccessMetadata(Buffer.from(capture+capture)), /exact-host-graph-reader/);
+ assert.throws(() => includePinnedAccessMetadata(Buffer.from('')), /exact-host-graph-reader/);
 });

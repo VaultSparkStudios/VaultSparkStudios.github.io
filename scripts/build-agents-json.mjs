@@ -26,6 +26,7 @@ import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectTypedPublicFeed, runPublicFeedContractSelfTest } from './lib/public-feed-contracts.mjs';
 import { writeSparkManifest } from './build-spark-manifest.mjs';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 import { writeIntentMap } from './build-intent-map.mjs';
 import { STUDIO_DESCRIPTION, STUDIO_SLOGAN } from './lib/org-entity.mjs';
 import { featuredStudioProjects } from './build-hero-portfolio.mjs';
@@ -78,7 +79,7 @@ function routeFor(p) {
 
 // Same public filter as the llms.txt index (non-internal, has slug).
 function publicProjects(state) {
-  return (state.projects || []).filter(p => p && p.slug && p.audience !== 'internal');
+  return (state.projects || []).filter(p => p && p.slug && p.audience !== 'internal' && !isExcludedProject(p));
 }
 
 // A project earns a spine entry only if it has a RESOLVABLE presence:

@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 function fixture(run) {
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'vs-ignis-cache-'));
  const write=(name,data)=>{const target=path.join(root,name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,data);};
- for(const name of ['scripts/build-ignis-search-index.mjs','scripts/lib/build-cache.mjs'])write(name,fs.readFileSync(name));
+ for(const name of ['scripts/build-ignis-search-index.mjs','scripts/lib/build-cache.mjs','scripts/lib/storefront-contract.mjs'])write(name,fs.readFileSync(name));
  write('agents.json',JSON.stringify({projects:[{name:'Example',aiFactSheet:'https://vaultsparkstudios.com/example.ai/'}]}));
  write('example.ai/index.html','<meta name="description" content="First canonical fact"><p>Example facts</p>');
  write('data/.keep','');
@@ -39,6 +39,20 @@ test('canonical public pages are searchable prose rather than executable or hidd
   assert.match(doc.body,/Visible public guidance/);
   assert.doesNotMatch(doc.body,/invisible_style_sentinel|private_script_sentinel|hidden_template_sentinel/);
  }
+}));
+
+test('a withdrawn project stays out of search when a stale feed still links its fact sheet',()=>fixture(({write,ok,output})=>{
+ ok();
+ write('agents.json',JSON.stringify({projects:[
+  {name:'Example',aiFactSheet:'https://vaultsparkstudios.com/example.ai/'},
+  {name:'Archived entry',aiFactSheet:'https://vaultsparkstudios.com/projects/scriptorium/.ai/'},
+  {slug:'scriptorium',name:'Old listing',aiFactSheet:'https://vaultsparkstudios.com/old.ai/'}
+ ]}));
+ for(const dir of ['projects/scriptorium/.ai','old.ai'])write(dir+'/index.html','<p>withdrawn_fixture_sentinel</p>');
+ assert.doesNotMatch(ok().stdout,/SKIP/);
+ assert.ok(output().documents.some(row=>row.summary==='First canonical fact'));
+ assert.doesNotMatch(JSON.stringify(output()),/withdrawn_fixture_sentinel|scriptorium|old\.ai/i);
+ ok('--check');
 }));
 
 test('registry, dynamic canonical facts, every static page and builder logic invalidate cached corpus',()=>fixture(({write,ok,output})=>{

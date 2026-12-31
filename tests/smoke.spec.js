@@ -50,6 +50,12 @@ test.describe('Public pages load', () => {
 
 test.describe('Vault Member portal gate', () => {
   test('Shows the Obelisk entry ceremony when not logged in', async ({ page }) => {
+    // The Pages origin has no Worker, so its /api/auth/me is a 404 and the page rightly
+    // shows no entry. There, answer what the Worker answers a signed-out visitor. Any
+    // other host must answer for itself.
+    if (new URL(BASE).hostname.endsWith('.pages.dev')) {
+      await page.route('**/api/auth/me', route => route.fulfill({ json: { ok: true, identity: null } }));
+    }
     await page.goto(BASE + '/vault-member/');
     await expect(page.locator('#obelisk-create-account')).toBeAttached({ timeout: 8000 });
     await expect(page.locator('#obelisk-sign-in')).toBeAttached();

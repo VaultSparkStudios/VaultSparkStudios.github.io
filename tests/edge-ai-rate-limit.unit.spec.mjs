@@ -117,7 +117,8 @@ async function endpointHarness(t, endpoint, options = {}) {
   const env = new Map(Object.entries({ SUPABASE_URL: 'https://owned.invalid', SUPABASE_SERVICE_ROLE_KEY: key, SUPABASE_ANON_KEY: 'browser-safe-key', ANTHROPIC_API_KEY: 'fake-test-only-key' }));
   let handler;
   const db = {
-    rpc: async (name, args) => { events.push({ kind: 'rpc', name, args }); return options.limiterDb ? options.limiterDb.rpc(name, args) : options.rateOutage ? { error: 'unavailable' } : { data: options.limited ? 'limited' : 'allowed' }; },
+    // Preserve the RPC builder's abortSignal method until the handler awaits it.
+    rpc: (name, args) => { events.push({ kind: 'rpc', name, args }); return options.limiterDb ? options.limiterDb.rpc(name, args) : options.rateOutage ? { error: 'unavailable' } : { data: options.limited ? 'limited' : 'allowed' }; },
     auth: { getUser: async (token) => {
       events.push({ kind: 'auth', token });
       if (options.authUserForToken) return { data: { user: options.authUserForToken(token) } };
@@ -181,7 +182,58 @@ async function endpointHarness(t, endpoint, options = {}) {
   return { events, handler };
 }
 
-for (const endpoint of ['ask-ignis', 'semantic-search', 'eternal-intelligence']) {
+function pendingClaim() {
+  const started = Promise.withResolvers();
+  const result = Promise.withResolvers();
+  return {
+    started: started.promise, finish: result.resolve,
+    rpc: () => ({ abortSignal(signal) { started.resolve(signal); return result.promise; } }),
+  };
+}
+
+test('ask-ignis: a slow member probe waits for one claim and clears the deadline on success', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const limiterDb = pendingClaim();
+  const h = await endpointHarness(t, 'ask-ignis', { authValid: true, limiterDb });
+  const response = h.handler(new Request('https://function.invalid/ask-ignis', {
+    method: 'POST', headers: { authorization: 'Bearer valid', 'Content-Type': 'application/json' }, body: JSON.stringify({ probe: true }),
+  }));
+  const signal = await limiterDb.started;
+  t.mock.timers.tick(7999);
+  assert.equal(signal.aborted, false);
+  limiterDb.finish({ data: 'allowed' });
+  const r = await response;
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).probe, true);
+  t.mock.timers.tick(1);
+  assert.equal(signal.aborted, false);
+  assert.equal(h.events.filter((x) => x.kind === 'rpc').length, 1);
+  assert.equal(h.events.some((x) => x.kind === 'fetch'), false);
+});
+
+for (const [endpoint, deadline] of [['ask-ignis', 8000], ['semantic-search', 3000], ['eternal-intelligence', 3000]]) {
+  test(`${endpoint}: aborts one stalled claim at ${deadline} ms and refuses work`, async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const limiterDb = pendingClaim();
+    const h = await endpointHarness(t, endpoint, { authValid: true, limiterDb });
+    const response = h.handler(req('203.0.113.9', 'Bearer valid'));
+    const signal = await limiterDb.started;
+    t.mock.timers.tick(deadline - 1);
+    assert.equal(signal.aborted, false);
+    t.mock.timers.tick(1);
+    assert.equal(signal.aborted, true);
+    const r = await response;
+    assert.equal(r.status, 503);
+    assert.equal((await r.json()).code, 'ai_request_limit_unavailable');
+    assert.equal(h.events.filter((x) => x.kind === 'rpc').length, 1);
+    assert.equal(h.events.some((x) => x.kind === 'fetch' || x.kind === 'spend-cap'), false);
+  });
+  test(`${endpoint}: rejects a deadline above its limit before calling the database`, async () => {
+    const db = durableFixture();
+    assert.equal(await consume(db, req(), member, endpoint, { timeoutMs: deadline + 1 }), 'unavailable');
+    assert.equal(db.calls.length, 0);
+  });
+
   test(`${endpoint}: actual handler fails closed on limiter outage before cache, public fetch or model`, async (t) => {
     const h = await endpointHarness(t, endpoint, { rateOutage: true, authValid: true });
     const request = req('203.0.113.9', 'Bearer valid');

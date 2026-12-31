@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.3",
+  "session": 437,
+  "date": "2026-12-30",
+  "agent": "codex",
+  "kind": "read-only release diagnostic",
+  "selectedAudit": "docs/AUDIT_2026-12-30.json",
+  "intentOutcome": "verified",
+  "items": [
+    {
+      "slug": "pages-step-status",
+      "status": "shipped"
+    },
+    {
+      "slug": "news-report-drift",
+      "status": "shipped"
+    }
+  ],
+  "tests": {
+    "command": "node --test scripts/test/release-status.mjs",
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "review": {
+    "outcome": "pass",
+    "fixed": 1
+  },
+  "observedRelease": {
+    "observedAt": "2026-12-30T13:14:52.014Z",
+    "advisoryOnly": true,
+    "candidate": "413b349d0a59600773266bdf8965c96be93d2c39",
+    "pagesRun": 52741345965,
+    "pages": {
+      "attempt": 1,
+      "conclusion": "failure",
+      "steps": {
+        "publish": "success",
+        "request": "success",
+        "receive": "failure",
+        "apply": "skipped",
+        "record": "skipped",
+        "finalize": "skipped"
+      },
+      "published": true,
+      "accountResult": "incomplete",
+      "metadataFinalized": false
+    },
+    "production": {
+      "application": "413b349d0a59600773266bdf8965c96be93d2c39",
+      "matchesCandidate": true,
+      "news": "f3f3ccab8d726374eecd62cfb936048f90d83547",
+      "reportApplication": "6434bc8d90ed31180a6e30f4ee3b68d13d0fc8ca",
+      "reportState": "hold",
+      "reportMatchesApplication": false
+    },
+    "staging": {
+      "application": "413b349d0a59600773266bdf8965c96be93d2c39",
+      "matchesCandidate": true,
+      "news": "f3f3ccab8d726374eecd62cfb936048f90d83547",
+      "reportApplication": "413b349d0a59600773266bdf8965c96be93d2c39",
+      "reportState": "hold",
+      "reportMatchesApplication": true
+    },
+    "sitemap": {
+      "production": 445,
+      "staging": 445,
+      "onlyProduction": 0,
+      "onlyStaging": 0
+    },
+    "issues": [
+      "account-result-incomplete",
+      "final-records-unconfirmed",
+      "workflow-failure",
+      "production-report-version-mismatch",
+      "production-report-hold",
+      "staging-report-hold"
+    ],
+    "observation": "attention"
+  },
+  "measurementExit": 1,
+  "accountVerification": "deferred",
+  "fullReleaseAccepted": false,
+  "releaseActions": 0,
+  "liveSignIns": 0,
+  "priorRelease": "audits/2026-12-30-S436.json",
+  "silScore": 859,
+  "silCategoriesV3": {
+    "devHealth": 93,
+    "creativeAlignment": 88,
+    "momentum": 83,
+    "engagement": 75,
+    "processQuality": 82,
+    "crossRepoCoherence": 90,
+    "securityPosture": 86,
+    "ecosystemIntegration": 89,
+    "capitalEfficiency": 77,
+    "automationCoverage": 96
+  },
+  "signedOutPublicCheck": {
+    "at": "2026-12-30T13:27:22.636Z",
+    "results": [
+      {
+        "path": "/",
+        "errors": 0,
+        "runtime": 0,
+        "workerErrors": 0,
+        "workerStatuses": [
+          200,
+          202,
+          202,
+          202,
+          202
+        ],
+        "httpErrors": [],
+        "loaded": true,
+        "status": 200
+      },
+      {
+        "path": "/vault-member/",
+        "errors": 0,
+        "runtime": 0,
+        "workerErrors": 0,
+        "workerStatuses": [
+          200,
+          200
+        ],
+        "httpErrors": [],
+        "loaded": true,
+        "status": 200
+      },
+      {
+        "path": "/games/franchise-architect/",
+        "errors": 0,
+        "runtime": 0,
+        "workerErrors": 0,
+        "workerStatuses": [
+          200
+        ],
+        "httpErrors": [],
+        "loaded": true,
+        "status": 200
+      }
+    ],
+    "scope": "Public website only. The hosting provider preview lacks the eight Worker responses. These public reads do not verify member or investor sessions."
+  },
+  "localMain": {
+    "passedTestsBeforeStop": 1498,
+    "skipped": 5,
+    "todo": 1,
+    "source": "5013b8693f9ebafa45de72722fdafd5a07548d18",
+    "fullSuitePassed": false,
+    "stoppedAt": 179,
+    "totalSteps": 578,
+    "check": "check-proof-surface",
+    "reason": "The wider check on main stopped at step 179 of 578. The visual evidence belongs to the application release. Newer News and generated files differ. No later step is counted as passed.",
+    "optionalPerformanceSample": "skipped by the local preflight"
+  }
+}

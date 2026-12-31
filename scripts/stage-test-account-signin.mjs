@@ -58,6 +58,18 @@ export function classifyLine(line){
  return 'other';
 }
 
+// The staging publisher pauses stdin after each answer. On Windows that pipe
+// can keep the finished child alive. Close our end only after its final
+// publishMetadata line. The child's exit status and the release verifier
+// still decide the result.
+export function finishPublishedInput(line,input){
+ if(input.destroyed||input.writableEnded)return false;
+ const match=/^\{"id":([1-9]\d{0,15}),"sha256":"[a-f0-9]{64}"\}$/.exec(line);
+ if(!match||!Number.isSafeInteger(Number(match[1])))return false;
+ input.end();
+ return true;
+}
+
 async function loadAccount(){
  const {getSecret}=await import('./lib/secrets.mjs');
  const accountName=getSecret(NAME_KEY,CAPABILITY),secret=getSecret(SECRET_KEY,CAPABILITY);
@@ -93,6 +105,7 @@ async function main(){
    const kind=classifyLine(line);
    if(kind==='code-prompt')queue=queue.then(answer).catch(()=>stop('code-entry-failed'));
    else if(kind==='email-prompt')stop('email-prompt-refused');
+   else if(!closed&&!failed&&prompts>0&&finishPublishedInput(line,child.stdin))closed=true;
   }
  });
  const code=await new Promise(resolve=>child.on('close',c=>resolve(c??1)));

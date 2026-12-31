@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 
 export const GAMES_RASTERS=Object.freeze({
-  'iphone-13/light':Object.freeze({primary:'games-iphone-13-light.png',primarySha256:'66706e9c3b82699610c0b56723b8935f53c522d36fb3449b4c27c9172f96a2bd',alternate:'games-iphone-13-light-reviewed-raster.png',alternateSha256:'152d0b9e441a310cb71606c5d37e3e970d8db0e6ff106062e4b65bb026aec7e1'}),
-  'pixel-5/light':Object.freeze({primary:'games-pixel-5-light.png',primarySha256:'552ef7c6589ffb91bed48f2706d3819d1002ea16c4a7ad6bc4b66a038f639ce1',alternate:'games-pixel-5-light-reviewed-raster.png',alternateSha256:'ec7f48ed3dc433a0934f434bddb68fd1f145e92125f23a9d93b61d332280a411'}),
-  'pixel-5/dark':Object.freeze({primary:'games-pixel-5-dark.png',primarySha256:'d0b275ef5cc826d6bd2e69282c12077f23486235b03a78f6b2af2859070b5e85',alternate:'games-pixel-5-dark-reviewed-raster.png',alternateSha256:'df663d75332b39c67126aa7e98fda94015fccae7a481581faaaa9ef4088ebc87'}),
+  'iphone-13/light':Object.freeze({primary:'games-iphone-13-light.png',primarySha256:'d0f2d28e2185c34394c1ff48fef353bd3bd7fded7e3a0166faf6c2858c80356b',alternate:'games-iphone-13-light-reviewed-raster.png',alternateSha256:'d0f2d28e2185c34394c1ff48fef353bd3bd7fded7e3a0166faf6c2858c80356b'}),
+  'pixel-5/light':Object.freeze({primary:'games-pixel-5-light.png',primarySha256:'d00897ab7218d802954bfa5edc866c10c57ed5ecbace53e3343ded02d7c9edbd',alternate:'games-pixel-5-light-reviewed-raster.png',alternateSha256:'bdc8317ac52b13fe990d74fee3c73ccc37982b99df707d9c8fb9ba585dba517f'}),
+  'pixel-5/dark':Object.freeze({primary:'games-pixel-5-dark.png',primarySha256:'0ce597e1f042ae456c8c3d3b8012f5743bd6da3d98e58b8131cb404942df4afd',alternate:'games-pixel-5-dark-reviewed-raster.png',alternateSha256:'b4058126d59d7b39017873413f9e8220361d846d4a56d1120e7746722db01c23'}),
 });
 
 export function knownGamesRasterScope(identity,project,platform){
@@ -12,13 +12,9 @@ export function knownGamesRasterScope(identity,project,platform){
     && Object.hasOwn(GAMES_RASTERS,`${identity?.viewport}/${identity?.theme}`);
 }
 
-// Exact artifacts16061199996 (light) and16066471026 (Pixel5 dark) originals were visually reviewed.
-// S429: references replaced after the phone consent sheet was shortened. Originals came from hosted run 50194908024
-// (first attempt and retry) and were visually reviewed.
-// S436: iPhone 13 light replaced for the 0 / 8 / 1 counts. Primary is the hosted render from run 51533003040,
-// alternate the local Linux container render; they differ by a one-pixel shift of the intro text. Both reviewed.
-// Copy, wrapping and boxes agree. Raw background pixels vary slightly; threshold
-// 0.2 is the EXISTING native perceptual threshold, not a claim of raw RGBA identity.
+// Reviewed Linux captures of the responsive header. Each primary and its
+// second capture came from separate native runs against the same source.
+// The matcher still checks both file hashes before and after comparison.
 export async function expectReviewedGamesRaster({identity,testInfo,match,platform=process.platform}){
   const primaryOptions={fullPage:false,maxDiffPixelRatio:0.015,animations:'disabled'};
   if(!knownGamesRasterScope(identity,testInfo.project,platform))return match(`${identity.surface}-${identity.viewport}-${identity.theme}.png`,primaryOptions);

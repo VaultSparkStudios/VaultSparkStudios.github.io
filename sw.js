@@ -1,7 +1,7 @@
 // VaultSpark Studios — Service Worker
 // Handles: Push Notifications + Offline Asset Caching
 
-const CACHE_NAME = 'vaultspark-shell-265a24b04d21104b';
+const CACHE_NAME = 'vaultspark-shell-6f058ed090a3edb7';
 // STATIC_ASSETS changes take effect on the next shell-asset hash rotation
 // (any edit to style.css / theme-toggle.js / nav-toggle.js / shell-health.js
 // triggers a new CACHE_NAME via build-shell-assets.mjs, which evicts the
@@ -33,25 +33,25 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/spark-compass.shell-1220404832.js',
   '/assets/spark-compass.shell-59bed42877.css',
   '/assets/pwa-install.shell-30b48f0ae6.js',
-  '/assets/style.shell-bf3af9c7bb.css',
+  '/assets/style.shell-3614bbe539.css',
   '/assets/news-desk.shell-cceac47735.css',
   '/assets/news-article.shell-04db2fa975.css',
   '/assets/theme-toggle.shell-c2c9a3a78c.js',
-  '/assets/nav-toggle.shell-8c1f2155b5.js',
+  '/assets/nav-toggle.shell-4575e28d41.js',
   '/assets/shell-health.shell-0995bd7945.js',
   '/assets/nav-sheet.shell-4c66388a8b.js',
-  '/assets/supabase-client.shell-bd7ccf3b3d.js',
+  '/assets/supabase-client.shell-445286c99f.js',
   '/vault-member/portal-logic.shell-7928261818.js',
   '/vault-member/portal-core.shell-e18d812d5d.js',
   '/vault-member/portal-loop.shell-4c8fb6da27.js',
   '/vault-member/portal-challenges.shell-35f19e2761.js',
   '/vault-member/portal-features.shell-4cca23d682.js',
   '/vault-member/portal-feedback.shell-3d82ee43f6.js',
-  '/vault-member/portal-dashboard.shell-a8aba4149c.js',
+  '/vault-member/portal-dashboard.shell-96cbaa145e.js',
   '/vault-member/portal.shell-ba09e7ffc8.css',
   '/assets/seasons-rivals.shell-b2374e4aef.js',
   '/assets/investor-theme.shell-683305d12f.css',
-  '/assets/investor-experience.shell-8bfcc878e1.js',
+  '/assets/investor-experience.shell-b2f014cd71.js',
   '/assets/member-access.shell-f81ea08d87.css',
   '/assets/account-entry.shell-c3ddf1fcd0.js',
   '/vault-member/portal-settings.shell-a00c0aa9c5.js',
@@ -70,7 +70,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/recent-ships.shell-001af71d31.js',
   '/assets/members-directory.shell-2c3992e2b6.js',
   '/assets/home-idle-loader.shell-9b7ed059c9.js',
-  '/assets/ambient-core.shell-c98bd9ed3b.js',
+  '/assets/ambient-core.shell-56374e7b88.js',
   '/assets/ambient-feature.shell-dbfd95a4bb.js',
   '/assets/proof-verify.shell-4b68e2855f.js',
   '/assets/desk-reactions.shell-523b04a01e.js',
@@ -86,7 +86,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/hero-choice-tracking.shell-8dd57eb3a3.js',
   '/assets/journey-conductor.shell-9fb978eca9.js',
   '/assets/constellation-tracker.shell-bc8a879068.js',
-  '/assets/desk-wire.shell-aadb90966d.js',
+  '/assets/desk-wire.shell-b873676e5a.js',
   '/assets/changelog-reactions.shell-1ddedc6d81.js',
   '/assets/countdown.shell-f058757524.js',
   '/assets/exit-intent.shell-91a127bb4a.js',
@@ -94,7 +94,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/github-stream.shell-37d24392f4.js',
   '/assets/honest-traction-scoreboard.shell-5bafed982d.js',
   '/assets/ignis-lens.shell-d369cfd082.js',
-  '/assets/ignis-project-block.shell-7f7ec73076.js',
+  '/assets/ignis-project-block.shell-a7e0aef352.js',
   '/assets/oracle-extra.shell-a71c845b99.js',
   '/assets/oracle-insights-compute.shell-355aaa84cf.js',
   '/assets/proof-card.shell-1af2012142.js',
@@ -104,7 +104,7 @@ const FINGERPRINTED_SHELL_ASSETS = [
   '/assets/security-posture.shell-cb874aa5e8.js',
   '/assets/studio-pulse-live.shell-7d6ed865a8.js',
   '/assets/trust-depth.shell-51863ec14a.js',
-  '/assets/returning-signal-strip.shell-d927bf3c2d.js',
+  '/assets/returning-signal-strip.shell-00c9f6084d.js',
   '/assets/vault-door.shell-20bb2584bc.js',
   '/assets/universe-map.shell-d55870922b.js',
 ];
@@ -199,9 +199,9 @@ const NON_CACHEABLE_SHELL_SOURCES = [
 ];
 const STATIC_ASSETS = [
   '/',
-  '/assets/style.shell-bf3af9c7bb.css',
+  '/assets/style.shell-3614bbe539.css',
   '/assets/shell-health.shell-0995bd7945.js',
-  '/assets/ambient-core.shell-c98bd9ed3b.js',
+  '/assets/ambient-core.shell-56374e7b88.js',
   '/assets/ambient-feature.shell-dbfd95a4bb.js',
   '/assets/kit.js',
   '/assets/icon-32.png',
@@ -217,7 +217,7 @@ const STATIC_ASSETS = [
   '/vault-member/portal-init.js',
   '/assets/game-utils.js',
   '/assets/countdown.shell-f058757524.js',
-  '/assets/nav-toggle.shell-8c1f2155b5.js',
+  '/assets/nav-toggle.shell-4575e28d41.js',
   '/assets/members-directory.shell-2c3992e2b6.js',
   '/assets/analytics.js',
   '/assets/theme-toggle.shell-c2c9a3a78c.js',

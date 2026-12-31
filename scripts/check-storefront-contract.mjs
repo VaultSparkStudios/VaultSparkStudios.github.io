@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { CONTRACT_PATH, compareCatalog, loadContract, profileDirFor, publicContract, storefrontEntry } from './lib/storefront-contract.mjs';
+import { CONTRACT_PATH, compareCatalog, isExcludedProject, loadContract, profileDirFor, publicContract, storefrontEntry } from './lib/storefront-contract.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = path.resolve(ROOT, '..', 'vaultspark-studio-ops', 'portfolio', 'compiled', 'WEBSITE_FEED.json');
@@ -31,9 +31,11 @@ const pausedPagesSayingForge = (catalog) => catalog
   .filter((page) => fs.existsSync(path.join(ROOT, page)) && !panelSaysPaused(fs.readFileSync(path.join(ROOT, page), 'utf8')));
 
 function selfTest() {
+  const withdrawn = { slug: 'scriptorium', label: 'live', section: 'catalog', linkable: true };
   const contract = publicContract({
-    _schema: 'storefront/1', generatedAt: 'x', hiddenCount: 9, hero: ['a'],
+    _schema: 'storefront/1', generatedAt: 'x', hiddenCount: 9, hero: [withdrawn.slug, 'a'],
     projects: [
+      withdrawn,
       { slug: 'a', label: 'live', section: 'catalog', linkable: true, heroRank: 1 },
       { slug: 'b', label: 'vaulted', section: 'archive', linkable: false, heroRank: null },
       { slug: 'b-old', label: 'vaulted', section: 'archive', linkable: false, heroRank: null },
@@ -43,10 +45,18 @@ function selfTest() {
   const good = [{ id: 'a', name: 'A', status: 'SPARKED', spotlight: 0 }, { id: 'b', name: 'B', status: 'VAULTED' }, { id: 'c', name: 'C', status: 'FORGE' }];
   const run = (catalog) => compareCatalog({ catalog, contract, exceptions });
   const bySlug = new Map(contract.projects.map((p) => [p.slug, p]));
+  const staleContract = { ...contract, projects: [...contract.projects, withdrawn] };
+  const staleBySlug = new Map(staleContract.projects.map((p) => [p.slug, p]));
   const kinds = (r) => r.unexpected.map((d) => d.kind).join();
   const throws = (fn) => { try { fn(); return false; } catch { return true; } };
   const cases = [
     ['the hidden count is not copied', !JSON.stringify(contract).includes('hidden')],
+    ['sync omits withdrawn projects from the hero and catalog', !JSON.stringify(contract).includes(withdrawn.slug)],
+    ['a stale contract cannot restore an entry', storefrontEntry(withdrawn.slug, { bySlug: staleBySlug, exceptions }) === null],
+    ['the committed contract may not reintroduce a withdrawn project', kinds(compareCatalog({ catalog: good, contract: staleContract, exceptions })).includes('excluded')],
+    ['a withdrawn project in the public feed fails', kinds(run([...good, { id: withdrawn.slug, status: 'SPARKED' }])) === 'excluded'],
+    ['old names and destinations match', [{ name: 'The Scriptorium' }, { projectSlug: 'Scriptorium' }, { host: 'scriptorium.vaultsparkstudios.com' }, '/projects/scriptorium/?view=old'].every(isExcludedProject)],
+    ['unrelated names and hosts remain available', !['scriptorium-other', 'outscriptorium', 'scriptorium.vaultsparkstudios.com.example.com', '/projects/scriptorium-other/'].some(isExcludedProject)],
     ['a matching catalog passes', run(good).unexpected.length === 0 && run(good).settled.length === 0],
     ['a recorded question is still reported', run(good).waiting.length === 1],
     ['a wrong status fails', kinds(run(good.map((p) => (p.id === 'b' ? { ...p, status: 'FORGE' } : p)))) === 'label'],

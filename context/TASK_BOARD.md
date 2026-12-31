@@ -1,27 +1,60 @@
+## Current work after Session 437
+
+- [ ] Keep the temporary redirects and verify cache expiry before removing them. Three original provider addresses now reach the Studio 404 page.
+- [x] Check removal through all three hosting addresses and compare two News editions against both environments.
+- [x] Show Pages publishing, the account result and final records separately. The previous release reported a failed workflow after successful delivery.
+- [x] Compare application and News revisions, both reports and all sitemap addresses with the [read-only command](../docs/RELEASE_STATUS.md).
+
+- [ ] At the next attended production check, run once when the owner is ready. Verify the deployed version, the service and both provider forms first. Stop after a failure, preserve the exact failed step and diagnose it before requesting another sign-in.
+- [ ] Confirm both production journeys and final release records on the tested version. Keep the previous Pages site available for rollback until this passes.
+- [x] Increase the wait for the request-limit check to eight seconds and allow a single nonbillable probe retry when that service is temporarily unavailable. All spending and request limits are unchanged.
+- [x] Verify the staging publisher exits after the signed result and still reports an unsuccessful exit. Keep incomplete sign-ins out of the release record.
+- [ ] Review the readability of the phone Feedback panel over busy backgrounds. Preserve its tap clearance and keyboard behavior.
+- [ ] [SIL] Preserve the deployed reports in the News workflow. Production restored six older files. Detection now works without a sign-in window. Preserving the reports still needs a publisher change.
+- [ ] [SIL] Make a no-story edition report its actual outcome. Verify the editor, art backlog and delivery queue separately.
+
+- [ ] [SIL] Test a content-only publication with an older report in the source tree. Confirm the deployed application reports stay intact.
+- [ ] [SIL] Add the offline diagnostic cases to the project test recipe when it is defined. Keep the live lookup separate.
+
+## Completed in recovery on 2026-12-30
+
+- [x] Renew the isolated staging data services and check both account journeys on the new installation.
+- [x] Require two matching live reads before accepting independent timestamp changes for five approved files. Reject any change to file identity, contents, permissions or routes.
+- [x] Restore the member status lookup and keep account actions disabled.
+- [x] Protect the account menu from an automatic notice and include the versioned script in the release.
+- [x] Publish the approved Feedback changelog entry without a notification.
+- [x] Verify current News, illustrations, archive and sitemap on both environments. December 30 News run 52739620833 verified staging. Pages run 52748025523 published 616 content files. Both sites retained application 413b349d0a. We verified the new story and artwork on both sites and removed the temporary publishing hold.
+- [x] Restore the preserved News pages after the account check stopped and verify a clean publishing run with the current stories.
+- [x] Check the responsive menu and Desk signup across sizes, themes and account states. Remove the stacked announcement and make the studio update dismissible.
+- [x] Reconcile project visibility on public pages, search, links, structured data and share images.
+
 ## Session 436 — December 23–24, 2026
 
-Audit docs/AUDIT_2026-12-24.json: four of six shipped, two partial. Details: context/LATEST_HANDOFF.md.
+All six audit outcomes met their stated checks. Production account verification remains open after delivery.
 
 - [x] IGNIS card tests run everywhere; cards match readings by name (f3aa05fac2).
-- [x] Feedback button steps aside from buttons and links (f3aa05fac2); on staging, not production.
+- [x] The Feedback button yields to controls on staging and production. The Invite sign-in target passed at five widths. Feedback reopened in nine layouts.
 - [x] 37 owed Ark messages answered.
 - [x] Second candidate 49f4a6329e on staging; public content on production (run 51539769173).
-- [ ] Partial: American spelling, 558 to 135. Open: seven on legal pages (Studio Owner); the search page list, the subscription page script, one investor message and the contact share image.
-- [ ] Partial: Claude Haiku 5.5. Studio Hub callers done. The Ask IGNIS change and its price migration wait on branch `s436-ask-ignis-haiku-5-5` for their own function release (Studio Owner approves). Studio Ops updates the shared model router. Details: handoff.
+- [x] Trace the 136 remaining spelling matches across 482 files to published editorial copy and its excerpts. Preserve the separate contact image under D-S436.3.
+- [x] Align the shared router, Hub callers, Ask IGNIS and the internal usage meter on Haiku 5.5 with prices and limits unchanged.
 - [x] Application candidate 367ba54 installed on staging and paired test passed (December 25, 01:34 UTC). Not promoted.
 - [x] Staging release browser test expects the staging sign-in service (d43d53bf1a).
 - [x] Release file readback asks a Pages deployment for clean addresses (d805638114).
-- [ ] [BLOCKER] Promote the application. Candidate f30711a248 passed every hosted check on December 26 but was not installed, because the next Desk edition would have replaced it on staging. Remaining: a same-day candidate installed and tested on staging after the midday edition, then the Studio Owner's four production sign-ins (proposed: Saturday, December 26, about 12:00 to 1:00 pm Eastern).
-- [ ] The Worker workflow's step after its deployment checks the staging evidence at the current time; measured December 21 it starts about two minutes after the evidence arrives, so this is low risk and needs no change now. Its source map comparison fix is on main and has not yet run on a hosted runner.
+- [x] Deploy 413b349d0a to staging and production. Verify the full public inventory separately from signed-in production tests.
+- [ ] Follow-up: the production account check allows one browser window per hosted run. A window that closes early costs a second production deployment. Allow a restart when no sign-in was observed.
+- [x] Open both real production provider forms without submitting before requesting attendance.
+- [ ] Follow-up: an art run that cannot write a missing edition should continue to the art backlog; an edition that publishes nothing should not end as a success.
+- [x] Confirm the Worker source map comparison on the hosted runner. Run 52735503565 passed.
 - [x] Staging backend slots freed: the 18 stopped `-s433-old-` copies were removed on 2026-12-25 at 05:37 UTC with the Studio Owner's approval (26 containers remain; the same 25 run before and after). One other stopped successor is left in place.
 - [x] A workstation clock that runs fast can no longer get a staging observation refused: observer commands publish ten seconds after the stamp (9873805057).
-- [ ] Follow-up: date-based values in the built pages (the homepage launch age among them) force the build, the hosted checks and the production workflows into one UTC day. Computing them in the browser would let a candidate be built and tested a day ahead of the sign-ins.
+- [ ] Document the exact date-sensitive inputs before treating a UTC day change as a reason to repeat the whole release.
 - [ ] `scripts/stage-test-account-signin.mjs` idles after finishing (a child keeps stdin open).
-- [ ] Add to the release tools: a clock-offset check before each dispatch, and a member-profile check in `scripts/check-stage-test-account.mjs`.
+- [ ] Move the clock check used before both dispatches into the shared release tools and keep the staging profile check with it.
 - [ ] The hosted release ceremony names no failing browser test and keeps no report; add both.
 - [x] 14 desk-art copies and three leftover checkouts removed on the Studio Owner's direct instruction (December 26); other proven duplicates cleared: 205.8 GiB on the workstation, 64 old staging folders moved to the server's archive disk.
 - [x] Desk author gets the copy check's findings before art is made; record numbers are not shouting; an unpublishable Discovery record is skipped (59bfd5c49e). Two December 25 editions were lost to this.
-- [ ] Confirm that fix on the first live late edition (December 26, 22:07 UTC).
+- [x] Confirmed the December 26 late edition was published. A missing or unsuitable story remains a separate publishing outcome.
 - [ ] A close edition the hosted editor rejects ends as a successful run that published nothing. Follow-up: make the run say so.
 - [x] Desk-art task on again (December 25, Studio Owner's instruction); it must stay on. Ten missing images for five stories made, reviewed and released to staging and production (run 51747828931).
 - [x] Daily art check fails after 24 hours without a banner and three days without a cartoon; a hand-started art run works from any shell path (2d24eb509d).
@@ -71,8 +104,8 @@ Waves 1–6 done. Production application promotion not done.
 - [x] Renew the 7-day staging data keys (new expiry 2026-12-29 05:47 UTC) and re-pin the staging Worker ec643bf4.
 - [x] Remove 22 stopped leftover staging containers (owner-approved).
 - [x] Blocker carried to Session 436.
-- [ ] After the production Worker is live, turn off GitHub Pages for the repository (approved).
-- [ ] After the release, write a proposal to simplify the release process for the Owner. Removing a gate needs the Owner's approval.
+- [ ] Retire GitHub Pages only after production account verification and a fresh protected Hub check. Preserve the rollback settings.
+- [x] Propose a shorter release with provider rehearsals, one status summary and separate reporting of News delivery. No gate removed.
 - [ ] Renew the staging data keys before 2026-12-29 05:47 UTC.
 - [ ] Waiting on others: cover art from Obelisk and Discovery; the Gridiron GM mapping from Studio Ops.
 - [ ] Review follow-ups: alert when a held art dispatch is cancelled; check Pages relative redirects through the Hub proxy; keep the pre-rollback build after a staging rollback; fix the staging-tmp-retention comment about --apply-prepared.
@@ -134,7 +167,7 @@ Waves 1–9 done. Application promotion not done.
 
 - [x] Install and verify the Discovery links and redesigned Vault on staging.
 - [x] Move Discovery after Resources, balance the label size, and verify the exact staged candidate and its hosted checks.
-- [ ] [BLOCKER] Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging. Verify sign-in, account switching and sign-out for both portals before production promotion.
+- [ ] [BLOCKER] Superseded on December 26: production now serves f30711a248, with its account check still open (see the first item). Earlier text: Production serves 69b4772b1. The current release gate requires live member and investor account verification. The latest member window expired before a callback reached staging. Verify sign-in, account switching and sign-out for both portals before production promotion.
 - [ ] Coordinate an approved dedicated Obelisk test identity with the access needed for repeatable member and investor checks.
 - [ ] Verify a new member through account creation, Vault Handle selection, saved profile, sign-out, and sign-in. Record where the path fails if the check stops before profile creation.
 - [ ] Measure how many visitors start account creation and how many complete a Vault profile using aggregate events.
@@ -855,7 +888,7 @@ Completed S30–S69 entries are preserved in [TASK_BOARD_ARCHIVE.md](archive/TAS
 
 Completed rows: context/archive/TASK_BOARD_ARCHIVE.md (S399 rotation).
 
-- [ ] **[SIL][S369][P2]** Re-probe Scriptorium (HTTP 401) and VaultFront (HTTP 503); treat these as authentication/availability observations, not proven abandoned URLs.
+- [ ] **[SIL][S369][P2]** Recheck VaultFront. The earlier 503 indicated an availability issue. Keep retired destinations out of the check.
 - [ ] **[SIL][S369][P2]** Review Spark aggregate usage only after a fresh consented cohort exists; no conversion improvement is claimed from lab tests.
 
 ### S369 — Expanded Desk delivery

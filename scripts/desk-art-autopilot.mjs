@@ -141,6 +141,28 @@ export function generateWithSecondPass({ generate, force = false, logger = () =>
   return { generation: generate(), passes: 2 };
 }
 
+/**
+ * 2026-12-26: two runs found no topic with enough sourced facts for their edition and stopped
+ * before the art step, so stories still waiting for art would have waited too. Only that one
+ * refusal lets the run go on: every other edition failure still stops it. The checkout is
+ * prepared again first, so nothing half-written can reach the art commit, and the caller
+ * still reports the missing edition as a failed run.
+ */
+export function noDraftableTopic(message) {
+  return /^Desk edition step refused: \["scripts\/news-draft-edition\.mjs","--prepare",/.test(String(message))
+    && /^✗ no draftable topic yielded \d+ distinct sourced facts /m.test(String(message));
+}
+export function editionOrBacklog({ prepareEdition, resetWorktree, logger = () => {} }) {
+  try { return { edition: prepareEdition(), missed: false }; }
+  catch (error) {
+    if (!noDraftableTopic(error?.message)) throw error;
+    logger(error.message);
+    logger('EDITION NOT WRITTEN: no topic had enough sourced facts; continuing with the art backlog only');
+    resetWorktree();
+    return { edition: null, missed: true };
+  }
+}
+
 /** Source-preserving preparation cannot enter the generator/reviewer backlog. */
 export function existingArtPreparation(root, scope) {
   if (!scope.stories.length || !scope.kind) throw new Error('--prepare-only requires explicit --story and banner/satire --kind');
@@ -820,6 +842,8 @@ async function main() {
   if (DRY) { explicitArtScope({story:flag('--story'),kind:flag('--kind')}); logPreview(); return 0; }
   const startedAt = new Date().toISOString();
   if (!acquireLock()) { log('another autopilot run is active; exiting'); return 0; }
+  let editionMissed = false;
+  const finish = (code) => code || (editionMissed ? 1 : 0);
   try {
     let resume = null;
     if (flag('--resume-reviewed-ingest') || flag('--resume-checkpoint-sha256')) {
@@ -834,7 +858,11 @@ async function main() {
     if (!resume) {
     if (!scope.stories.length && !prepareOnly && !argv.includes('--art-only')) {
       assertSubscriptionWorktree(ROOT,WT);
-      subscriptionEdition = prepareSubscriptionEdition(new Date(startedAt));
+      const outcome = editionOrBacklog({
+        prepareEdition: () => prepareSubscriptionEdition(new Date(startedAt)), resetWorktree: prepareWorktree, logger: log,
+      });
+      subscriptionEdition = outcome.edition;
+      editionMissed = outcome.missed;
     }
     }
     let preparation = null;
@@ -876,7 +904,7 @@ async function main() {
     log(`approved: ${approved.banner.length} banner, ${approved.satire.length} satire`);
     if (total === 0) {
       if (subscriptionEdition) throw Error('New edition held: no newly reviewed art approved');
-      log('nothing to publish; no daily image-generation success claimed'); return 0;
+      log('nothing to publish; no daily image-generation success claimed'); return finish(0);
     }
 
     if (resume) { /* Existing ingested bytes were admitted above; never ingest them again. */ }
@@ -911,13 +939,13 @@ async function main() {
     if (git('commit', '-q', '-F', msgFile).status !== 0) throw new Error('commit failed');
     recordArtCommitReceipt({ startedAt });
     if (!pushWithRetry(startedAt)) throw new Error('push failed after retries');
-    if (NO_DEPLOY) { log('--no-deploy: pushed, release not dispatched'); return 0; }
+    if (NO_DEPLOY) { log('--no-deploy: pushed, release not dispatched'); return finish(0); }
     const released = await dispatchRelease({ expectedSha: git('rev-parse', 'HEAD').out.trim() });
     if (released !== 0) return released;
     // CDN edges can lag the deploy by a minute or two; give the live check one retry.
-    if (await verifyLive(liveProofs)) return 0;
+    if (await verifyLive(liveProofs)) return finish(0);
     await sleep(120_000);
-    return (await verifyLive(liveProofs)) ? 0 : 1;
+    return finish((await verifyLive(liveProofs)) ? 0 : 1);
   } catch (err) {
     log(`ABORT: ${err.message}`);
     return 1;

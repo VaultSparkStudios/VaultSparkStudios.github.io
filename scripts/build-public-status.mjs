@@ -30,6 +30,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -89,7 +90,8 @@ export function deriveEdgeIntegrity(routeHistory) {
 
 export function derive({ heartbeat, intelligence, commitMap, routeHistory }) {
   const portfolio = (intelligence && intelligence.portfolio) || {};
-  const hbProjects = (heartbeat && heartbeat.projects) || [];
+  const hbProjects = (heartbeat?.projects || []).filter((p) => !isExcludedProject(p));
+  if (intelligence?.catalog?.some(isExcludedProject)) throw new Error('Rebuild public intelligence before deriving public status from a withdrawn listing.');
   const activeThisWeek = hbProjects.filter((p) => (p.pulses7d || 0) > 0).length;
   const newest = (commitMap && commitMap.entries && commitMap.entries[0]) || null;
   // ignisHeartbeatAt must be DETERMINISTIC: derive from the freshest activity-derived

@@ -12,6 +12,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = path.join(ROOT, 'api', 'ecosystem-state.json');
@@ -37,6 +38,7 @@ export function canonicalDestinations(source) {
   const rows = [];
   const seen = new Set();
   for (const project of source.projects || []) {
+    if (isExcludedProject(project)) continue;
     if (!/^[a-z0-9][a-z0-9-]{1,63}$/.test(String(project?.slug || ''))) continue;
     const destination = cleanUrl(project?.liveUrl);
     if (!destination) continue;

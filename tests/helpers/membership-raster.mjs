@@ -3,9 +3,9 @@ import { createHash } from 'node:crypto';
 
 export const MEMBERSHIP_RASTER = Object.freeze({
   primary: 'membership-iphone-se-light.png',
-  primarySha256: '052a25d5c653294d66a76bd1975cc80272828b1f2c7998211213abcd7351977c',
+  primarySha256: '917523a69315f145c8104d9199aa65d5f3f5461f3618e0c844852dd469e92335',
   alternate: 'membership-iphone-se-light-reviewed-raster.png',
-  alternateSha256: '917136633301b8d68cdaf16b6de3ab34961d7bc2983d8765b7a366123271b143',
+  alternateSha256: '90a441d8c16ff0ff8090ef519482c617379f6c2719b9b2051a8c6613d5c5b055',
 });
 
 export function knownMembershipRasterScope(identity, project, platform) {
@@ -13,10 +13,9 @@ export function knownMembershipRasterScope(identity, project, platform) {
     identity.surface === 'membership' && identity.viewport === 'iphone-se' && identity.theme === 'light';
 }
 
-// The primary and current alternate were independently inspected at native size.
-// The E4 first/retry alternate bytes agree; visible copy, wrapping and boxes agree
-// with the primary. This updates one exact reference, without a font-cause claim
-// or wider tolerance. The superseded alternate remains in Git history.
+// Reviewed Linux captures of the responsive header. Each primary and its
+// second capture came from separate native runs against the same source.
+// The matcher still checks both file hashes before and after comparison.
 export async function expectReviewedMembershipRaster({ identity, testInfo, match, platform = process.platform }) {
   const primaryOptions = { fullPage: false, maxDiffPixelRatio: 0.015, animations: 'disabled' };
   const snapshotName = identity.surface + '-' + identity.viewport + '-' + identity.theme + '.png';

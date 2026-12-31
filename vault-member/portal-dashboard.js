@@ -1480,6 +1480,9 @@
       try { seen = localStorage.getItem('vs_portal_release_seen'); } catch (_) {}
       if (seen === release.key) return;
       _showWhatsNewBellBadge();
+      // A slow release feed can finish while someone is using their account.
+      // Leave it unread and available through Read updates without taking focus.
+      if (document.querySelector('.vs-account-control[data-open="true"], .vs-account-control:focus-within')) return;
       if (!window.VSPortalAttention || window.VSPortalAttention.claim('whats-new')) {
         showWhatsNewModal(release.items, release.date);
       }

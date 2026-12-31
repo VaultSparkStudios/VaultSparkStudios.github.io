@@ -1100,3 +1100,28 @@ December 25 editions: morning and midday were published with art. The evening an
 Application candidate f30711a248 was built on main 59bfd5c49e: 215 phone checks, nine pages in seven themes on two screen sizes, a repeat build with the same bytes, and green hosted browser, performance and accessibility runs. It was not installed on staging and nothing in the production application changed; it is still 69b4772b1.
 
 Disk cleanup at the Studio Owner's instruction. The release workstation gained 205.8 GiB of free space (143.4 to 349.2 GiB). On the shared staging server, 64 old Website folders (29.8 GiB) were moved to its archive disk with matching file hashes, which raised free space on its system disk from 17 to 47 GiB; 17 folders stayed. The offline release-tool checks passed after the removals.
+
+## Session 436 continued (December 26, 2026, application release)
+
+Application candidate f30711a248 went to staging at 06:53 UTC and to production at 08:23 UTC (Worker run 51912774262, Pages run 51919760121; the same pages again in run 51922494521 at 08:46 UTC). The production account check was not completed: its browser closed by itself after 15 seconds in the first run, and the second run's 15 minutes passed without a sign-in. The release is live and not recorded as verified.
+
+The cause was a refused prefetch of the sign-in link (Cloudflare Speed Brain). The check is fixed; the new test fails on the old check in both the staging and the production suite. Suites after the fix: observer 37 of 37, production 17 of 17, provider 7 of 7, offline staging contract 137 of 137.
+
+The Desk writer's retry message now asks for more text when a story is too short (author self-test passed). The publishing pause set for the release ended at 09:00 UTC and its variable is removed.
+
+## Session 436 recovery — 2026-12-30
+
+Main received the application in 4048ab5099. Cloudflare serves 413b349d0a. Both staging journeys passed. Pages published the website, then the account step timed out. Production sign-ins, final release records and retirement of the old site remain open. The public deployment accounted for 5,229 entries. The owner deferred the production check. No sign-in prompt was opened for this run.
+
+Restored membership status, protected the account menu, fixed seven legal spellings and published the approved Feedback entry. Aligned Ask IGNIS with its meter and improved recovery from temporary request-limit errors. Updated navigation and The Desk, retired the stacked announcement and reconciled the public project inventory. The site returns 404 for withdrawn project URLs. Three cached provider addresses now redirect to the Studio 404 page. The 87 checks covered staging, production, the provider and unaffected pages. Twelve additional requests followed the redirects to the 404 page. Keep the redirects and the site rewrite until cache expiry can be verified safely. Earlier application attempts remain recorded as incomplete. [Checks](../audits/2026-12-30-S436.json)
+
+
+A later scheduled News delivery passed in runs 52750446270 and 52752002670. We verified 622 entries and made 21 live checks. Both sites still reported application 413b349d0a. The local closeout check on main stopped at step 179 of 578. The scheduled News edition changed the home and News pages. The local publisher regenerated the public intelligence report. Those files and the current main commit differ from the reviewed application. The original receipts remain bound to the deployed release. No full local main pass is claimed.
+
+## Session 437 — December 30, 2026
+
+Two diagnostic improvements passed a new audit and independent review. The command reads the recorded Pages job and six public resources. It compares exact URL sets and keeps application, News, release reports and account evidence separate. All 12 offline tests passed. The diagnostic used no browser or member credentials. We ran no model requests or deployments.
+
+Staging and production serve application 413b349d0a and News f3f3ccab8d. Both sitemaps list the same 445 addresses. The Pages publish step succeeded. The account result was incomplete and the three final record steps were skipped. The production release report names 6434bc8d90 and remains on hold. The staging report names the current application and is also on hold. The News update restored older generated reports. Preserve the original release evidence.
+
+During closeout the provider preview lacked eight Worker responses. A separate signed-out browser check of the same three pages on the public domain recorded all eight responses as successful and zero console or runtime errors. The optional performance sample was skipped. The wider check on main stopped at step 179 of 578. The visual evidence belongs to the application release. Newer News and generated files differ. No later step is counted as passed.

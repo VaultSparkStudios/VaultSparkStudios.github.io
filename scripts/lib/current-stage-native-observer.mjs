@@ -1,7 +1,7 @@
 // Bounded selected-outcome observer. Import is inert; no browser/credential IO.
 import crypto from 'node:crypto';
 import {STAGE_PROVIDER,PRODUCTION_PROVIDER} from './current-stage-native-provider.mjs';
-export const TARGET=Object.freeze({stage:'https://website.staging.vaultsparkstudios.com',data:'https://website-data.staging.vaultsparkstudios.com',issuer:STAGE_PROVIDER,client:'vaultsparkstudios-website',callback:'https://website.staging.vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow_staging',sessionCookie:'vs_portal_session_staging',workerVersion:'ec643bf4-eaec-4a4c-be46-caf755a25ac0'});
+export const TARGET=Object.freeze({stage:'https://website.staging.vaultsparkstudios.com',data:'https://website-data.staging.vaultsparkstudios.com',issuer:STAGE_PROVIDER,client:'vaultsparkstudios-website',callback:'https://website.staging.vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow_staging',sessionCookie:'vs_portal_session_staging',workerVersion:'7e167eb6-680d-471f-a5f5-127da6d8b732'});
 export const PRODUCTION_TARGET=Object.freeze({stage:'https://vaultsparkstudios.com',data:'https://fjnpzjjyhnpmunfoycrp.supabase.co',issuer:PRODUCTION_PROVIDER,client:'vaultsparkstudios-website',callback:'https://vaultsparkstudios.com/auth/callback',flowCookie:'vs_obelisk_flow',sessionCookie:'vs_portal_session'});
 const need=(v,c)=>{if(!v)throw Error(c);},uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
 const ranks=Object.freeze({standard:0,lead:1,strategic:2});
@@ -113,11 +113,16 @@ function attachFixedObserver(page,selected,pairCapability,TARGET){
   const stage=u.origin===TARGET.stage,authPaths=['/login','/login/','/auth/callback','/auth/callback/','/api/auth/me','/api/auth/session','/api/auth/logout'];
   const memberBootstrap=!stage&&selected.audience==='member'&&u.pathname===MEMBER_BOOTSTRAP_PATH;
   if(!memberBootstrap&&!(stage?authPaths:dataPaths).includes(u.pathname))return;need(++seen<=160,'response-count-bound');
-  if(stage&&['/login','/login/'].includes(u.pathname)&&r.status()===302){
+  if(stage&&['/login','/login/'].includes(u.pathname)){
    need(typeof req.isNavigationRequest==='function','login-navigation-classification-required');const navigation=req.isNavigationRequest();need(typeof navigation==='boolean','login-navigation-classification-required');
    // A speculative prefetch can receive a flow cookie, but is never login authority.
    // Source speculation exclusions prevent that browser-side side effect as well.
+   // The edge can also refuse the prefetch (503, no readable body); that is equally
+   // no login. A real visit to the sign-in address must be the 302.
    if(!navigation)return;
+   need(r.status()===302||logoutArmed,'login-navigation-status');
+  }
+  if(stage&&['/login','/login/'].includes(u.pathname)&&r.status()===302){
    need(req.method()==='GET'&&typeof req.resourceType==='function'&&req.resourceType()==='document','login-document-navigation-required');
    need(!flow&&!callback&&r.frame()===page.mainFrame(),'single-same-page-login-required');need(u.searchParams.get('intent')===selected.intent,'selected-intent-mismatch');
    const a=new URL(await r.headerValue('location')),cookies=flags(await r.headersArray(),TARGET.flowCookie);need(a.origin===TARGET.issuer&&a.searchParams.get('client_id')===TARGET.client&&a.searchParams.get('redirect_uri')===TARGET.callback&&a.searchParams.get('response_type')==='code'&&a.searchParams.get('scope')==='openid email profile offline_access'&&a.searchParams.get('login_hint')===selected.intent&&a.searchParams.get('code_challenge_method')==='S256'&&a.searchParams.get('code_challenge')?.length===43&&a.searchParams.get('nonce')?.length===43&&a.searchParams.get('state')?.length===43,'native-authorize-contract');

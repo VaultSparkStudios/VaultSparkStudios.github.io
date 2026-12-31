@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { isExcludedProject } from './storefront-contract.mjs';
 
 export const PROJECT_SLUG_ALIASES = {
   website: ['vaultsparkstudios-website', 'vaultsparkstudios.github.io'],
@@ -69,6 +70,7 @@ export function readPortfolioEvents(root) {
     for (const line of lines) {
       try {
         const parsed = JSON.parse(line);
+        if (isExcludedProject(parsed)) continue;
         const key = [
           parsed.ts || '',
           normalizeProjectSlug(parsed.slug),

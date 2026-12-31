@@ -24,7 +24,7 @@
   --shadow-lg: 0 32px 80px rgba(0, 0, 0, 0.72);
   --max: 1200px;
   --radius: 24px;
-  --nav-height: 78px;
+  --nav-height: 72px;
   --page-bg:
     radial-gradient(circle at 10% 24%, rgba(31, 162, 255, 0.14), transparent 24%),
     radial-gradient(circle at 90% 24%, rgba(124, 92, 252, 0.12), transparent 24%),
@@ -598,7 +598,7 @@ h1, h2 {
 p { margin: 0; }
 
 /* All anchor targets account for sticky nav height */
-[id] { scroll-margin-top: calc(92px + var(--desk-wire-offset, 0px)); }
+[id] { scroll-margin-top: calc(var(--nav-height) + var(--desk-wire-offset, 0px) + 1rem); }
 
 /* ─── Layout ─────────────────────────────── */
 
@@ -797,8 +797,8 @@ body.high-contrast-mode {
   opacity: 0.5;
   transition: transform 0.18s ease;
 }
-.nav-item:hover > a .caret,
-.nav-item:focus-within > a .caret { transform: rotate(180deg); opacity: 0.8; }
+.nav-item:not(.dropdown-dismissed):hover > a .caret,
+.nav-item:not(.dropdown-dismissed):focus-within > a .caret { transform: rotate(180deg); opacity: 0.8; }
 .nav-dropdown {
   display: block;
   position: absolute;
@@ -828,8 +828,7 @@ body.high-contrast-mode {
   will-change: opacity;
 }
 @media (hover: hover) {
-  .nav-item:hover .nav-dropdown,
-  .nav-item:focus-within .nav-dropdown {
+  .nav-item:not(.dropdown-dismissed):hover .nav-dropdown {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -1998,40 +1997,36 @@ body.light-mode .text-white { color: var(--text); }
 
 /* ─── Responsive breakpoints ─────────────── */
 
-/* Keep the complete desktop navigation inside the shared 1200px container,
-   including the longest theme name. Compact only top-level link spacing;
-   dropdown rows and the mobile navigation retain their existing geometry. */
+/* Give labels the space between brand and account controls. Allow link
+   wrapping as a last resort for unusually large user fonts. */
 @media (min-width: 1025px) {
-  .nav { gap: 0.6rem; }
-  .nav-center { gap: 0.1rem; }
-  .nav-right { gap: 0.35rem; }
+  .nav { gap: .8rem; }
+  .nav-center { gap: .25rem; }
+  .nav-right { gap: .45rem; }
   .nav-center > a,
-  .nav-center > .nav-item > a { padding-inline: 0.2rem; }
+  .nav-center > .nav-item > a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .6rem; }
 }
 @media (min-width: 1025px) {
   .site-header .brand small, .site-header .brand .brand-suffix { display: none; }
 }
-/* Match the existing compact header before the palette loader arrives. */
 @media (min-width: 1025px) and (max-width: 1450px) {
-  .site-header .brand { gap: .45rem; }
+  .site-header .brand { gap: .5rem; }
   .site-header .brand img { width: 36px; height: 36px; }
-  .site-header .brand > span { font-size: .9rem; }
-  .site-header .brand small { font-size: .6rem; letter-spacing: .04em; }
-  .site-header .nav { gap: .4rem; }
-  .site-header .nav-center a { font-size: .82rem; padding-inline: .25rem; }
-  .site-header .nav-right { gap: .35rem; }
-  .site-header .nav-signin { padding-inline: .35rem; }
+  .site-header .brand > span { font-size: .96rem; }
+  .site-header .nav { gap: .6rem; }
+  .site-header .nav-center a { font-size: .9375rem; }
+  .site-header .nav-right { gap: .4rem; }
+  .site-header .nav-signin { padding-inline: .4rem; }
 }
 @media (min-width: 1451px) {
-  .site-header .nav-center a { font-size: .875rem; }
+  .site-header .nav-center a { font-size: 1rem; }
   .site-header .brand small { display: block; }
   .site-header .brand .brand-suffix { display: inline; }
 }
-
 /* Keep the complete nav and the asynchronously loaded controls at tablet widths. */
 @media (min-width: 1025px) and (max-width: 1231px) {
-  :root { --nav-height: 110px; }
-  .site-header .nav {
+  :root { --nav-height: 114px; }
+  .site-header .container.nav {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: 58px 44px;
@@ -2042,30 +2037,70 @@ body.light-mode .text-white { color: var(--text); }
   .site-header .nav-right { grid-area: 1 / 2; }
   #nav-menu { grid-area: 2 / 1 / 3 / -1; }
 }
-
-/* Long font metrics can exceed the desktop row. Keep the account controls
-   in view by allowing complete primary links to flow onto a second line. */
 @media (min-width: 1232px) {
-  .site-header .nav-center { min-width: 0; flex-wrap: wrap; }
-  /* Wide system fonts and the late rank button need up to 65px more: use the window, then tighten links. */
-  .site-header .container { width: min(calc(100% - 2rem), 1420px); }
+  .site-header .container { width: min(calc(100% - 2rem), 1520px); }
+  .site-header .nav-center { min-width: 0; max-width: 54rem; justify-content: space-evenly; flex-wrap: wrap; }
   .site-header .nav-center > a:not(.nav-discovery),
-  .site-header .nav-center > .nav-item > a { padding-inline: .1rem; }
+  .site-header .nav-center > .nav-item > a { padding-inline: .35rem; }
+  .site-header .nav-center > .nav-item > a { gap: .26rem; }
+  .site-header .nav-center .caret { font-size: .57rem; }
+}
+@media (min-width: 1232px) and (max-width: 1359px) {
+  .site-header .nav-center > a:not(.nav-discovery),
+  .site-header .nav-center > .nav-item > a { font-size: .9rem; padding-inline: .28rem; }
+  .site-header .nav-right .button.button-sm { padding-inline: .65rem; }
+}
+/* Keep the primary targets on one line at both brand transitions. */
+@media (min-width: 1232px) and (max-width: 1300px),
+       (min-width: 1451px) and (max-width: 1520px) {
+  .site-header .container.nav { gap: .45rem; }
+  .site-header .nav-right .button.button-sm { padding-inline: .55rem; }
+  .site-header .nav-right .nav-signin { padding-inline: .35rem; }
+  #nav-menu > a.nav-discovery { padding-inline: .35rem; gap: .35rem; font-size: .8rem; letter-spacing: .02em; }
+}
+@media (min-width: 1232px) and (max-width: 1263px) {
+  .site-header .nav-center > a:not(.nav-discovery),
+  .site-header .nav-center > .nav-item > a { padding-inline: .23rem; }
   .site-header .nav-center > .nav-item > a { gap: .2rem; }
-  .site-header .nav-center .caret { font-size: .55rem; }
 }
-
-@media (min-width: 1025px) and (max-width: 1450px) {
-  #nav-menu > a.nav-discovery { font-size: 0.75rem; }
+@media (min-width: 1232px) and (max-width: 1359px),
+       (min-width: 1451px) and (max-width: 1520px) {
+  .site-header .nav-right .vs-palette-loader-trigger { flex-basis: 44px; padding: 0; justify-content: center; }
+  .site-header .nav-right .vs-palette-loader-trigger > .spark-mini + span { display: none; }
 }
-
-@media (min-width: 1232px) and (max-width: 1450px) {
-  #nav-menu > a.nav-discovery {
-    gap: 0.28rem;
-    padding-inline: 0.32rem;
-    letter-spacing: 0.02em;
+/* A wide system font can push Discovery below the rest of the menu.
+   Align the width of a digit across desktop fonts while allowing text zoom.
+   Keep dropdown typography independent from the space available in the row. */
+@media (min-width: 1232px) {
+  .site-header .container.nav { font-size-adjust: ch-width .55; }
+  #nav-menu > a.nav-discovery { letter-spacing: .005em; font-size: .875rem; text-transform: none; }
+  .site-header .nav-dropdown,
+  .site-header .vs-account-menu,
+  .site-header .theme-picker-dropdown { font-size-adjust: none; }
+}
+@media (min-width: 1392px) {
+  .site-header .container.nav { font-size-adjust: ch-width .56; }
+}
+@media (min-width: 1451px) {
+  #nav-menu > a.nav-discovery { font-size: .9375rem; }
+}
+@media (min-width: 1552px) {
+  .site-header .container.nav { font-size-adjust: ch-width .57; }
+}
+@media (max-width: 360px) {
+  .site-header .nav { width: calc(100% - 1rem); }
+  .site-header .nav:has(.vs-account-chip) .brand { gap: .25rem; }
+}
+@media (min-width: 1025px) {
+  .site-header .nav-dropdown { min-width: 14rem; padding: .5rem; max-height: min(35rem, calc(100dvh - var(--nav-height) - 1rem)); }
+  .site-header .nav-dropdown a { display: flex; align-items: center; min-height: 44px; padding: .5rem .8rem; font-size: .9375rem; }
+  .site-header .nav-dropdown .dropdown-label { font-size: .75rem; }
+  .site-header .nav-center a:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  .site-header .nav-item:not(.dropdown-dismissed):is(.dropdown-open, :focus-within) > .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
-  .site-header .nav-right .button.button-sm { padding-inline: 0.70rem; }
 }
 
 @media (max-width: 1100px) {
@@ -2111,9 +2146,7 @@ body.light-mode .text-white { color: var(--text); }
   .nav-right .button.button-sm { display: none; }
   .nav-right .nav-icon-link { display: none; }
 
-  /* Compact theme picker at 641–980px — swatch dot only, no label or arrow */
-  .theme-picker-label { display: none; }
-  .theme-picker-arrow { display: none; }
+  /* At tablet widths the reserved picker slot fits its full label. */
 
   /* ── Mobile menu overlay ── */
   @keyframes nav-enter {
@@ -2158,8 +2191,8 @@ body.light-mode .text-white { color: var(--text); }
      mobile drawer text render dim grey and look disabled. Prefixing with
      `body` matches specificity (0,2,2) so source order wins. */
   body .nav-center.open a {
-    padding: 0.95rem 1rem;
-    font-size: 1.05rem;
+    padding: .875rem 1rem;
+    font-size: 1.125rem;
     font-weight: 600;
     border-radius: 12px;
     min-height: 52px;
@@ -2228,7 +2261,7 @@ body.light-mode .text-white { color: var(--text); }
     pointer-events: auto;
   }
   body .nav-center.open .nav-dropdown a {
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 500;
     padding: 0.7rem 0.9rem;
     min-height: 46px;
@@ -4532,8 +4565,6 @@ html, body { overflow-x: clip; }
   .nav-right .nav-signin,
   .nav-right .button.button-sm,
   .nav-right .nav-icon-link { display: none; }
-  .theme-picker-label,
-  .theme-picker-arrow { display: none; }
 }
 
 /* iPhone SE (360px) — extra-tight pass */
@@ -5126,59 +5157,75 @@ body.dark-mode .pricing-period, body.dark-mode #billing-annual { color: var(--mu
   }
 }
 
-/* ─── The Desk wire strip (S356) — begin ─────────────────────────────────
-   Static 36px slot rendered by scripts/propagate-nav.mjs buildNav() as the last
-   child of .site-header. Geometry is mirrored in the critical shell
-   (scripts/build-shell-assets.mjs CRITICAL_SHELL_CSS) and guarded by
-   scripts/check-critical-shell-geometry.mjs. assets/desk-wire.js swaps TEXT only:
-   the label has a fixed flex-basis and the headline is flex:1 + ellipsis, so the
-   swap cannot move any box (zero CLS). Colours are tokens only (CANON-047).
-   Placed above the extract-inline-styles block so that generator's --check
-   (which re-appends its own block at EOF) stays byte-stable. */
+/* The Desk has one fixed-height row. The whole Subscribe link is a touch
+   target. Its inset outline separates it from the account action above. */
 .desk-wire {
-  height: 36px;
+  height: 44px;
   overflow: hidden;
-  border-top: 1px solid var(--header-border);
+  box-shadow: inset 0 1px var(--header-border);
 }
 .desk-wire__inner {
   height: 100%;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: .75rem;
 }
-.desk-wire__brand{flex:0 0 9.5rem;display:flex;align-items:center;height:100%;color:var(--text);text-decoration:none}
-.desk-wire__subscribe{flex:0 0 auto;display:flex;align-items:center;height:100%;padding-inline:.8rem;border-left:1px solid var(--header-border);color:var(--text);font-size:.72rem;font-weight:700;white-space:nowrap;text-decoration:none}
-.desk-wire__brand:focus-visible,.desk-wire__subscribe:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-.desk-wire__subscribe:hover{background:color-mix(in srgb,var(--gold) 10%,transparent)}
-.desk-wire__link {
+.desk-wire__brand,
+.desk-wire__link,
+.desk-wire__subscribe {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  width: 100%;
   height: 100%;
-  min-width: 0;
   color: var(--text);
-  font-size: 0.82rem;
   text-decoration: none;
 }
+.desk-wire__brand { flex: 0 0 9.5rem; }
 .desk-wire__label {
   flex: 0 0 9.5rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  gap: .45rem;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .06em;
   text-transform: uppercase;
   white-space: nowrap;
-  overflow: hidden;
-  /* The basis is fixed at 9.5rem (152px) and mirrored in the critical shell, so
-     it cannot be widened here without breaking first-paint parity. Measured at
-     1366px: every label this strip sets fits 152px in the real stack, and a
-     serif fallback overflows the longest one by ~8px — so the worst case
-     degrades to an ellipsis instead of a glyph sliced in half. */
-  text-overflow: ellipsis;
   color: var(--muted);
+}
+.desk-wire__short { display: none; }
+.desk-wire__link {
+  gap: .75rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: .9rem;
+}
+.desk-wire__subscribe {
+  flex: none;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.desk-wire__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 32px;
+  padding-inline: .8rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 52%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gold) 9%, transparent);
+}
+.desk-wire__button svg { color: var(--gold); }
+.desk-wire__subscribe:is(:hover, :focus-visible) .desk-wire__button {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 17%, transparent);
+}
+.desk-wire__brand:focus-visible,
+.desk-wire__subscribe:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  border-radius: 8px;
 }
 .desk-wire__dot {
   flex: 0 0 auto;
@@ -5216,28 +5263,25 @@ body.dark-mode .pricing-period, body.dark-mode #billing-annual { color: var(--mu
   .desk-wire[data-desk-wire-state="live"] .desk-wire__dot { animation: none; }
 }
 [data-motion="reduced"] .desk-wire[data-desk-wire-state="live"] .desk-wire__dot { animation: none; }
-/* The drawer is fixed at top:var(--nav-height); with the strip the header is 36px
-   taller, so the drawer must start below it or the (z:201 while open) header
-   would cover the drawer's first row. */
+/* Let the drawer, anchor targets and account menu share the real offset. */
+:root { --desk-wire-height: 44px; }
+body:has(.site-header .desk-wire) { --desk-wire-offset: var(--desk-wire-height); }
 @media (max-width: 1024px) {
-  body:has(.site-header .desk-wire) .nav-center.open { top: calc(var(--nav-height) + 36px); }
+  :root { --nav-height: 64px; }
+  body:has(.site-header .desk-wire) .nav-center.open { top: calc(var(--nav-height) + var(--desk-wire-height)); }
 }
 @media (max-width: 640px) {
-  .desk-wire__cta { display: none; }
+  .desk-wire__inner { gap: .5rem; }
+  .desk-wire__brand, .desk-wire__label { flex-basis: 5rem; }
+  .desk-wire__short { display: inline; }
+  .desk-wire__label [data-desk-wire-label],
+  .desk-wire__cta,
+  .desk-wire__long { display: none; }
+  .desk-wire__link, .desk-wire__subscribe { font-size: .8125rem; }
+  .desk-wire__button { gap: .3rem; padding-inline: .55rem; }
 }
-@media (max-width: 430px) {
-  .desk-wire { display: none; }
-  body:has(.site-header .desk-wire) .nav-center.open { top: var(--nav-height); }
-}
-/* Strip-height token. --desk-wire-offset is the strip height only on pages whose
-   header renders the strip (0 elsewhere, and 0 at <=430px where it hides), so
-   anchor offsets = nav height + strip height exactly where the strip is shown.
-   Consumed by the global [id] scroll-margin rule and the /evidence/ .ev-verify
-   target (whose inline rule, from generate-evidence-hub, uses --nav-height only). */
-:root { --desk-wire-height: 36px; }
-body:has(.site-header .desk-wire) { --desk-wire-offset: var(--desk-wire-height); }
-@media (max-width: 430px) {
-  :root { --desk-wire-height: 0px; }
+@media (max-width: 360px) {
+  .desk-wire__button svg { display: none; }
 }
 body:has(.site-header .desk-wire) .ev-verify { scroll-margin-top: calc(var(--nav-height, 78px) + var(--desk-wire-offset, 0px) + 1rem); }
 /* ─── The Desk wire strip (S356) — end ─────────────────────────────────── */
@@ -5374,15 +5418,7 @@ body.light-mode .intel-suite a[aria-current="page"] small {
 .nav-right .vs-palette-loader-trigger {
   flex: 0 0 86px;
 }
-/* The narrowest one-row header shows the launcher as its icon; its accessible name stays. */
-@media (min-width: 1232px) and (max-width: 1279px) {
-  .site-header .nav-right .vs-palette-loader-trigger {
-    flex-basis: 44px;
-    padding: 0;
-    justify-content: center;
-  }
-  .site-header .nav-right .vs-palette-loader-trigger > .spark-mini + span { display: none; }
-}
+/* The one-row desktop palette size is set alongside the menu breakpoints. */
 @media (max-width: 360px) {
   .site-header .nav { gap: 0.2rem; }
   .site-header .nav-right { gap: 0.2rem; }

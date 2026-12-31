@@ -39,7 +39,7 @@ import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, rmSync
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { profileDirFor } from './lib/storefront-contract.mjs';
+import { isExcludedProject, profileDirFor } from './lib/storefront-contract.mjs';
 import { renderCatalog, injectCatalog, offRegistryPages, CATALOG_START, CATALOG_END } from './build-projects-catalog.mjs';
 import { toWord } from './build-portfolio-counts.mjs';
 import { ORIGIN as SITE, ORG_REF as ORG_REF_ID, WEBSITE_REF as WEBSITE_REF_ID } from './lib/org-entity.mjs';
@@ -173,9 +173,10 @@ function defaultExists(rel) { return existsSync(join(ROOT, rel)); }
  */
 export function buildModel(registry, pi, { exists = defaultExists } = {}) {
   const games = registry.games || {};
-  const catalog = pi.catalog || [];
+  const catalog = (pi.catalog || []).filter((p) => !isExcludedProject(p));
   const byPi = new Map(catalog.map((c) => [c.id, c]));
   const contradictions = [];
+  if (catalog.length !== (pi.catalog || []).length) contradictions.push('Withdrawn listing in public intelligence. Regenerate the feed before publishing portfolio counts.');
   const gameTitles = [];
   for (const [slug, g] of Object.entries(games)) {
     const piItem = byPi.get(PI_ALIAS[slug] || slug) || null;

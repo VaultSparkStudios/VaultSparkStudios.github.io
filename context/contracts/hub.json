@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T05:04:54.934Z",
+  "generatedAt": "2026-12-30T13:37:19.505Z",
   "consumer": "studio-hub",
   "listingMetadata": {
     "hubDescription": "Studio OS migration applied. VaultSparked Discord role live.",
@@ -22,12 +22,13 @@
     }
   },
   "pulse": {
-    "currentSession": 436,
-    "lastUpdated": "2026-12-26",
-    "currentFocus": "Install a new application candidate on staging after the midday Desk edition on December 26, then promote it at the Studio Owner's sign-ins",
-    "nextMilestone": "A new candidate is built, installed and tested on staging by the release agent; the Studio Owner then signs in on production four times inside 15 minutes at a time the owner names.",
+    "currentSession": 437,
+    "lastUpdated": "2026-12-30",
+    "currentFocus": "Keep the live application available and preserve its release reports across News updates.",
+    "nextMilestone": "Reconcile the reports and complete the deferred production account check when the owner is ready.",
     "blockers": [
-      "Production application code stays at 69b4772b1 until the next application window. A candidate with every known release-check fix passed its hosted checks on December 26. Open: a same-day candidate installed and tested on staging, then the Studio Owner's production sign-ins (proposed for Saturday, December 26, about 12:00 to 1:00 pm Eastern)."
+      "Production member and investor sign-ins deferred by owner. Final release records and GitHub Pages retirement remain pending.",
+      "The News process restored older generated reports. Keep application evidence separate until reconciled."
     ],
     "queues": {
       "now": [
@@ -43,19 +44,15 @@
       "next": [
         "[S348][SIL][NEWS/AI/P1] Claim-evidence relationship map + agent critique packet — DONE. Every Desk story now links to a deterministic `critique.json` argument map joining stable fact receipts, stances, predictions, and hash-bound visual evidence. Unsupported claims stay explicitly `unlinked`; orphan cross-references fail closed; no runtime model call is made."
       ],
-      "shipped": [
-        "Shipped: 4 improvements: project cards match IGNIS readings by name with tests that run everywhere, the Feedback button steps aside from buttons and links, 37 owed messages answered, public content on production. Two more are partial: American spelling (558 down to 135) and the move to Claude Haiku 5.5 (Studio Hub on main and staging; Ask IGNIS in source only).",
-        "Tests: E2E 51505218688, Lighthouse 51505234366 and Accessibility 51505247921 passed on the tag. Locally the unit suite passed (1,470 tests, 0 failed), the whole browser suite passed (792 passed, 47 skipped, 0 failed) and 215 mobile checks passed.",
-        "Deploy: the application candidate 367ba54 (tag release-s436-website-367ba54) is installed on staging since 01:34 UTC on December 25 and passed the paired member and investor test there. Public content from 49f4a6329e is on production (run 51539769173, read back). Application promotion pending — deferred: two release-check defects that would fail after a production deployment need the Studio Owner's decision. Production application code is still 69b4772b1."
-      ]
+      "shipped": []
     },
     "ignis": {
-      "score": 44809,
+      "score": 45385,
       "grade": "FORGE",
-      "lastComputed": "2026-12-20"
+      "lastComputed": "2026-12-30"
     },
     "stats": {
-      "liveCatalogItems": 3,
+      "liveCatalogItems": 2,
       "forgeCatalogItems": 23,
       "trackedSocialAccounts": 15
     }

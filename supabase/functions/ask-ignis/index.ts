@@ -70,8 +70,11 @@ import {
 import {
   HAIKU_MODEL,
   MODEL_FALLBACKS,
+  REFUSAL_REPLY,
   SONNET_MODEL,
   modelRequestExtras,
+  replyTextOf,
+  replyTokenCap,
 } from '../_shared/modelPricing.ts';
 
 const DEFAULT_MODEL = SONNET_MODEL;
@@ -658,7 +661,7 @@ Deno.serve(async (req) => {
   for (const model of modelChain) {
     const claudePayload: Record<string, unknown> = {
       model,
-      max_tokens: interviewMode ? INTERVIEW_MAX_TOKENS : 512,
+      max_tokens: replyTokenCap(model, interviewMode ? INTERVIEW_MAX_TOKENS : 512),
       system: systemMessages,
       messages: historyMessages,
       ...modelRequestExtras(model),
@@ -713,6 +716,7 @@ Deno.serve(async (req) => {
     const encoder = new TextEncoder();
     let assembled = '';
     let lastUsage: Record<string, number> | null = null;
+    let refused = false;
     let buf = '';
 
     const out = new ReadableStream({
@@ -733,10 +737,11 @@ Deno.serve(async (req) => {
               if (!payload || payload === '[DONE]') continue;
               try {
                 const obj = JSON.parse(payload);
-                if (obj.type === 'content_block_delta' && obj.delta?.text) {
+                if (obj.type === 'content_block_delta' && obj.delta?.type === 'text_delta' && obj.delta.text) {
                   assembled += obj.delta.text;
-                } else if (obj.type === 'message_delta' && obj.usage) {
-                  lastUsage = { ...lastUsage, ...obj.usage };
+                } else if (obj.type === 'message_delta') {
+                  if (obj.delta?.stop_reason === 'refusal') refused = true;
+                  if (obj.usage) lastUsage = { ...lastUsage, ...obj.usage };
                 } else if (obj.type === 'message_start' && obj.message?.usage) {
                   lastUsage = { ...obj.message.usage };
                 }
@@ -745,10 +750,19 @@ Deno.serve(async (req) => {
           }
           // Post-call accounting — emit a final custom event so the client
           // can render suggestions + meter without a second round-trip.
+          // The model declined (stop_reason "refusal"). If it sent no text, send
+          // the visitor a plain answer in the same event shape the stream uses,
+          // so every reader shows something. A declined reply is never cached.
+          if (refused && !assembled.trim()) {
+            controller.enqueue(encoder.encode(`event: content_block_delta\ndata: ${JSON.stringify({
+              type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: REFUSAL_REPLY },
+            })}\n\n`));
+            assembled = REFUSAL_REPLY;
+          }
           const finalReply = assembled.trim();
           const suggestions = deriveSuggestions(finalReply);
           const meterDecision = lastUsage ? await meterCall(supabase, meterFunctionName, lastUsage, usedModel) : null;
-          if (cacheEligible && finalReply) {
+          if (cacheEligible && finalReply && !refused) {
             setCachedReply(supabase, qHash, qNorm, finalReply, usedModel, body.context);
           }
           if (membership.userId) {
@@ -779,7 +793,9 @@ Deno.serve(async (req) => {
   }
 
   const claudeJson = await claudeRes.json();
-  const reply = (claudeJson.content || []).map((c: any) => c.text || '').join('').trim();
+  // Read text blocks by type, and answer plainly when the model declined.
+  const refused = claudeJson.stop_reason === 'refusal';
+  const reply = replyTextOf(claudeJson.content) || (refused ? REFUSAL_REPLY : '');
   const cached = (claudeJson.usage?.cache_read_input_tokens || 0) > 0;
   const suggestions = deriveSuggestions(reply);
 
@@ -790,7 +806,7 @@ Deno.serve(async (req) => {
   const meterDecision = await meterCall(supabase, meterFunctionName, claudeJson.usage, claudeJson.model || usedModel);
 
   // Write to semantic cache on single-turn, non-personalised replies only (S368)
-  if (cacheEligible && reply) {
+  if (cacheEligible && reply && !refused) {
     setCachedReply(supabase, qHash, qNorm, reply, claudeJson.model || usedModel, body.context);
   }
   const usageAfter = membership.userId

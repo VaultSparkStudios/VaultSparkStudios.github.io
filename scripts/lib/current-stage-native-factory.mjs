@@ -83,7 +83,7 @@ async function observePositiveSurface(runtime,observer,page,audience,production,
   const response=await page.goto(PRODUCTION_TARGET.stage+'/investor-portal/admin/',{waitUntil:'domcontentloaded',timeout:30000});
   report.authenticatedAdminRoute=await assertAuthenticatedAdminResponse(response,page.url(),runtime.frozen.sourceCommit);
   await observer.verifyAdminUi();
-  await page.goto(PRODUCTION_TARGET.stage+'/investor-portal/updates/',{waitUntil:'domcontentloaded',timeout:30000});
+  await returnFromAdmin(page,observer,PRODUCTION_TARGET.stage);
   await page.locator('#updatesList .inv-update-row,#updatesList .inv-empty').first().waitFor({state:'visible',timeout:20000});
  }else await page.locator('#updatesList .inv-update-expand-btn').first().waitFor({state:'visible',timeout:20000});
  return {...await observer.assertUi(),...await observer.readPositiveUpdate()};
@@ -95,6 +95,17 @@ async function clickOrdinarySignin(page,audience,site){
  const entryUrl=new URL(await entry.getAttribute('href'),site.stage);
  need(entryUrl.origin===site.stage&&entryUrl.pathname==='/login'&&entryUrl.searchParams.get('intent')==='signin'&&(entryUrl.searchParams.get('return')||'').startsWith(audience==='member'?'/vault-member/':'/investor-portal/'),'ordinary-signin-entry');
  await entry.click();
+}
+// The admin page reads the investor list twice: for the roster, then for the
+// activity filter. The roster check can pass on the first answer, and leaving
+// while the second is still arriving loses its body and holds the run. A page
+// that never goes quiet still continues; the observer keeps its own verdict.
+export async function returnFromAdmin(page,observer,origin){
+ const current=new URL(page.url());
+ need(current.origin===origin&&current.pathname==='/investor-portal/admin/','admin-return-origin');
+ await page.waitForLoadState('networkidle',{timeout:15000}).catch(error=>{if(error?.name!=='TimeoutError')throw error;});
+ await observer.drain();
+ await page.goto(origin+'/investor-portal/updates/',{waitUntil:'domcontentloaded',timeout:30000});
 }
 // The dashboard starts its own authenticated reads after the SDK is ready.
 // Navigating during those reads can evict their bodies from Chrome.
@@ -110,7 +121,8 @@ export async function openInvestorUpdates(page,observer,origin){
 }
 async function runCase(runtime,installer,audience,pair,directory,channel,phase='stage',actorReadiness){
  const mode=ceremonyMode(actorReadiness);const production=phase==='production';need(production||phase==='stage','fixed-phase');const site=production?PRODUCTION_TARGET:TARGET;
- const attach=production?attachProductionObserver:attachSelectedObserver,check=production?checkProductionControlsAndProbe:checkControlsAndProbe,choose=production?observeProductionAccountChoice:observeAccountChoice,signout=production?productionDropdownLogout:dropdownLogout,enter=production?continueOrdinaryProductionSignin:continueOrdinaryProviderSignin;
+ const check=production?page=>checkProductionControlsAndProbe(page,runtime.context.request.deadlineEpochMs):checkControlsAndProbe;
+ const attach=production?attachProductionObserver:attachSelectedObserver,choose=production?observeProductionAccountChoice:observeAccountChoice,signout=production?productionDropdownLogout:dropdownLogout,enter=production?continueOrdinaryProductionSignin:continueOrdinaryProviderSignin;
  const startedAt=new Date().toISOString(),report={schemaVersion:1,scope:production?'s419-current-production-postflight-v1':CURRENT_NATIVE_SCOPE,...runtime.frozen,audience,intent:'signin',startedAt,ceremonyMode:mode,completed:false,rawAuthMaterialPersisted:false};
  let live,observer,logout,positive,controls,choice,boundaries,finished=false,stageActorId=null;
  const bracket=async()=>{verifySources(runtime);const value=production?await installer.assertCurrentProductionInstallation(runtime):await installer.assertCurrentStageInstallation(runtime);(production?assertProductionBracket:assertBracket)(value,runtime.expectedBracket);return value;};

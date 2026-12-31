@@ -293,6 +293,7 @@ ${chrome.themeBoot}<a href="#main-content" class="skip-link">Skip to main conten
       ${chrome.nav}
 ${chrome.navRight}
   </header><main id="main-content"><section class="container ev-head"><span class="eyebrow">Evidence</span><h1 style="font-family:Georgia,serif;font-size:clamp(2.4rem,6vw,4.2rem)">Check everything we claim.</h1><p class="ev-lede">Most studios ask you to believe a launch trailer. This one publishes its own status, its own numbers, its own deploy hashes, and its own unfinished work — and lets you re-compute the proof in your browser. Four doors, each with its own freshness. If a feed is stale, this page says so rather than showing you a green light.</p></section><section class="container"><div class="ev-grid">${lanes.map(buildCard).join('\n')}</div><p class="ev-foot">Every lane above is generated from a public feed and links to the page that owns it — nothing here is retyped by hand, so nothing here can quietly disagree with the source. Machine readers: the same records are enumerated in <a href="/agents.json">agents.json</a>.</p></section>${buildNumbersSection()}${buildVerifySection()}</main>${chrome.footer}  ${chrome.ambient}
+<script src="${chrome.navToggle}" defer></script>
 ${chrome.navSheet}<script src="${chrome.themeToggle}" defer></script><script src="${chrome.proofVerify}" defer></script><script src="${chrome.statsSurface}" defer></script>${HUB_SCRIPT}
 </body></html>
 `, '/evidence/');
@@ -366,17 +367,23 @@ function readChrome() {
   // fall back to the source name, which build-shell-assets rewrites.
   const manifestPath = join(ROOT, 'assets/shell-manifest.json');
   const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : { assets: {} };
+  // This generator also runs after shell injection. Keep the default drawer
+  // available to visitors who have not opted into the navigation sheet.
+  const navToggle = manifest.assets?.navToggle?.path ? `/${manifest.assets.navToggle.path}` : '/assets/nav-toggle.js';
   const themeToggle = manifest.assets?.themeToggle?.path ? `/${manifest.assets.themeToggle.path}` : '/assets/theme-toggle.js';
   const proofVerify = manifest.assets?.proofVerify?.path ? `/${manifest.assets.proofVerify.path}` : '/assets/proof-verify.js';
   const statsSurface = manifest.assets?.statsSurface?.path ? `/${manifest.assets.statsSurface.path}` : '/assets/stats-surface.js';
   return validateChrome({
+    navToggle,
     themeToggle,
     proofVerify,
     statsSurface,
     nav,
     navRight,
     footer: between('<footer class="site-footer"', '</footer>').replaceAll('../assets/', '../assets/'),
-    ambient: between('<!-- vs-ambient:start -->', '<!-- vs-ambient:end -->'),
+    // The Studio page has a live polling widget that Evidence does not use.
+    ambient: between('<!-- vs-ambient:start -->', '<!-- vs-ambient:end -->')
+      .replace(/<script src="\/assets\/studio-pulse-live(?:\.shell-[a-f0-9]+)?\.js" defer><\/script>\r?\n/, ''),
     speculation: renderSpeculationBlock(),
     themeBoot,
     style: (sample.match(/href="(?:\.\.\/)*(assets\/style\.shell-[a-f0-9]+\.css)"/) || [])[1] || 'assets/style.css',
@@ -415,7 +422,7 @@ function selfTest() {
   t('the verifier keeps the ids proof-verify.js looks up',
     ['proof-tiles', 'proof-run', 'proof-summary', 'proof-checks'].every((id) => verify.includes(`id="${id}"`)));
   t('the verify section is rendered inside main, before the footer', (() => {
-    const page = buildPage([], { style: 's', speculation: '', themeBoot: '', nav: '', footer: '<footer class="site-footer"></footer>', ambient: '', navSheet: '', themeToggle: '/assets/theme-toggle.js', proofVerify: '/assets/proof-verify.js', statsSurface: '/assets/stats-surface.js' });
+    const page = buildPage([], { style: 's', speculation: '', themeBoot: '', nav: '', footer: '<footer class="site-footer"></footer>', ambient: '', navToggle: '/assets/nav-toggle.js', navSheet: '', themeToggle: '/assets/theme-toggle.js', proofVerify: '/assets/proof-verify.js', statsSurface: '/assets/stats-surface.js' });
     return page.indexOf('id="verify"') < page.indexOf('</main>') && page.indexOf('id="numbers"') < page.indexOf('id="verify"') && page.includes('<script src="/assets/proof-verify.js" defer></script>') && page.includes('<script src="/assets/stats-surface.js" defer></script>');
   })());
 
@@ -442,11 +449,13 @@ function selfTest() {
   t('new page refuses missing canonical footer', (() => { try { validateChrome({nav, footer: ''}); return false; } catch { return true; } })());
   t('footer link is required despite header lookalike', !footerHasLink(nav + footer.replace('/evidence/', '/other/')));
   t('utility pages without shared chrome are unaffected', navHasEvidenceFirst('<main>utility</main>') && footerHasLink('<main>utility</main>'));
-  const shellFixture = { nav, footer, themeBoot: '', style: 'assets/style.css', speculation: '', ambient: '', navSheet: '', themeToggle: '/assets/theme-toggle.shell-test.js', proofVerify: '/assets/proof-verify.js' };
+  const shellFixture = { nav, footer, themeBoot: '', style: 'assets/style.css', speculation: '', ambient: '', navToggle: '/assets/nav-toggle.shell-test.js', navSheet: '<script src="/assets/nav-sheet.shell-test.js" defer></script>', themeToggle: '/assets/theme-toggle.shell-test.js', proofVerify: '/assets/proof-verify.js', statsSurface: '/assets/stats-surface.js' };
   const page = buildPage([], shellFixture);
   t('Evidence page reuses canonical secondary nav idempotently', injectSuite(page, '/evidence/') === page);
   t('secondary nav marks Evidence as current', page.includes('<a href="/evidence/" aria-current="page"><span>Evidence</span>'));
   t('theme picker uses canonical manifest-resolved shell exactly once', page.split('src="' + shellFixture.themeToggle + '"').length === 2);
+  const drawer = '<script src="' + shellFixture.navToggle + '" defer></script>';
+  t('default drawer loads once before the optional navigation sheet', page.split(drawer).length === 2 && page.indexOf(drawer) < page.indexOf(shellFixture.navSheet));
   const catalog = JSON.parse(readFileSync(join(ROOT, 'config/intelligence-suite.json'), 'utf8'));
   t('canonical route catalog owns Evidence exactly once and first', catalog.routes[0].href === '/evidence/' && catalog.routes.filter((r) => r.href === '/evidence/').length === 1);
 

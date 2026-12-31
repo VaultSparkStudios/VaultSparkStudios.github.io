@@ -908,18 +908,15 @@
       // S356: The Desk wire strip — swaps the newest Desk headline into the
       // server-rendered, fixed-height slot at the bottom of .site-header
       // (propagate-nav buildNav). Skips portals/admin/api, /news/<date>/ article
-      // pages (the reader is already on the Desk), [data-no-strip] pages, pages
-      // without the slot, and <=430px where the strip is display:none — no fetch
-      // for a surface nobody can see. The static fallback link stays everywhere.
-      src: '/assets/desk-wire.shell-aadb90966d.js',
+      // pages, explicit opt-outs and pages without a news slot.
+      src: '/assets/desk-wire.shell-b873676e5a.js',
       when: function () {
         var p = location.pathname || '/';
         if (/^\/(vault-member|investor-portal|admin|api)\//.test(p)) return false;
         if (/^\/news\/\d{4}-\d{2}-\d{2}\//.test(p)) return false;
         if (document.documentElement.hasAttribute('data-no-strip')) return false;
         if (document.body && document.body.hasAttribute('data-no-strip')) return false;
-        if (!document.querySelector('.site-header [data-desk-wire]')) return false;
-        return !(window.matchMedia && window.matchMedia('(max-width: 430px)').matches);
+        return !!document.querySelector('.site-header [data-desk-wire]');
       },
       idle: true
     },
@@ -934,14 +931,13 @@
       idle: true
     },
     {
-      // S210 #2: returning-visitor signal strip — voice-driven changelog headlines
-      // "What sparked since your last visit" on the homepage for ≥2 visits.
-      // Additive to the digest (count vs narrative); homepage-only; idle-loaded.
-      src: '/assets/returning-signal-strip.shell-d927bf3c2d.js',
+      // One eligible studio update on return. The close button and the
+      // article link both remember the reader's choice.
+      src: '/assets/returning-signal-strip.shell-00c9f6084d.js',
       when: function () {
         try {
           var p = (window.location.pathname || '/').replace(/\/?$/, '/');
-          return p === '/' && parseInt(localStorage.getItem('vs_visit_count') || '0', 10) >= 2;
+          return p === '/' && Number(localStorage.getItem('vs_visit_count')) >= 1;
         } catch (_) { return false; }
       },
       idle: true
@@ -1326,7 +1322,7 @@
     const idleQueue = [];
     modules.forEach(function (moduleDef) {
       if (moduleDef.idle) {
-        if (moduleDef.src === '/assets/desk-wire.shell-aadb90966d.js' || moduleDef.src === '/assets/rank-orb.js') headerQueue.push(moduleDef);
+        if (moduleDef.src === '/assets/desk-wire.shell-b873676e5a.js' || moduleDef.src === '/assets/rank-orb.js') headerQueue.push(moduleDef);
         else idleQueue.push(moduleDef);
       }
       else maybeLoad(moduleDef);
@@ -1739,7 +1735,7 @@
   function injectMobileTrigger() {
     if (document.querySelector('[data-vs-palette-loader-trigger]')) return;
     var style = document.createElement('style');
-    style.textContent='.spark-launch{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.35rem .65rem;border:1px solid var(--line);border-radius:999px;background:var(--bg-soft);color:var(--text);font:700 .8rem system-ui;cursor:pointer;white-space:nowrap}.spark-mini{width:23px;height:23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8b8,#ffcd49 13%,#93671d 25%,#241d3d 46%,#537bb9 70%,#100e24);box-shadow:inset 0 0 0 1px #ffc75a88}@media(min-width:1025px) and (max-width:1450px){.site-header .brand{gap:.45rem}.site-header .brand img{width:36px;height:36px}.site-header .brand>span{font-size:.9rem}.site-header .brand small{font-size:.6rem;letter-spacing:.04em}.site-header .nav{gap:.4rem}.site-header .nav-center a{font-size:.82rem;padding-inline:.25rem}.site-header .nav-right{gap:.35rem}.site-header .nav-signin{padding-inline:.35rem}}';
+    style.textContent='.spark-launch{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.35rem .65rem;border:1px solid var(--line);border-radius:999px;background:var(--bg-soft);color:var(--text);font:700 .8rem system-ui;cursor:pointer;white-space:nowrap}.spark-mini{width:23px;height:23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8b8,#ffcd49 13%,#93671d 25%,#241d3d 46%,#537bb9 70%,#100e24);box-shadow:inset 0 0 0 1px #ffc75a88}@media(min-width:1025px) and (max-width:1450px){.site-header .brand{gap:.5rem}.site-header .brand img{width:36px;height:36px}.site-header .brand>span{font-size:.96rem}.site-header .nav{gap:.6rem}.site-header .nav-center a{font-size:.9375rem}.site-header .nav-right{gap:.4rem}.site-header .nav-signin{padding-inline:.4rem}}';
     document.head.appendChild(style);
     var btn = document.createElement('button');
     btn.type = 'button';

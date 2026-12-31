@@ -412,7 +412,7 @@ test('activation refuses failed Git operations and any old or absent fetched aut
   assertSubscriptionWorktree(root,wt);fs.writeFileSync(path.join(wt,'scripts/author-news-edition.mjs'),'old HTTP author');assert.throws(()=>assertSubscriptionWorktree(root,wt),/not activated/);
   fs.rmSync(path.join(wt,'scripts/lib/desk-subscription-author.mjs'));assert.throws(()=>assertSubscriptionWorktree(root,wt),/not activated/);
  }finally{fs.rmSync(base,{recursive:true,force:true});}
- const src=fs.readFileSync(new URL('../scripts/desk-art-autopilot.mjs',import.meta.url),'utf8');assert.ok(src.indexOf('assertSubscriptionWorktree(ROOT,WT);')<src.indexOf('subscriptionEdition = prepareSubscriptionEdition'));
+ const src=fs.readFileSync(new URL('../scripts/desk-art-autopilot.mjs',import.meta.url),'utf8');const guardAt=src.indexOf('assertSubscriptionWorktree(ROOT,WT);'),authorAt=src.indexOf('prepareEdition: () => prepareSubscriptionEdition(');assert.ok(guardAt>0&&authorAt>guardAt);
 });
 test('failed wire same-topic draft survives midday preparation and only exact midday draft is selected',()=>{
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'desk-edition-scope-'));try{

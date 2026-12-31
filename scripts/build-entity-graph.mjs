@@ -23,6 +23,7 @@ import path from 'node:path';
 import url from 'node:url';
 import { checkHash, saveHash } from './lib/build-cache.mjs';
 import { publicSummary } from './lib/public-summaries.mjs';
+import { isExcludedProject } from './lib/storefront-contract.mjs';
 import { ORG_ID, orgNode, websiteNode } from './lib/org-entity.mjs';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
@@ -123,7 +124,7 @@ function buildGraph(registry, catalog = loadCatalog()) {
   };
 
   const projects = (registry.projects || [])
-    .filter((p) => p.audience && p.audience.startsWith('public') && p.vaultStatus !== 'vaulted')
+    .filter((p) => p.audience && p.audience.startsWith('public') && p.vaultStatus !== 'vaulted' && !isExcludedProject(p))
     .map((p) => projectCreativeWork(p, catalog));
 
   const pathwayList = {
@@ -161,7 +162,8 @@ function buildGraph(registry, catalog = loadCatalog()) {
 }
 
 function main() {
-  const ENTITY_INPUTS = [REGISTRY, PI_FILE, url.fileURLToPath(import.meta.url), path.join(__dirname, 'lib', 'org-entity.mjs')];
+  const ENTITY_INPUTS = [REGISTRY, PI_FILE, url.fileURLToPath(import.meta.url),
+    ...['org-entity.mjs', 'public-summaries.mjs', 'storefront-contract.mjs'].map((file) => path.join(__dirname, 'lib', file))];
   const entityCache = (!FORCE) ? checkHash('entity-graph', ENTITY_INPUTS) : { hit: false, hash: '' };
   if (!CHECK && entityCache.hit) {
     console.log('build-entity-graph: SKIP (inputs unchanged)');
