@@ -15,3 +15,11 @@ Read `pages.steps.publish` first. A successful publish can precede a later workf
 The command recognizes the tagged website release workflow and the site's generated sitemap format. Other workflows, changed step names, and unsupported formats require review. A summary cannot authorize promotion, retire a fallback, or replace a required account test. Do not start a sign-in run solely because this command returned a nonzero status.
 
 Run `node --test scripts/test/release-status.mjs` to exercise the failure cases offline.
+
+## Reports retained by News
+
+The News publisher checks the application inventory against the recorded Pages deployment before it overlays stories. The release proof, candidate manifest, dependency report, status proof and both copies of the statistics must match the original published bytes. The build marker records the new edition separately. The two account and promotion receipts must remain unchanged.
+
+The content receipt binds this evidence under `retainedContent.applicationReports`. The publisher checks the reports again at the provider before finalizing the edition. A change to the application, the protected receipts or the reviewed inventory requires a new review. The current record in `config/desk-compiled-reports.json` covers the held application only. It does not certify a sign-in.
+
+Run `node --test tests/retained-content-overlay.unit.spec.mjs` for the offline checks. If an edition fails verification, preserve the last verified deployment and its receipt for rollback. Review the failed file and the application revision before publishing another edition.
