@@ -3,7 +3,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {TARGET,PRODUCTION_TARGET,plan,eligibleInvestor,attachProductionObserver,memberDom,investorDom,nativeBridgeDom,publishedBodyDom,adminDom,publishedEmptyDom} from '../scripts/lib/current-stage-native-observer.mjs';
 import {CURRENT_PRODUCTION_SCOPE,validateCurrentProductionDescriptorShape} from '../scripts/lib/current-stage-native-contract.mjs';
 import {REQUIRED_SOURCE_FILES,PRODUCTION_BRACKET_KEYS,assertProductionBracket,consumeCurrentProductionPair,assertAuthenticatedAdminResponse} from '../scripts/lib/current-stage-native-factory.mjs';
-import {currentVerificationFromPair,executeCurrentProductionNativePostflight,consumeCurrentProductionNativePostflight,CURRENT_PRODUCTION_OUTPUTS} from '../scripts/lib/current-stage-native-production.mjs';
+import {compiledPostflightBase,currentVerificationFromPair,executeCurrentProductionNativePostflight,consumeCurrentProductionNativePostflight,CURRENT_PRODUCTION_OUTPUTS} from '../scripts/lib/current-stage-native-production.mjs';
 import {validateCurrentProductionResult} from '../scripts/lib/isolated-staging-evidence.mjs';
 import {productionDropdownLogout} from '../scripts/lib/current-stage-native-controls.mjs';
 import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';
@@ -56,4 +56,33 @@ test('a prefetch the edge refused is not a login, before or after the real one, 
 });
 test('a real sign-in visit that answers a readable error is held even when a later sign-in works',async()=>{
  for(const status of [200,204,500,503]){const f=productionFixture();await f.emit(f.response(PRODUCTION_TARGET.stage+'/login?intent=signin',status,{ok:false,code:'auth_store_unavailable'}));assert.deepEqual(f.observer.project().holdReasons,['login-navigation-status']);await f.login();assert.ok(f.observer.project().holdReasons.includes('login-navigation-status'));f.observer.dispose();}
+});
+
+test('postflight keeps compiled build details from the single installation-bound report', () => {
+  const frozen = { sourceCommit: 'a'.repeat(40), sourceTreeSha: 'b'.repeat(40), verifierContractSha256: 'c'.repeat(64) };
+  const base = { publicSafe: true, releaseState: 'hold', build: { sha: frozen.sourceCommit, shellVersion: 'compiled' },
+    productionWorkerRoutes: { source: 'fixture' }, productionDeploy: { source: 'fixture' } };
+  const report = Buffer.from(JSON.stringify(base));
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  const row = { file: 'api/release-proof.json', sha256: digest(report), bytes: report.length };
+  const snapshot = { ...frozen, scope: 's419-current-materializer-snapshot-v1', schemaVersion: 1, rows: [row] };
+  const input = (snapshot, body = report, expected) => {
+    const bytes = Buffer.from(JSON.stringify(snapshot));
+    return compiledPostflightBase(frozen, expected ?? digest(bytes), bytes, body);
+  };
+  assert.deepEqual(input(snapshot), base);
+  assert.throws(() => input(snapshot, report, '0'.repeat(64)), /snapshot-digest/);
+  for (const field of ['sourceCommit', 'sourceTreeSha', 'verifierContractSha256', 'scope', 'schemaVersion']) {
+    assert.throws(() => input({ ...snapshot, [field]: null }), /snapshot-source/);
+  }
+  for (const rows of [[], [row, row], [{ ...row, bytes: row.bytes + 1 }], [{ ...row, file: 'other' }]]) {
+    assert.throws(() => input({ ...snapshot, rows }), /snapshot-report/);
+  }
+  assert.throws(() => input(snapshot, Buffer.alloc(report.length)), /snapshot-report/);
+  for (const wrong of [{ publicSafe: false }, { build: { sha: 'd'.repeat(40) } },
+    { releaseState: 'ready' }, { productionPostflight: {} }]) {
+    const body = Buffer.from(JSON.stringify({ ...base, ...wrong }));
+    const rows = [{ ...row, sha256: digest(body), bytes: body.length }];
+    assert.throws(() => input({ ...snapshot, rows }, body), /compiled-report/);
+  }
 });
