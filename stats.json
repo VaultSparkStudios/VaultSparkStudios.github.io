@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-31T06:43:32.519Z",
+  "generatedAt": "2026-12-31T06:53:58.527Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -74,10 +74,10 @@
     {
       "id": "human-page-loads-30d",
       "label": "Human page loads",
-      "value": 1010,
+      "value": 1100,
       "unitOrDenominator": "bot-excluded browser page loads",
       "period": "30 complete UTC days",
-      "computedAt": "2026-12-30T06:50:07.684Z",
+      "computedAt": "2026-12-31T06:53:58.487Z",
       "source": "/api/ecosystem-analytics.json",
       "sourceType": "cloudflare-web-analytics",
       "sourceDataset": "rumPageloadEventsAdaptiveGroups",
@@ -88,13 +88,13 @@
         "sampleInterval": 10,
         "confidenceLevel": 0.95,
         "confidence": {
-          "estimate": 1010,
-          "lower": 122,
-          "upper": 2015,
-          "sampleSize": 101
+          "estimate": 1100,
+          "lower": 163,
+          "upper": 2145,
+          "sampleSize": 110
         }
       },
-      "observedThrough": "2026-12-30",
+      "observedThrough": "2026-12-31",
       "freshnessState": "fresh",
       "category": "audience",
       "format": "integer",
@@ -102,8 +102,8 @@
       "available": true,
       "window": {
         "days": 30,
-        "start": "2026-11-30",
-        "endExclusive": "2026-12-30",
+        "start": "2026-12-01",
+        "endExclusive": "2026-12-31",
         "timezone": "UTC",
         "completeDaysOnly": true
       },
@@ -199,7 +199,7 @@
       "value": 0,
       "unitOrDenominator": "accepted anonymous route-performance observations",
       "period": "7 complete UTC days",
-      "computedAt": "2026-12-30T10:34:03.124Z",
+      "computedAt": "2026-12-31T06:53:58.527Z",
       "source": "/api/analytics-summary.json",
       "sourceType": "vaultspark-rum",
       "sourceDataset": "data/rum-history.ndjson",
@@ -208,14 +208,14 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-30",
+      "observedThrough": "2026-12-31",
       "freshnessState": "fresh",
       "category": "performance",
       "format": "integer",
       "privacySafe": true,
       "window": {
-        "start": "2026-12-23",
-        "endExclusive": "2026-12-30",
+        "start": "2026-12-24",
+        "endExclusive": "2026-12-31",
         "days": 7,
         "timezone": "UTC"
       },
@@ -254,10 +254,6 @@
   },
   "history": {
     "performanceSamplesDaily": [
-      {
-        "day": "2026-11-30",
-        "samples": 2
-      },
       {
         "day": "2026-12-02",
         "samples": 4
@@ -309,15 +305,23 @@
       {
         "day": "2026-12-17",
         "samples": 2
+      },
+      {
+        "day": "2026-12-18",
+        "samples": 1
+      },
+      {
+        "day": "2026-12-20",
+        "samples": 1
       }
     ],
     "source": "/api/analytics-summary.json",
-    "computedAt": "2026-12-30T10:34:03.124Z",
+    "computedAt": "2026-12-31T06:53:58.527Z",
     "warning": "Performance samples are not an audience trend."
   },
   "reconciliation": {
     "source": "/api/ecosystem-analytics.json",
-    "computedAt": "2026-12-30T06:50:07.684Z",
+    "computedAt": "2026-12-31T06:53:58.487Z",
     "dimensions": [
       {
         "id": "human-page-loads",
