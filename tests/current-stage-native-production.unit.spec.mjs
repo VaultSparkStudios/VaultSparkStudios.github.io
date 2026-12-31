@@ -2,7 +2,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {TARGET,PRODUCTION_TARGET,plan,eligibleInvestor,attachProductionObserver,memberDom,investorDom,nativeBridgeDom,publishedBodyDom,adminDom,publishedEmptyDom} from '../scripts/lib/current-stage-native-observer.mjs';
 import {CURRENT_PRODUCTION_SCOPE,validateCurrentProductionDescriptorShape} from '../scripts/lib/current-stage-native-contract.mjs';
-import {REQUIRED_SOURCE_FILES,PRODUCTION_BRACKET_KEYS,assertProductionBracket,consumeCurrentProductionPair,assertAuthenticatedAdminResponse} from '../scripts/lib/current-stage-native-factory.mjs';
+import {REQUIRED_SOURCE_FILES,PRODUCTION_BRACKET_KEYS,assertProductionBracket,consumeCurrentProductionPair,assertAuthenticatedAdminResponse,readFreshAdminDocument} from '../scripts/lib/current-stage-native-factory.mjs';
 import {compiledPostflightBase,currentVerificationFromPair,executeCurrentProductionNativePostflight,consumeCurrentProductionNativePostflight,CURRENT_PRODUCTION_OUTPUTS} from '../scripts/lib/current-stage-native-production.mjs';
 import {validateCurrentProductionResult} from '../scripts/lib/isolated-staging-evidence.mjs';
 import {productionDropdownLogout} from '../scripts/lib/current-stage-native-controls.mjs';
@@ -45,6 +45,89 @@ test('actual canonical own username fallback and empty admin published API are e
 test('client admin flag, unauthorized roster and mismatched admin DOM cannot prove admin access',async()=>{const fake=productionFixture({audience:'investor',clientAdminOnly:true});await fake.login();await fake.observer.validateNativeLifecycle();await assert.rejects(fake.observer.verifyAdminUi(1),/actual-admin-role/);await assert.rejects(fake.observer.assertUi(),/positive-approved-investor/);fake.observer.dispose();const wrong=productionFixture({audience:'investor',adminRpc:true,adminDomBad:true});await wrong.login();await wrong.observer.validateNativeLifecycle();await wrong.emit(wrong.response(PRODUCTION_TARGET.data+'/rest/v1/rpc/admin_get_all_investors',200,[],{},'POST',TOKEN));await assert.rejects(()=>wrong.observer.verifyAdminUi(1),/actual-private-admin-ui/);wrong.observer.dispose();});
 test('production admin verification is typed as admin and never approved-investor',()=>{const f=proposal();Object.assign(f.pair.cases[1],{investorAccessKind:'admin',investorPrivateUiVerified:true,approvedInvestorVerified:false,authenticatedAdminRouteVerified:true,publishedBodyVerified:false,publishedEmptyStateVerified:true});const r=currentVerificationFromPair(f.pair,f.request,f.descriptor).verification;assert.equal(r.investorAccessKind,'admin');assert.equal(r.approvedInvestorVerified,false);f.pair.cases[1].approvedInvestorVerified=true;assert.throws(()=>currentVerificationFromPair(f.pair,f.request,f.descriptor));});
 test('authenticated admin route must return actual candidate HTML and strict security headers',async()=>{const G=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim(),html=execFileSync('git',['cat-file','blob',G+':investor-portal/admin/index.html'],{windowsHide:true}),url='https://vaultsparkstudios.com/investor-portal/admin/';const headers={'content-security-policy':"default-src 'self'; script-src 'self'",'x-content-type-options':'nosniff','strict-transport-security':'max-age=31536000','referrer-policy':'strict-origin-when-cross-origin'},response={status:()=>200,url:()=>url,allHeaders:async()=>headers,body:async()=>html};assert.equal((await assertAuthenticatedAdminResponse(response,url,G)).authenticatedCustomOriginParityVerified,true);await assert.rejects(()=>assertAuthenticatedAdminResponse({...response,status:()=>302},url,G));await assert.rejects(()=>assertAuthenticatedAdminResponse({...response,body:async()=>Buffer.from('<h1>Wrong admin</h1>')},url,G));await assert.rejects(()=>assertAuthenticatedAdminResponse({...response,allHeaders:async()=>({...headers,'x-content-type-options':'unsafe'})},url,G));});
+
+const adminUrl = PRODUCTION_TARGET.stage + '/investor-portal/admin/';
+const adminHeaders = {
+  'content-security-policy': "default-src 'self'; script-src 'self'",
+  'x-content-type-options': 'nosniff',
+  'strict-transport-security': 'max-age=31536000',
+  'referrer-policy': 'strict-origin-when-cross-origin'
+};
+
+function adminNavigation({ bytes = 101, worker = false, target = adminUrl, fail, error, missing } = {}) {
+  const events = [];
+  const response = {
+    url: () => target, fromServiceWorker: () => worker, status: () => 200,
+    finished: async () => { events.push('finish'); return error; },
+    allHeaders: async () => ({ ...adminHeaders, [missing]: undefined })
+  };
+  const session = {
+    async send(method, params) {
+      const event = params ? [method, params.cacheDisabled] : [method];
+      events.push(event);
+      if (fail === method || fail === 'restore' && params?.cacheDisabled === false) throw Error(fail);
+    },
+    async detach() { events.push('detach'); }
+  };
+  const page = {
+    context: () => ({ newCDPSession: async current => { assert.equal(current, page); return session; } }),
+    async goto(url, options) {
+      events.push('navigate');
+      assert.equal(url, adminUrl);
+      assert.deepEqual(options, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      if (fail === 'navigate') throw Error(fail);
+      return response;
+    },
+    url: () => adminUrl,
+    async evaluate() { events.push('measure'); return bytes; }
+  };
+  return { page, response, events };
+}
+
+test('both admin visits measure the original document with caching restored after each', async () => {
+  const { page, response, events } = adminNavigation();
+  const visit = [
+    ['Network.enable'], ['Network.setCacheDisabled', true], 'navigate', 'finish', 'measure',
+    ['Network.setCacheDisabled', false], 'detach'
+  ];
+  for (let i = 0; i < 2; i++) assert.equal(await readFreshAdminDocument(page), response);
+  assert.deepEqual(events, [...visit, ...visit]);
+});
+
+test('local, substituted, unfinished and failed navigations cannot prove a network read', async () => {
+  for (const [options, reason] of [
+    [{ bytes: 0 }, /admin-network/], [{ bytes: null }, /admin-network/],
+    [{ worker: true }, /admin-document/], [{ target: adminUrl + '?other' }, /admin-document/],
+    [{ error: Error('connection closed') }, /admin-incomplete/], [{ fail: 'navigate' }, /navigate/],
+    [{ fail: 'restore' }, /restore/]
+  ]) {
+    const { page, events } = adminNavigation(options);
+    await assert.rejects(() => readFreshAdminDocument(page), reason);
+    assert.deepEqual(events.slice(-2), [['Network.setCacheDisabled', false], 'detach']);
+    assert.equal(events.filter(e => e === 'navigate').length, 1);
+  }
+});
+
+test('a browser without cache controls cannot quietly fall back to cached verification', async () => {
+  for (const fail of ['Network.enable', 'Network.setCacheDisabled']) {
+    const { page, events } = adminNavigation({ fail });
+    await assert.rejects(() => readFreshAdminDocument(page), { message: fail });
+    assert.equal(events.includes('navigate'), false);
+    assert.equal(events.at(-1), 'detach');
+  }
+});
+
+test('a fresh document still needs all four security headers on every visit', async () => {
+  for (const [missing, code] of [
+    ['content-security-policy', 'csp'], ['x-content-type-options', 'nosniff'],
+    ['strict-transport-security', 'hsts'], ['referrer-policy', 'referrer']
+  ]) {
+    const { page } = adminNavigation({ missing });
+    const response = await readFreshAdminDocument(page);
+    await assert.rejects(() => assertAuthenticatedAdminResponse(response, adminUrl, 'a'.repeat(40)),
+      { message: 'current-stage-native:authenticated-admin-headers-' + code });
+  }
+});
 
 test('production observer never releases an actor UUID fixture handoff',async()=>{const f=productionFixture();await f.login();await f.observer.validateNativeLifecycle();await f.observer.assertUi();assert.throws(()=>f.observer.stageFixtureUserId(),/stage-handoff-not-authorized/);f.observer.dispose();});
 test('a prefetch the edge refused is not a login, before or after the real one, and an unreadable navigation is still held',async()=>{

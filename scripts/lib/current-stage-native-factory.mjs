@@ -64,11 +64,37 @@ function ownedRunDirectory(sourceCommit){
  for(const segment of ['.cache','current-stage-native',sourceCommit]){current=path.join(current,segment);if(!fs.existsSync(current))fs.mkdirSync(current,{mode:0o700});const s=fs.lstatSync(current);need(s.isDirectory()&&!s.isSymbolicLink()&&!(s.fileAttributes&1024),'owned-output-directory');}
  const directory=path.join(current,crypto.randomBytes(16).toString('hex'));fs.mkdirSync(directory,{mode:0o700});return directory;
 }
+// Chrome can omit HSTS from a cached document on the return visit. Inspect
+// the actual navigation on both visits, then restore normal browser caching.
+// No request interception, additional fetch, or copy of the session is needed.
+export async function readFreshAdminDocument(page){
+ const url=PRODUCTION_TARGET.stage+'/investor-portal/admin/';
+ const session=await page.context().newCDPSession(page);
+ try{
+  await session.send('Network.enable');
+  try{
+   await session.send('Network.setCacheDisabled',{cacheDisabled:true});
+   const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+   need(response&&response.url()===url&&page.url()===url&&!response.fromServiceWorker(),'authenticated-admin-document');
+   need(!await response.finished(),'authenticated-admin-incomplete');
+   const transferred=await page.evaluate(()=>performance.getEntriesByType('navigation')[0]?.transferSize);
+   need(Number.isSafeInteger(transferred)&&transferred>0,'authenticated-admin-network');
+   return response;
+  }finally{
+   await session.send('Network.setCacheDisabled',{cacheDisabled:false});
+  }
+ }finally{
+  await session.detach();
+ }
+}
 export async function assertAuthenticatedAdminResponse(response,pageUrl,sourceCommit){
  need(response&&response.status()===200&&/^[a-f0-9]{40}$/.test(sourceCommit),'authenticated-admin-http');
  for(const value of [response.url(),pageUrl]){const u=new URL(value);need(u.origin===PRODUCTION_TARGET.stage&&u.pathname==='/investor-portal/admin/','authenticated-admin-route');}
  const h=await response.allHeaders(),csp=h['content-security-policy']||'';
- need(csp.includes("default-src 'self'")&&csp.includes('script-src')&&!/(?:^|;)\s*(?:script-src|default-src)[^;]*\s\*(?:\s|;|$)/.test(csp)&&h['x-content-type-options']==='nosniff'&&/^max-age=31536000/.test(h['strict-transport-security']||'')&&h['referrer-policy']==='strict-origin-when-cross-origin','authenticated-admin-headers');
+ need(csp.includes("default-src 'self'")&&csp.includes('script-src')&&!/(?:^|;)\s*(?:script-src|default-src)[^;]*\s\*(?:\s|;|$)/.test(csp),'authenticated-admin-headers-csp');
+ need(h['x-content-type-options']==='nosniff','authenticated-admin-headers-nosniff');
+ need(/^max-age=31536000/.test(h['strict-transport-security']||''),'authenticated-admin-headers-hsts');
+ need(h['referrer-policy']==='strict-origin-when-cross-origin','authenticated-admin-headers-referrer');
  const raw=await response.body();need(raw.length>0&&raw.length<=4194304,'authenticated-admin-html-bound');
  const expected=execFileSync('git',['cat-file','blob',sourceCommit+':investor-portal/admin/index.html'],{cwd:ROOT,maxBuffer:4194304});
  need(compareShellHtml(expected.toString('utf8'),raw.toString('utf8')).ok,'authenticated-admin-shell-parity');
@@ -80,7 +106,7 @@ async function observePositiveSurface(runtime,observer,page,audience,production,
  if(production&&observer.accessKind()==='admin'){
   await page.locator('#updatesList .inv-update-row,#updatesList .inv-empty').first().waitFor({state:'visible',timeout:20000});
   await observer.drain();
-  const response=await page.goto(PRODUCTION_TARGET.stage+'/investor-portal/admin/',{waitUntil:'domcontentloaded',timeout:30000});
+  const response=await readFreshAdminDocument(page);
   report.authenticatedAdminRoute=await assertAuthenticatedAdminResponse(response,page.url(),runtime.frozen.sourceCommit);
   await observer.verifyAdminUi();
   await returnFromAdmin(page,observer,PRODUCTION_TARGET.stage);
