@@ -69,7 +69,7 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no ledger measurement yet this session — a byte estimate…    ║
+║     no session lock — agent identity unavailable, so there is…   ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -80,16 +80,16 @@
 ║  ✓  Context age   0d                                             ║
 ║  ✓  IGNIS         45385 FORGE  ·  1d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
+║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.177  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  0d old (2026-12-31)                            ║
+║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
-║  ⛔  Doctor        13/17 (76%)  ·  2 failing                      ║
-║  ✓  Codex trust   trusted project active                         ║
+║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
+║  ⚠  Codex trust   local hooks/config not trusted                 ║
 ║  ⚠  Canon adopt.  9/60 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Before the next website build reaches the   ║
-║        Before the next website build reaches the News publisher  ║
+║   96  [PRODUCT]      Check the next application candidate again  ║
+║        Check the next application candidate against its own des  ║
 ║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Check the mobile status page’s service ind  ║
+║   93  [PRODUCT]      Before the next website build reaches the   ║
+║        Before the next website build reaches the News publisher  ║
+║                                                                  ║
+║   90  [PRODUCT]      Check the mobile status page’s service ind  ║
 ║        Check the mobile status page’s service indicator against  ║
 ║                                                                  ║
-║   90  [PRODUCT]      Review the two development dependency aler  ║
+║   87  [PRODUCT]      Review the two development dependency aler  ║
 ║        Review the two development dependency alerts for ws in t  ║
-║                                                                  ║
-║   87  [PRODUCT]      Preserve the account hold and recovery sit  ║
-║        Preserve the account hold and recovery site until the in  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
