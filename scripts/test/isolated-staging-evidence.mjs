@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { exerciseAccountContinuity, offlineInputs } from './release-account-hosted-fixture.mjs';
 import path from 'node:path';
 import {promotionMode} from '../check-production-promotion-gate.mjs';
 import {resolveScope} from '../check-promotion-scope.mjs';
@@ -455,9 +456,10 @@ await test('actual full promotion gate consumes only branded schema2 current nat
  assert.equal(promotionMode(config,'workflow_dispatch','true',{...deps,isolatedContext:clone(c)}),'blocked');assert.equal(promotionMode(config,'workflow_dispatch','true',{...deps,isolatedContext:null}),'blocked');
  c.observation.effectiveExpiresAtEpochMs=Date.now()-1;assert.equal(promotionMode(config,'workflow_dispatch','true',deps),'blocked');
 });
-function productionPhaseFixture(){
+function productionPhaseFixture({sameWorker=false}={}){
  const f=nativeApiFactory(),records=f.records,upload={schemaVersion:1,phase:'production-worker-upload',environment:'production',sourceCommit:G,sourceTreeSha:tree,runId:11,runAttempt:2,installationPayloadSha256:nativeHash,
   workerVersionId:'33333333-3333-4333-8333-333333333333',workerMetadataSha256:h('d'),workerBundleSha256:h('e'),observedAt:new Date(now-100).toISOString(),workerUploadAssociated:true};
+ if(sameWorker)for(const key of ['workerBundleSha256','workerMetadataSha256'])upload[key]=f.rollback.worker[key];
  const workerRequest={...f.request,schemaVersion:2,phase:'worker-upload-association',nonce:h('b'),requestedAtEpochMs:now-50,deadlineEpochMs:now-50+900000,
   stageObservation:{requestId:2,requestHash:f.requestHash,observationId:3,observationHash:f.observationHash},productionRollback:f.rollback,productionRollbackSha256:sha256(canonical(f.rollback)),workerUpload:upload};
  const workerHash=sha256(canonical(workerRequest));records.set(4,makeRecord(4,workerRequest,false));
@@ -467,6 +469,7 @@ function productionPhaseFixture(){
   productionRollbackParent:{workerUploadDeploymentId:4,workerUploadPayloadSha256:workerHash,originalObservationId:3,originalObservationHash:f.observationHash}};
  const pagesObservationHash=sha256(canonical(pagesObservation));records.set(5,makeRecord(5,pagesRequest,false));records.set(6,makeRecord(6,pagesObservation));
  const phaseNow=Date.now(),deployment={sourceCommit:G,workerVersionId:upload.workerVersionId,workerMetadataSha256:upload.workerMetadataSha256,workerBundleSha256:upload.workerBundleSha256,applicationInventorySha256:h('a'),pagesDeploymentId:'44444444-4444-4444-8444-444444444444',pagesDeploymentUrl:'https://abcdef12.vaultsparkstudios-website.pages.dev',pagesMetadataSha256:h('b'),authInputClosureSha256:h('c')};
+ if(sameWorker)deployment.applicationInventorySha256=deployment.authInputClosureSha256=sha256(canonical(offlineInputs));
  const prodRequest={...request,schemaVersion:2,phase:'production-postflight',workflowRunId:12,installationPayloadSha256:nativeHash,nonce:h('f'),requestedAtEpochMs:phaseNow,deadlineEpochMs:phaseNow+900000,
   stageObservation:{requestId:5,requestHash:pagesHash,observationId:6,observationHash:pagesObservationHash},workerUploadReference:{deploymentId:4,payloadSha256:workerHash},productionDeployment:deployment};
  prodRequest.preflightProjection={schemaVersion:1,sourceCommit:G,sourceTreeSha:tree,workflowRunId:12,workflowRunAttempt:2,releaseProofSha256:h('a'),releaseProofGeneratedAt:new Date(phaseNow-1).toISOString(),ceremonySha256:h('b'),ceremonyGeneratedAt:new Date(phaseNow-1).toISOString(),installationPayloadSha256:nativeHash,observationPayloadSha256:pagesObservationHash,passedSteps:11,checks:Object.fromEntries(PREFLIGHT_CHECKS.map(k=>[k,!['productionPromotionReady','identityMigrationVerified','productionShellParityMatched'].includes(k)])),blockers:['identityMigrationVerified','productionPromotionReady','productionShellParityMatched','identity:real-provider-e2e-pending','promotion:real-provider-e2e-pending'],productionNativePending:true,fullReleaseAccepted:false};
@@ -479,6 +482,9 @@ function productionPhaseFixture(){
  const api=async(method,p)=>p==='/actions/runs/11'?{id:11,run_attempt:2,head_sha:G,path:policy.workflowPaths[1],event:'workflow_dispatch'}:p==='/actions/runs/12'?{id:12,run_attempt:2,head_sha:G,path:policy.workflowPaths[0],event:'workflow_dispatch'}:clone(records.get(Number(p.split('/').at(-1))));
  return{api,policy:p,records,prodRequest,prodRequestHash,obs,obsHash,phaseNow,raws,pagesHash,pagesObservationHash,workerHash};
 }
+await test('unattended hosted account check requires a complete original admission and live access checks',async()=>{
+ await exerciseAccountContinuity(productionPhaseFixture, frozen, nativeHash);
+});
 await test('Pages inherits exact original Worker rollback with independent current Pages nonce',async()=>{
  const f=productionPhaseFixture(),c=await admitRuntime({api:f.api,policy:f.policy,frozen,installationId:1,installationHash:nativeHash,requestId:5,requestHash:f.pagesHash,observationId:6,observationHash:f.pagesObservationHash,baseHistoryText:'',now:Date.now(),runId:12,runAttempt:2});assertCurrentStageManifest(stageManifestRaw,c);
  assert.equal(stageNativeAuthorization(c).mode,'affected-auth-stage-verified');assert.equal(productionRollbackAuthorization(c).workflowRunId,11);assert.equal(c.request.workflowRunId,12);
@@ -525,8 +531,10 @@ await test('actual broker grammar and mode routing keep live operator, CI upload
  assert(start>=0&&end>start,'actual broker grammar required');
  const parse=args=>{const c={args,need:(v,k)=>{if(!v)throw Error(k);},isHash:(v,n=64)=>typeof v==='string'&&new RegExp('^[a-f0-9]{'+n+'}$').test(v)};vm.createContext(c);vm.runInContext(source.slice(start,end)+'\nthis.parsed=flags;',c);return c.parsed;};
  const base=['--source-commit='+G,'--installation-deployment-id=1','--installation-payload-sha256='+nativeHash],ctx=['--isolated-staging-context=.cache/isolated-staging/context.json','--isolated-staging-context-sha256='+h('a')],worker=['--worker-upload-deployment-id=4','--worker-upload-payload-sha256='+h('b')],req=['--request-deployment-id=7','--request-payload-sha256='+h('c')];
- const good=[['--publish-worker-upload','--source-commit='+G,...ctx],['--publish-finalization','--source-commit='+G,...ctx],['--check-worker-upload',...base,...worker],['--request-production-postflight',...base,...worker,...ctx],['--receive-production-postflight',...base,...req,'--output=.cache/isolated-staging/production-postflight-context.json'],['--observe-production-postflight',...base,...req,'--channel=chrome'],['--request',...base,...worker]];
+ const good=[['--publish-worker-upload','--source-commit='+G,...ctx],['--publish-finalization','--source-commit='+G,...ctx],['--check-worker-upload',...base,...worker],['--request-production-postflight',...base,...worker,...ctx],['--receive-production-postflight',...base,...req,'--output=.cache/isolated-staging/production-postflight-context.json'],['--observe-production-postflight',...base,...req,'--channel=chrome','--actor-ready=existing-authorized-manual-totp'],['--request',...base,...worker]];
  for(const args of good)assert.equal(parse(args)['source-commit'],G);
+ assert.throws(()=>parse(good[5].slice(0,-1)),/mode-argument-set/);
+ assert.throws(()=>parse(good[5].filter(arg=>!arg.startsWith('--channel='))),/mode-argument-set/);
  for(const args of[...good.map(v=>[...v,v[1]]),...good.map(v=>[v[0],...v.slice(2)]),['--publish-finalization','--source-commit='+G,'--isolated-staging-context'],['--request',...base,'--worker-upload-deployment-id=4'],['--observe-production-postflight',...base,...req,'--runtime-bindings=.cache/fake.json'],['--publish-worker-upload','--source-commit='+G,...ctx,'--passed=true']])assert.throws(()=>parse(args));
  const branch=source.slice(source.indexOf("if(['--publish-worker-upload'"));const list=branch.slice(3,branch.indexOf('.includes(args[0])'));
  for(const mode of['--publish-worker-upload','--publish-finalization','--check-worker-upload','--request-production-postflight','--receive-production-postflight'])assert.equal(vm.runInNewContext(list+'.includes(mode)',{mode}),true);

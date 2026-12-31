@@ -126,6 +126,13 @@ export async function verifyServedDeskReports(ledger, readLive, pin = reviewed) 
   if (ledger.baselineSha !== pin.source && !Object.hasOwn(ledger, 'applicationReports')) return;
   validatePin(pin, ledger.baselineSha);
   requireMatch(isDeepStrictEqual(ledger.applicationReports, evidence(pin)), 'report association');
+  return verifyPublishedReports(ledger.baselineSha, readLive, pin);
+}
+
+// Full builds have no News ledger. The application and all eight file pins
+// are still mandatory when checking a deployed version directly.
+export async function verifyPublishedReports(baseline, readLive, pin = reviewed) {
+  validatePin(pin, baseline);
   await Promise.all(checked.map(async file => {
     requireMatch(matches(await readLive(file, pin.files[file].bytes), pin.files[file]), 'served mismatch ' + file);
   }));
