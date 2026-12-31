@@ -1,4 +1,16 @@
-Last updated: 2026-12-30
+Last updated: 2026-12-31
+
+## Website and News on December 31, 2026 · Session 438
+
+The closeout build on main stopped at step 179 of 578. The homepage, News page, public intelligence file and candidate revision differ from the reviewed visual and mobile evidence. The deployed release passed its own 578 steps. Preserve its receipts.
+
+The first News publication restored six compiled reports and preserved the two account records. All eight matched the expected files on staging, Pages and the public site. Application bf81f8159b is live on staging and production. Both account journeys passed on staging. Production passed the member check. The investor check failed during the second response header check after sign-in. The next News release, ac583a9336, kept the new evidence intact across 624 News paths. The public and staging sitemaps agree on all 448 addresses.
+
+The production workflow failed after publication. The second investor page returned HTTP 200. The failed header was not identified. No account metadata was finalized. Keep the hold and the recovery site. Routine checks now run without personal sign-ins.
+
+The staging status page showed an authentication outage. Its browser preflight returned 404 while both staged account journeys passed. Production reported normal service.
+
+[Worker 52914861815](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52914861815) and [Pages 52916273848](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52916273848) · [Staging 52930956478](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52930956478) and [Pages 52931912979](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52931912979) · [Session 438 verification](../audits/2026-12-31-S438.json)
 
 ## Release check on 2026-12-30 · Session 437
 

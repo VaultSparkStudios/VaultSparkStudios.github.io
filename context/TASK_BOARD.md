@@ -1,20 +1,28 @@
-## Current work after Session 437
+## Current work after Session 438
+
+- [ ] Check the next application candidate against its own desktop and mobile review. The later main build stopped at step 179.
+
+- [x] Verify all eight application reports on the staging site, provider and public domain after publishing News.
+- [x] Confirm all 5,294 files against the recorded application inventory, including the two unmodified protected records.
+- [ ] [SIL] Before the next website build reaches the News publisher, compare the deployed files with the latest reviewed inventory. Exercise the first edition and the following edition.
+- [ ] [SIL] Check the mobile status page’s service indicator against the staging data service and report the result separately from the website sign-in check.
+- [ ] Review the two development dependency alerts for ws in the existing dependency review. The deployed archive contains no copy of the package.
 
 - [ ] Keep the temporary redirects and verify cache expiry before removing them. Three original provider addresses now reach the Studio 404 page.
 - [x] Check removal through all three hosting addresses and compare two News editions against both environments.
 - [x] Show Pages publishing, the account result and final records separately. The previous release reported a failed workflow after successful delivery.
 - [x] Compare application and News revisions, both reports and all sitemap addresses with the [read-only command](../docs/RELEASE_STATUS.md).
 
-- [ ] At the next attended production check, run once when the owner is ready. Verify the deployed version, the service and both provider forms first. Stop after a failure, preserve the exact failed step and diagnose it before requesting another sign-in.
-- [ ] Confirm both production journeys and final release records on the tested version. Keep the previous Pages site available for rollback until this passes.
+- [x] Default to unattended checks for routine releases. The production observer now requires explicit selection and manual readiness.
+- [ ] Preserve the account hold and recovery site until the investor check and finalization have real evidence. Do not repeat personal sign-ins for routine changes.
 - [x] Increase the wait for the request-limit check to eight seconds and allow a single nonbillable probe retry when that service is temporarily unavailable. All spending and request limits are unchanged.
 - [x] Verify the staging publisher exits after the signed result and still reports an unsuccessful exit. Keep incomplete sign-ins out of the release record.
 - [ ] Review the readability of the phone Feedback panel over busy backgrounds. Preserve its tap clearance and keyboard behavior.
-- [ ] [SIL] Preserve the deployed reports in the News workflow. Production restored six older files. Detection now works without a sign-in window. Preserving the reports still needs a publisher change.
+- [x] [SIL] Preserve the six compiled application reports across News releases. The first edition recovered the original files.
 - [ ] [SIL] Make a no-story edition report its actual outcome. Verify the editor, art backlog and delivery queue separately.
 
-- [ ] [SIL] Test a content-only publication with an older report in the source tree. Confirm the deployed application reports stay intact.
-- [ ] [SIL] Add the offline diagnostic cases to the project test recipe when it is defined. Keep the live lookup separate.
+- [x] [SIL] Check the News workflow against the earlier and current held applications. The first and subsequent edition tests passed.
+- [x] [SIL] Include the offline diagnostics in the unit and build test recipes.
 
 ## Completed in recovery on 2026-12-30
 

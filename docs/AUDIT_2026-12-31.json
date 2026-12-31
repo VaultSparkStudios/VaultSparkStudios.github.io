@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "2.1",
+  "session": 438,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "releaseTarget": null,
+    "mode": "supported-release",
+    "readiness": false,
+    "areas": [],
+    "stageConflict": null,
+    "statusSource": "project-status",
+    "stageSource": "registry"
+  },
+  "scope": "Restore accurate release information for readers through a full News delivery. Verify the deployed website separately from attended account checks.",
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 2.5,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-deployer",
+          "premise": "No existing delivery route can carry the repair.",
+          "evidence": "Pages runs the retention helper before it overlays News."
+        },
+        {
+          "slug": "news-rebuild",
+          "premise": "The News index is absent.",
+          "evidence": "Both sitemaps contain the same 447 addresses."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "feedback-panel",
+          "premise": "Feedback hides release information.",
+          "evidence": "The affected JSON files render no panel."
+        },
+        {
+          "slug": "version-banner",
+          "premise": "Readers need a second version label.",
+          "evidence": "The build marker already names the current application."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "campaign",
+          "premise": "A missing edition caused the drift.",
+          "evidence": "Both hosts serve edition 577c2ba19e."
+        },
+        {
+          "slug": "ranking",
+          "premise": "Member ranks changed after News.",
+          "evidence": "No membership logic changed since the application release."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "generated-summary",
+          "premise": "A generated narrative is needed to identify the baseline.",
+          "evidence": "The original provider stamp contains an exact revision."
+        },
+        {
+          "slug": "predict-staleness",
+          "premise": "Predicting drift needs a model.",
+          "evidence": "A direct byte comparison found every divergent file."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "repeat-login",
+          "premise": "A staging sign-in certifies production.",
+          "evidence": "The postflight requires a separate run-bound result."
+        },
+        {
+          "slug": "change-auth",
+          "premise": "The workflow shows a failed password.",
+          "evidence": "The receive step timed out after the owner deferred the check."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "retain-compiled-reports"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "copy-tree",
+          "premise": "Copy the whole deployed website into News.",
+          "evidence": "The workflow must restrict each content overlay and preserve executable sources."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "paid-review",
+          "premise": "A paid reviewer is necessary to verify reports.",
+          "evidence": "Public files have recorded digests."
+        },
+        {
+          "slug": "extra-index",
+          "premise": "Index every historical edition to recover the source.",
+          "evidence": "The application build marker already selects a single revision."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "verify-report-delivery"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "unchanged-count",
+          "premise": "Equal item counts certify the reports.",
+          "evidence": "Six wrong reports coexist with matching sitemaps."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "empty-edition",
+          "premise": "An empty edition caused this incident.",
+          "evidence": "The recorded edition actually promoted News."
+        },
+        {
+          "slug": "remove-redirects",
+          "premise": "The alias redirects are known to have expired.",
+          "evidence": "The removal record requires a separate expiry check."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "slug": "retain-compiled-reports",
+      "axis": "speed-organization-efficiency",
+      "title": "Keep the application reports through News updates",
+      "insight": "Readers should see the release that serves their pages. Six reports reverted after publishing News.",
+      "impact": 10,
+      "innovation": 7,
+      "evidence": "On December 31 production and the provider matched Git for six reports. The original deployment matched all six recorded digests. The release report named 6434bc8d90 instead of 413b349d0a.",
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": ".github/workflows/pages-deploy.yml",
+          "pattern": "git archive",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The workflow starts with the Git archive."
+        },
+        {
+          "adapter": "grep",
+          "target": "scripts/retain-content-overlay.mjs",
+          "pattern": "retainedRows",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The News publisher reconstructs previous content."
+        },
+        {
+          "adapter": "grep",
+          "target": "audits/2026-12-30-S436.json",
+          "pattern": "Six generated reports",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The last delivery recorded the regression."
+        }
+      ],
+      "done": "A clean reconstruction restores six exact original files. A second edition retains them. Changed application evidence, unsafe files and unexpected live versions cannot be used to replace a report.",
+      "id": 1,
+      "tier": "🔥",
+      "effortHours": 3,
+      "priority": 30.15,
+      "recipe": "Verify the immutable deployment against reviewed application and file digests. Preserve all six compiled reports in the Desk candidate, protect the two unchanged identity records and keep the original hold. Require the prior release to match before writing.",
+      "selectedLevel": "L3",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "List the stale report names."
+        },
+        "L2": {
+          "effortHours": 1.5,
+          "recipe": "Restore the original release report with a checked source hash."
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Verify the immutable deployment against reviewed application and file digests. Preserve all six compiled reports in the Desk candidate, protect the two unchanged identity records and keep the original hold. Require the prior release to match before writing."
+        }
+      },
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2026-12-31T09:20:11.262Z",
+          "status": "shipped",
+          "note": "20 retention tests passed. News publication 52900520310 restored six compiled reports and preserved two protected records. The original hold stayed intact."
+        }
+      ],
+      "stageRationale": "Restore reliable public information on a supported release."
+    },
+    {
+      "slug": "verify-report-delivery",
+      "axis": "observability-honesty",
+      "title": "Check what readers receive after publishing",
+      "insight": "An operator can distinguish a complete News update from a release report that went stale. Account evidence stays separate.",
+      "impact": 9,
+      "innovation": 7,
+      "evidence": "The current readback checks retained Git paths. Its empty list after a full build cannot detect an altered generated report.",
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "scripts/retain-content-overlay.mjs",
+          "pattern": "verifyLiveRetainedContent",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The News lane already checks served data."
+        },
+        {
+          "adapter": "grep",
+          "target": "scripts/build-content-release-receipt.mjs",
+          "pattern": "retainedContentAssociation",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The current receipt binds the retained ledger."
+        },
+        {
+          "adapter": "grep",
+          "target": ".github/workflows/pages-deploy.yml",
+          "pattern": "verify-live-retained",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The workflow verifies the provider before finalization."
+        }
+      ],
+      "done": "Automated cases reject a stale report, missing evidence and changed versions. The release check identifies the same application and News edition on both sites while preserving any pending account status.",
+      "id": 2,
+      "tier": "⚡",
+      "effortHours": 3,
+      "priority": 27.13,
+      "recipe": "Bind the reviewed report set to the retained ledger, verify candidate bytes and require exact served bytes before finalization. Test drift, missing fields and a change during readback. Check both public hosts independently.",
+      "selectedLevel": "L3",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Check the release version once."
+        },
+        "L2": {
+          "effortHours": 1.5,
+          "recipe": "Compare the candidate reports with the provider."
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Bind the reviewed report set to the retained ledger, verify candidate bytes and require exact served bytes before finalization. Test drift, missing fields and a change during readback. Check both public hosts independently."
+        }
+      },
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2026-12-31T09:20:11.682Z",
+          "status": "shipped",
+          "note": "Staging 52930956478 and production 52931912979 delivered 624 files, all eight application reports matched and both sitemaps contained 448 addresses. Private verification remains incomplete."
+        }
+      ],
+      "stageRationale": "Restore reliable public information on a supported release."
+    }
+  ],
+  "totals": {
+    "count": 2,
+    "selected": 2,
+    "deferred": 0,
+    "top3": [
+      "retain-compiled-reports",
+      "verify-report-delivery"
+    ],
+    "priority": 57.28
+  },
+  "generatedAt": "2026-12-31T02:14:52.745Z",
+  "premiseGate": {
+    "schema": "premise-gate/v1",
+    "at": "2026-12-31T02:15:41.897Z",
+    "head": "c534d23f839837679abdc7a9c784cb0266b520b7",
+    "sidecar": "docs/AUDIT_2026-12-31.json",
+    "selectionMode": "explicit",
+    "recordPathPolicy": "project",
+    "strict": true,
+    "exit": 0,
+    "verified": 6,
+    "contradicted": 0,
+    "unverified": 0,
+    "premiseDigest": "ee5668181648a1fff39ced3c0a75d7b01a13842340bef67fc86961e7ee800eb8",
+    "implementationDirty": []
+  },
+  "executionUpdatedAt": "2026-12-31T09:20:11.682Z"
+}

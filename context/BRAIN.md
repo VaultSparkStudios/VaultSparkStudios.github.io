@@ -1,3 +1,7 @@
+## Preserving the release through News updates · S438 — December 31, 2026
+
+The original Pages inventory identifies the compiled reports. Preserve the reviewed reports and the current hold in later editions. Stop publication if a report changes. Confirm the previous content receipt, the application and the untouched paths at the next release.
+
 ## Interpreting release status · S437 — 2026-12-30
 
 Run `node scripts/release-status.mjs --live` to read the recorded GitHub run and both public sites. It cannot dispatch a workflow or start an account session. A later News revision can coexist with the deployed application. Check the workflow step, both live build stamps and the source named by each report. A missing News field has a different meaning from the explicit empty fields on a full build.

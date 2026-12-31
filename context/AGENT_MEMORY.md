@@ -1,3 +1,7 @@
+## Session 438 — December 31, 2026
+
+The first News publication restored six compiled reports and preserved the two account records. All eight matched the expected files on staging, Pages and the public site. Application bf81f8159b is live on staging and production. Both account journeys passed on staging. Production passed the member check. The investor check failed during the second response header check after sign-in. The next News release, ac583a9336, kept the new evidence intact across 624 News paths. The public and staging sitemaps agree on all 448 addresses. Check the service indicator on staging against the data service and keep the release inventory current for the next website build. Preserve the production hold and use unattended checks by default. CDR reviewed — no new entries this session.
+
 ## Session 437 — December 30, 2026
 
 Run `node scripts/release-status.mjs --live` to read the recorded GitHub run and both public sites. It cannot dispatch a workflow or start an account session. Staging and production serve application 413b349d0a and News f3f3ccab8d. Both sitemaps list the same 445 addresses. The Pages publish step succeeded. The account result was incomplete and the three final record steps were skipped. The owner deferred production account verification. Keep the fallback available until both journeys and the final records pass. No sign-in window opened in this follow-up.

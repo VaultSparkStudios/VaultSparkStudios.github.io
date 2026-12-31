@@ -8,12 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 8): ▃▂▄▃▃▅▆█ | 838 · 835 · 840 · 837 · 839 · 847 · 853 · 859
-Avgs — 3: 853 | 5: 847 | 10: 840.6 | 25: 858.8 | All 58 scored sessions on the 1,000-point scale: 904.1
+Sparkline (last 5): ▁▃▅▇█ | 839 · 847 · 853 · 859 · 863
+Avgs — 3: 858.3 | 5: 852.2 | 10: 844 | 25: 855.7 | All 59 scored sessions on the 1,000-point scale: 903.4
 Velocity: 2 | Debt: →
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-30 | Session 437 | Total: 859/1000
-  └ The release check separates publication, account evidence and stale reports. Production account verification remains open.
+Last session: 2026-12-31 | Session 438 | Total: 863/1000
+  └ Both environments kept the application evidence through News publishing.
 <!-- rolling-status-end -->
 
 > Older entries through S401 live verbatim in `context/archive/SIL_S1-S401.md` (exact committed pre-rotation snapshot). Recent complete entries follow.
@@ -3010,3 +3010,34 @@ The menu, status service and publisher each needed a separate repair. Repeating 
 1. Exercise a content update against an older checked-in release report. Added to the task board.
 2. Keep the offline checks in the project test recipe and leave the live check explicit. Added to the task board.
 3. Preserve a compact timeline of failed steps for a future attended attempt if the workflow changes.
+
+## Session 438 — December 31, 2026
+
+**Total:** 863/1000
+
+| Category | Score |
+|---|---|
+| Dev Health | 94 |
+| Creative Alignment | 88 |
+| Momentum | 85 |
+| Engagement | 75 |
+| Process Quality | 81 |
+| Cross-Repo Coherence | 90 |
+| Security Posture | 86 |
+| Ecosystem Integration | 89 |
+| Capital Efficiency | 77 |
+| Automation Coverage | 98 |
+
+**Review**
+
+Dev Health rose one point for the repaired reports. Momentum rose two for verified delivery on both sites. Process Quality fell one because repeated production checks took too much operator time. Automation Coverage rose two for checking all eight files and testing the unattended workflow. News freshness and mobile layout were verified. No new conversion or field performance improvement was measured.
+
+**Intent outcome**
+
+Both public outcomes passed. Velocity was two. Debt was unchanged. The rolling values use one verified score per session on the current scale. Sessions 369, 406, 428 and 429 use their recorded totals because their entry formats differ.
+
+**Brainstorm**
+
+1. Verify the current file inventory when the application baseline changes. Added to the task board.
+2. Check the mobile status indicator separately from the identity endpoints. Added to the task board.
+3. Consider linking to the last verified News receipt from the release diagnostic.

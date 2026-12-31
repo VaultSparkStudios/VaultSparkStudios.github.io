@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.3",
+  "session": 438,
+  "date": "2026-12-31",
+  "agent": "codex",
+  "kind": "Website release and News delivery",
+  "selectedAudit": "docs/AUDIT_2026-12-31.json",
+  "candidate": "bf81f8159b8e6f1baffa59b7838b150e277476a5",
+  "tag": "release-s438-website-bf81f81",
+  "mainIntegration": "3d08aabac3f9d7ee09b871252f268d5177f53aa5",
+  "application": "bf81f8159b8e6f1baffa59b7838b150e277476a5",
+  "newsRecovery": {
+    "candidate": "12c4a5862e3d000e7203d2a9d59ebe7f89056c4b",
+    "stagingRun": 52899197579,
+    "productionRun": 52900520310,
+    "mainIntegration": "1cf87baf639eb115d0be67d57fa2167d7123e9f2",
+    "tag": "release-s438-website-12c4a58",
+    "application": "413b349d0a59600773266bdf8965c96be93d2c39",
+    "originalPagesRun": 52741345965,
+    "previousProvider": "7200b28e",
+    "inventorySha256": "28d3c6fe686054b7122390eacda8030fc9661614fa6fecb9aba86fe4c690ee20",
+    "verifiedAt": "2026-12-31T04:31:49.975Z",
+    "receipt": "e5fc0f9803f1815a207083a2e4fba44c08ad339630313720aa849ea9e792013d",
+    "immutableDeployment": "3320176c",
+    "paths": 658,
+    "identical": 657,
+    "changed": [
+      "api/news-desk-freshness.json"
+    ],
+    "manifestRoot": "aa088f734080a5f41d1e5311aa66b653ead3f3a7fff6e44045a05b47f0821189",
+    "checks": [
+      {
+        "workflow": ".github/workflows/e2e.yml",
+        "state": "passed",
+        "runId": 52893325730
+      },
+      {
+        "workflow": ".github/workflows/lighthouse.yml",
+        "state": "passed",
+        "runId": 52893329569
+      },
+      {
+        "workflow": ".github/workflows/accessibility.yml",
+        "state": "passed",
+        "runId": 52893333467
+      }
+    ],
+    "sitemap": {
+      "production": 447,
+      "staging": 447,
+      "onlyProduction": 0,
+      "onlyStaging": 0
+    },
+    "reports": {
+      "before": [
+        "api/candidate-artifact-manifest.json",
+        "api/release-dependencies.json",
+        "api/status-proof.json",
+        "data/stats-surface.json",
+        "stats.json",
+        "api/release-proof.json"
+      ],
+      "after": [],
+      "stagingMatched": 8,
+      "providerMatched": 8,
+      "publicMatched": 8
+    },
+    "verification": {
+      "pages": 320,
+      "assets": 3076,
+      "descriptions": 320,
+      "claimRows": 30,
+      "allExact": true
+    }
+  },
+  "evidence": {
+    "stageFiles": 5293,
+    "stageProductionParityChecked": true,
+    "staging": 8978288820,
+    "stagingPublicReadbacks": 136,
+    "productionPublicReadbacks": 136,
+    "retiredUrls": 6,
+    "workerRun": 52914861815,
+    "pagesRun": 52916273848,
+    "workerRecord": 8978590345,
+    "attempt": 3,
+    "request": 8979840700,
+    "publication": "success",
+    "workflowConclusion": "failure",
+    "fullReleaseAccepted": false,
+    "existingAccountsVerified": false,
+    "memberVerified": true,
+    "investorVerified": false,
+    "firstInvestorResponseVerified": true,
+    "reauthenticationObserved": true,
+    "secondAdminHeaderCheck": "failed",
+    "specificHeader": "unmeasured",
+    "metadataFinalized": false,
+    "cleanupObserved": true,
+    "verifiedAt": "2026-12-31T08:11:03.179Z",
+    "immutableDeployment": "2e0e33bd",
+    "reviewedReports": [
+      "api/candidate-artifact-manifest.json",
+      "api/release-dependencies.json",
+      "api/release-proof.json",
+      "api/status-proof.json",
+      "data/stats-surface.json",
+      "stats.json"
+    ],
+    "unchangedProtected": [
+      "api/identity-migration-receipt.json",
+      "api/promotion-receipt.json"
+    ],
+    "inventory": 5294,
+    "inventorySha256": "9c55a356dd696fd9ba53a5069098009e8cfd9a0c6b71b4d0e7717c392fbc0c29"
+  },
+  "news": {
+    "head": "ac583a9336ddb11a9a4caa9c612cddba65d0e617",
+    "stagingRun": 52930956478,
+    "run": 52931912979,
+    "baseline": "bf81f8159b8e6f1baffa59b7838b150e277476a5",
+    "verifiedAt": "2026-12-31T08:44:18.156Z",
+    "receipt": "353d36b78554e9bd8cc116d51f3a6faa0d4837122549fd93e28254a13f0efa46",
+    "count": 624,
+    "verification": {
+      "pages": 321,
+      "assets": 3087,
+      "descriptions": 321,
+      "claimRows": 5,
+      "allExact": true
+    },
+    "reports": 8,
+    "sitemap": {
+      "production": 448,
+      "staging": 448,
+      "onlyProduction": 0,
+      "onlyStaging": 0
+    }
+  },
+  "checks": {
+    "local": {
+      "suite": 578,
+      "targeted": 192,
+      "release": 32,
+      "blocking": 92,
+      "mobile": 215,
+      "pixels": 56,
+      "files": 5758,
+      "startup": 60
+    },
+    "hosted": [
+      {
+        "workflow": ".github/workflows/e2e.yml",
+        "state": "passed",
+        "runId": 52903087946
+      },
+      {
+        "workflow": ".github/workflows/lighthouse.yml",
+        "state": "passed",
+        "runId": 52903091030
+      },
+      {
+        "workflow": ".github/workflows/accessibility.yml",
+        "state": "passed",
+        "runId": 52903094591
+      }
+    ],
+    "hostedDetails": "The application passed all three required hosted checks. Browser tests passed 810 cases directly and four on retry, with 48 skipped. Accessibility passed 20 with three skipped. Lighthouse passed.",
+    "anonymousIdentityEmpty": true,
+    "anonymousSessionStatus": 401,
+    "liveBrowserChecks": 12,
+    "releaseStatus": "attention",
+    "issues": [
+      "account-result-incomplete",
+      "final-records-unconfirmed",
+      "workflow-failure",
+      "production-report-hold",
+      "staging-report-hold"
+    ],
+    "statusPage": "The staging status page showed an authentication outage. Its browser preflight returned 404 while both staged account journeys passed. Production reported normal service.",
+    "stagingAccountsVerified": true,
+    "productionAccountVerified": false,
+    "fullReleaseAccepted": false,
+    "unattended": {
+      "commit": "23b499a11bbe5240247afb23b801556d0c7141d2",
+      "simulatedWorkflow": true,
+      "hostedPromotionExercised": false,
+      "publicChecks": "passed",
+      "anonymousAccountInputs": 92,
+      "retroactiveWaiver": false
+    },
+    "mainCloseout": {
+      "head": "23b499a11bbe5240247afb23b801556d0c7141d2",
+      "steps": 578,
+      "passed": 178,
+      "stoppedAt": 179,
+      "fullPass": false,
+      "receiptId": "a44072e0512226e436210d99",
+      "explanation": "The closeout build on main stopped at step 179 of 578. The homepage, News page, public intelligence file and candidate revision differ from the reviewed visual and mobile evidence. The deployed release passed its own 578 steps. Preserve its receipts."
+    }
+  },
+  "outcomes": [
+    {
+      "slug": "retain-compiled-reports",
+      "status": "shipped"
+    },
+    {
+      "slug": "verify-report-delivery",
+      "status": "shipped"
+    }
+  ],
+  "silScore": 863
+}

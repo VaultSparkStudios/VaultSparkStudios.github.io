@@ -1,8 +1,8 @@
-<!-- source: docs/AUDIT_2026-12-30.json · Session 437 -->
-# Verify delivery without starting another sign-in
+<!-- source: docs/AUDIT_2026-12-31.json · Session 438 -->
+# Preserve deployment reports when publishing News
 
-1. **Show where the release stopped** (pages-step-status, L2) Read the recorded Pages run and the two live application versions. Match the source and ordered workflow steps, then show publication, account evidence and final records separately. Treat missing, mismatched and interrupted results as incomplete. A live read shows the published version and incomplete account step separately. Offline cases reject unrelated runs and false completion. The command cannot start an account check.
+1. **Keep the application reports through News updates** (retain-compiled-reports, L3) Verify the immutable deployment against reviewed application and file digests. Preserve all six compiled reports in the Desk candidate, protect the two unchanged identity records and keep the original hold. Require the prior release to match before writing. A clean reconstruction restores six exact original files. A second edition retains them. Changed application evidence, unsafe files and unexpected live versions cannot be used to replace a report.
 
-2. **Compare News and the public release reports** (news-report-drift, L2) Compare News revisions, release reports and complete sitemap address sets on both hosts. Flag stale reports, invalid data and differences without exposing addresses. Both live reports and both URL sets are compared. Tests detect equal counts with different addresses, stale stamps, missing evidence, redirects and invalid maps. No check writes release evidence.
+2. **Check what readers receive after publishing** (verify-report-delivery, L3) Bind the reviewed report set to the retained ledger, verify candidate bytes and require exact served bytes before finalization. Test drift, missing fields and a change during readback. Check both public hosts independently. Automated cases reject a stale report, missing evidence and changed versions. The release check identifies the same application and News edition on both sites while preserving any pending account status.
 
-Use the first result to interpret the second. Neither authorizes a release or an account retry.
+Check staging first. Verify the exact candidate, rollback source, public files and receipt before reporting delivery. Account confirmation requires its own evidence.

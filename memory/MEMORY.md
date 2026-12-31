@@ -1,3 +1,5 @@
+- [S438 website and News](S438.md) covers the compiled reports, incomplete investor check and the verified News edition.
+
 - [S437 release check](S437.md) covers the deployed S436 website, deferred production account evidence and read-only status command.
 
 - [S418 partial closeout](S418.md): E7 full565/CI passed; current105 + retained E6 views; shared-host predecessor refused staging before mutation.
