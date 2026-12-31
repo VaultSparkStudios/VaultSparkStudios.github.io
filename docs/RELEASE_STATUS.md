@@ -1,6 +1,6 @@
 # Check a website release
 
-Run `node scripts/release-status.mjs --live` from the repository. The command reads the last recorded application release in `context/PROJECT_STATUS.json`, its GitHub Actions run through the GitHub CLI, and three public files from each environment. It writes a JSON summary to the terminal. It has no deployment, browser or account actions.
+Run `npm run release:status:live` from the repository. For raw JSON output, use `node scripts/release-status.mjs --live`. The command reads the last recorded application release in `context/PROJECT_STATUS.json`, its GitHub Actions run through the GitHub CLI, and three public files from each environment. It has no deployment, browser or account actions.
 
 Read `pages.steps.publish` first. A successful publish can precede a later workflow failure. Check `production.matchesCandidate` and `staging.matchesCandidate` for what each site serves now. The two News revisions can advance independently of the application. The sitemap comparison checks address sets, so it catches a substitution even when both counts match.
 
@@ -14,7 +14,7 @@ Read `pages.steps.publish` first. A successful publish can precede a later workf
 
 The command recognizes the tagged website release workflow and the site's generated sitemap format. Other workflows, changed step names, and unsupported formats require review. A summary cannot authorize promotion, retire a fallback, or replace a required account test. Do not start a sign-in run solely because this command returned a nonzero status.
 
-Run `node --test scripts/test/release-status.mjs` to exercise the failure cases offline.
+The unit suite and the build checks run the failure cases offline. To run just those cases, use `node --test scripts/test/release-status.mjs`. Neither suite starts the live lookup.
 
 ## Reports retained by News
 
