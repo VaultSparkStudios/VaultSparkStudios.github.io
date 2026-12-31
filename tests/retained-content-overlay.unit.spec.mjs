@@ -215,3 +215,127 @@ test('actual finalize CLI rejects dropped or tampered retained ledger before wri
     }
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+import { restoreDeskReports, verifyDeskReports, verifyServedDeskReports } from '../scripts/lib/desk-compiled-reports.mjs';
+import { servedInventory } from '../scripts/lib/production-postflight.mjs';
+
+function reportFixture(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'desk-reports-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const pin = JSON.parse(fs.readFileSync(new URL('../config/desk-compiled-reports.json', import.meta.url)));
+  const files = Object.keys(pin.files);
+  const build = 'api/build-sha.json', proof = 'api/release-proof.json';
+  const source = pin.source;
+  const disk = file => path.join(dir, file);
+  const published = new Map();
+  const prior = new Map();
+  const put = (file, bytes) => {
+    fs.mkdirSync(path.dirname(disk(file)), {recursive:true});
+    fs.writeFileSync(disk(file), bytes);
+  };
+  for (const file of files) {
+    const bytes = Buffer.from(JSON.stringify({ publicSafe:true, build:{sha:source}, candidateSha:source,
+      releaseState:'hold', name:file.endsWith('stats.json') || file.includes('stats-surface') ? 'stats' : file }));
+    published.set(file, bytes);
+    prior.set(file, file.includes('receipt') ? bytes : Buffer.from('{}'));
+    pin.files[file] = { bytes:bytes.length, sha256:hash(bytes) };
+    put(file, bytes);
+  }
+  put('index.html', 'reviewed homepage');
+  pin.inventorySha256 = hash(JSON.stringify(servedInventory(dir)));
+  const reset = () => { for (const [file, bytes] of prior) put(file, bytes); };
+  reset();
+  const ledger = retainedRows(null, {sha:source,baselineSha:null,contentLaneHead:null}, source);
+  const reads = [];
+  const request = async (url, options) => {
+    assert.equal(options.redirect, 'error');
+    assert.equal(options.credentials, 'omit');
+    assert.equal(new URL(url).origin, pin.origin);
+    const file = new URL(url).pathname.slice(1);
+    reads.push(file);
+    return Response.json(JSON.parse(published.get(file)));
+  };
+  const args = {root:dir, ledger, paths:['index.html'], readLive:async file=>prior.get(file), request, confirmRelease:async()=>{}};
+  const run = (overrides={}) => restoreDeskReports({...args,...overrides}, pin);
+  return {run, disk, reset, ledger, pin, proof, build, published, prior, dir, reads};
+}
+
+test('repair six compiled reports, preserve the overlay stamp and carry the evidence to another edition', async t => {
+  const f = reportFixture(t);
+  const before = retainedContentAssociation(f.ledger);
+  await f.run();
+  assert.equal(f.reads.length, 6);
+  assert.notEqual(before.retainedContentSha256, retainedContentAssociation(f.ledger).retainedContentSha256);
+  for (const [file, bytes] of f.published) {
+    assert.deepEqual(fs.readFileSync(f.disk(file)), file === f.build ? f.prior.get(file) : bytes);
+  }
+  verifyDeskReports(f.ledger, f.dir, f.pin);
+  const second = structuredClone(f.ledger);
+  delete second.applicationReports;
+  f.reset();
+  await f.run({ledger:second, readLive:async file=>f.published.get(file), request:()=>assert.fail('no second download')});
+  assert.deepEqual(second, f.ledger);
+  verifyDeskReports(second, f.dir, f.pin);
+  await verifyServedDeskReports(second, async file=>f.published.get(file), f.pin);
+});
+
+test('reject drift in the reviewed application, protected receipts or live reports before any write', async t => {
+  const f = reportFixture(t);
+  for (const target of [f.proof, 'api/promotion-receipt.json', 'api/identity-migration-receipt.json']) {
+    await assert.rejects(f.run({readLive:async file=>file===target ? Buffer.from('other') : f.prior.get(file)}),
+      /protected receipt|unrecognized live/);
+  }
+  await assert.rejects(f.run({paths:[f.proof]}), /overlap/);
+  await assert.rejects(f.run({ledger:{...f.ledger, rows:[{path:'stats.json'}]}}), /overlap/);
+  await assert.rejects(f.run({ledger:{...f.ledger, baselineSha:next}}), /new application baseline/);
+  await assert.rejects(f.run({confirmRelease:async()=>{throw Error('release changed');}}), /release changed/);
+  assert.equal(f.ledger.applicationReports, undefined);
+  for (const [file, bytes] of f.prior) assert.deepEqual(fs.readFileSync(f.disk(file)), bytes);
+  fs.writeFileSync(f.disk('index.html'), 'other');
+  await assert.rejects(f.run(), /inventory mismatch/);
+  for (const [file, bytes] of f.prior) assert.deepEqual(fs.readFileSync(f.disk(file)), bytes);
+  assert.equal(f.ledger.applicationReports, undefined);
+});
+
+test('reject redirected, unavailable, oversized and modified report sources', async t => {
+  const f = reportFixture(t);
+  for (const response of [
+    () => Response.redirect('https://example.org/'), () => new Response('',{status:503}),
+    () => new Response('wrong type'), () => Response.json('x'.repeat(400)), () => Response.json({})
+  ]) await assert.rejects(f.run({request:async()=>response()}), /original unavailable|response too large|original digest/);
+  f.pin.origin = 'https://vaultsparkstudios-website.pages.dev';
+  await assert.rejects(f.run(), /immutable origin/);
+  assert.equal(f.ledger.applicationReports, undefined);
+});
+
+test('candidate and live readback reject a missing binding, stale file, or hard link', async t => {
+  const f = reportFixture(t);
+  await f.run();
+  const dropped = structuredClone(f.ledger);
+  delete dropped.applicationReports;
+  assert.throws(()=>verifyDeskReports(dropped,f.dir,f.pin), /report evidence/);
+  await assert.rejects(verifyServedDeskReports(dropped,async()=>null,f.pin), /report association/);
+  const altered = structuredClone(f.ledger);
+  altered.applicationReports.files[f.proof].sha256 = hash('tampered');
+  assert.throws(()=>verifyDeskReports(altered,f.dir,f.pin), /report evidence/);
+  for (const file of f.published.keys()) {
+    if (file === f.build) continue;
+    await assert.rejects(verifyServedDeskReports(f.ledger,
+      async name=>name === file ? Buffer.from('stale') : f.published.get(name),f.pin), /served mismatch/);
+  }
+  fs.linkSync(f.disk(f.proof), f.disk('linked'));
+  assert.throws(()=>verifyDeskReports(f.ledger,f.dir,f.pin), /unsafe path/);
+  fs.unlinkSync(f.disk('linked'));
+  fs.writeFileSync(f.disk(f.proof),'{}');
+  assert.throws(()=>verifyDeskReports(f.ledger,f.dir,f.pin), /candidate mismatch/);
+});
+
+test('release change during live retention readback prevents finalization', async t => {
+  const f = reportFixture(t);
+  const ledger = retainedRows(null,{sha:baseline,baselineSha:null,contentLaneHead:null},baseline);
+  fs.writeFileSync(f.disk('_redirects'),'');
+  const candidate = {baselineSha:baseline,contentLaneHead:next,receiptId:hash('id'),retainedContent:ledger,...retainedContentAssociation(ledger)};
+  let reads = 0;
+  await assert.rejects(verifyLiveRetainedContent({receipt:candidate,candidateRoot:f.dir,fetchBytes:async file=>
+    Buffer.from(JSON.stringify(file===f.build ? stamp(++reads===1 ? next : original) : candidate))}), /production changed/);
+});

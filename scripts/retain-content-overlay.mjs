@@ -9,6 +9,7 @@ import { execFileSync } from './lib/safe-spawn.mjs';
 import { classifyPath } from './check-content-hotfix-gate.mjs';
 import { isDeskContentPath } from './lib/desk-content-paths.mjs';
 import { readPathList } from './lib/path-list.mjs';
+import { restoreDeskReports, verifyDeskReports, verifyServedDeskReports } from './lib/desk-compiled-reports.mjs';
 import { parsePagesRedirects, matchPagesRedirect, redirectLocation } from '../cloudflare/pages-redirects.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -123,6 +124,7 @@ export async function verifyRetainedBytes(ledger, { readSource, readBaseline, fe
 export function verifyRetainedCandidate(ledger, root, {requireEvidence = false} = {}) {
   validateRetainedContent(ledger, ledger.baselineSha);
   if (!fs.lstatSync(root).isDirectory() || fs.lstatSync(root).isSymbolicLink()) throw Error('retained candidate root is not a real directory');
+  verifyDeskReports(ledger, root);
   for (const row of ledger.rows) {
     if (requireEvidence && !['served-bytes','baseline-redirect-shadowed'].includes(row.evidence?.class)) throw Error('retained candidate evidence missing');
     if (row.evidence?.class === 'baseline-redirect-shadowed') {
@@ -189,6 +191,7 @@ export async function verifyLiveRetainedContent({receipt,candidateRoot,fetchByte
       || retainedContentAssociation(validateReceiptRetention(liveReceipt,{required:true})).retainedContentSha256!==receipt.retainedContentSha256)throw Error('post-deploy retained release association differs');
     const policy=fs.readFileSync(path.join(candidateRoot,'_redirects')), measured=structuredClone(ledger);
     await verifyRetainedBytes(measured,{readSource:(_commit,file)=>fs.readFileSync(path.join(candidateRoot,file)),readBaseline:()=>null,fetchBytes:read,redirectRules:parsePagesRedirects(policy.toString('utf8')),baselineRedirectSha256:hash(policy)});
+    await verifyServedDeskReports(ledger, read);
     if(retainedContentAssociation(measured).retainedContentSha256!==receipt.retainedContentSha256)throw Error('post-deploy retained evidence differs');
     if(!(await read('api/build-sha.json')).equals(stampBytes)||!(await read('api/content-deploy-receipt.json')).equals(receiptBytes))throw Error('production changed during post-deploy retained readback');
     const evidence={};for(const row of measured.rows)evidence[row.evidence.class]=(evidence[row.evidence.class]||0)+1;
@@ -228,8 +231,11 @@ async function main() {
   const checkRedirects=()=>{if(!baselineRedirects || !fs.readFileSync(path.join(dist,'_redirects')).equals(baselineRedirects))throw Error('candidate baseline redirect policy differs');};
   checkRedirects();
   const bytes = await verifyRetainedBytes(ledger, { readSource: (commit,file) => {const value=blobs.get(`${commit}:${file}`);if(!value)throw Error(`retained Git source missing: ${file}`);return value;}, readBaseline: file => blobs.get(`${baseline}:${file}`), fetchBytes, redirectRules:parsePagesRedirects(baselineRedirects.toString('utf8')),baselineRedirectSha256:hash(baselineRedirects) }).catch(error=>{cancel();throw error;});
-  if (!(await fetchBytes('api/build-sha.json')).equals(stampBytes) || receiptBytes && !(await fetchBytes('api/content-deploy-receipt.json')).equals(receiptBytes)
-    || historyBytes && !(await readHistory()).equals(historyBytes)) throw Error('production changed during retained content verification');
+  const confirmRelease = async () => {
+    if (!(await fetchBytes('api/build-sha.json')).equals(stampBytes) || receiptBytes && !(await fetchBytes('api/content-deploy-receipt.json')).equals(receiptBytes)
+      || historyBytes && !(await readHistory()).equals(historyBytes)) throw Error('production changed during retained content verification');
+  };
+  await restoreDeskReports({root:dist, ledger, paths, readLive:fetchBytes, confirmRelease});
   for (const row of ledger.rows) {
     const target = path.join(dist, row.path);
     let current = dist;
