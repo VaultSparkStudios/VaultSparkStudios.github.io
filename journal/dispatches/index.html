@@ -7,19 +7,20 @@
   <link rel="dns-prefetch" href="https://fjnpzjjyhnpmunfoycrp.supabase.co" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vault Dispatches — Signals from the Vault | VaultSpark Studios</title>
-  <meta name="description" content="The last 30 daily dispatches from VaultSpark Studios — one AI-authored signal per day from the forge. Subscribe via RSS." />
+  <meta name="description" content="Short AI-written notes from VaultSpark Studios. Each one points to something new to read, with a link to the story. Subscribe by JSON Feed or RSS." />
   <link rel="canonical" href="https://vaultsparkstudios.com/journal/dispatches/" />
-  <link rel="alternate" type="application/rss+xml" title="VaultSpark Vault Dispatches" href="/journal/dispatches/feed.xml" />
+  <link rel="alternate" type="application/feed+json" title="VaultSpark Vault Dispatches" href="/api/news-desk-dispatches.json" />
+  <link rel="alternate" type="application/rss+xml" title="VaultSpark Vault Dispatches (RSS)" href="/journal/dispatches/feed.xml" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Vault Dispatches | VaultSpark Studios" />
-  <meta property="og:description" content="The last 30 daily dispatches from the studio — one AI-authored signal per day from the forge." />
+  <meta property="og:description" content="Short AI-written notes from the studio. Each one points to something new to read." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vaultsparkstudios.com/journal/dispatches/" />
   <meta property="og:image" content="https://vaultsparkstudios.com/assets/og/og-journal-dispatches.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@VaultSparkStudios" />
   <meta name="twitter:title" content="Vault Dispatches | VaultSpark Studios" />
-  <meta name="twitter:description" content="The last 30 daily dispatches from the studio — one AI-authored signal per day from the forge." />
+  <meta name="twitter:description" content="Short AI-written notes from the studio. Each one points to something new to read." />
   <meta name="twitter:image" content="https://vaultsparkstudios.com/assets/og/og-journal-dispatches.png" />
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vaultsparkstudios.com/"},{"@type":"ListItem","position":2,"name":"Signal Log","item":"https://vaultsparkstudios.com/journal/"},{"@type":"ListItem","position":3,"name":"Dispatches","item":"https://vaultsparkstudios.com/journal/dispatches/"}]}
@@ -52,7 +53,7 @@
     .disp-meta-row a:hover { text-decoration: underline; }
 
     .disp-list { display:flex; flex-direction:column; gap:1.1rem; padding:0 0 4rem; }
-    /* Dispatch cards are fetched from /api/vault-narrative-history.json after
+    /* Dispatch cards are fetched from /api/news-desk-dispatches.json after
        paint. With no reserved height the classified panel and everything below
        it shifted down once the ~30 cards landed (CLS 0.31). The reservation
        applies only while the list is still empty, so a short feed never leaves
@@ -96,14 +97,23 @@
     .disp-reactions { display:flex; gap:.45rem; margin-top:.85rem; flex-wrap:wrap; }
     .disp-reaction-btn {
       display:inline-flex; align-items:center; gap:.3rem;
-      padding:.3rem .65rem; border-radius:999px; border:1px solid rgba(255,255,255,.1);
-      background:rgba(255,255,255,.04); cursor:pointer; font-size:.82rem;
+      min-width:44px; min-height:44px; justify-content:center;
+      padding:.3rem .65rem; border-radius:999px; border:1px solid var(--line);
+      background:transparent; cursor:pointer; font-size:.82rem;
       color:var(--muted); font-family:inherit; line-height:1.3;
       transition: background .15s, border-color .15s;
     }
     .disp-reaction-btn:hover { background:rgba(255,196,0,.1); border-color:rgba(255,196,0,.3); }
     .disp-reaction-btn.reacted { background:rgba(255,196,0,.1); border-color:rgba(255,196,0,.35); color:var(--gold,#ffc400); }
-    .disp-reaction-count { font-variant-numeric:tabular-nums; font-size:.76rem; }
+    .disp-card__story {
+      display:flex; flex-wrap:wrap; align-items:center; gap:.15rem .6rem;
+      min-height:44px; margin-top:.7rem; color:var(--text);
+    }
+    .disp-card__story-label { font-size:.78rem; font-weight:800; color:var(--gold,#d4af37); }
+    .disp-card__story-label::after { content:" \2192"; }
+    .disp-card__story-title { font-size:.92rem; text-decoration:underline; text-underline-offset:.2em; text-decoration-color:var(--line); }
+    .disp-card__story:hover .disp-card__story-title { text-decoration-color:currentColor; }
+    .disp-card { scroll-margin-top:calc(var(--nav-height,72px) + var(--desk-wire-offset,0px) + 1rem); }
 
     .disp-empty {
       padding: 2.5rem 1.5rem;
@@ -167,7 +177,7 @@
       font-size: 0.68rem;
       font-weight: 900;
       letter-spacing: 0.13em;
-      color: #ffc400;
+      color: var(--gold,#ffc400);
     }
     .disp-classified__title {
       font-family: Georgia, "Times New Roman", serif;
@@ -197,10 +207,12 @@
       font-size: 0.72rem;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: rgba(255,196,0,0.55);
+      color: var(--muted);
       font-weight: 700;
       margin: 0 0 1.2rem;
     }
+    /* Voice names are tinted for dark panels; light panels need readable text. */
+    body.light-mode .disp-card .vs-voice-persona[data-vs-persona] { color: var(--muted); opacity: 1; }
     .disp-card--classified { border-color: rgba(255,196,0,0.22); }
     .disp-card--classified::before { background: linear-gradient(180deg, rgba(255,196,0,0.7), transparent); }
   </style>
@@ -394,11 +406,11 @@
         </nav>
         <span class="eyebrow">VaultSpark Studios &nbsp;·&nbsp; Vault Dispatch</span>
         <h1 id="disp-heading">Vault Dispatches</h1>
-        <p class="lede">One AI-authored signal a day from the forge. Two or three sentences, drawn from real studio activity. The last 30 days are kept here permanently.</p>
+        <p class="lede">One short AI-written note a day, whenever there is something new to read. Each note links to its story. The latest 30 stay here.</p>
         <div class="disp-meta-row">
           <span class="pip" aria-hidden="true"></span>
           <span id="disp-status">Loading dispatches…</span>
-          <span style="margin-left:auto;">Subscribe: <a href="/journal/dispatches/feed.xml">RSS &rarr;</a></span>
+          <span style="margin-left:auto;">Subscribe: <a href="/api/news-desk-dispatches.json">JSON Feed</a> · <a href="/journal/dispatches/feed.xml">RSS</a></span>
         </div>
       </div>
     </section>
@@ -407,8 +419,8 @@
       <div class="container">
         <div class="disp-list" id="disp-list" role="list" aria-label="Vault dispatches"></div>
         <div class="disp-empty" id="disp-empty" hidden>
-          No dispatches recorded yet — check back soon.
-          <br><br><a href="/changelog/#stories" style="color:var(--gold);">Read the Signal Log instead &rarr;</a>
+          There is nothing to show here right now.
+          <br><br><a href="/news/">Read The Desk instead &rarr;</a>
         </div>
         <div class="disp-classified" id="disp-classified" aria-label="Classified insider dispatches">
           <div class="disp-classified__header">
@@ -417,7 +429,7 @@
           </div>
           <div class="disp-classified__lock" id="disp-classified-lock">
             <div class="disp-classified__lock-icon" aria-hidden="true">🔒</div>
-            <p class="disp-classified__lock-msg">3 classified dispatches are held in the vault. Vault Members get unfiltered session intelligence — what actually happened behind each dispatch, raw build signals, and early reads on what's coming next. Session terms like <a href="/studio/#handoff">closeout</a> and S-numbers are explained on <a href="/studio/#how-we-build">How We Build</a>.</p>
+            <p class="disp-classified__lock-msg">Three classified notes are held in the vault. Vault Members get the story behind past releases, build signals and early reads on what's coming next. See <a href="/studio/#how-we-build">how we build</a>.</p>
             <a class="button" href="/contact/?topic=invite" data-vs-join>Request your Vault invite</a>
           </div>
           <div class="disp-classified__content" id="disp-classified-content" hidden aria-live="polite"></div>
@@ -426,9 +438,9 @@
         <div class="disp-rss">
           <div>
             <strong>Follow the dispatch.</strong>
-            <span style="color:var(--muted);">New signals are added as they are written — get them piped to your reader.</span>
+            <span style="color:var(--muted);">Add the JSON Feed to your reader to get each note as it is published. The RSS copy can arrive later.</span>
           </div>
-          <a class="button button-sm" href="/journal/dispatches/feed.xml">Subscribe via RSS</a>
+          <a class="button button-sm" href="/api/news-desk-dispatches.json">Open the JSON Feed</a>
         </div>
       </div>
     </section>
@@ -599,218 +611,7 @@
 
   <script src="/assets/kit.js" defer></script>
   <script src="/assets/nav-toggle.shell-4575e28d41.js" defer></script>
-  <script>
-    (function () {
-      'use strict';
-      var SOURCE = '/api/vault-narrative-history.json';
-      var listEl = document.getElementById('disp-list');
-      var statusEl = document.getElementById('disp-status');
-      var emptyEl = document.getElementById('disp-empty');
-
-      function escape(s) {
-        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-          return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);
-        });
-      }
-
-      function fmtDate(iso) {
-        try {
-          var d = new Date(iso);
-          return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-        } catch (e) { return iso; }
-      }
-
-      function fmtAge(iso) {
-        var t = Date.parse(iso);
-        if (!t) return '';
-        var hours = Math.floor((Date.now() - t) / 3600000);
-        if (hours < 1) return 'just now';
-        if (hours < 24) return hours + 'h ago';
-        var days = Math.floor(hours / 24);
-        return days + 'd ago';
-      }
-
-      function render(entries) {
-        // S174 TT burndown: DOM API instead of innerHTML — this was the
-        // highest-volume Trusted Types sink on the site (30 sampled reports).
-        while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
-        function div(cls, text) {
-          var node = document.createElement('div');
-          node.className = cls;
-          node.textContent = text;
-          return node;
-        }
-        for (var i = 0; i < entries.length; i++) {
-          var e = entries[i];
-          var dayKey = (e.generatedAt || '').slice(0, 10);
-          var card = document.createElement('article');
-          card.className = 'disp-card';
-          card.setAttribute('role', 'listitem');
-          card.id = dayKey;
-          card.appendChild(div('disp-card__date', fmtDate(e.generatedAt)));
-          card.appendChild(div('disp-card__body', e.dispatch));
-          var meta = fmtAge(e.generatedAt) + (e.sourceSession ? ' · session ' + String(e.sourceSession) : '');
-          card.appendChild(div('disp-card__meta', meta));
-          // S205 #17 L1: micro-sentiment reactions (localStorage-only)
-          card.appendChild(buildReactions(dayKey));
-          listEl.appendChild(card);
-        }
-      }
-
-      // S205 #17: localStorage-backed reaction buttons — L1 (confirm UX; upgrade to KV in L2).
-      var REACTIONS = [
-        { emoji: '⚡', label: 'Sparked', key: 'sparked' },
-        { emoji: '🔥', label: 'Forged', key: 'forged' },
-        { emoji: '🤯', label: 'Vault Break', key: 'vault-break' },
-      ];
-      var REACT_STORE_KEY = 'vs_dispatch_reactions';
-
-      function loadReactions() {
-        try { return JSON.parse(localStorage.getItem(REACT_STORE_KEY) || '{}'); } catch (_) { return {}; }
-      }
-
-      function saveReactions(data) {
-        try { localStorage.setItem(REACT_STORE_KEY, JSON.stringify(data)); } catch (_) {}
-      }
-
-      function buildReactions(dayKey) {
-        var data = loadReactions();
-        var wrap = document.createElement('div');
-        wrap.className = 'disp-reactions';
-        REACTIONS.forEach(function (r) {
-          var entry = (data[dayKey] && data[dayKey][r.key]) || { count: 0, mine: false };
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'disp-reaction-btn' + (entry.mine ? ' reacted' : '');
-          btn.setAttribute('aria-label', r.label + ' (' + entry.count + ')');
-          btn.setAttribute('title', r.label);
-
-          var emojiSpan = document.createElement('span');
-          emojiSpan.textContent = r.emoji;
-          btn.appendChild(emojiSpan);
-
-          var countSpan = document.createElement('span');
-          countSpan.className = 'disp-reaction-count';
-          countSpan.textContent = entry.count > 0 ? String(entry.count) : '';
-          btn.appendChild(countSpan);
-
-          btn.addEventListener('click', function () {
-            var fresh = loadReactions();
-            if (!fresh[dayKey]) fresh[dayKey] = {};
-            var cur = fresh[dayKey][r.key] || { count: 0, mine: false };
-            if (cur.mine) {
-              cur.count = Math.max(0, cur.count - 1);
-              cur.mine = false;
-            } else {
-              cur.count += 1;
-              cur.mine = true;
-            }
-            fresh[dayKey][r.key] = cur;
-            saveReactions(fresh);
-            btn.classList.toggle('reacted', cur.mine);
-            countSpan.textContent = cur.count > 0 ? String(cur.count) : '';
-            btn.setAttribute('aria-label', r.label + ' (' + cur.count + ')');
-          });
-          wrap.appendChild(btn);
-        });
-        return wrap;
-      }
-
-      fetch(SOURCE, { cache: 'default' })
-        .then(function (r) { if (!r.ok) throw new Error('no history'); return r.json(); })
-        .then(function (data) {
-          var entries = (data && Array.isArray(data.entries)) ? data.entries : [];
-          if (!entries.length) {
-            statusEl.textContent = 'No dispatches recorded yet';
-            emptyEl.hidden = false;
-            return;
-          }
-          statusEl.textContent = entries.length + ' dispatch' + (entries.length === 1 ? '' : 'es') + ' kept · newest ' + fmtAge(entries[0].generatedAt);
-          render(entries);
-        })
-        .catch(function () {
-          statusEl.textContent = 'Dispatch history not available right now';
-          emptyEl.hidden = false;
-        });
-    })();
-
-    // S201 lore-gated-dispatches: reveal classified intel to Vault Members.
-    (function () {
-      var lockEl = document.getElementById('disp-classified-lock');
-      var contentEl = document.getElementById('disp-classified-content');
-      if (!lockEl || !contentEl) return;
-
-      var INTEL = [
-        {
-          label: 'SESSION INTEL',
-          date: '2026-06-15',
-          body: 'S201 ran a full /audit → /implement → /closeout chain unattended. The IGNIS membership advisor, intent filter, FAQ data migration, rank card sharing, and lore-gated dispatches all shipped in one pass. Session context was compacted mid-run; the agent resumed without data loss and continued executing from exactly where it paused.'
-        },
-        {
-          label: 'FORGE STATUS',
-          date: '2026-06-14',
-          body: 'S196 closed twelve of thirteen goals. IGNIS client-side memory activated at zero API cost — the ember canvas now reads system GPU capability before rendering. BreadcrumbList structured data extended to 29 pages, covering every journal entry and legal surface.'
-        },
-        {
-          label: 'VAULT SIGNAL',
-          date: '2026-06-08',
-          body: 'The AI-discovery spine is sealed. /agents.json now ships with honest capability declarations, gated end-to-end against llms.txt for consistency. A 108-page crawl returned zero failures. The ambient JS bundle trimmed 23%, and the meta-description floor holds at 100% coverage.'
-        }
-      ];
-
-      function fmtDate(iso) {
-        try { return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); } catch (_) { return iso; }
-      }
-
-      function revealClassified(memberRank) {
-        lockEl.hidden = true;
-        while (contentEl.firstChild) contentEl.removeChild(contentEl.firstChild);
-
-        var note = document.createElement('p');
-        note.className = 'disp-classified__rank-note';
-        note.textContent = 'Viewing as ' + (memberRank || 'Vault Member') + ' · Unfiltered session intelligence';
-        contentEl.appendChild(note);
-
-        for (var i = 0; i < INTEL.length; i++) {
-          var intel = INTEL[i];
-          var card = document.createElement('article');
-          card.className = 'disp-card disp-card--classified';
-
-          var badge = document.createElement('div');
-          badge.className = 'disp-card__date';
-          badge.textContent = intel.label + ' · ' + fmtDate(intel.date);
-          card.appendChild(badge);
-
-          var body = document.createElement('div');
-          body.className = 'disp-card__body';
-          body.textContent = intel.body;
-          card.appendChild(body);
-
-          contentEl.appendChild(card);
-        }
-        contentEl.hidden = false;
-
-        try {
-          navigator.sendBeacon('/v/rum', JSON.stringify({
-            ux: 'engagement:classified_intel_view',
-            route: location.pathname,
-            ts: Date.now()
-          }));
-        } catch (_) {}
-      }
-
-      document.addEventListener('vs:session-ready', function (e) {
-        var detail = (e && e.detail) || {};
-        if (!detail.signedIn) return;
-        var rank = null;
-        try {
-          var c = sessionStorage.getItem('vs-rank-bar-data');
-          if (c) rank = JSON.parse(c).rank;
-        } catch (_) {}
-        revealClassified(rank);
-      });
-    })();
-  </script>
+  <script src="/assets/dispatches-page.shell-b933fc9ef1.js" defer></script>
   <!-- vs-ambient:start -->
 <script src="/assets/ambient-core.shell-56374e7b88.js" defer integrity="sha384-sPsslcqitqqLQucdSE8Sw18P4QhxQmY81r6Bw6tA5YNxxhfONAnOiDCpMAEqEpZd" crossorigin="anonymous"></script>
 <script src="/assets/ambient-feature.shell-dbfd95a4bb.js" defer></script>

@@ -55,7 +55,6 @@ flowchart LR
     n_feed_xml["feed.xml"]
     n_games_["games/"]
     n_ignis_["ignis/"]
-    n_journal_["journal/"]
     n_llms_full_txt["llms-full.txt"]
     n_news_["news/"]
     n_oracle_["oracle/"]
@@ -390,7 +389,6 @@ flowchart LR
   n_ignis_ --> n_api_ecosystem_state_json
   n_index_html --> n_api_candidate_artifact_manifest_json
   n_index_html --> n_api_deploy_currency_json
-  n_journal_ --> n_api_index_html
   n_llms_full_txt --> n_data_ignis_search_index_json
   n_membership_index_html --> n_api_candidate_artifact_manifest_json
   n_membership_index_html --> n_data_ignis_search_index_json
@@ -657,7 +655,6 @@ flowchart LR
 - `feed.xml` → `api-index`
 - `games/` → `ai-canonical-pages`, `ai-discovery-health`, `candidate-artifact-manifest`, `ignis-search-index`, `project-waitlists`, `spark-manifest`
 - `ignis/` → `public-ecosystem`
-- `journal/` → `api-index`
 - `llms-full.txt` → `ignis-search-index`
 - `news/` → `early-hints-headers`, `news-visual-receipts`, `sitemap`
 - `oracle/` → `ignis-search-index`

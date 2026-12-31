@@ -375,6 +375,20 @@ export function carryForwardMutations(priorPurity, delta, afterSnapshot) {
   return carried.length ? { ...delta, mutated: [...delta.mutated, ...carried] } : delta;
 }
 
+/**
+ * S489: shards that run side by side see each other's unfinished writes. A file that another shard changed
+ * and put back while this window opened or closed looks like a write of this shard. When the file is the
+ * same in the snapshots from before the first shard and after the last one, the row moves to
+ * `betweenLanes`: still named, not called a leftover. A path that differs stays where it was.
+ */
+export function settleOverlap(delta, first, last) {
+  if (!delta?.measurable || !first?.ok || !last?.ok) return delta;
+  const a = parsePorcelain(first.text), b = parsePorcelain(last.text);
+  const same = (p) => a.get(p) === b.get(p) && (!a.has(p) || a.get(p).includes('D') || (Boolean(first.fingerprints?.[p]) && first.fingerprints[p] === last.fingerprints?.[p]));
+  const moved = delta.mutated.filter((m) => !m.carried && same(m.path));
+  return moved.length ? { ...delta, mutated: delta.mutated.filter((m) => !moved.includes(m)), betweenLanes: moved.map((m) => m.path) } : delta;
+}
+
 /** The compact form PROJECT_STATUS.json carries (paths only). */
 export function statusTreePurity(treePurity) {
   if (!treePurity) return null;

@@ -43,7 +43,7 @@ export function latestPublication(text, format) {
 const SUBSCRIPTIONS = [
   { title: 'The Desk', description: 'Source-bound AI news, named arguments and a public prediction record.', source: '/api/news-desk-feed.json', format: 'json', home: '/news/', links: [['JSON Feed', '/api/news-desk-feed.json']] },
   { title: 'Forge Ledger', description: 'Public build activity: what the studio shipped, fixed and refined.', source: '/feed/forge-ledger.json', format: 'json', home: '/studio-pulse/', links: [['RSS', '/feed/forge-ledger.xml'], ['JSON Feed', '/feed/forge-ledger.json']] },
-  { title: 'Daily Dispatches', description: 'AI-authored studio dispatches from the forge. Read the archive before subscribing.', source: '/journal/dispatches/feed.xml', format: 'xml', home: '/journal/dispatches/', links: [['RSS', '/journal/dispatches/feed.xml']] },
+  { title: 'Daily Dispatches', description: 'Short AI-written notes. Each one links to something new to read.', source: '/api/news-desk-dispatches.json', format: 'json', home: '/journal/dispatches/', links: [['JSON Feed', '/api/news-desk-dispatches.json'], ['RSS', '/journal/dispatches/feed.xml']] },
   { title: 'Signal Log archive', description: 'Historical journal posts. This archive is separate from current Desk news and build activity.', source: '/feed.xml', format: 'xml', home: '/journal/', links: [['Archive RSS', '/feed.xml']] },
 ];
 

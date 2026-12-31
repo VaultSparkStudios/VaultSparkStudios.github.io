@@ -22,6 +22,7 @@
  *   node scripts/classify-session-intent.mjs --json
  */
 
+import './lib/help-inert.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -79,7 +80,7 @@ export function classifyIntent(rootDir = process.cwd()) {
 }
 
 // CLI wrapper — only when invoked directly.
-const isDirect = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+const isDirect = (import.meta.main ?? (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])));
 if (isDirect) {
   const JSON_MODE = process.argv.slice(2).includes('--json');
   const result = classifyIntent();

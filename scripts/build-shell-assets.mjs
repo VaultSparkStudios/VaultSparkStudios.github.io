@@ -91,6 +91,8 @@ const SHELL_ASSETS = [
   // shell assets are promotable), and the reference resolver then correctly
   // refuses to publish story pages that would point at a 404. Content-addressing
   // is what lets the pages and their script ship in the same lane.
+  // S439: the Dispatches page and its reader script travel together.
+  { key: 'dispatchesPage', source: 'assets/dispatches-page.js', stem: 'dispatches-page.shell', attribute: 'src' },
   { key: 'deskReactions', source: 'assets/desk-reactions.js', stem: 'desk-reactions.shell', attribute: 'src' },
   { key: 'deskPresence', source: 'assets/desk-presence.js', stem: 'desk-presence.shell', attribute: 'src' },
   { key: 'deskComments', source: 'assets/desk-comments.js', stem: 'desk-comments.shell', attribute: 'src' },

@@ -1,21 +1,21 @@
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠  Tests         Source UNVERIFIED: 173/570 steps; 1 failed;…   ║
-║  ⛔  Velocity      0 ↑  ·  Debt: →                                ║
+║  ✓  Velocity      2   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ⛔  Context age   62d                                            ║
-║  ✓  IGNIS         44809 FORGE  ·  6d old                         ║
+║  ✓  Context age   0d                                             ║
+║  ✓  IGNIS         45385 FORGE  ·  1d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
 ║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
-║  ✓  Entropy       0.213  (healthy)                               ║
+║  ✓  Entropy       0.177  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  6d old (2026-12-20)                            ║
+║  ✓  Revenue sig.  0d old (2026-12-31)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
-║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
+║  ⛔  Doctor        13/17 (76%)  ·  2 failing                      ║
 ║  ✓  Codex trust   trusted project active                         ║
-║  ⚠  Canon adopt.  8/59 pending review                            ║
+║  ⚠  Canon adopt.  9/60 pending review                            ║
 ║  Open current tasks 34 / Human-action entries 6                  ║
 ║  Unchecked tasks require task-level triage.                      ║
 ║  ✓  Cost          real $0.00/7d · estimated metered total…       ║

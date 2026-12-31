@@ -18,6 +18,7 @@
  *   2 — file missing / unreadable
  */
 
+import './lib/help-inert.mjs';
 import fs from 'fs';
 import path from 'path';
 

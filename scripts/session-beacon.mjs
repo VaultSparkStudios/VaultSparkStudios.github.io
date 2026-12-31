@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import './lib/help-inert.mjs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import {

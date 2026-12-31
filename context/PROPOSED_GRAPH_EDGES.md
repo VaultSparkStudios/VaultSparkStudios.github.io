@@ -19,4 +19,4 @@
 To confirm an edge, add `{ from: "<from>", to: "<to>", type: "<type>", label: "<short label>" }`
 to `PROJECT_EDGES` in `scripts/generate-public-intelligence.mjs`, then rebuild.
 
-<!-- generated-at: 2026-12-28T00:19:11.061Z · 5 candidate(s) -->
+<!-- generated-at: 2026-12-31T21:27:08.450Z · 5 candidate(s) -->

@@ -83,16 +83,27 @@ export function helpGuard({ name, usage = '', outward = '', argv = process.argv.
  * @param {string[]} boolFlags   extra boolean flags this script accepts
  * @param {string[]} valueFlags  flags that consume the following token
  * @param {boolean}  allowDry    accept the DRY_ALIASES set (default true)
+ * @param {boolean}  positionals this script reads bare words (default false: a bare word is refused)
+ * @param {string[]} dashValues  value flags whose value may begin with a dash, such as a search pattern
+ * @param {string[]} optionalValues boolean flags that may be followed by one word, as in `--write-report [dir]`
+ *
+ * S489 (closes SIL S485 #1): `bad` also holds a value flag without a usable value and a bare word the
+ * script does not read. Each caller had to remember both checks, and 42 with value flags did not:
+ * `--repo --apply` acted on a repository named "--apply". A value that really begins with a dash is
+ * written `--flag=-value`.
  */
 export function parseArgvStrict({
   argv = process.argv.slice(2),
   boolFlags = [],
   valueFlags = [],
   allowDry = true,
+  positionals = false,
+  dashValues = [],
+  optionalValues = [],
   name = 'script',
 } = {}) {
   const dryset = allowDry ? DRY_ALIASES : [];
-  const known = new Set([...dryset, ...boolFlags, ...valueFlags]);
+  const known = new Set([...dryset, ...boolFlags, ...valueFlags, ...optionalValues]);
 
   const flags = new Set();
   const values = {};
@@ -100,8 +111,12 @@ export function parseArgvStrict({
 
   for (let i = 0; i < argv.length; i++) {
     const token = argv[i];
-    if (!token.startsWith('-')) continue;            // positional
     if (valueFlags.includes(argv[i - 1])) continue;  // this is a VALUE, not a flag
+    if (!token.startsWith('-') && optionalValues.includes(argv[i - 1])) { values[argv[i - 1]] = token; continue; }
+    if (!token.startsWith('-')) {                    // a bare word
+      if (!positionals && !HELP_ALIASES.includes(token)) bad.push(`${token} (unexpected word)`);
+      continue;
+    }
 
     // `--flag=value` form
     const eq = token.indexOf('=');
@@ -109,7 +124,10 @@ export function parseArgvStrict({
 
     if (!known.has(bare)) { bad.push(token); continue; }
     if (valueFlags.includes(bare)) {
-      values[bare] = eq > 0 ? token.slice(eq + 1) : argv[i + 1] ?? null;
+      const value = eq > 0 ? token.slice(eq + 1) : argv[i + 1] ?? null;
+      values[bare] = value;
+      const looksLikeFlag = eq < 0 && String(value).startsWith('-') && !dashValues.includes(bare);
+      if (value === null || !String(value).trim() || looksLikeFlag) bad.push(`${bare} (needs a value)`);
     } else {
       // A declared boolean/dry alias has no value grammar. Callers must never
       // approve a spelling that their includes('--flag') readers ignore.
@@ -150,7 +168,7 @@ export function strayPositionals(argv = process.argv.slice(2), valueFlags = []) 
  */
 export function reportAndExit(parsed, { usage = '' } = {}) {
   if (!parsed.bad.length) return false;
-  console.error(`⛔ ${parsed.name}: unknown flag(s) ${parsed.bad.join(', ')} — refusing to run.`);
+  console.error(`⛔ ${parsed.name}: unknown flag(s) or argument(s) ${parsed.bad.join(', ')} — refusing to run.`);
   console.error('   This script acts outside this repo by default. Unrecognised input fails closed rather than proceeding.');
   if (usage) console.error(`   Usage: ${usage}`);
   process.exit(2);

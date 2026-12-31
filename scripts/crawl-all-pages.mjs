@@ -85,7 +85,7 @@ async function main() {
     stdio: ['ignore', 'pipe', 'pipe'],
     // The fixed CI port can already belong to another local Studio repo. Let
     // the OS allocate a free port and consume the server's reported address.
-    env: { ...process.env, LOCAL_PREVIEW_HOST: '127.0.0.1', LOCAL_PREVIEW_PORT: '0' },
+    env: { LOCAL_PREVIEW_FIXTURES: '1', ...process.env, LOCAL_PREVIEW_HOST: '127.0.0.1', LOCAL_PREVIEW_PORT: '0' },
   });
 
   try {

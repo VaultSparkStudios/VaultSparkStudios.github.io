@@ -96,7 +96,7 @@ export function computeTrend(history = loadHistory(), threshold = ESCALATE_STREA
 export const HISTORY_PATH = HISTORY;
 
 // ── CLI ──────────────────────────────────────────────────────────────────────
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = (import.meta.main ?? (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)));
 if (isMain) {
   const args = process.argv.slice(2);
   if (args.includes('--record')) {

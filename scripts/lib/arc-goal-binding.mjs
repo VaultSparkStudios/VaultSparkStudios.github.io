@@ -21,14 +21,16 @@ export function assessArcBinding(goal, receipt, project) {
   return { action: 'resume-current-arc', key, session: receipt.session, startHead: receipt.startHead, sessionStart: receipt.sessionStart, completionProven: false };
 }
 
-export function bindArcGoal(goal, lockText, project) {
+// `agent` is the runtime that owns the identity: a native goal and a Codex thread are Codex, a Claude Code
+// session is Claude Code (S479). A lock held by the other one belongs to another session.
+export function bindArcGoal(goal, lockText, project, agent = 'codex') {
   const fields = Object.fromEntries(String(lockText).split(/\r?\n/).filter(line => line.includes(':')).map(line => {
     const at = line.indexOf(':'); return [line.slice(0, at).trim(), line.slice(at + 1).trim()];
   }));
   const receipt = { schemaVersion: 1, key: goalKey(goal), threadId: goal.threadId, createdAt: goal.createdAt,
     project, session: Number(fields.session_id), startHead: fields.start_head, sessionStart: fields.session_start };
   if (goal.invocation) receipt.invocation = goal.invocation;
-  if (fields.agent !== 'codex') throw new Error('Binding requires this goal’s Codex session lock');
+  if (fields.agent !== agent) throw new Error(`Binding requires this goal’s ${agent} session lock, and the lock on disk belongs to ${fields.agent || 'nobody'}`);
   if (String(fields.project || '').toLowerCase() !== path.basename(project).toLowerCase()) {
     throw new Error('Session lock project does not match the goal checkout; investigate foreign lock');
   }

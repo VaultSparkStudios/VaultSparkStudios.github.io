@@ -122,7 +122,7 @@ async function startPreview() {
   if (await ping(url + '/')) return { url, child: null };
   const child = spawn(process.execPath, [path.join(repoRoot, 'scripts', 'local-preview-server.mjs')], {
     cwd: repoRoot, stdio: ['ignore', 'pipe', 'pipe'],
-    env: { ...process.env, LOCAL_PREVIEW_PORT: String(port) },
+    env: { LOCAL_PREVIEW_FIXTURES: '1', ...process.env, LOCAL_PREVIEW_PORT: String(port) },
   });
   child.stdout.on('data', () => {});
   child.stderr.on('data', () => {});
