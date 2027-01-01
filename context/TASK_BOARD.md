@@ -6,6 +6,7 @@
 - [x] Prepare staging content for the staging data service.
 - [x] Restart the daily note on the Dispatches page.
 - [ ] [SIL] Teach the public release check about general content releases. It understands only News editions today.
+- [ ] Stop scheduled News runs from losing finished editions to other automated commits. Two were lost on January 1, and only one retry remained.
 - [x] Run the reader tests in Chromium, Firefox and WebKit.
 - [ ] [SIL] Link a chapter to its film when an episode is released.
 - [ ] Replace the three leaderboard reads on each page view with one shared snapshot. Studio Ops asked for this on December 15. It needs an application release.

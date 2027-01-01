@@ -1145,3 +1145,9 @@ An independent review found no reason to hold the release. It found three faults
 The full local release check passed all 582 steps on the tested candidate. The published commit adds only automated data to it. A rehearsal of the next News edition against live production kept all 362 earlier content files. The same rehearsal had failed before the repair. The first live edition after the repair is due at 06:07 UTC on January 1.
 
 [Session 439 record](../audits/2026-12-31-S439.json)
+
+### Session 439 follow-up, 2027-01-01
+
+The first live edition after the repair published on January 1. It reached production at 08:11 UTC and kept the Bible section. The public release check passed at 08:22 UTC on January 1, with 524 addresses. It had failed after the general content releases because it reads only News editions. It also needs a current copy of main, or it refuses a new story. The attended account check is still incomplete.
+
+Two scheduled Wire runs wrote an edition and then lost the push to another automated commit. The third attempt found no acceptable story. The workstation art run supplied the Wire edition. These failures are unrelated to the Faith release.

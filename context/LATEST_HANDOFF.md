@@ -30,7 +30,7 @@ The live check compared 141 Faith and data files with Git on both sites and foun
 
 An independent review found no reason to hold the release. It found three faults in the Bible tools, one in the staging tool and five smaller points. An address past the end of a chapter froze the page. All nine are fixed. New tests cover the reader in Chromium, Firefox and WebKit.
 
-A rehearsal of the next News edition against live production kept all 362 earlier content files. The same rehearsal had failed before the repair. The first live edition after the repair is due at 06:07 UTC on January 1.
+A rehearsal of the next News edition against live production kept all 362 earlier content files. The same rehearsal had failed before the repair. The first live edition after the repair published on January 1. It reached production at 08:11 UTC and kept the Bible section.
 
 ## Continue without prompting
 
@@ -43,7 +43,7 @@ Read D-S439.1 to D-S439.6 in the decisions file first. Staging content goes out 
 ## Remaining checks
 
 1. Production account verification is still incomplete from Session 438. Keep the account hold and the recovery site.
-2. The public release check still exits 1. It cannot read a general content release, and it expects a News edition. The sitemaps agree on all 521 addresses, and every Faith file was compared directly.
+2. The public release check passed at 08:22 UTC on January 1, with 524 addresses. It had failed after the general content releases because it reads only News editions. It also needs a current copy of main, or it refuses a new story. The attended account check is still incomplete.
 
 ## Local evidence
 
