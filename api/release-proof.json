@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-01T02:34:49.949Z",
+  "generatedAt": "2027-01-01T03:04:12.836Z",
   "generatedBy": "scripts/build-release-proof.mjs",
   "publicSafe": true,
   "releaseState": "hold",
@@ -22,8 +22,6 @@
     "candidateReady": false,
     "candidateFindings": [
       "staging-build-sha-mismatch",
-      "staging-artifact-root-mismatch",
-      "staging-artifact-leaf-count-mismatch",
       "/:stagingCanonicalCsp",
       "/:localShellParity",
       "/studio/:stagingCanonicalCsp",
@@ -37,9 +35,9 @@
     "artifactManifest": {
       "candidateRoot": "0d8478fc02144b0642cffb897408ce843da0931a0c6593d86545388ee45a08bf",
       "candidateLeafCount": 94,
-      "stagingRoot": "50025a66276c68e9bbad285c5705d8be26b6abb010f6034bbf094c15896b02af",
-      "stagingLeafCount": 90,
-      "matched": false
+      "stagingRoot": "0d8478fc02144b0642cffb897408ce843da0931a0c6593d86545388ee45a08bf",
+      "stagingLeafCount": 94,
+      "matched": true
     },
     "productionParity": false,
     "deployReceipt": {
@@ -79,13 +77,13 @@
   },
   "productionDeploy": {
     "state": "content-current",
-    "commitsBehind": 88,
-    "ageHours": 21.5,
-    "observedAt": "2027-01-01T02:34:49.949Z",
+    "commitsBehind": 90,
+    "ageHours": 22.1,
+    "observedAt": "2027-01-01T03:04:12.836Z",
     "shellParity": {
       "state": "matched",
       "route": "/",
-      "observedAt": "2027-01-01T02:34:49.949Z",
+      "observedAt": "2027-01-01T03:04:12.836Z",
       "expectedFrom": "1d1c8a361d1143edae9c7d8be890565083b4eebf9a121382298bf30d559612ab",
       "supersededBy": null,
       "ageHours": 0,
@@ -187,7 +185,7 @@
     "stagingReachable": true,
     "stagingCandidateReady": false,
     "stagingCandidateShaBound": false,
-    "stagingArtifactManifestBound": false,
+    "stagingArtifactManifestBound": true,
     "stagingDeployAttested": false,
     "stagingDeployHistoryBound": true,
     "automaticWorkerRollback": true,
@@ -203,7 +201,6 @@
   "blockers": [
     "stagingCandidateReady",
     "stagingCandidateShaBound",
-    "stagingArtifactManifestBound",
     "stagingDeployAttested",
     "identityMigrationVerified",
     "productionPromotionReady",
