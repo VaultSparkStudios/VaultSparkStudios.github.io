@@ -127,14 +127,14 @@
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Link a chapter to its film when an episode  ║
+║   93  [PRODUCT]      Stop scheduled News runs from losing finis  ║
+║        Stop scheduled News runs from losing finished editions t  ║
+║                                                                  ║
+║   90  [PRODUCT]      Link a chapter to its film when an episode  ║
 ║        Link a chapter to its film when an episode is released.   ║
 ║                                                                  ║
-║   87  [PRODUCT]      Write context/RUN_RECIPE.json so the stand  ║
+║   84  [PRODUCT]      Write context/RUN_RECIPE.json so the stand  ║
 ║        Write context/RUN_RECIPE.json so the standard project ch  ║
-║                                                                  ║
-║   86  [REVENUE]      Reduce the tracked review images. They slo  ║
-║        Reduce the tracked review images. They slow every GitHub  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
