@@ -15,7 +15,7 @@
 
 import { test, expect, devices } from '@playwright/test';
 import { expectReviewedMembershipRaster } from './helpers/membership-raster.mjs';
-import { knownGamesRasterScope, expectReviewedGamesRaster } from './helpers/games-raster.mjs';
+import { knownGamesRasterScope, expectReviewedGamesRaster, pinGamesHeadline } from './helpers/games-raster.mjs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import os from 'node:os';
@@ -601,6 +601,7 @@ for (const vp of VIEWPORTS) {
           }), true, () => captureFailureProbe(page, testInfo, identity, snapshotName, startedAt));
           }
         } else if (knownGamesRasterScope(identity, testInfo.project, process.platform)) {
+          await pinGamesHeadline(page);
           await expectReviewedGamesRaster({ identity, testInfo,
             match: (name, options) => expect(page).toHaveScreenshot(name, options),
           });
