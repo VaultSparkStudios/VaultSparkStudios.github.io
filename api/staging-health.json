@@ -1,9 +1,11 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-01T03:04:12.786Z",
+  "generatedAt": "2027-01-01T03:37:16.319Z",
   "candidateReady": false,
   "candidateFindings": [
     "staging-build-sha-mismatch",
+    "staging-artifact-root-mismatch",
+    "staging-artifact-leaf-count-mismatch",
     "/:stagingCanonicalCsp",
     "/:localShellParity",
     "/studio/:stagingCanonicalCsp",
@@ -16,9 +18,9 @@
   "artifactManifest": {
     "candidateRoot": "0d8478fc02144b0642cffb897408ce843da0931a0c6593d86545388ee45a08bf",
     "candidateLeafCount": 94,
-    "stagingRoot": "0d8478fc02144b0642cffb897408ce843da0931a0c6593d86545388ee45a08bf",
-    "stagingLeafCount": 94,
-    "matched": true
+    "stagingRoot": "50025a66276c68e9bbad285c5705d8be26b6abb010f6034bbf094c15896b02af",
+    "stagingLeafCount": 90,
+    "matched": false
   },
   "generatedBy": "scripts/check-staging-parity.mjs",
   "publicSafe": true,
