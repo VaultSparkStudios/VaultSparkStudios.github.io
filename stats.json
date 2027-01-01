@@ -1,7 +1,7 @@
 {
   "feedVersion": "analytica-feed-v1",
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-01T07:34:13.352Z",
+  "generatedAt": "2027-01-01T07:55:08.725Z",
   "generatedBy": "scripts/build-stats-surface.mjs",
   "publicSafe": true,
   "project": {
@@ -112,10 +112,10 @@
     {
       "id": "news-stories",
       "label": "Desk stories",
-      "value": 281,
+      "value": 282,
       "unitOrDenominator": "published editorial stories",
       "period": "all published editions",
-      "computedAt": "2026-12-31T00:00:00.000Z",
+      "computedAt": "2027-01-01T00:00:00.000Z",
       "source": "/api/news-desk-stats.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/news-desk-stats.json",
@@ -124,11 +124,11 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-31T00:00:00.000Z",
+      "observedThrough": "2027-01-01T00:00:00.000Z",
       "freshnessState": "fresh",
       "category": "editorial",
       "format": "integer",
-      "interpretation": "963 sourced facts across 281 stories; prediction accuracy remains withheld until the sample earns it."
+      "interpretation": "966 sourced facts across 282 stories; prediction accuracy remains withheld until the sample earns it."
     },
     {
       "id": "forge-projects",
@@ -154,10 +154,10 @@
     {
       "id": "sourced-facts",
       "label": "Sourced Desk facts",
-      "value": 963,
+      "value": 966,
       "unitOrDenominator": "source-linked factual claims",
       "period": "all published editions",
-      "computedAt": "2026-12-31T00:00:00.000Z",
+      "computedAt": "2027-01-01T00:00:00.000Z",
       "source": "/api/news-desk-stats.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/news-desk-stats.json",
@@ -166,7 +166,7 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2026-12-31T00:00:00.000Z",
+      "observedThrough": "2027-01-01T00:00:00.000Z",
       "freshnessState": "fresh",
       "category": "editorial",
       "format": "integer",
@@ -178,7 +178,7 @@
       "value": 78,
       "unitOrDenominator": "percent of proof feeds fresh",
       "period": "current proof snapshot",
-      "computedAt": "2027-01-01T07:34:13.352Z",
+      "computedAt": "2027-01-01T07:55:08.725Z",
       "source": "/api/status-proof.json",
       "sourceType": "derived-public-receipt",
       "sourceDataset": "/api/status-proof.json",
@@ -187,7 +187,7 @@
       "measurement": {
         "kind": "exact"
       },
-      "observedThrough": "2027-01-01T07:34:13.352Z",
+      "observedThrough": "2027-01-01T07:55:08.725Z",
       "freshnessState": "fresh",
       "category": "trust",
       "format": "percent",
@@ -234,7 +234,7 @@
     },
     "proofFreshness": {
       "source": "/api/status-proof.json",
-      "computedAt": "2027-01-01T07:34:13.352Z",
+      "computedAt": "2027-01-01T07:55:08.725Z",
       "values": {
         "fresh": 14,
         "stale": 4,
@@ -243,10 +243,10 @@
     },
     "deskRecord": {
       "source": "/api/news-desk-stats.json",
-      "computedAt": "2026-12-31T00:00:00.000Z",
+      "computedAt": "2027-01-01T00:00:00.000Z",
       "values": {
-        "stories": 281,
-        "facts": 963,
+        "stories": 282,
+        "facts": 966,
         "sources": 121,
         "predictionsGraded": 0
       }

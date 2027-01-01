@@ -1,0 +1,433 @@
+{
+  "date": "2027-01-01",
+  "simulated": false,
+  "leadSlug": "agentic-resource-discovery-1-0-and-banyan-connecting-agents",
+  "stories": [
+    {
+      "slug": "agentic-resource-discovery-1-0-and-banyan-connecting-agents",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "wire",
+      "headline": "Banyan Lets Agents Search 125,000 Public Variables, Then Do Spain's R&D Math",
+      "hook": "An agent looked up Apple's R&D and Spain's GDP. The open-data plumbing is real. The accuracy proof is missing.",
+      "tldr": "Banyan, built on Agentic Resource Discovery 1.0, covers over 125,000 public variables from publishers like the SEC and World Bank. The demo computes Spain's 2023 R&D spend as about $24.2B. Whether agents get such answers right at scale is still unmeasured.",
+      "facts": [
+        {
+          "text": "Spain's 2023 R&D expenditure was 1.49% of a $1,619B GDP—about $24.2B —from the World Bank WDI.",
+          "sourceUrl": "https://huggingface.co/blog/agentic-resource-discovery"
+        },
+        {
+          "text": "Banyan , a discovery service built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census.",
+          "sourceUrl": "https://huggingface.co/blog/agentic-resource-discovery"
+        },
+        {
+          "text": "Using Banyan's search_datasets tool (backed by ARD 1.0 search), the agent looks up Apple's research and development expense, R&D expenditure as a share of GDP, and GDP in current US dollars.",
+          "sourceUrl": "https://huggingface.co/blog/agentic-resource-discovery"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "mara",
+          "direction": 0,
+          "horizon": 1,
+          "verdict": "fair",
+          "confidence": 0.6,
+          "position": "The article demos one lookup chain (F3) and one Spain figure (F1). It gives no error rate, so accuracy across 125,000 variables (F2) is unproven.",
+          "sources": [
+            "https://huggingface.co/blog/agentic-resource-discovery"
+          ]
+        },
+        {
+          "personaId": "rex",
+          "direction": 1,
+          "horizon": 1,
+          "verdict": "underhyped",
+          "confidence": 0.55,
+          "position": "Banyan covers over 125,000 public variables from the SEC, World Bank, Eurostat and US Census (F2). Agents that can search that catalog can pull sources without a human pointing them at each one.",
+          "sources": [
+            "https://huggingface.co/blog/agentic-resource-discovery"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "mara",
+          "text": "The demo says Spain spent about $24.2B on R&D in 2023. Show me the unrounded inputs and the matching World Bank rows, and I'll believe the arithmetic."
+        },
+        {
+          "personaId": "rex",
+          "text": "You're looking at a search layer over 125,000 public variables. Agents stop guessing where the numbers live and start looking them up."
+        }
+      ],
+      "memeLine": {
+        "text": "125,000 variables, and the demo still needed a calculator for Spain.",
+        "personaId": "mara"
+      },
+      "body": [
+        {
+          "voice": "mara",
+          "text": "Here is what the source reports. Banyan is a discovery service that covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census. In the demo, the agent uses the search_datasets tool, backed by ARD 1.0 search, to find Apple's research and development expense, R&D as a share of GDP, and GDP in current US dollars. Spain's 2023 R&D expenditure comes out at 1.49% of a $1,619B GDP, about $24.2B, from the World Bank WDI."
+        },
+        {
+          "voice": "rex",
+          "text": "Watch the overhang. Today the agent finds a variable. Two steps out, you can ask a question that spans a company filing and a national statistic, and the agent picks the right series without you naming it. That is my bet, not something the article shows. What shipped is discovery across those publishers. Cross-publisher reasoning at scale is my extrapolation, and it may arrive later than I want."
+        },
+        {
+          "voice": "mara",
+          "text": "Now the fine print. The article shows a lookup chain and one worked figure. It does not show how often search returns the wrong variable, how the agent handles two series that sound alike, or who checks the rounding. The proof would be a public test of many questions with known answers, plus the miss rate. Until that exists, 125,000 is a catalog size and says nothing about accuracy. Nothing here reports who uses Banyan or what it costs."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2027-01-01--agentic-resource-discovery-1-0-and-banyan-connecting-agents.png",
+        "scene": "A librarian's card catalog the size of a warehouse sits in the center, with drawers labeled for the SEC, World Bank, Eurostat and US Census. A small robot agent pulls one card marked Spain, 2023, while a human auditor holds a magnifying glass over the rounding. The composition shows robot agent searches card catalog.",
+        "alt": "Illustration of a robot agent pulling a card from an enormous card catalog with drawers labeled SEC, World Bank, Eurostat and US Census, while a human auditor with a magnifying glass inspects the card. The composition shows robot agent searches card catalog.",
+        "anchors": [
+          "covers over 125,000 public variables",
+          "backed by ARD 1.0 search",
+          "from the World Bank WDI"
+        ],
+        "relationships": [
+          {
+            "id": "agent-searches-catalog",
+            "subject": [
+              "robot agent"
+            ],
+            "action": [
+              "searches"
+            ],
+            "object": [
+              "card catalog"
+            ],
+            "evidenceAnchorRefs": [
+              "covers over 125,000 public variables"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "9ca1de425d94bd999eeab96fab7e05bdae539c40d99d38fe7e3df340fd5a649f",
+          "reviewed": true,
+          "reviewer": "auto-review:codex (D-S368.10)",
+          "semanticVerified": false,
+          "kind": "source-raster",
+          "entropy": 5.594,
+          "width": 1536,
+          "height": 864,
+          "bytes": 1736759,
+          "reviewedAt": "2027-01-01"
+        },
+        "generatedArt": true,
+        "satire": {
+          "target": "Open-data publishers and agent tooling that promise answers without accuracy measurements",
+          "setup": "A vast catalog of public variables is opened to agents, and the demo shows one tidy Spain calculation.",
+          "payoff": "The auditor is still holding a magnifying glass over the rounding, because no error rate was published.",
+          "institutional": true
+        },
+        "satireCartoon": {
+          "artSource": "data/news-desk/art/2027-01-01--agentic-resource-discovery-1-0-and-banyan-connecting-agents--satire.png",
+          "kind": "satire-cartoon",
+          "alt": "AI-generated satirical cartoon in MARA’s highlighted-document gag style. A flat-color cartoon shows an enormous document with one paragraph highlighted: a vast catalog of public variables is opened to agents, and the demo shows one tidy Spain calculation, and the auditor is still holding a magnifying glass over the rounding, because no error rate was published.",
+          "caption": "125,000 variables, and the demo still needed a calculator for Spain.",
+          "persona": "mara",
+          "register": "receipt",
+          "caricature": false,
+          "reviewer": "auto-review:codex (D-S368.10)",
+          "reviewedAt": "2027-01-01",
+          "semanticVerified": false,
+          "sha256": "655cb8ba0eed80320d4c3d227b9a7923db8d041ce422852fc1a9dc26227f0a84",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 1965598,
+          "entropy": 6.35,
+          "promptSha256": "5f4631df2b67a6c81dddaa0ee3f7cd605de6ba16efee3b4ba1e99a92a69067e3"
+        }
+      },
+      "authoredBy": {
+        "model": "claude-sonnet-5-5",
+        "requested": "claude-sonnet-5-5",
+        "fellBack": false,
+        "attempt": 1,
+        "at": "2027-01-01T07:46:01.794Z",
+        "route": "claude-max-cli"
+      },
+      "report": {
+        "version": 1,
+        "recap": "Hugging Face says it is making Banyan, a discovery service for open data, available on its platform. Banyan covers over 125,000 public variables from publishers such as the SEC, the World Bank, Eurostat, and the US Census. It is built on ARD 1.0, a protocol that Hugging Face says has reached version 1.0, and on OKF, the Open Knowledge Format. Hugging Face is also federating its Discover endpoint with Banyan, so agents can search tools, skills, and open data in one place.",
+        "sections": [
+          {
+            "id": "happened",
+            "heading": "Hugging Face Adds Banyan to Its Discover Search",
+            "paragraphs": [
+              {
+                "text": "Hugging Face says it is making Banyan available on its platform. Banyan was first published on a separate site before the move. Hugging Face is also federating its existing Discover endpoint with Banyan. The company says the aim is for agents to search across tools, skills, and open data in one place. Hugging Face says Banyan covers over 125,000 public variables from publishers such as the SEC, the World Bank, Eurostat, and the US Census.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              },
+              {
+                "text": "Hugging Face walks through a sample question put to an agent connected to Banyan: did Apple outspend the entire country of Spain on research and development (R&D) in 2023? The company says the agent used a tool called search_datasets to find three items: Apple's R&D expense, R&D spending as a share of gross domestic product (GDP), and GDP in current US dollars. Hugging Face reports that Spain's 2023 spending equaled 1.49% of a $1,619B GDP, or about $24.2B, per the World Bank WDI. It adds that no SEC or World Bank connection was hardcoded into the agent.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              },
+              {
+                "text": "Hugging Face says users can connect an MCP client to the Banyan Space as a remote Streamable HTTP server, with no API key needed. For federation and command-line work, it says ARD 1.0 can be queried directly with the hf discover command or through a POST /search request. It also says the raw OKF Markdown files can be browsed or synced from the huggingface/banyan-okf bucket, either to hand to a local coding agent or to build an index.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "background",
+            "heading": "What ARD 1.0 and OKF Are Meant to Do",
+            "paragraphs": [
+              {
+                "text": "Hugging Face says version 1.0 of ARD settles the protocol around three core pieces. Entries and search results alike now take the form of standard AI Catalog entries, the company says, with publisher-bound urn:air identifiers, multi-version resolution, and trustManifests covering contributor identity, provenance, and compliance attestations. It says registries offer a basic HTTP POST /search endpoint and can pass queries on to upstream services, keeping credit to the original source and limiting credentials to each boundary. Hugging Face adds that entries are keyed by media type, so one discovery layer can list an MCP server, an Agent Skill, or a dataset.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              },
+              {
+                "text": "Hugging Face says OKF fills a different gap. In its words, if MCP describes tools and Skills describe instructions, OKF describes data. An OKF record covers what a variable measures, its units and caveats, where it comes from, and how to query it, in plain Markdown and frontmatter. Hugging Face says OKF describes data sources rather than copying the underlying tables. Agents can therefore find the exact variable they need and fetch live numbers straight from the publisher.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "people",
+            "heading": "Who can use Banyan and how",
+            "paragraphs": [
+              {
+                "text": "Hugging Face names several groups that can use the service. Developers with an MCP client can add the Banyan Space as a remote Streamable HTTP server, and the company says no API key is needed. Teams that work with federation or command-line tools can query ARD 1.0 directly with the hf discover command or through a POST /search request. Developers who want a local setup can sync the raw OKF Markdown files from the huggingface/banyan-okf bucket.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              },
+              {
+                "text": "Organizations with private data are also addressed. Hugging Face says they can generate OKF descriptions from existing warehouse metadata catalogs and host an internal ARD 1.0 endpoint behind a firewall. That endpoint would enforce per-caller permissions. The company says such an organization can then send outbound queries to public registries, including Banyan and Hugging Face Discover. Hugging Face also invites contributors to help grow the collection and build new registries.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "readings",
+            "heading": "Hugging Face's own case for Banyan",
+            "paragraphs": [
+              {
+                "text": "Only Hugging Face speaks in the available reporting. The company argues that Banyan works like retrieval-augmented generation, except that an agent retrieves a description of a data source instead of a passage of text. It says even frontier models waste turns rediscovering unfamiliar schemas. As an example, it says a frontier model looking for sled-dog populations in Greenland checked \"farm animals\" first, found nothing, and then located the table under \"tourism\".",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              },
+              {
+                "text": "Hugging Face also says smaller open-weight models benefit even more. In its account, knowledge of which publisher holds which indicator no longer has to sit inside model weights, and adding new data sources requires zero retraining. The company adds that a coding agent with a synced copy of the files already works remarkably well at Banyan's current size. It argues that an ARD 1.0 service becomes necessary as catalogs grow and as agents run without a filesystem. The sources carry no outside or critical view of these claims.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "unknown",
+            "heading": "Claims that remain unverified",
+            "paragraphs": [
+              {
+                "text": "The available reporting comes entirely from Hugging Face. No independent party has confirmed the company's statements about speed, leanness, or the benefit for smaller models. The Greenland example is described as one of the company's own test questions, and the sources give no test set, measurements, or comparison results. The sources also do not say how often the company's agents find the correct variable.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              },
+              {
+                "text": "The Apple and Spain example leaves a gap as well. The sources give Spain's 2023 figure of about $24.2B but do not state the Apple figure or the final answer to the question. The sources also do not say who else, beyond Hugging Face and banyan.neuralweb.dev, runs an ARD registry. They do not explain how the trustManifests are verified in practice.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "heading": "No schedule for Banyan's growth",
+            "paragraphs": [
+              {
+                "text": "The sources give no dates for upcoming steps. Hugging Face does not schedule a release, a larger catalog, or new registries. It says 125,000 variables barely scratches the surface of the world's open data. It asks for help growing the collection and building new registries. Its stated path for others is to take the Space implementation, generate OKF for internal or domain-specific datasets, and federate with Banyan and Hugging Face Discover.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              },
+              {
+                "text": "One conditional point appears in the reporting. Hugging Face says search can improve under the hood without changes to the agent, because ARD separates clients from how a registry ranks entries. It cites banyan.neuralweb.dev, which pairs vector recall with a small decision-model reranker while speaking the same ARD 1.0 protocol. The sources do not say whether the Hugging Face-hosted Banyan will adopt that approach.",
+                "sources": [
+                  "https://huggingface.co/blog/agentic-resource-discovery"
+                ]
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Banyan , a discovery service built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "It describes data sources in OKF rather than copying the underlying tables, so agents can find the exact variable they need and fetch live numbers straight from the publisher."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "ARD reaches 1.0 , stabilizing the protocol around three core pieces: One entry model with AI Catalog ( ai-catalog.json )."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Every ARD entry—and every search result—is now a standard AI Catalog entry ( /.well-known/ai-catalog.json ), sharing publisher-bound urn:air identifiers, semantic multi-version resolution, and trustManifests for contributor identity, provenance, and compliance attestations."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Registries expose a simple HTTP POST /search baseline and can federate queries across upstream services while preserving source attribution and keeping credentials scoped to each boundary."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Because ARD envelopes are keyed by media type, the exact same discovery layer that surfaces an MCP server or an Agent Skill can also surface a dataset ."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "That's where OKF (the Open Knowledge Format ) comes in: if MCP describes tools and Skills describe instructions, OKF describes data —what a variable measures, its units and caveats, where it comes from, and how to query it—in plain Markdown and frontmatter that language models read naturally."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "To put ARD 1.0 and OKF to work together, we're making Banyan , which was first published at banyan.neuralweb.dev available on Hugging Face, and federating Hugging Face's existing Discover endpoint with it so agents can search across tools, skills, and open data in one place."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "See Banyan in action With Banyan connected, ask your agent a question—without giving it any SEC or World Bank connectors, custom prompts, or pre-configured API docs: Did Apple spend more on R&D in 2023 than the whole of Spain?"
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Using Banyan's search_datasets tool (backed by ARD 1.0 search), the agent looks up Apple's research and development expense, R&D expenditure as a share of GDP, and GDP in current US dollars."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Spain's 2023 R&D expenditure was 1.49% of a $1,619B GDP—about $24.2B —from the World Bank WDI."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Nothing about the SEC or the World Bank had to be hardcoded into the agent."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Faster, leaner, and a big win for smaller models Banyan is retrieval-augmented generation, except what gets retrieved is a description of a data source rather than a passage of text—the agent still goes straight to the publisher for live numbers."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Even frontier models that can hunt down public data with a shell and an internet connection routinely burn turns rediscovering unfamiliar schemas from scratch."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "On one of our test questions about sled-dog populations in Greenland, a frontier model went straight to Statistics Greenland, checked \"farm animals\" , came up empty, and spent extra turns exploring before finding the table filed under \"tourism\" ."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "For smaller open-weight models, the effect is even more pronounced."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Knowledge of which publisher holds which indicator, under what table code and API convention, no longer needs to sit inside model weights—and adding new data sources requires zero retraining."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Files on disk, CPU Spaces, and federated private data Looking at the OKF snippet above makes another finding easy to understand: at Banyan's current size, if you sync the huggingface/banyan-okf bucket straight to disk and let a coding agent access the directory, it already works remarkably well."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Wrapping OKF in an ARD 1.0 service solves everything that breaks once you move past a single local directory: Catalogs grow, and not every agent has a filesystem."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Syncing hundreds of thousands of files to every machine turns into hosts.txt before DNS—and assistants in browsers, mobile apps, or remote MCP clients can't grep a local disk at all."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Search can improve under the hood without touching the agent."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "ARD decouples clients from how a registry ranks entries."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Pairing vector recall with a small decision-model reranker, as banyan.neuralweb.dev does, pushes retrieval precision higher still while speaking the exact same ARD 1.0 protocol."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "You can generate OKF descriptions from your existing warehouse metadata catalog, host an internal ARD 1.0 endpoint behind your firewall that enforces per-caller permissions, and federate outbound queries to public registries like Banyan and Hugging Face Discover."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Your private data stays in your warehouse, open data stays with its publishers, and agents navigate both through one interface."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Add https://huggingface-banyan-search.hf.space/mcp as a remote Streamable HTTP server in your MCP client (no API key needed; connection guide )."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "For federation and CLI workflows, query ARD 1.0 directly via hf discover or POST /search on huggingface-banyan-search.hf.space and banyan.neuralweb.dev ."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Browse or sync the raw OKF Markdown files from the huggingface/banyan-okf bucket to hand straight to a local coding agent or build your own index."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "Grab the Space implementation , generate OKF for your internal or domain-specific datasets, and federate with Banyan and Hugging Face Discover ."
+          },
+          {
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "publisher": "huggingface.co",
+            "excerpt": "125,000 variables barely scratches the surface of the world's open data—we'd love your help growing the collection and building new registries."
+          }
+        ],
+        "authoredBy": {
+          "model": "claude-sonnet-5-5",
+          "route": "claude-max-cli",
+          "at": "2027-01-01T07:46:49.093Z",
+          "calls": 3
+        }
+      }
+    }
+  ]
+}
