@@ -14,7 +14,7 @@
 // by separate computed-styles + accessibility specs.
 
 import { test, expect, devices } from '@playwright/test';
-import { expectReviewedMembershipRaster } from './helpers/membership-raster.mjs';
+import { expectReviewedMembershipRaster, knownMembershipRasterScope } from './helpers/membership-raster.mjs';
 import { knownGamesRasterScope, expectReviewedGamesRaster, pinGamesHeadline } from './helpers/games-raster.mjs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -606,6 +606,7 @@ for (const vp of VIEWPORTS) {
             match: (name, options) => expect(page).toHaveScreenshot(name, options),
           });
         } else {
+          if (knownMembershipRasterScope(identity, testInfo.project, process.platform)) await pinGamesHeadline(page);
           await expectReviewedMembershipRaster({ identity, testInfo,
             match: (name, options) => expect(page).toHaveScreenshot(name, options),
           });
