@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T10:23:34.843Z",
+  "generatedAt": "2027-01-01T10:32:21.836Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
-  "browserGatesGreen": false,
-  "verifiedBrowserHeadSha": null,
+  "browserGatesGreen": true,
+  "verifiedBrowserHeadSha": "d671d17dbe2417844beba359531c0baff999bf3d",
   "hasDeadCron": false,
   "hasScheduledUnknown": true,
   "hasScheduledStale": false,
@@ -15,9 +15,9 @@
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "in_progress",
+  "terminalState": "unknown",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 24 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 24 days old); production promotion state is unobserved, not stranded. CI gate status is unknown.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 585.2,
+    "newestAgeHours": 585.3,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -57,10 +57,10 @@
     },
     {
       "name": "Lighthouse CI",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2027-01-01T10:18:47Z",
+      "status": "success",
+      "rawStatus": "completed",
+      "conclusion": "success",
+      "updatedAt": "2027-01-01T10:29:11Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53122596243",
       "headSha": "d671d17dbe2417844beba359531c0baff999bf3d",
       "event": "push"
@@ -80,8 +80,8 @@
     {
       "name": "Website Membership Deletion Retry",
       "lastConclusion": "skipped",
-      "lastStartedAt": "2027-01-01T09:28:15Z",
-      "lastUpdatedAt": "2027-01-01T09:28:15Z",
+      "lastStartedAt": "2027-01-01T10:27:07Z",
+      "lastUpdatedAt": "2027-01-01T10:27:08Z",
       "recentConclusions": [
         "skipped",
         "skipped",
@@ -90,7 +90,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.92,
+      "ageHours": 0.09,
       "staleAfterHours": 48
     },
     {
@@ -104,7 +104,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.14,
+      "ageHours": 1.29,
       "staleAfterHours": 48
     },
     {
@@ -118,7 +118,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.56,
+      "ageHours": 3.71,
       "staleAfterHours": 48
     },
     {
@@ -144,7 +144,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.31,
+      "ageHours": 1.46,
       "staleAfterHours": 48
     },
     {
@@ -158,7 +158,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.18,
+      "ageHours": 3.33,
       "staleAfterHours": 48
     },
     {
@@ -184,7 +184,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 3.76,
+      "ageHours": 3.91,
       "staleAfterHours": 48
     },
     {
@@ -210,7 +210,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 3.75,
+      "ageHours": 3.9,
       "staleAfterHours": 48
     },
     {
@@ -224,7 +224,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.54,
+      "ageHours": 3.69,
       "staleAfterHours": 48
     },
     {
@@ -251,7 +251,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.81,
+      "ageHours": 1.95,
       "staleAfterHours": 48
     },
     {
@@ -265,14 +265,14 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.83,
+      "ageHours": 3.97,
       "staleAfterHours": 48
     },
     {
       "name": "uptime-probe",
       "lastConclusion": "success",
-      "lastStartedAt": "2027-01-01T10:01:41Z",
-      "lastUpdatedAt": "2027-01-01T10:04:23Z",
+      "lastStartedAt": "2027-01-01T10:31:31Z",
+      "lastUpdatedAt": "2027-01-01T10:31:34Z",
       "recentConclusions": [
         "success",
         "success",
@@ -281,7 +281,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.32,
+      "ageHours": 0.01,
       "staleAfterHours": 48
     },
     {
