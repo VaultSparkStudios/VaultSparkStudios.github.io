@@ -13,7 +13,10 @@ export const GAMES_RASTERS=Object.freeze({
 export const GAMES_RASTER_HEADLINE='The Misplaced Neighbors Update';
 export async function pinGamesHeadline(page){
   await page.locator('.site-header [data-desk-wire]:is([data-desk-wire-state="live"],[data-desk-wire-state="latest"]) [data-desk-wire-headline]')
-    .evaluate((node,text)=>{node.textContent=text;},GAMES_RASTER_HEADLINE);
+    .evaluate((node,text)=>{
+      if(!node.textContent.trim())throw Error('The live News headline is blank');
+      node.textContent=text;
+    },GAMES_RASTER_HEADLINE);
 }
 
 export function knownGamesRasterScope(identity,project,platform){

@@ -427,7 +427,7 @@ test('actual pure failure target selects exactly one of the existing70 matrix ca
   }
   assert.match(source,/const probeForThisCase = failureSceneDiagnostics && failureProbeTarget\(surface\.name, vp\.name, theme\);/);
   assert.match(source,/const startedAt = probeForThisCase \? testInfo\._startWallTime : null;/);
-  assert.match(source,/if \(probeForThisCase\) \{[\s\S]*?await nativeWithFailureProbe\([\s\S]*?\} else if \(knownGamesRasterScope\(identity, testInfo\.project, process\.platform\)\) \{\s+await expectReviewedGamesRaster\(\{ identity, testInfo,\s+match: \(name, options\) => expect\(page\)\.toHaveScreenshot\(name, options\),\s+\}\);\s+\} else \{\s+await expectReviewedMembershipRaster\(\{ identity, testInfo,\s+match: \(name, options\) => expect\(page\)\.toHaveScreenshot\(name, options\),\s+\}\);/);
+  assert.match(source,/if \(probeForThisCase\) \{[\s\S]*?await nativeWithFailureProbe\([\s\S]*?\} else if \(knownGamesRasterScope\(identity, testInfo\.project, process\.platform\)\) \{\s+await pinGamesHeadline\(page\);\s+await expectReviewedGamesRaster\(\{ identity, testInfo,\s+match: \(name, options\) => expect\(page\)\.toHaveScreenshot\(name, options\),\s+\}\);\s+\} else \{\s+await expectReviewedMembershipRaster\(\{ identity, testInfo,\s+match: \(name, options\) => expect\(page\)\.toHaveScreenshot\(name, options\),\s+\}\);/);
 });
 
 
@@ -762,15 +762,15 @@ async function knownGamesWitness(overrides={}){
   finally{assert.equal(fs.realpathSync(directory),directory);assert.equal(fs.lstatSync(directory).isSymbolicLink(),false);assert.match(path.basename(directory),/^vs-games-raster-/);fs.rmSync(directory,{recursive:true,force:true});}
 }
 
-test('all three reviewed Games scenes retain original primary tolerance and never try alternate on primary success',async()=>{
-  for(const [viewport,theme] of [['iphone-13','light'],['pixel-5','light'],['pixel-5','dark']]){
+test('all four reviewed Games scenes retain original primary tolerance and never try alternate on primary success',async()=>{
+  for(const [viewport,theme] of [['iphone-13','light'],['iphone-13','dark'],['pixel-5','light'],['pixel-5','dark']]){
     const result=await knownGamesWitness({viewport,theme});assert.equal(result.error,undefined);assert.equal(result.value.matched,'primary');
     assert.deepEqual(result.calls,[{name:`games-${viewport}-${theme}.png`,options:{fullPage:false,maxDiffPixelRatio:0.015,animations:'disabled'}}]);assert.equal(result.attachments.length,0);
   }
 });
 
-test('all three Games alternates require native zero perceptual pixels at the unchanged default0.2 threshold',async()=>{
-  for(const [viewport,theme] of [['iphone-13','light'],['pixel-5','light'],['pixel-5','dark']])for(const updateSnapshots of ['none','default']){
+test('all four Games alternates require native zero perceptual pixels at the unchanged default0.2 threshold',async()=>{
+  for(const [viewport,theme] of [['iphone-13','light'],['iphone-13','dark'],['pixel-5','light'],['pixel-5','dark']])for(const updateSnapshots of ['none','default']){
     const result=await knownGamesWitness({viewport,theme,updateSnapshots,primaryFails:true});assert.equal(result.error,undefined);assert.equal(result.value.matched,'reviewed-alternate');
     assert.deepEqual(result.calls[1],{name:`games-${viewport}-${theme}-reviewed-raster.png`,options:{fullPage:false,maxDiffPixels:0,maxDiffPixelRatio:0,threshold:0.2,animations:'disabled'}});
     assert.equal(result.attachments[0].data.alternateNativeZeroPerceptualPixels,true);assert.equal(result.attachments[0].data.perceptualThreshold,0.2);assert.equal(result.attachments[0].data.scope,`games/${viewport}/${theme}/linux/chromium only`);
@@ -778,7 +778,7 @@ test('all three Games alternates require native zero perceptual pixels at the un
 });
 
 test('Games matcher refuses either fixture drift, every update mode and drift during either native match',async()=>{
-  for(const [viewport,theme] of [['iphone-13','light'],['pixel-5','light'],['pixel-5','dark']]){
+  for(const [viewport,theme] of [['iphone-13','light'],['iphone-13','dark'],['pixel-5','light'],['pixel-5','dark']]){
     for(const tamper of ['primary','alternate']){const r=await knownGamesWitness({viewport,theme,tamper,primaryFails:true});assert.match(r.error.message,/fixture drift/);assert.equal(r.calls.length,0);}
     for(const updateSnapshots of ['all','changed','missing','unknown']){const r=await knownGamesWitness({viewport,theme,updateSnapshots});assert.match(r.error.message,/updateSnapshots none or default/);assert.equal(r.calls.length,0);}
     for(const mutateDuring of [1,2]){const r=await knownGamesWitness({viewport,theme,mutateDuring,primaryFails:true});assert.match(r.error.message,/fixture drift/);assert.equal(r.attachments.length,0);}
@@ -786,7 +786,7 @@ test('Games matcher refuses either fixture drift, every update mode and drift du
 });
 
 test('Games fallback remains unavailable to every other scene/runtime and propagates real errors',async()=>{
-  for(const overrides of [{identity:{surface:'membership'}},{identity:{viewport:'iphone-se'}},{identity:{theme:'dark'}},{browserName:'firefox'},{browserName:'webkit'},{platform:'win32'},{platform:'darwin'}]){
+  for(const overrides of [{identity:{surface:'membership'}},{identity:{viewport:'iphone-se'}},{identity:{viewport:'iphone-se',theme:'dark'}},{identity:{theme:'warm'}},{browserName:'firefox'},{browserName:'webkit'},{platform:'win32'},{platform:'darwin'}]){
     const r=await knownGamesWitness({...overrides,primaryFails:true});assert.ok(r.error);assert.equal(r.calls.length,1);assert.equal(r.attachments.length,0);
   }
   const closed=await knownGamesWitness({primaryFails:true,nonMatcher:true});assert.match(closed.error.message,/page closed/);assert.equal(closed.calls.length,1);
@@ -812,11 +812,27 @@ test('actual native Games comparator tolerates only existing subthreshold noise 
   }
 });
 
- test('Games alternate allowlist contains exactly the three independently reviewed scenes',async()=>{
+// Two copies of one rendering look like a reviewed pair and accept nothing new. A
+// reference refresh did that to every scene, and the other rendering then failed.
+test('each Games pair holds two different renderings of the same size',async()=>{
+  const {utils}= (await import('playwright-core/lib/coreBundle')).default;
+  const {PNG}= (await import('playwright-core/lib/utilsBundle')).default;
+  const {GAMES_RASTERS}=await import('./helpers/games-raster.mjs');
+  const compare=utils.getComparator('image/png');
+  for(const [scene,fixture] of Object.entries(GAMES_RASTERS)){
+    assert.notEqual(fixture.primarySha256,fixture.alternateSha256,scene);
+    const [first,second]=[fixture.primary,fixture.alternate].map(name=>fs.readFileSync(path.resolve('tests/__snapshots__/visual-regression.spec.js-snapshots',name.replace('.png','-chromium-linux.png'))));
+    const [a,b]=[first,second].map(raw=>PNG.sync.read(raw));
+    assert.deepEqual([a.width,a.height],[b.width,b.height],scene);
+    assert.match(compare(second,first,{maxDiffPixels:0,maxDiffPixelRatio:0,threshold:0.2})?.errorMessage||'',/pixels.*different/,scene);
+  }
+});
+
+ test('Games alternate allowlist contains exactly the four independently reviewed scenes',async()=>{
   const {GAMES_RASTERS,knownGamesRasterScope}=await import('./helpers/games-raster.mjs');
-  assert.deepEqual(Object.keys(GAMES_RASTERS).sort(),['iphone-13/light','pixel-5/dark','pixel-5/light']);
+  assert.deepEqual(Object.keys(GAMES_RASTERS).sort(),['iphone-13/dark','iphone-13/light','pixel-5/dark','pixel-5/light']);
   for(const viewport of ['iphone-13','pixel-5','iphone-se','desktop-1280'])for(const theme of ['light','dark','warm','cool','ambient','lava','high-contrast']){
-    assert.equal(knownGamesRasterScope({surface:'games',viewport,theme},{use:{browserName:'chromium'}},'linux'),['iphone-13/light','pixel-5/light','pixel-5/dark'].includes(`${viewport}/${theme}`));
+    assert.equal(knownGamesRasterScope({surface:'games',viewport,theme},{use:{browserName:'chromium'}},'linux'),['iphone-13/light','iphone-13/dark','pixel-5/light','pixel-5/dark'].includes(`${viewport}/${theme}`));
   }
 });
 
