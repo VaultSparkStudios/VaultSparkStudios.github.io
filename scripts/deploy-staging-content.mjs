@@ -538,7 +538,7 @@ try {
     'NOW=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)',
     'DAY=$(date -u +%Y-%m-%d)',
     'mkdir -p "$ROOT/api"',
-    'printf \'{\\n  "schemaVersion": "1.0",\\n  "generatedAt": "%s",\\n  "sha": "%s",\\n  "builtAt": "%s",\\n  "deployedBy": "staging-content-lane",\\n  "contentLaneHead": "%s",\\n  "contentLanePaths": "%s"\\n}\\n\' "$DAY" "$BASELINE" "$NOW" "$CONTENT_HEAD" "$CONTENT_COUNT paths" > "$ROOT/api/build-sha.json"',
+    'printf \'{\\n  "schemaVersion": "1.1",\\n  "generatedAt": "%s",\\n  "sha": "%s",\\n  "baselineSha": "%s",\\n  "builtAt": "%s",\\n  "deployedBy": "staging-content-lane",\\n  "contentLaneHead": "%s",\\n  "contentLanePaths": "%s",\\n  "contentLanePathSetSha256": null,\\n  "workflowRunId": null\\n}\\n\' "$DAY" "$BASELINE" "$BASELINE" "$NOW" "$CONTENT_HEAD" "$CONTENT_COUNT paths" > "$ROOT/api/build-sha.json"',
     'printf "STAGING_CONTENT_DEPLOYED %s %s %s\\n" "$STAMP" "$CONTENT_COUNT" `echo "$DELETE_PATHS" | wc -w | tr -d " "`',
   ].join('; ');
   const deployed = checked(run('ssh', [...sshBase, remoteDeploy], { timeout: 300_000 }), 'atomic staging content deploy');

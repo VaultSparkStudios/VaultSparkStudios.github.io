@@ -8,7 +8,9 @@
 - [x] Compare every live verse with the signed source, using a program that shares no code with the build.
 - [x] Add the cite page, quote check, verse images, saved verses, chapter steps and the book menu.
 - [ ] Update the plain /llms.txt with the next application release. The advertised copy at /.well-known/llms.txt is current and names the Bible and the cite page.
-- [ ] [SIL] Teach the public release check about general content releases. It understands only News editions today.
+- [ ] [SIL] Teach the public release check about general content releases. It needs a News edition's receipt on production, so it cannot pass between a general release and the next News release.
+- [x] Write the full build record from the staging content tool, so the release check can read it.
+- [ ] Teach the ledger rotation tool to read headings such as "Session 436 — December 23, 2026".
 - [ ] Stop scheduled News runs from losing finished editions to other automated commits. Two were lost on January 1, and only one retry remained.
 - [x] Run the reader tests in Chromium, Firefox and WebKit.
 - [ ] [SIL] Link a chapter to its film when an episode is released.

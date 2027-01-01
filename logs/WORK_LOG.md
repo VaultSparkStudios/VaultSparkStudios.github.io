@@ -1169,3 +1169,9 @@ A separate program compared every verse on the live pages, in the data files and
 The new cite page makes credits and verse images and checks quotes word for word. The reader can now open any book or verse, step between chapters, save verses and continue where the reader stopped. Testing found and fixed four faults before release: a name clash that stopped the tools script, one search form handling another page's form, a crowded phone toolbar, and a quote check that matched distant words.
 
 The hosted tests passed on commit 7ca4adfae1: [full suite](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53195639651) and [screenshots](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53195645510). [Production release 53198710380](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53198710380) published 1,097 files. The application is unchanged.
+
+### Session 439 release check, January 1, 2027
+
+The public release check failed after the Faith tools release because it could not read the staging build record. The staging content tool is fixed for the next release. A scheduled News content release then reached both sites at 22:35 UTC as content 3a8e9cab1c and wrote complete records. The public check passed at 22:39 UTC with 528 addresses. Both sites still serve the released Faith scripts.
+
+The decision ledger passed its size limit. Its rotation tool cannot read the older headings, so the oldest entries were moved to the archive word for word.
