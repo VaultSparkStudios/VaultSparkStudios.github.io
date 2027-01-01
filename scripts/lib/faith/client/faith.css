@@ -1,0 +1,44 @@
+.fa h1, .fa h2, .fa h3 { font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.02em; text-wrap:balance; }
+.fa h2 { margin:0 0 .8rem; font-size:clamp(2rem,4.5vw,3.2rem); line-height:1.05; }
+.fa-lead { max-width:56ch; margin:0 0 2.4rem; color:var(--muted); line-height:1.65; }
+.fa-hero { padding:0; --sky-a:#05060d; --sky-b:#1b1430; --sky-c:#7a3d12; --sky-d:#ffcf5c; --tower:#04050a; position:relative; isolation:isolate; display:flex; flex-direction:column; min-height:min(92vh,860px); overflow:hidden; color:#fdf6e6;
+  background:radial-gradient(46% 52% at 50% 100%, var(--sky-d), color-mix(in srgb, var(--sky-c) 80%, transparent) 38%, transparent 76%), linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 58%, var(--sky-c) 100%); }
+.fa-rays { position:absolute; inset:0; z-index:-1; opacity:.5; mix-blend-mode:screen;
+  background:repeating-conic-gradient(from -90deg at 50% 100%, transparent 0 5deg, rgba(255,214,120,.16) 7deg, transparent 10deg 14deg);
+  -webkit-mask:radial-gradient(75% 95% at 50% 100%, #000, transparent 78%); mask:radial-gradient(75% 95% at 50% 100%, #000, transparent 78%); }
+.fa-stars { position:absolute; inset:0 0 45%; z-index:-1; background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 28% 58%,#ffe9b8,transparent),radial-gradient(1px 1px at 41% 14%,#fff,transparent),radial-gradient(1px 1px at 57% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 69% 18%,#cfe0ff,transparent),radial-gradient(1px 1px at 83% 52%,#fff,transparent),radial-gradient(1px 1px at 92% 26%,#fff,transparent),radial-gradient(1px 1px at 6% 70%,#fff,transparent); }
+.fa-say { position:relative; margin:auto; padding:4.5rem 1.25rem 3rem; text-align:center; }
+.fa-say h1 { margin:0 0 1rem; font-size:clamp(3.4rem,11vw,8.5rem); line-height:.9; color:#fff; }
+.fa-say p { max-width:44ch; margin:0 auto 1.8rem; font-size:1.1rem; line-height:1.6; color:#f3e6cc; }
+.fa-find { display:flex; gap:.5rem; width:min(30rem,100%); margin:0 auto; }
+.fa-find input { flex:1; min-width:0; min-height:52px; padding:0 1rem; border:1px solid rgba(255,236,196,.55); border-radius:10px; background:rgba(4,5,10,.72); color:#fff; font:400 1.05rem Georgia,serif; }
+.fa-find input::placeholder { color:#d8c9aa; }
+.fa-find button { min-height:52px; padding:0 1.3rem; border:0; border-radius:10px; background:#ffd36a; color:#1a1204; font-weight:800; cursor:pointer; }
+.fa-find-say { min-height:1.6em; margin:.7rem 0 0 !important; font-size:.95rem !important; }
+.fa-sky { position:relative; display:flex; align-items:flex-end; gap:clamp(1px,.25vw,4px); height:clamp(130px,24vh,230px); padding:0 clamp(.5rem,2vw,2rem); }
+.fa-sky a { flex:1; min-width:0; height:calc(10% + var(--h) * 90%); background:linear-gradient(180deg, color-mix(in srgb, var(--tower) 82%, #ffb43a), var(--tower) 26%); border-top:2px solid rgba(255,221,142,.75); transition:background .15s; }
+.fa-sky a:hover, .fa-sky a:focus-visible { background:#ffd36a; outline:none; }
+.fa-sky-name { position:absolute; z-index:1; left:var(--x,50%); bottom:calc(var(--y,100%) + .5rem); transform:translateX(-50%); padding:.35rem .8rem; border-radius:7px; background:#04050a; color:#fff; font:400 1rem Georgia,serif; white-space:nowrap; opacity:0; pointer-events:none; }
+.fa-sky-name.is-on { opacity:1; }
+.fa-band { padding:clamp(4rem,9vw,7rem) 0; border-top:1px solid var(--line); }
+.fa-shelf { display:grid; gap:2.6rem; }
+.fa-group { display:grid; grid-template-columns:minmax(12rem,17rem) 1fr; gap:1.4rem 3rem; padding:1.5rem 0 0; border-top:1px solid var(--line); }
+.fa-group h3 { margin:0 0 .4rem; font-size:1.55rem; } .fa-group p { margin:0; color:var(--muted); font-size:.95rem; line-height:1.55; }
+.fa-books { display:flex; flex-wrap:wrap; gap:.15rem 1.5rem; margin:0; padding:0; list-style:none; }
+.fa-books a { display:inline-flex; align-items:baseline; gap:.4rem; min-height:44px; padding-top:.6rem; font:400 1.12rem Georgia,serif; color:var(--text); text-decoration:none; }
+.fa-books a:hover, .fa-books a:focus-visible { text-decoration:underline; text-underline-offset:.25em; text-decoration-color:var(--gold); }
+.fa-books small { font:600 .74rem system-ui,sans-serif; color:var(--muted); font-variant-numeric:tabular-nums; }
+.fa-starts { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:2.2rem 3rem; margin:0; padding:0; list-style:none; }
+.fa-starts a { display:inline-flex; align-items:center; min-height:44px; font:400 1.35rem Georgia,serif; color:var(--text); text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:.25em; }
+.fa-starts p { margin:.2rem 0 0; color:var(--muted); line-height:1.6; }
+.fa-use { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem 4rem; align-items:start; }
+.fa-quote { margin:0; padding:2rem 0; font:400 clamp(1.5rem,3vw,2.2rem)/1.45 Georgia,serif; border-block:1px solid var(--line); }
+.fa-quote footer { margin-top:1rem; font:600 .95rem system-ui,sans-serif; color:var(--muted); } .fa-quote a { color:var(--gold); }
+.fa-tabs { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.8rem; }
+.fa-tabs button, .fa-copy { min-height:44px; padding:0 .95rem; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--text); font:inherit; cursor:pointer; }
+.fa-tabs button[aria-selected="true"] { border-color:var(--gold); color:var(--gold); }
+.fa-code { overflow:auto; max-height:16rem; margin:0 0 .8rem; padding:1rem 1.1rem; border:1px solid var(--line); border-radius:8px; background:var(--bg-soft); color:var(--text); font:400 .86rem/1.6 ui-monospace,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media (max-width:760px) { .fa-hero { min-height:78vh; } .fa-group, .fa-use { grid-template-columns:1fr; } .fa-sky { height:120px; } }
+@media (prefers-reduced-motion:no-preference) { .fa-rays { animation:fa-breathe 9s ease-in-out infinite alternate; } @keyframes fa-breathe { from { opacity:.32; } to { opacity:.6; } } }
+body.light-mode .fa-hero { padding:0; --sky-a:#1a2440; --sky-b:#5b4a63; --sky-c:#c9793a; --sky-d:#ffe7a6; --tower:#141a2c; }
+body.high-contrast-mode .fa-hero { background:#000; } body.high-contrast-mode .fa-rays, body.high-contrast-mode .fa-stars { display:none; } body.high-contrast-mode .fa-sky a { background:#000; border:1px solid #ffd36a; }

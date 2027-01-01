@@ -46,6 +46,10 @@ test('feeds hold reader entries only and link each one to its story', () => {
   assert.equal(readerEntries(history).length, 1);
   const feed = buildReaderFeed(history);
   assert.equal(feed.version, 'https://jsonfeed.org/version/1.1');
+  assert.equal(feed.schemaVersion, '1.0');
+  assert.equal(feed.generatedAt, '2026-12-31T13:00:00Z', 'dated by the newest note');
+  assert.equal(buildReaderFeed([]).generatedAt, null);
+  assert.equal(buildReaderFeed([]).state, 'unobserved');
   assert.equal(feed.items[0].url, item.url);
   assert.doesNotMatch(JSON.stringify(feed), /session/i);
   const rss = buildRss(history);

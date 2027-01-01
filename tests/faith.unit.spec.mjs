@@ -1,0 +1,160 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { BOOKS, GROUPS, addressOf, citations, makePlan, parseReference } from '../scripts/lib/faith/books.mjs';
+import { bookData, indexData, lines, search } from '../scripts/lib/faith/data.mjs';
+import { decode, differences, digest, fold, parseChapter, readBack, renderChapter, verseText } from '../scripts/lib/faith/scripture.mjs';
+import { parseUsfm } from '../scripts/lib/faith/usfm.mjs';
+
+// The publisher's own web page for Revelation 1, kept to compare with the text files.
+const page = fs.readFileSync(new URL('./fixtures/web-classic-revelation-1.htm', import.meta.url), 'utf8');
+
+{ // test
+const source = fs.readFileSync(new URL('./fixtures/web-classic-revelation-1.htm', import.meta.url), 'utf8');
+const chapter = parseChapter(source, { book: 'Revelation', chapter: 1 });
+const html = renderChapter(chapter);
+
+test('Revelation 1 keeps all 20 verses and 11 notes', () => {
+  assert.equal(chapter.verses, 20);
+  assert.equal(chapter.notes.length, 11);
+  assert.match(verseText(chapter)[17], /like a dead man\. He laid his right hand/);
+});
+test('the finished page says exactly what the source says', () => assert.deepEqual(differences(chapter, html), []));
+test('a one-character change on the page is caught', () => {
+  assert.deepEqual(differences(chapter, html.replace('Patmos', 'Patmoz')).map(d => d.verse), [9]);
+  assert.deepEqual(differences(chapter, html.replace('blood—', 'blood-')).map(d => d.verse), [5]);
+});
+test('a missing verse is caught', () => {
+  const cut = html.replace(/<span class="sv" data-v="16"[\s\S]*?<\/span>(?= <span class="sv" data-v="17")/, '');
+  assert.notEqual(cut, html);
+  assert.deepEqual(differences(chapter, cut).map(d => d.verse), [16]);
+});
+test('unknown source markup stops the build', () => {
+  assert.throws(() => parseChapter(source.replace("<span class='wj'>", "<span class='zz'>"), { book: 'Revelation', chapter: 1 }), /unknown markup/);
+});
+test('every verse has one link target', () => {
+  for (let v = 1; v <= 20; v++) assert.equal(html.split(`id="1-${v}"`).length, 2, String(v));
+  assert.equal(Object.keys(readBack(html, 1)).length, 20);
+});
+test('no verse span holds only white space', () => assert.doesNotMatch(html, /<span class="sv"[^>]*>\s*<\/span>/));
+test('a verse split by a paragraph is one verse with two parts', () => assert.equal(html.split('data-v="17"').length, 3));
+}
+
+{ // books.test
+test('66 books, 1,189 chapters, unique codes, names and short forms', () => {
+  assert.equal(BOOKS.length, 66);
+  assert.equal(BOOKS.reduce((n, b) => n + b.chapters, 0), 1189);
+  assert.equal(new Set(BOOKS.map(b => b.slug)).size, 66);
+  const short = BOOKS.flatMap(b => [b.code.toLowerCase(), ...b.short]);
+  assert.deepEqual(short.filter((s, i) => short.indexOf(s) !== i), []);
+  assert.ok(BOOKS.every(b => GROUPS[b.group]));
+});
+test('references people actually type reach the right verse', () => {
+  const cases = { 'John 3:16': '/faith/bible/john/#3-16', 'jn 3.16': '/faith/bible/john/#3-16', '1 Cor 13': '/faith/bible/1-corinthians/#13', 'I Corinthians 13:4-7': '/faith/bible/1-corinthians/#13-4-7', 'First John 4:8': '/faith/bible/1-john/#4-8', 'Psalm 23': '/faith/bible/psalms/#23', 'ps. 119:105': '/faith/bible/psalms/#119-105', 'Rev 1:8': '/faith/bible/revelation/#1-8', 'Jude 24': '/faith/bible/jude/#1-24', Genesis: '/faith/bible/genesis/', 'song of songs 2:1': '/faith/bible/song-of-solomon/#2-1', Isaiah: '/faith/bible/isaiah/' };
+  for (const [typed, address] of Object.entries(cases)) { const ref = parseReference(typed); assert.ok(ref, typed); assert.equal(addressOf(ref), address, typed); }
+});
+test('impossible or unclear references are refused, not guessed', () => {
+  for (const typed of ['', 'John 22', 'Genesis 51:1', 'Hezekiah 3:1', 'Jo 3:16', 'John 3:16-2', '3:16', '<script>']) assert.equal(parseReference(typed), null, typed);
+});
+test('citations name the translation, the verse and the address', () => {
+  const all = citations({ reference: 'Revelation 1:8', url: 'https://vaultsparkstudios.com/faith/bible/revelation/#1-8', accessed: '2026-12-31' });
+  for (const [style, text] of Object.entries(all)) { assert.match(text, /World English Bible Classic/, style); assert.match(text, /Revelation 1:8/, style); assert.match(text, /#1-8/, style); }
+  assert.match(all.MLA, /Accessed 31 Dec\. 2026/);
+});
+
+test('a reading plan covers every chapter once and shares them evenly', () => {
+  for (const [what, days, chapters] of [['all', 365, 1189], ['new', 90, 260], ['gospels', 30, 89], ['wisdom', 31, 181], ['gospels', 500, 89]]) {
+    const plan = makePlan(what, days), sizes = plan.map(d => d.reduce((n, r) => n + r.to - r.from + 1, 0));
+    assert.equal(plan.length, Math.min(days, chapters)); assert.equal(sizes.reduce((a, b) => a + b), chapters);
+    assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, what);
+  }
+});
+}
+
+{ // data.test
+const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
+const rev = BOOKS.find(b => b.code === 'REV');
+const data = bookData(rev, [parseChapter(read('./fixtures/web-classic-revelation-1.htm'), { book: 'Revelation', chapter: 1 })], '2026-12-25');
+const text = lines(data);
+
+test('data files carry the exact words, the terms and a checksum', () => {
+  assert.match(data.chapters[1][8], /^“I am the Alpha and the Omega,” says the Lord God, “who is and who was/);
+  assert.equal(data.license, 'Public domain'); assert.match(data.trademark, /do not call the result/);
+  const file = JSON.stringify(data), index = indexData([{ book: rev, data }], { 'REV.json': file }, '2026-12-25');
+  assert.equal(index.books[0].verses, 20); assert.equal(index.books[0].sha256, digest(file));
+  assert.equal(text.trim().split('\n').length, 20);
+});
+test('search finds words and phrases, not parts of words', () => {
+  assert.deepEqual(search(text, 'golden lamp stands').hits.map(h => h.at), ['REV 1:12', 'REV 1:20', 'REV 1:13']);
+  assert.deepEqual(search(text, '"two-edged sword"').hits.map(h => h.at), ['REV 1:16']);
+  assert.equal(search(text, "don't be afraid").total, 1);
+  assert.equal(search(text, 'phesus').total, 0);
+  assert.equal(search(text, '(.*').total, 0);
+});
+
+
+test('search puts side-by-side words first and counts every match once', () => {
+  const text = 'GEN 1:1\tthe living bird in water\nJHN 4:10\tgiven you living water\nJHN 7:38\trivers of living water\n';
+  const found = search(text, 'living water');
+  assert.deepEqual(found.hits.map(h => h.at), ['JHN 4:10', 'JHN 7:38', 'GEN 1:1']); assert.equal(found.total, 3);
+  assert.equal(search(text, 'living water', 2).hits.length, 2);
+});
+}
+
+{ // usfm.test
+const source = parseChapter(fs.readFileSync(new URL('./fixtures/web-classic-revelation-1.htm', import.meta.url), 'utf8'), { book: 'Revelation', chapter: 1 });
+/** Write the verified chapter as USFM, with the word markup the publisher uses. */
+const asUsfm = c => ['\\id REV', '\\h Revelation', '\\mt1 The Revelation', `\\c ${c.chapter}`, ...c.blocks.map(b => '\\p\n' + b.items.map(i =>
+  i.kind === 'verse' ? `\\v ${i.verse} ` : i.kind === 'note' ? `\\f + \\fr ${c.chapter}:${c.notes[i.note - 1].verse} \\ft ${c.notes[i.note - 1].text}\\f*`
+    : (i.jesus ? '\\wj ' : '') + i.text.replace(/[A-Za-z]+/g, w => `\\${i.jesus ? '+' : ''}w ${w}|strong="G1"\\${i.jesus ? '+' : ''}w*`) + (i.jesus ? '\\wj*' : '')).join(''))].join('\n') + '\n';
+
+test('a chapter written as USFM reads back as the verified chapter', () => {
+  const { chapters } = parseUsfm(asUsfm(source), { book: 'Revelation' });
+  assert.equal(chapters.length, 1);
+  assert.deepEqual(verseText(chapters[0]), verseText(source));
+  assert.deepEqual(chapters[0].notes, source.notes);
+  assert.deepEqual(differences(chapters[0], renderChapter(chapters[0])), []);
+  const spoken = c => c.blocks.flatMap(b => b.items).filter(i => i.jesus).map(i => i.text.replace(/\s+/g, ' ').trim());
+  assert.deepEqual(spoken(chapters[0]), spoken(source));
+});
+
+const poem = '\\c 1\n\\ms1 BOOK 1\n\\d A song.\\f + \\fr 1:0 \\ft Title note.\\f*\n\\q1\n\\v 1 First line,\n\\q2 second line.\n\\b\n\\q1\n\\v 2 Third \\add line\\add*. \\qs Selah.\\qs*\n';
+test('poetry keeps its lines, title and spacing', () => {
+  const { chapters: [c], headings } = parseUsfm(poem, { book: 'Psalms' });
+  assert.equal(c.title, 'A song.'); assert.deepEqual(c.titleNotes, ['Title note.']);
+  assert.deepEqual(c.blocks.map(b => [b.style, !!b.gap]), [['q1', false], ['q2', false], ['q1', true]]);
+  assert.deepEqual(verseText(c), { 1: 'First line, second line.', 2: 'Third line. Selah.' });
+  assert.deepEqual(headings, [{ chapter: 1, after: 0, style: 'ms1', text: 'BOOK 1' }]);
+  const html = renderChapter(c);
+  assert.match(html, /<p class="sc-title">A song\.<\/p>/); assert.match(html, /<p class="q2">/); assert.match(html, /<p class="q1 gap">/);
+  assert.deepEqual(differences(c, html), []);
+  assert.equal(differences(c, html.replace('A song.', 'A son.')).length, 1, 'a changed title is found');
+  assert.equal(differences(c, html.replace('second line', 'second lime')).length, 1, 'a changed line is found');
+});
+
+test('speakers and acrostic letters stay between the verses', () => {
+  const { chapters: [c] } = parseUsfm('\\c 1\n\\d ALEPH\n\\q1\n\\v 1 One.\n\\d BETH\n\\q1\n\\v 2 Two.\n\\sp Friends\n\\q1\n\\v 3 Three.\n', { book: 'Test' });
+  assert.equal(c.title, 'ALEPH'); assert.deepEqual(c.blocks.filter(b => b.label).map(b => b.label), ['BETH', 'Friends']);
+  assert.deepEqual(verseText(c), { 1: 'One.', 2: 'Two.', 3: 'Three.' });
+  const html = renderChapter(c); assert.deepEqual(differences(c, html), []);
+  assert.equal(differences(c, html.replace('BETH', 'BET')).length, 1, 'a changed label is found');
+});
+
+test('anything unexpected stops the build', () => {
+  for (const [bad, message] of [
+    ['\\c 1\n\\p\n\\v 1 One \\zz two', /unknown marker/], ['\\c 1\n\\p\n\\v 2 Two', /verse 1 is missing/], ['\\c 2\n\\p\n\\v 1 One', /chapter 1 is missing/],
+    ['\\c 1\n\\p\n\\v 1-2 Both', /plain number/], ['\\c 1\n\\p\nLost words \\v 1 One', /before verse 1/], ['\\c 1\n\\p\n\\v 1 \\wj Said', /middle of a verse/],
+    ['\\c 1\n\\p\n\\v 1 One \\f + \\ft open', /middle of a verse/], ['\\c 1\n\\p\n\\v 1 One\n\\s1 Heading\n\\v 2 Two', /outside a paragraph/], ['\\c 1\n\\p\n', /no verses/],
+  ]) assert.throws(() => parseUsfm(bad, { book: 'Test' }), message, bad);
+});
+}
+
+test('every Faith page has its preview image, and every page address is in the sitemap', () => {
+  const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
+  for (const path of ['faith/', 'faith/bible/', 'faith/plan/', 'faith/use/', ...BOOKS.map(b => 'faith/bible/' + b.slug + '/')]) {
+    const html = fs.readFileSync(new URL('../' + path + 'index.html', import.meta.url), 'utf8');
+    const card = html.match(/property="og:image" content="https:\/\/vaultsparkstudios\.com\/([^"]+)"/)?.[1];
+    assert.ok(card && fs.existsSync(new URL('../' + card, import.meta.url)), path + ' ' + card);
+    assert.ok(sitemap.includes('<loc>https://vaultsparkstudios.com/' + path + '</loc>'), path);
+  }
+});

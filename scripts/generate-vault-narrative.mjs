@@ -380,14 +380,19 @@ export function readerEntries(history) {
 
 /** JSON Feed 1.1, so the page and any feed reader share one file. */
 export function buildReaderFeed(history) {
+  const entries = readerEntries(history);
   return {
+    schemaVersion: '1.0',
+    // The newest actual note, never a rerun. An empty feed says it has not been observed.
+    generatedAt: entries[0]?.generatedAt ?? null,
+    ...(entries.length ? {} : { observedAt: null, state: 'unobserved', publicSafe: true }),
     version: 'https://jsonfeed.org/version/1.1',
     title: 'VaultSpark Studios Dispatches',
     home_page_url: PAGE_URL,
     feed_url: `${SITE}/api/news-desk-dispatches.json`,
     description: 'Short AI-written notes from VaultSpark Studios. Each one points to something new to read.',
     language: 'en-US',
-    items: readerEntries(history).map(entry => {
+    items: entries.map(entry => {
       const day = entry.generatedAt.slice(0, 10);
       return {
         id: `${PAGE_URL}#${day}`, url: entry.readerSource.url, title: plain(entry.readerSource.title),

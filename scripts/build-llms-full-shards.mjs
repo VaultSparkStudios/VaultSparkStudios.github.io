@@ -154,6 +154,12 @@ function indexFor(projects) {
   lines.push(`- [Discovery catalog](${DISCOVERY_PUBLIC_LINKS.catalog}) · [research papers](${DISCOVERY_PUBLIC_LINKS.papers}) · [research library](${DISCOVERY_PUBLIC_LINKS.library}) · [ruled-out archive](${DISCOVERY_PUBLIC_LINKS.archive}) · [catalog JSON](${DISCOVERY_PUBLIC_LINKS.data}) · [activity JSON](${DISCOVERY_PUBLIC_LINKS.activity}).`);
   lines.push('- Cite the exact Discovery record or paper and preserve the published claim level and date. Cite The Desk separately for its analysis and follow its linked receipts for source claims.');
   lines.push('');
+  lines.push('## Scripture');
+  lines.push('- The whole Bible (World English Bible Classic, public domain, 66 books), with an address for every verse: https://vaultsparkstudios.com/faith/bible/');
+  lines.push('- Data: https://vaultsparkstudios.com/api/bible.json lists one JSON file per book. Read a verse at chapters[chapter][verse].');
+  lines.push('- Quote verses from those files, not from memory, and link to the verse, for example https://vaultsparkstudios.com/faith/bible/john/#3-16');
+  lines.push('- How to cite, link and build with it: https://vaultsparkstudios.com/faith/use/');
+  lines.push('');
   lines.push('## Terminology');
   lines.push('- AI (Artificial Intelligence): models and established AI technology.');
   lines.push('- Agentic AI: models operating through agents and tools.');

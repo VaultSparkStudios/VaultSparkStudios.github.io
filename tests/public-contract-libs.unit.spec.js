@@ -18,6 +18,8 @@ import {
 } from '../scripts/lib/public-oracle-text.mjs';
 import { validateJsonSchema } from '../scripts/lib/json-schema-lite.mjs';
 import {
+  PROOF_SOURCE_SCHEMA,
+  liveSourcesLike,
   buildProofSourceManifest,
   validateProofSourceManifest,
   diffProofSourceManifests,
@@ -161,13 +163,31 @@ test('proof manifest: inventories only certified roots + source extensions, sort
   const { root } = fixtureTree();
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const m = buildProofSourceManifest(root);
-  assert.equal(m.schemaVersion, 1);
+  assert.equal(m.schemaVersion, PROOF_SOURCE_SCHEMA);
   assert.equal(m.algorithm, 'sha256');
   assert.deepEqual(m.files.map((f) => f.path), ['.github/workflows/ci.yml', 'ignis/src/x.ts', 'package.json', 'scripts/a.mjs', 'scripts/sub/b.json']);
   assert.equal(m.totalFiles, 5);
   assert.equal(m.files.find((f) => f.path === 'scripts/a.mjs').sha256, sha('export const a = 1;\n'));
   assert.deepEqual(validateProofSourceManifest(m), { ok: true, errors: [] });
   assert.equal(buildProofSourceManifest(root).rootHash, m.rootHash, 'deterministic');
+});
+
+test('proof manifest: schema 2 ignores Windows line endings and nothing else', (t) => {
+  const { root, write } = fixtureTree();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const hash = (text, schemaVersion) => { write('scripts/a.mjs', text); return buildProofSourceManifest(root, { schemaVersion }).rootHash; };
+  const unix = hash('one\ntwo\n', 2);
+  assert.equal(hash('one\r\ntwo\r\n', 2), unix, 'the same text with Windows endings');
+  assert.notEqual(hash('one\ntwO\n', 2), unix, 'one changed letter');
+  assert.notEqual(hash('one\ntwo\n\n', 2), unix, 'one added line');
+  assert.notEqual(hash('one\rtwo\r\n', 2), hash('one\rtwo\n', 2), 'a lone CR keeps the file byte for byte');
+  assert.notEqual(hash('one\r\n', 1), hash('one\n', 1), 'schema 1 still hashes the exact bytes');
+  write('scripts/a.mjs', 'one\r\n');
+  const old = buildProofSourceManifest(root, { schemaVersion: 1 });
+  assert.deepEqual(validateProofSourceManifest(old), { ok: true, errors: [] });
+  assert.equal(liveSourcesLike(root, old).rootHash, old.rootHash, 'an older list is compared in its own form');
+  assert.notEqual(buildProofSourceManifest(root).rootHash, old.rootHash);
+  assert.equal(validateProofSourceManifest({ ...old, schemaVersion: 3 }).ok, false);
 });
 
 test('proof manifest: tampering with any stored field is detected', (t) => {

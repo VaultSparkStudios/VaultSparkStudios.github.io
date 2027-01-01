@@ -6,3 +6,7 @@
 assets/spark-compass.css text eol=lf
 # Immutable raw ledger snapshots are named by their original byte digest.
 context/archive/*_preimage_*.md -text
+
+# Scripture source files stay byte for byte as the publisher signed them.
+content/scripture/** -text
+tests/fixtures/web-classic-revelation-1.htm -text

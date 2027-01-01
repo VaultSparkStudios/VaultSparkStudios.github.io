@@ -1685,6 +1685,27 @@
       ],
       "publishCascade": true,
       "note": "Answers derive from canonical public insights and tiers. In supported builds both feeds provide generatedAt; citation is only a fallback day when both dates are absent, never answer content or seal input. Omitting that inactive fallback edge avoids a candidate/citation cycle."
+    },
+    {
+      "id": "faith",
+      "output": "api/bible.json",
+      "sources": [
+        "content/scripture/eng-web/",
+        "scripts/lib/faith/"
+      ],
+      "builder": "scripts/build-faith.mjs",
+      "check": [
+        "node",
+        "scripts/build-faith.mjs",
+        "--check"
+      ],
+      "alsoStage": [
+        "api/bible-*.json",
+        "faith/**/index.html",
+        "assets/bible-reader.js",
+        "assets/faith-page.js",
+        "assets/faith-tools.js"
+      ]
     }
   ]
 }
