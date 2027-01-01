@@ -19,7 +19,7 @@ export const lines = data => Object.entries(data.chapters).flatMap(([c, verses])
 
 export function indexData(books, files, sourceDate) {
   return {
-    schemaVersion: '1.0', generatedAt: sourceDate, ...ABOUT, sourceDate, version: 'v1',
+    schemaVersion: '1.0', generatedAt: sourceDate, ...ABOUT, sourceDate,
     use: { book: 'v1/{BOOK}.json', verse: 'chapters[chapter][verse]', everything: 'v1/bible.txt', page: 'https://vaultsparkstudios.com/faith/bible/{slug}/#{chapter}-{verse}' },
     books: books.map(({ book, data }) => ({ book: book.code, name: book.name, slug: book.slug, chapters: Object.keys(data.chapters).length, verses: Object.values(data.chapters).reduce((n, c) => n + Object.keys(c).length, 0), file: `v1/${book.code}.json`, sha256: digest(files[`${book.code}.json`]) })),
   };

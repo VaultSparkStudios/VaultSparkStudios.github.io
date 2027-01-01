@@ -28,9 +28,9 @@ export function nextExpectedRunAt(fromIso, slots = SLOTS_UTC) {
 
 /** The writer stamps a story minutes before its run ends, so a run published only if a story falls in that window. */
 const RUN_WINDOW_MS = 45 * 60_000;
-export function runPublished(items, completedAt) {
-  const end = Date.parse(completedAt);
-  return (items || []).some((item) => { const at = Date.parse(item.date_published || ''); return Number.isFinite(at) && at <= end && end - at <= RUN_WINDOW_MS; });
+export function runPublished(items, completedAt, startedAt) {
+  const end = Date.parse(completedAt), start = Math.max(end - RUN_WINDOW_MS, Date.parse(startedAt || '') || 0);
+  return (items || []).some((item) => { const at = Date.parse(item.date_published || ''); return Number.isFinite(at) && at <= end && at >= start; });
 }
 
 export function deriveReceipt({ ci, feed, days, workflowText }) {
@@ -58,7 +58,7 @@ export function deriveReceipt({ ci, feed, days, workflowText }) {
     lastConclusion: observed ? scheduled.lastConclusion : null,
     lastSuccessfulStage: observed && scheduled.lastConclusion === 'success' ? 'scheduled-run-complete' : null,
     // A run can finish cleanly and publish nothing. Say which one happened.
-    lastRunOutcome: !observed ? 'not-observed' : runPublished(feed.items, scheduled.lastUpdatedAt) ? 'edition-published' : 'no-new-edition',
+    lastRunOutcome: !observed ? 'not-observed' : runPublished(feed.items, scheduled.lastUpdatedAt, scheduled.lastStartedAt) ? 'edition-published' : 'no-new-edition',
     latestEditionDate: latestDay.date,
     nextExpectedRunAt: nextExpectedRunAt(observed ? scheduled.lastUpdatedAt : generatedAt),
     rebuildEvidence: {

@@ -36,7 +36,7 @@
     var keep = function (value) { try { localStorage.setItem('vs_bible_plan', JSON.stringify(value)); } catch (e) { /* private mode */ } };
     var draw = function (state) {
       var parts = makePlan(state.what, state.days), done = state.done || [];
-      var count = function () { told.textContent = done.length + ' of ' + parts.length + ' days done'; };
+      var count = function () { told.textContent = done.length + ' of ' + parts.length + ' days done' + (state.days > parts.length ? '. At one chapter a day, this plan takes ' + parts.length + ' days.' : ''); };
       days.replaceChildren.apply(days, parts.map(function (day, i) {
         var box = el('input', { type: 'checkbox', checked: done.indexOf(i) >= 0 });
         box.addEventListener('change', function () { done = done.filter(function (d) { return d !== i; }); if (box.checked) done.push(i); state.done = done; keep(state); count(); });
@@ -47,7 +47,10 @@
     };
     plan.addEventListener('submit', function (event) {
       event.preventDefault();
-      var state = { what: plan.elements.what.value, days: Number(plan.elements.days.value), done: [] }; keep(state); draw(state);
+      var state = { what: plan.elements.what.value, days: Number(plan.elements.days.value), done: [] }, old = read(), finished = (old.done || []).length;
+      if (old.what === state.what && old.days === state.days) state.done = old.done || [];
+      else if (finished && !window.confirm('You have finished ' + (finished === 1 ? '1 day' : finished + ' days') + ' of your current plan. Start a new plan and clear that?')) { plan.elements.what.value = old.what; plan.elements.days.value = old.days; return; }
+      keep(state); draw(state);
     });
     var saved = read();
     if (saved.what && saved.days) { plan.elements.what.value = saved.what; plan.elements.days.value = saved.days; draw(saved); }

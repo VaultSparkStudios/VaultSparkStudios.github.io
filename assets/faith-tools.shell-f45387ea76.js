@@ -90,15 +90,17 @@ const names = new Map(BOOKS.flatMap(b => [b.code, b.name, ...b.short].map(n => [
 
 /** "Jn 3:16", "1 Cor 13", "Psalm 23:1-4" → a book, chapter and verse range, or null. */
 function parseReference(text) {
-  const m = String(text).trim().replace(/[–—]/g, '-').match(/^((?:[123]|i{1,3}|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z .]*?)\.?\s*(?:(\d{1,3})(?:\s*[:.]\s*(\d{1,3})(?:\s*-\s*(\d{1,3}))?)?)?$/i);
+  const m = String(text).trim().replace(/[–—]/g, '-').match(/^((?:[123]|i{1,3}|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z .]*?)\.?\s*(?:(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?(?:\s*-\s*(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?)?)?$/i);
   if (!m) return null;
   const typed = key(m[1]);
   let book = names.get(typed);
   if (!book && typed.length >= 3) { const near = BOOKS.filter(b => key(b.name).startsWith(typed)); if (near.length === 1) book = near[0]; }
   if (!book) return null;
   let chapter = m[2] ? Number(m[2]) : null, verse = m[3] ? Number(m[3]) : null;
-  const last = m[4] ? Number(m[4]) : null;
-  if (book.chapters === 1 && chapter && !verse) { verse = chapter; chapter = 1; }
+  let last = m[4] ? Number(m[4]) : null;
+  if (book.chapters === 1 && chapter && !verse && !m[5]) { verse = chapter; chapter = 1; }
+  // A range that crosses chapters ("Psalm 23-24", "Genesis 1:1-2:3") opens where it starts.
+  else if (last !== null && (!verse || m[5])) { if (last < chapter || last > book.chapters) return null; last = null; }
   if (chapter !== null && (chapter < 1 || chapter > book.chapters)) return null;
   if (last !== null && last < verse) return null;
   return { book, chapter, verse, last };
@@ -187,7 +189,7 @@ function makePlan(what, days) {
     var keep = function (value) { try { localStorage.setItem('vs_bible_plan', JSON.stringify(value)); } catch (e) { /* private mode */ } };
     var draw = function (state) {
       var parts = makePlan(state.what, state.days), done = state.done || [];
-      var count = function () { told.textContent = done.length + ' of ' + parts.length + ' days done'; };
+      var count = function () { told.textContent = done.length + ' of ' + parts.length + ' days done' + (state.days > parts.length ? '. At one chapter a day, this plan takes ' + parts.length + ' days.' : ''); };
       days.replaceChildren.apply(days, parts.map(function (day, i) {
         var box = el('input', { type: 'checkbox', checked: done.indexOf(i) >= 0 });
         box.addEventListener('change', function () { done = done.filter(function (d) { return d !== i; }); if (box.checked) done.push(i); state.done = done; keep(state); count(); });
@@ -198,7 +200,10 @@ function makePlan(what, days) {
     };
     plan.addEventListener('submit', function (event) {
       event.preventDefault();
-      var state = { what: plan.elements.what.value, days: Number(plan.elements.days.value), done: [] }; keep(state); draw(state);
+      var state = { what: plan.elements.what.value, days: Number(plan.elements.days.value), done: [] }, old = read(), finished = (old.done || []).length;
+      if (old.what === state.what && old.days === state.days) state.done = old.done || [];
+      else if (finished && !window.confirm('You have finished ' + (finished === 1 ? '1 day' : finished + ' days') + ' of your current plan. Start a new plan and clear that?')) { plan.elements.what.value = old.what; plan.elements.days.value = old.days; return; }
+      keep(state); draw(state);
     });
     var saved = read();
     if (saved.what && saved.days) { plan.elements.what.value = saved.what; plan.elements.days.value = saved.days; draw(saved); }

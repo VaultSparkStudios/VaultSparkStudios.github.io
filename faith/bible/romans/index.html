@@ -61,6 +61,7 @@ html { scroll-behavior:auto; }
 .sc-notes summary { display:flex; align-items:center; min-height:44px; cursor:pointer; color:var(--text); }
 .sc-notes li { margin:.5rem 0; } .sc-notes a { color:var(--gold); }
 .sr-tools { position:fixed; z-index:60; left:50%; bottom:calc(1rem + env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; align-items:center; gap:.4rem; width:max-content; max-width:calc(100vw - 1.5rem); padding:.5rem .5rem .5rem 1rem; border:1px solid var(--line); border-radius:12px; background:var(--bg-soft); box-shadow:var(--shadow); }
+.sr-tools { font:400 1rem/1.5 var(--font-sans,system-ui,sans-serif); font-style:normal; letter-spacing:normal; text-align:left; text-indent:0; color:var(--text); user-select:none; }
 .sr-tools[hidden], .sr-cite[hidden] { display:none; }
 .sr-cite { position:absolute; left:0; right:0; bottom:calc(100% + .5rem); display:flex; flex-wrap:wrap; gap:.4rem; padding:.6rem; border:1px solid var(--line); border-radius:12px; background:var(--bg-soft); box-shadow:var(--shadow); }
 .sc-head { display:flex; align-items:end; justify-content:space-between; margin-bottom:1.6rem; } .sc-head h2 { margin:0; }
@@ -73,6 +74,7 @@ html { scroll-behavior:auto; }
 @media (max-width:600px) { .sr-hero { min-height:42vh; padding:2.5rem 0 2.2rem; } .sr-text { padding:2.4rem 0 4rem; } .sr-tools { left:.75rem; right:.75rem; width:auto; transform:none; flex-wrap:wrap; padding:.6rem; } .sr-tools strong { width:100%; margin:0; } .sr-tools button { flex:1; } .sr-cite button { flex:1 1 30%; white-space:nowrap; padding:0 .4rem; } }
 @media print { .sr-bar, .sr-tools, .site-header, .site-footer { display:none !important; } }
 .sr-near { display:flex; justify-content:space-between; gap:1rem; max-width:40rem; margin:0 auto; padding:0 0 2rem; } .sr-near a { display:inline-flex; align-items:center; min-height:44px; font:400 1.2rem Georgia,serif; color:var(--text); } .sr-near a[rel=next] { margin-left:auto; }
+.sr-say.is-seen { position:fixed; z-index:60; left:50%; bottom:calc(1rem + env(safe-area-inset-bottom)); transform:translateX(-50%); width:max-content; height:auto; max-width:calc(100vw - 1.5rem); margin:0; padding:.8rem 1.1rem; clip-path:none; border:1px solid var(--line); border-radius:12px; background:var(--bg-soft); color:var(--text); box-shadow:var(--shadow); }
 .sr-say { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .sc p[class^="q"], .sc p[class^="li"] { margin:0; padding-left:3.6rem; text-indent:-2.4rem; } .sc p[class^="q2"], .sc p[class^="li2"] { padding-left:5.2rem; } .sc p[class^="q3"] { padding-left:6.8rem; }
 .sc p.gap { margin-top:1.3em; } .sc p[class^="pi"] { padding-left:2rem; } .sc p[class^="qc"], .sc p[class^="pc"] { padding-left:0; text-indent:0; text-align:center; }
@@ -654,7 +656,7 @@ html { scroll-behavior:auto; }
 
   <script src="/assets/kit.js" defer></script>
   <script src="/assets/nav-toggle.shell-4575e28d41.js" defer></script>
-  <script src="/assets/bible-reader.shell-4a2a912f5c.js" defer></script>
+  <script src="/assets/bible-reader.shell-85fae5a0f9.js" defer></script>
   <!-- vs-ambient:start -->
 <script src="/assets/ambient-core.shell-56374e7b88.js" defer integrity="sha384-sPsslcqitqqLQucdSE8Sw18P4QhxQmY81r6Bw6tA5YNxxhfONAnOiDCpMAEqEpZd" crossorigin="anonymous"></script>
 <script src="/assets/ambient-feature.shell-dbfd95a4bb.js" defer></script>

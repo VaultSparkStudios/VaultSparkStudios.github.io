@@ -87,15 +87,17 @@ const names = new Map(BOOKS.flatMap(b => [b.code, b.name, ...b.short].map(n => [
 
 /** "Jn 3:16", "1 Cor 13", "Psalm 23:1-4" → a book, chapter and verse range, or null. */
 export function parseReference(text) {
-  const m = String(text).trim().replace(/[–—]/g, '-').match(/^((?:[123]|i{1,3}|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z .]*?)\.?\s*(?:(\d{1,3})(?:\s*[:.]\s*(\d{1,3})(?:\s*-\s*(\d{1,3}))?)?)?$/i);
+  const m = String(text).trim().replace(/[–—]/g, '-').match(/^((?:[123]|i{1,3}|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z .]*?)\.?\s*(?:(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?(?:\s*-\s*(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?)?)?$/i);
   if (!m) return null;
   const typed = key(m[1]);
   let book = names.get(typed);
   if (!book && typed.length >= 3) { const near = BOOKS.filter(b => key(b.name).startsWith(typed)); if (near.length === 1) book = near[0]; }
   if (!book) return null;
   let chapter = m[2] ? Number(m[2]) : null, verse = m[3] ? Number(m[3]) : null;
-  const last = m[4] ? Number(m[4]) : null;
-  if (book.chapters === 1 && chapter && !verse) { verse = chapter; chapter = 1; }
+  let last = m[4] ? Number(m[4]) : null;
+  if (book.chapters === 1 && chapter && !verse && !m[5]) { verse = chapter; chapter = 1; }
+  // A range that crosses chapters ("Psalm 23-24", "Genesis 1:1-2:3") opens where it starts.
+  else if (last !== null && (!verse || m[5])) { if (last < chapter || last > book.chapters) return null; last = null; }
   if (chapter !== null && (chapter < 1 || chapter > book.chapters)) return null;
   if (last !== null && last < verse) return null;
   return { book, chapter, verse, last };

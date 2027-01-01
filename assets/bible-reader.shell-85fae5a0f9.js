@@ -91,15 +91,17 @@ const names = new Map(BOOKS.flatMap(b => [b.code, b.name, ...b.short].map(n => [
 
 /** "Jn 3:16", "1 Cor 13", "Psalm 23:1-4" → a book, chapter and verse range, or null. */
 function parseReference(text) {
-  const m = String(text).trim().replace(/[–—]/g, '-').match(/^((?:[123]|i{1,3}|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z .]*?)\.?\s*(?:(\d{1,3})(?:\s*[:.]\s*(\d{1,3})(?:\s*-\s*(\d{1,3}))?)?)?$/i);
+  const m = String(text).trim().replace(/[–—]/g, '-').match(/^((?:[123]|i{1,3}|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z .]*?)\.?\s*(?:(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?(?:\s*-\s*(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?)?)?$/i);
   if (!m) return null;
   const typed = key(m[1]);
   let book = names.get(typed);
   if (!book && typed.length >= 3) { const near = BOOKS.filter(b => key(b.name).startsWith(typed)); if (near.length === 1) book = near[0]; }
   if (!book) return null;
   let chapter = m[2] ? Number(m[2]) : null, verse = m[3] ? Number(m[3]) : null;
-  const last = m[4] ? Number(m[4]) : null;
-  if (book.chapters === 1 && chapter && !verse) { verse = chapter; chapter = 1; }
+  let last = m[4] ? Number(m[4]) : null;
+  if (book.chapters === 1 && chapter && !verse && !m[5]) { verse = chapter; chapter = 1; }
+  // A range that crosses chapters ("Psalm 23-24", "Genesis 1:1-2:3") opens where it starts.
+  else if (last !== null && (!verse || m[5])) { if (last < chapter || last > book.chapters) return null; last = null; }
   if (chapter !== null && (chapter < 1 || chapter > book.chapters)) return null;
   if (last !== null && last < verse) return null;
   return { book, chapter, verse, last };
@@ -147,6 +149,7 @@ function makePlan(what, days) {
   function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function save(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } }
   function say(text) { status.textContent = ''; setTimeout(function () { status.textContent = text; }, 30); }
+  function warn(text) { status.classList.add('is-seen'); say(text); setTimeout(function () { status.classList.remove('is-seen'); }, 6000); }
   function all(selector, from) { return Array.prototype.slice.call((from || root).querySelectorAll(selector)); }
 
   function applySize() {
@@ -172,9 +175,15 @@ function makePlan(what, days) {
   function hash(sel) { return '#' + sel.c + '-' + sel.from + (sel.to > sel.from ? '-' + sel.to : ''); }
   function link(sel) { return location.origin + location.pathname + hash(sel); }
   function choose(sel, keepAddress) {
+    var was = at, inside = tools.contains(document.activeElement);
     if (at) each(at, function (n) { n.classList.remove('is-on'); });
     at = sel; tools.hidden = !sel; citeBox.hidden = true; root.querySelector('[data-act="cite"]').setAttribute('aria-expanded', 'false');
-    if (sel) { each(sel, function (n) { n.classList.add('is-on'); }); label.textContent = reference(sel); }
+    if (sel) {
+      var last; each(sel, function (n) { n.classList.add('is-on'); last = n; }); label.textContent = reference(sel);
+      // The tools sit right after the chosen words, so the next Tab reaches them.
+      if (last) last.after(tools);
+      if (!keepAddress) say(reference(sel) + ' selected. The tools come next.');
+    } else if (was && inside) parts(was.c, was.from)[0].querySelector('.sv-n').focus({ preventScroll: true });
     if (!keepAddress) history.replaceState(null, '', location.pathname + (sel ? hash(sel) : ''));
   }
   function wordless() { if (at && !text(at)) { say('This translation has no words here. Open the note for the reason.'); return true; } return false; }
@@ -247,8 +256,10 @@ function makePlan(what, days) {
   }
   function fromAddress() {
     var m = location.hash.match(/^#(\d+)-(\d+)(?:-(\d+))?$/); if (!m) return;
-    var from = Number(m[2]), to = Number(m[3] || m[2]); if (!parts(m[1], from).length) return;
-    while (to > from && !parts(m[1], to).length) to--;
+    var section = document.getElementById(m[1]); if (!section) return;
+    var end = all('.sv', section).reduce(function (n, node) { return Math.max(n, Number(node.dataset.v)); }, 0);
+    var from = Number(m[2]), to = Math.min(Number(m[3] || m[2]), end);
+    if (from < 1 || from > end) { choose(null, true); section.scrollIntoView(); warn(book + ' ' + m[1] + ' has ' + end + ' verses.'); return; }
     choose({ c: Number(m[1]), from: from, to: Math.max(from, to) }, true);
     // A range address has no element of its own, so move to its first verse.
     // A passage that starts a chapter opens at the chapter heading.

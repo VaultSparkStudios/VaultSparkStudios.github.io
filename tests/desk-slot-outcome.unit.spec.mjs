@@ -45,13 +45,15 @@ test('the publisher reports the outcome on every run', () => {
 
 test('the public receipt does not describe a quiet run as a published edition', () => {
   const workflowText = SLOTS_UTC.map(slot => { const [h, m] = slot.split(':'); return `${m} ${Number(h)} * * *`; }).join('\n');
-  const at = published => deriveReceipt({
+  const at = (published, lastStartedAt) => deriveReceipt({
     workflowText,
-    ci: { generatedAt: '2026-12-31T19:00:00Z', scheduledWorkflows: [{ name: 'The Desk — Scheduled Publish', lastConclusion: 'success', lastUpdatedAt: '2026-12-31T18:31:25Z' }] },
+    ci: { generatedAt: '2026-12-31T19:00:00Z', scheduledWorkflows: [{ name: 'The Desk — Scheduled Publish', lastConclusion: 'success', lastUpdatedAt: '2026-12-31T18:31:25Z', lastStartedAt }] },
     feed: { generatedAt: '2026-12-31T12:30:00Z', items: [{ date_published: published }] },
     days: [{ date: '2026-12-31', simulated: false, stories: [{ slug: 'x' }] }],
   });
   assert.equal(at('2026-12-31T12:25:43Z').lastRunOutcome, 'no-new-edition');
   assert.equal(at('2026-12-31T18:24:00Z').lastRunOutcome, 'edition-published');
   assert.equal(at('2026-12-31T18:40:00Z').lastRunOutcome, 'no-new-edition', 'a later story is not evidence for an earlier run');
+  assert.equal(at('2026-12-31T17:55:00Z', '2026-12-31T18:07:40Z').lastRunOutcome, 'no-new-edition', 'a story filed before the run started belongs to another run');
+  assert.equal(at('2026-12-31T18:24:00Z', '2026-12-31T18:07:40Z').lastRunOutcome, 'edition-published');
 });

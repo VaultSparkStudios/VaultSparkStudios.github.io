@@ -10,6 +10,7 @@
   function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function save(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } }
   function say(text) { status.textContent = ''; setTimeout(function () { status.textContent = text; }, 30); }
+  function warn(text) { status.classList.add('is-seen'); say(text); setTimeout(function () { status.classList.remove('is-seen'); }, 6000); }
   function all(selector, from) { return Array.prototype.slice.call((from || root).querySelectorAll(selector)); }
 
   function applySize() {
@@ -35,9 +36,15 @@
   function hash(sel) { return '#' + sel.c + '-' + sel.from + (sel.to > sel.from ? '-' + sel.to : ''); }
   function link(sel) { return location.origin + location.pathname + hash(sel); }
   function choose(sel, keepAddress) {
+    var was = at, inside = tools.contains(document.activeElement);
     if (at) each(at, function (n) { n.classList.remove('is-on'); });
     at = sel; tools.hidden = !sel; citeBox.hidden = true; root.querySelector('[data-act="cite"]').setAttribute('aria-expanded', 'false');
-    if (sel) { each(sel, function (n) { n.classList.add('is-on'); }); label.textContent = reference(sel); }
+    if (sel) {
+      var last; each(sel, function (n) { n.classList.add('is-on'); last = n; }); label.textContent = reference(sel);
+      // The tools sit right after the chosen words, so the next Tab reaches them.
+      if (last) last.after(tools);
+      if (!keepAddress) say(reference(sel) + ' selected. The tools come next.');
+    } else if (was && inside) parts(was.c, was.from)[0].querySelector('.sv-n').focus({ preventScroll: true });
     if (!keepAddress) history.replaceState(null, '', location.pathname + (sel ? hash(sel) : ''));
   }
   function wordless() { if (at && !text(at)) { say('This translation has no words here. Open the note for the reason.'); return true; } return false; }
@@ -110,8 +117,10 @@
   }
   function fromAddress() {
     var m = location.hash.match(/^#(\d+)-(\d+)(?:-(\d+))?$/); if (!m) return;
-    var from = Number(m[2]), to = Number(m[3] || m[2]); if (!parts(m[1], from).length) return;
-    while (to > from && !parts(m[1], to).length) to--;
+    var section = document.getElementById(m[1]); if (!section) return;
+    var end = all('.sv', section).reduce(function (n, node) { return Math.max(n, Number(node.dataset.v)); }, 0);
+    var from = Number(m[2]), to = Math.min(Number(m[3] || m[2]), end);
+    if (from < 1 || from > end) { choose(null, true); section.scrollIntoView(); warn(book + ' ' + m[1] + ' has ' + end + ' verses.'); return; }
     choose({ c: Number(m[1]), from: from, to: Math.max(from, to) }, true);
     // A range address has no element of its own, so move to its first verse.
     // A passage that starts a chapter opens at the chapter heading.

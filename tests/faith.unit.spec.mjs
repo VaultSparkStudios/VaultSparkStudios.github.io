@@ -53,6 +53,15 @@ test('references people actually type reach the right verse', () => {
   const cases = { 'John 3:16': '/faith/bible/john/#3-16', 'jn 3.16': '/faith/bible/john/#3-16', '1 Cor 13': '/faith/bible/1-corinthians/#13', 'I Corinthians 13:4-7': '/faith/bible/1-corinthians/#13-4-7', 'First John 4:8': '/faith/bible/1-john/#4-8', 'Psalm 23': '/faith/bible/psalms/#23', 'ps. 119:105': '/faith/bible/psalms/#119-105', 'Rev 1:8': '/faith/bible/revelation/#1-8', 'Jude 24': '/faith/bible/jude/#1-24', Genesis: '/faith/bible/genesis/', 'song of songs 2:1': '/faith/bible/song-of-solomon/#2-1', Isaiah: '/faith/bible/isaiah/' };
   for (const [typed, address] of Object.entries(cases)) { const ref = parseReference(typed); assert.ok(ref, typed); assert.equal(addressOf(ref), address, typed); }
 });
+test('a range opens where it starts, and impossible ranges are refused', () => {
+  for (const [typed, address] of Object.entries({ 'Psalm 23-24': '/faith/bible/psalms/#23', 'Genesis 1:1-2:3': '/faith/bible/genesis/#1-1', 'Jude 3-5': '/faith/bible/jude/#1-3-5', 'Matthew 5–7': '/faith/bible/matthew/#5' })) assert.equal(addressOf(parseReference(typed)), address, typed);
+  for (const typed of ['Psalm 24-23', 'John 20-22', 'Genesis 2:1-1:3', 'Jude 5-3']) assert.equal(parseReference(typed), null, typed);
+});
+test('the whole-text file names the verses this translation gives only as notes', () => {
+  const file = JSON.parse(fs.readFileSync(new URL('../api/bible-text.json', import.meta.url), 'utf8'));
+  assert.deepEqual(file.text.split('\n').filter(l => l.endsWith('\t')).map(l => l.trim()), file.withoutText);
+  assert.ok(file.withoutText.includes('ACT 8:37'));
+});
 test('impossible or unclear references are refused, not guessed', () => {
   for (const typed of ['', 'John 22', 'Genesis 51:1', 'Hezekiah 3:1', 'Jo 3:16', 'John 3:16-2', '3:16', '<script>']) assert.equal(parseReference(typed), null, typed);
 });

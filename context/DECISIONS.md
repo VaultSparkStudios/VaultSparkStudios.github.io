@@ -1878,3 +1878,7 @@ Staging compiles eight shared scripts against its own data service, so their nam
 ### D-S439.5 Keep tests on sample data
 
 Local previews and hosted browser tests use sample rows. Production data is read only by checks made for that purpose.
+
+### D-S439.6 Content releases leave the application reports alone
+
+Six public reports describe the deployed application and not the content around it. A Desk edition already kept them. A general content release replaced them, which would have stopped the next Desk edition. Both lanes now withhold the same files, and a general release restores the originals from the published application before it uploads. They change only with an application release.

@@ -64,12 +64,16 @@ function generate() {
 const main = html => { const m = html.match(/<main id="main-content">[\s\S]*<\/main>/); if (!m) throw new Error('page has no main content'); return m[0]; };
 const head = html => ['<title>', '<meta name="description"', '<link rel="canonical"', '<meta property="og:image" ', '<script type="application/ld+json">{"@context":"https://schema.org","@graph"'].map(tag => { const at = html.indexOf(tag); return at < 0 ? '' : html.slice(at, html.indexOf('\n', at)).trim(); }).join('\n');
 
+/** The one plain <style> block is made here; site-wide steps own the marked ones. */
+const style = html => html.match(/<style>\n([\s\S]*?)<\/style>/)?.[1].trim() ?? '';
+
 /** Site-wide steps keep the header, footer and script names current, so only the parts made here are compared. */
 export function stale(file, want, have) {
   if (have === null) return 'is missing';
   have = have.replaceAll('\r\n', '\n');
   if (!file.endsWith('.html')) return have === want ? null : 'is out of date';
   if (head(have) !== head(want)) return 'has an outdated title, description, address, preview image or structured data';
+  if (style(have) !== style(want)) return 'has outdated styles';
   return main(have) === main(want) ? null : 'has outdated content';
 }
 
@@ -94,6 +98,8 @@ function selfTest() {
   const list = signedList(read(`${SOURCE}/signature.txt.asc`));
   cases.push(['the signed list names all 66 books', BOOKS.every(b => [...list.keys()].some(n => n.includes(`-${b.code}eng-web`)))]);
   let caught = ''; try { loadTexts(name => { const b = Buffer.from(fs.readFileSync(path.join(ROOT, SOURCE, name))); b[b.length - 3] ^= 1; return b; }, list); } catch (e) { caught = e.message; }
+  const shown = css => `<title>x</title><style>\n${css}</style><main id="main-content"></main>`;
+  cases.push(['a style change alone updates the page', stale('a.html', shown('a{}'), shown('b{}')) === 'has outdated styles' && stale('a.html', shown('a{}'), shown('a{}')) === null]);
   cases.push(['one changed byte in a source file stops the build', /differs from the file the publisher signed/.test(caught)]);
   const page = '<title>A</title>\n<main id="main-content">x</main>';
   cases.push(['a changed word on a page is found', stale('a.html', page, page.replace('>x<', '>y<')) === 'has outdated content']);

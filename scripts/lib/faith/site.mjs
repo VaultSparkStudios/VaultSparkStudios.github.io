@@ -47,7 +47,7 @@ export function buildSite({ shell, assets, texts, sourceDate, partial = false })
   index.use = { book: `${ORIGIN}/api/bible-{BOOK}.json`, verse: 'chapters[chapter][verse]', everything: `${ORIGIN}/api/bible-text.json`, page: `${ORIGIN}/faith/bible/{slug}/#{chapter}-{verse}` };
   index.books.forEach(b => { b.file = `${ORIGIN}/api/bible-${b.book}.json`; });
   out.set('api/bible.json', JSON.stringify(index, null, 1) + '\n');
-  out.set('api/bible-text.json', JSON.stringify({ schemaVersion: '1.0', generatedAt: sourceDate, translation: NAME, license: 'Public domain', trademark: index.trademark, sourceDate, format: 'Each line is BOOK chapter:verse, a tab, then the text.', text: made.map(m => lines(m.data)).join('') }) + '\n');
+  out.set('api/bible-text.json', JSON.stringify({ schemaVersion: '1.0', generatedAt: sourceDate, translation: NAME, license: 'Public domain', trademark: index.trademark, sourceDate, format: 'Each line is BOOK chapter:verse, a tab, then the text.', withoutText: made.flatMap(m => (m.data.withoutText || []).map(at => `${m.data.book} ${at}`)), withoutTextMeaning: 'This translation gives these verses only as a note. The book files carry the notes.', text: made.map(m => lines(m.data)).join('') }) + '\n');
 
   // Reading pages.
   for (const [i, { book, parsed }] of texts.entries()) {

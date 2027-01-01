@@ -152,7 +152,7 @@ function scheduledStatus(runs, scheduledNames, now = new Date(), staleAfterHours
     const name = run.name;
     if (!scheduledSet.has(name)) continue;
     scheduledByName[name] ||= [];
-    scheduledByName[name].push({ conclusion: run.conclusion, status: run.status, updatedAt: run.updated_at });
+    scheduledByName[name].push({ conclusion: run.conclusion, status: run.status, startedAt: run.run_started_at || run.created_at || null, updatedAt: run.updated_at });
   }
   return scheduledNames.map((name) => {
     const history = scheduledByName[name] || [];
@@ -169,6 +169,7 @@ function scheduledStatus(runs, scheduledNames, now = new Date(), staleAfterHours
     return {
       name,
       lastConclusion: completed[0] ? completed[0].conclusion : 'unknown',
+      lastStartedAt: history[0]?.startedAt ?? null,
       lastUpdatedAt: updatedAt,
       recentConclusions: completed.slice(0, 3).map((run) => run.conclusion),
       dead,
