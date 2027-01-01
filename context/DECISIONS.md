@@ -1890,3 +1890,7 @@ GitHub's browser can draw regular text on either of two pixel rows from the same
 ### D-S439.8 Keep review commits out of the public build ledger
 
 A commit that only records review evidence is not a change visitors can see. Listing it changed a reviewed page and voided the review. The ledger now skips those commits and dates each item by when its change was written.
+
+### D-S439.9 A session never waits for an owner sign-in
+
+Owner direction on January 1, 2027: stop requiring a sign-in before a session can finish. A session is complete when its authorized work is deployed to staging and production and the public checks pass. The production account check stays a separate open item that the owner runs when they choose. The release keeps its hold and is not recorded as accepted without that evidence. The check itself is unchanged.

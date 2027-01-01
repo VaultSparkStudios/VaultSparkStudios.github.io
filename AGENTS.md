@@ -128,7 +128,7 @@ Full decision: `vaultspark-studio-ops/docs/STUDIO_CANON.md` → CANON-008
 
 Use the existing scoped News or content path for eligible static updates. For a published application on hold, run `npm run release:verify` without an account. Keep the public result separate from the workflow outcome and any incomplete private check. See [release status](docs/RELEASE_STATUS.md).
 
-Keep production account attendance off by default. Do not open a personal sign-in window or request repeated sign-ins for routine edits, a retry, a verifier update or a status warning. Use existing authorized automated staging checks. An attended production check requires explicit selection for that release and a ready operator. Never collect, store or replay a person's login or codes. Changed identity, access and trust boundaries still need the applicable authenticated evidence.
+A session never waits for the owner to sign in. Once the authorized work is deployed and its public checks pass, close the session, list the open account check once and leave the release on hold. Keep production account attendance off by default. Do not open a personal sign-in window or request repeated sign-ins for routine edits, a retry, a verifier update or a status warning. Use existing authorized automated staging checks. An attended production check requires explicit selection for that release and a ready operator. Never collect, store or replay a person's login or codes. Changed identity, access and trust boundaries still need the applicable authenticated evidence.
 
 ## Public-safe constraint
 
