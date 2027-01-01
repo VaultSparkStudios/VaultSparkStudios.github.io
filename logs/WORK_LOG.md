@@ -1133,3 +1133,15 @@ The first News publication restored six compiled reports and preserved the two a
 [Session 438 verification](../audits/2026-12-31-S438.json)
 
 The closeout build on main stopped at step 179 of 578. The homepage, News page, public intelligence file and candidate revision differ from the reviewed visual and mobile evidence. The deployed release passed its own 578 steps. Preserve its receipts. The read-only public check passed for 92 account files. The original workflow failure remains visible.
+
+## Session 439 — December 31, 2026
+
+The Faith area is live on staging and production. It holds all 66 books and 31,103 verses of the World English Bible Classic, with search, a reading plan, citations, listening and open data files. Each verse has its own address. Both sites received content 83de180055 on application bf81f8159b.
+
+The first release also replaced six reports that describe the deployed application. The next News edition would have stopped. The second release restored the originals, and general content releases now leave them alone.
+
+An independent review found no reason to hold the release. It found three faults in the Bible tools, one in the staging tool and five smaller points. An address past the end of a chapter froze the page. All nine are fixed. New tests cover the reader in Chromium, Firefox and WebKit.
+
+The full local release check passed all 582 steps on the tested candidate. The published commit adds only automated data to it. A rehearsal of the next News edition against live production kept all 362 earlier content files. The same rehearsal had failed before the repair. The first live edition after the repair is due at 06:07 UTC on January 1.
+
+[Session 439 record](../audits/2026-12-31-S439.json)

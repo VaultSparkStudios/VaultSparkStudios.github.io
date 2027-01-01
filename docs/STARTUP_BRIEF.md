@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2027-01-01 (last closed Session 438; active/next Session 439) -->
-<!-- semantic-freshness: hash=df84fdc4dc9de14d next=439 silSession=438 silScore=863 handoff=438 tests=- -->
+<!-- generated-at: 2027-01-01 (last closed Session 439; active/next Session 440) -->
+<!-- semantic-freshness: hash=009f9d7af0fd6008 next=440 silSession=439 silScore=873 handoff=439 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 438 · active/next Session 439 · generated 2027-01-01.
+> **Fast-boot brief** — last closed Session 439 · active/next Session 440 · generated 2027-01-01.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,12 +15,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 439 · 2027-01-01 · FOUNDER MODE                         ║
+║  Session 440 · 2027-01-01 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S?) - WHAT SHIPPED ════════════════════════════╗
-║  The first News publication restored six compiled reports and p  ║
+║  The Faith area is live on staging and production. It holds all  ║
 ║  Tests  —                                                        ║
 ║  Deploy —                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -41,27 +41,27 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    863/1000   ████████████████████░░░░   86%                     ║
-║    SIL v3.0  ·  Avg3: 858.3  ·  Velocity 2→                      ║
+║    873/1000   ████████████████████░░░░   87%                     ║
+║    SIL v3.0  ·  Avg3: 865  ·  Velocity 5→                        ║
 ║    Last active: 1d  ·  Last closeout: 1d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
 ║    Dev Health        94    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Alignment         88    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Momentum          85    █████████░  ▆▆▆▆▆▆▆▆ →                ║
-║    Engagement        75    ████████░░  ▆▆▆▆▆▆▆▆ →                ║
-║    Process Qual      81    ████████░░  ▆▆▆▆▆▆▆▆ →                ║
+║    Alignment         92    █████████░  ▇▇▇▇▇▇▇▇ →                ║
+║    Momentum          90    █████████░  ▆▆▆▆▆▆▆▇ →                ║
+║    Engagement        76    ████████░░  ▆▆▆▆▆▆▆▆ →                ║
+║    Process Qual      79    ████████░░  ▆▆▆▆▆▆▆▆ →                ║
 ║    Coherence         90    █████████░  ········ →                ║
 ║    Security          86    █████████░  ········ →                ║
-║    Ecosystem         89    █████████░  ········ →                ║
+║    Ecosystem         91    █████████░  ········ →                ║
 ║    Capital           77    ████████░░  ········ →                ║
 ║    Automation        98    ██████████  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 438 ═══════════════════════════╗
+╔══ WHERE WE LEFT OFF  ·  Session 439 ═══════════════════════════╗
 ║  Shipped:  see LATEST_HANDOFF.md                                 ║
 ║  Tests:    Source UNVERIFIED: 173/570 steps; 1 failed;…          ║
 ║  Deploy:   current release UNVERIFIED                            ║
@@ -69,27 +69,27 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ⚠  ░░░░░░░░░░░░░░░░░░░░░░░░   UNMEASURED                        ║
-║     no session lock — agent identity unavailable, so there is…   ║
+║     no ledger measurement yet this session — a byte estimate…    ║
 ║     Verdict: UNMEASURED  ← re-run inside a locked session to…    ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠  Tests         Source UNVERIFIED: 173/570 steps; 1 failed;…   ║
-║  ✓  Velocity      2   ·  Debt: →                                 ║
+║  ✓  Velocity      5   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ✓  Context age   1d                                             ║
 ║  ✓  IGNIS         45385 FORGE  ·  2d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
+║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
-║  ✓  Entropy       0.177  (healthy)                               ║
+║  ✓  Entropy       0.184  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
+║  ✓  Revenue sig.  0d old (2026-12-31)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
-║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
-║  ⚠  Codex trust   local hooks/config not trusted                 ║
+║  ⛔  Doctor        13/17 (76%)  ·  2 failing                      ║
+║  ✓  Codex trust   trusted project active                         ║
 ║  ⚠  Canon adopt.  9/60 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -109,32 +109,32 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
-║  Velocity:   ▂▂▂▄  2→  (last 5 sessions)                         ║
+║  Velocity:   ▂▂▂▄  5→  (last 5 sessions)                         ║
 ║  Intent:     ?% achieved last 5                                  ║
 ║  Streak:     — (last intent not achieved)                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  861/1000  (↓2 vs current 863)                       ║
+║  Projected:  878/1000  (↑5 vs current 873)                       ║
 ║  All categories forecast stable or rising.                       ║
-║  Calibration: MAE 174.3 over last 10 forecasts                   ║
+║  Calibration: MAE 81.6 over last 10 forecasts                    ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Check the next application candidate again  ║
-║        Check the next application candidate against its own des  ║
+║   96  [PRODUCT]      Teach the public release check about gener  ║
+║        Teach the public release check about general content rel  ║
 ║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Before the next website build reaches the   ║
-║        Before the next website build reaches the News publisher  ║
+║   93  [PRODUCT]      Link a chapter to its film when an episode  ║
+║        Link a chapter to its film when an episode is released.   ║
 ║                                                                  ║
-║   90  [PRODUCT]      Check the mobile status page’s service ind  ║
-║        Check the mobile status page’s service indicator against  ║
+║   87  [PRODUCT]      Write context/RUN_RECIPE.json so the stand  ║
+║        Write context/RUN_RECIPE.json so the standard project ch  ║
 ║                                                                  ║
-║   87  [PRODUCT]      Review the two development dependency aler  ║
-║        Review the two development dependency alerts for ws in t  ║
+║   86  [REVENUE]      Reduce the tracked review images. They slo  ║
+║        Reduce the tracked review images. They slow every GitHub  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 438 · active/next Session 439 · 2027-01-01*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 439 · active/next Session 440 · 2027-01-01*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

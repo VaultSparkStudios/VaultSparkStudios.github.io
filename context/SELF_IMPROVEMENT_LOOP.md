@@ -8,12 +8,12 @@ Entries below are append-only. Rolling Status header is overwritten each closeou
 
 <!-- rolling-status-start -->
 ## Rolling Status (auto-updated each closeout)
-Sparkline (last 5): ▁▃▅▇█ | 839 · 847 · 853 · 859 · 863
-Avgs — 3: 858.3 | 5: 852.2 | 10: 844 | 25: 855.7 | All 59 scored sessions on the 1,000-point scale: 903.4
-Velocity: 2 | Debt: →
+Sparkline (last 5): ▁▃▄▅█ | 847 · 853 · 859 · 863 · 873
+Avgs — 3: 865 | 5: 859 | 10: 848.4 | 25: 853.1 | All 60 scored sessions on the 1,000-point scale: 902.9
+Velocity: 5 | Debt: →
 Momentum runway: N/A | Intent rate: N/A
-Last session: 2026-12-31 | Session 438 | Total: 863/1000
-  └ Both environments kept the application evidence through News publishing.
+Last session: 2026-12-31 | Session 439 | Total: 873/1000
+  └ The full Bible is live in the Faith area, with an address for every verse.
 <!-- rolling-status-end -->
 
 > Older entries through S401 live verbatim in `context/archive/SIL_S1-S401.md` (exact committed pre-rotation snapshot). Recent complete entries follow.
@@ -3041,3 +3041,34 @@ Both public outcomes passed. Velocity was two. Debt was unchanged. The rolling v
 1. Verify the current file inventory when the application baseline changes. Added to the task board.
 2. Check the mobile status indicator separately from the identity endpoints. Added to the task board.
 3. Consider linking to the last verified News receipt from the release diagnostic.
+
+## Session 439 — December 31, 2026
+
+**Total:** 873/1000
+
+| Category | Score |
+|---|---|
+| Dev Health | 94 |
+| Creative Alignment | 92 |
+| Momentum | 90 |
+| Engagement | 76 |
+| Process Quality | 79 |
+| Cross-Repo Coherence | 90 |
+| Security Posture | 86 |
+| Ecosystem Integration | 91 |
+| Capital Efficiency | 77 |
+| Automation Coverage | 98 |
+
+**Review**
+
+Creative Alignment rose four points and Momentum five for the Faith area, which went from an idea to a verified release in one session. Ecosystem Integration rose two for open data that other sites and agents can use. Engagement rose one for new reasons to return. No visitor data exists yet. Process Quality fell two. The first release replaced six protected reports, one reader fault could freeze a page, and both were found after release. One check was first reported as passed when it had failed.
+
+**Intent outcome**
+
+All five audit items shipped, along with the owner's request for the Bible. Velocity was five. Debt was unchanged.
+
+**Brainstorm**
+
+1. Teach the public release check about general content releases. Added to the task board.
+2. Link a chapter to its film when an episode is released. Added to the task board.
+3. Serve the Bible data from its own address so heavy use cannot affect the website.

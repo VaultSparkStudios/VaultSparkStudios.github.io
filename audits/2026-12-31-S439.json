@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.3",
+  "session": 439,
+  "date": "2026-12-31",
+  "agent": "claude-code",
+  "kind": "Faith area and content release repair",
+  "selectedAudit": "docs/AUDIT_2026-12-31-S439.json",
+  "candidate": "83de180055d32c70c411826c9370f3c68a7564e1",
+  "testedCandidate": "12521e698f6894b3b845c783d20f4fb31058ff97",
+  "tag": "release-s439-reader-83de180",
+  "application": "bf81f8159b8e6f1baffa59b7838b150e277476a5",
+  "releases": [
+    {
+      "content": "3a1cfffdcb4e5a51f24e3272f00e8984edc3ebe6",
+      "productionRun": 53077685134,
+      "outcome": "published",
+      "defect": "Replaced six application reports."
+    },
+    {
+      "content": "6aa78b8002827d7a022594ddaad0f6dffcf988fb",
+      "productionRun": 53082295925,
+      "outcome": "published",
+      "repaired": "Six application reports on production and staging."
+    },
+    {
+      "content": "83de180055d32c70c411826c9370f3c68a7564e1",
+      "productionRun": 53088883009,
+      "outcome": "published"
+    }
+  ],
+  "evidence": {
+    "scripture": {
+      "books": 66,
+      "verses": 31103,
+      "liveFilesRead": 141,
+      "different": 0
+    },
+    "gate": {
+      "head": "12521e698f6894b3b845c783d20f4fb31058ff97",
+      "steps": 582,
+      "passed": 582
+    },
+    "visualReview": {
+      "images": 112,
+      "themes": 7
+    },
+    "mobileChecks": 215,
+    "hostedBrowserRun": {
+      "run": 53089192445,
+      "passed": 820,
+      "failed": 1,
+      "flaky": 2,
+      "skipped": 48,
+      "cause": "The hosted browser run on the release tag passed 820 tests and failed one. The approved Games image contains an older News headline, so the page itself is not at fault. Its project check stopped at step 179, because automated data reached main after the sealed candidate."
+    },
+    "newsRehearsal": "The retention step passed locally against live production after the second release. It had failed before.",
+    "news": "A rehearsal of the next News edition against live production kept all 362 earlier content files. The same rehearsal had failed before the repair. The first live edition after the repair is due at 06:07 UTC on January 1."
+  },
+  "review": {
+    "verdict": "fix",
+    "findings": 9,
+    "fixed": 9,
+    "blockingRelease": 0
+  },
+  "scores": {
+    "devHealth": 94,
+    "creativeAlignment": 92,
+    "momentum": 90,
+    "engagement": 76,
+    "processQuality": 79,
+    "crossRepoCoherence": 90,
+    "securityPosture": 86,
+    "ecosystemIntegration": 91,
+    "capitalEfficiency": 77,
+    "automationCoverage": 98
+  },
+  "total": 873,
+  "previousTotal": 863,
+  "openItems": [
+    "Production account verification is still incomplete from Session 438. Keep the account hold and the recovery site.",
+    "The public release check still exits 1. It cannot read a general content release, and it expects a News edition. The sitemaps agree on all 521 addresses, and every Faith file was compared directly."
+  ]
+}

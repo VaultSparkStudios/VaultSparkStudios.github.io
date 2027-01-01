@@ -42,3 +42,5 @@ Historical S370 acceptance: production `ee8db4f7f`, Pages `37807641227`; see [S3
 - [S427](S427.md) — exact staged application, production account gate, signup measurement boundary, Ignition threshold, and verified Desk ledger headroom.
 
 - [S428](S428.md) — Desk publication, staging and sign-in verification.
+
+- [S439](S439.md) — Faith area with the full Bible, stable verse addresses, and protection for application reports.

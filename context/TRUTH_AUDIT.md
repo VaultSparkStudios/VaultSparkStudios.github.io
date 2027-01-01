@@ -1,3 +1,13 @@
+## Faith release on December 31, 2026 — Session 439
+
+The Faith area matches Git on both sites: 141 files read, none different. The first release also replaced six reports that describe the deployed application. The next News edition would have stopped. The second release restored the originals, and general content releases now leave them alone.
+
+One statement made during the session was wrong. The public release check was first reported as passed, and it had exited 1.
+
+The public release check still exits 1. It cannot read a general content release, and it expects a News edition. The sitemaps agree on all 521 addresses, and every Faith file was compared directly.
+
+[Session 439 record](../audits/2026-12-31-S439.json)
+
 ## Website and News on December 31, 2026 — Session 438
 
 The first News publication restored six compiled reports and preserved the two account records. All eight matched the expected files on staging, Pages and the public site. The new edition preserved 657 of 658 files byte for byte. The freshness record advanced one day. Both sitemaps still listed the same 447 addresses. Application bf81f8159b is live on staging and production. Both account journeys passed on staging. Production passed the member check. The investor check failed during the second response header check after sign-in. The next News release, ac583a9336, kept the new evidence intact across 624 News paths. The public and staging sitemaps agree on all 448 addresses.

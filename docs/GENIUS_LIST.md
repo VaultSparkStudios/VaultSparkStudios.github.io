@@ -1,4 +1,4 @@
-# Genius Hit List — Session 438
+# Genius Hit List — Session 439
 
 Generated: 2027-01-01
 Project: `VaultSparkStudios.github.io`
@@ -6,11 +6,11 @@ Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and
 
 ## Score Summary
 
-- Overall opportunity pressure: **81/100**
+- Overall opportunity pressure: **82/100**
 - Health: **yellow**
-- Current SIL: **863/1000**
+- Current SIL: **873/1000**
 - CI health: **check gh run list**
-- Current focus: Keep published application reports intact when News updates the site.
+- Current focus: Keep the Faith area accurate and its verse addresses stable.
 
 ## Strategic Read
 
@@ -22,10 +22,10 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [PRODUCT] Check the next application candidate against its own desktop and mobi…
+#### 1. [PRODUCT] Teach the public release check about general content releases. It und…
 Final score: **96**
-Check the next application candidate against its own desktop and mobile review. The later main build stopped at step 179.
-Why it matters: Check the next application candidate against its own desktop and mobil is open, local, and unblocked — can ship this session.
+[SIL] Teach the public release check about general content releases. It understands only News editions today.
+Why it matters: Teach the public release check about general content releases. It unde is open, local, and unblocked — can ship this session.
 
 #### 2. [VERIFY] Post-push CI confirmation
 Final score: **96**
@@ -34,61 +34,59 @@ Why it matters: The current implementation is only complete once the remote brow
 
 First command: `gh run list --limit 10`
 
-#### 3. [PRODUCT] Before the next website build reaches the News publisher, compare the…
+#### 3. [PRODUCT] Link a chapter to its film when an episode is released.
 Final score: **93**
-[SIL] Before the next website build reaches the News publisher, compare the deployed files with the latest reviewed inventory. Exercise the first edition and the following edition.
-Why it matters: Before the next website build reaches the News publisher, compare the  is open, local, and unblocked — can ship this session.
+[SIL] Link a chapter to its film when an episode is released.
+Why it matters: Link a chapter to its film when an episode is released. is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Check the mobile status page’s service indicator against the staging …
-Final score: **90**
-[SIL] Check the mobile status page’s service indicator against the staging data service and report the result separately from the website sign-in check.
-Why it matters: Check the mobile status page’s service indicator against the staging d is open, local, and unblocked — can ship this session.
+#### 4. [PRODUCT] Write context/RUN_RECIPE.json so the standard project check can run.
+Final score: **87**
+Write context/RUN_RECIPE.json so the standard project check can run.
+Why it matters: Write context/RUN_RECIPE.json so the standard project check can run. is open, local, and unblocked — can ship this session.
 
 ### NEXT
 
-#### 1. [PRODUCT] Review the two development dependency alerts for ws in the existing d…
-Final score: **87**
-Review the two development dependency alerts for ws in the existing dependency review. The deployed archive contains no copy of the package.
-Why it matters: Review the two development dependency alerts for ws in the existing de is open, local, and unblocked — can ship this session.
+#### 1. [REVENUE] Reduce the tracked review images. They slow every GitHub checkout.
+Final score: **86**
+Reduce the tracked review images. They slow every GitHub checkout.
+Why it matters: Reduce the tracked review images. They slow every GitHub checkout. is on the direct checkout path; unblocking it can activate income without building new features.
 
-#### 2. [PRODUCT] Preserve the account hold and recovery site until the investor check …
+#### 2. [PRODUCT] Keep the live News headline out of the approved screenshots. The host…
 Final score: **84**
-Preserve the account hold and recovery site until the investor check and finalization have real evidence. Do not repeat personal sign-ins for routine changes.
-Why it matters: Preserve the account hold and recovery site until the investor check a is open, local, and unblocked — can ship this session.
+Keep the live News headline out of the approved screenshots. The hosted browser run failed on one Games image for that reason.
+Why it matters: Keep the live News headline out of the approved screenshots. The hoste is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Review the readability of the phone Feedback panel over busy backgrou…
+#### 3. [PRODUCT] Remove the old prefetch step from the daily note workflow. The new wr…
 Final score: **81**
-Review the readability of the phone Feedback panel over busy backgrounds. Preserve its tap clearance and keyboard behavior.
-Why it matters: Review the readability of the phone Feedback panel over busy backgroun is open, local, and unblocked — can ship this session.
+Remove the old prefetch step from the daily note workflow. The new writer does not use it.
+Why it matters: Remove the old prefetch step from the daily note workflow. The new wri is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Follow-up: the production account check allows one browser window per…
+#### 4. [PRODUCT] Replace the three leaderboard reads on each page view with one shared…
+Final score: **78**
+Replace the three leaderboard reads on each page view with one shared snapshot. Studio Ops asked for this on December 15. It needs an application release.
+Why it matters: Replace the three leaderboard reads on each page view with one shared  is open, local, and unblocked — can ship this session.
+
+#### 5. [PRODUCT] Check the next application candidate against its own desktop and mobi…
 Final score: **75**
-Follow-up: the production account check allows one browser window per hosted run. A window that closes early costs a second production deployment. Allow a restart when no sign-in was observed.
-Why it matters: Follow-up: the production account check allows one browser window per  is open, local, and unblocked — can ship this session.
-
-#### 5. [PRODUCT] Document the exact date-sensitive inputs before treating a UTC day ch…
-Final score: **72**
-Document the exact date-sensitive inputs before treating a UTC day change as a reason to repeat the whole release.
-Why it matters: Document the exact date-sensitive inputs before treating a UTC day cha is open, local, and unblocked — can ship this session.
+Check the next application candidate against its own desktop and mobile review. The later main build stopped at step 179.
+Why it matters: Check the next application candidate against its own desktop and mobil is open, local, and unblocked — can ship this session.
 
 ### LATER
 
-#### 1. [PRODUCT] scripts/stage-test-account-signin.mjs idles after finishing (a child …
+#### 1. [PRODUCT] Before the next website build reaches the News publisher, compare the…
+Final score: **72**
+[SIL] Before the next website build reaches the News publisher, compare the deployed files with the latest reviewed inventory. Exercise the first edition and the following edition.
+Why it matters: Before the next website build reaches the News publisher, compare the  is open, local, and unblocked — can ship this session.
+
+#### 2. [PRODUCT] Check the mobile status page’s service indicator against the staging …
 Final score: **69**
-scripts/stage-test-account-signin.mjs idles after finishing (a child keeps stdin open).
-Why it matters: scripts/stage-test-account-signin.mjs idles after finishing (a child k is open, local, and unblocked — can ship this session.
+[SIL] Check the mobile status page’s service indicator against the staging data service and report the result separately from the website sign-in check.
+Why it matters: Check the mobile status page’s service indicator against the staging d is open, local, and unblocked — can ship this session.
 
-#### 2. [VERIFY] Make a no-story edition report its actual outcome. Verify the editor,…
-Final score: **68**
-[SIL] Make a no-story edition report its actual outcome. Verify the editor, art backlog and delivery queue separately.
-Why it matters: Make a no-story edition report its actual outcome. Verify the editor,  is a 438-session-old carry-forward; verify or close it so it stops polluting the hit list.
-
-First command: `npm run build:check`
-
-#### 3. [PRODUCT] The hosted release ceremony names no failing browser test and keeps n…
-Final score: **63**
-The hosted release ceremony names no failing browser test and keeps no report; add both.
-Why it matters: The hosted release ceremony names no failing browser test and keeps no is open, local, and unblocked — can ship this session.
+#### 3. [PRODUCT] Review the two development dependency alerts for ws in the existing d…
+Final score: **66**
+Review the two development dependency alerts for ws in the existing dependency review. The deployed archive contains no copy of the package.
+Why it matters: Review the two development dependency alerts for ws in the existing de is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -134,18 +132,18 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 
 ## Recommended Build Order
 
-1. Check the next application candidate against its own desktop and mobi…
+1. Teach the public release check about general content releases. It und…
 2. Post-push CI confirmation
-3. Before the next website build reaches the News publisher, compare the…
-4. Check the mobile status page’s service indicator against the staging …
-5. Review the two development dependency alerts for ws in the existing d…
-6. Preserve the account hold and recovery site until the investor check …
-7. Review the readability of the phone Feedback panel over busy backgrou…
-8. Follow-up: the production account check allows one browser window per…
-9. Document the exact date-sensitive inputs before treating a UTC day ch…
-10. scripts/stage-test-account-signin.mjs idles after finishing (a child …
-11. Make a no-story edition report its actual outcome. Verify the editor,…
-12. The hosted release ceremony names no failing browser test and keeps n…
+3. Link a chapter to its film when an episode is released.
+4. Write context/RUN_RECIPE.json so the standard project check can run.
+5. Reduce the tracked review images. They slow every GitHub checkout.
+6. Keep the live News headline out of the approved screenshots. The host…
+7. Remove the old prefetch step from the daily note workflow. The new wr…
+8. Replace the three leaderboard reads on each page view with one shared…
+9. Check the next application candidate against its own desktop and mobi…
+10. Before the next website build reaches the News publisher, compare the…
+11. Check the mobile status page’s service indicator against the staging …
+12. Review the two development dependency alerts for ws in the existing d…
 
 ## Best Immediate Move
 

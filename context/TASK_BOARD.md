@@ -1,3 +1,19 @@
+## Current work after Session 439
+
+- [x] Host all 66 books with an address for every verse, search, a reading plan, citations and open data.
+- [x] Fix the nine findings from the independent review and add browser tests.
+- [x] Keep the six application reports through general content releases and restore the originals on production and staging.
+- [x] Prepare staging content for the staging data service.
+- [x] Restart the daily note on the Dispatches page.
+- [ ] [SIL] Teach the public release check about general content releases. It understands only News editions today.
+- [x] Run the reader tests in Chromium, Firefox and WebKit.
+- [ ] [SIL] Link a chapter to its film when an episode is released.
+- [ ] Replace the three leaderboard reads on each page view with one shared snapshot. Studio Ops asked for this on December 15. It needs an application release.
+- [ ] Write `context/RUN_RECIPE.json` so the standard project check can run.
+- [ ] Keep the live News headline out of the approved screenshots. The hosted browser run failed on one Games image for that reason.
+- [ ] Remove the old prefetch step from the daily note workflow. The new writer does not use it.
+- [ ] Reduce the tracked review images. They slow every GitHub checkout.
+
 ## Current work after Session 438
 
 - [ ] Check the next application candidate against its own desktop and mobile review. The later main build stopped at step 179.
