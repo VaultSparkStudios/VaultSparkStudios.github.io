@@ -34,9 +34,15 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const IS_DIRECT_RUN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const IS_DIRECT_RUN = (import.meta.main ?? (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)));
 
 const args = process.argv.slice(2);
+// S473 review: this file is delivered to other repositories on its own and run by their CI, so it
+// answers help itself and imports nothing from this repository.
+if (IS_DIRECT_RUN && (args.includes('--help') || args.includes('-h'))) {
+  console.log('Usage: node scripts/validate-brief-format.mjs [<path>] [--json] [--stdin]\nChecks that a startup brief has the canonical blocks. Exit 0 conformant, 1 drift, 2 file missing.\n\nNo action taken (--help is inert by design · D-S281.1).');
+  process.exit(0);
+}
 const JSON_MODE = args.includes('--json');
 const STDIN_MODE = args.includes('--stdin');
 const positional = args.filter((a) => !a.startsWith('--'));

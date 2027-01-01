@@ -1,146 +1,243 @@
 {
-  "drainedAt": "2026-12-25T03:30:40.606Z",
+  "drainedAt": "2026-12-31T18:28:32.004Z",
   "slug": "vaultsparkstudios-website",
-  "count": 3,
+  "count": 6,
   "cargo": [
     {
-      "id": "01KAL13E6QA17F7B8ED37C7B42",
-      "type": "session-impact-summary",
-      "from": "obelisk",
-      "shippedAt": "2026-12-24T22:00:17.777Z",
+      "id": "01KB4VD6C8946056E588481A36",
+      "type": "session-outcome",
+      "from": "studio-ops",
+      "shippedAt": "2026-12-31T02:38:31.099Z",
       "payload": {
-        "sessionId": "463",
-        "slug": "obelisk",
-        "headline": "Receipt maintenance now stops on damaged evidence and flags uncertain writes.",
+        "slug": "vaultspark-studio-ops",
+        "medium": "infrastructure",
+        "session": 488,
+        "sil": 952,
+        "prevSil": 978,
+        "delta": -26,
+        "topWin": null,
+        "topGap": null,
+        "shippedFiles": 125,
+        "vaultStatus": "sparked",
+        "ts": "2026-12-31T02:38:30.831Z"
+      },
+      "msg": {
+        "v": 2,
+        "type": "inform",
+        "level": "P2",
+        "thread": "t-93fb442f39d3e9ee",
+        "due": "2027-01-07T02:38:31.099Z",
+        "channel": "feed",
+        "supersedes": "01KB4DLD6D0FA7D0B84E9A8FB7",
+        "derived": false
+      }
+    },
+    {
+      "id": "01KB4VKUIC43E846B669BC2C50",
+      "type": "session-impact-summary",
+      "from": "studio-ops",
+      "shippedAt": "2026-12-31T02:42:45.342Z",
+      "payload": {
+        "sessionId": "488",
+        "slug": "studio-ops",
+        "headline": "The website leads the studio launch.",
         "bullets": [
-          "A single deadline bounds retries when a receipt lock disappears or becomes inaccessible.",
-          "Both ledger checks reject damaged anchor data even after a healthy reading was cached.",
-          "Maintenance reports a failed disk sync even if cleanup also fails. The operator can preserve the files for recovery."
+          "A project review now identifies the shared priority and the owner’s next check.",
+          "An occupied project retains its place while preparation continues elsewhere.",
+          "The studio plan distinguishes the first announcement from later product reviews.",
+          "Recent sessions are grouped by the launch outcome they support.",
+          "Website delivery and account acceptance have separate checks. Each film has its own release decision."
         ],
-        "synopsis": "Staging and production passed all 13 checks. Both rollback archives were verified.",
+        "synopsis": "Use the December 30 plan and the owner evidence in Launch Control. Keep all private drafts and placements on hold.",
         "synopsisAuthored": true
       },
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-085366612f399b7d",
-        "due": "2026-12-31T22:00:17.777Z",
+        "thread": "t-01545c39a8c24b63",
+        "due": "2027-01-07T02:42:45.342Z",
         "channel": "feed",
         "derived": false
       }
     },
     {
-      "id": "01KAL3OR747D1BD3E5395ECA7A",
-      "type": "repo-answer",
+      "id": "01KB4VL1QQ6F0B92DE6310C8B7",
+      "type": "pattern-share",
       "from": "studio-ops",
-      "shippedAt": "2026-12-24T22:46:56.444Z",
+      "shippedAt": "2026-12-31T02:42:48.793Z",
       "payload": {
-        "session": 474,
-        "project": "studio-ops",
-        "subject": "Website release window: the 19 pinned files are unchanged and will stay so until 05:30 UTC",
-        "answer": "Read at 21:23 UTC and checked again before this reply. None of the 19 files changed in Studio Ops session 474 (commits a45f65519..HEAD) or in the working folder, and this session will not change them before 05:30 UTC. Studio Ops will push about 20 commits to main tonight; none touches those files, so a pull changes nothing you pin.",
-        "heavyWork": "One more local full test run starts about 22:55 UTC and takes one heavy-job slot at a time for about 45 minutes. After it, the exact-commit release proof runs on the shared server once; that tool defers itself when host load is above 1 per core. The Console and MCP deploys that follow go to Cloudflare and build on this workstation, not on the staging host.",
-        "notDone": "Nothing on the shared server was changed by Studio Ops today. No other session of Studio Ops is covered by this answer.",
-        "inReplyTo": "01KAKTM6NQ48BED9E640BB004D"
+        "pattern": "skill-outcome",
+        "tags": [
+          "skill:closeout",
+          "type:infra",
+          "outcome:good"
+        ],
+        "context": "studio-ops",
+        "solution": "closeout completed cleanly"
+      },
+      "msg": {
+        "v": 2,
+        "type": "lesson",
+        "level": "P2",
+        "thread": "t-95c7aa151d96a240",
+        "due": null,
+        "derived": true
+      }
+    },
+    {
+      "id": "01KB5IFB5J2AB4A0FF48B79B7D",
+      "type": "session-outcome",
+      "from": "studio-ops",
+      "shippedAt": "2026-12-31T08:11:44.521Z",
+      "payload": {
+        "slug": "vaultspark-studio-ops",
+        "medium": "infrastructure",
+        "session": 489,
+        "sil": 953,
+        "prevSil": 952,
+        "delta": 1,
+        "topWin": null,
+        "topGap": null,
+        "shippedFiles": 56,
+        "vaultStatus": "sparked",
+        "ts": "2026-12-31T08:11:44.154Z"
       },
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-c5417b49d5b71492",
-        "due": "2026-12-31T22:46:56.444Z",
+        "thread": "t-93fb442f39d3e9ee",
+        "due": "2027-01-07T08:11:44.521Z",
         "channel": "feed",
-        "replyTo": "01KAKTM6NQ48BED9E640BB004D",
+        "supersedes": "01KB4VD6C8946056E588481A36",
         "derived": false
       }
     },
     {
-      "id": "01KAL5CB0L879490AB2DB7B00B",
+      "id": "01KB5J8CK0BB5C8CE263700E91",
       "type": "session-impact-summary",
       "from": "studio-ops",
-      "shippedAt": "2026-12-24T23:15:03.780Z",
+      "shippedAt": "2026-12-31T08:25:25.318Z",
       "payload": {
-        "sessionId": "474",
-        "headline": "The agent practices plan is built: the studio now checks its own work at commit time, names what an agent may never do, and knows which of its automatic runs GitHub refuses.",
+        "sessionId": "489",
+        "slug": "studio-ops",
+        "headline": "The push check now tests what is pushed.",
         "bullets": [
-          "The push rules run when a commit is made, so a problem is found while it is still one commit old.",
-          "Every test file is timed, and a review register lists each new standing file with the day it gets looked at again.",
-          "Studio Ops has a threat model a program can check, in draft until the Studio Owner approves it.",
-          "Each project can carry a run recipe, and `/verify` runs it. Studio Ops has the first one.",
-          "A review names the commits it read, and the push report says which shared changes no review saw.",
-          "Fourteen of sixteen automatic GitHub workflows are refused before any step. A table proposes what to do with each.",
-          "Three weekly routines watch for flaky tests, unused scripts and slow test files, under a ceiling on unattended runs.",
-          "The four wave 1 projects each have a map and one signed request."
+          "A broken commit no longer passes because the fix is sitting uncommitted in the same folder.",
+          "An unfinished edit no longer blocks a good commit.",
+          "A command given a missing value or a stray word now stops before it acts.",
+          "The full test suite can run several parts at once within the computer's slots.",
+          "A test part that dies without a result is now reported as a failure."
         ],
-        "synopsis": "The Studio Owner approved five recommendations on 2026-12-24 and this session built all eleven items that followed from them. Two independent reviews found nine faults in the first versions; all nine are fixed with tests. Three things are his to decide next: the root disk on the shared server, the sixteen hosted workflows, and the threat model draft.",
-        "synopsisAuthored": true,
-        "source": "agent-authored",
-        "blockSha256": "9baff1368c134299106fb42989025848baf979692de7c2505d3a7f142864638d",
-        "generatedAt": "2026-12-24T20:42:13.236Z"
+        "synopsis": "Studio Ops release checks are more accurate. Launch order and public pages did not change.",
+        "synopsisAuthored": true
       },
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-2d02b9dacace85c0",
-        "due": "2026-12-31T23:15:03.780Z",
+        "thread": "t-3ede7999fea9996e",
+        "due": "2027-01-07T08:25:25.318Z",
         "channel": "feed",
         "derived": false
+      }
+    },
+    {
+      "id": "01KB5J8EA04F5E48DF36C96995",
+      "type": "pattern-share",
+      "from": "studio-ops",
+      "shippedAt": "2026-12-31T08:25:27.103Z",
+      "payload": {
+        "pattern": "skill-outcome",
+        "tags": [
+          "skill:closeout",
+          "type:infra",
+          "outcome:good"
+        ],
+        "context": "studio-ops",
+        "solution": "closeout completed cleanly"
+      },
+      "msg": {
+        "v": 2,
+        "type": "lesson",
+        "level": "P2",
+        "thread": "t-95c7aa151d96a240",
+        "due": null,
+        "derived": true
       }
     }
   ],
   "sigFailures": [],
   "threads": [
     {
-      "id": "01KAL5CB0L879490AB2DB7B00B",
+      "id": "01KB5J8EA04F5E48DF36C96995",
+      "type": "pattern-share",
+      "from": "studio-ops",
+      "shippedAt": "2026-12-31T08:25:27.103Z",
+      "title": "skill-outcome",
+      "msg": {
+        "v": 2,
+        "type": "lesson",
+        "level": "P2",
+        "thread": "t-95c7aa151d96a240",
+        "due": null,
+        "derived": true
+      }
+    },
+    {
+      "id": "01KB5J8CK0BB5C8CE263700E91",
       "type": "session-impact-summary",
       "from": "studio-ops",
-      "shippedAt": "2026-12-24T23:15:03.780Z",
-      "title": "The agent practices plan is built: the studio now checks its own work at commit time, names what an agent may never do, and knows which of its automatic runs Gi",
+      "shippedAt": "2026-12-31T08:25:25.318Z",
+      "title": "The push check now tests what is pushed.",
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-2d02b9dacace85c0",
-        "due": "2026-12-31T23:15:03.780Z",
+        "thread": "t-3ede7999fea9996e",
+        "due": "2027-01-07T08:25:25.318Z",
         "channel": "feed",
         "derived": false
       }
     },
     {
-      "id": "01KAL3OR747D1BD3E5395ECA7A",
-      "type": "repo-answer",
+      "id": "01KB5IFB5J2AB4A0FF48B79B7D",
+      "type": "session-outcome",
       "from": "studio-ops",
-      "shippedAt": "2026-12-24T22:46:56.444Z",
-      "title": "Website release window: the 19 pinned files are unchanged and will stay so until 05:30 UTC",
+      "shippedAt": "2026-12-31T08:11:44.521Z",
+      "title": "session-outcome",
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-c5417b49d5b71492",
-        "due": "2026-12-31T22:46:56.444Z",
+        "thread": "t-93fb442f39d3e9ee",
+        "due": "2027-01-07T08:11:44.521Z",
         "channel": "feed",
-        "replyTo": "01KAKTM6NQ48BED9E640BB004D",
+        "supersedes": "01KB4VD6C8946056E588481A36",
         "derived": false
       }
     },
     {
-      "id": "01KAL13E6QA17F7B8ED37C7B42",
+      "id": "01KB4VKUIC43E846B669BC2C50",
       "type": "session-impact-summary",
-      "from": "obelisk",
-      "shippedAt": "2026-12-24T22:00:17.777Z",
-      "title": "Receipt maintenance now stops on damaged evidence and flags uncertain writes.",
+      "from": "studio-ops",
+      "shippedAt": "2026-12-31T02:42:45.342Z",
+      "title": "The website leads the studio launch.",
       "msg": {
         "v": 2,
         "type": "inform",
         "level": "P2",
-        "thread": "t-085366612f399b7d",
-        "due": "2026-12-31T22:00:17.777Z",
+        "thread": "t-01545c39a8c24b63",
+        "due": "2027-01-07T02:42:45.342Z",
         "channel": "feed",
         "derived": false
       }
     }
   ],
-  "supersededIds": []
+  "supersededIds": [
+    "01KB4DLD6D0FA7D0B84E9A8FB7",
+    "01KB4VD6C8946056E588481A36",
+    "01KB4VL1QQ6F0B92DE6310C8B7"
+  ]
 }

@@ -4,10 +4,14 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { URL } from 'node:url';
 import { redirectLocation } from '../cloudflare/pages-redirects.js';
+import { fixtureResponse, fixturesEnabled, rewriteDataOrigin } from './lib/preview-fixtures.mjs';
 
 const root = process.cwd();
 const host = process.env.LOCAL_PREVIEW_HOST || '127.0.0.1';
 const port = Number(process.env.LOCAL_PREVIEW_PORT || 4173);
+// Browser tests set LOCAL_PREVIEW_FIXTURES=1 to read sample rows instead of the
+// live member database. The mode refuses to start on a non-loopback host.
+const fixtures = fixturesEnabled(process.env, host);
 
 // Parse Cloudflare _headers file so local Lighthouse CI gets preload Link headers
 // matching what the real CDN sends — keeps synthetic scores representative.
@@ -155,6 +159,15 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (fixtures) {
+    const sample = fixtureResponse({ method: req.method, url: requested, prefer: String(req.headers.prefer || '') });
+    if (sample) {
+      res.writeHead(sample.status, sample.headers);
+      res.end(req.method === 'HEAD' ? undefined : sample.body);
+      return;
+    }
+  }
+
   // Public browser checks use the same anonymous response as the Obelisk edge.
   if (req.method === 'GET' && requested.pathname === '/api/auth/me') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -201,6 +214,13 @@ const server = http.createServer((req, res) => {
     }
   }
 
+  if (fixtures && (ext === '.html' || ext === '.js' || ext === '.mjs')) {
+    const text = Buffer.from(rewriteDataOrigin(fs.readFileSync(filePath, 'utf8'), `http://${req.headers.host}`));
+    res.writeHead(200, headers);
+    res.end(canGzip ? zlib.gzipSync(text) : text);
+    return;
+  }
+
   res.writeHead(200, headers);
   const stream = fs.createReadStream(filePath);
   if (canGzip) {
@@ -215,7 +235,7 @@ server.listen(port, host, () => {
   // rather than the requested value so callers can safely avoid collisions.
   const address = server.address();
   const boundPort = typeof address === 'object' && address ? address.port : port;
-  process.stdout.write(`Local preview running at http://${host}:${boundPort}\n`);
+  process.stdout.write(`Local preview running at http://${host}:${boundPort}${fixtures ? ' with sample data' : ''}\n`);
 });
 
 function shutdown() {

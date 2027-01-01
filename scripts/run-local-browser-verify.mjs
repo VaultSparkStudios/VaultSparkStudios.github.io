@@ -185,7 +185,7 @@ async function main() {
 
   const server = spawn('node', ['scripts/local-preview-server.mjs'], {
     cwd: process.cwd(),
-    env: { ...process.env, LOCAL_PREVIEW_HOST: host, LOCAL_PREVIEW_PORT: port },
+    env: { LOCAL_PREVIEW_FIXTURES: '1', ...process.env, LOCAL_PREVIEW_HOST: host, LOCAL_PREVIEW_PORT: port },
     stdio: ['ignore', 'pipe', 'pipe'],
     shell: false,
   });

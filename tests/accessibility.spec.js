@@ -66,6 +66,11 @@ test.describe('Accessibility — axe-core scans', () => {
     // /vaultsparked/ → /membership/#tiers (redirect stub)
     // /join/ → /vault-member/#register (redirect stub)
     { name: 'Search',          path: '/search/' },
+    { name: 'Faith',           path: '/faith/' },
+    { name: 'Bible search',    path: '/faith/bible/?q=living+water' },
+    { name: 'Bible reader',    path: '/faith/bible/jude/#1-3' },
+    { name: 'Reading plan',    path: '/faith/plan/' },
+    { name: 'Use this text',   path: '/faith/use/' },
     { name: 'News desk',       path: '/news/' },
     { name: 'News lead story', path: '/news/2026-08-07/frontier-access-becomes-research-infrastructure/' },
     { name: 'News quiet story', path: '/news/2026-08-07/agent-control-becomes-operations-discipline/' },

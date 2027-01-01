@@ -77,6 +77,7 @@ export const PUBLIC_DATA_ARTIFACTS = Object.freeze([
   'data/promotion-history.ndjson', // named as `source` by the public feed api/worker-route-history.json
   'data/uptime-history.ndjson', // named as `source` by the public feed api/worker-route-history.json
   'data/stats-surface.json', // byte-identical twin of stats.json above; one generator writes both
+  'journal/dispatches/feed.xml', // S439: the RSS file that /journal/dispatches/ tells readers to subscribe to
 ]);
 
 /**
@@ -92,6 +93,10 @@ export function publicDataAnchorFindings(root = ROOT) {
     if (!routeHistory || !routeHistory.toString('utf8').includes(`"source": "${ledger}"`)) {
       findings.push(`${ledger} is no longer named as a source by api/worker-route-history.json`);
     }
+  }
+  const dispatches = read('journal/dispatches/index.html');
+  if (!dispatches || !dispatches.toString('utf8').includes('href="/journal/dispatches/feed.xml"')) {
+    findings.push('journal/dispatches/feed.xml is no longer linked by /journal/dispatches/');
   }
   const stats = read('stats.json');
   const twin = read('data/stats-surface.json');
@@ -296,12 +301,12 @@ function selfTest() {
         fs.writeFileSync(path.join(tmp, 'api', 'worker-route-history.json'), '{"a":{"source": "data/uptime-history.ndjson"}}');
         fs.writeFileSync(path.join(tmp, 'stats.json'), '{"v":1}'); fs.writeFileSync(path.join(tmp, 'data', 'stats-surface.json'), '{"v":2}');
         const f = publicDataAnchorFindings(tmp);
-        return f.length === 2 && f.some((x) => x.startsWith('data/promotion-history.ndjson')) && f.some((x) => x.includes('byte-identical'));
+        return f.length === 3 && f.some((x) => x.startsWith('journal/dispatches/feed.xml')) && f.some((x) => x.startsWith('data/promotion-history.ndjson')) && f.some((x) => x.includes('byte-identical'));
       } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
     })()],
     ['S373: browser-read and build-time data stay on the full gate', ['data/ignis-search-index.json', 'data/lqip-map.json', 'data/perf-history.ndjson'].every((p) => classifyPath(p) === 'blocked')],
     ['public discovery roots and full corpus aliases are allowed BY EXACT PATH', ['sitemap.xml', 'robots.txt', 'agents.json', '.well-known/llms.txt', '.well-known/llms-full.txt', 'llms-full.txt'].every((p) => classifyPath(p) === 'content')],
-    ['other discovery-shaped paths remain blocked', classifyPath('other.xml') === 'blocked' && classifyPath('.well-known/other.txt') === 'blocked'],
+    ['other discovery-shaped paths remain blocked', classifyPath('other.xml') === 'blocked' && classifyPath('journal/feed.xml') === 'blocked' && classifyPath('.well-known/other.txt') === 'blocked'],
     ['other ndjson stays blocked', classifyPath('api/private.ndjson') === 'blocked' && classifyPath('data/rum-history.ndjson') === 'blocked' && classifyPath('data/staging-deploy-history2.ndjson') === 'blocked'],
     ['UNRECOGNISED TYPES FAIL CLOSED', classifyPath('weird/thing.wasm') === 'blocked' && classifyPath('Makefile') === 'blocked'],
     ['path traversal is blocked', classifyPath('../etc/passwd') === 'blocked' && classifyPath('a/../../b.html') === 'blocked'],

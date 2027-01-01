@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addresses, observe, summarize } from '../release-status.mjs';
 import { buildShaPayload } from '../generate-build-sha.mjs';
+import { assertHeldDelivery, ATTENDED_TITLE, AUTOMATED_STEP, PUBLIC_TITLE } from '../lib/release-account-scope.mjs';
 
 const candidate = 'a'.repeat(40);
 const other = 'b'.repeat(40);
@@ -150,6 +151,69 @@ test('invalid or empty sitemaps never count as equal', () => {
     assert.equal(f.report().observation, 'unknown');
     assert.equal(f.report().sitemap.onlyStaging, null);
   }
+});
+
+function publicDelivery() {
+  const f = fixture();
+  f.run.displayTitle = PUBLIC_TITLE;
+  const check = { name: AUTOMATED_STEP, number: 12, status: 'completed', conclusion: 'success' };
+  for (const step of f.steps.slice(2)) { step.number++; step.conclusion = 'skipped'; }
+  f.steps.splice(2, 0, check);
+  for (const site of [f.prod, f.stage]) site.proof.releaseState = 'hold';
+  return f;
+}
+
+test('positive automated verification leaves the private account result pending', () => {
+  const r = publicDelivery().report();
+  assert.equal(r.observation, 'attention');
+  assert.equal(r.pages.accountResult, 'deferred');
+  assert.equal(r.pages.metadataFinalized, false);
+  assert.equal(r.pages.onlyAccountStepFailed, false);
+  assert(r.issues.includes('account-result-deferred'));
+  assert.doesNotThrow(() => assertHeldDelivery(r));
+});
+
+test('an attended check still requires the real receiver and all three metadata steps', () => {
+  const f = publicDelivery();
+  f.run.displayTitle = ATTENDED_TITLE;
+  f.steps[2].conclusion = 'skipped';
+  for (const step of f.steps.slice(3)) step.conclusion = 'success';
+  for (const site of [f.prod, f.stage]) site.proof.releaseState = 'ready';
+  const r = f.report();
+  assert.equal(r.observation, 'consistent');
+  assert.equal(r.pages.accountResult, 'received');
+  assert.equal(r.pages.metadataFinalized, true);
+  assert.throws(() => assertHeldDelivery(r));
+});
+
+test('an ambiguous, missing or contradicted decision never counts as automated verification', () => {
+  for (const change of [
+    f => f.steps.splice(2, 1), f => f.steps.push(f.steps[2]),
+    f => { f.steps[2].number = 10; }, f => { f.steps[2].status = 'in_progress'; },
+    f => { f.steps[2].conclusion = 'failure'; }, f => { f.steps[2].conclusion = 'skipped'; },
+    f => { f.steps[3].conclusion = 'success'; }, f => { f.steps[4].conclusion = 'success'; },
+    f => { f.run.displayTitle = ATTENDED_TITLE; }, f => { f.steps[1].conclusion = 'skipped'; },
+    f => { f.run.conclusion = f.job.conclusion = 'failure'; },
+    f => { f.stage.map = xml(['', 'different/']); }, f => { f.prod.proof.build.sha = other; },
+    f => { f.stage.build.contentLaneHead = candidate; }, f => { f.prod.proof.releaseState = 'ready'; }
+  ]) {
+    const f = publicDelivery();
+    change(f);
+    assert.throws(() => assertHeldDelivery(f.report()));
+  }
+});
+
+test('a prior failed receipt can be inspected separately only when no other step failed', () => {
+  const f = publicDelivery();
+  f.steps.splice(2, 1);
+  f.run.conclusion = f.job.conclusion = f.steps[2].conclusion = 'failure';
+  const failed = f.report();
+  assert.equal(failed.pages.onlyAccountStepFailed, true);
+  assert.equal(failed.pages.accountResult, 'incomplete');
+  assert.equal(failed.pages.conclusion, 'failure');
+  assert.doesNotThrow(() => assertHeldDelivery(failed));
+  f.steps.push({ name: 'Another check', number: 19, status: 'completed', conclusion: 'failure' });
+  assert.throws(() => assertHeldDelivery(f.report()));
 });
 
 test('invalid targets stop before any access', async () => {

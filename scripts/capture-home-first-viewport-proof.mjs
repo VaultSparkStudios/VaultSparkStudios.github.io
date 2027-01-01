@@ -88,7 +88,7 @@ const { spawn } = await import('./lib/safe-spawn.mjs');
 const child = spawn(process.execPath, ['scripts/local-preview-server.mjs'], {
   cwd: ROOT,
   stdio: ['ignore', 'pipe', 'pipe'],
-  env: { ...process.env, LOCAL_PREVIEW_PORT: String(PORT) },
+  env: { LOCAL_PREVIEW_FIXTURES: '1', ...process.env, LOCAL_PREVIEW_PORT: String(PORT) },
 });
 
 let browser;

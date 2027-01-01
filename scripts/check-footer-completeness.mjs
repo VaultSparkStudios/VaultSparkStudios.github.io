@@ -3,6 +3,7 @@
 // node scripts/check-footer-completeness.mjs --manifest docs/footer-manifest.json --json
 // Format, evidence and examples in docs/BRANDING_PROTOCOL.md.
 
+import './lib/help-inert.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { verifyFooterCompleteness } from './lib/footer-completeness.mjs';
 

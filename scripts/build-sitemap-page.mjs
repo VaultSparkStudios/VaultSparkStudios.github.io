@@ -35,6 +35,7 @@ export const GROUPS = [
   ['worlds', '🌌', 'Worlds & stories', ['universe', 'journal', 'vault']],
   ['intel', '📡', 'Live intelligence & evidence', ['evidence', 'studio-pulse', 'ignis', 'status', 'stats', 'api']],
   ['news', '📰', 'The Desk & Dispatch', ['news', 'dispatch']],
+  ['faith', '📖', 'Faith', ['faith']],
   ['community', '👥', 'Community & membership', ['community', 'membership', 'invite', 'pathways', 'social']],
   ['legal', '📜', 'Legal & compliance', ['privacy', 'terms', 'cookies', 'accessibility', 'trust', 'data-deletion', 'rights', 'dmca', 'subscription-terms']],
 ];

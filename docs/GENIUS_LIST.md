@@ -1,16 +1,16 @@
-# Genius Hit List — Session 436
+# Genius Hit List — Session 439
 
-Generated: 2026-12-26
+Generated: 2027-01-01
 Project: `VaultSparkStudios.github.io`
 Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and LATEST_HANDOFF.md
 
 ## Score Summary
 
-- Overall opportunity pressure: **81/100**
+- Overall opportunity pressure: **82/100**
 - Health: **yellow**
-- Current SIL: **853/1000**
+- Current SIL: **873/1000**
 - CI health: **check gh run list**
-- Current focus: Finish the December 26 application release: it is live, and the Studio Owner's production account check is still open
+- Current focus: Keep the Faith area accurate and its verse addresses stable.
 
 ## Strategic Read
 
@@ -22,130 +22,128 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [VERIFY] Post-push CI confirmation
+#### 1. [PRODUCT] Teach the public release check about general content releases. It und…
+Final score: **96**
+[SIL] Teach the public release check about general content releases. It understands only News editions today.
+Why it matters: Teach the public release check about general content releases. It unde is open, local, and unblocked — can ship this session.
+
+#### 2. [VERIFY] Post-push CI confirmation
 Final score: **96**
 Confirm Lighthouse, Accessibility, and E2E after the local-preview CI recovery lands.
 Why it matters: The current implementation is only complete once the remote browser gates prove the runner is auditing the real artifact.
 
 First command: `gh run list --limit 10`
 
-#### 2. [PRODUCT] Finish the application release. Candidate f30711a248 is live on stagi…
-Final score: **90**
-[BLOCKER] Finish the application release. Candidate f30711a248 is live on staging and production since December 26 (Worker run 51912774262, Pages runs 51919760121 and 51922494521), but the production account check was not completed, so the release is not recorded as verified. The check stopped before anyone could sign in; its cause is fixed in source. Remaining: a candidate that carries the fix, installed and tested on staging after the midday edition, then the Studio Owner's four production sign-ins.
-Why it matters: Finish the application release. Candidate f30711a248 is live on stagin is open, local, and unblocked — can ship this session.
+#### 3. [PRODUCT] Link a chapter to its film when an episode is released.
+Final score: **93**
+[SIL] Link a chapter to its film when an episode is released.
+Why it matters: Link a chapter to its film when an episode is released. is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Follow-up: the production account check allows one browser window per…
+#### 4. [PRODUCT] Write context/RUN_RECIPE.json so the standard project check can run.
 Final score: **87**
-Follow-up: the production account check allows one browser window per hosted run. A window that closes early costs a second production deployment. Allow a restart when no sign-in was observed.
-Why it matters: Follow-up: the production account check allows one browser window per  is open, local, and unblocked — can ship this session.
-
-#### 4. [AI] Partial: Claude Haiku 5.5. Studio Hub callers done. The Ask IGNIS cha…
-Final score: **85**
-Partial: Claude Haiku 5.5. Studio Hub callers done. The Ask IGNIS change and its price migration wait on branch s436-ask-ignis-haiku-5-5 for their own function release (Studio Owner approves). Studio Ops updates the shared model router. Details: handoff.
-Why it matters: Partial: Claude Haiku 5.5. Studio Hub callers done. The Ask IGNIS chan must stay grounded in public intelligence contracts — verify the Vault Oracle boundary is intact.
-
-First command: `node scripts/generate-public-intelligence.mjs`
+Write context/RUN_RECIPE.json so the standard project check can run.
+Why it matters: Write context/RUN_RECIPE.json so the standard project check can run. is open, local, and unblocked — can ship this session.
 
 ### NEXT
 
-#### 1. [PRODUCT] Partial: American spelling, 558 to 135. Open: seven on legal pages (S…
-Final score: **84**
-Partial: American spelling, 558 to 135. Open: seven on legal pages (Studio Owner); the search page list, the subscription page script, one investor message and the contact share image.
-Why it matters: Partial: American spelling, 558 to 135. Open: seven on legal pages (St is open, local, and unblocked — can ship this session.
+#### 1. [REVENUE] Reduce the tracked review images. They slow every GitHub checkout.
+Final score: **86**
+Reduce the tracked review images. They slow every GitHub checkout.
+Why it matters: Reduce the tracked review images. They slow every GitHub checkout. is on the direct checkout path; unblocking it can activate income without building new features.
 
-#### 2. [PRODUCT] Follow-up: rehearse the production sign-in page before asking for the…
+#### 2. [PRODUCT] Keep the live News headline out of the approved screenshots. The host…
 Final score: **84**
-Follow-up: rehearse the production sign-in page before asking for the owner: open both sign-in links on production without signing in and confirm the check would not stop.
-Why it matters: Follow-up: rehearse the production sign-in page before asking for the  is open, local, and unblocked — can ship this session.
+Keep the live News headline out of the approved screenshots. The hosted browser run failed on one Games image for that reason.
+Why it matters: Keep the live News headline out of the approved screenshots. The hoste is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] The Worker workflow's step after its deployment checks the staging ev…
+#### 3. [PRODUCT] Remove the old prefetch step from the daily note workflow. The new wr…
 Final score: **81**
-The Worker workflow's step after its deployment checks the staging evidence at the current time; measured December 21 it starts about two minutes after the evidence arrives, so this is low risk and needs no change now. Its source map comparison fix is on main and has not yet run on a hosted runner.
-Why it matters: The Worker workflow's step after its deployment checks the staging evi is open, local, and unblocked — can ship this session.
+Remove the old prefetch step from the daily note workflow. The new writer does not use it.
+Why it matters: Remove the old prefetch step from the daily note workflow. The new wri is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Follow-up: date-based values in the built pages (the homepage launch …
+#### 4. [PRODUCT] Replace the three leaderboard reads on each page view with one shared…
 Final score: **78**
-Follow-up: date-based values in the built pages (the homepage launch age among them) force the build, the hosted checks and the production workflows into one UTC day. Computing them in the browser would let a candidate be built and tested a day ahead of the sign-ins.
-Why it matters: Follow-up: date-based values in the built pages (the homepage launch a is open, local, and unblocked — can ship this session.
+Replace the three leaderboard reads on each page view with one shared snapshot. Studio Ops asked for this on December 15. It needs an application release.
+Why it matters: Replace the three leaderboard reads on each page view with one shared  is open, local, and unblocked — can ship this session.
 
-#### 5. [PRODUCT] scripts/stage-test-account-signin.mjs idles after finishing (a child …
+#### 5. [PRODUCT] Check the next application candidate against its own desktop and mobi…
 Final score: **75**
-scripts/stage-test-account-signin.mjs idles after finishing (a child keeps stdin open).
-Why it matters: scripts/stage-test-account-signin.mjs idles after finishing (a child k is open, local, and unblocked — can ship this session.
+Check the next application candidate against its own desktop and mobile review. The later main build stopped at step 179.
+Why it matters: Check the next application candidate against its own desktop and mobil is open, local, and unblocked — can ship this session.
 
 ### LATER
 
-#### 1. [PRODUCT] Add to the release tools: a clock-offset check before each dispatch, …
+#### 1. [PRODUCT] Before the next website build reaches the News publisher, compare the…
 Final score: **72**
-Add to the release tools: a clock-offset check before each dispatch, and a member-profile check in scripts/check-stage-test-account.mjs.
-Why it matters: Add to the release tools: a clock-offset check before each dispatch, a is open, local, and unblocked — can ship this session.
+[SIL] Before the next website build reaches the News publisher, compare the deployed files with the latest reviewed inventory. Exercise the first edition and the following edition.
+Why it matters: Before the next website build reaches the News publisher, compare the  is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] The hosted release ceremony names no failing browser test and keeps n…
+#### 2. [PRODUCT] Check the mobile status page’s service indicator against the staging …
 Final score: **69**
-The hosted release ceremony names no failing browser test and keeps no report; add both.
-Why it matters: The hosted release ceremony names no failing browser test and keeps no is open, local, and unblocked — can ship this session.
+[SIL] Check the mobile status page’s service indicator against the staging data service and report the result separately from the website sign-in check.
+Why it matters: Check the mobile status page’s service indicator against the staging d is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Confirm that fix on the first live late edition (December 26, 22:07 U…
+#### 3. [PRODUCT] Review the two development dependency alerts for ws in the existing d…
 Final score: **66**
-Confirm that fix on the first live late edition (December 26, 22:07 UTC).
-Why it matters: Confirm that fix on the first live late edition (December 26, 22:07 UT is open, local, and unblocked — can ship this session.
+Review the two development dependency alerts for ws in the existing dependency review. The deployed archive contains no copy of the package.
+Why it matters: Review the two development dependency alerts for ws in the existing de is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
 #### 1. [PRODUCT] Follow-up: an art run that cannot write a missing edition should cont…
-Final score: **96**
+Final score: **93**
 Follow-up: an art run that cannot write a missing edition should continue to the art backlog; an edition that publishes nothing should not end as a success.
 Why it matters: Requires missing credential, provider dashboard data, or an external access path.
 
 #### 2. [PRODUCT] Lead order for that text (founder): Obelisk, Envolt, StatVault, Vorn,…
-Final score: **93**
+Final score: **90**
 Lead order for that text (founder): Obelisk, Envolt, StatVault, Vorn, MindFrame, Seamline, Canon, The Living Protocol, VEILOS, then Franchise Architect, Call of Doodie and the rest. One written line each, statuses from the registry. Add a cinematic-studios group once the founder approves the public names.
 Why it matters: Requires explicit founder authorization or an approved auth/security decision before implementation.
 
 #### 3. [PRODUCT] Fix "1 destinations" grammar in vault-member/portal-dashboard.js.
-Final score: **90**
+Final score: **87**
 Fix "1 destinations" grammar in vault-member/portal-dashboard.js.
 Why it matters: Requires missing credential, provider dashboard data, or an external access path.
 
-#### 4. [PRODUCT] Drain the Ark doorbell (obelisk handoff + answer, studio-ops council …
-Final score: **87**
+#### 4. [VERIFY] Keep the temporary redirects and verify cache expiry before removing …
+Final score: **86**
+Keep the temporary redirects and verify cache expiry before removing them. Three original provider addresses now reach the Studio 404 page.
+Why it matters: Requires missing credential, provider dashboard data, or an external access path.
+
+#### 5. [PRODUCT] Drain the Ark doorbell (obelisk handoff + answer, studio-ops council …
+Final score: **84**
 Drain the Ark doorbell (obelisk handoff + answer, studio-ops council cargo).
 Why it matters: Owned by another repo or already moved through Ark cargo.
 
-#### 5. [PRODUCT] Preserve original S418 account/provider acceptance; establish an appr…
-Final score: **84**
+#### 6. [PRODUCT] Preserve original S418 account/provider acceptance; establish an appr…
+Final score: **81**
 Preserve original S418 account/provider acceptance; establish an approved trusted actor/native-session path before full application promotion.
 Why it matters: Requires missing credential, provider dashboard data, or an external access path.
 
-#### 6. [PRODUCT] Preserve and resume original account/provider outcomes with a trusted…
-Final score: **81**
+#### 7. [PRODUCT] Preserve and resume original account/provider outcomes with a trusted…
+Final score: **78**
 Preserve and resume original account/provider outcomes with a trusted existing staging actor; fixture authorization is already recorded.
 Why it matters: Requires explicit founder authorization or an approved auth/security decision before implementation.
 
-#### 7. [PRODUCT] Complete remaining account/provider outcomes, including the authorize…
-Final score: **78**
-Complete remaining account/provider outcomes, including the authorized temporary isolated-staging fixtures; retain their separate scope and access gates.
-Why it matters: Requires missing credential, provider dashboard data, or an external access path.
-
-#### 8. [PRODUCT] Complete permitted native/provider and production outcomes; preserve …
+#### 8. [PRODUCT] Complete remaining account/provider outcomes, including the authorize…
 Final score: **75**
-Complete permitted native/provider and production outcomes; preserve existing holds and profile restrictions.
+Complete remaining account/provider outcomes, including the authorized temporary isolated-staging fixtures; retain their separate scope and access gates.
 Why it matters: Requires missing credential, provider dashboard data, or an external access path.
 
 ## Recommended Build Order
 
-1. Post-push CI confirmation
-2. Finish the application release. Candidate f30711a248 is live on stagi…
-3. Follow-up: the production account check allows one browser window per…
-4. Partial: Claude Haiku 5.5. Studio Hub callers done. The Ask IGNIS cha…
-5. Partial: American spelling, 558 to 135. Open: seven on legal pages (S…
-6. Follow-up: rehearse the production sign-in page before asking for the…
-7. The Worker workflow's step after its deployment checks the staging ev…
-8. Follow-up: date-based values in the built pages (the homepage launch …
-9. scripts/stage-test-account-signin.mjs idles after finishing (a child …
-10. Add to the release tools: a clock-offset check before each dispatch, …
-11. The hosted release ceremony names no failing browser test and keeps n…
-12. Confirm that fix on the first live late edition (December 26, 22:07 U…
+1. Teach the public release check about general content releases. It und…
+2. Post-push CI confirmation
+3. Link a chapter to its film when an episode is released.
+4. Write context/RUN_RECIPE.json so the standard project check can run.
+5. Reduce the tracked review images. They slow every GitHub checkout.
+6. Keep the live News headline out of the approved screenshots. The host…
+7. Remove the old prefetch step from the daily note workflow. The new wr…
+8. Replace the three leaderboard reads on each page view with one shared…
+9. Check the next application candidate against its own desktop and mobi…
+10. Before the next website build reaches the News publisher, compare the…
+11. Check the mobile status page’s service indicator against the staging …
+12. Review the two development dependency alerts for ws in the existing d…
 
 ## Best Immediate Move
 

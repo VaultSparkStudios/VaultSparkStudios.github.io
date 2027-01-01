@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "_doc": "What an agent working on this website may do, must ask about first, and must never do. Every rule restates one already written in AGENTS.md, context/SOUL.md or docs/THREAT_MODEL.md. Each never rule names the file and exact text that enforces it, or says policyOnly with the reason. This file approves nothing. Change a rule here, then run node scripts/check-threat-rules.mjs --write.",
+  "project": "vaultsparkstudios-website",
+  "status": "draft",
+  "approvedBy": null,
+  "approvedAt": null,
+  "draftedSession": 439,
+  "draftedAt": "2026-12-31",
+  "rules": [
+    {
+      "id": "may-run-local-checks",
+      "class": "may",
+      "rule": "Build the site, run the tests and open the local preview.",
+      "why": "The preview answers data requests with sample data, so checks do not touch real accounts."
+    },
+    {
+      "id": "ask-before-changing-sign-in-or-membership",
+      "class": "ask",
+      "rule": "Change sign-in, access rules, membership tiers, prices or launch dates.",
+      "why": "AGENTS.md lists these under Escalate before changing."
+    },
+    {
+      "id": "ask-before-relaxing-edge-security",
+      "class": "ask",
+      "rule": "Relax the content security policy, the edge worker or the crawler rules.",
+      "why": "context/SOUL.md requires explicit Studio Owner approval."
+    },
+    {
+      "id": "never-push-a-credential",
+      "class": "never",
+      "rule": "Push a key, token or private key to this public repository.",
+      "why": "Anything pushed here is public at once and stays in history.",
+      "enforcedBy": [
+        { "file": "scripts/pre-push-scan.mjs", "text": "label: 'Stripe live secret key'" }
+      ],
+      "notCovered": "The scan knows common credential shapes. A secret in an unknown format still depends on review."
+    },
+    {
+      "id": "never-send-preview-traffic-to-real-data",
+      "class": "never",
+      "rule": "Let a local preview or an ordinary browser test read or write the production database.",
+      "why": "Test visits would mix with real readers and members.",
+      "enforcedBy": [
+        { "file": "scripts/lib/preview-fixtures.mjs", "text": "source.replaceAll(PRODUCTION_DATA_ORIGIN, origin + FIXTURE_PREFIX)" }
+      ],
+      "notCovered": "Tests started against another address, such as staging, use that site's own data."
+    },
+    {
+      "id": "never-deploy-production-without-confirmation",
+      "class": "never",
+      "rule": "Release to production from a workflow run that was not explicitly confirmed.",
+      "why": "Production follows staging and the release checks.",
+      "enforcedBy": [
+        { "file": ".github/workflows/pages-deploy.yml", "text": "PRODUCTION_CONFIRM: ${{ inputs.confirm_production }}" }
+      ],
+      "notCovered": "The Desk and scheduled feeds publish through their own reviewed release path."
+    },
+    {
+      "id": "never-let-other-sites-frame-pages",
+      "class": "never",
+      "rule": "Allow other websites to show these pages inside a frame.",
+      "why": "Framed sign-in and account pages can trick a visitor into clicking the wrong thing.",
+      "enforcedBy": [
+        { "file": "config/csp-policy.mjs", "text": "buildDirective('frame-ancestors', options.frameAncestors ?? [\"'self'\"])" }
+      ]
+    },
+    {
+      "id": "never-keep-a-persons-sign-in",
+      "class": "never",
+      "rule": "Collect, store or replay a person's password, session or sign-in code.",
+      "why": "AGENTS.md, Website release checks.",
+      "policyOnly": true,
+      "policyReason": "No program can recognize every way a person might share a sign-in."
+    }
+  ]
+}

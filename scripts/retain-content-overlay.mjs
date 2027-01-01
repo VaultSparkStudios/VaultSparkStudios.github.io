@@ -9,7 +9,7 @@ import { execFileSync } from './lib/safe-spawn.mjs';
 import { classifyPath } from './check-content-hotfix-gate.mjs';
 import { isDeskContentPath } from './lib/desk-content-paths.mjs';
 import { readPathList } from './lib/path-list.mjs';
-import { restoreDeskReports, verifyDeskReports, verifyServedDeskReports } from './lib/desk-compiled-reports.mjs';
+import { restoreApplicationReports, restoreDeskReports, verifyDeskReports, verifyServedDeskReports } from './lib/desk-compiled-reports.mjs';
 import { parsePagesRedirects, matchPagesRedirect, redirectLocation } from '../cloudflare/pages-redirects.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -207,6 +207,12 @@ async function main() {
     const result=await verifyLiveRetainedContent({receipt,candidateRoot:dist}),output=path.resolve(arg('--output'));
     fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,`${JSON.stringify(result,null,2)}\n`);
     console.log(`retain-content-overlay: post-deploy retained readback exact ${result.retainedContentCount} paths`);return;
+  }
+  if(argv.includes('--application-reports')){
+    const root=path.resolve(arg('--dist'));
+    if (!/^pages-dist(?:[-.].*)?$/.test(path.basename(root)) || fs.lstatSync(root).isSymbolicLink()) throw Error('report restoration requires a real pages-dist directory');
+    const restored=await restoreApplicationReports({root,baseline:arg('--baseline')});
+    console.log(`retain-content-overlay: restored ${restored.length} application reports`);return;
   }
   const baseline = arg('--baseline'), dist = path.resolve(arg('--dist')), output = path.resolve(arg('--output'));
   if (!/^pages-dist(?:[-.].*)?$/.test(path.basename(dist)) || fs.lstatSync(dist).isSymbolicLink()) throw Error('retention requires a real pages-dist directory');

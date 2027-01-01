@@ -110,6 +110,7 @@ function waitForServer(child, timeoutMs = 10_000) {
 
 const server = spawn(process.execPath, ['scripts/local-preview-server.mjs'], {
   cwd: ROOT,
+  env: { LOCAL_PREVIEW_FIXTURES: '1', ...process.env },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 

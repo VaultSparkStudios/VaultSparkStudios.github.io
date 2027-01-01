@@ -1,0 +1,17 @@
+.fa-top { padding:4.5rem 0 2.5rem; background:radial-gradient(50% 120% at 50% 130%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 75%); border-bottom:1px solid var(--line); }
+.fa-top h1 { margin:.3rem 0 .8rem; font-size:clamp(2.8rem,8vw,5.5rem); line-height:.95; } .fa-top .fa-lead { margin-bottom:0; }
+.sr-crumb { font-size:.86rem; color:var(--muted); } .sr-crumb a { display:inline-flex; align-items:center; min-height:44px; padding:0 .3rem 0 0; color:inherit; }
+.fa-lead a, .ft-files a { color:var(--gold); }
+.ft-find, .ft-planbox { padding-top:2.5rem; padding-bottom:2.5rem; }
+.ft-search { display:flex; gap:.5rem; max-width:44rem; }
+.ft-search input, .ft-plan input, .ft-plan select { min-height:52px; padding:0 1rem; border:1px solid var(--line); border-radius:10px; background:var(--bg-soft); color:var(--text); font:400 1.05rem Georgia,serif; }
+.ft-search input { flex:1; min-width:0; }
+.ft-search button, .ft-plan button { min-height:52px; padding:0 1.3rem; border:0; border-radius:10px; background:#ffd36a; color:#1a1204; font-weight:800; cursor:pointer; }
+[data-search-say], [data-plan-say] { min-height:1.6em; margin:1rem 0; color:var(--muted); }
+.ft-hits { display:grid; gap:1.6rem; max-width:44rem; margin:0; padding:0; list-style:none; }
+.ft-hits a { display:inline-flex; align-items:center; min-height:44px; font-weight:700; color:var(--gold); } .ft-hits p { margin:0; font:400 1.12rem/1.65 Georgia,serif; }
+.ft-plan { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1rem; font-size:1.1rem; } .ft-plan input { width:6.5rem; margin:0 .3rem; } .ft-plan select { margin-left:.3rem; }
+.ft-days { display:grid; grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)); gap:0 2.5rem; margin:0; padding:0; list-style:none; }
+.ft-days li { display:flex; flex-wrap:wrap; align-items:center; gap:.2rem .9rem; min-height:52px; border-bottom:1px solid var(--line); }
+.ft-days label { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; min-width:6.2rem; color:var(--muted); } .ft-days input { width:22px; height:22px; accent-color:var(--gold); }
+.ft-days a { display:inline-flex; align-items:center; min-height:44px; color:var(--text); font-family:Georgia,serif; } .ft-files { max-width:56ch; line-height:1.7; color:var(--muted); }

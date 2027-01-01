@@ -2,10 +2,13 @@
 /**
  * Monthly draft-only Signal Log revival. Advisory inference proposes prose;
  * this script never writes outside journal/_drafts and never publishes.
+ *
+ * It uses the Desk's free Workers AI route. When no draft is written the run
+ * fails: the December 2026 run reported success after producing nothing.
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { chat } from './lib/desk-inference.mjs';
+import { workersAiJson } from './lib/desk-workers-ai.mjs';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'journal', '_drafts');
@@ -51,18 +54,29 @@ export function renderDraft(content, source) {
 
 async function main() {
   const source = sourceSnapshot();
-  const result = await chat({
-    maxTokens: 1400,
-    thinking: false,
+  const env = process.env;
+  const result = await workersAiJson({
+    account: env.CLOUDFLARE_ACCOUNT_ID, token: env.DESK_WORKERS_AI_TOKEN,
+    freeConfirmed: env.DESK_WORKERS_AI_FREE_CONFIRMED === 'Workers Free',
+    maxTokens: 2048,
     temperature: 0.35,
+    schema: { type: 'object', additionalProperties: false, required: ['draft'], properties: { draft: { type: 'string', description: 'The complete entry in Markdown, 500 to 800 words.' } } },
     messages: [{ role: 'user', content: 'Draft a 500–800 word monthly Signal Log entry from only this JSON. Be specific, reflective, proprietary-first, and mark uncertainty. Do not invent. JSON:\n' + JSON.stringify(source) }],
   });
   if (!result.ok) {
-    console.warn('draft-journal-revival: advisory inference unavailable · ' + result.state + ' · no draft changed');
+    console.error('::error title=Signal Log draft missing::' + result.state + '; no draft was written');
+    process.exitCode = 1;
+    return;
+  }
+  const draft = String(JSON.parse(result.content).draft || '').trim();
+  const words = draft.split(/\s+/).filter(Boolean).length;
+  if (words < 250) {
+    console.error('::error title=Signal Log draft missing::the answer held ' + words + ' words; no draft was written');
+    process.exitCode = 1;
     return;
   }
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(OUT, renderDraft(result.content, source));
+  fs.writeFileSync(OUT, renderDraft(draft, source));
   console.log('draft-journal-revival: wrote review-only artifact ' + path.relative(ROOT, OUT));
 }
 

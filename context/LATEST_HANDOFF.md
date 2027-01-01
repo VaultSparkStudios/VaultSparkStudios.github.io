@@ -1,29 +1,52 @@
-# Latest handoff — Session 437
+# Latest handoff — Session 439
 
-## Where We Left Off (Session 437)
+## Where We Left Off (Session 439)
 
-Deploy: N/A for the diagnostic and records. Session 436 deployed the website to staging and production.
+Deploy: deployed the Faith area and its fixes to staging and production as content 83de180055. The application is unchanged at [bf81f8159b](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/commit/bf81f8159b8e6f1baffa59b7838b150e277476a5).
 
-Staging and production serve application 413b349d0a and News f3f3ccab8d. Both sitemaps list the same 445 addresses. The Pages publish step succeeded. The account result was incomplete and the three final record steps were skipped. The owner deferred production account verification. Keep the fallback available until both journeys and the final records pass. No sign-in window opened in this follow-up.
+The Faith area is live on staging and production. It holds all 66 books and 31,103 verses of the World English Bible Classic, with search, a reading plan, citations, listening and open data files. Each verse has its own address. Both sites received content 83de180055 on application bf81f8159b.
+
+The first release also replaced six reports that describe the deployed application. The next News edition would have stopped. The second release restored the originals, and general content releases now leave them alone.
+
+[First release 53077685134](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53077685134) · [Report fix 53082295925](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53082295925) · [Final release 53088883009](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53088883009) · [Session 439 record](../audits/2026-12-31-S439.json)
 
 ## Session Intent
 
-Make it possible to tell what went live and what remains open without starting another sign-in. Both items in [the selected audit](../docs/AUDIT_2026-12-30.md) passed. No public page, account policy or workflow changed.
+Run a fresh Arc, push to main, and deploy to staging and production. During the session the owner asked for the full Bible in an immersive reader, the best possible Faith pages, and easy ways for people and AI agents to cite and reuse the text. The owner also asked which address to use in the TMS FAITH series, the Book of Revelation series and its first episode.
 
-## Read the release first
+- Episode 1, Revelation 1:1–20: https://vaultsparkstudios.com/faith/bible/revelation/#1
+- Book of Revelation series: https://vaultsparkstudios.com/faith/bible/revelation/
+- TMS FAITH series: https://vaultsparkstudios.com/faith/
 
-Run `node scripts/release-status.mjs --live` to read the recorded GitHub run and both public sites. It cannot dispatch a workflow or start an account session. [Command reference](../docs/RELEASE_STATUS.md). The December 30 observation returned attention. The production release report names 6434bc8d90 and remains on hold. The staging report names the current application and is also on hold. The News update restored older generated reports. Preserve the original release evidence.
-
-Routine sessions need no attended login. For a release that requires it, check the exact source, the service and the provider forms before coordinating one attended run. If the runner stops, diagnose that step before requesting another sign-in. A completed provider login can precede a failure in a menu or service check. The four prompts belong to two separate journeys, each of which checks returning to sign-in after signing out.
-
-## Next session
-
-1. Inspect the last public deployment and the latest News version. Keep the scheduled publisher running. Do not treat a diagnostic warning as a request to open Chrome.
-2. Preserve the older Pages site as a fallback until the deferred production checks and final release records pass. Keep the temporary redirects until upstream cache expiry has been verified.
-3. Keep the visual review bound to the release. A later main check stopped at step 179 after News and generated files changed. A future application release needs its own evidence.
+These addresses may appear in films. Keep them working.
 
 ## Verification
 
-Twelve offline tests passed with zero skips. An independent review caught the difference between an explicit full build and missing News data. The corrected implementation passed review. The two live URL lists matched in both directions. No full local main pass or production account acceptance is claimed.
+The full local release check passed all 582 steps on the tested candidate. The published commit adds only automated data to it.
 
-[Session 437 observations](../audits/2026-12-30-S437.json) · [Deployed recovery](../audits/2026-12-30-S436.json) · [Full previous handoff](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/blob/aa0a6ccf75ad467c76b2f85c501251ad5f501edc/context/LATEST_HANDOFF.md)
+The hosted browser run on the release tag passed 820 tests and failed one. The approved Games image contains an older News headline, so the page itself is not at fault. Its project check stopped at step 179, because automated data reached main after the sealed candidate.
+
+The live check compared 141 Faith and data files with Git on both sites and found no differences. Revelation 1 matched the signed source verse by verse. Review covered 112 desktop and mobile images in seven themes. The mobile audit passed 215 checks.
+
+An independent review found no reason to hold the release. It found three faults in the Bible tools, one in the staging tool and five smaller points. An address past the end of a chapter froze the page. All nine are fixed. New tests cover the reader in Chromium, Firefox and WebKit.
+
+A rehearsal of the next News edition against live production kept all 362 earlier content files. The same rehearsal had failed before the repair. The first live edition after the repair is due at 06:07 UTC on January 1.
+
+## Continue without prompting
+
+Edit the Faith area in `scripts/lib/faith/`, then run `node scripts/build-faith.mjs` and the normal build. Never edit verses by hand. After a general content release, confirm that the six application reports still match the published originals.
+
+## Continue in Claude or Gemini
+
+Read D-S439.1 to D-S439.6 in the decisions file first. Staging content goes out with `node scripts/deploy-staging-content.mjs --baseline bf81f8159b8e6f1baffa59b7838b150e277476a5`. Production content goes out from a tag through the Pages workflow with `confirm_content`. A change to any of the eight shared scripts that staging compiles needs a full staging installation.
+
+## Remaining checks
+
+1. Production account verification is still incomplete from Session 438. Keep the account hold and the recovery site.
+2. The public release check still exits 1. It cannot read a general content release, and it expects a News edition. The sitemaps agree on all 521 addresses, and every Faith file was compared directly.
+
+## Local evidence
+
+Session evidence is in the ignored `.cache/s439` folder. The release tags are `release-s439-faith-3a1cfff`, `release-s439-reports-6aa78b8` and `release-s439-reader-83de180`.
+
+[Previous handoff](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/blob/ab6b332124/context/LATEST_HANDOFF.md)

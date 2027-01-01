@@ -232,6 +232,21 @@ jobs:
             echo "::warning::Editorial gates refused the ${{ steps.slot.outputs.edition }} edition — dropped for this slot."
           fi
 
+      - name: Name the slot outcome
+        id: slot-outcome
+        if: always()
+        # A dropped slot finishes green by design. This says which it was. It runs
+        # before the gates because the reviewed gate-to-upload sequence is closed.
+        env:
+          SLOT_EDITION: ${{ steps.slot.outputs.edition }}
+          SLOT_RADAR: ${{ steps.radar.outputs.status }}
+          SLOT_VERDICT: ${{ steps.radar.outputs.verdict }}
+          SLOT_PREPARE: ${{ steps.prepare.outputs.status }}
+          SLOT_AUTHOR: ${{ steps.author.outputs.status }}
+          SLOT_ART: ${{ steps.art.outputs.status }}
+          SLOT_PROMOTE: ${{ steps.promote.outputs.status }}
+        run: node scripts/desk-slot-outcome.mjs
+
       - name: Rebuild the Desk and render pages
         if: steps.promote.outputs.ok == 'yes'
         run: |

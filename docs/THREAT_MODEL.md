@@ -50,6 +50,35 @@ Last reviewed: 2026-11-17. Studio baseline: CANON-057 (AI-era security baseline)
 - Remote imports in edge functions are version-ranged, not pinned to an exact version with a hash.
 - The per-address limit on one AI endpoint is held in instance memory, so it is per-instance.
 
+## Rules for agents
+
+<!-- threat-model-rules:start (generated from docs/THREAT_MODEL.rules.json; edit the JSON, then run node scripts/check-threat-rules.mjs --write) -->
+
+### May do without asking (1)
+
+| Rule | Why |
+|---|---|
+| Build the site, run the tests and open the local preview. | The preview answers data requests with sample data, so checks do not touch real accounts. |
+
+### Ask the Studio Owner first (2)
+
+| Rule | Why |
+|---|---|
+| Change sign-in, access rules, membership tiers, prices or launch dates. | AGENTS.md lists these under Escalate before changing. |
+| Relax the content security policy, the edge worker or the crawler rules. | context/SOUL.md requires explicit Studio Owner approval. |
+
+### Never (5)
+
+| Rule | Why | Held by |
+|---|---|---|
+| Push a key, token or private key to this public repository. | Anything pushed here is public at once and stays in history. | `scripts/pre-push-scan.mjs`. In part only: The scan knows common credential shapes. A secret in an unknown format still depends on review. |
+| Let a local preview or an ordinary browser test read or write the production database. | Test visits would mix with real readers and members. | `scripts/lib/preview-fixtures.mjs`. In part only: Tests started against another address, such as staging, use that site's own data. |
+| Release to production from a workflow run that was not explicitly confirmed. | Production follows staging and the release checks. | `.github/workflows/pages-deploy.yml`. In part only: The Desk and scheduled feeds publish through their own reviewed release path. |
+| Allow other websites to show these pages inside a frame. | Framed sign-in and account pages can trick a visitor into clicking the wrong thing. | `config/csp-policy.mjs` |
+| Collect, store or replay a person's password, session or sign-in code. | AGENTS.md, Website release checks. | Policy only: No program can recognize every way a person might share a sign-in. |
+
+<!-- threat-model-rules:end -->
+
 ## Reporting
 
 See `SECURITY.md` and `/.well-known/security.txt`.

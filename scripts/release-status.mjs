@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { spawnSync } from './lib/safe-spawn.mjs';
 import { BUILD_SHA_SCHEMA_VERSION } from './generate-build-sha.mjs';
+import { AUTOMATED_STEP, PUBLIC_TITLE } from './lib/release-account-scope.mjs';
 
 const hosts = {
   production: 'https://vaultsparkstudios.com',
@@ -45,12 +46,26 @@ function workflow(target, run) {
     observations[key] = result(step);
   }
   const { publish, request, receive, apply, record, finalize } = observations;
+  const byStep = Object.fromEntries(sequence);
   const published = publish === 'success';
   const received = published && request === 'success' && receive === 'success';
+  // A skipped receiver alone says nothing about automation. Require a distinct
+  // successful check in this job between the published request and the receiver.
+  const checks = job.steps.filter(s => s.name === AUTOMATED_STEP);
+  const check = checks[0];
+  if (checks.length && (checks.length !== 1 || !positive(check.number) || !result(check) ||
+      check.number <= byStep.request.number || check.number >= byStep.receive.number)) return null;
+  const deferred = check && result(check) === 'success';
+  if (deferred && (!published || request !== 'success' || result(run) !== 'success' || run.displayTitle !== PUBLIC_TITLE ||
+      ![receive, apply, record, finalize].every(x => x === 'skipped') ||
+      !job.steps.every(s => ['success', 'skipped'].includes(result(s))))) return null;
+  const onlyAccountStepFailed = receive === 'failure' && job.steps.every(s =>
+    s === byStep.receive || ['success', 'skipped'].includes(result(s)));
   return {
     attempt: run.attempt, conclusion: run.conclusion, steps: observations,
-    published,
-    accountResult: received ? 'received' : request === 'skipped' && receive === 'skipped' ? 'skipped' : 'incomplete',
+    published, onlyAccountStepFailed,
+    accountResult: received ? 'received' : deferred ? 'deferred'
+      : request === 'skipped' && receive === 'skipped' ? 'skipped' : 'incomplete',
     metadataFinalized: received && [apply, record, finalize].every(x => x === 'success')
   };
 }
@@ -160,7 +175,7 @@ export async function observe(target, request = fetch, execute = spawnSync) {
   try {
     const proc = execute('gh', [
       'run', 'view', String(target.pagesRun), '--repo', 'VaultSparkStudios/VaultSparkStudios.github.io',
-      '--json', 'databaseId,headSha,headBranch,event,workflowName,status,conclusion,attempt,jobs'
+      '--json', 'databaseId,headSha,headBranch,event,workflowName,displayTitle,status,conclusion,attempt,jobs'
     ], { encoding: 'utf8', timeout: 20000, maxBuffer: 2_000_000, stdio: ['ignore', 'pipe', 'pipe'] });
     if (proc.status === 0) run = JSON.parse(proc.stdout);
   } catch { /* Keep reporting independent public observations. */ }

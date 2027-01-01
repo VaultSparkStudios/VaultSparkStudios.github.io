@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-31 (last closed Session 437; active/next Session 438) -->
-<!-- semantic-freshness: hash=5bdf6a65c8f3fa37 next=438 silSession=437 silScore=859 handoff=437 tests=- -->
+<!-- generated-at: 2027-01-01 (last closed Session 439; active/next Session 440) -->
+<!-- semantic-freshness: hash=009f9d7af0fd6008 next=440 silSession=439 silScore=873 handoff=439 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 437 · active/next Session 438 · generated 2026-12-31.
+> **Fast-boot brief** — last closed Session 439 · active/next Session 440 · generated 2027-01-01.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,12 +15,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 438 · 2026-12-31 · FOUNDER MODE                         ║
+║  Session 440 · 2027-01-01 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S?) - WHAT SHIPPED ════════════════════════════╗
-║  The read-only release check distinguishes publication from pro  ║
+║  The Faith area is live on staging and production. It holds all  ║
 ║  Tests  —                                                        ║
 ║  Deploy —                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -41,27 +41,27 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    859/1000   ████████████████████░░░░   86%                     ║
-║    SIL v3.0  ·  Avg3: 853  ·  Velocity 2→                        ║
+║    873/1000   ████████████████████░░░░   87%                     ║
+║    SIL v3.0  ·  Avg3: 865  ·  Velocity 5→                        ║
 ║    Last active: 1d  ·  Last closeout: 1d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
-║    Dev Health        93    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Alignment         88    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Momentum          83    ████████░░  ▇▆▆▆▆▆▆▆ →                ║
-║    Engagement        75    ████████░░  ▆▆▆▆▆▆▆▆ →                ║
-║    Process Qual      82    ████████░░  ▆▆▆▆▆▆▆▆ →                ║
+║    Dev Health        94    █████████░  ▇▇▇▇▇▇▇▇ →                ║
+║    Alignment         92    █████████░  ▇▇▇▇▇▇▇▇ →                ║
+║    Momentum          90    █████████░  ▆▆▆▆▆▆▆▇ →                ║
+║    Engagement        76    ████████░░  ▆▆▆▆▆▆▆▆ →                ║
+║    Process Qual      79    ████████░░  ▆▆▆▆▆▆▆▆ →                ║
 ║    Coherence         90    █████████░  ········ →                ║
 ║    Security          86    █████████░  ········ →                ║
-║    Ecosystem         89    █████████░  ········ →                ║
+║    Ecosystem         91    █████████░  ········ →                ║
 ║    Capital           77    ████████░░  ········ →                ║
-║    Automation        96    ██████████  ········ →                ║
+║    Automation        98    ██████████  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 437 ═══════════════════════════╗
+╔══ WHERE WE LEFT OFF  ·  Session 439 ═══════════════════════════╗
 ║  Shipped:  see LATEST_HANDOFF.md                                 ║
 ║  Tests:    Source UNVERIFIED: 173/570 steps; 1 failed;…          ║
 ║  Deploy:   current release UNVERIFIED                            ║
@@ -75,14 +75,14 @@
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠  Tests         Source UNVERIFIED: 173/570 steps; 1 failed;…   ║
-║  ✓  Velocity      2   ·  Debt: →                                 ║
+║  ✓  Velocity      5   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ✓  Context age   1d                                             ║
-║  ✓  IGNIS         45385 FORGE  ·  1d old                         ║
+║  ✓  IGNIS         45385 FORGE  ·  2d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
 ║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
-║  ✓  Entropy       0.213  (healthy)                               ║
+║  ✓  Entropy       0.184  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
@@ -96,8 +96,8 @@
 
 ╔══ FOUNDER UNLOCKS ═════════════════════════════════════════════╗
 ║  Single founder actions that reopen sprint surface:              ║
-║   130d · Authorize or decline immutable warm-origin migrati      ║
-║   130d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
+║   131d · Authorize or decline immutable warm-origin migrati      ║
+║   131d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ ORCHESTRATOR ════════════════════════════════════════════════╗
@@ -109,32 +109,32 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
-║  Velocity:   ▂▂▂▄  2→  (last 5 sessions)                         ║
+║  Velocity:   ▂▂▂▄  5→  (last 5 sessions)                         ║
 ║  Intent:     ?% achieved last 5                                  ║
 ║  Streak:     — (last intent not achieved)                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  859/1000  (→0 vs current 859)                       ║
-║  At-risk:    Momentum Δ-3                                        ║
-║  Calibration: MAE 174.3 over last 10 forecasts                   ║
+║  Projected:  878/1000  (↑5 vs current 873)                       ║
+║  All categories forecast stable or rising.                       ║
+║  Calibration: MAE 81.6 over last 10 forecasts                    ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Confirm both production journeys and final  ║
-║        Confirm both production journeys and final release recor  ║
+║   96  [PRODUCT]      Teach the public release check about gener  ║
+║        Teach the public release check about general content rel  ║
 ║                                                                  ║
 ║   96  [VERIFY]       Post-push CI confirmation                   ║
 ║        The current implementation is only complete once the rem  ║
 ║                                                                  ║
-║   93  [PRODUCT]      Review the readability of the phone Feedba  ║
-║        Review the readability of the phone Feedback panel over   ║
+║   93  [PRODUCT]      Link a chapter to its film when an episode  ║
+║        Link a chapter to its film when an episode is released.   ║
 ║                                                                  ║
-║   90  [PRODUCT]      Preserve the deployed reports in the News   ║
-║        Preserve the deployed reports in the News workflow. Prod  ║
+║   87  [PRODUCT]      Write context/RUN_RECIPE.json so the stand  ║
+║        Write context/RUN_RECIPE.json so the standard project ch  ║
 ║                                                                  ║
-║   84  [PRODUCT]      Test a content-only publication with an ol  ║
-║        Test a content-only publication with an older report in   ║
+║   86  [REVENUE]      Reduce the tracked review images. They slo  ║
+║        Reduce the tracked review images. They slow every GitHub  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 437 · active/next Session 438 · 2026-12-31*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 439 · active/next Session 440 · 2027-01-01*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

@@ -1125,3 +1125,23 @@ Two diagnostic improvements passed a new audit and independent review. The comma
 Staging and production serve application 413b349d0a and News f3f3ccab8d. Both sitemaps list the same 445 addresses. The Pages publish step succeeded. The account result was incomplete and the three final record steps were skipped. The production release report names 6434bc8d90 and remains on hold. The staging report names the current application and is also on hold. The News update restored older generated reports. Preserve the original release evidence.
 
 During closeout the provider preview lacked eight Worker responses. A separate signed-out browser check of the same three pages on the public domain recorded all eight responses as successful and zero console or runtime errors. The optional performance sample was skipped. The wider check on main stopped at step 179 of 578. The visual evidence belongs to the application release. Newer News and generated files differ. No later step is counted as passed.
+
+## Session 438 — December 31, 2026
+
+The first News publication restored six compiled reports and preserved the two account records. All eight matched the expected files on staging, Pages and the public site. Application bf81f8159b is live on staging and production. Both account journeys passed on staging. Production passed the member check. The investor check failed during the second response header check after sign-in. The next News release, ac583a9336, kept the new evidence intact across 624 News paths. The public and staging sitemaps agree on all 448 addresses. [Staging run 52899197579](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52899197579) and [production run 52900520310](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52900520310) verified the first edition. [Worker 52914861815](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52914861815) and [Pages 52916273848](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52916273848) recorded publication and the subsequent account failure. [Staging 52930956478](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52930956478) and [Pages 52931912979](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52931912979) verified the subsequent edition. The local build suite passed 578 steps. The application checks passed 192 targeted tests, all 92 required proof checks and 215 mobile checks. Review covered 56 desktop and mobile images across seven themes. A dated startup summary stopped the first build. Updating the summary restored all 60 startup checks.
+
+[Session 438 verification](../audits/2026-12-31-S438.json)
+
+The closeout build on main stopped at step 179 of 578. The homepage, News page, public intelligence file and candidate revision differ from the reviewed visual and mobile evidence. The deployed release passed its own 578 steps. Preserve its receipts. The read-only public check passed for 92 account files. The original workflow failure remains visible.
+
+## Session 439 — December 31, 2026
+
+The Faith area is live on staging and production. It holds all 66 books and 31,103 verses of the World English Bible Classic, with search, a reading plan, citations, listening and open data files. Each verse has its own address. Both sites received content 83de180055 on application bf81f8159b.
+
+The first release also replaced six reports that describe the deployed application. The next News edition would have stopped. The second release restored the originals, and general content releases now leave them alone.
+
+An independent review found no reason to hold the release. It found three faults in the Bible tools, one in the staging tool and five smaller points. An address past the end of a chapter froze the page. All nine are fixed. New tests cover the reader in Chromium, Firefox and WebKit.
+
+The full local release check passed all 582 steps on the tested candidate. The published commit adds only automated data to it. A rehearsal of the next News edition against live production kept all 362 earlier content files. The same rehearsal had failed before the repair. The first live edition after the repair is due at 06:07 UTC on January 1.
+
+[Session 439 record](../audits/2026-12-31-S439.json)

@@ -42,7 +42,7 @@ export function containerScript(revision) {
     'have=$(ls -d /ms-playwright/chromium_headless_shell-* | head -1)',
     '[ -e "$want" ] || ln -s "$have" "$want"',
     'fc-cache -f >/dev/null 2>&1',
-    'LOCAL_PREVIEW_PORT=4173 node scripts/local-preview-server.mjs >/tmp/preview.log 2>&1 & preview=$!',
+    'LOCAL_PREVIEW_FIXTURES=1 LOCAL_PREVIEW_PORT=4173 node scripts/local-preview-server.mjs >/tmp/preview.log 2>&1 & preview=$!',
     'until curl -sf http://127.0.0.1:4173/ >/dev/null; do kill -0 $preview 2>/dev/null || { cat /tmp/preview.log; exit 2; }; sleep 0.2; done',
     `BASE_URL=http://127.0.0.1:4173 exec node node_modules/@playwright/test/cli.js test visual-regression --project=chromium --workers=3 --retries=0 --update-snapshots=none --reporter=list --output=/work/${RESULTS}/output "$@"`,
   ].join('\n');

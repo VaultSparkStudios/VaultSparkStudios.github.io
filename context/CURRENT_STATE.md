@@ -1,4 +1,28 @@
-Last updated: 2026-12-30
+Last updated: 2026-12-31
+
+## Faith and the full Bible on December 31, 2026 · Session 439
+
+The Faith area is live on staging and production. It holds all 66 books and 31,103 verses of the World English Bible Classic, with search, a reading plan, citations, listening and open data files. Each verse has its own address. Both sites received content 83de180055 on application bf81f8159b.
+
+The repository holds the publisher's signed text. The build stops if a byte or a verse differs. The first release also replaced six reports that describe the deployed application. The next News edition would have stopped. The second release restored the originals, and general content releases now leave them alone.
+
+An independent review found no reason to hold the release. It found three faults in the Bible tools, one in the staging tool and five smaller points. An address past the end of a chapter froze the page. All nine are fixed. New tests cover the reader in Chromium, Firefox and WebKit.
+
+The daily note on the Dispatches page works again. It had been silent since November. Staging content releases now work with the staging data service.
+
+[First release 53077685134](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53077685134) · [Report fix 53082295925](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53082295925) · [Final release 53088883009](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53088883009) · [Session 439 record](../audits/2026-12-31-S439.json)
+
+## Website and News on December 31, 2026 · Session 438
+
+The closeout build on main stopped at step 179 of 578. The homepage, News page, public intelligence file and candidate revision differ from the reviewed visual and mobile evidence. The deployed release passed its own 578 steps. Preserve its receipts.
+
+The first News publication restored six compiled reports and preserved the two account records. All eight matched the expected files on staging, Pages and the public site. Application bf81f8159b is live on staging and production. Both account journeys passed on staging. Production passed the member check. The investor check failed during the second response header check after sign-in. The next News release, ac583a9336, kept the new evidence intact across 624 News paths. The public and staging sitemaps agree on all 448 addresses.
+
+The production workflow failed after publication. The second investor page returned HTTP 200. The failed header was not identified. No account metadata was finalized. Keep the hold and the recovery site. Routine checks now run without personal sign-ins.
+
+The staging status page showed an authentication outage. Its browser preflight returned 404 while both staged account journeys passed. Production reported normal service.
+
+[Worker 52914861815](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52914861815) and [Pages 52916273848](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52916273848) · [Staging 52930956478](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52930956478) and [Pages 52931912979](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/52931912979) · [Session 438 verification](../audits/2026-12-31-S438.json)
 
 ## Release check on 2026-12-30 · Session 437
 

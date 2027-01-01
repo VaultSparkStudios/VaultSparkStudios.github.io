@@ -1,41 +1,68 @@
-# Closeout status board · VaultSpark Studios website
+<!-- generated-by: scripts/render-closeout-board.mjs v1.1 -->
+<!-- generated-at: 2027-01-01 (Session 439 closeout) -->
 
-```text
-╔══ SESSION CLOSEOUT · S437 · December 30, 2026 ═════════════════════════╗
-║  The website remains live on staging and production.                   ║
-╚════════════════════════════════════════════════════════════════════════╝
-╔══ WHAT SHIPPED ════════════════════════════════════════════════════════╗
-║  ✓ A read-only command separates the Pages publish step, account       ║
-║  result and final records.                                             ║
-║  ✓ Both live News revisions and all 445 sitemap addresses agree.       ║
-╚════════════════════════════════════════════════════════════════════════╝
-╔══ SCORES ══════════════════════════════════════════════════════════════╗
-║  859/1000. Two audit items verified. All 12 offline tests passed.      ║
-╚════════════════════════════════════════════════════════════════════════╝
-╔══ WRITE-BACK STATUS ═══════════════════════════════════════════════════╗
-║  ✓ Current state, task board, decisions, handoff, work log, audit,     ║
-║  score and memory updated. Creative direction stays private.           ║
-╚════════════════════════════════════════════════════════════════════════╝
-╔══ GIT STATUS ══════════════════════════════════════════════════════════╗
-║  The website release landed on main in 4048ab5099. The S436 closeout   ║
-║  reached GitHub in aa0a6ccf75.                                         ║
-║  This follow-up changes diagnostic tools and records only.             ║
-╚════════════════════════════════════════════════════════════════════════╝
-╔══ DEPLOYMENT ══════════════════════════════════════════════════════════╗
-║  ✓ Application 413b349d0a serves on staging and production. Both       ║
-║  staging account journeys passed.                                      ║
-║  □ The owner deferred the live sign-in check. Final records and        ║
-║  retirement of the previous host remain open.                          ║
-╚════════════════════════════════════════════════════════════════════════╝
-╔══ POST-SESSION SIGNALS ════════════════════════════════════════════════╗
-║  Doctor found zero blocking failures, two advisories and two           ║
-║  warnings. Independent review passed after one fix.                    ║
-║  Production still reports a hold for a different version. The current  ║
-║  main build stopped at visual receipt validation.                      ║
-╚════════════════════════════════════════════════════════════════════════╝
-╔══ NEXT SESSION ════════════════════════════════════════════════════════╗
-║  Read the release status before planning any attended test. Keep the   ║
-║  fallback and temporary redirects in place.                            ║
-║  Protect the application reports during News publication.              ║
-╚════════════════════════════════════════════════════════════════════════╝
+# Closeout Status Board — VaultSparkStudios.github.io
+
 ```
+╔══ SESSION CLOSEOUT · VaultSparkStudios.github.io · S439 ═══════╗
+║  Date: 2027-01-01  ·  SIL: 873/1000  ·  Velocity: 2 flat         ║
+║  Mode: FOUNDER  ·  Agent: claude-code                            ║
+║  Autopilot: BYPASSED (S439) — no receipt; run node scripts/clos  ║
+║  Live:  🌐 LIVE  →  https://vaultsparkstudios.com/               ║
+╚════════════════════════════════════════════════════════════════╝
+╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
+║  ✓ chore(uptime): publish availability + geo-vitals + staging p  ║
+║  ✓ chore: refresh live data feeds [skip ci]                      ║
+║  ✓ Record desktop and mobile review for the S439 candidate       ║
+║  ✓ feat(S439): close the reader review and describe Desk runs b  ║
+║  ✓ fix(S439): keep application reports through content releases  ║
+╚════════════════════════════════════════════════════════════════╝
+╔══ SCORES · SIL 873/1000 ═══════════════════════════════════════╗
+║    Dev Health         94   █████████░                            ║
+║    Alignment          92   █████████░                            ║
+║    Momentum           90   █████████░                            ║
+║    Engagement         76   ████████░░                            ║
+║    Process Qual       79   ████████░░                            ║
+║    Coherence          90   █████████░                            ║
+║    Security           86   █████████░                            ║
+║    Ecosystem          91   █████████░                            ║
+║    Capital            77   ████████░░                            ║
+║    Automation         98   ██████████                            ║
+╚════════════════════════════════════════════════════════════════╝
+╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
+║  ✓ context/CURRENT_STATE.md                                      ║
+║  ✓ context/TASK_BOARD.md                                         ║
+║  ✓ context/LATEST_HANDOFF.md                                     ║
+║  ✓ logs/WORK_LOG.md                                              ║
+║  · context/DECISIONS.md                                          ║
+║  ✓ context/SELF_IMPROVEMENT_LOOP.md                              ║
+║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
+║  ✓ context/TRUTH_AUDIT.md                                        ║
+║  ✓ context/PROJECT_STATUS.json                                   ║
+║  · agent memory (~/.claude/projects/<slug>/memory/)              ║
+╚════════════════════════════════════════════════════════════════╝
+╔══ GIT STATUS ══════════════════════════════════════════════════╗
+║  Changes: 19 files  ·  M:15 A:0 D:0 ?:4                          ║
+║  Ahead: 0  ·  Behind: 0                                          ║
+║  Branch: main                                                    ║
+╚════════════════════════════════════════════════════════════════╝
+╔══ DEPLOYMENT ══════════════════════════════════════════════════╗
+║  Staging:  https://website.staging.vaultsparkstudios.com  ·  he  ║
+║  Live:     https://vaultsparkstudios.com/  ·  🌐 LIVE (SPARKED)  ║
+╚════════════════════════════════════════════════════════════════╝
+╔══ POST-SESSION SIGNALS ════════════════════════════════════════╗
+║  Doctor:        13/17                                            ║
+║  Compliance:    —                                                ║
+║  Tests:         ⚠ no test run recorded — run: node scripts/run-  ║
+║  Validation:    unknown                                          ║
+║  IGNIS:         2d ago                                           ║
+║  Truth:         yellow                                           ║
+║  Sanitization:  —                                                ║
+║  shells:        7 started · 7 closed · 0 running                 ║
+╚════════════════════════════════════════════════════════════════╝
+╔══ NEXT SESSION ════════════════════════════════════════════════╗
+║  (no genius cache — run `node scripts/cache-genius-list.mjs`)    ║
+╚════════════════════════════════════════════════════════════════╝
+```
+
+*Generated by `scripts/render-closeout-board.mjs v1.1`*

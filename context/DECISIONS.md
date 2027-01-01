@@ -1830,3 +1830,55 @@ Startup identified five strong review gaps in tool parity, identity reporting, l
 ### D-S437.4 Preserve application review evidence at closeout
 
 The new main check passed the earlier startup, API index and archive checks, then stopped at step 179 of 578 on the release-bound visual and mobile evidence. The application remains the one deployed in Session 436. Following D-S421.4, publish only the reviewed diagnostic, project records and required summaries with normal Git hooks. Keep the failed result and preserve the release receipts.
+
+### D-S438.1 Keep the compiled application reports through News publishing
+
+The News workflow reconstructs the production application from Git. Six reports were compiled after the archive was made, so publishing News could put older reports back on the site. Verify the complete inventory against the reviewed Pages delivery. Restore the six original files and preserve both account records.
+
+### D-S438.2 Check the version again before writing
+
+Review found a gap between retrieving the reports and replacing the files. Recheck the version, prior receipt and history immediately before writing. Record the file digests in the content receipt and confirm the served files after publication. Reject any unknown version, unsafe target or unexpected change.
+
+### D-S438.3 Bind the account check to the deployed build
+
+The application check needs the same compiled release proof that Pages received. Verify it against the reviewed archive and the signed installation. Keep the original release policy, existing account requirements and usage limits. An existing-account result cannot establish that a new signup succeeded.
+
+### D-S438.4 Keep the two releases distinct
+
+The first News publication preserved the earlier account hold. The next website release reached both environments. Preserve its six application reports and two protected records while investor verification and metadata finalization remain incomplete. A public delivery check cannot change that outcome.
+
+### D-S438.5 Default to unattended public verification
+
+Routine checks compare the approved staging evidence, application files, Worker code, configuration and live access responses. Production sign-in requires explicit attendance. A failed check cannot request a personal browser by itself. For an authorized future private check, read the administrator response fresh and retain individual header failures. Existing identity and role requirements remain unchanged.
+
+### D-S438.6 Preserve scheduled updates and review history
+
+Promote the tested tag and retain later scheduled updates on main. Reconcile the next News publication against the newly deployed application before resuming delivery. Preserve all original audit records after rendering the current plan. Manual and shared adoption checks remain separate from automatic conformance. The public site and project automation have distinct release records.
+
+### D-S438.7 Preserve the deployed release evidence through closeout
+
+The closeout build on main stopped at step 179 of 578. The homepage, News page, public intelligence file and candidate revision differ from the reviewed visual and mobile evidence. The deployed release passed its own 578 steps. Preserve its receipts. Following D-S421.4 and D-S437.4, publish the reviewed project records and summaries with normal Git checks. Keep the failed result separate from application delivery.
+
+### D-S439.1 Host the World English Bible Classic unchanged
+
+The publisher places this translation in the public domain and reserves its name for unchanged wording. The repository holds the publisher’s signed files. The build refuses to publish a page or data file whose verses differ from them. The translation stays public domain. The page design, tools and artwork remain proprietary Studio work. Future text updates come from a new signed release and never from hand edits.
+
+### D-S439.2 Give every verse a stable address
+
+Book pages use plain English names. A chapter is `#1` and a passage is `#1-1-20`. These addresses appear in films, citations and other websites, so later designs must keep them working. Each book page carries its full text without scripts.
+
+### D-S439.3 Keep the page promise and the job behind it together
+
+The daily note stopped in November while its page kept promising one. The job now uses the same free route as The Desk and fails visibly when it writes nothing. The page says a note appears when there is something new to read.
+
+### D-S439.4 Prepare staging content for the staging data service
+
+Staging compiles eight shared scripts against its own data service, so their names and digests differ from Git. The content tool used to stop at that difference. It now accepts only that difference, verifies each script against its name, and prepares every page for it. Production files are unchanged. A release that changes one of those eight scripts still needs a full staging installation.
+
+### D-S439.5 Keep tests on sample data
+
+Local previews and hosted browser tests use sample rows. Production data is read only by checks made for that purpose.
+
+### D-S439.6 Content releases leave the application reports alone
+
+Six public reports describe the deployed application and not the content around it. A Desk edition already kept them. A general content release replaced them, which would have stopped the next Desk edition. Both lanes now withhold the same files, and a general release restores the originals from the published application before it uploads. They change only with an application release.

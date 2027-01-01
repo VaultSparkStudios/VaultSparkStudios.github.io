@@ -69,6 +69,7 @@ jobs:
         env:
           LOCAL_PREVIEW_HOST: 127.0.0.1
           LOCAL_PREVIEW_PORT: '4173'
+          LOCAL_PREVIEW_FIXTURES: '1'
 
       - name: Wait for local preview
         run: timeout 30 bash -c 'until curl --fail --silent --output /dev/null http://127.0.0.1:4173/; do sleep 0.5; done'
@@ -240,6 +241,7 @@ jobs:
         env:
           LOCAL_PREVIEW_HOST: 127.0.0.1
           LOCAL_PREVIEW_PORT: '4173'
+          LOCAL_PREVIEW_FIXTURES: '1'
 
       - name: Wait for local preview
         run: timeout 30 bash -c 'until curl --fail --silent --output /dev/null http://127.0.0.1:4173/; do sleep 0.5; done'

@@ -6,7 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 import { spawnSync } from '../scripts/lib/safe-spawn.mjs';
-import { stagePublicAnon, transformStageSource, verifyStageEndpoints, prepareIsolatedData, staticRelativeImports, PRODUCTION_DATA_HOST, STAGING_DATA_ORIGIN } from '../scripts/lib/staging-isolated-data.mjs';
+import { stageContentBytes, stageShellMap, stagePublicAnon, transformStageSource, verifyStageEndpoints, prepareIsolatedData, staticRelativeImports, PRODUCTION_DATA_HOST, STAGING_DATA_ORIGIN } from '../scripts/lib/staging-isolated-data.mjs';
 
 const old = 'sb_publishable_unit_test_production_only';
 const anon = 'sb_publishable_unit_test_isolated_only';
@@ -50,6 +50,28 @@ test('public stage key rejects service role, unchanged production and malformed 
   assert.throws(() => stagePublicAnon(token('service_role'), old));
   assert.equal(stagePublicAnon(token('anon'), old), token('anon'));
   for (const key of [old, '', 'arbitrary-key-that-is-not-public']) assert.throws(() => stagePublicAnon(key, old));
+});
+
+test('a content page sent to isolated staging uses the staging scripts, digests and data address', () => {
+  const sri = b => 'sha384-' + crypto.createHash('sha384').update(b).digest('base64');
+  const client = (host, key, end = '') => Buffer.from(`const url='https://${host}'; const key='${key}';${end}`);
+  const live = client(PRODUCTION_DATA_HOST, old), stage = client(new URL(STAGING_DATA_ORIGIN).hostname, anon), same = Buffer.from('shared');
+  const shell = (name, raw) => ({ source: `assets/${name}.js`, path: `assets/${name}.shell-${sha(raw).slice(0, 10)}.js`, hash: sha(raw).slice(0, 10) });
+  const manifest = assets => Buffer.from(JSON.stringify({ schemaVersion: '1.0', assets }));
+  const git = { client: shell('client', live), other: shell('other', same) }, observed = { client: shell('client', stage), other: shell('other', same) };
+  const map = (candidate, readObserved = () => stage) => stageShellMap({ observedManifest: manifest(observed), gitManifest: manifest(git), candidateManifest: manifest(candidate), readGit: () => live, readObserved, oldAnon: old, anon });
+  const page = client => Buffer.from(`<link rel="preconnect" href="https://${PRODUCTION_DATA_HOST}"><script src="/${client.path}" integrity="${sri(live)}"></script><script src="/${git.other.path}"></script><template><script src="/${client.path}"></script></template>`);
+  const shells = map({ ...git, added: shell('added', same) });
+  assert.deepEqual(shells.map(s => s.key), ['client'], 'shared scripts stay as they are');
+  assert.equal(stageContentBytes('faith/index.html', page(git.client), { oldAnon: old, anon, shells }).toString(),
+    `<link rel="preconnect" href="${STAGING_DATA_ORIGIN}"><script src="/${observed.client.path}" integrity="${sri(stage)}"></script><script src="/${git.other.path}"></script><template><script src="/${observed.client.path}"></script></template>`);
+  const image = Buffer.from([0, 255, 1]);
+  assert.equal(stageContentBytes('assets/faith/card.png', image, { oldAnon: old, anon, shells }), image);
+  const changed = shell('client', Buffer.from('new client'));
+  assert.throws(() => stageContentBytes('faith/index.html', page(changed), { oldAnon: old, anon, shells: map({ ...git, client: changed }) }), /needs a new staging build of client/);
+  assert.throws(() => map(git, () => Buffer.from('tampered')), /does not match its name/);
+  const patched = client(new URL(STAGING_DATA_ORIGIN).hostname, anon, ' extra();');
+  assert.throws(() => stageShellMap({ observedManifest: manifest({ ...observed, client: shell('client', patched) }), gitManifest: manifest(git), candidateManifest: manifest(git), readGit: () => live, readObserved: () => patched, oldAnon: old, anon }), /more than its data service/);
 });
 
 test('source mapping rewrites data hostname and public key without editing hashed bundles/history', () => {

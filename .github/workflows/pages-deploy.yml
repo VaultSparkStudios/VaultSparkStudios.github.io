@@ -1,5 +1,5 @@
 name: Cloudflare Pages Deploy
-run-name: ${{ inputs.confirm_desk && format('Desk content {0}', inputs.desk_head_sha) || 'Cloudflare Pages Deploy' }}
+run-name: ${{ inputs.confirm_desk && format('Desk content {0}', inputs.desk_head_sha) || (inputs.confirm_production && inputs.attend_production_accounts && 'Cloudflare Pages Deploy (attended account check)') || 'Cloudflare Pages Deploy' }}
 
 # S175 cf-pages-origin-migration — production origin is Cloudflare Pages.
 # Pushes and schedules evaluate the promotion interlock but cannot deploy.
@@ -14,6 +14,11 @@ on:
       confirm_production:
         description: "Promote the current ready candidate to production"
         required: true
+        default: false
+        type: boolean
+      attend_production_accounts:
+        description: "Run the attended production account check. Required for changed identity inputs or final account acceptance."
+        required: false
         default: false
         type: boolean
       installation_deployment_id:
@@ -509,6 +514,8 @@ jobs:
               cp "$p" "/tmp/pages-dist/$p"
               count=$((count+1))
             done
+            # The Git baseline predates the application's compiled reports. Put the published ones back.
+            node scripts/retain-content-overlay.mjs --application-reports --baseline "$BASELINE" --dist /tmp/pages-dist
           fi
           echo "content-lane overlaid $count path(s) onto $BASELINE"
           # Honesty (CANON-031): production is the BASELINE tree plus a content
@@ -539,6 +546,7 @@ jobs:
             --continuity-output /tmp/pages-dist/api/content-release-continuity.json
 
       - name: Revalidate isolated staging immediately before promotion
+        id: revalidate-stage
         if: steps.promotion-gate.outputs.allowed == 'true' && steps.isolated-staging.outputs.configured == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -546,6 +554,7 @@ jobs:
           ISOLATED_CONTEXT: ${{ steps.isolated-staging.outputs.context_file }}
           ISOLATED_CONTEXT_SHA256: ${{ steps.isolated-staging.outputs.context_sha256 }}
           PROMOTION_MODE: ${{ steps.promotion-gate.outputs.promotion_mode }}
+          ATTEND_ACCOUNTS: ${{ inputs.attend_production_accounts }}
           INSTALLATION_DEPLOYMENT_ID: ${{ inputs.installation_deployment_id }}
           INSTALLATION_PAYLOAD_SHA256: ${{ inputs.installation_payload_sha256 }}
           WORKER_UPLOAD_DEPLOYMENT_ID: ${{ inputs.worker_upload_deployment_id }}
@@ -560,6 +569,11 @@ jobs:
               "--installation-payload-sha256=$INSTALLATION_PAYLOAD_SHA256" \
               "--worker-upload-deployment-id=$WORKER_UPLOAD_DEPLOYMENT_ID" \
               "--worker-upload-payload-sha256=$WORKER_UPLOAD_PAYLOAD_SHA256"
+            case "$ATTEND_ACCOUNTS" in
+              false) node scripts/release-account-check.mjs --before-publication ;;
+              true) ;;
+              *) echo "Unknown production account check selection" >&2; exit 1 ;;
+            esac
           fi
 
       - name: Deploy to Cloudflare Pages
@@ -709,9 +723,25 @@ jobs:
               fs.appendFileSync(process.env.GITHUB_OUTPUT,`request_id=${r.requestDeploymentId}\nrequest_sha256=${r.requestPayloadSha256}\n`);
               console.log(JSON.stringify({productionPostflightRequestId:r.requestDeploymentId,productionPostflightRequestSha256:r.requestPayloadSha256,productionNativePending:true,fullReleaseAccepted:false}));'
 
+      # A successful comparison leaves the private result pending. This path
+      # cannot enter the metadata steps, which require an actual observation.
+      - name: Verify unchanged production account integration
+        id: account-continuity
+        if: steps.promotion-gate.outputs.allowed == 'true' && steps.promotion-gate.outputs.promotion_mode == 'affected-auth-stage-verified' && steps.production-postflight-request.outcome == 'success' && inputs.attend_production_accounts == false
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ATTEND_ACCOUNTS: ${{ inputs.attend_production_accounts }}
+          PRIOR_PAGES: ${{ steps.revalidate-stage.outputs.prior }}
+          INSTALLATION_DEPLOYMENT_ID: ${{ inputs.installation_deployment_id }}
+          INSTALLATION_PAYLOAD_SHA256: ${{ inputs.installation_payload_sha256 }}
+          REQUEST_DEPLOYMENT_ID: ${{ steps.production-postflight-request.outputs.request_id }}
+          REQUEST_PAYLOAD_SHA256: ${{ steps.production-postflight-request.outputs.request_sha256 }}
+        run: node scripts/release-account-check.mjs --verify-unchanged
+
       - name: Receive actual production native postflight
         id: production-postflight
-        if: steps.promotion-gate.outputs.allowed == 'true' && steps.promotion-gate.outputs.promotion_mode == 'affected-auth-stage-verified' && steps.production-postflight-request.outcome == 'success'
+        if: steps.promotion-gate.outputs.allowed == 'true' && steps.promotion-gate.outputs.promotion_mode == 'affected-auth-stage-verified' && steps.production-postflight-request.outcome == 'success' && inputs.attend_production_accounts == true && steps.account-continuity.outcome == 'skipped'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           INSTALLATION_DEPLOYMENT_ID: ${{ inputs.installation_deployment_id }}

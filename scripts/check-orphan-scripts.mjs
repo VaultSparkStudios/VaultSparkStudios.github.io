@@ -41,6 +41,8 @@ const selfTest = args.includes('--self-test');
 
 // ── Allowlist: scripts legitimately referenced-by-nothing-scannable ───────────
 const ALLOWLIST = {
+  'build-faith-cards.mjs':
+    'Manual producer of the committed Faith preview images (assets/faith/). It launches Chromium, so it runs only when the card design or book list changes; tests/faith.unit.spec.mjs checks that every page has its image.',
   // S420 portal presentation capture tools (S421 allowlist). Manual CANON-053
   // rendered-pixel producers: each launches Chromium over local presentation
   // fixtures across seven themes and seals a provenance-bound capture set for

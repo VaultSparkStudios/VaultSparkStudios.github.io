@@ -26,6 +26,13 @@ export function nextExpectedRunAt(fromIso, slots = SLOTS_UTC) {
   throw new Error('newsroom-run: no future schedule slot');
 }
 
+/** The writer stamps a story minutes before its run ends, so a run published only if a story falls in that window. */
+const RUN_WINDOW_MS = 45 * 60_000;
+export function runPublished(items, completedAt, startedAt) {
+  const end = Date.parse(completedAt), start = Math.max(end - RUN_WINDOW_MS, Date.parse(startedAt || '') || 0);
+  return (items || []).some((item) => { const at = Date.parse(item.date_published || ''); return Number.isFinite(at) && at <= end && at >= start; });
+}
+
 export function deriveReceipt({ ci, feed, days, workflowText }) {
   const scheduled = (ci.scheduledWorkflows || []).find((entry) => entry.name === WORKFLOW_NAME);
   const realDays = days.filter((day) => day && day.simulated !== true && /^\d{4}-\d{2}-\d{2}$/.test(day.date || ''));
@@ -50,6 +57,8 @@ export function deriveReceipt({ ci, feed, days, workflowText }) {
     lastRunAt: observed ? new Date(scheduled.lastUpdatedAt).toISOString() : null,
     lastConclusion: observed ? scheduled.lastConclusion : null,
     lastSuccessfulStage: observed && scheduled.lastConclusion === 'success' ? 'scheduled-run-complete' : null,
+    // A run can finish cleanly and publish nothing. Say which one happened.
+    lastRunOutcome: !observed ? 'not-observed' : runPublished(feed.items, scheduled.lastUpdatedAt, scheduled.lastStartedAt) ? 'edition-published' : 'no-new-edition',
     latestEditionDate: latestDay.date,
     nextExpectedRunAt: nextExpectedRunAt(observed ? scheduled.lastUpdatedAt : generatedAt),
     rebuildEvidence: {
@@ -93,6 +102,7 @@ function selfTest() {
   const cases = [
     ['unknown evidence abstains', dark.state === 'abstained' && dark.lastRunAt === null && dark.lastSuccessfulStage === null],
     ['success is run-level only', green.state === 'observed' && green.lastSuccessfulStage === 'scheduled-run-complete'],
+    ['a clean run without a story is not an edition', green.lastRunOutcome === 'no-new-edition' && dark.lastRunOutcome === 'not-observed'],
     ['next slot is deterministic', nextExpectedRunAt('2026-08-22T12:10:00Z') === '2026-08-22T18:07:00.000Z'],
     ['overnight slot rolls forward', nextExpectedRunAt('2026-08-22T23:00:00Z') === '2026-08-23T06:07:00.000Z'],
     ['public receipt declares exclusions', dark.privacy.excludes.length === 4],

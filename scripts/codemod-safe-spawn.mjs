@@ -11,6 +11,7 @@
 // run it IN a sibling repo at that repo's /start (lock-safe, in-process, no subprocess) —
 // this is what ENFORCES the window-storm fix ecosystem-wide, not just ships the wrapper.
 
+import './lib/help-inert.mjs';
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -16,6 +16,27 @@ function verifySource(d){
  for(const r of d.dependencyRows){const prefix='../vaultspark-studio-ops/scripts/';const raw=r.file.startsWith(prefix)?readOwned(path.resolve(ROOT,'../vaultspark-studio-ops'),'scripts/'+r.file.slice(prefix.length)):readOwned(ROOT,r.file);need(postflightHash(raw)===r.sha256,'producer-source-drift');}
 }
 function rawOriginal(source,file){need(CURRENT_PRODUCTION_OUTPUTS.includes(file)&&/^[a-f0-9]{40}$/.test(source),'fixed-original-public-row');const b=execFileSync('git',['show',source+':'+file],{cwd:ROOT,windowsHide:true,maxBuffer:32768});need(b.length>0&&b.length<=32768,'original-public-row-bound');const j=JSON.parse(b);need(j.publicSafe===true,'original-public-safe');return j;}
+// The final report must describe the compiled application that was installed.
+// The admitted staging receipt binds the exact snapshot, including this row.
+export function compiledPostflightBase(frozen, snapshotSha256, snapshotBytes, reportBytes) {
+  need(Buffer.isBuffer(snapshotBytes) && hash(snapshotSha256)
+    && postflightHash(snapshotBytes) === snapshotSha256, 'production-snapshot-digest');
+  const snapshot = JSON.parse(snapshotBytes);
+  need(snapshot.schemaVersion === 1 && snapshot.scope === 's419-current-materializer-snapshot-v1'
+    && /^[a-f0-9]{40}$/.test(frozen.sourceCommit) && /^[a-f0-9]{40}$/.test(frozen.sourceTreeSha)
+    && hash(frozen.verifierContractSha256) && snapshot.sourceCommit === frozen.sourceCommit
+    && snapshot.sourceTreeSha === frozen.sourceTreeSha
+    && snapshot.verifierContractSha256 === frozen.verifierContractSha256
+    && Array.isArray(snapshot.rows), 'production-snapshot-source');
+  const rows = snapshot.rows.filter(row => row.file === 'api/release-proof.json');
+  need(rows.length === 1 && Buffer.isBuffer(reportBytes) && reportBytes.length > 0
+    && reportBytes.length <= 32768 && rows[0].bytes === reportBytes.length
+    && rows[0].sha256 === postflightHash(reportBytes), 'production-snapshot-report');
+  const report = JSON.parse(reportBytes);
+  need(report.publicSafe === true && report.build?.sha === frozen.sourceCommit
+    && report.releaseState === 'hold' && !report.productionPostflight, 'production-compiled-report');
+  return report;
+}
 export function currentVerificationFromPair(pair,request,descriptor){
  need(pair?.scope===CURRENT_PRODUCTION_SCOPE&&pair.environment==='production'&&pair.sourceCommit===request.sourceCommit&&pair.sourceTreeSha===request.sourceTreeSha&&pair.allAffectedJourneysPassed===true&&pair.sameSubjectVerified===true&&pair.cleanupComplete===true,'actual-production-pair-required');
  need(pair.workerVersionId===request.productionDeployment.workerVersionId&&pair.applicationInventorySha256===request.productionDeployment.applicationInventorySha256&&hash(pair.backendSourceClosureSha256)&&pair.producerDescriptorSha256===postflightHash(JSON.stringify(descriptor)),'production-pair-association');
@@ -45,6 +66,9 @@ export async function executeCurrentProductionNativePostflight(options){
  need(typeof builders.deriveCurrentProductionIdentityReceipt==='function'&&typeof proofBuilders.deriveCurrentProductionPostflightProof==='function','current-public-builders-required');
  const deployment=validateProductionDeployment(request.productionDeployment,frozen.sourceCommit),run={sourceCommit:frozen.sourceCommit,runId:request.workflowRunId,runAttempt:request.workflowRunAttempt};
  const preflight=validateProductionPreflight(request.preflightProjection,run.sourceCommit,run.runId,run.runAttempt);need(preflight.sourceTreeSha===frozen.sourceTreeSha&&preflight.installationPayloadSha256===request.installationPayloadSha256&&preflight.observationPayloadSha256===context.historicalStagePreflight.observationHash,'actual-preflight-association');
+ const baseProof = compiledPostflightBase(frozen, context.receipt.lineage.sourceSnapshotSha256,
+   readOwned(ROOT, '.cache/S419/current-stage-install/' + frozen.sourceCommit + '/SOURCE_SNAPSHOT.json'),
+   readOwned(ROOT, '.cache/S418/original-public-archive/' + frozen.sourceCommit + '/current-original-dist/api/release-proof.json', 32768));
  const directory=ownedOutputDirectory(run),startedAt=new Date().toISOString(),budget=authReadbackBudget(request.deadlineEpochMs),report=await productionAuthInputReport(ROOT,frozen.sourceCommit);
  need(postflightHash(JSON.stringify(report.rows))===deployment.authInputClosureSha256,'actual-auth-input-closure');
  const beforeWorker=await readProductionWorker(deployment,{budget}),beforePages=await readProductionPages(frozen.sourceCommit,{budget});
@@ -58,7 +82,7 @@ export async function executeCurrentProductionNativePostflight(options){
  const authorization=productionPostflightAuthorization(context),association={sourceCommit:frozen.sourceCommit,sourceTreeSha:frozen.sourceTreeSha,runId:run.runId,runAttempt:run.runAttempt,installationPayloadSha256:request.installationPayloadSha256,workerVersionId:deployment.workerVersionId,backendSourceClosureSha256:verification.backendSourceClosureSha256,producerDescriptorSha256:verification.producerDescriptorSha256};
  const identity=builders.deriveCurrentProductionIdentityReceipt({originalReceipt:rawOriginal(frozen.sourceCommit,'api/identity-migration-receipt.json'),verification,association});
  const promotion={...rawOriginal(frozen.sourceCommit,'api/promotion-receipt.json'),generatedAt:verification.verifiedAt,generatedBy:'scripts/lib/current-stage-native-production.mjs',publicSafe:true,receiptState:'verified',reconciled:true,reconciliationScope:'existing-account-member-investor',currentAccountVerification:verification,productionPostflight:{schemaVersion:2,scope:CURRENT_PRODUCTION_SCOPE,...association,backendSourceVerified:true,fullRemoteAuthClosureObserved:true,beforeNativeBytesObserved:true,afterNativeImmutableAssociationRevalidated:true,afterNativeClosureBytesReobserved:false,fullInventoryBytesObserved:false,rawByteAuthority:'raw-immutable-pages-deployment-origin',customOriginRoutesHeadersShellVerified:true,workerAssociationVerified:true,applicationInventorySha256:deployment.applicationInventorySha256,authInputClosureSha256:deployment.authInputClosureSha256,pages:afterPages,worker:afterWorker,runtimeProvenance:pair.runtimeProvenance,journeySha256:verification.journeySha256,allAffectedJourneysPassed:true,sharedIdentitySignupClaimed:false,newWebsiteProfileClaimed:false,metadataPublicationPending:true,fullReleaseAccepted:false}};
- const baseProof=rawOriginal(frozen.sourceCommit,'api/release-proof.json');const preflightProof={...baseProof,mode:'isolated-variant',generatedAt:preflight.releaseProofGeneratedAt,releaseState:'hold',rolloutAuthorization:authorization,staging:{...baseProof.staging,candidateBuildSha:frozen.sourceCommit,productionSource:context.receipt.productionSource,stageVariant:context.receipt.stageVariant,historicalObservation:context.historicalStagePreflight},actualRunPreflight:preflight,checks:preflight.checks,blockers:preflight.blockers};
+ const preflightProof={...baseProof,mode:'isolated-variant',generatedAt:preflight.releaseProofGeneratedAt,releaseState:'hold',rolloutAuthorization:authorization,staging:{...baseProof.staging,candidateBuildSha:frozen.sourceCommit,productionSource:context.receipt.productionSource,stageVariant:context.receipt.stageVariant,historicalObservation:context.historicalStagePreflight},actualRunPreflight:preflight,checks:preflight.checks,blockers:preflight.blockers};
  const proof=proofBuilders.deriveCurrentProductionPostflightProof({preflightProof,identityReceipt:identity,promotionReceipt:promotion,journeySha256:verification.journeySha256,authorization});
  need(Array.isArray(proof.productionPostflight?.remainingBlockers)&&proof.productionPostflight.remainingBlockers.length===0,'remaining-non-native-blockers');
  const outputs={'api/identity-migration-receipt.json':identity,'api/promotion-receipt.json':promotion,'api/release-proof.json':proof};const rawOutputs=Object.fromEntries(CURRENT_PRODUCTION_OUTPUTS.map(file=>[file,Buffer.from(JSON.stringify(outputs[file],null,2)+'\n')]));

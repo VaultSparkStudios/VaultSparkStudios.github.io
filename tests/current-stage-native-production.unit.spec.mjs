@@ -2,8 +2,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {TARGET,PRODUCTION_TARGET,plan,eligibleInvestor,attachProductionObserver,memberDom,investorDom,nativeBridgeDom,publishedBodyDom,adminDom,publishedEmptyDom} from '../scripts/lib/current-stage-native-observer.mjs';
 import {CURRENT_PRODUCTION_SCOPE,validateCurrentProductionDescriptorShape} from '../scripts/lib/current-stage-native-contract.mjs';
-import {REQUIRED_SOURCE_FILES,PRODUCTION_BRACKET_KEYS,assertProductionBracket,consumeCurrentProductionPair,assertAuthenticatedAdminResponse} from '../scripts/lib/current-stage-native-factory.mjs';
-import {currentVerificationFromPair,executeCurrentProductionNativePostflight,consumeCurrentProductionNativePostflight,CURRENT_PRODUCTION_OUTPUTS} from '../scripts/lib/current-stage-native-production.mjs';
+import {REQUIRED_SOURCE_FILES,PRODUCTION_BRACKET_KEYS,assertProductionBracket,consumeCurrentProductionPair,assertAuthenticatedAdminResponse,readFreshAdminDocument} from '../scripts/lib/current-stage-native-factory.mjs';
+import {compiledPostflightBase,currentVerificationFromPair,executeCurrentProductionNativePostflight,consumeCurrentProductionNativePostflight,CURRENT_PRODUCTION_OUTPUTS} from '../scripts/lib/current-stage-native-production.mjs';
 import {validateCurrentProductionResult} from '../scripts/lib/isolated-staging-evidence.mjs';
 import {productionDropdownLogout} from '../scripts/lib/current-stage-native-controls.mjs';
 import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';
@@ -46,6 +46,89 @@ test('client admin flag, unauthorized roster and mismatched admin DOM cannot pro
 test('production admin verification is typed as admin and never approved-investor',()=>{const f=proposal();Object.assign(f.pair.cases[1],{investorAccessKind:'admin',investorPrivateUiVerified:true,approvedInvestorVerified:false,authenticatedAdminRouteVerified:true,publishedBodyVerified:false,publishedEmptyStateVerified:true});const r=currentVerificationFromPair(f.pair,f.request,f.descriptor).verification;assert.equal(r.investorAccessKind,'admin');assert.equal(r.approvedInvestorVerified,false);f.pair.cases[1].approvedInvestorVerified=true;assert.throws(()=>currentVerificationFromPair(f.pair,f.request,f.descriptor));});
 test('authenticated admin route must return actual candidate HTML and strict security headers',async()=>{const G=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim(),html=execFileSync('git',['cat-file','blob',G+':investor-portal/admin/index.html'],{windowsHide:true}),url='https://vaultsparkstudios.com/investor-portal/admin/';const headers={'content-security-policy':"default-src 'self'; script-src 'self'",'x-content-type-options':'nosniff','strict-transport-security':'max-age=31536000','referrer-policy':'strict-origin-when-cross-origin'},response={status:()=>200,url:()=>url,allHeaders:async()=>headers,body:async()=>html};assert.equal((await assertAuthenticatedAdminResponse(response,url,G)).authenticatedCustomOriginParityVerified,true);await assert.rejects(()=>assertAuthenticatedAdminResponse({...response,status:()=>302},url,G));await assert.rejects(()=>assertAuthenticatedAdminResponse({...response,body:async()=>Buffer.from('<h1>Wrong admin</h1>')},url,G));await assert.rejects(()=>assertAuthenticatedAdminResponse({...response,allHeaders:async()=>({...headers,'x-content-type-options':'unsafe'})},url,G));});
 
+const adminUrl = PRODUCTION_TARGET.stage + '/investor-portal/admin/';
+const adminHeaders = {
+  'content-security-policy': "default-src 'self'; script-src 'self'",
+  'x-content-type-options': 'nosniff',
+  'strict-transport-security': 'max-age=31536000',
+  'referrer-policy': 'strict-origin-when-cross-origin'
+};
+
+function adminNavigation({ bytes = 101, worker = false, target = adminUrl, fail, error, missing } = {}) {
+  const events = [];
+  const response = {
+    url: () => target, fromServiceWorker: () => worker, status: () => 200,
+    finished: async () => { events.push('finish'); return error; },
+    allHeaders: async () => ({ ...adminHeaders, [missing]: undefined })
+  };
+  const session = {
+    async send(method, params) {
+      const event = params ? [method, params.cacheDisabled] : [method];
+      events.push(event);
+      if (fail === method || fail === 'restore' && params?.cacheDisabled === false) throw Error(fail);
+    },
+    async detach() { events.push('detach'); }
+  };
+  const page = {
+    context: () => ({ newCDPSession: async current => { assert.equal(current, page); return session; } }),
+    async goto(url, options) {
+      events.push('navigate');
+      assert.equal(url, adminUrl);
+      assert.deepEqual(options, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      if (fail === 'navigate') throw Error(fail);
+      return response;
+    },
+    url: () => adminUrl,
+    async evaluate() { events.push('measure'); return bytes; }
+  };
+  return { page, response, events };
+}
+
+test('both admin visits measure the original document with caching restored after each', async () => {
+  const { page, response, events } = adminNavigation();
+  const visit = [
+    ['Network.enable'], ['Network.setCacheDisabled', true], 'navigate', 'finish', 'measure',
+    ['Network.setCacheDisabled', false], 'detach'
+  ];
+  for (let i = 0; i < 2; i++) assert.equal(await readFreshAdminDocument(page), response);
+  assert.deepEqual(events, [...visit, ...visit]);
+});
+
+test('local, substituted, unfinished and failed navigations cannot prove a network read', async () => {
+  for (const [options, reason] of [
+    [{ bytes: 0 }, /admin-network/], [{ bytes: null }, /admin-network/],
+    [{ worker: true }, /admin-document/], [{ target: adminUrl + '?other' }, /admin-document/],
+    [{ error: Error('connection closed') }, /admin-incomplete/], [{ fail: 'navigate' }, /navigate/],
+    [{ fail: 'restore' }, /restore/]
+  ]) {
+    const { page, events } = adminNavigation(options);
+    await assert.rejects(() => readFreshAdminDocument(page), reason);
+    assert.deepEqual(events.slice(-2), [['Network.setCacheDisabled', false], 'detach']);
+    assert.equal(events.filter(e => e === 'navigate').length, 1);
+  }
+});
+
+test('a browser without cache controls cannot quietly fall back to cached verification', async () => {
+  for (const fail of ['Network.enable', 'Network.setCacheDisabled']) {
+    const { page, events } = adminNavigation({ fail });
+    await assert.rejects(() => readFreshAdminDocument(page), { message: fail });
+    assert.equal(events.includes('navigate'), false);
+    assert.equal(events.at(-1), 'detach');
+  }
+});
+
+test('a fresh document still needs all four security headers on every visit', async () => {
+  for (const [missing, code] of [
+    ['content-security-policy', 'csp'], ['x-content-type-options', 'nosniff'],
+    ['strict-transport-security', 'hsts'], ['referrer-policy', 'referrer']
+  ]) {
+    const { page } = adminNavigation({ missing });
+    const response = await readFreshAdminDocument(page);
+    await assert.rejects(() => assertAuthenticatedAdminResponse(response, adminUrl, 'a'.repeat(40)),
+      { message: 'current-stage-native:authenticated-admin-headers-' + code });
+  }
+});
+
 test('production observer never releases an actor UUID fixture handoff',async()=>{const f=productionFixture();await f.login();await f.observer.validateNativeLifecycle();await f.observer.assertUi();assert.throws(()=>f.observer.stageFixtureUserId(),/stage-handoff-not-authorized/);f.observer.dispose();});
 test('a prefetch the edge refused is not a login, before or after the real one, and an unreadable navigation is still held',async()=>{
  const refuse=(f,navigation)=>{const r=f.response(PRODUCTION_TARGET.stage+'/login?intent=signin',503,{}, {},'GET',null,{navigation,resourceType:navigation?'document':'other'});r.body=async()=>{throw Error('Protocol error (Network.getResponseBody): No resource with given identifier found');};return r;};
@@ -56,4 +139,33 @@ test('a prefetch the edge refused is not a login, before or after the real one, 
 });
 test('a real sign-in visit that answers a readable error is held even when a later sign-in works',async()=>{
  for(const status of [200,204,500,503]){const f=productionFixture();await f.emit(f.response(PRODUCTION_TARGET.stage+'/login?intent=signin',status,{ok:false,code:'auth_store_unavailable'}));assert.deepEqual(f.observer.project().holdReasons,['login-navigation-status']);await f.login();assert.ok(f.observer.project().holdReasons.includes('login-navigation-status'));f.observer.dispose();}
+});
+
+test('postflight keeps compiled build details from the single installation-bound report', () => {
+  const frozen = { sourceCommit: 'a'.repeat(40), sourceTreeSha: 'b'.repeat(40), verifierContractSha256: 'c'.repeat(64) };
+  const base = { publicSafe: true, releaseState: 'hold', build: { sha: frozen.sourceCommit, shellVersion: 'compiled' },
+    productionWorkerRoutes: { source: 'fixture' }, productionDeploy: { source: 'fixture' } };
+  const report = Buffer.from(JSON.stringify(base));
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  const row = { file: 'api/release-proof.json', sha256: digest(report), bytes: report.length };
+  const snapshot = { ...frozen, scope: 's419-current-materializer-snapshot-v1', schemaVersion: 1, rows: [row] };
+  const input = (snapshot, body = report, expected) => {
+    const bytes = Buffer.from(JSON.stringify(snapshot));
+    return compiledPostflightBase(frozen, expected ?? digest(bytes), bytes, body);
+  };
+  assert.deepEqual(input(snapshot), base);
+  assert.throws(() => input(snapshot, report, '0'.repeat(64)), /snapshot-digest/);
+  for (const field of ['sourceCommit', 'sourceTreeSha', 'verifierContractSha256', 'scope', 'schemaVersion']) {
+    assert.throws(() => input({ ...snapshot, [field]: null }), /snapshot-source/);
+  }
+  for (const rows of [[], [row, row], [{ ...row, bytes: row.bytes + 1 }], [{ ...row, file: 'other' }]]) {
+    assert.throws(() => input({ ...snapshot, rows }), /snapshot-report/);
+  }
+  assert.throws(() => input(snapshot, Buffer.alloc(report.length)), /snapshot-report/);
+  for (const wrong of [{ publicSafe: false }, { build: { sha: 'd'.repeat(40) } },
+    { releaseState: 'ready' }, { productionPostflight: {} }]) {
+    const body = Buffer.from(JSON.stringify({ ...base, ...wrong }));
+    const rows = [{ ...row, sha256: digest(body), bytes: body.length }];
+    assert.throws(() => input({ ...snapshot, rows }, body), /compiled-report/);
+  }
 });

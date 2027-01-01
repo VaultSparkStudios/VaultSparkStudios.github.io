@@ -5,7 +5,7 @@
 
 Machine-readable dependency graph for public evidence artifacts. Sources may be exact paths or single/double-star globs.
 
-**91 nodes** · **46** participate in the publish cascade ·
+**92 nodes** · **46** participate in the publish cascade ·
 derived only from a graph that passes `validateEvidenceGraph()`.
 
 This file is a projection. To change it, change `config/evidence-graph.json` and run
@@ -41,6 +41,7 @@ flowchart LR
     n_assets_["assets/"]
     n_cloudflare_["cloudflare/"]
     n_config_["config/"]
+    n_content_["content/"]
     n_context_["context/"]
     n_data_["data/"]
     n_devlog_["devlog/"]
@@ -55,7 +56,6 @@ flowchart LR
     n_feed_xml["feed.xml"]
     n_games_["games/"]
     n_ignis_["ignis/"]
-    n_journal_["journal/"]
     n_llms_full_txt["llms-full.txt"]
     n_news_["news/"]
     n_oracle_["oracle/"]
@@ -98,6 +98,7 @@ flowchart LR
   n_api_evidence_graph_json[["api/evidence-graph.json"]]
   n_docs_EVIDENCE_GRAPH_md[["docs/EVIDENCE_GRAPH.md"]]
   n_evidence_index_html["evidence/index.html"]
+  n_api_bible_json["api/bible.json"]
   n_favicon_ico["favicon.ico"]
   n_api_feedback_provenance_json[["api/feedback-provenance.json"]]
   n_api_field_win_json[["api/field-win.json"]]
@@ -324,6 +325,7 @@ flowchart LR
   n_config_ --> n_assets_membership_access_js
   n_config_ --> n_assets_shell_manifest_json
   n_config_ --> n_docs_EVIDENCE_GRAPH_md
+  n_content_ --> n_api_bible_json
   n_context_ --> n_api_heartbeat_json
   n_context_ --> n_api_identity_migration_receipt_json
   n_context_ --> n_api_ignis_conduit_json
@@ -390,7 +392,6 @@ flowchart LR
   n_ignis_ --> n_api_ecosystem_state_json
   n_index_html --> n_api_candidate_artifact_manifest_json
   n_index_html --> n_api_deploy_currency_json
-  n_journal_ --> n_api_index_html
   n_llms_full_txt --> n_data_ignis_search_index_json
   n_membership_index_html --> n_api_candidate_artifact_manifest_json
   n_membership_index_html --> n_data_ignis_search_index_json
@@ -409,6 +410,7 @@ flowchart LR
   n_repo_structure_public_project_routes --> n_agents_json
   n_repo_structure_public_project_routes --> n_api_spark_manifest_json
   n_rights_ --> n_data_ignis_search_index_json
+  n_scripts_ --> n_api_bible_json
   n_scripts_ --> n_api_field_win_json
   n_scripts_ --> n_api_identity_migration_receipt_json
   n_scripts_ --> n_api_project_waitlists_json
@@ -467,6 +469,7 @@ flowchart LR
 | `evidence-graph-agent` | `api/evidence-graph.json` | yes | — | — |
 | `evidence-graph-doc` | `docs/EVIDENCE_GRAPH.md` | yes | — | — |
 | `evidence-hub` | `evidence/index.html` | — | — | — |
+| `faith` | `api/bible.json` | — | — | — |
 | `favicon` | `favicon.ico` | — | — | — |
 | `feedback-provenance` | `api/feedback-provenance.json` | yes | `api/commit-map.json` | `api/intelligence-budget.json`<br>`api/nervous-system.json`<br>`api/ship-receipts.json`<br>`api/ux-decision-ledger.json`<br>`data/ignis-search-index.json` |
 | `field-win-proof` | `api/field-win.json` | yes | — | `api/proof-aware-projects.json`<br>`api/status-proof.json` |
@@ -563,6 +566,7 @@ flowchart LR
 | `evidence-graph-agent` | `scripts/build-evidence-projection.mjs` | `node scripts/build-evidence-projection.mjs --check` |
 | `evidence-graph-doc` | `scripts/build-evidence-projection.mjs` | `node scripts/build-evidence-projection.mjs --check` |
 | `evidence-hub` | `scripts/generate-evidence-hub.mjs` | `node scripts/generate-evidence-hub.mjs --check` |
+| `faith` | `scripts/build-faith.mjs` | `node scripts/build-faith.mjs --check` |
 | `favicon` | `scripts/build-favicon.mjs` | `node scripts/build-favicon.mjs --check` |
 | `feedback-provenance` | `scripts/build-feedback-provenance.mjs` | `node scripts/build-feedback-provenance.mjs --check` |
 | `field-win-proof` | `scripts/build-field-win-proof.mjs` | `node scripts/build-field-win-proof.mjs --check` |
@@ -643,6 +647,7 @@ flowchart LR
 - `assets/` → `ambient-bundles`, `candidate-artifact-manifest`, `dispatch-desk-panel`, `favicon`, `home-desk-module`, `lqip-map`, `security-posture`, `shell-assets`
 - `cloudflare/` → `identity-migration-receipt`, `security-posture`, `worker-route-provenance`
 - `config/` → `evidence-graph-agent`, `evidence-graph-doc`, `membership-access`, `project-waitlists`, `public-intelligence`, `release-dependencies`, `release-proof`, `security-posture`, `shell-assets`, `staging-deploy-continuity`, `staging-deploy-receipt`
+- `content/` → `faith`
 - `context/` → `heartbeat`, `identity-migration-receipt`, `ignis-conduit`, `intelligence-budget`, `nervous-system`, `public-intelligence`, `release-proof`, `security-posture`, `startup-brief`
 - `data/` → `analytics-summary`, `changelog-narrative`, `evidence-hub`, `feedback-provenance`, `field-win-proof`, `flight-director`, `home-desk-module`, `ignis-search-index`, `inp-soak-verdicts`, `lqip-map`, `news-desk`, `news-desk-engagement`, `news-desk-freshness`, `news-desk-reactions`, `news-desk-search`, `news-desk-stats`, `news-pages`, `news-visual-receipts`, `oracle-query-clusters`, `pathways-pages`, `promotion-receipt`, `proof-aware-projects`, `release-proof`, `ship-receipts`, `site-health`, `spark-manifest`, `staging-deploy-continuity`, `staging-deploy-receipt`, `stats-surface`, `surface-spine`, `tt-summary`, `ux-decision-ledger`, `worker-route-history`
 - `devlog/` → `evidence-hub`, `pathways-pages`
@@ -657,7 +662,6 @@ flowchart LR
 - `feed.xml` → `api-index`
 - `games/` → `ai-canonical-pages`, `ai-discovery-health`, `candidate-artifact-manifest`, `ignis-search-index`, `project-waitlists`, `spark-manifest`
 - `ignis/` → `public-ecosystem`
-- `journal/` → `api-index`
 - `llms-full.txt` → `ignis-search-index`
 - `news/` → `early-hints-headers`, `news-visual-receipts`, `sitemap`
 - `oracle/` → `ignis-search-index`
@@ -667,7 +671,7 @@ flowchart LR
 - `projects/` → `ai-canonical-pages`, `ai-discovery-health`, `project-waitlists`
 - `repo-structure:public-project-routes` → `agents-json`, `llms-full-shards`, `spark-manifest`
 - `rights/` → `ignis-search-index`
-- `scripts/` → `ambient-bundles`, `ambient-ledger`, `cache-evidence-classification`, `dispatch-desk-panel`, `field-win-proof`, `identity-migration-receipt`, `membership-access`, `oracle-answers`, `project-waitlists`, `public-intelligence`, `rank-climbers`, `release-proof`, `shell-assets`, `spark-manifest`, `staging-deploy-continuity`, `staging-deploy-receipt`, `visual-qa-retention`
+- `scripts/` → `ambient-bundles`, `ambient-ledger`, `cache-evidence-classification`, `dispatch-desk-panel`, `faith`, `field-win-proof`, `identity-migration-receipt`, `membership-access`, `oracle-answers`, `project-waitlists`, `public-intelligence`, `rank-climbers`, `release-proof`, `shell-assets`, `spark-manifest`, `staging-deploy-continuity`, `staging-deploy-receipt`, `visual-qa-retention`
 - `status/` → `candidate-artifact-manifest`
 - `studio-hub/` → `studio-timeline`
 - `studio/` → `candidate-artifact-manifest`
@@ -693,78 +697,79 @@ flowchart LR
 14. `evidence-graph-agent`
 15. `evidence-graph-doc`
 16. `evidence-hub`
-17. `favicon`
-18. `field-win-proof`
-19. `flight-director`
-20. `geo-vitals`
-21. `heartbeat`
-22. `identity-migration-receipt`
-23. `ignis-platform-status`
-24. `ignis-roi`
-25. `inp-soak-verdicts`
-26. `lqip-map`
-27. `membership-access`
-28. `nav-sheet-stats`
-29. `news-desk`
-30. `news-desk-engagement`
-31. `news-desk-freshness`
-32. `news-desk-reactions`
-33. `news-desk-search`
-34. `news-desk-stats`
-35. `newsroom-run`
-36. `oracle-velocity-public`
-37. `promotion-receipt`
-38. `public-intelligence`
-39. `rank-climbers`
-40. `release-dependencies`
-41. `site-health`
-42. `sitemap`
-43. `surface-spine`
-44. `tt-readiness`
-45. `tt-summary`
-46. `visual-qa-retention`
-47. `worker-route-provenance`
-48. `changelog-live`
-49. `feedback-provenance`
-50. `forge-feed`
-51. `home-desk-module`
-52. `ignis-conduit`
-53. `news-pages`
-54. `project-waitlists`
-55. `proof-aware-projects`
-56. `public-ecosystem`
-57. `security-posture`
-58. `shell-assets`
-59. `sitemap-page`
-60. `studio-timeline`
-61. `worker-route-history`
-62. `canonical-destination-reachability`
-63. `early-hints-headers`
-64. `ignis-search-index`
-65. `llms-full-shards`
-66. `news-visual-receipts`
-67. `pathways-pages`
-68. `public-status`
-69. `ship-receipts`
-70. `ux-decision-ledger`
-71. `agents-json`
-72. `launch-age`
-73. `nervous-system`
-74. `news-critique-packets`
-75. `oracle-query-clusters`
-76. `you-asked-shipped`
-77. `ai-discovery-health`
-78. `api-index`
-79. `deploy-currency`
-80. `intelligence-budget`
-81. `oracle-answers`
-82. `intent-map`
-83. `startup-brief`
-84. `status-proof`
-85. `citation`
-86. `spark-manifest`
-87. `stats-surface`
-88. `candidate-artifact-manifest`
-89. `staging-deploy-receipt`
-90. `release-proof`
-91. `staging-deploy-continuity`
+17. `faith`
+18. `favicon`
+19. `field-win-proof`
+20. `flight-director`
+21. `geo-vitals`
+22. `heartbeat`
+23. `identity-migration-receipt`
+24. `ignis-platform-status`
+25. `ignis-roi`
+26. `inp-soak-verdicts`
+27. `lqip-map`
+28. `membership-access`
+29. `nav-sheet-stats`
+30. `news-desk`
+31. `news-desk-engagement`
+32. `news-desk-freshness`
+33. `news-desk-reactions`
+34. `news-desk-search`
+35. `news-desk-stats`
+36. `newsroom-run`
+37. `oracle-velocity-public`
+38. `promotion-receipt`
+39. `public-intelligence`
+40. `rank-climbers`
+41. `release-dependencies`
+42. `site-health`
+43. `sitemap`
+44. `surface-spine`
+45. `tt-readiness`
+46. `tt-summary`
+47. `visual-qa-retention`
+48. `worker-route-provenance`
+49. `changelog-live`
+50. `feedback-provenance`
+51. `forge-feed`
+52. `home-desk-module`
+53. `ignis-conduit`
+54. `news-pages`
+55. `project-waitlists`
+56. `proof-aware-projects`
+57. `public-ecosystem`
+58. `security-posture`
+59. `shell-assets`
+60. `sitemap-page`
+61. `studio-timeline`
+62. `worker-route-history`
+63. `canonical-destination-reachability`
+64. `early-hints-headers`
+65. `ignis-search-index`
+66. `llms-full-shards`
+67. `news-visual-receipts`
+68. `pathways-pages`
+69. `public-status`
+70. `ship-receipts`
+71. `ux-decision-ledger`
+72. `agents-json`
+73. `launch-age`
+74. `nervous-system`
+75. `news-critique-packets`
+76. `oracle-query-clusters`
+77. `you-asked-shipped`
+78. `ai-discovery-health`
+79. `api-index`
+80. `deploy-currency`
+81. `intelligence-budget`
+82. `oracle-answers`
+83. `intent-map`
+84. `startup-brief`
+85. `status-proof`
+86. `citation`
+87. `spark-manifest`
+88. `stats-surface`
+89. `candidate-artifact-manifest`
+90. `staging-deploy-receipt`
+91. `release-proof`
+92. `staging-deploy-continuity`

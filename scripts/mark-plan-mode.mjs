@@ -12,6 +12,7 @@
  *   node scripts/mark-plan-mode.mjs --unset   # clear
  */
 
+import './lib/help-inert.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 

@@ -25,6 +25,7 @@
  * Exit code: 0 always (reporting tool). Use --fail-on-outlier to exit 3 when any
  * outlier is flagged (for a future cost-watch CI job).
  */
+import './lib/help-inert.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -294,7 +295,7 @@ function renderReport({ months, scriptMonths, outliers, totalEntries }) {
 
 // ── Main (only when invoked directly) ─────────────────────────────────────────
 const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
-if (invokedPath === fileURLToPath(import.meta.url)) {
+if (import.meta.main ?? (invokedPath === fileURLToPath(import.meta.url))) {
   const entries = readEntries();
   const { months, scriptMonths } = rollup(entries, { windowMonths: WINDOW_MONTHS });
   const outliers = flagOutliers(scriptMonths);

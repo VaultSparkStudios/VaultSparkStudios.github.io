@@ -262,7 +262,7 @@ async function warmRoute(browser, base, route) {
 async function main() {
   const server = spawn(process.execPath, ['scripts/local-preview-server.mjs'], {
     cwd: ROOT,
-    env: { ...process.env, LOCAL_PREVIEW_HOST: host, LOCAL_PREVIEW_PORT: port },
+    env: { LOCAL_PREVIEW_FIXTURES: '1', ...process.env, LOCAL_PREVIEW_HOST: host, LOCAL_PREVIEW_PORT: port },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let base;

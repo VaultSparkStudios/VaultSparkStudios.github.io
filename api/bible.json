@@ -1,0 +1,613 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-25",
+ "translation": "World English Bible Classic",
+ "id": "eng-web",
+ "language": "en-US",
+ "license": "Public domain",
+ "trademark": "\"World English Bible\" is a trademark of eBible.org. If you change the words, do not call the result the World English Bible.",
+ "source": "https://ebible.org/find/details.php?id=eng-web",
+ "sourceDate": "2026-12-25",
+ "use": {
+  "book": "https://vaultsparkstudios.com/api/bible-{BOOK}.json",
+  "verse": "chapters[chapter][verse]",
+  "everything": "https://vaultsparkstudios.com/api/bible-text.json",
+  "page": "https://vaultsparkstudios.com/faith/bible/{slug}/#{chapter}-{verse}"
+ },
+ "books": [
+  {
+   "book": "GEN",
+   "name": "Genesis",
+   "slug": "genesis",
+   "chapters": 50,
+   "verses": 1533,
+   "file": "https://vaultsparkstudios.com/api/bible-GEN.json",
+   "sha256": "7ac8aad9b381f48afe3f810702950e48666507fd6b1b618532d81ca75877cd1f"
+  },
+  {
+   "book": "EXO",
+   "name": "Exodus",
+   "slug": "exodus",
+   "chapters": 40,
+   "verses": 1213,
+   "file": "https://vaultsparkstudios.com/api/bible-EXO.json",
+   "sha256": "2192ac4c005b30aba6180d44138137663b91f8ef8efcec7e23a29df00f938aba"
+  },
+  {
+   "book": "LEV",
+   "name": "Leviticus",
+   "slug": "leviticus",
+   "chapters": 27,
+   "verses": 859,
+   "file": "https://vaultsparkstudios.com/api/bible-LEV.json",
+   "sha256": "0bf02bc6709e0911c2bd68c301b093ec6af2a504833e8c347b4b056044e28c96"
+  },
+  {
+   "book": "NUM",
+   "name": "Numbers",
+   "slug": "numbers",
+   "chapters": 36,
+   "verses": 1288,
+   "file": "https://vaultsparkstudios.com/api/bible-NUM.json",
+   "sha256": "80e4941e38c8f9fad588aa762d1fd71f70085576476d02a2b27f306ea7cb3684"
+  },
+  {
+   "book": "DEU",
+   "name": "Deuteronomy",
+   "slug": "deuteronomy",
+   "chapters": 34,
+   "verses": 959,
+   "file": "https://vaultsparkstudios.com/api/bible-DEU.json",
+   "sha256": "80e870980a724de3afe4e94359617a6904b51733dc9f08dc07ef241a7a843415"
+  },
+  {
+   "book": "JOS",
+   "name": "Joshua",
+   "slug": "joshua",
+   "chapters": 24,
+   "verses": 658,
+   "file": "https://vaultsparkstudios.com/api/bible-JOS.json",
+   "sha256": "b50b4ca39157a6f676853be1a3f2373563e9f2c91b2b43c2441d6766ab21977e"
+  },
+  {
+   "book": "JDG",
+   "name": "Judges",
+   "slug": "judges",
+   "chapters": 21,
+   "verses": 618,
+   "file": "https://vaultsparkstudios.com/api/bible-JDG.json",
+   "sha256": "e2139104330b3be0555ce1f3d36f0a4a4820a4804c39b4fd607288c3f5fbde2a"
+  },
+  {
+   "book": "RUT",
+   "name": "Ruth",
+   "slug": "ruth",
+   "chapters": 4,
+   "verses": 85,
+   "file": "https://vaultsparkstudios.com/api/bible-RUT.json",
+   "sha256": "4c6ae55e8828c5094abfb46cae4f21405c1074f8ed08ecea3c088d6ea11e363f"
+  },
+  {
+   "book": "1SA",
+   "name": "1 Samuel",
+   "slug": "1-samuel",
+   "chapters": 31,
+   "verses": 810,
+   "file": "https://vaultsparkstudios.com/api/bible-1SA.json",
+   "sha256": "abe6e1d568b3e40f652dae08eab339ca548e3484f0a315625cd543b77192ec00"
+  },
+  {
+   "book": "2SA",
+   "name": "2 Samuel",
+   "slug": "2-samuel",
+   "chapters": 24,
+   "verses": 695,
+   "file": "https://vaultsparkstudios.com/api/bible-2SA.json",
+   "sha256": "ca5c4465a28e61ece86d4ca8182c1fcb09a003d1bfbcc516ee8d831e708a53fd"
+  },
+  {
+   "book": "1KI",
+   "name": "1 Kings",
+   "slug": "1-kings",
+   "chapters": 22,
+   "verses": 816,
+   "file": "https://vaultsparkstudios.com/api/bible-1KI.json",
+   "sha256": "9d7d033b78ed921bf5b75f5ac7270af32cb7324efa84eb6896190a92e34cc0c5"
+  },
+  {
+   "book": "2KI",
+   "name": "2 Kings",
+   "slug": "2-kings",
+   "chapters": 25,
+   "verses": 719,
+   "file": "https://vaultsparkstudios.com/api/bible-2KI.json",
+   "sha256": "d06a9bf18564a9ed5154a8109008f7d6126b832612a524176671724f0f6d4698"
+  },
+  {
+   "book": "1CH",
+   "name": "1 Chronicles",
+   "slug": "1-chronicles",
+   "chapters": 29,
+   "verses": 942,
+   "file": "https://vaultsparkstudios.com/api/bible-1CH.json",
+   "sha256": "3a7a3b6fae536c1654b46921bc3be081396ff1a1b03ab6e381679c654919c26a"
+  },
+  {
+   "book": "2CH",
+   "name": "2 Chronicles",
+   "slug": "2-chronicles",
+   "chapters": 36,
+   "verses": 822,
+   "file": "https://vaultsparkstudios.com/api/bible-2CH.json",
+   "sha256": "01e1d894a90d44ea375ef90a6dbedc2625e39b6c49dd7018fba82cf8296c6090"
+  },
+  {
+   "book": "EZR",
+   "name": "Ezra",
+   "slug": "ezra",
+   "chapters": 10,
+   "verses": 280,
+   "file": "https://vaultsparkstudios.com/api/bible-EZR.json",
+   "sha256": "85971bdf54e44a77ea4a726b06a78e7668d71a0f96fa88f31989edf59758e206"
+  },
+  {
+   "book": "NEH",
+   "name": "Nehemiah",
+   "slug": "nehemiah",
+   "chapters": 13,
+   "verses": 406,
+   "file": "https://vaultsparkstudios.com/api/bible-NEH.json",
+   "sha256": "55d1a77b5169ca897435a3f52a0c52e919f20f6d810d8ba67929ee0a3c93f376"
+  },
+  {
+   "book": "EST",
+   "name": "Esther",
+   "slug": "esther",
+   "chapters": 10,
+   "verses": 167,
+   "file": "https://vaultsparkstudios.com/api/bible-EST.json",
+   "sha256": "a108ed0cb208de95ca9e32e8e99cd7172549bed465215e19d5b654259199f6ce"
+  },
+  {
+   "book": "JOB",
+   "name": "Job",
+   "slug": "job",
+   "chapters": 42,
+   "verses": 1070,
+   "file": "https://vaultsparkstudios.com/api/bible-JOB.json",
+   "sha256": "072179f14bf165d883fbe948b685c7bd83566c430047b5901f1f82695a220ca0"
+  },
+  {
+   "book": "PSA",
+   "name": "Psalms",
+   "slug": "psalms",
+   "chapters": 150,
+   "verses": 2461,
+   "file": "https://vaultsparkstudios.com/api/bible-PSA.json",
+   "sha256": "1de5e145e955c15897c05e6039a690be04c81707b86dc1d65d2f30a25160c9ba"
+  },
+  {
+   "book": "PRO",
+   "name": "Proverbs",
+   "slug": "proverbs",
+   "chapters": 31,
+   "verses": 915,
+   "file": "https://vaultsparkstudios.com/api/bible-PRO.json",
+   "sha256": "8b1f8a496ba93a3463299f61173d05126dfa9f312f3c564e5eb402184cf979a6"
+  },
+  {
+   "book": "ECC",
+   "name": "Ecclesiastes",
+   "slug": "ecclesiastes",
+   "chapters": 12,
+   "verses": 222,
+   "file": "https://vaultsparkstudios.com/api/bible-ECC.json",
+   "sha256": "acd47ab97b07582f7ab267b647a33f199a9c8964fa79f21bf92adebf2ea61e5e"
+  },
+  {
+   "book": "SNG",
+   "name": "Song of Solomon",
+   "slug": "song-of-solomon",
+   "chapters": 8,
+   "verses": 117,
+   "file": "https://vaultsparkstudios.com/api/bible-SNG.json",
+   "sha256": "bb0342c425f10da8cf9a726c4656b0509785a72b990120a2ac25b1d54fecc135"
+  },
+  {
+   "book": "ISA",
+   "name": "Isaiah",
+   "slug": "isaiah",
+   "chapters": 66,
+   "verses": 1292,
+   "file": "https://vaultsparkstudios.com/api/bible-ISA.json",
+   "sha256": "9a5506e8de157ba06f14213ccff8e8583cba65ba8aedf729f10dce672d8385d5"
+  },
+  {
+   "book": "JER",
+   "name": "Jeremiah",
+   "slug": "jeremiah",
+   "chapters": 52,
+   "verses": 1364,
+   "file": "https://vaultsparkstudios.com/api/bible-JER.json",
+   "sha256": "5a71f2bbae07d60cb537de9efde7f58134dcc7bee91c9768b87ba5087bac7c63"
+  },
+  {
+   "book": "LAM",
+   "name": "Lamentations",
+   "slug": "lamentations",
+   "chapters": 5,
+   "verses": 154,
+   "file": "https://vaultsparkstudios.com/api/bible-LAM.json",
+   "sha256": "8a8b352d0281ed77c050653bed7efc1bd02086365dc8a047807a6b873dad5f3f"
+  },
+  {
+   "book": "EZK",
+   "name": "Ezekiel",
+   "slug": "ezekiel",
+   "chapters": 48,
+   "verses": 1273,
+   "file": "https://vaultsparkstudios.com/api/bible-EZK.json",
+   "sha256": "5b60bae66fbf07475df5fb8b941887095146877f82efdcff0498d400f0db1818"
+  },
+  {
+   "book": "DAN",
+   "name": "Daniel",
+   "slug": "daniel",
+   "chapters": 12,
+   "verses": 357,
+   "file": "https://vaultsparkstudios.com/api/bible-DAN.json",
+   "sha256": "7a9d817fb0fc1dde035d9e202cf8dfe07f7a6478cfc564fa9f011e417ec45f74"
+  },
+  {
+   "book": "HOS",
+   "name": "Hosea",
+   "slug": "hosea",
+   "chapters": 14,
+   "verses": 197,
+   "file": "https://vaultsparkstudios.com/api/bible-HOS.json",
+   "sha256": "e86c19eeca4523e868ea23784996f7260fe5cdfc728f3e0bf49975dd73910d4e"
+  },
+  {
+   "book": "JOL",
+   "name": "Joel",
+   "slug": "joel",
+   "chapters": 3,
+   "verses": 73,
+   "file": "https://vaultsparkstudios.com/api/bible-JOL.json",
+   "sha256": "913e078cba043551593e6fdfe289511ec8649cb42a7b44d90152a796ffd4d2ce"
+  },
+  {
+   "book": "AMO",
+   "name": "Amos",
+   "slug": "amos",
+   "chapters": 9,
+   "verses": 146,
+   "file": "https://vaultsparkstudios.com/api/bible-AMO.json",
+   "sha256": "1485b12682fb912e1b4213786ca24cd6c6ff58314c8c19315418af563180edc4"
+  },
+  {
+   "book": "OBA",
+   "name": "Obadiah",
+   "slug": "obadiah",
+   "chapters": 1,
+   "verses": 21,
+   "file": "https://vaultsparkstudios.com/api/bible-OBA.json",
+   "sha256": "aa1464d5145c73ae3485f1552389e5eb2bfd50f05061297fb324aabe35872ee4"
+  },
+  {
+   "book": "JON",
+   "name": "Jonah",
+   "slug": "jonah",
+   "chapters": 4,
+   "verses": 48,
+   "file": "https://vaultsparkstudios.com/api/bible-JON.json",
+   "sha256": "716d033dd5b0afbba8390fa9f60b639c060f7f0bfa20b7f130e838eb205290c0"
+  },
+  {
+   "book": "MIC",
+   "name": "Micah",
+   "slug": "micah",
+   "chapters": 7,
+   "verses": 105,
+   "file": "https://vaultsparkstudios.com/api/bible-MIC.json",
+   "sha256": "dffb0e5f827986be9d1a12004cc47d2129640b75547c9c51c39e42ca11dd2140"
+  },
+  {
+   "book": "NAM",
+   "name": "Nahum",
+   "slug": "nahum",
+   "chapters": 3,
+   "verses": 47,
+   "file": "https://vaultsparkstudios.com/api/bible-NAM.json",
+   "sha256": "90ab1b393f3101550b0f5ece273fae60cc803bca4db1240168490304ffff3a2e"
+  },
+  {
+   "book": "HAB",
+   "name": "Habakkuk",
+   "slug": "habakkuk",
+   "chapters": 3,
+   "verses": 56,
+   "file": "https://vaultsparkstudios.com/api/bible-HAB.json",
+   "sha256": "7271cb4df6efdbc53b2f1a7f8fe4845fd5653dcf6429a0cc56f7fed1043338b2"
+  },
+  {
+   "book": "ZEP",
+   "name": "Zephaniah",
+   "slug": "zephaniah",
+   "chapters": 3,
+   "verses": 53,
+   "file": "https://vaultsparkstudios.com/api/bible-ZEP.json",
+   "sha256": "d28b3795795cfc1ea6171d6a97c7a0aad3f0a738df127133b8a1c057ff5345b3"
+  },
+  {
+   "book": "HAG",
+   "name": "Haggai",
+   "slug": "haggai",
+   "chapters": 2,
+   "verses": 38,
+   "file": "https://vaultsparkstudios.com/api/bible-HAG.json",
+   "sha256": "a62e8ed3abddaf846ef5e30ac58c7c562d8cdae47c82cd094980b3b95c54e30f"
+  },
+  {
+   "book": "ZEC",
+   "name": "Zechariah",
+   "slug": "zechariah",
+   "chapters": 14,
+   "verses": 211,
+   "file": "https://vaultsparkstudios.com/api/bible-ZEC.json",
+   "sha256": "821979d0298fe495f8760a5ea0ad58b74f1d24f635b02bf68d6add1746b9aa10"
+  },
+  {
+   "book": "MAL",
+   "name": "Malachi",
+   "slug": "malachi",
+   "chapters": 4,
+   "verses": 55,
+   "file": "https://vaultsparkstudios.com/api/bible-MAL.json",
+   "sha256": "8bcfc8560400b3b9b3a190b204c1445dc1121d9a7d518adf0ed6e391a8b316da"
+  },
+  {
+   "book": "MAT",
+   "name": "Matthew",
+   "slug": "matthew",
+   "chapters": 28,
+   "verses": 1071,
+   "file": "https://vaultsparkstudios.com/api/bible-MAT.json",
+   "sha256": "318211c6ffa870e39bcebe2ed4874e22652a9a5f3de20e99d1076f5f508b4ab1"
+  },
+  {
+   "book": "MRK",
+   "name": "Mark",
+   "slug": "mark",
+   "chapters": 16,
+   "verses": 678,
+   "file": "https://vaultsparkstudios.com/api/bible-MRK.json",
+   "sha256": "6fe5d1fb73b20cc3f6f3d1c65f72205c0773b93a8595659e54490ded519b4421"
+  },
+  {
+   "book": "LUK",
+   "name": "Luke",
+   "slug": "luke",
+   "chapters": 24,
+   "verses": 1151,
+   "file": "https://vaultsparkstudios.com/api/bible-LUK.json",
+   "sha256": "33f61d07d5301d5d4a951ed78c489dd2702d6fab338c211bf31467c1eb9931c4"
+  },
+  {
+   "book": "JHN",
+   "name": "John",
+   "slug": "john",
+   "chapters": 21,
+   "verses": 879,
+   "file": "https://vaultsparkstudios.com/api/bible-JHN.json",
+   "sha256": "bbdb43f839ea42b3f2a2ad1648be59df7ee07655b5164709473a6d984294fba8"
+  },
+  {
+   "book": "ACT",
+   "name": "Acts",
+   "slug": "acts",
+   "chapters": 28,
+   "verses": 1007,
+   "file": "https://vaultsparkstudios.com/api/bible-ACT.json",
+   "sha256": "cdb458effcf6d1440c79e97784f7ad132d04ca80ac771b359e0500b98f00bcbe"
+  },
+  {
+   "book": "ROM",
+   "name": "Romans",
+   "slug": "romans",
+   "chapters": 16,
+   "verses": 434,
+   "file": "https://vaultsparkstudios.com/api/bible-ROM.json",
+   "sha256": "6aefc6fb38084eaf565a4ceb6f677d00e59d47f5a6e6b49c81d6fb9673f14d7f"
+  },
+  {
+   "book": "1CO",
+   "name": "1 Corinthians",
+   "slug": "1-corinthians",
+   "chapters": 16,
+   "verses": 437,
+   "file": "https://vaultsparkstudios.com/api/bible-1CO.json",
+   "sha256": "af626e1a374df358d4b6c97ce155aa9ea9f3669b2d68b215b8ca8539259909c9"
+  },
+  {
+   "book": "2CO",
+   "name": "2 Corinthians",
+   "slug": "2-corinthians",
+   "chapters": 13,
+   "verses": 257,
+   "file": "https://vaultsparkstudios.com/api/bible-2CO.json",
+   "sha256": "ef4a55298842f3bc467c3658527a093d361f23706a58d1cb2f6af64f63a988d6"
+  },
+  {
+   "book": "GAL",
+   "name": "Galatians",
+   "slug": "galatians",
+   "chapters": 6,
+   "verses": 149,
+   "file": "https://vaultsparkstudios.com/api/bible-GAL.json",
+   "sha256": "e7f07e0ea61f73e65a1e77dd843af290407f8115ade3827dc0dd4ded35f595cb"
+  },
+  {
+   "book": "EPH",
+   "name": "Ephesians",
+   "slug": "ephesians",
+   "chapters": 6,
+   "verses": 155,
+   "file": "https://vaultsparkstudios.com/api/bible-EPH.json",
+   "sha256": "bde69ea5d1205e46821875849a9fd889cac393c04ff20183334925db0165fbb0"
+  },
+  {
+   "book": "PHP",
+   "name": "Philippians",
+   "slug": "philippians",
+   "chapters": 4,
+   "verses": 104,
+   "file": "https://vaultsparkstudios.com/api/bible-PHP.json",
+   "sha256": "391136e1fde5737fdd0e15b8f22eb78166ba96b1003d9e682208d7f836ba9a2b"
+  },
+  {
+   "book": "COL",
+   "name": "Colossians",
+   "slug": "colossians",
+   "chapters": 4,
+   "verses": 95,
+   "file": "https://vaultsparkstudios.com/api/bible-COL.json",
+   "sha256": "82c46e6b0d09eac7889da42976cfc76f90806b23becc7218774432db4e2ab5ef"
+  },
+  {
+   "book": "1TH",
+   "name": "1 Thessalonians",
+   "slug": "1-thessalonians",
+   "chapters": 5,
+   "verses": 89,
+   "file": "https://vaultsparkstudios.com/api/bible-1TH.json",
+   "sha256": "6ffc6dcfdfe21ad7a7b98963131446565fe50c123a7fbdf7517f8a11f6018ebf"
+  },
+  {
+   "book": "2TH",
+   "name": "2 Thessalonians",
+   "slug": "2-thessalonians",
+   "chapters": 3,
+   "verses": 47,
+   "file": "https://vaultsparkstudios.com/api/bible-2TH.json",
+   "sha256": "32e70a3837caf5981dfd7507ee5fcbe1b7a02484f90ab7c29f4aac72ccfad7fd"
+  },
+  {
+   "book": "1TI",
+   "name": "1 Timothy",
+   "slug": "1-timothy",
+   "chapters": 6,
+   "verses": 113,
+   "file": "https://vaultsparkstudios.com/api/bible-1TI.json",
+   "sha256": "b501451b676b98b6f30566a324bf1266c9f90a0b10adf4fc0fee779db3edc146"
+  },
+  {
+   "book": "2TI",
+   "name": "2 Timothy",
+   "slug": "2-timothy",
+   "chapters": 4,
+   "verses": 83,
+   "file": "https://vaultsparkstudios.com/api/bible-2TI.json",
+   "sha256": "37e8cbeaf0651f0568103da0a8dd4814ba29c5f62eb54c0f514d8335c3a38bfe"
+  },
+  {
+   "book": "TIT",
+   "name": "Titus",
+   "slug": "titus",
+   "chapters": 3,
+   "verses": 46,
+   "file": "https://vaultsparkstudios.com/api/bible-TIT.json",
+   "sha256": "9cf35e33c39358d0e827733c5bf87426c426f5faf183e543016eb9b95ee8d359"
+  },
+  {
+   "book": "PHM",
+   "name": "Philemon",
+   "slug": "philemon",
+   "chapters": 1,
+   "verses": 25,
+   "file": "https://vaultsparkstudios.com/api/bible-PHM.json",
+   "sha256": "3077799cb44762526f6445c43fc50f36af3999f2905ca0272d84c03eb09bf5ee"
+  },
+  {
+   "book": "HEB",
+   "name": "Hebrews",
+   "slug": "hebrews",
+   "chapters": 13,
+   "verses": 303,
+   "file": "https://vaultsparkstudios.com/api/bible-HEB.json",
+   "sha256": "d92c9f126e86c795d045b5b81e7c56fdcde591830a33ef677ae2aea8a0ea6f4a"
+  },
+  {
+   "book": "JAS",
+   "name": "James",
+   "slug": "james",
+   "chapters": 5,
+   "verses": 108,
+   "file": "https://vaultsparkstudios.com/api/bible-JAS.json",
+   "sha256": "a090caa59a6dde8a5b38840a65df9dccd4a4faa3a8ff8252c8e3ef11432f565f"
+  },
+  {
+   "book": "1PE",
+   "name": "1 Peter",
+   "slug": "1-peter",
+   "chapters": 5,
+   "verses": 105,
+   "file": "https://vaultsparkstudios.com/api/bible-1PE.json",
+   "sha256": "774f0559f7ccd578b14b23da76eb58342d71f4ca4c83438ccd6f555ce2c42cd9"
+  },
+  {
+   "book": "2PE",
+   "name": "2 Peter",
+   "slug": "2-peter",
+   "chapters": 3,
+   "verses": 61,
+   "file": "https://vaultsparkstudios.com/api/bible-2PE.json",
+   "sha256": "f34c70e4fa2d129bba1162d5d662c0f6714749c345b6ae4749d70f2cd39f1c46"
+  },
+  {
+   "book": "1JN",
+   "name": "1 John",
+   "slug": "1-john",
+   "chapters": 5,
+   "verses": 105,
+   "file": "https://vaultsparkstudios.com/api/bible-1JN.json",
+   "sha256": "67e47219ddf3d465c6f702fe15920b61bb421e9d29770d84ab827fbf0a405ca8"
+  },
+  {
+   "book": "2JN",
+   "name": "2 John",
+   "slug": "2-john",
+   "chapters": 1,
+   "verses": 13,
+   "file": "https://vaultsparkstudios.com/api/bible-2JN.json",
+   "sha256": "87ee181ff2e7a8f80366fba22974be3a19ab2e090d4e3bb9bacd5b48162081d0"
+  },
+  {
+   "book": "3JN",
+   "name": "3 John",
+   "slug": "3-john",
+   "chapters": 1,
+   "verses": 14,
+   "file": "https://vaultsparkstudios.com/api/bible-3JN.json",
+   "sha256": "399006e66c00d6400c2ce91114feade30d8af8baecd69f12024ca7120cd02cde"
+  },
+  {
+   "book": "JUD",
+   "name": "Jude",
+   "slug": "jude",
+   "chapters": 1,
+   "verses": 25,
+   "file": "https://vaultsparkstudios.com/api/bible-JUD.json",
+   "sha256": "2c85e87be1d3daf1234a0345c00c058469c9d8338803d03566ed15e21ce4fbab"
+  },
+  {
+   "book": "REV",
+   "name": "Revelation",
+   "slug": "revelation",
+   "chapters": 22,
+   "verses": 404,
+   "file": "https://vaultsparkstudios.com/api/bible-REV.json",
+   "sha256": "385c2628902a5ab3740bf19d7722c010844e3f79b86887a8b73b5fbcb3aa7eef"
+  }
+ ]
+}

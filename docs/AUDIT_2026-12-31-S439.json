@@ -1,0 +1,481 @@
+{
+  "schemaVersion": "2.1",
+  "session": 439,
+  "project": {
+    "slug": "vaultsparkstudios-website",
+    "type": "website",
+    "name": "VaultSpark Studios website"
+  },
+  "lifecycleFocus": {
+    "stage": "S1",
+    "recordedStage": "S1",
+    "display": "SPARKED · RELEASED",
+    "audience": "public-live",
+    "health": "yellow",
+    "releaseTarget": null,
+    "mode": "supported-release",
+    "readiness": false,
+    "areas": [],
+    "stageConflict": null,
+    "statusSource": "project-status",
+    "stageSource": "registry"
+  },
+  "scope": "Restore the daily dispatches, protect the production database from test traffic and make quiet Desk runs visible. Deliver through staging, then production.",
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 2.5,
+    "gamification-immersion": 1,
+    "ai-intelligence": 1,
+    "security": 1.5,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 1.5,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "january-news-rollover",
+          "premise": "The first 2027 edition breaks the News pages.",
+          "evidence": "A rehearsal with the clock set to January 1, 2027 built the edition, archive, search and sitemap. The full site build passed."
+        },
+        {
+          "slug": "desk-path-ceiling",
+          "premise": "The Desk release outgrows its path list in early January.",
+          "evidence": "Paths now travel in a file and the baseline moved on December 30."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [
+        "restore-daily-dispatches"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "duplicate-feedback-button",
+          "premise": "The feedback button covers controls.",
+          "evidence": "Session 436 moved it and added a test."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "leaderboard-refresh",
+          "premise": "The leaderboard page is empty.",
+          "evidence": "The production table returns rows. Only preview runs fail to read it."
+        },
+        {
+          "slug": "new-challenge-loop",
+          "premise": "Members have no current challenge.",
+          "evidence": "The challenge pages render current entries. Member changes also need an attended release."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "paid-model-upgrade",
+          "premise": "Dispatches need a paid model.",
+          "evidence": "The free Desk model already writes daily stories within its allowance."
+        },
+        {
+          "slug": "second-inference-host",
+          "premise": "The retired service only needs a new key.",
+          "evidence": "The Desk left that service on December 7 and the free route carries its work."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [
+        "keep-tests-off-production-data",
+        "patch-websocket-library"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "inference-key-search",
+          "premise": "The dispatch failure is a missing credential.",
+          "evidence": "The service answers and refuses the stored key. The replacement credential is present in the repository."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "slow-production-pages",
+          "premise": "Production pages load slowly.",
+          "evidence": "Sampled production pages answered in under 0.3 seconds."
+        },
+        {
+          "slug": "retire-pages-origin-now",
+          "premise": "The old GitHub Pages origin can be removed today.",
+          "evidence": "Its retirement waits for the attended production account check."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "shorter-dispatch-prompt",
+          "premise": "Dispatch prompts cost money.",
+          "evidence": "The free route has no charge and one short call runs each day."
+        },
+        {
+          "slug": "drop-desk-attempts",
+          "premise": "Three writing attempts waste paid tokens.",
+          "evidence": "The attempts use the same free allowance."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "name-quiet-desk-slots"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "false-release-status",
+          "premise": "The release status page misstates production.",
+          "evidence": "The live check confirmed the application, News edition and account hold on both sites."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [
+        "renew-visual-evidence"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "unclosed-session",
+          "premise": "Session 438 left records unfinished.",
+          "evidence": "The write-back check passed at startup."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "slug": "restore-daily-dispatches",
+      "axis": "ui-ux-feedback",
+      "impact": 9,
+      "innovation": 7,
+      "effortHours": 3,
+      "tier": "🔥",
+      "title": "Bring the daily dispatches back",
+      "insight": "The Dispatches page promises a new signal every day. The last one is dated November 10. Readers who subscribe get nothing.",
+      "evidence": "The scheduled run has failed every day since November 13. The retired inference service answers 401. The Desk moved to the free Workers AI route on December 7. The dispatch and monthly draft jobs stayed behind.",
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": ".github/workflows/vault-narrative.yml",
+          "pattern": "HETZNER_INFERENCE_API_KEY",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The daily workflow still uses the retired inference service."
+        },
+        {
+          "adapter": "grep",
+          "target": ".github/workflows/news-publish.yml",
+          "pattern": "DESK_WORKERS_AI_TOKEN",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The Desk already runs on the free replacement."
+        },
+        {
+          "adapter": "grep",
+          "target": "journal/dispatches/index.html",
+          "pattern": "One AI-authored signal a day",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The page promises one signal a day."
+        }
+      ],
+      "done": "A real run writes a dispatch through the free provider. The page shows it with a link to its story. Refused or unavailable inference keeps the previous dispatch. The monthly draft job fails visibly when it writes nothing.",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Point the dispatch job at the free provider."
+        },
+        "L2": {
+          "effortHours": 1.5,
+          "recipe": "Move the dispatch and monthly draft jobs, then correct the page promise."
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Move both jobs to the free provider with bounded retries and reader checks. Link each card to its story, remove internal session wording, correct the page promise and carry new dispatches to production with the Desk."
+        }
+      },
+      "id": 1,
+      "priority": 67.83,
+      "recipe": "Move both jobs to the free provider with bounded retries and reader checks. Link each card to its story, remove internal session wording, correct the page promise and carry new dispatches to production with the Desk.",
+      "selectedLevel": "L3",
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2027-01-01T02:50:17.003Z",
+          "status": "shipped",
+          "note": "The dispatch and monthly draft jobs use the free Workers AI route. Run 53073737516 wrote and committed the first new note since November 10, linked to its story. The Dispatches page and its JSON Feed are part of the S439 content release."
+        }
+      ],
+      "stageRationale": "Restore reliability on a supported release.",
+      "executionUpdatedAt": "2027-01-01T02:50:17.003Z"
+    },
+    {
+      "slug": "keep-tests-off-production-data",
+      "axis": "security",
+      "impact": 8,
+      "innovation": 7,
+      "effortHours": 3,
+      "tier": "🔥",
+      "title": "Keep browser tests off the production database",
+      "insight": "Every local and hosted browser run reads the live member database. That uses the same allowance visitors depend on.",
+      "evidence": "Fourteen preview pages sent 46 requests toward the production project. The membership page alone repeated one leaderboard read six times. Studio Ops asked for this fix 16 days ago.",
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "assets/supabase-public.js",
+          "pattern": "fjnpzjjyhnpmunfoycrp",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The public client names the production project."
+        },
+        {
+          "adapter": "grep",
+          "target": "scripts/local-preview-server.mjs",
+          "pattern": "__fixture",
+          "operator": "eq",
+          "expected": false,
+          "claim": "The preview server has no local substitute."
+        },
+        {
+          "adapter": "grep",
+          "target": ".github/workflows/e2e.yml",
+          "pattern": "local-preview-server",
+          "operator": "eq",
+          "expected": true,
+          "claim": "Hosted browser tests use the preview server."
+        }
+      ],
+      "done": "The same fourteen pages send no request to the production project under fixture mode. Fixture mode refuses to start away from the local machine. Hosted browser jobs enable it.",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Block the production host in one test helper."
+        },
+        "L2": {
+          "effortHours": 1.5,
+          "recipe": "Serve sample rows for the two tables Studio Ops listed."
+        },
+        "L3": {
+          "effortHours": 3,
+          "recipe": "Serve sample rows for every public table the pages read, refuse writes, restrict connections to the local host and enable the mode in every hosted browser job. Measure the same pages before and after."
+        }
+      },
+      "id": 2,
+      "priority": 36.18,
+      "recipe": "Serve sample rows for every public table the pages read, refuse writes, restrict connections to the local host and enable the mode in every hosted browser job. Measure the same pages before and after.",
+      "selectedLevel": "L3",
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2027-01-01T02:50:17.003Z",
+          "status": "shipped",
+          "note": "Local previews and the hosted browser jobs use sample data. The fourteen measured pages sent no request to the production project. Sample mode refuses to start for a non-local address."
+        }
+      ],
+      "stageRationale": "Restore reliability on a supported release.",
+      "executionUpdatedAt": "2027-01-01T02:50:17.003Z"
+    },
+    {
+      "slug": "name-quiet-desk-slots",
+      "axis": "observability-honesty",
+      "impact": 7,
+      "innovation": 6,
+      "effortHours": 1.5,
+      "tier": "⚡",
+      "title": "Say when a Desk run publishes nothing",
+      "insight": "A run that drops its story looks identical to one that publishes. Nobody can tell a quiet slot from a delivery.",
+      "evidence": "The December 31 close run finished green after the editor refused its only story. Two of the last ten runs published nothing. The public receipt records both as complete.",
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": ".github/workflows/news-publish.yml",
+          "pattern": "continue-on-error: true",
+          "operator": "eq",
+          "expected": true,
+          "claim": "A refused slot does not fail the run."
+        },
+        {
+          "adapter": "grep",
+          "target": "scripts/build-newsroom-run.mjs",
+          "pattern": "scheduled-run-complete",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The public receipt records any green run as complete."
+        },
+        {
+          "adapter": "grep",
+          "target": ".github/workflows/news-publish.yml",
+          "pattern": "slot-outcome",
+          "operator": "eq",
+          "expected": false,
+          "claim": "No step names the slot outcome."
+        }
+      ],
+      "done": "Each run ends with one named outcome and its reason. The public receipt stops describing a green run as a published edition. Tests cover every outcome.",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Add a sentence to the run summary."
+        },
+        "L2": {
+          "effortHours": 0.75,
+          "recipe": "Derive a named outcome from the step results."
+        },
+        "L3": {
+          "effortHours": 1.5,
+          "recipe": "Derive one named outcome with its reason, annotate the run and correct the public receipt wording. Test each path, including skipped steps."
+        }
+      },
+      "id": 3,
+      "priority": 34.86,
+      "recipe": "Derive one named outcome with its reason, annotate the run and correct the public receipt wording. Test each path, including skipped steps.",
+      "selectedLevel": "L3",
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2027-01-01T02:50:17.003Z",
+          "status": "shipped",
+          "note": "Each Desk run ends with one named outcome and its reason. The public receipt no longer calls a green run a published edition. Tests cover every outcome."
+        }
+      ],
+      "stageRationale": "Restore reliability on a supported release.",
+      "executionUpdatedAt": "2027-01-01T02:50:17.003Z"
+    },
+    {
+      "slug": "patch-websocket-library",
+      "axis": "security",
+      "impact": 6,
+      "innovation": 3,
+      "effortHours": 0.5,
+      "tier": "⚡",
+      "title": "Patch the WebSocket library",
+      "insight": "Two high-severity alerts are open on a development library.",
+      "evidence": "GitHub opened alerts 4 and 5 on December 31. The lockfile holds ws 8.21.0. Version 8.23.4 fixes both. Only the deployment tool uses it.",
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "package-lock.json",
+          "pattern": "ws-8.21.0.tgz",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The lockfile holds the affected version."
+        }
+      ],
+      "done": "The lockfile holds a patched version that passed package trust. A clean install and the supply-chain scan pass.",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.25,
+          "recipe": "Record the alerts as development only."
+        },
+        "L2": {
+          "effortHours": 0.4,
+          "recipe": "Update the locked version."
+        },
+        "L3": {
+          "effortHours": 0.5,
+          "recipe": "Check package trust, update the locked version, then run a clean install, the supply-chain scan and the deployment tool."
+        }
+      },
+      "id": 4,
+      "priority": 20.42,
+      "recipe": "Check package trust, update the locked version, then run a clean install, the supply-chain scan and the deployment tool.",
+      "selectedLevel": "L3",
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2027-01-01T02:50:17.003Z",
+          "status": "shipped",
+          "note": "The lockfile holds ws 8.23.4. Package trust and the supply-chain scan passed. GitHub lists no open dependency alert."
+        }
+      ],
+      "stageRationale": "Restore reliability on a supported release.",
+      "executionUpdatedAt": "2027-01-01T02:50:17.003Z"
+    },
+    {
+      "slug": "renew-visual-evidence",
+      "axis": "sil-debt",
+      "impact": 6,
+      "innovation": 4,
+      "effortHours": 2,
+      "tier": "⚡",
+      "title": "Renew the visual evidence for the current pages",
+      "insight": "The full check stops on old screenshots before it reaches the checks behind them.",
+      "evidence": "Session 438 recorded the stop at step 179 of 578. The homepage and News changed after the last captures.",
+      "premises": [
+        {
+          "adapter": "grep",
+          "target": "context/TASK_BOARD.md",
+          "pattern": "179",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The task board records where the full check stops."
+        },
+        {
+          "adapter": "grep",
+          "target": "package.json",
+          "pattern": "check-visual-review-receipt.mjs",
+          "operator": "eq",
+          "expected": true,
+          "claim": "The full check requires current captures."
+        }
+      ],
+      "done": "Reviewed captures match the committed pages. The full check runs to its last step with its result recorded.",
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Capture the changed page only."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Capture every stale page on desktop and mobile."
+        },
+        "L3": {
+          "effortHours": 2,
+          "recipe": "Capture every stale page across themes and sizes, inspect the images, fix what they show and run the complete check."
+        }
+      },
+      "id": 5,
+      "priority": 12,
+      "recipe": "Capture every stale page across themes and sizes, inspect the images, fix what they show and run the complete check.",
+      "selectedLevel": "L3",
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2027-01-01T02:50:17.003Z",
+          "status": "shipped",
+          "note": "112 captures across eight routes, seven themes and two sizes were inspected and recorded. All 582 steps of the full release check passed on the tagged candidate 3a1cfffdcb."
+        }
+      ],
+      "stageRationale": "Restore reliability on a supported release.",
+      "executionUpdatedAt": "2027-01-01T02:50:17.003Z"
+    }
+  ],
+  "totals": {
+    "count": 5,
+    "selected": 5,
+    "deferred": 0,
+    "top3": [
+      "restore-daily-dispatches",
+      "keep-tests-off-production-data",
+      "name-quiet-desk-slots"
+    ],
+    "priority": 171.29
+  },
+  "generatedAt": "2026-12-31T19:32:43.265Z"
+}

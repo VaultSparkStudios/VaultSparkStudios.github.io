@@ -107,6 +107,38 @@ export function verifyStageEndpoints(tree, files) {
   need(!failures.length, `prepared executable still contains production data endpoint: ${failures.slice(0, 8).join(', ')}`);
 }
 
+// Content overlays (S439). Isolated staging serves the same logical scripts as the
+// baseline, compiled against its own data service, so their names and digests
+// differ. A page sent there must use staging's scripts and staging's data address.
+export function stageShellMap({ observedManifest, gitManifest, candidateManifest, readObserved, readGit, oldAnon, anon }) {
+  const rows = raw => JSON.parse(raw).assets, observed = rows(observedManifest), git = rows(gitManifest), candidate = rows(candidateManifest);
+  const sri = raw => 'sha384-' + crypto.createHash('sha384').update(raw).digest('base64');
+  const shells = Object.keys(git).filter(key => git[key].path !== observed[key].path).map(key => {
+    const from = git[key].path, to = observed[key].path, before = readGit(from), after = readObserved(to);
+    need(hash(before).startsWith(git[key].hash) && hash(after).startsWith(observed[key].hash), `staging script does not match its name: ${to}`);
+    return { key, from, to, source: git[key].source, before, after, beforeSri: sri(before), afterSri: sri(after), changed: candidate[key]?.path !== from, candidate: candidate[key]?.path ?? null };
+  });
+  // Every difference must be the data address, the public key or another staging script's name.
+  for (const shell of shells) {
+    let derived = transformStageSource(shell.source, shell.before, oldAnon, anon).toString('utf8');
+    for (const other of shells) derived = derived.split(other.from).join(other.to).split(other.beforeSri).join(other.afterSri);
+    need(Buffer.from(derived).equals(shell.after), `staging script differs from the baseline by more than its data service: ${shell.to}`);
+  }
+  return shells;
+}
+
+export function stageContentBytes(file, raw, { oldAnon, anon, shells }) {
+  const out = transformStageSource(file, raw, oldAnon, anon);
+  if (!file.endsWith('.html')) return out;
+  let text = out.toString('utf8');
+  for (const shell of shells) {
+    // A script that changed since the baseline has no staging build yet.
+    need(!shell.changed || !shell.candidate || !text.includes(shell.candidate), `${file} needs a new staging build of ${shell.key}`);
+    text = text.split(shell.from).join(shell.to).split(shell.beforeSri).join(shell.afterSri);
+  }
+  return Buffer.from(text);
+}
+
 export async function prepareIsolatedData({ root, getSecret, sourceRows = preparationSourceRows, runProducer }) {
   const before = sourceRows(root);
   const sourceHash = hash(Buffer.from(JSON.stringify(before)));

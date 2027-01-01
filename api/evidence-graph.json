@@ -2,13 +2,13 @@
   "schemaVersion": "1.0",
   "generatedBy": "scripts/build-evidence-projection.mjs",
   "generatedAt": "2026-10-02",
-  "contractSha256": "6ccc3918e83017d58327b469fd6fa4c6b697521828ebf2bd7ee84e26263ac83c",
+  "contractSha256": "78ecd1548b5e7c1fb238b9265702998768e93aeb708814ca0090fa497dbddef2",
   "source": "config/evidence-graph.json",
   "publicSafe": true,
   "description": "Machine-readable dependency graph for public evidence artifacts. Sources may be exact paths or single/double-star globs.",
   "purpose": "Resolved relation view of this site's derived public evidence artifacts. Each node names the artifact, the builder that produces it, the command that verifies its bytes, and its edges to other artifacts.",
   "humanProjection": "docs/EVIDENCE_GRAPH.md",
-  "nodeCount": 91,
+  "nodeCount": 92,
   "cascadeNodeCount": 46,
   "buildOrder": [
     "ai-canonical-pages",
@@ -27,6 +27,7 @@
     "evidence-graph-agent",
     "evidence-graph-doc",
     "evidence-hub",
+    "faith",
     "favicon",
     "field-win-proof",
     "flight-director",
@@ -252,9 +253,9 @@
       ],
       "feeds": [],
       "externalSources": [
+        "api/news-desk-dispatches.json",
         "api/news-desk-feed.json",
-        "feed.xml",
-        "journal/dispatches/feed.xml"
+        "feed.xml"
       ]
     },
     {
@@ -529,6 +530,26 @@
       "externalSources": [
         "data/evidence-hub.json",
         "devlog/index.html"
+      ]
+    },
+    {
+      "id": "faith",
+      "output": "api/bible.json",
+      "builder": "scripts/build-faith.mjs",
+      "verify": "node scripts/build-faith.mjs --check",
+      "publishCascade": false,
+      "alsoStage": [
+        "api/bible-*.json",
+        "assets/bible-reader.js",
+        "assets/faith-page.js",
+        "assets/faith-tools.js",
+        "faith/**/index.html"
+      ],
+      "dependsOn": [],
+      "feeds": [],
+      "externalSources": [
+        "content/scripture/eng-web/",
+        "scripts/lib/faith/"
       ]
     },
     {

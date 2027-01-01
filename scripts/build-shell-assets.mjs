@@ -14,6 +14,9 @@ const SHELL_ASSETS = [
   { key: 'accountChipLoader', source: 'assets/account-chip-loader.js', stem: 'account-chip-loader.shell', attribute: 'src' },
   { key: 'signedInState', source: 'assets/signed-in-state.js', stem: 'signed-in-state.shell', attribute: 'src' },
   { key: 'studioPagesStyle', source: 'assets/studio-pages.css', stem: 'studio-pages.shell', attribute: 'href' },
+  { key: 'bibleReader', source: 'assets/bible-reader.js', stem: 'bible-reader.shell', attribute: 'src' },
+  { key: 'faithPage', source: 'assets/faith-page.js', stem: 'faith-page.shell', attribute: 'src' },
+  { key: 'faithTools', source: 'assets/faith-tools.js', stem: 'faith-tools.shell', attribute: 'src' },
   { key: 'contentReport', source: 'assets/report-content.js', stem: 'report-content.shell', attribute: 'src' },
   { key: 'projectWaitlist', source: 'assets/notify-me.js', stem: 'notify-me.shell', attribute: 'src' },
   { key: 'projectWaitlistStyle', source: 'assets/project-waitlist.css', stem: 'project-waitlist.shell', attribute: 'href' },
@@ -91,6 +94,8 @@ const SHELL_ASSETS = [
   // shell assets are promotable), and the reference resolver then correctly
   // refuses to publish story pages that would point at a 404. Content-addressing
   // is what lets the pages and their script ship in the same lane.
+  // S439: the Dispatches page and its reader script travel together.
+  { key: 'dispatchesPage', source: 'assets/dispatches-page.js', stem: 'dispatches-page.shell', attribute: 'src' },
   { key: 'deskReactions', source: 'assets/desk-reactions.js', stem: 'desk-reactions.shell', attribute: 'src' },
   { key: 'deskPresence', source: 'assets/desk-presence.js', stem: 'desk-presence.shell', attribute: 'src' },
   { key: 'deskComments', source: 'assets/desk-comments.js', stem: 'desk-comments.shell', attribute: 'src' },
