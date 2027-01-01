@@ -24,7 +24,9 @@ These addresses may appear in films. Keep them working.
 
 The full local release check passed all 582 steps on the tested candidate. The published commit adds only automated data to it.
 
-The hosted browser run on the release tag passed 820 tests and failed one. The approved Games image contains an older News headline, so the page itself is not at fault. Its project check stopped at step 179, because automated data reached main after the sealed candidate.
+The hosted browser run on the release tag passed 820 tests and failed one. GitHub's browser can draw regular text on either of two pixel rows from the same source. Some approved images covered only one of them. Recording the visual review added an item to the public build ledger. That changed the API page after its own review, so the project check stopped at step 179.
+
+Both faults are fixed. Games and Membership have genuine, independently reviewed second images where a text shift alone exceeds the limit. Review commits no longer enter the ledger. The full hosted run 53136347634 then passed on commit e32aabd0c0: 823 browser tests, 48 skipped, 215 mobile checks and all 582 project steps. A separate screenshot run, 53136351305, also passed.
 
 The live check compared 141 Faith and data files with Git on both sites and found no differences. Revelation 1 matched the signed source verse by verse. Review covered 112 desktop and mobile images in seven themes. The mobile audit passed 215 checks.
 

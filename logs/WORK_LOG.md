@@ -1151,3 +1151,11 @@ The full local release check passed all 582 steps on the tested candidate. The p
 The first live edition after the repair published on January 1. It reached production at 08:11 UTC and kept the Bible section. The public release check passed at 08:22 UTC on January 1, with 524 addresses. It had failed after the general content releases because it reads only News editions. It also needs a current copy of main, or it refuses a new story. The attended account check is still incomplete.
 
 Two scheduled Wire runs wrote an edition and then lost the push to another automated commit. The third attempt found no acceptable story. The workstation art run supplied the Wire edition. These failures are unrelated to the Faith release.
+
+### Session 439 hosted test follow-up, 2027-01-01
+
+Two causes recorded at closeout were wrong. The Games image did not fail because of an older News headline, and later automated data did not stop the project check. GitHub's browser can draw regular text on either of two pixel rows from the same source. Some approved images covered only one of them. Recording the visual review added an item to the public build ledger. That changed the API page after its own review, so the project check stopped at step 179.
+
+Five hosted runs failed before the repair was complete. The last of them exposed the same text shift on Membership. Run 53122596259 had passed on that same commit, so the result depended on chance. The full hosted run 53136347634 then passed on commit e32aabd0c0: 823 browser tests, 48 skipped, 215 mobile checks and all 582 project steps. A separate screenshot run, 53136351305, also passed.
+
+These changes affect tests and the build ledger. The live Faith pages did not change, and nothing was deployed for them.

@@ -1882,3 +1882,11 @@ Local previews and hosted browser tests use sample rows. Production data is read
 ### D-S439.6 Content releases leave the application reports alone
 
 Six public reports describe the deployed application and not the content around it. A Desk edition already kept them. A general content release replaced them, which would have stopped the next Desk edition. Both lanes now withhold the same files, and a general release restores the originals from the published application before it uploads. They change only with an application release.
+
+### D-S439.7 Approve both text positions instead of raising the screenshot limit
+
+GitHub's browser can draw regular text on either of two pixel rows from the same source. Some approved images covered only one of them. Captures from fresh hosted browsers covered 60 scenes. Together with the failed runs they showed six over the 1.5% limit: four Games scenes, and Membership on iPhone SE in both themes. Each now has one reviewed image of each position. The first comparison keeps its limit. The second comparison allows no visible difference on Games and three pixels on Membership, where smoothing on the Spark orb varies by one. Tests refuse a pair that shows the same position twice. The member entry page was not in those captures. It has passed every hosted run.
+
+### D-S439.8 Keep review commits out of the public build ledger
+
+A commit that only records review evidence is not a change visitors can see. Listing it changed a reviewed page and voided the review. The ledger now skips those commits and dates each item by when its change was written.

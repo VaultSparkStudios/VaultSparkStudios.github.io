@@ -3072,3 +3072,7 @@ All five audit items shipped, along with the owner's request for the Bible. Velo
 1. Teach the public release check about general content releases. Added to the task board.
 2. Link a chapter to its film when an episode is released. Added to the task board.
 3. Serve the Bible data from its own address so heavy use cannot affect the website.
+
+**Follow-up, January 1, 2027**
+
+The score is unchanged. Two recorded causes of the hosted test failures were wrong and are corrected. Each came from explaining a failure before measuring it. Measuring how far the text moved gave the real cause in minutes. Capturing every scene on GitHub's own machines found the remaining case in one pass, after several runs had each found one.

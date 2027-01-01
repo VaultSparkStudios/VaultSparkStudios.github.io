@@ -11,13 +11,13 @@
 - [ ] [SIL] Link a chapter to its film when an episode is released.
 - [ ] Replace the three leaderboard reads on each page view with one shared snapshot. Studio Ops asked for this on December 15. It needs an application release.
 - [ ] Write `context/RUN_RECIPE.json` so the standard project check can run.
-- [ ] Keep the live News headline out of the approved screenshots. The hosted browser run failed on one Games image for that reason.
+- [x] Cover both hosted text positions in the Games and Membership screenshots, and hold the News headline fixed there.
 - [ ] Remove the old prefetch step from the daily note workflow. The new writer does not use it.
 - [ ] Reduce the tracked review images. They slow every GitHub checkout.
 
 ## Current work after Session 438
 
-- [ ] Check the next application candidate against its own desktop and mobile review. The later main build stopped at step 179.
+- [ ] Check the next application candidate against its own desktop and mobile review. The cause of the repeated stop at step 179 is fixed.
 
 - [x] Verify all eight application reports on the staging site, provider and public domain after publishing News.
 - [x] Confirm all 5,294 files against the recorded application inventory, including the two unmodified protected records.

@@ -51,7 +51,18 @@
       "failed": 1,
       "flaky": 2,
       "skipped": 48,
-      "cause": "The hosted browser run on the release tag passed 820 tests and failed one. The approved Games image contains an older News headline, so the page itself is not at fault. Its project check stopped at step 179, because automated data reached main after the sealed candidate."
+      "cause": "GitHub's browser can draw regular text on either of two pixel rows from the same source. Some approved images covered only one of them. Recording the visual review added an item to the public build ledger. That changed the API page after its own review, so the project check stopped at step 179.",
+      "correction": "The first record blamed an older News headline and later automated data. Both causes were wrong.",
+      "laterRun": {
+        "run": 53136347634,
+        "commit": "e32aabd0c0",
+        "passed": 823,
+        "failed": 0,
+        "skipped": 48,
+        "mobileChecks": 215,
+        "projectSteps": 582,
+        "screenshotRun": 53136351305
+      }
     },
     "newsRehearsal": "The retention step passed locally against live production after the second release. It had failed before.",
     "news": "A rehearsal of the next News edition against live production kept all 362 earlier content files. The same rehearsal had failed before the repair. The first live edition after the repair published on January 1. It reached production at 08:11 UTC and kept the Bible section."
