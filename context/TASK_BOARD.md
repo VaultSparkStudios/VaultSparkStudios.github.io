@@ -5,6 +5,9 @@
 - [x] Keep the six application reports through general content releases and restore the originals on production and staging.
 - [x] Prepare staging content for the staging data service.
 - [x] Restart the daily note on the Dispatches page.
+- [x] Compare every live verse with the signed source, using a program that shares no code with the build.
+- [x] Add the cite page, quote check, verse images, saved verses, chapter steps and the book menu.
+- [ ] Update the plain /llms.txt with the next application release. The advertised copy at /.well-known/llms.txt is current and names the Bible and the cite page.
 - [ ] [SIL] Teach the public release check about general content releases. It understands only News editions today.
 - [ ] Stop scheduled News runs from losing finished editions to other automated commits. Two were lost on January 1, and only one retry remained.
 - [x] Run the reader tests in Chromium, Firefox and WebKit.

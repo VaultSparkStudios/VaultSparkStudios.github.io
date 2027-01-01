@@ -1894,3 +1894,7 @@ A commit that only records review evidence is not a change visitors can see. Lis
 ### D-S439.9 A session never waits for an owner sign-in
 
 Owner direction on January 1, 2027: stop requiring a sign-in before a session can finish. A session is complete when its authorized work is deployed to staging and production and the public checks pass. The production account check stays a separate open item that the owner runs when they choose. The release keeps its hold and is not recorded as accepted without that evidence. The check itself is unchanged.
+
+### D-S439.10 Give creators one page for credits, quote checks and verse images
+
+The page at /faith/cite/ makes the credit, compares pasted words with the passage and draws the image. Its text comes from the same data files as the reader. Pasted words stay in the browser. Saved verses stay in the browser too, and no account is involved. The quote check marks a skipped line as skipped. It never joins matching words from distant verses.

@@ -2,7 +2,7 @@ Last updated: 2026-12-31
 
 ## Faith and the full Bible on December 31, 2026 · Session 439
 
-The Faith area is live on staging and production. It holds all 66 books and 31,103 verses of the World English Bible Classic, with search, a reading plan, citations, listening and open data files. Each verse has its own address. Both sites received content 83de180055 on application bf81f8159b.
+The Faith area is live on staging and production. It holds all 66 books and 31,103 verses of the World English Bible Classic, with search, a reading plan, citations, listening and open data files. Each verse has its own address. A cite page makes credits and verse images and checks quotes word for word. The reader can open any book, save verses and continue where the reader stopped. Both sites received content 7ca4adfae1 on application bf81f8159b.
 
 The repository holds the publisher's signed text. The build stops if a byte or a verse differs. The first release also replaced six reports that describe the deployed application. The next News edition would have stopped. The second release restored the originals, and general content releases now leave them alone.
 

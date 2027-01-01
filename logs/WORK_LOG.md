@@ -1159,3 +1159,13 @@ Two causes recorded at closeout were wrong. The Games image did not fail because
 Five hosted runs failed before the repair was complete. The last of them exposed the same text shift on Membership. Run 53122596259 had passed on that same commit, so the result depended on chance. The full hosted run 53136347634 then passed on commit e32aabd0c0: 823 browser tests, 48 skipped, 215 mobile checks and all 582 project steps. A separate screenshot run, 53136351305, also passed.
 
 These changes affect tests and the build ledger. The live Faith pages did not change, and nothing was deployed for them.
+
+### Session 439 Faith tools, January 1, 2027
+
+The owner asked for more reader tools, proof that the words match, and an easy way for creators to cite the text. The owner also said that a session must not wait for a sign-in. That rule is now D-S439.9.
+
+A separate program compared every verse on the live pages, in the data files and in the search text with the publisher's signed files. It shares no code with the site build. All 31,103 verses matched, before and after the release. The publisher's signature is valid. A sample of 1,943 verses from the publisher's own web pages differed only in the space between adjacent quotation marks.
+
+The new cite page makes credits and verse images and checks quotes word for word. The reader can now open any book or verse, step between chapters, save verses and continue where the reader stopped. Testing found and fixed four faults before release: a name clash that stopped the tools script, one search form handling another page's form, a crowded phone toolbar, and a quote check that matched distant words.
+
+The hosted tests passed on commit 7ca4adfae1: [full suite](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53195639651) and [screenshots](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53195645510). [Production release 53198710380](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53198710380) published 1,097 files. The application is unchanged.

@@ -3076,3 +3076,7 @@ All five audit items shipped, along with the owner's request for the Bible. Velo
 **Follow-up, January 1, 2027**
 
 The score is unchanged. Two recorded causes of the hosted test failures were wrong and are corrected. Each came from explaining a failure before measuring it. Measuring how far the text moved gave the real cause in minutes. Capturing every scene on GitHub's own machines found the remaining case in one pass, after several runs had each found one.
+
+**Second follow-up, January 1, 2027**
+
+The score is unchanged. The name clash passed the unit tests and the build, and only using the page found it. A test now reads each finished script as JavaScript. The quote check looked right on short passages and wrong on Revelation 1, so its tests now use a whole chapter.
