@@ -13,7 +13,8 @@
 - [ ] Write `context/RUN_RECIPE.json` so the standard project check can run.
 - [x] Cover both hosted text positions in the Games and Membership screenshots, and hold the News headline fixed there.
 - [ ] Remove the old prefetch step from the daily note workflow. The new writer does not use it.
-- [ ] Reduce the tracked review images. They slow every GitHub checkout.
+- [ ] Reduce the tracked review images. They slow every GitHub checkout. One checkout took 21 minutes on January 1, and a test job ran out of time.
+- [ ] Repair or retire the GitHub Pages recovery copy. It last deployed on December 20, 2026. Each attempt since has failed or been cancelled, and its package is 11.9 GB. The live site does not use it. The Studio Owner decides the recovery design.
 
 ## Current work after Session 438
 
