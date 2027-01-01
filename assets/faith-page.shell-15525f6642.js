@@ -121,6 +121,16 @@ function citations({ reference, url, accessed }) {
   };
 }
 
+/** Credit lines for the places people quote Scripture, in the order a creator is likely to need them. */
+function credits({ reference, url }) {
+  return {
+    'Video or podcast description': `Scripture: ${reference}, World English Bible Classic (public domain). Read along: ${url}`,
+    'On screen': `${reference} · World English Bible Classic`,
+    'Social post': `${reference} (World English Bible Classic) ${url}`,
+    'Slide, print or book': `${reference}, World English Bible Classic (public domain), ${url}`,
+  };
+}
+
 const PLANS = {
   all: ['The whole Bible', b => true],
   new: ['The New Testament', b => ['gospels', 'letters', 'revelation'].includes(b.group)],
@@ -152,6 +162,12 @@ function makePlan(what, days) {
     if (!ref) { say.textContent = 'We could not find that reference. Try a form like John 3:16.'; return; }
     location.href = addressOf(ref);
   });
+
+  // Offer the chapter this browser last had open.
+  try {
+    var place = JSON.parse(localStorage.getItem('vs_bible_place')), last = place && BOOKS.filter(function (b) { return b.code === place.code; })[0], resume = root.querySelector('[data-resume]');
+    if (last && place.chapter >= 1 && place.chapter <= last.chapters) { resume.href = addressOf({ book: last, chapter: place.chapter }); resume.textContent = 'Continue: ' + (last.code === 'PSA' ? 'Psalm' : last.name) + ' ' + place.chapter; resume.hidden = false; }
+  } catch (e) { /* private mode */ }
 
   var sky = root.querySelector('.fa-sky'), name = root.querySelector('.fa-sky-name');
   function show(event) {

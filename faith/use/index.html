@@ -72,6 +72,9 @@
 @media (prefers-reduced-motion:no-preference) { .fa-rays { animation:fa-breathe 9s ease-in-out infinite alternate; } @keyframes fa-breathe { from { opacity:.32; } to { opacity:.6; } } }
 body.light-mode .fa-hero { padding:0; --sky-a:#1a2440; --sky-b:#5b4a63; --sky-c:#c9793a; --sky-d:#ffe7a6; --tower:#141a2c; }
 body.high-contrast-mode .fa-hero { background:#000; } body.high-contrast-mode .fa-rays, body.high-contrast-mode .fa-stars { display:none; } body.high-contrast-mode .fa-sky a { background:#000; border:1px solid #ffd36a; }
+.fa-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.2rem 1.6rem; max-width:none !important; margin:.4rem 0 0 !important; font-size:1rem !important; }
+.fa-links a { display:inline-flex; align-items:center; min-height:44px; color:#fff; text-decoration:underline; text-decoration-color:#ffd36a; text-underline-offset:.3em; } .fa-links a[hidden] { display:none; }
+.fa-lead a { color:var(--gold); }
 .fa-top { padding:4.5rem 0 2.5rem; background:radial-gradient(50% 120% at 50% 130%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 75%); border-bottom:1px solid var(--line); }
 .fa-top h1 { margin:.3rem 0 .8rem; font-size:clamp(2.8rem,8vw,5.5rem); line-height:.95; } .fa-top .fa-lead { margin-bottom:0; }
 .sr-crumb { font-size:.86rem; color:var(--muted); } .sr-crumb a { display:inline-flex; align-items:center; min-height:44px; padding:0 .3rem 0 0; color:inherit; }
@@ -89,6 +92,17 @@ body.high-contrast-mode .fa-hero { background:#000; } body.high-contrast-mode .f
 .ft-days li { display:flex; flex-wrap:wrap; align-items:center; gap:.2rem .9rem; min-height:52px; border-bottom:1px solid var(--line); }
 .ft-days label { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; min-width:6.2rem; color:var(--muted); } .ft-days input { width:22px; height:22px; accent-color:var(--gold); }
 .ft-days a { display:inline-flex; align-items:center; min-height:44px; color:var(--text); font-family:Georgia,serif; } .ft-files { max-width:56ch; line-height:1.7; color:var(--muted); }
+.ft-find > p[hidden], .ft-saved[hidden] { display:none; } .ft-resume { display:inline-flex; align-items:center; min-height:44px; margin-top:.8rem; color:var(--gold); font-weight:700; }
+.ft-saved li button, .fc-image button, .fc-check button { min-height:44px; padding:0 1rem; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--text); font:inherit; cursor:pointer; } .ft-saved li button { margin-top:.5rem; } .ft-saved .ft-hits { margin-bottom:1.8rem; }
+.fc .fc-words { max-width:44rem; margin-top:1rem; }
+.fc-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr)); gap:2.2rem 3rem; margin:0; padding:0; list-style:none; } .fc-list li { min-width:0; } .fc-list h3 { margin:0 0 .6rem; font-size:1.25rem; }
+.fc-check { display:grid; gap:.8rem; max-width:44rem; justify-items:start; } .fc-check textarea { width:100%; padding:1rem; border:1px solid var(--line); border-radius:10px; background:var(--bg-soft); color:var(--text); font:400 1.1rem/1.6 Georgia,serif; }
+.fc-check button, .fc-image button { border:0; background:#ffd36a; color:#1a1204; font-weight:800; } .fc-image button:disabled { opacity:.5; cursor:default; }
+.fc-verdict { min-height:1.6em; max-width:44rem; margin:1rem 0 0; font-size:1.1rem; } .fc-key { color:var(--muted); } .fc-marks { max-width:44rem; font:400 1.15rem/1.8 Georgia,serif; }
+.fc-marks ins, .fc-key ins { color:var(--gold); text-decoration:underline; text-underline-offset:.25em; } .fc-marks del, .fc-key del { color:var(--muted); text-decoration:line-through; text-decoration-thickness:2px; }
+.fc-image { display:grid; grid-template-columns:minmax(14rem,20rem) 1fr; gap:2rem 3rem; align-items:start; } .fc-image canvas { justify-self:start; width:auto; max-width:100%; max-height:34rem; border-radius:12px; } .fc-image canvas[hidden] { display:none; }
+.fc-image select { min-height:44px; margin:0 0 1rem .3rem; padding:0 .8rem; border:1px solid var(--line); border-radius:8px; background:var(--bg-soft); color:var(--text); font:inherit; } .fc-image label { display:block; }
+@media (max-width:760px) { .fc-image { grid-template-columns:1fr; } }
 </style>
 
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -256,7 +270,7 @@ body.high-contrast-mode .fa-hero { background:#000; } body.high-contrast-mode .f
     </div>
   </header>
 
-  <main id="main-content"><div class="fa"><header class="fa-top"><div class="container"><nav class="sr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/faith/">Faith</a></nav><h1>Use this text</h1><p class="fa-lead">The words are in the public domain. Quote them, print them or build with them for free. You do not need permission, an account or a key.</p></div></header>
+  <main id="main-content"><div class="fa"><header class="fa-top"><div class="container"><nav class="sr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/faith/">Faith</a></nav><h1>Use this text</h1><p class="fa-lead">The words are in the public domain. Quote them, print them or build with them for free. You do not need permission, an account or a key. For a video, post or paper, <a href="/faith/cite/">copy a ready-made credit</a>.</p></div></header>
 <section class="fa-band" aria-labelledby="u-link"><div class="container"><h2 id="u-link">Link to a verse</h2><p class="fa-lead">Every verse and range has an address: the book, then the chapter and verse.</p><pre class="fa-code" tabindex="0">https://vaultsparkstudios.com/faith/bible/john/#3-16
 https://vaultsparkstudios.com/faith/bible/1-corinthians/#13-4-7</pre></div></section>
 <section class="fa-band" aria-labelledby="u-site"><div class="container"><h2 id="u-site">Put a verse on your website</h2><p class="fa-lead">Select any verse in the reader, choose Cite, then “For a website”. You get plain HTML that takes on your own site’s style. It loads nothing from us, so it cannot slow your page or track your readers.</p><pre class="fa-code" tabindex="0">&lt;blockquote cite=&quot;https://vaultsparkstudios.com/faith/bible/revelation/#1-8&quot;&gt;
@@ -434,7 +448,7 @@ book.chapters[1][8]; // the text of Revelation 1:8</pre><ul class="ft-files"><li
 
   <script src="/assets/kit.js" defer></script>
   <script src="/assets/nav-toggle.shell-4575e28d41.js" defer></script>
-  <script src="/assets/faith-tools.shell-f45387ea76.js" defer></script>
+  <script src="/assets/faith-tools.shell-f2964d20f6.js" defer></script>
   <!-- vs-ambient:start -->
 <script src="/assets/ambient-core.shell-56374e7b88.js" defer integrity="sha384-sPsslcqitqqLQucdSE8Sw18P4QhxQmY81r6Bw6tA5YNxxhfONAnOiDCpMAEqEpZd" crossorigin="anonymous"></script>
 <script src="/assets/ambient-feature.shell-dbfd95a4bb.js" defer></script>

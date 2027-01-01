@@ -117,6 +117,16 @@ export function citations({ reference, url, accessed }) {
   };
 }
 
+/** Credit lines for the places people quote Scripture, in the order a creator is likely to need them. */
+export function credits({ reference, url }) {
+  return {
+    'Video or podcast description': `Scripture: ${reference}, World English Bible Classic (public domain). Read along: ${url}`,
+    'On screen': `${reference} · World English Bible Classic`,
+    'Social post': `${reference} (World English Bible Classic) ${url}`,
+    'Slide, print or book': `${reference}, World English Bible Classic (public domain), ${url}`,
+  };
+}
+
 export const PLANS = {
   all: ['The whole Bible', b => true],
   new: ['The New Testament', b => ['gospels', 'letters', 'revelation'].includes(b.group)],

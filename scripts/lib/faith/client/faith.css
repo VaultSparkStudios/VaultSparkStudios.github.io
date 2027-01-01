@@ -42,3 +42,6 @@
 @media (prefers-reduced-motion:no-preference) { .fa-rays { animation:fa-breathe 9s ease-in-out infinite alternate; } @keyframes fa-breathe { from { opacity:.32; } to { opacity:.6; } } }
 body.light-mode .fa-hero { padding:0; --sky-a:#1a2440; --sky-b:#5b4a63; --sky-c:#c9793a; --sky-d:#ffe7a6; --tower:#141a2c; }
 body.high-contrast-mode .fa-hero { background:#000; } body.high-contrast-mode .fa-rays, body.high-contrast-mode .fa-stars { display:none; } body.high-contrast-mode .fa-sky a { background:#000; border:1px solid #ffd36a; }
+.fa-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.2rem 1.6rem; max-width:none !important; margin:.4rem 0 0 !important; font-size:1rem !important; }
+.fa-links a { display:inline-flex; align-items:center; min-height:44px; color:#fff; text-decoration:underline; text-decoration-color:#ffd36a; text-underline-offset:.3em; } .fa-links a[hidden] { display:none; }
+.fa-lead a { color:var(--gold); }

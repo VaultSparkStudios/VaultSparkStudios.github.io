@@ -14,6 +14,12 @@
     location.href = addressOf(ref);
   });
 
+  // Offer the chapter this browser last had open.
+  try {
+    var place = JSON.parse(localStorage.getItem('vs_bible_place')), last = place && BOOKS.filter(function (b) { return b.code === place.code; })[0], resume = root.querySelector('[data-resume]');
+    if (last && place.chapter >= 1 && place.chapter <= last.chapters) { resume.href = addressOf({ book: last, chapter: place.chapter }); resume.textContent = 'Continue: ' + (last.code === 'PSA' ? 'Psalm' : last.name) + ' ' + place.chapter; resume.hidden = false; }
+  } catch (e) { /* private mode */ }
+
   var sky = root.querySelector('.fa-sky'), name = root.querySelector('.fa-sky-name');
   function show(event) {
     var tower = event.target.closest('a');
