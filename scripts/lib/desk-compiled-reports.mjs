@@ -14,6 +14,10 @@ const reports = [
 ];
 const protectedFiles = ['api/identity-migration-receipt.json', 'api/promotion-receipt.json'];
 const checked = [...reports, ...protectedFiles];
+// Files that describe the deployed application. No content release may carry them:
+// the candidate's copies describe a build that is not live, and the next Desk
+// edition refuses to publish over them (S439).
+export const APPLICATION_REPORTS = Object.freeze([stamp, ...checked]);
 const requireMatch = (value, message) => {
   if (!value) throw Error('Desk application reports: ' + message);
 };
@@ -71,6 +75,20 @@ async function original(pin, file, request) {
   const bytes = Buffer.concat(chunks);
   requireMatch(matches(bytes, row), 'original digest ' + file);
   return bytes;
+}
+
+// A general content release starts from the same Git baseline as a Desk edition, so
+// its package needs the same compiled originals. All are verified before any write.
+export async function restoreApplicationReports({ root, baseline, request = fetch }, pin = reviewed) {
+  validatePin(pin, baseline);
+  const verified = new Map(await Promise.all(reports.map(async file => [file, await original(pin, file, request)])));
+  for (const file of protectedFiles) requireMatch(matches(readCandidate(root, file), pin.files[file]), 'protected receipt changed ' + file);
+  for (const [file, bytes] of verified) {
+    readCandidate(root, file);
+    fs.unlinkSync(path.join(root, file));
+    fs.writeFileSync(path.join(root, file), bytes, { flag: 'wx' });
+  }
+  return [...verified.keys()];
 }
 
 // Validate the complete reconstructed release before writing even one report.

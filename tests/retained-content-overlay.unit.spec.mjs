@@ -216,7 +216,8 @@ test('actual finalize CLI rejects dropped or tampered retained ledger before wri
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
 
-import { restoreDeskReports, verifyDeskReports, verifyServedDeskReports } from '../scripts/lib/desk-compiled-reports.mjs';
+import { APPLICATION_REPORTS, restoreApplicationReports, restoreDeskReports, verifyDeskReports, verifyServedDeskReports } from '../scripts/lib/desk-compiled-reports.mjs';
+import { partition } from '../scripts/check-content-lane-purity.mjs';
 import { servedInventory } from '../scripts/lib/production-postflight.mjs';
 
 function reportFixture(t) {
@@ -277,6 +278,19 @@ test('repair six compiled reports, preserve the overlay stamp and carry the evid
   assert.deepEqual(second, f.ledger);
   verifyDeskReports(second, f.dir, f.pin);
   await verifyServedDeskReports(second, async file=>f.published.get(file), f.pin);
+});
+
+test('a general content release carries the compiled reports and leaves the next Desk edition publishable', async t => {
+  const f = reportFixture(t), baseline = f.pin.source, request = async url => Response.json(JSON.parse(f.published.get(new URL(url).pathname.slice(1))));
+  await assert.rejects(restoreApplicationReports({root:f.dir, baseline, request:async url => url.endsWith('stats.json') ? Response.json({other:true}) : request(url)}, f.pin), /original digest/);
+  for (const [file, bytes] of f.prior) assert.deepEqual(fs.readFileSync(f.disk(file)), bytes, 'nothing is written before every original is verified');
+  await assert.rejects(restoreApplicationReports({root:f.dir, baseline:next, request}, f.pin), /new application baseline/);
+  assert.equal((await restoreApplicationReports({root:f.dir, baseline, request}, f.pin)).length, 6);
+  for (const [file, bytes] of f.published) assert.deepEqual(fs.readFileSync(f.disk(file)), file === f.build ? f.prior.get(file) : bytes);
+  assert.deepEqual(partition(['faith/index.html', ...APPLICATION_REPORTS]).promotable, ['faith/index.html']);
+  // The next edition rebuilds from Git and reads the live reports this release left.
+  f.reset();
+  await f.run({ledger:{...f.ledger, rows:[{path:'faith/index.html'}]}, readLive:async file => f.published.get(file), request:() => assert.fail('no second download')});
 });
 
 test('reject drift in the reviewed application, protected receipts or live reports before any write', async t => {

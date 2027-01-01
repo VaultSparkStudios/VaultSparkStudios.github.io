@@ -59,6 +59,7 @@ import { execFileSync } from './lib/safe-spawn.mjs';
 import { fileURLToPath } from 'node:url';
 import { classifyPath as hotfixClassifyPath } from './check-content-hotfix-gate.mjs';
 import { writePathList } from './lib/path-list.mjs';
+import { APPLICATION_REPORTS } from './lib/desk-compiled-reports.mjs';
 import { deskContentPartition, selfTestDeskContentPaths } from './lib/desk-content-paths.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -160,7 +161,8 @@ export function evaluate(changedPaths) {
  */
 export function partition(changedPaths) {
   const paths = (changedPaths || []).map((p) => String(p).trim()).filter(Boolean);
-  const classified = paths.map(classifyPath);
+  const classified = paths.map((p) => APPLICATION_REPORTS.includes(p)
+    ? { path: p, ok: false, reason: 'describes the deployed application, which this lane does not change' } : classifyPath(p));
   const promotable = classified.filter((c) => c.ok).map((c) => c.path);
   const withheld = classified.filter((c) => !c.ok);
   return {
@@ -263,6 +265,8 @@ function selfTest() {
     ['an empty diff is NOT deployable', partition([]).deployable === false],
     ['partition and evaluate agree on purity',
       partition(['index.html']).withheld.length === 0 && evaluate(['index.html']).pure === true],
+    ['reports about the deployed application stay with it',
+      partition(['index.html', ...APPLICATION_REPORTS]).promotable.join() === 'index.html'],
     ['the withheld count is reported', partition(['index.html', 'sw.js']).detail.includes('1 withheld')],
     ['nothing-promotable says so explicitly', partition(['sw.js']).detail.includes('nothing promotable')],
 

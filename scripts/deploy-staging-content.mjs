@@ -51,6 +51,8 @@ import { admitDeployment } from './lib/deploy-argv.mjs';
 const admitted = admitDeployment({"name":"deploy-staging-content","boolFlags":["--self-test","--repair-permissions"],"valueFlags":["--baseline","--paths"],"modes":["--self-test","--repair-permissions"],"usage":"node scripts/deploy-staging-content.mjs --baseline <sha> [--paths <paths>] | --repair-permissions | --self-test"});
 const { classifyPath, partition } = await import('./check-content-lane-purity.mjs');
 const { getSecret, redact } = await import('./lib/secrets.mjs');
+const { requireObservedStagingShells } = await import('./lib/desk-baseline-variant.mjs');
+const { stageContentBytes, stagePublicAnon, stageShellMap, verifyStageEndpoints } = await import('./lib/staging-isolated-data.mjs');
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const STAGING_URL = 'https://website.staging.vaultsparkstudios.com';
@@ -167,11 +169,11 @@ export function preserveBaselineShell({ manifestBytes, promotable, removals, rea
   return removals.filter(file => !protectedPaths.has(file));
 }
 
-async function readServedShellManifest() {
-  const response = await fetch(`${STAGING_URL}/${SHELL_MANIFEST}?content-lane-preflight=${Date.now()}`, {
+async function readServedFile(file) {
+  const response = await fetch(`${STAGING_URL}/${file}?content-lane-preflight=${Date.now()}`, {
     redirect: 'error', signal: AbortSignal.timeout(20_000),
   });
-  if (!response.ok) throw new Error(`served staging shell manifest returned HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`served staging ${file} returned HTTP ${response.status}`);
   return Buffer.from(await response.arrayBuffer());
 }
 
@@ -198,7 +200,7 @@ async function readServedBaseline() {
   return response.json();
 }
 
-async function verifyRoutes() {
+async function verifyRoutes(newsPage) {
   const candidateFeed = fs.readFileSync(path.join(ROOT, 'api', 'news-desk-feed.json'));
   const candidateClaims = fs.readFileSync(path.join(ROOT, 'api', 'news-desk-claims.ndjson'));
   const candidateEvidence = deriveNewsReleaseContract(JSON.parse(candidateFeed.toString('utf8')), candidateClaims.toString('utf8'));
@@ -218,7 +220,7 @@ async function verifyRoutes() {
   }
 
   const exact = [
-    [candidateEvidence.route, fs.readFileSync(path.join(ROOT, candidateEvidence.route.replace(/^\//, ''), 'index.html'))],
+    [candidateEvidence.route, newsPage],
     ['/api/news-desk-feed.json', candidateFeed],
     ['/api/news-desk-claims.ndjson', candidateClaims],
   ];
@@ -243,6 +245,42 @@ async function verifyRoutes() {
   );
   if (JSON.stringify(liveEvidence) !== JSON.stringify(candidateEvidence)) throw new Error('staging newest-edition claim contract differs from candidate');
   console.log(`  ok newest ${candidateEvidence.date} � ${candidateEvidence.factCount} fact / ${candidateEvidence.stanceCount} stance rows`);
+}
+
+// Returns (file, bytes) => the bytes staging should serve. Unchanged when staging
+// runs the same scripts as Git. Refuses any other difference before anything is sent.
+async function stagingPreparer({ baseline, baselineManifest, servedManifest }) {
+  if (servedManifest.equals(baselineManifest)) return (_file, raw) => raw;
+  requireObservedStagingShells({ observedManifest: servedManifest, gitManifest: baselineManifest });
+  const git = file => checked(run('git', ['show', `${baseline}:${file}`], { encoding: null }), 'baseline shell asset').stdout;
+  const before = JSON.parse(baselineManifest).assets, after = JSON.parse(servedManifest).assets, served = new Map();
+  await Promise.all(Object.keys(before).filter(key => before[key].path !== after[key].path).map(async key => served.set(after[key].path, await readServedFile(after[key].path))));
+  const keyOf = raw => String(raw).match(/const SUPABASE_ANON_KEY = '([^']+)'/)?.[1];
+  const client = Object.values(after).find(row => row.source === 'assets/supabase-client.js').path;
+  const oldAnon = keyOf(git('assets/supabase-client.js')), anon = stagePublicAnon(keyOf(served.get(client)), oldAnon);
+  const shells = stageShellMap({ observedManifest: servedManifest, gitManifest: baselineManifest, candidateManifest: fs.readFileSync(path.join(ROOT, SHELL_MANIFEST)), readGit: git, readObserved: file => served.get(file), oldAnon, anon });
+  return (file, raw) => stageContentBytes(file, raw, { oldAnon, anon, shells });
+}
+
+function prepareTree(prepare, promotable, tree) {
+  let adapted = 0;
+  for (const file of promotable) {
+    const raw = fs.readFileSync(path.join(ROOT, file)), out = prepare(file, raw), to = path.join(tree, file);
+    if (!out.equals(raw)) adapted++;
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.writeFileSync(to, out, { flag: 'wx' });
+  }
+  verifyStageEndpoints(tree, promotable);
+  console.log(`deploy-staging-content: ${adapted} of ${promotable.length} files prepared for the staging data service`);
+  return tree;
+}
+
+/** The newest News page as staging should serve it. Read before the upload, so a problem stops the release first. */
+function expectedNewsPage(prepare) {
+  const feed = JSON.parse(fs.readFileSync(path.join(ROOT, 'api', 'news-desk-feed.json'), 'utf8'));
+  const { route } = deriveNewsReleaseContract(feed, fs.readFileSync(path.join(ROOT, 'api', 'news-desk-claims.ndjson'), 'utf8'));
+  const file = route.replace(/^\//, '') + 'index.html';
+  return prepare(file, fs.readFileSync(path.join(ROOT, file)));
 }
 
 async function repairPermissions() {
@@ -361,7 +399,10 @@ if (process.argv.includes('--self-test')) selfTest();
 if (process.argv.includes('--repair-permissions')) {
   try {
     await repairPermissions();
-    await verifyRoutes();
+    const { sha } = await readServedBaseline();
+    if (!validBaseline(sha)) throw new Error('served staging baseline is missing');
+    const baselineManifest = checked(run('git', ['show', `${sha}:${SHELL_MANIFEST}`], { encoding: null }), 'baseline shell manifest').stdout;
+    await verifyRoutes(expectedNewsPage(await stagingPreparer({ baseline: sha, baselineManifest, servedManifest: await readServedFile(SHELL_MANIFEST) })));
     console.log('deploy-staging-content: permission repair verified; content is reachable');
     process.exit(0);
   } catch (error) {
@@ -391,8 +432,10 @@ try {
     .filter((entry) => entry !== 'api/build-sha.json')
     .filter((entry) => fs.existsSync(path.join(ROOT, entry)));
   const baselineManifest = checked(run('git', ['show', `${baseline}:${SHELL_MANIFEST}`], { encoding: null }), 'baseline shell manifest').stdout;
-  if (!(await readServedShellManifest()).equals(baselineManifest)) throw new Error('served staging shell manifest differs from retained baseline');
-  const removals = preserveBaselineShell({
+  const servedManifest = await readServedFile(SHELL_MANIFEST);
+  const isolated = !servedManifest.equals(baselineManifest);
+  const prepare = await stagingPreparer({ baseline, baselineManifest, servedManifest }), newsPage = expectedNewsPage(prepare);
+  let removals = preserveBaselineShell({
     manifestBytes: baselineManifest,
     promotable,
     removals: requested === null ? deletedContentPaths(range) : [],
@@ -400,6 +443,13 @@ try {
     readCandidate: file => fs.readFileSync(path.join(ROOT, file)),
   });
   if (!promotable.length) throw new Error('no existing promotable files remain after build-receipt exclusion');
+  if (isolated) removals = preserveBaselineShell({
+    manifestBytes: servedManifest,
+    promotable,
+    removals,
+    readBaseline: file => checked(run('git', ['show', `${baseline}:${file}`], { encoding: null }), 'baseline shell asset').stdout,
+    readCandidate: file => fs.readFileSync(path.join(ROOT, file)),
+  });
 
   // S368: pass the path list through a file. A large release (1,300+ paths) is
   // ~80 KB as one argument, past the Windows ~32K command-line limit, so the gate
@@ -439,17 +489,24 @@ try {
   const stamp = new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14);
   const tempDir = path.join(ROOT, '.cache', 'staging-content-tmp');
   fs.mkdirSync(tempDir, { recursive: true });
-  const listRel = path.posix.join('.cache', 'staging-content-tmp', `content-${stamp}.files`);
-  const archiveRel = path.posix.join('.cache', 'staging-content-tmp', `content-${stamp}.tgz`);
-  assertArchiveSources(ROOT, promotable);
-  fs.writeFileSync(path.join(ROOT, listRel), Buffer.from(promotable.join('\0'), 'utf8'));
-  checked(run('tar', ['-czf', archiveRel, '--null', '-T', listRel], { timeout: 300_000 }), 'content archive');
-  const archivePath = path.join(ROOT, archiveRel);
-  const archiveInventory = await verifyStagingArchive(ROOT, archiveRel, promotable);
+  const listPath = path.join(tempDir, `content-${stamp}.files`);
+  const archivePath = path.join(tempDir, `content-${stamp}.tgz`);
+  const packageRoot = isolated ? fs.mkdtempSync(path.join(tempDir, 'tree-')) : ROOT;
+  process.on('exit', () => {
+    for (const leftover of [listPath, archivePath, ...(isolated ? [packageRoot] : [])]) fs.rmSync(leftover, { recursive: true, force: true });
+  });
+  if (isolated) prepareTree(prepare, promotable, packageRoot);
+  assertArchiveSources(packageRoot, promotable);
+  // tar reads a drive letter as a remote host, so both names stay relative.
+  const listRel = path.relative(packageRoot, listPath).replaceAll('\\', '/');
+  const archiveRel = path.relative(packageRoot, archivePath).replaceAll('\\', '/');
+  fs.writeFileSync(listPath, Buffer.from(promotable.join('\0'), 'utf8'));
+  checked(run('tar', ['-czf', archiveRel, '--null', '-T', listRel], { cwd: packageRoot, timeout: 300_000 }), 'content archive');
+  const archiveInventory = await verifyStagingArchive(packageRoot, archiveRel, promotable);
   console.log(`deploy-staging-content: verified exact archive inventory · ${archiveInventory.fileCount} regular files · ${archiveInventory.inventorySha256}`);
   const archiveSha = crypto.createHash('sha256').update(fs.readFileSync(archivePath)).digest('hex');
   const remoteArchive = `/tmp/vaultspark-content-${stamp}.tgz`;
-  checked(run('scp', ['-i', key, '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=accept-new', archiveRel, `${sshTarget}:${remoteArchive}`], { timeout: 300_000 }), 'content upload');
+  checked(run('scp', ['-i', key, '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=accept-new', path.relative(ROOT, archivePath).replaceAll('\\', '/'), `${sshTarget}:${remoteArchive}`], { timeout: 300_000 }), 'content upload');
 
   const head = checked(run('git', ['rev-parse', 'HEAD']), 'HEAD resolution').stdout.trim();
   const remoteDeploy = [
@@ -463,7 +520,7 @@ try {
     `CONTENT_COUNT='${promotable.length}'`,
     `DELETE_PATHS='${removals.join(' ')}'`,
     'case "$ROOT" in /srv/*|/var/www/*|/opt/studio/staging/*) ;; *) echo UNSAFE_ROOT; exit 1;; esac',
-    ...retainedShellPreflight(crypto.createHash('sha256').update(baselineManifest).digest('hex'), discover),
+    ...retainedShellPreflight(crypto.createHash('sha256').update(servedManifest).digest('hex'), discover),
     'ACTUAL_SHA=$(sha256sum "$ARCHIVE" | awk \'{print $1}\')',
     '[ "$ACTUAL_SHA" = "$EXPECTED_SHA" ] || { echo ARCHIVE_DIGEST_MISMATCH; exit 1; }',
     'STAGE=$(mktemp -d /tmp/vaultspark-content.XXXXXX)',
@@ -486,7 +543,7 @@ try {
   ].join('; ');
   const deployed = checked(run('ssh', [...sshBase, remoteDeploy], { timeout: 300_000 }), 'atomic staging content deploy');
   console.log(redact(deployed.stdout.trim()));
-  await verifyRoutes();
+  await verifyRoutes(newsPage);
   if (promotable.some(isDiscoveryPath)) {
     const discoveryFile = path.join(os.tmpdir(), `staging-discovery-paths-${process.pid}.txt`);
     fs.writeFileSync(discoveryFile, promotable.filter(isDiscoveryPath).join('\n'));
@@ -496,8 +553,6 @@ try {
       fs.rmSync(discoveryFile, { force: true });
     }
   }
-  fs.rmSync(path.join(ROOT, listRel), { force: true });
-  fs.rmSync(archivePath, { force: true });
   console.log(`deploy-staging-content: verified ${promotable.length} overlay(s), ${removals.length} safe removal(s), identity untouched`);
 } catch (error) {
   console.error(`deploy-staging-content: ${redact(String(error?.message || error))}`);

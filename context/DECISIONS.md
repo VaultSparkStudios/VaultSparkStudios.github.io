@@ -1858,3 +1858,23 @@ Promote the tested tag and retain later scheduled updates on main. Reconcile the
 ### D-S438.7 Preserve the deployed release evidence through closeout
 
 The closeout build on main stopped at step 179 of 578. The homepage, News page, public intelligence file and candidate revision differ from the reviewed visual and mobile evidence. The deployed release passed its own 578 steps. Preserve its receipts. Following D-S421.4 and D-S437.4, publish the reviewed project records and summaries with normal Git checks. Keep the failed result separate from application delivery.
+
+### D-S439.1 Host the World English Bible Classic unchanged
+
+The publisher places this translation in the public domain and reserves its name for unchanged wording. The repository holds the publisher’s signed files. The build refuses to publish a page or data file whose verses differ from them. The translation stays public domain. The page design, tools and artwork remain proprietary Studio work. Future text updates come from a new signed release and never from hand edits.
+
+### D-S439.2 Give every verse a stable address
+
+Book pages use plain English names. A chapter is `#1` and a passage is `#1-1-20`. These addresses appear in films, citations and other websites, so later designs must keep them working. Each book page carries its full text without scripts.
+
+### D-S439.3 Keep the page promise and the job behind it together
+
+The daily note stopped in November while its page kept promising one. The job now uses the same free route as The Desk and fails visibly when it writes nothing. The page says a note appears when there is something new to read.
+
+### D-S439.4 Prepare staging content for the staging data service
+
+Staging compiles eight shared scripts against its own data service, so their names and digests differ from Git. The content tool used to stop at that difference. It now accepts only that difference, verifies each script against its name, and prepares every page for it. Production files are unchanged. A release that changes one of those eight scripts still needs a full staging installation.
+
+### D-S439.5 Keep tests on sample data
+
+Local previews and hosted browser tests use sample rows. Production data is read only by checks made for that purpose.

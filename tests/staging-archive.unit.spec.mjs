@@ -70,17 +70,15 @@ test('actual directory recursion and archive hardlinks cannot masquerade as regu
 test('both publisher transactions verify inventory before scp',()=>{
   for(const [file,root,files,archive] of [
     ['deploy-staging.mjs','packageRoot','manifest','packageArchive'],
-    ['deploy-staging-content.mjs','ROOT','promotable','archiveRel'],
+    ['deploy-staging-content.mjs','packageRoot','promotable','archiveRel'],
   ]){
     const text=fs.readFileSync(new URL(`../scripts/${file}`,import.meta.url),'utf8');
     const check=text.indexOf('const archiveInventory = await verifyStagingArchive('),upload=text.indexOf("checked(run('scp',",check);
     const admission=text.indexOf(`assertArchiveSources(${root}, ${files});`);
     assert.ok(admission>0&&check>admission&&upload>check);
     assert.ok(text.includes(`verifyStagingArchive(${root}, ${archive}, ${files})`));
-    if(file==='deploy-staging.mjs'){
-      assert.ok(text.includes('const packageRoot = prepared?.tree || ROOT;'));
-      assert.match(text,/run\('tar',[^\n]+\{ cwd: packageRoot,/);
-    }
+    assert.ok(text.includes(file==='deploy-staging.mjs'?'const packageRoot = prepared?.tree || ROOT;':"const packageRoot = isolated ? fs.mkdtempSync(path.join(tempDir, 'tree-')) : ROOT;"));
+    assert.match(text,/run\('tar',[^\n]+\{ cwd: packageRoot,/);
   }
 });
 test('full staging publisher writes the matching live and local continuity summary', () => fixture(async packageRoot => {

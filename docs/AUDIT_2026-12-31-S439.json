@@ -214,9 +214,16 @@
       "priority": 67.83,
       "recipe": "Move both jobs to the free provider with bounded retries and reader checks. Link each card to its story, remove internal session wording, correct the page promise and carry new dispatches to production with the Desk.",
       "selectedLevel": "L3",
-      "status": "pending",
-      "executionLog": [],
-      "stageRationale": "Restore reliability on a supported release."
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2027-01-01T02:50:17.003Z",
+          "status": "shipped",
+          "note": "The dispatch and monthly draft jobs use the free Workers AI route. Run 53073737516 wrote and committed the first new note since November 10, linked to its story. The Dispatches page and its JSON Feed are part of the S439 content release."
+        }
+      ],
+      "stageRationale": "Restore reliability on a supported release.",
+      "executionUpdatedAt": "2027-01-01T02:50:17.003Z"
     },
     {
       "slug": "keep-tests-off-production-data",
@@ -273,9 +280,16 @@
       "priority": 36.18,
       "recipe": "Serve sample rows for every public table the pages read, refuse writes, restrict connections to the local host and enable the mode in every hosted browser job. Measure the same pages before and after.",
       "selectedLevel": "L3",
-      "status": "pending",
-      "executionLog": [],
-      "stageRationale": "Restore reliability on a supported release."
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2027-01-01T02:50:17.003Z",
+          "status": "shipped",
+          "note": "Local previews and the hosted browser jobs use sample data. The fourteen measured pages sent no request to the production project. Sample mode refuses to start for a non-local address."
+        }
+      ],
+      "stageRationale": "Restore reliability on a supported release.",
+      "executionUpdatedAt": "2027-01-01T02:50:17.003Z"
     },
     {
       "slug": "name-quiet-desk-slots",
@@ -332,9 +346,16 @@
       "priority": 34.86,
       "recipe": "Derive one named outcome with its reason, annotate the run and correct the public receipt wording. Test each path, including skipped steps.",
       "selectedLevel": "L3",
-      "status": "pending",
-      "executionLog": [],
-      "stageRationale": "Restore reliability on a supported release."
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2027-01-01T02:50:17.003Z",
+          "status": "shipped",
+          "note": "Each Desk run ends with one named outcome and its reason. The public receipt no longer calls a green run a published edition. Tests cover every outcome."
+        }
+      ],
+      "stageRationale": "Restore reliability on a supported release.",
+      "executionUpdatedAt": "2027-01-01T02:50:17.003Z"
     },
     {
       "slug": "patch-websocket-library",
@@ -375,9 +396,16 @@
       "priority": 20.42,
       "recipe": "Check package trust, update the locked version, then run a clean install, the supply-chain scan and the deployment tool.",
       "selectedLevel": "L3",
-      "status": "pending",
-      "executionLog": [],
-      "stageRationale": "Restore reliability on a supported release."
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2027-01-01T02:50:17.003Z",
+          "status": "shipped",
+          "note": "The lockfile holds ws 8.23.4. Package trust and the supply-chain scan passed. GitHub lists no open dependency alert."
+        }
+      ],
+      "stageRationale": "Restore reliability on a supported release.",
+      "executionUpdatedAt": "2027-01-01T02:50:17.003Z"
     },
     {
       "slug": "renew-visual-evidence",
@@ -426,9 +454,16 @@
       "priority": 12,
       "recipe": "Capture every stale page across themes and sizes, inspect the images, fix what they show and run the complete check.",
       "selectedLevel": "L3",
-      "status": "pending",
-      "executionLog": [],
-      "stageRationale": "Restore reliability on a supported release."
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2027-01-01T02:50:17.003Z",
+          "status": "shipped",
+          "note": "112 captures across eight routes, seven themes and two sizes were inspected and recorded. All 582 steps of the full release check passed on the tagged candidate 3a1cfffdcb."
+        }
+      ],
+      "stageRationale": "Restore reliability on a supported release.",
+      "executionUpdatedAt": "2027-01-01T02:50:17.003Z"
     }
   ],
   "totals": {

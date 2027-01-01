@@ -514,6 +514,8 @@ jobs:
               cp "$p" "/tmp/pages-dist/$p"
               count=$((count+1))
             done
+            # The Git baseline predates the application's compiled reports. Put the published ones back.
+            node scripts/retain-content-overlay.mjs --application-reports --baseline "$BASELINE" --dist /tmp/pages-dist
           fi
           echo "content-lane overlaid $count path(s) onto $BASELINE"
           # Honesty (CANON-031): production is the BASELINE tree plus a content
