@@ -80,16 +80,16 @@
 ║  ✓  Context age   1d                                             ║
 ║  ✓  IGNIS         45385 FORGE  ·  2d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
-║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
+║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
 ║  ✓  Entropy       0.184  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  1d old (2026-12-31)                            ║
+║  ⛔  Revenue sig.  unavailable (no canonical source reachable)    ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
-║  ⛔  Doctor        13/17 (76%)  ·  2 failing                      ║
-║  ✓  Codex trust   trusted project active                         ║
+║  ⛔  Doctor        14/17 (82%)  ·  1 failing                      ║
+║  ⚠  Codex trust   local hooks/config not trusted                 ║
 ║  ⚠  Canon adopt.  9/60 pending review                            ║
 ║  · 4 line(s) trimmed (tile budget 1.8KB)
 ╚════════════════════════════════════════════════════════════════╝
@@ -124,9 +124,6 @@
 ║   96  [PRODUCT]      Teach the public release check about gener  ║
 ║        Teach the public release check about general content rel  ║
 ║                                                                  ║
-║   96  [VERIFY]       Post-push CI confirmation                   ║
-║        The current implementation is only complete once the rem  ║
-║                                                                  ║
 ║   93  [PRODUCT]      Stop scheduled News runs from losing finis  ║
 ║        Stop scheduled News runs from losing finished editions t  ║
 ║                                                                  ║
@@ -135,6 +132,9 @@
 ║                                                                  ║
 ║   84  [PRODUCT]      Write context/RUN_RECIPE.json so the stand  ║
 ║        Write context/RUN_RECIPE.json so the standard project ch  ║
+║                                                                  ║
+║   83  [REVENUE]      Reduce the tracked review images. They slo  ║
+║        Reduce the tracked review images. They slow every GitHub  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
