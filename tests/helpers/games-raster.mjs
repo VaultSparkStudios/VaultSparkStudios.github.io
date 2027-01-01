@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 
 export const GAMES_RASTERS=Object.freeze({
   'iphone-13/light':Object.freeze({primary:'games-iphone-13-light.png',primarySha256:'d0f2d28e2185c34394c1ff48fef353bd3bd7fded7e3a0166faf6c2858c80356b',alternate:'games-iphone-13-light-reviewed-raster.png',alternateSha256:'2dc10371eb1405a2b791718a44d915f9b7d0a6d6c4ff0dbf01c204d86b7dc80b'}),
+  'iphone-13/dark':Object.freeze({primary:'games-iphone-13-dark.png',primarySha256:'73fac08b3a9bdd48a1996325d809dc6b922902b766333acad2dc6dede2a4628d',alternate:'games-iphone-13-dark-reviewed-raster.png',alternateSha256:'65f236ef222090230aff021af18d8dbd03d25628368ea54630b093725731a1a9'}),
   'pixel-5/light':Object.freeze({primary:'games-pixel-5-light.png',primarySha256:'d00897ab7218d802954bfa5edc866c10c57ed5ecbace53e3343ded02d7c9edbd',alternate:'games-pixel-5-light-reviewed-raster.png',alternateSha256:'6f6868f724f6937d015ef32b2f862d8594c28109548529f8456a6c5f51488013'}),
   'pixel-5/dark':Object.freeze({primary:'games-pixel-5-dark.png',primarySha256:'0ce597e1f042ae456c8c3d3b8012f5743bd6da3d98e58b8131cb404942df4afd',alternate:'games-pixel-5-dark-reviewed-raster.png',alternateSha256:'958eb47cb274ad1d8d583cf4aa0165176996718f73363ce107584544dbd2225c'}),
 });

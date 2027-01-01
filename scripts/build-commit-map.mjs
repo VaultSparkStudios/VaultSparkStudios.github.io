@@ -26,6 +26,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
 import { execFileSync } from './lib/safe-spawn.mjs';
+import { isEvidencePath } from './check-receipt-ordering.mjs';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -117,12 +118,20 @@ export function isVisitorFacing(files) {
   return (files || []).some((f) => VISITOR_FACING.some((re) => re.test(f)));
 }
 
+// A commit that only files review captures changes nothing a reader can use. Listing
+// it also undid the review it recorded: the new entry moved the date on /api/, and
+// that page is part of the reviewed set.
+export function isEvidenceOnly(files) {
+  return Boolean(files?.length) && files.every(isEvidencePath);
+}
+
 export function recentCommits({ max = SCAN_CEILING, execute = execFileSync } = {}) {
   try {
+    // %at, not %ct: an amend or a rebase moves the commit time of unchanged work.
     // --name-only in the SAME call: one git invocation, and every entry can be
     // classified without a per-commit `git show`.
     const out = execute('git',
-      ['log', '--pretty=format:__VSC__%H|%ct|%s', '--name-only', '--max-count=' + (max + 1)],
+      ['log', '--pretty=format:__VSC__%H|%at|%s', '--name-only', '--max-count=' + (max + 1)],
       { cwd: ROOT, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, windowsHide: true }
     );
     const commits = [];
@@ -147,7 +156,7 @@ export function build({ max = SCAN_CEILING, execute = execFileSync, now = new Da
   const entries = [];
   for (const c of all.slice(0, max)) {
     inspected += 1;
-    if (isNoise(c.subject)) continue;
+    if (isNoise(c.subject) || isEvidenceOnly(c.files)) continue;
     const { type, scope, breaking, summary } = classify(c.subject);
     const move = MOVE[type] || MOVE.chore;
     // Strip a trailing session tag like "[skip ci]" defensively; trim length.
@@ -226,6 +235,9 @@ function selfTest() {
   }
   const noiseOk = isNoise('chore: update CI status beacon [skip ci]') && !isNoise('feat: real work');
   console.log(`${noiseOk ? '✓' : '✘'} noise filter`);
+  const evidenceOk = isEvidenceOnly(['docs/visual-qa/LATEST.json', 'docs/mobile-audit/receipt.json'])
+    && !isEvidenceOnly(['docs/visual-qa/LATEST.json', 'index.html']) && !isEvidenceOnly([]);
+  console.log(`${evidenceOk ? '✓' : '✘'} evidence-only commits are not moves`);
   const raw = (subjects) => subjects.map((subject, i) => '__VSC__' + String(i + 1).padStart(40, '0') + '|1700000000|' + subject + '\nindex.html').join('\n');
   const run = (subjects) => (binary, args) => {
     if (binary !== 'git' || !args.includes('--max-count=2001')) throw new Error('unexpected Git invocation');
@@ -258,8 +270,8 @@ function selfTest() {
     more.push(['successful short history writes typed coverage', written.written && JSON.parse(fs.readFileSync(previous, 'utf8')).scan.state === 'available-history-exhausted']);
   } finally { fs.unlinkSync(previous); fs.rmdirSync(temp); }
   for (const [name, ok] of more) console.log((ok ? '✓ ' : '✘ ') + name);
-  const total = cases.length + 1 + more.length;
-  const passed = pass + (noiseOk ? 1 : 0) + more.filter(([,ok]) => ok).length;
+  const total = cases.length + 2 + more.length;
+  const passed = pass + (noiseOk ? 1 : 0) + (evidenceOk ? 1 : 0) + more.filter(([,ok]) => ok).length;
   console.log(`\n${passed}/${total} passed`);
   process.exit(passed === total ? 0 : 1);
 }
