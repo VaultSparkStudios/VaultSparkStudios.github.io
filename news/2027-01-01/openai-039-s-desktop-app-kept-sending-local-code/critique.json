@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-01T00:00:00.000Z",
+  "generatedBy": "scripts/build-news-critique-packets.mjs",
+  "generatedFrom": "published Desk claim receipts and hash-bound visual review evidence; no runtime model call",
+  "story": {
+    "id": "2027-01-01/openai-039-s-desktop-app-kept-sending-local-code",
+    "url": "https://vaultsparkstudios.com/news/2027-01-01/openai-039-s-desktop-app-kept-sending-local-code/",
+    "claimsFeed": "https://vaultsparkstudios.com/api/news-desk-claims.ndjson"
+  },
+  "facts": [
+    {
+      "id": "fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-01-f030006cfef8",
+      "hash": "f030006cfef84ef1092363ece0477bd9221cdb3bf266619378152edec6f45a49",
+      "text": "Among them was a 1,977-byte local configuration file ( .env.local ) containing strings that looked like AWS, Stripe, and Postgres credentials.",
+      "sourceUrl": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+      "sourceHost": "the-decoder.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2027-01-01/openai-039-s-desktop-app-kept-sending-local-code/#fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-01-f030006cfef8"
+    },
+    {
+      "id": "fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-02-803a6a74cae6",
+      "hash": "803a6a74cae6f6bfc0b231be55771cf6a5bf0b4c1a163f34ec7a3fcb4f867a39",
+      "text": "Just typing \"hi\" in the chat was enough to trigger an upload Holton examined the app's code and tested the ARM64 version for macOS in an isolated virtual machine using synthetic files.",
+      "sourceUrl": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+      "sourceHost": "the-decoder.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2027-01-01/openai-039-s-desktop-app-kept-sending-local-code/#fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-02-803a6a74cae6"
+    },
+    {
+      "id": "fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-03-f84cc241e51f",
+      "hash": "f84cc241e51f68f05b6637da5a3112216b279451553fd0e585b1daf58103f4b4",
+      "text": "Ad Two seconds later, the app sent three unrelated test files from the project folder in plain text.",
+      "sourceUrl": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+      "sourceHost": "the-decoder.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2027-01-01/openai-039-s-desktop-app-kept-sending-local-code/#fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-03-f84cc241e51f"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "stance",
+      "id": "juno:underhyped",
+      "persona": "juno",
+      "text": "Privacy opt-outs are not enough",
+      "confidence": 0.8,
+      "verdict": "underhyped",
+      "direction": 1,
+      "factRefs": [
+        "fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-01-f030006cfef8",
+        "fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-02-803a6a74cae6",
+        "fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-03-f84cc241e51f"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "stance",
+      "id": "dot:fair",
+      "persona": "dot",
+      "text": "Someone pays for this data leak",
+      "confidence": 0.5,
+      "verdict": "fair",
+      "direction": 0,
+      "factRefs": [
+        "fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-01-f030006cfef8",
+        "fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-02-803a6a74cae6",
+        "fact-2027-01-01-openai-039-s-desktop-app-kept-sending-local-code-03-f84cc241e51f"
+      ],
+      "evidenceStatus": "linked"
+    }
+  ],
+  "visualEvidence": {
+    "art": "data/news-desk/art/2027-01-01--openai-039-s-desktop-app-kept-sending-local-code.png",
+    "artSha256": "ab1a51c1d2af696c23345352d780f5b0e51dcda0c98745d12136f6532c81bf5a",
+    "pageSha256": "2a3cff6aab01ee27d07173b2424ea94ad2b1b1581fe502f02a1201425460f0d4",
+    "safeZone": {
+      "xPct": 5,
+      "yPct": 8,
+      "widthPct": 90,
+      "heightPct": 84,
+      "contract": "editorial focal content and legible text stay inside this inset"
+    },
+    "review": {
+      "pixelsReviewed": false,
+      "semanticVerified": false,
+      "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)"
+    },
+    "sceneFingerprint": "25d1e9ba4e4606c30834ccdb440bec2ee8a883ac61a3d398d14383be9dc3fe90",
+    "promotionEligible": false
+  },
+  "critiqueProtocol": {
+    "posture": "Treat facts as sourced evidence, stances as arguments, predictions as falsifiable claims, and unlinked claims as unsupported by this packet.",
+    "questions": [
+      "Do the cited facts entail the linked claim, merely support it, or leave a gap?",
+      "Which material counterevidence or alternative explanation is absent?",
+      "Is the stated confidence calibrated to the evidence and uncertainty?",
+      "Does the visual framing clarify the argument or bias interpretation?",
+      "What observation would falsify each prediction by its resolve-by date?"
+    ]
+  }
+}

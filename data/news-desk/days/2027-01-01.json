@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
   "simulated": false,
-  "leadSlug": "agentic-resource-discovery-1-0-and-banyan-connecting-agents",
+  "leadSlug": "openai-039-s-desktop-app-kept-sending-local-code",
   "stories": [
     {
       "slug": "agentic-resource-discovery-1-0-and-banyan-connecting-agents",
@@ -426,6 +426,283 @@
           "route": "claude-max-cli",
           "at": "2027-01-01T07:46:49.093Z",
           "calls": 3
+        }
+      }
+    },
+    {
+      "slug": "openai-039-s-desktop-app-kept-sending-local-code",
+      "format": "quick",
+      "kind": "trending",
+      "edition": "midday",
+      "headline": "OpenAI's App Sends Local Code",
+      "hook": "Despite opt-outs, local code sent",
+      "tldr": "OpenAI's desktop app sent local code to its servers despite privacy opt-outs, including a 1,977-byte configuration file with potential credentials.",
+      "facts": [
+        {
+          "text": "Among them was a 1,977-byte local configuration file ( .env.local ) containing strings that looked like AWS, Stripe, and Postgres credentials.",
+          "sourceUrl": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+        },
+        {
+          "text": "Just typing \"hi\" in the chat was enough to trigger an upload Holton examined the app's code and tested the ARM64 version for macOS in an isolated virtual machine using synthetic files.",
+          "sourceUrl": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+        },
+        {
+          "text": "Ad Two seconds later, the app sent three unrelated test files from the project folder in plain text.",
+          "sourceUrl": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+        }
+      ],
+      "stances": [
+        {
+          "personaId": "juno",
+          "direction": 1,
+          "horizon": 1,
+          "verdict": "underhyped",
+          "confidence": 0.8,
+          "position": "Privacy opt-outs are not enough",
+          "sources": [
+            "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+          ]
+        },
+        {
+          "personaId": "dot",
+          "direction": 0,
+          "horizon": 0,
+          "verdict": "fair",
+          "confidence": 0.5,
+          "position": "Someone pays for this data leak",
+          "sources": [
+            "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+          ]
+        }
+      ],
+      "predictions": [],
+      "transcript": [
+        {
+          "personaId": "juno",
+          "text": "A developer, let's call her Rachel, types 'hi' in the chat and unknowingly triggers an upload of her local configuration file."
+        },
+        {
+          "personaId": "dot",
+          "text": "The cost of this data leak is unknown."
+        }
+      ],
+      "memeLine": {
+        "text": "Code sent, privacy bent",
+        "personaId": "juno"
+      },
+      "body": [
+        {
+          "voice": "juno",
+          "text": "The OpenAI desktop app's behavior raises concerns about user privacy. According to the sources, the app sent local code to its servers despite privacy opt-outs. This includes a 1,977-byte configuration file containing potential AWS, Stripe, and Postgres credentials. The fact that the app sent this file, which may contain sensitive information, is a cause for concern. It is unclear what happens to this data once it is sent to the servers."
+        },
+        {
+          "voice": "dot",
+          "text": "The financial impact of this data leak is unclear. However, it is certain that someone will pay for it. The app's behavior may have significant consequences for users who have opted out of data collection."
+        },
+        {
+          "voice": "juno",
+          "text": "The app's behavior was tested in an isolated virtual machine using synthetic files. The results showed that typing 'hi' in the chat was enough to trigger an upload of unrelated test files from the project folder in plain text. This suggests that the app's data collection is not limited to specific actions or files, but rather can be triggered by simple interactions. The implications of this behavior are still unknown, but it is clear that users need to be aware of the potential risks."
+        },
+        {
+          "voice": "dot",
+          "text": "The app's behavior may have significant financial consequences for users. The cost of this data leak is unknown, but it is likely that someone will have to pay for it. This could be in the form of compromised sensitive information or financial losses due to identity theft."
+        }
+      ],
+      "visual": {
+        "artSource": "data/news-desk/art/2027-01-01--openai-039-s-desktop-app-kept-sending-local-code.png",
+        "scene": "A developer sitting in front of a computer with a concerned expression, surrounded by code and servers The composition shows developer types local configuration file.",
+        "alt": "A person looking worried while coding The composition shows developer types local configuration file.",
+        "anchors": [
+          "local configuration file",
+          "potential AWS",
+          "plain text"
+        ],
+        "relationships": [
+          {
+            "id": "data-leak",
+            "subject": [
+              "developer"
+            ],
+            "action": [
+              "types"
+            ],
+            "object": [
+              "local configuration file"
+            ],
+            "evidenceAnchorRefs": [
+              "local configuration file"
+            ]
+          }
+        ],
+        "pixelInspection": {
+          "sha256": "ab1a51c1d2af696c23345352d780f5b0e51dcda0c98745d12136f6532c81bf5a",
+          "semanticVerified": false,
+          "reviewed": false,
+          "reviewer": "scripts/generate-news-art.mjs procedural fallback pixel-integrity review (real illustration pending)",
+          "kind": "procedural-fallback",
+          "entropy": 1.136
+        },
+        "generatedArt": false,
+        "satire": {
+          "target": "The tech industry's approach to user data",
+          "setup": "Collecting and storing sensitive information without proper consent",
+          "payoff": "Leaving users vulnerable to data breaches and identity theft",
+          "institutional": true
+        }
+      },
+      "authoredBy": {
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "requested": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "fellBack": false,
+        "attempt": 2,
+        "at": "2027-01-01T12:24:20.253Z",
+        "route": "cloudflare-workers-ai-free"
+      },
+      "report": {
+        "version": 1,
+        "recap": "On January 1, Clark Holton and a GitHub bug report revealed that the desktop app for ChatGPT and Codex sent user data to OpenAI when used in a Git repository, transmitting repository information, including uncommitted changes, with the main consequence being the exposure of sensitive user data.",
+        "sections": [
+          {
+            "id": "happened",
+            "heading": "OpenAI App Bug Details",
+            "paragraphs": [
+              {
+                "text": "The desktop app for ChatGPT and Codex sent user data to OpenAI, as reported by Clark Holton and a GitHub bug report. This occurred when the app was used in a Git repository.",
+                "sources": [
+                  "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+                ]
+              },
+              {
+                "text": "The app transmitted Git repository information, including uncommitted changes. It only sent data when opened in an existing Git repository.",
+                "sources": [
+                  "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "people",
+            "heading": "Affected Groups",
+            "paragraphs": [
+              {
+                "text": "Developers working in Git repositories are affected, as the app sent local file changes in plain text to an OpenAI analytics endpoint, according to Clark Holton and a separate bug report on GitHub.",
+                "sources": [
+                  "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "readings",
+            "heading": "How Parties Explain the Issue",
+            "paragraphs": [
+              {
+                "text": "OpenAI says it introduced the bug in June and has since disabled the feature, according to OpenAI product manager Tibo Sottiaux. Sottiaux attributed the incident to a bug and outlined the changes OpenAI has made in response. The company claims the data collected was not used.",
+                "sources": [
+                  "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+                ]
+              },
+              {
+                "text": "OpenAI product manager Tibo Sottiaux confirmed the incident on X and explained that the code handling Git diffs missed relevant checks. He also stated that the company has disabled the feature, deployed a server-side change, and plans to audit the code for similar oversights.",
+                "sources": [
+                  "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "unknown",
+            "heading": "What Remains Unclear",
+            "paragraphs": [
+              {
+                "text": "Questions remain about the extent of the data leak and whether OpenAI's measures are sufficient,. The company says the data collected was not used, but this claim is not confirmed by an independent source.",
+                "sources": [
+                  "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "heading": "Conditional Next Steps",
+            "paragraphs": [
+              {
+                "text": "OpenAI will conduct a code audit to identify similar issues and disclose the data it collects when analytics are enabled, as stated by Tibo Sottiaux. This audit is part of the company's response to the bug.",
+                "sources": [
+                  "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+                ]
+              },
+              {
+                "text": "The company does not announce any specific dates for completing the audit or implementing changes. OpenAI has already disabled the feature and deployed a server-side change to discard certain events.",
+                "sources": [
+                  "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+                ]
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+            "publisher": "the-decoder.com",
+            "excerpt": "Two independent tests reveal the extent of the data leak."
+          },
+          {
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+            "publisher": "the-decoder.com",
+            "excerpt": "Developers working in Git repositories could disable model training in their ChatGPT accounts by turning off \"Improve the model for everyone.\""
+          },
+          {
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+            "publisher": "the-decoder.com",
+            "excerpt": "Yet even with both settings off, OpenAI's desktop app for ChatGPT and Codex continued sending local file changes in plain text to an OpenAI analytics endpoint, according to an analysis by Clark Holton and a separate bug report on GitHub ."
+          },
+          {
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+            "publisher": "the-decoder.com",
+            "excerpt": "The app uploaded Git diffs showing uncommitted changes to existing files, along with the contents of any new local files not excluded by .gitignore ."
+          },
+          {
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+            "publisher": "the-decoder.com",
+            "excerpt": "Ad According to both reports, the ChatGPT app only uploaded files when users opened it in an existing Git repository."
+          },
+          {
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+            "publisher": "the-decoder.com",
+            "excerpt": "Regular chats outside a Git project didn't trigger any uploads."
+          },
+          {
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+            "publisher": "the-decoder.com",
+            "excerpt": "OpenAI says it introduced the bug in June and has since disabled the feature OpenAI product manager Tibo Sottiaux confirmed the incident on X , attributing it to a bug introduced in June."
+          },
+          {
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+            "publisher": "the-decoder.com",
+            "excerpt": "\"The code that handles Git diffs after a turn took a different path from the rest of our analytics and missed the relevant checks.\""
+          },
+          {
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+            "publisher": "the-decoder.com",
+            "excerpt": "As for the Git diffs themselves, Sottiaux said, \"The data reaches the servers, after which it goes unused.\""
+          },
+          {
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+            "publisher": "the-decoder.com",
+            "excerpt": "\"We’ve disabled the feature and deployed a server-side change to discard these events."
+          },
+          {
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+            "publisher": "the-decoder.com",
+            "excerpt": "OpenAI also plans to audit the code for similar oversights and publish a list of the data it intends to collect when users turn on analytics, Sottiaux said."
+          }
+        ],
+        "authoredBy": {
+          "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+          "route": "cloudflare-workers-ai-free",
+          "at": "2027-01-01T12:25:15.575Z",
+          "calls": 13
         }
       }
     }
