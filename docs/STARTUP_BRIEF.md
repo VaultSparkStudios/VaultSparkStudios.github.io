@@ -63,7 +63,7 @@
 
 ╔══ WHERE WE LEFT OFF  ·  Session 439 ═══════════════════════════╗
 ║  Shipped:  see LATEST_HANDOFF.md                                 ║
-║  Tests:    Source UNVERIFIED: 582/582 steps (changed inputs)     ║
+║  Tests:    Source UNVERIFIED: 178/582 steps; 1 failed;…          ║
 ║  Deploy:   current release UNVERIFIED                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -74,7 +74,7 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⚠  Tests         Source UNVERIFIED: 582/582 steps (changed…     ║
+║  ⚠  Tests         Source UNVERIFIED: 178/582 steps; 1 failed;…   ║
 ║  ✓  Velocity      5   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ✓  Context age   2d                                             ║
@@ -124,6 +124,9 @@
 ║   96  [PRODUCT]      Update the plain /llms.txt with the next a  ║
 ║        Update the plain /llms.txt with the next application rel  ║
 ║                                                                  ║
+║   96  [VERIFY]       Post-push CI confirmation                   ║
+║        The current implementation is only complete once the rem  ║
+║                                                                  ║
 ║   93  [PRODUCT]      Teach the public release check about gener  ║
 ║        Teach the public release check about general content rel  ║
 ║                                                                  ║
@@ -132,9 +135,6 @@
 ║                                                                  ║
 ║   87  [PRODUCT]      Stop scheduled News runs from losing finis  ║
 ║        Stop scheduled News runs from losing finished editions t  ║
-║                                                                  ║
-║   84  [PRODUCT]      Link a chapter to its film when an episode  ║
-║        Link a chapter to its film when an episode is released.   ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 

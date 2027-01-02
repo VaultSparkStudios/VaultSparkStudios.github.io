@@ -80,6 +80,7 @@ const GROUPS = {
   letters: ['Letters', 'Teaching written to early churches and leaders.'],
   revelation: ['Revelation', 'John’s vision, written to seven churches.'],
 };
+const TESTAMENTS = [['Old Testament', ['law', 'history', 'poetry', 'prophets']], ['New Testament', ['gospels', 'letters', 'revelation']]];
 const BOOKS = rows.map(row => {
   const [code, name, chapters, group, short] = row.split('|');
   return { code, name, slug: name.toLowerCase().replaceAll(' ', '-'), chapters: Number(chapters), group, short: short ? short.split(' ') : [] };
@@ -263,11 +264,69 @@ function compareChapter(h, { book, chapter, versions, marks }) {
   return h('section', { class: 'fv-c', id: String(chapter), style: `--n:${versions.length}` }, [...out, h('ol', { class: 'fv-rows' }, rows)]);
 }
 
+  // Full-screen reading: the menu, footer and everything else leave, and only the Scripture stays.
+// The view also holds while the reader goes from book to book. bar: the reading controls. marks: what the place is measured by.
+function fullView(root, bar, marks, say) {
+  var html = document.documentElement, button = root.querySelector('[data-full]'), lock = null, wasNative = false, leaving = false, lastY = 0, hold = null;
+  function on() { return html.classList.contains('faith-full'); }
+  function remember(full) { try { if (full) sessionStorage.setItem('vs_bible_full', '1'); else sessionStorage.removeItem('vs_bible_full'); } catch (e) { /* private mode */ } }
+  // Keep the words being read at the same height while the page around them changes.
+  function grip() {
+    var edge = bar.getBoundingClientRect().bottom, all = root.querySelectorAll(marks);
+    if (!all.length || all[0].getBoundingClientRect().top > edge + 200) return null;
+    for (var i = 0; i < all.length; i++) { var box = all[i].getBoundingClientRect(); if (box.bottom > edge + 4 || i === all.length - 1) return { node: all[i], gap: box.top - edge }; }
+  }
+  function settle() { if (!hold) return; window.scrollBy(0, hold.node.getBoundingClientRect().top - bar.getBoundingClientRect().bottom - hold.gap); lastY = window.scrollY; }
+  // Once the reader moves the page, their place wins, even when the browser is still changing its window.
+  ['wheel', 'touchmove'].forEach(function (kind) { window.addEventListener(kind, function () { hold = null; }, { passive: true }); });
+  window.addEventListener('keydown', function (event) { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].indexOf(event.key) >= 0) hold = null; }, true);
+  // Phones dim after a minute or so. Keep the screen on while someone reads in this view.
+  function awake() {
+    if (!navigator.wakeLock || document.visibilityState !== 'visible' || !on() || lock) return;
+    navigator.wakeLock.request('screen').then(function (l) { if (!on()) { l.release(); return; } lock = l; l.addEventListener('release', function () { lock = null; }); }, function () { /* not allowed here */ });
+  }
+  function set(full, native) {
+    if (full === on()) return;
+    bar.classList.remove('is-away'); hold = grip(); html.classList.toggle('faith-full', full); remember(full);
+    button.setAttribute('aria-pressed', String(full)); button.setAttribute('aria-label', full ? 'Exit full screen' : 'Full screen'); button.title = full ? 'Exit full screen' : 'Full screen';
+    var word = button.querySelector('span'); if (word) word.textContent = full ? 'Exit' : 'Full screen';
+    if (!full && !hold) window.scrollTo(0, 0); settle();
+    // The browser changes the window size a moment later. After that the reader is free to move, so let go of this place.
+    var mine = hold; setTimeout(function () { if (hold === mine) hold = null; }, 700);
+    if (full) {
+      awake(); if (native && html.requestFullscreen) html.requestFullscreen({ navigationUI: 'hide' }).catch(function () { /* the menu is hidden all the same */ });
+      if (native) say(window.matchMedia('(pointer: coarse)').matches ? 'Full screen. The controls leave as you read. Tap the page to bring them back.' : 'Full screen. The controls leave as you read. Scroll up to bring them back, or press Escape to exit.');
+    } else { if (lock) lock.release(); if (document.fullscreenElement) document.exitFullscreen().catch(function () { /* already closed */ }); }
+  }
+  button.addEventListener('click', function () { set(!on(), true); });
+  window.addEventListener('pagehide', function () { leaving = true; }); window.addEventListener('pageshow', function () { leaving = false; });
+  document.addEventListener('visibilitychange', awake);
+  document.addEventListener('fullscreenchange', function () {
+    var native = !!document.fullscreenElement; requestAnimationFrame(settle);
+    // Escape closes the browser's full screen first. Leave this view with it, but not when the reader is only opening another book.
+    if (wasNative && !native) setTimeout(function () { if (!leaving && !document.fullscreenElement) set(false); }, 150);
+    wasNative = native;
+  });
+  function busy() { return bar.querySelector(':focus-visible') || bar.querySelector('[aria-expanded="true"]'); }
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY, by = y - lastY; if (Math.abs(by) < 8) return; lastY = y; if (on()) bar.classList.toggle('is-away', by > 0 && y > 160 && !busy());
+  }, { passive: true });
+  document.addEventListener('pointermove', function (event) { if (event.pointerType === 'mouse' && event.clientY < 70) bar.classList.remove('is-away'); }, { passive: true });
+  bar.addEventListener('focusin', function () { bar.classList.remove('is-away'); });
+  root.addEventListener('click', function (event) {
+    if (!on() || bar.contains(event.target) || event.target.closest('a,button,input,select,textarea,summary,label') || String(window.getSelection())) return;
+    bar.classList.toggle('is-away');
+  });
+  button.hidden = false;
+  try { if (sessionStorage.getItem('vs_bible_full')) set(true, false); } catch (e) { /* private mode */ }
+  return { on: on, leave: function () { set(false); button.focus({ preventScroll: true }); } };
+}
+
   var root = document.querySelector('.fv'); if (!root) return;
   var text = root.querySelector('.fv-text'), cols = root.querySelector('.fv-cols'), say = root.querySelector('[data-say]'), legend = root.querySelector('.fv-key'), near = root.querySelector('.fv-near'), bar = root.querySelector('.fv-bar');
   var bookBox = root.querySelector('[name="book"]'), chapterBox = root.querySelector('[name="chapter"]'), markBox = root.querySelector('[name="marks"]'), chips = Array.prototype.slice.call(root.querySelectorAll('[name="in"]'));
   // state: what is on the page. goal: what the reader asked for last. They differ only while a book loads.
-  var files = {}, state = { book: BOOKS.filter(function (b) { return b.code === 'JHN'; })[0], codes: ['WEB', 'KJV'] }, goal = state, turn = 0, seen = null, last = null;
+  var files = {}, state = { book: BOOKS.filter(function (b) { return b.code === 'JHN'; })[0], codes: ['WEB', 'KJV'] }, goal = state, turn = 0, last = null;
   var sizes = ['1rem', '1.12rem', '1.28rem', '1.48rem'], size = 1;
   function load(name) { try { return localStorage.getItem(name); } catch (e) { return null; } }
   function keep(name, value) { try { localStorage.setItem(name, value); } catch (e) { /* private mode */ } }
@@ -301,7 +360,7 @@ function compareChapter(h, { book, chapter, versions, marks }) {
       state = next; var book = state.book, several = state.codes.length > 1, first = Math.min(book.chapters, Math.max(1, parseInt(hash, 10) || 1)), marks = markBox.checked;
       var make = function (c) { return compareChapter(h, { book: book, chapter: c, versions: versions, marks: marks }); };
       var names = versions.map(function (t) { return h('span', {}, [t.name]); });
-      if (seen) seen.disconnect(); var opened = make(first); text.replaceChildren(opened); cols.replaceChildren.apply(cols, [h('span', {}, [])].concat(names));
+      var opened = make(first); text.replaceChildren(opened); cols.replaceChildren.apply(cols, [h('span', {}, [])].concat(names));
       root.dataset.columns = !several ? 'one' : versions.length > 4 ? 'stack' : String(versions.length); root.style.setProperty('--n', versions.length);
       var plain = state.codes[0] === 'GNV' || (versions.length === 2 && state.codes[1] === 'GNV');
       legend.hidden = !several || !marks; markBox.parentNode.hidden = !several;
@@ -312,7 +371,7 @@ function compareChapter(h, { book, chapter, versions, marks }) {
       var order = BOOKS.indexOf(book); near.replaceChildren.apply(near, [[-1, 'prev'], [1, 'next']].map(function (step) { var b = BOOKS[order + step[0]]; return b ? h('a', { rel: step[1], href: location.pathname + '?book=' + b.slug + '&in=' + state.codes.join(',') }, [step[0] < 0 ? '← ' + b.name : b.name + ' →']) : ''; }));
       document.title = book.name + (several ? ' in ' + versions.length + ' versions' : ', ' + versions[0].name) + ' | VaultSpark Studios';
       tell(book.name + ' is ready in ' + (several ? versions.length + ' versions.' : 'the ' + versions[0].name + '.'));
-      say.dataset.ready = ''; if (hash) go(hash, quiet); watch([opened]);
+      say.dataset.ready = ''; if (hash) go(hash, quiet);
       // The rest of the book follows in short steps, so the page never freezes. Chapters added above do not move the words being read.
       var after = first + 1, before = first - 1;
       (function more() {
@@ -321,7 +380,7 @@ function compareChapter(h, { book, chapter, versions, marks }) {
         do { added.push(make(below ? after++ : before--)); } while (performance.now() < end && (below ? after <= book.chapters : before >= 1));
         if (below) text.append.apply(text, added);
         else { var hold = text.firstElementChild, was = hold.getBoundingClientRect().top; text.prepend.apply(text, added.reverse()); window.scrollBy(0, hold.getBoundingClientRect().top - was); }
-        watch(added); setTimeout(more, 0);
+        setTimeout(more, 0);
       })();
       return true;
     }).catch(function () {
@@ -329,11 +388,8 @@ function compareChapter(h, { book, chapter, versions, marks }) {
       goal = state; showChoices(); tell(next.book.name + ' did not load' + (next === state ? '' : ', so this page has not changed') + '. Check your connection and try again.'); return false;
     });
   }
-  function watch(chapters) {
-    if (!('IntersectionObserver' in window)) return;
-    seen = seen || new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) chapterBox.value = e.target.id; }); }, { rootMargin: '-35% 0px -60% 0px' });
-    chapters.forEach(function (c) { seen.observe(c); });
-  }
+  // The chapter being read is the last one whose heading has come up to the bar.
+  function chapterNow() { var edge = bar.getBoundingClientRect().bottom + 120, id = null; for (var n = text.firstElementChild; n && n.getBoundingClientRect().top <= edge; n = n.nextElementSibling) id = n.id; if (id) chapterBox.value = id; }
   function go(hash, quiet) {
     var m = hash.match(/^(\d+)(?:-(\d+))?(?:-(\d+))?$/); if (!m) return;
     text.querySelectorAll('.is-on').forEach(function (n) { n.classList.remove('is-on'); });
@@ -392,8 +448,9 @@ function compareChapter(h, { book, chapter, versions, marks }) {
     opener.setAttribute('aria-expanded', String(open));
   }
   opener.hidden = false;
-  opener.addEventListener('click', function () { if (panel.hidden && !place()) { chips[0].focus(); return; } choices(panel.hidden, true); });
-  document.addEventListener('keydown', function (event) { if (event.key === 'Escape') choices(false, true); });
+  opener.addEventListener('click', function () { if (panel.hidden && !place() && !full.on()) { chips[0].focus(); return; } choices(panel.hidden, true); });
+  var full = fullView(root, bar, '.fv-c > header, .fv-c > h2, .fv-v', function (words) { tell(words); });
+  document.addEventListener('keydown', function (event) { if (event.key !== 'Escape') return; if (!panel.hidden) choices(false, true); else if (full.on()) full.leave(); });
   document.addEventListener('pointerdown', function (event) { if (!panel.contains(event.target) && event.target !== opener) choices(false); });
 
   function follow(event) {
@@ -416,7 +473,7 @@ function compareChapter(h, { book, chapter, versions, marks }) {
   markBox.addEventListener('change', function () { keep('vs_bible_marks', markBox.checked ? '1' : '0'); refresh(goal); });
   root.querySelectorAll('[data-size]').forEach(function (b) { b.addEventListener('click', function () { size = Math.min(sizes.length - 1, Math.max(0, size + Number(b.dataset.size))); applySize(); keep('vs_bible_size', String(size)); }); });
   window.addEventListener('hashchange', function () { go(location.hash.slice(1)); });
-  var waiting = false; window.addEventListener('scroll', function () { if (waiting) return; waiting = true; requestAnimationFrame(function () { waiting = false; last = place() || last; }); }, { passive: true });
+  var waiting = false; window.addEventListener('scroll', function () { if (waiting) return; waiting = true; requestAnimationFrame(function () { waiting = false; chapterNow(); last = place() || last; }); }, { passive: true });
 
   // The address decides what opens: ?book=john&in=WEB,KJV#3-16, or ?ref=John 3:16 from our other pages.
   var asked = new URLSearchParams(location.search), list = (asked.get('in') || '').toUpperCase().split(',').filter(Boolean), chosen = known(list), typed = asked.get('ref') && parseReference(asked.get('ref')), named = (asked.get('book') || '').toLowerCase(), hash = location.hash.slice(1);

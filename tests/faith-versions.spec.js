@@ -96,8 +96,8 @@ test('a quote match is cleared when the passage changes', async ({ page }) => {
 });
 test('a translation that lacks the verse does not leave a wrong name in the list', async ({ page }) => {
   await page.goto('/faith/cite/?ref=Acts+8:37&in=KJV'); await expect(page.locator('.fc-words')).toContainText('If thou believest');
-  await page.getByRole('combobox', { name: 'Translation' }).selectOption('DBY'); await expect(page.locator('[data-cite-say]')).toHaveText('The Darby Translation has no words at that verse.');
-  await expect(page.getByRole('combobox', { name: 'Translation' })).toHaveValue('KJV');
+  const version = page.locator('[data-step="code"]'); await version.click(); await page.locator('.fq-panel [data-value="DBY"]').click(); await expect(page.locator('[data-cite-say]')).toHaveText('The Darby Translation has no words at that verse.');
+  await expect(version).toHaveText('King James Version'); await expect(page.locator('.fc-words')).toContainText('King James Version');
 });
 test('a change at the top of the page offers the way back, and Escape closes the versions', async ({ page }) => {
   await page.goto('/faith/compare/?book=john&in=WEB,KJV#15-5'); await ready(page); await expect(page.locator('.fv-c')).toHaveCount(21);

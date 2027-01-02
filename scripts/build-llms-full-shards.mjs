@@ -160,7 +160,7 @@ function indexFor(projects) {
   lines.push('- Quote verses from those files, not from memory, and link to the verse, for example https://vaultsparkstudios.com/faith/bible/john/#3-16');
   lines.push('- Ready-made credits for a video, podcast, post or paper, a word-for-word quote check, and verse images: https://vaultsparkstudios.com/faith/cite/');
   lines.push('- Six older public domain translations (King James Version, American Standard Version, Young’s Literal Translation, Darby, Webster, Geneva Bible), one JSON file per book: https://vaultsparkstudios.com/api/bible-versions.json');
-  lines.push('- Compare versions word for word, for example https://vaultsparkstudios.com/faith/compare/?book=john&in=WEB,KJV#3-16 · [verses by topic](https://vaultsparkstudios.com/faith/topics/) · [about each version](https://vaultsparkstudios.com/faith/versions/)');
+  lines.push('- Compare versions word for word, for example https://vaultsparkstudios.com/faith/compare/?book=john&in=WEB,KJV#3-16 · [verses by topic](https://vaultsparkstudios.com/faith/topics/) · [about each version](https://vaultsparkstudios.com/faith/versions/) · [the FAITH film series](https://vaultsparkstudios.com/faith/series/)');
   lines.push('- How to link to it and build with it: https://vaultsparkstudios.com/faith/use/');
   lines.push('');
   lines.push('## Terminology');

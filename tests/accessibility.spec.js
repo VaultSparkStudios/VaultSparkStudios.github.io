@@ -74,6 +74,7 @@ test.describe('Accessibility — axe-core scans', () => {
     { name: 'Compare versions', path: '/faith/compare/?book=jude&in=WEB,KJV,YLT#1-3' },
     { name: 'Verses by topic', path: '/faith/topics/' },
     { name: 'Bible versions',  path: '/faith/versions/' },
+  { name: 'The FAITH series', path: '/faith/series/' },
     { name: 'Cite the Bible',  path: '/faith/cite/?ref=Revelation+1:1-3' },
     { name: 'News desk',       path: '/news/' },
     { name: 'News lead story', path: '/news/2026-08-07/frontier-access-becomes-research-infrastructure/' },

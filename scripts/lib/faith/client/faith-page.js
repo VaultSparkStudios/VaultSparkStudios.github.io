@@ -3,6 +3,10 @@
 (function () {
   'use strict';
   /* @@BOOKS@@ */
+  /* @@VERSIONS@@ */
+  /* @@TOPICS@@ */
+  /* @@PASSAGE@@ */
+  /* @@PICKER@@ */
   var root = document.querySelector('.fa');
   if (!root) return;
   var form = root.querySelector('.fa-find'), say = root.querySelector('.fa-find-say');
@@ -32,11 +36,23 @@
   sky.addEventListener('pointerover', show);
   sky.addEventListener('pointerleave', function () { name.classList.remove('is-on'); });
 
-  var quote = root.querySelector('[data-reference]'), out = root.querySelector('.fa-code'), copied = root.querySelector('[data-copied]');
+  var quote = root.querySelector('.fa-quote'), out = root.querySelector('.fa-code'), copied = root.querySelector('[data-copied]'), said = root.querySelector('[data-quote-say]'), forms = {}, turn = 0;
   if (!quote) return;
   var today = new Date(), day = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-  var reference = quote.dataset.reference, url = quote.dataset.url, forms = citations({ reference: reference, url: url, accessed: day });
-  forms.HTML = root.querySelector('template[data-html]').innerHTML.trim();
+  // Everything below the buttons follows the verse that is chosen: the words, every citation and the link to the image maker.
+  var show = function (p) {
+    showQuote(quote, p); picker.show(p); now = p; root.querySelector('.fc-gap').textContent = p.caution;
+    forms = citations({ reference: p.reference, url: p.url, accessed: day, name: p.version.name, code: p.version.code }); forms.HTML = websiteQuote(p);
+    out.textContent = forms[root.querySelector('.fa-tabs [aria-selected="true"]').dataset.form]; root.querySelector('[data-make-image]').href = askAddress(p) + '#c-image';
+  };
+  var now = pagePassage(quote), picker = versePicker(root.querySelector('[data-picker]'), function (typed, code) {
+    var mine = ++turn; picker.expect(typed, code); findPassage(typed, code).then(function (found) { if (mine !== turn) return; if (found.why) { picker.back(); said.textContent = found.why; return; } show(found.passage); copied.textContent = ''; said.textContent = found.passage.reference + ' is ready.'; });
+  });
+  show(now);
+  root.querySelector('[data-copy-words]').addEventListener('click', function () {
+    if (!navigator.clipboard) { said.textContent = 'Select the words to copy them.'; return; }
+    navigator.clipboard.writeText(withCredit(now)).then(function () { said.textContent = now.reference + ' copied with its credit.'; }, function () { said.textContent = 'The browser blocked copying.'; });
+  });
   root.querySelectorAll('.fa-tabs button').forEach(function (tab, index, all) {
     tab.addEventListener('click', function () {
       all.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); t.tabIndex = t === tab ? 0 : -1; });
@@ -47,7 +63,6 @@
       if (step) { var next = all[(index + step + all.length) % all.length]; next.focus(); next.click(); }
     });
   });
-  out.textContent = forms.HTML;
   root.querySelector('.fa-copy').addEventListener('click', function () {
     if (!navigator.clipboard) { copied.textContent = 'Select the text above to copy it.'; return; }
     navigator.clipboard.writeText(out.textContent).then(function () { copied.textContent = 'Copied'; }, function () { copied.textContent = 'The browser blocked copying.'; });

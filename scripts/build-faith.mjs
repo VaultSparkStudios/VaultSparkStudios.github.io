@@ -77,7 +77,7 @@ function generate() {
   const kjv = new Map(others.find(t => t.code === 'KJV').texts.map(x => [x.book.code, x.parsed]));
   for (const t of others) for (const { book, parsed } of t.texts) for (const c of parsed) if ((c.verses !== kjv.get(book.code)[c.chapter - 1].verses) !== numberedApart(t, book.code, c.chapter)) throw new Error(`${t.name}, ${book.name} ${c.chapter}: the list of chapters divided differently is wrong`);
   const assets = Object.fromEntries(fs.readdirSync(path.join(ROOT, CLIENT)).map(f => [f, read(`${CLIENT}/${f}`).replaceAll('\r\n', '\n')]));
-  for (const f of ['books.mjs', 'translations.mjs', 'compare.mjs']) assets[f] = read(`scripts/lib/faith/${f}`).replaceAll('\r\n', '\n');
+  for (const f of ['books.mjs', 'translations.mjs', 'compare.mjs', 'topics.mjs', 'scenes.mjs']) assets[f] = read(`scripts/lib/faith/${f}`).replaceAll('\r\n', '\n');
   const { sourceDate } = JSON.parse(read(`${SOURCE}/source.json`));
   return { texts, verses, others, site: buildSite({ shell: read(SHELL).replaceAll('\r\n', '\n'), assets, texts, others, sourceDate }) };
 }

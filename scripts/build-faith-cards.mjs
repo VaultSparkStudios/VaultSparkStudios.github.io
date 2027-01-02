@@ -28,6 +28,7 @@ let bytes = 0;
 for (const [file, title, line, lit] of [['og-faith', 'Read the Bible', 'All 66 books. Every verse has its own link.', null],
   ['og-faith-compare', 'Compare versions', 'Seven translations, word for word, side by side', null],
   ['og-faith-topics', 'Verses by topic', 'Worry, grief, hope, love and more', null],
+  ['og-faith-series', 'FAITH on film', 'A cinematic Bible series, one chapter at a time', BOOKS.at(-1)],
   ['og-faith-versions', 'Bible versions', 'Seven public domain translations, and how to choose', null],
   ...BOOKS.map(b => [`og-faith-${b.slug}`, b.name, `World English Bible Classic · ${b.chapters} ${b.chapters === 1 ? 'chapter' : 'chapters'}`, b])].filter(([name]) => !only.length || only.includes(name))) {
   await tab.setContent(page(title, line, lit));

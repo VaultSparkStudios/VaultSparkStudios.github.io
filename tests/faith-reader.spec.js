@@ -110,7 +110,7 @@ test('the cite page makes credits, checks a quote and makes an image', async ({ 
   await expect(verdict).toHaveText('The words differ from Revelation 1:1–20. Missing: God. Not in the passage: the Lord.');
   await page.locator('.ft-search input').fill('John 3:16');
   await page.getByRole('button', { name: 'Get credit' }).click();
-  await expect(page.locator('canvas')).toHaveAttribute('aria-label', /John 3:16, World English Bible Classic$/);
+  await expect(page.locator('[data-verse-image]')).toHaveAttribute('aria-label', /John 3:16, World English Bible Classic\. Background: City at dawn$/);
   await expect(page.locator('.fc-key')).toBeHidden();
   const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download image' }).click()]);
   expect(file.suggestedFilename()).toBe('john-3-16-1080x1080.png');
@@ -135,6 +135,6 @@ test('every cite tool still works when a passage cannot load', async ({ page }) 
     await page.locator('[name=quote]').fill('I am the Alpha and the Omega');
     await page.getByRole('button', { name: 'Check', exact: true }).click();
     await expect(page.locator('.fc-verdict')).toHaveText('Exact match. These are the words of Revelation 1:8.');
-    await expect(page.locator('canvas')).toHaveAttribute('aria-label', /Revelation 1:8, World English Bible Classic$/);
+    await expect(page.locator('[data-verse-image]')).toHaveAttribute('aria-label', /Revelation 1:8, World English Bible Classic\. Background: City at dawn$/);
   }
 });
