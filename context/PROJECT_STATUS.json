@@ -12,7 +12,7 @@
   "localPath": null,
   "github": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io",
   "liveUrl": "https://vaultsparkstudios.com/",
-  "currentFocus": "Keep the Faith area accurate and its verse addresses stable.",
+  "currentFocus": "Keep the Faith area accurate, its verse addresses stable and its film links current.",
   "cardRelease": {
     "status": "verified",
     "sourceCommit": "62b04b592f5e682180197ea28da2d5c8c3cf7827",
@@ -22,18 +22,18 @@
     "remainingArcComplete": false
   },
   "publicNote": "See the membership page for current plans, benefits and account-access availability.",
-  "nextMilestone": "Teach the public release check about general content releases, and link chapters to their films as episodes appear.",
+  "nextMilestone": "Verify general content releases without a News receipt and require each content commit to be on main before publishing.",
   "blockers": [
     "Production account verification is still incomplete from Session 438. Keep the account hold and the recovery site.",
-    "The public release check passed at 08:22 UTC on January 1, with 524 addresses. It passed again at 22:39 UTC after the Faith tools release. It cannot pass between a general content release and the next News release. It also needs a current copy of main, or it refuses a new story. The attended account check is still incomplete."
+    "The public verifier requires a News receipt and stopped at unsupported-prior-overlay after this general content release."
   ],
   "lastUpdated": "2027-01-02",
   "currentSession": 439,
   "truthAuditStatus": "yellow",
-  "truthAuditLastRun": "2026-12-31",
+  "truthAuditLastRun": "2027-01-02",
   "silScore": 873,
   "silAvg3": 865,
-  "silVelocity": 2,
+  "silVelocity": 5,
   "silDebt": "flat",
   "silLastSession": 439,
   "stagingUrl": "https://website.staging.vaultsparkstudios.com",
@@ -43,13 +43,13 @@
       "url": "https://vaultsparkstudios.com/",
       "type": "production",
       "status": "yellow",
-      "note": "Content 83de180055 verified over HTTP. Account tests remain open."
+      "note": "Content 478a6c8f89 verified over HTTP. Account tests remain open."
     },
     {
       "url": "https://website.staging.vaultsparkstudios.com/",
       "type": "staging",
       "status": "green",
-      "note": "Content 83de180055 verified over HTTP, with browser checks of the Faith area."
+      "note": "Content 478a6c8f89 verified over HTTP, with browser checks of the Faith area."
     },
     {
       "url": "https://vaultsparkstudios.com/?nav=sheet",
@@ -77,14 +77,14 @@
       "command": "npm run build:check",
       "type": "tests",
       "status": "green",
-      "note": "S421 required compliance job (full build:check, 566 steps) passed in CI on tag release-s421-45ff5b8; local runs were segmented."
+      "note": "All 582 steps passed in the hosted compliance job on tag release-s439-reading-478a6c8."
     }
   ],
   "vaultStatus": "SPARKED",
-  "ignisScore": 45385,
-  "ignisScoreDelta": 576,
+  "ignisScore": 44484,
+  "ignisScoreDelta": -901,
   "ignisGrade": "FORGE",
-  "ignisLastComputed": "2026-12-30",
+  "ignisLastComputed": "2027-01-02",
   "entropyScore": 0.199,
   "entropyLastComputed": "2027-01-02",
   "sessionMode": "founder",
@@ -256,7 +256,7 @@
     "docs/visual-qa/SPARK_HELD_MEMBERSHIP.json"
   ],
   "truthGenome": "23/25",
-  "lastSessionSummary": "The Faith area is live on staging and production. It holds all 66 books and 31,103 verses of the World English Bible Classic, with search, a reading plan, citations, listening and open data files. Each verse has its own address. Both sites received content 83de180055 on application bf81f8159b. The first release also replaced six reports that describe the deployed application. The next News edition would have stopped. The second release restored the originals, and general content releases now leave them alone.",
+  "lastSessionSummary": "All seven Bible versions, full-screen reading, verse images and the FAITH series are live on both sites. All 623 checked files per site matched content 478a6c8f89. The application remains on hold.",
   "runtimeUrl": "https://vaultsparkstudios.com/",
   "sessionShellHygiene": {
     "session": 439,
@@ -278,9 +278,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 439,
-    "currentFocus": "Keep the Faith area accurate and its verse addresses stable.",
-    "nextMilestone": "Teach the public release check about general content releases, and link chapters to their films as episodes appear.",
-    "lastSessionSummary": "The Faith area is live on staging and production. It holds all 66 books and 31,103 verses of the World English Bible Classic, with search, a reading plan, citations, listening and open data files. Each verse has its own address. Both sites received content 83de180055 on application bf81f8159b. The first release also replaced six reports that describe the deployed application. The next News edition would have stopped. The second release restored the originals, and general content releases now leave them alone."
+    "currentFocus": "Keep the Faith area accurate, its verse addresses stable and its film links current.",
+    "nextMilestone": "Verify general content releases without a News receipt and require each content commit to be on main before publishing.",
+    "lastSessionSummary": "All seven Bible versions, full-screen reading, verse images and the FAITH series are live on both sites. All 623 checked files per site matched content 478a6c8f89. The application remains on hold."
   },
   "s378RecordRecovery": {
     "date": "2026-10-14",
@@ -294,7 +294,7 @@
   "currentBuildState": "Deployed, account verification pending",
   "currentBuildNote": "Application 413b349d0a passed hosted tests, staging account checks and public file verification. See audits/2026-12-30-S436.json.",
   "lastDeploySession": 439,
-  "lastDeployStatus": "Staging and production received content 83de180055 on application bf81f8159b. Production account verification remains incomplete.",
+  "lastDeployStatus": "Staging and production received content 478a6c8f89 on application bf81f8159b. Production account verification remains incomplete.",
   "silAvg5": 859,
   "lastReleaseAcceptance": {
     "session": 408,
@@ -369,7 +369,7 @@
     "phase": "deployed-account-check-deferred",
     "releaseEvidence": "audits/2026-12-30-S436.json"
   },
-  "ignisLastScored": "2026-12-30",
+  "ignisLastScored": "2027-01-02",
   "historicalTests": {
     "session": 403,
     "scope": "Initial implementation acceptance; canonical closing measurement is recorded separately",
@@ -573,12 +573,12 @@
     "content": {
       "session": 439,
       "evidence": "audits/2026-12-31-S439.json",
-      "head": "83de180055d32c70c411826c9370f3c68a7564e1",
-      "tag": "release-s439-reader-83de180",
-      "run": 53088883009,
+      "head": "478a6c8f89395efc564dabbbff16687dc4306ad8",
+      "tag": "release-s439-reading-478a6c8",
+      "run": 53292036980,
       "baseline": "bf81f8159b8e6f1baffa59b7838b150e277476a5",
-      "verifiedAt": "2027-01-01T04:47:42Z",
-      "filesRead": 141,
+      "verifiedAt": "2027-01-02T11:56:38.236Z",
+      "filesRead": 623,
       "different": 0,
       "applicationReportsPreserved": 6
     }

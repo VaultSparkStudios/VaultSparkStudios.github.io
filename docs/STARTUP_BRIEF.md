@@ -20,7 +20,7 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ LAST SESSION (S?) - WHAT SHIPPED ════════════════════════════╗
-║  The Faith area is live on staging and production. It holds all  ║
+║  All seven Bible versions, full-screen reading, verse images an  ║
 ║  Tests  —                                                        ║
 ║  Deploy —                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -77,8 +77,8 @@
 ║  ⚠  Tests         Source UNVERIFIED: 178/582 steps; 1 failed;…   ║
 ║  ✓  Velocity      5   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ✓  Context age   2d                                             ║
-║  ✓  IGNIS         45385 FORGE  ·  3d old                         ║
+║  ✓  Context age   0d                                             ║
+║  ✓  IGNIS         44484 FORGE  ·  0d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
 ║  ⛔  Compliance   31/38 (82%) → ▄▄▄▄▄▄▄▄                          ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║

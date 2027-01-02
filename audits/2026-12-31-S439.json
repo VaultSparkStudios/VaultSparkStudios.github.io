@@ -5,9 +5,9 @@
   "agent": "claude-code",
   "kind": "Faith area and content release repair",
   "selectedAudit": "docs/AUDIT_2026-12-31-S439.json",
-  "candidate": "83de180055d32c70c411826c9370f3c68a7564e1",
-  "testedCandidate": "12521e698f6894b3b845c783d20f4fb31058ff97",
-  "tag": "release-s439-reader-83de180",
+  "candidate": "478a6c8f89395efc564dabbbff16687dc4306ad8",
+  "testedCandidate": "478a6c8f89395efc564dabbbff16687dc4306ad8",
+  "tag": "release-s439-reading-478a6c8",
   "application": "bf81f8159b8e6f1baffa59b7838b150e277476a5",
   "releases": [
     {
@@ -25,6 +25,27 @@
     {
       "content": "83de180055d32c70c411826c9370f3c68a7564e1",
       "productionRun": 53088883009,
+      "outcome": "published"
+    },
+    {
+      "content": "7ca4adfae1",
+      "productionRun": 53198710380,
+      "outcome": "published"
+    },
+    {
+      "content": "71f88ff42c",
+      "productionRun": 53247757276,
+      "outcome": "published"
+    },
+    {
+      "content": "ee21e72f83b99d7b79ad5b0389ad71aae5bd339f",
+      "productionRun": 53265796141,
+      "outcome": "published",
+      "defect": "The commit was not yet on main, which stopped one News artwork release."
+    },
+    {
+      "content": "478a6c8f89395efc564dabbbff16687dc4306ad8",
+      "productionRun": 53292036980,
       "outcome": "published"
     }
   ],
@@ -65,7 +86,41 @@
       }
     },
     "newsRehearsal": "The retention step passed locally against live production after the second release. It had failed before.",
-    "news": "A rehearsal of the next News edition against live production kept all 362 earlier content files. The same rehearsal had failed before the repair. The first live edition after the repair published on January 1. It reached production at 08:11 UTC and kept the Bible section."
+    "news": "A rehearsal of the next News edition against live production kept all 362 earlier content files. The same rehearsal had failed before the repair. The first live edition after the repair published on January 1. It reached production at 08:11 UTC and kept the Bible section.",
+    "januarySecond": {
+      "versions": 7,
+      "verses": {
+        "WEB": 31103,
+        "KJV": 31102,
+        "ASV": 31102,
+        "YLT": 31102,
+        "WBS": 31102,
+        "DBY": 31099,
+        "GNV": 31090
+      },
+      "liveFilesPerSite": 623,
+      "different": 0,
+      "gate": {
+        "head": "478a6c8f89395efc564dabbbff16687dc4306ad8",
+        "run": 53288902062,
+        "steps": 582,
+        "passed": 582
+      },
+      "hostedBrowserRun": {
+        "run": 53288902062,
+        "passed": 875,
+        "flaky": 0,
+        "skipped": 48,
+        "failed": 0
+      },
+      "screenshotRun": 53288905967,
+      "accessibilityRun": 53288910931,
+      "visualReview": {
+        "images": 182,
+        "themes": 7
+      },
+      "mobileChecks": 215
+    }
   },
   "review": {
     "verdict": "fix",
@@ -88,7 +143,72 @@
   "total": 873,
   "previousTotal": 863,
   "openItems": [
+    "The public verifier requires a News receipt and stopped at unsupported-prior-overlay after this general content release.",
     "Production account verification is still incomplete from Session 438. Keep the account hold and the recovery site.",
-    "The public release check passed at 08:22 UTC on January 1, with 524 addresses. It had failed after the general content releases because it reads only News editions. It also needs a current copy of main, or it refuses a new story. The attended account check is still incomplete."
+    "The content release should refuse a commit that is not on main."
+  ],
+  "recovery": {
+    "agent": "codex",
+    "rejectedTag": "release-s439-reading-75621ed",
+    "accessibilityRun": 53279584943,
+    "failedE2E": 53279571848,
+    "schemaFix": "Reference the shared organization ID on the FAITH series page.",
+    "stagingBeforeRecovery": "75621ed2eb9c755b89d567203d36eefa88bca9fa",
+    "productionBeforeRecovery": "bd77bc0fdaeb390366cd3b9bd0626554e27ff7cb",
+    "rejectedTagPromotedToProduction": false,
+    "correction": "Use the visible verse ranges as the accessible names of the film guide links.",
+    "intermediate": {
+      "tag": "release-s439-reading-820bc6b",
+      "e2e": 53285325654,
+      "failedComplianceStep": 268,
+      "reason": "Missing AVIF copy of film-revelation-1.webp",
+      "deployed": false
+    },
+    "replacementTag": "release-s439-reading-478a6c8",
+    "lighthouseRun": 53288914708,
+    "verification": "The separate public verifier stopped at `isolated-staging:unsupported-prior-overlay` because this content release lacks the News receipt it expects. Direct checks confirmed 534 matching sitemap addresses, a null anonymous identity and HTTP 401 for anonymous sessions on both sites. All six application reports matched their respective originals. The application workflow’s earlier account failure remains separate from this successful content deployment.",
+    "releaseState": "hold",
+    "fullReleaseAccepted": false,
+    "localCloseout": {
+      "head": "dc8f392664a286f6fbffd571351f0dcd6769e2b6",
+      "result": "failed",
+      "step": 179,
+      "reason": "Receipt ordering on main after the landing merge and public intelligence refresh",
+      "procedure": "D-S421.4 and D-S438.7"
+    },
+    "applicationReportsPreservedPerSite": 6,
+    "anonymousAccess": {
+      "staging": "anonymous",
+      "production": "anonymous",
+      "sessionStatus": 401
+    },
+    "sitemapAddresses": 534,
+    "staging": {
+      "files": 1541,
+      "removed": 0,
+      "archiveSha256": "9850478fe4843cd99fa072002ca821f702c82115b97876212d4b0789a5f4380c"
+    }
+  },
+  "reviews": [
+    {
+      "subject": "Bible tools",
+      "findings": 9,
+      "fixed": 9
+    },
+    {
+      "subject": "Cite page and reader tools",
+      "findings": 10,
+      "fixed": 10
+    },
+    {
+      "subject": "Translations and compare tools",
+      "findings": 10,
+      "fixed": 10
+    },
+    {
+      "subject": "Full-screen reading, verse picker and images",
+      "findings": 10,
+      "fixed": 10
+    }
   ]
 }

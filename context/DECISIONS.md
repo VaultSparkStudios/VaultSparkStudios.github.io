@@ -1237,3 +1237,19 @@ The page at /faith/cite/ makes the credit, compares pasted words with the passag
 ### D-S439.11 Write the same build record on staging and production
 
 The staging content tool wrote an old record without the application baseline. The public release check could not read it and failed after the Faith tools release. The tool now writes every field that production writes, and the record self-test covers it. The first explanation, that the check reads only News editions, was incomplete. Read the live report with `node scripts/release-status.mjs --live` before naming a cause.
+
+### D-S439.12 A credit covers only what was asked for
+
+A credit, a copied verse and an image name exactly the passage and version on the screen. When a version has no words for a verse, the page says so. It never fills the gap from another version or widens the passage.
+
+### D-S439.13 Host six more public domain translations
+
+The King James Version, American Standard Version, Young's Literal Translation, Darby Translation, Webster Bible and Geneva Bible joined the World English Bible Classic. All are in the public domain in the United States. In the United Kingdom, printing the King James Version needs permission from the Crown's printers, and the versions page says so. The package check returned BLOCK because the archives have no registry record. The owner approved the six downloads from eBible.org after seeing that result. Each archive carries a valid publisher signature, and the build stops if a byte changes. The World English Bible Classic stays the default, so the addresses used in films keep their words.
+
+### D-S439.14 Draw verse images in the browser and link to the film series
+
+The backgrounds are drawn by the page itself. They need no image downloads and no outside service, and the chosen words never leave the browser. Each image carries the reference, the version and the address of the Faith page. The page measures the brightness behind the words and shades it until they are readable. The series page and the film links are plain links to YouTube. An embedded player would need a change to the site's security rules, which the owner has not approved. The page states only what the channel has published and gives no date for the next film.
+
+### D-S439.15 The live content commit must be on main
+
+The News release checks that the live content is part of main's history. A content release from an unpushed commit stops the next edition. Push main before the release or together with it, and merge instead of rebasing afterward.

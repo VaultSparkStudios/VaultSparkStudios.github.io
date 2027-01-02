@@ -1,4 +1,16 @@
-Last updated: 2026-12-31
+Last updated: 2027-01-02
+
+## Seven Bible versions, full-screen reading and verse images on January 2, 2027 · Session 439
+
+Both sites now serve Faith content 478a6c8f89 on application bf81f8159b. Readers can choose among seven public domain Bible versions and compare them side by side. They can hide the site's menu and read in full screen. Buttons choose any book, chapter, verse, range and version, ready to copy with the credit. A verse can go on one of twelve backgrounds. A new page presents the FAITH film series and links each passage of Revelation 1 to its moment in the film.
+
+The first reading tag, **release-s439-reading-75621ed**, reached staging but failed [accessibility run 53279584943](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53279584943). It never reached production. Seven verse links in the film guide had accessible names that differed from their visible wording. Removing the redundant labels lets screen readers use the visible verse ranges. The same tag’s [E2E run](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53279571848) also caught a missing studio identifier in the series metadata. The page now references the shared organization, and the browser test checks each verse link against its visible text. The next candidate, **release-s439-reading-820bc6b**, passed browser, accessibility, screenshot and Lighthouse tests. Its [compliance job](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53285325654) stopped at step 268 because the Revelation still lacked its AVIF copy. It was never deployed. The final candidate includes the image. **release-s439-reading-478a6c8** passed [accessibility](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53288910931).
+
+All 582 project checks passed on GitHub for the released commit. The hosted browser suite recorded 875 passes, 0 flaky tests and 48 skips. On each site, 623 files matched Git when compared by main text for pages and by bytes for data and assets.
+
+The translations release went live from a tag before its commit was on main. The News release refuses to run when the live content is missing from main's history, so one edition's artwork release stopped at 08:27 UTC on January 2. Pushing main fixed the cause. The next [News release](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53277328702) published successfully at 09:17 UTC on January 2.
+
+[Translations release 53265796141](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53265796141) · [Reading tools release 53292036980](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53292036980) · [Session 439 record](../audits/2026-12-31-S439.json)
 
 ## Faith and the full Bible on December 31, 2026 · Session 439
 

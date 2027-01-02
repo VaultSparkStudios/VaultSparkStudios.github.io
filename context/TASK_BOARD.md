@@ -13,7 +13,12 @@
 - [ ] Teach the ledger rotation tool to read headings such as "Session 436 — December 23, 2026".
 - [ ] Stop scheduled News runs from losing finished editions to other automated commits. Two were lost on January 1, and only one retry remained.
 - [x] Run the reader tests in Chromium, Firefox and WebKit.
-- [ ] [SIL] Link a chapter to its film when an episode is released.
+- [x] [SIL] Link a chapter to its film when an episode is released. Revelation 1 links to Episode 1. Add later episodes in `scripts/lib/faith/series.mjs`.
+- [x] Add six public domain Bible versions, a page that compares them, and verses by topic.
+- [x] Add full-screen reading, buttons that choose a verse, verse images with twelve backgrounds and the FAITH series page.
+- [ ] [SIL] Make the content release refuse a commit that is not on main. One such release stopped a News edition on January 2.
+- [ ] [SIL] Make the shared copyright year roll over automatically. The rendered footer still reads 2026 in 2027. Check the Privacy notice and generated credits separately. Preserve historical dates.
+- [ ] Add the Reddit user profile @VaultSpark alongside the community and remove the inactive Sora profile from current social links. Preserve historical credits.
 - [ ] Replace the three leaderboard reads on each page view with one shared snapshot. Studio Ops asked for this on December 15. It needs an application release.
 - [ ] Write `context/RUN_RECIPE.json` so the standard project check can run.
 - [x] Cover both hosted text positions in the Games and Membership screenshots, and hold the News headline fixed there.

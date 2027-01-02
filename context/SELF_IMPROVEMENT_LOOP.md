@@ -3084,3 +3084,11 @@ The score is unchanged. The name clash passed the unit tests and the build, and 
 **Third follow-up, January 2, 2027**
 
 The score is unchanged. Two reports in this session claimed more than the evidence showed. One gave a guessed cause for the failed release check. The other added two partial check runs together and called the result 581 of 582. Reading the live report found the real cause in one step, and one complete run replaced the partial ones. Report a cause only after measuring it, and a check only from a single full run.
+
+**Fourth follow-up, January 2, 2027**
+
+The score is unchanged. Three independent reviews each found ten faults in tools that had passed their own tests. Most were things a person does and a test did not: a quick second choice, a slow connection, a very tall window, a damaged setting. New tools now get an independent review before release. Two readings of the same source can also share an assumption and miss the same line, so the verse comparison uses a program with its own reader for each format.
+
+The original film guide failed both the hosted accessible-name check and the shared organization check. Verify visible link names in the browser and include structured data when checking a new page. The January rollover also exposed a fixed 2026 footer. Test the rendered year when the calendar changes.
+
+One mistake affected production work. A release went live before its commit was on main, and a News edition stopped. The order is now a decision (D-S439.15), and a check for it is on the task board.

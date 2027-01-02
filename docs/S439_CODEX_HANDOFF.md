@@ -1,18 +1,17 @@
-# Session 439 handoff for Codex or Gemini
+# Session 439 · Faith reading release completed
 
-Start from the [latest handoff](../context/LATEST_HANDOFF.md). This page covers the last release of the session, the Faith reading tools: full-screen reading, buttons that choose a verse, verse images and the FAITH series page.
+On January 2, 2027, [production run 53292036980](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53292036980) published **release-s439-reading-478a6c8** after staging verification and a merge to main. Both sites served content `478a6c8f89` on application `bf81f8159b`. The [FAITH series](https://vaultsparkstudios.com/faith/series/) links the film to seven passages in Revelation 1.
 
-The release tag is `release-s439-reading-75621ed`. The application is unchanged at bf81f8159b.
+[Browser and compliance](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53288902062) passed all 582 project steps and 875 browser tests, with 48 skips and no failures or retries. [Visual regression](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53288905967), [accessibility](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53288910931) and [Lighthouse](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53288914708) passed on that same tag. The local review covered 182 captures across seven themes, 215 mobile checks, 42 unit tests and 81 browser passes with three skips. Each site matched all 623 checked Faith files, comparing the main text on pages and exact bytes for data and assets.
 
-## Check whether the release finished
+**Keep the application on hold.** The production account check from Session 438 is incomplete. Keep the recovery site and leave attended checks off. The separate public verifier stopped at `isolated-staging:unsupported-prior-overlay` because this content release lacks the News receipt it expects. Direct checks confirmed 534 matching sitemap addresses, a null anonymous identity and HTTP 401 for anonymous sessions on both sites. All six application reports matched their respective originals. The application workflow’s earlier account failure remains separate from this successful content deployment.
 
-1. Run `gh run list --branch release-s439-reading-75621ed`. The browser suite, screenshots and accessibility runs must all pass. The browser suite includes the full project check of 582 steps.
-2. Run `node scripts/release-status.mjs --live`. Both sites should show content 75621ed2eb.
-3. If production shows older content and the checks passed, confirm that the tag is in main's history. Then start the release:
+The local closeout build on main (dc8f392664) stopped at step 179 of 582. The generated public intelligence file and the landing commit differ from the reviewed evidence. Following D-S421.4 and D-S438.7, the closeout preserves the tagged receipts. The full 582-step pass applies to release-s439-reading-478a6c8.
 
-   `gh workflow run pages-deploy.yml --ref release-s439-reading-75621ed -f confirm_production=false -f confirm_content=true -f baseline_sha=bf81f8159b8e6f1baffa59b7838b150e277476a5`
+## Do not deploy either superseded tag
 
-A later News edition may show a newer content commit. That is correct when the reading tools are still live at `/faith/series/`.
+- `release-s439-reading-75621ed` reached staging only. [Accessibility](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53279584943) failed on seven verse links. [Compliance](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53279571848) also caught a missing organization identifier. The links now use their visible names, and the series references the shared studio entity.
+- `release-s439-reading-820bc6b` stopped at [step 268](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53285325654). The final candidate includes the missing AVIF copy of the Revelation film still.
 
 ## Rules for the next change
 
@@ -22,8 +21,8 @@ A later News edition may show a newer content commit. That is correct when the r
 - Push main before a content release, and merge instead of rebasing. The News release stops when the live commit is missing from main.
 - Get an independent review of new reader tools before release.
 
-## Open items
+## Site notes for 2027
 
-- The production account check is still incomplete from Session 438. The owner runs it when they choose. Do not ask for a sign-in, and keep the release on hold.
-- Old release files under `.cache` take about 107 GB. Ask the owner before clearing any of them.
-- The remaining work is on the [task board](../context/TASK_BOARD.md).
+The Reddit profile is [u/VaultSpark](https://www.reddit.com/user/VaultSpark/). The existing subreddit is a separate community. Sora is inactive. Update the shared social links in the next sitewide change and preserve historical film credits. The shared footer still renders 2026. Make the year advance automatically and review the separate Privacy notice. Keep founding dates, article dates and policy revision dates accurate.
+
+[Session handoff](../context/LATEST_HANDOFF.md) · [Task board](../context/TASK_BOARD.md)
