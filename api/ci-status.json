@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T08:36:00.386Z",
+  "generatedAt": "2027-01-02T08:43:06.481Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
   "browserGatesGreen": false,
@@ -15,9 +15,9 @@
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "in_progress",
+  "terminalState": "failing",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 25 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 25 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 607.4,
+    "newestAgeHours": 607.5,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -37,10 +37,10 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "in_progress",
-      "rawStatus": "in_progress",
-      "conclusion": null,
-      "updatedAt": "2027-01-02T08:21:11Z",
+      "status": "failure",
+      "rawStatus": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2027-01-02T08:39:43Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53271538945",
       "headSha": "e0e0f63ad8b8dfd4ec015f5e7bd8ae254977848b",
       "event": "push"
@@ -60,7 +60,7 @@
       "status": "in_progress",
       "rawStatus": "in_progress",
       "conclusion": null,
-      "updatedAt": "2027-01-02T08:21:04Z",
+      "updatedAt": "2027-01-02T08:39:53Z",
       "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53271538960",
       "headSha": "e0e0f63ad8b8dfd4ec015f5e7bd8ae254977848b",
       "event": "push"
@@ -90,7 +90,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.14,
+      "ageHours": 0.26,
       "staleAfterHours": 48
     },
     {
@@ -116,7 +116,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.83,
+      "ageHours": 1.95,
       "staleAfterHours": 48
     },
     {
@@ -154,7 +154,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.42,
+      "ageHours": 1.54,
       "staleAfterHours": 48
     },
     {
@@ -180,7 +180,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.11,
+      "ageHours": 2.23,
       "staleAfterHours": 48
     },
     {
@@ -206,7 +206,7 @@
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 2.08,
+      "ageHours": 2.19,
       "staleAfterHours": 48
     },
     {
@@ -221,7 +221,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.75,
+      "ageHours": 1.87,
       "staleAfterHours": 48
     },
     {
@@ -248,7 +248,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.05,
+      "ageHours": 0.17,
       "staleAfterHours": 48
     },
     {
@@ -262,7 +262,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 2.09,
+      "ageHours": 2.21,
       "staleAfterHours": 48
     },
     {
@@ -278,7 +278,7 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.01,
+      "ageHours": 0.13,
       "staleAfterHours": 48
     },
     {
