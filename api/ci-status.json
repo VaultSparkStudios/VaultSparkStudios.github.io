@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2027-01-01T10:32:21.836Z",
+  "generatedAt": "2027-01-02T08:36:00.386Z",
   "generatedBy": "scripts/build-ci-status-beacon.mjs",
   "allGreen": false,
-  "browserGatesGreen": true,
-  "verifiedBrowserHeadSha": "d671d17dbe2417844beba359531c0baff999bf3d",
+  "browserGatesGreen": false,
+  "verifiedBrowserHeadSha": null,
   "hasDeadCron": false,
   "hasScheduledUnknown": true,
   "hasScheduledStale": false,
   "scheduledCoverage": {
     "total": 17,
-    "observed": 11,
-    "healthy": 11,
-    "unknown": 6,
+    "observed": 9,
+    "healthy": 9,
+    "unknown": 8,
     "stale": 0,
     "dead": 0
   },
-  "terminalState": "unknown",
+  "terminalState": "in_progress",
   "knownTerminalBlockers": [],
-  "summary": "Deployment reconciliation ledger is stale (newest receipt 24 days old); production promotion state is unobserved, not stranded. CI gate status is unknown.",
+  "summary": "Deployment reconciliation ledger is stale (newest receipt 25 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
   "deploymentReconciliation": {
     "state": "unobserved",
     "threshold": 2,
@@ -29,7 +29,7 @@
     "lastStrandedAt": "2026-12-08T01:13:03.374Z",
     "currentBehindStreak": 9,
     "newestGradableAt": "2026-12-08T01:13:03.374Z",
-    "newestAgeHours": 585.3,
+    "newestAgeHours": 607.4,
     "maxAgeHours": 48,
     "stale": true,
     "strandedAlert": false
@@ -37,12 +37,12 @@
   "workflows": [
     {
       "name": "E2E Test Suite",
-      "status": "success",
-      "rawStatus": "completed",
-      "conclusion": "success",
-      "updatedAt": "2027-01-01T10:20:42Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53122596259",
-      "headSha": "d671d17dbe2417844beba359531c0baff999bf3d",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
+      "conclusion": null,
+      "updatedAt": "2027-01-02T08:21:11Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53271538945",
+      "headSha": "e0e0f63ad8b8dfd4ec015f5e7bd8ae254977848b",
       "event": "push"
     },
     {
@@ -50,19 +50,19 @@
       "status": "success",
       "rawStatus": "completed",
       "conclusion": "success",
-      "updatedAt": "2027-01-01T10:06:28Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53122596160",
-      "headSha": "d671d17dbe2417844beba359531c0baff999bf3d",
+      "updatedAt": "2027-01-02T08:32:31Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53271539164",
+      "headSha": "e0e0f63ad8b8dfd4ec015f5e7bd8ae254977848b",
       "event": "push"
     },
     {
       "name": "Lighthouse CI",
-      "status": "success",
-      "rawStatus": "completed",
-      "conclusion": "success",
-      "updatedAt": "2027-01-01T10:29:11Z",
-      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53122596243",
-      "headSha": "d671d17dbe2417844beba359531c0baff999bf3d",
+      "status": "in_progress",
+      "rawStatus": "in_progress",
+      "conclusion": null,
+      "updatedAt": "2027-01-02T08:21:04Z",
+      "url": "https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53271538960",
+      "headSha": "e0e0f63ad8b8dfd4ec015f5e7bd8ae254977848b",
       "event": "push"
     },
     {
@@ -80,8 +80,8 @@
     {
       "name": "Website Membership Deletion Retry",
       "lastConclusion": "skipped",
-      "lastStartedAt": "2027-01-01T10:27:07Z",
-      "lastUpdatedAt": "2027-01-01T10:27:08Z",
+      "lastStartedAt": "2027-01-02T08:27:26Z",
+      "lastUpdatedAt": "2027-01-02T08:27:27Z",
       "recentConclusions": [
         "skipped",
         "skipped",
@@ -90,35 +90,33 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 0.09,
+      "ageHours": 0.14,
       "staleAfterHours": 48
     },
     {
       "name": "CI Health Monitor",
-      "lastConclusion": "success",
-      "lastStartedAt": "2027-01-01T09:10:47Z",
-      "lastUpdatedAt": "2027-01-01T09:15:12Z",
-      "recentConclusions": [
-        "success"
-      ],
+      "lastConclusion": "unknown",
+      "lastStartedAt": null,
+      "lastUpdatedAt": null,
+      "recentConclusions": [],
       "dead": false,
       "streak": 0,
-      "state": "healthy",
-      "ageHours": 1.29,
+      "state": "unknown",
+      "ageHours": null,
       "staleAfterHours": 48
     },
     {
       "name": "Cloudflare Analytics Pull",
       "lastConclusion": "success",
-      "lastStartedAt": "2027-01-01T06:44:42Z",
-      "lastUpdatedAt": "2027-01-01T06:50:00Z",
+      "lastStartedAt": "2027-01-02T06:41:47Z",
+      "lastUpdatedAt": "2027-01-02T06:46:14Z",
       "recentConclusions": [
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.71,
+      "ageHours": 1.83,
       "staleAfterHours": 48
     },
     {
@@ -135,30 +133,28 @@
     },
     {
       "name": "Monthly Investor Digest",
-      "lastConclusion": "success",
-      "lastStartedAt": "2027-01-01T09:04:35Z",
-      "lastUpdatedAt": "2027-01-01T09:04:45Z",
-      "recentConclusions": [
-        "success"
-      ],
+      "lastConclusion": "unknown",
+      "lastStartedAt": null,
+      "lastUpdatedAt": null,
+      "recentConclusions": [],
       "dead": false,
       "streak": 0,
-      "state": "healthy",
-      "ageHours": 1.46,
+      "state": "unknown",
+      "ageHours": null,
       "staleAfterHours": 48
     },
     {
       "name": "Investor KPI Snapshot (daily)",
       "lastConclusion": "success",
-      "lastStartedAt": "2027-01-01T07:12:24Z",
-      "lastUpdatedAt": "2027-01-01T07:12:30Z",
+      "lastStartedAt": "2027-01-02T07:10:39Z",
+      "lastUpdatedAt": "2027-01-02T07:10:44Z",
       "recentConclusions": [
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.33,
+      "ageHours": 1.42,
       "staleAfterHours": 48
     },
     {
@@ -175,16 +171,16 @@
     },
     {
       "name": "Generate Leaderboard API",
-      "lastConclusion": "failure",
-      "lastStartedAt": "2027-01-01T06:29:39Z",
-      "lastUpdatedAt": "2027-01-01T06:37:53Z",
+      "lastConclusion": "success",
+      "lastStartedAt": "2027-01-02T06:26:07Z",
+      "lastUpdatedAt": "2027-01-02T06:29:08Z",
       "recentConclusions": [
-        "failure"
+        "success"
       ],
       "dead": false,
-      "streak": 1,
+      "streak": 0,
       "state": "healthy",
-      "ageHours": 3.91,
+      "ageHours": 2.11,
       "staleAfterHours": 48
     },
     {
@@ -202,29 +198,30 @@
     {
       "name": "The Desk — Scheduled Publish",
       "lastConclusion": "failure",
-      "lastStartedAt": "2027-01-01T06:22:59Z",
-      "lastUpdatedAt": "2027-01-01T06:38:25Z",
+      "lastStartedAt": "2027-01-02T06:19:24Z",
+      "lastUpdatedAt": "2027-01-02T06:31:29Z",
       "recentConclusions": [
         "failure"
       ],
       "dead": false,
       "streak": 1,
       "state": "healthy",
-      "ageHours": 3.9,
+      "ageHours": 2.08,
       "staleAfterHours": 48
     },
     {
       "name": "Cloudflare Pages Deploy",
       "lastConclusion": "success",
-      "lastStartedAt": "2027-01-01T06:47:12Z",
-      "lastUpdatedAt": "2027-01-01T06:51:11Z",
+      "lastStartedAt": "2027-01-02T06:45:04Z",
+      "lastUpdatedAt": "2027-01-02T06:51:11Z",
       "recentConclusions": [
+        "success",
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.69,
+      "ageHours": 1.75,
       "staleAfterHours": 48
     },
     {
@@ -242,8 +239,8 @@
     {
       "name": "Refresh Live Data",
       "lastConclusion": "success",
-      "lastStartedAt": "2027-01-01T08:29:28Z",
-      "lastUpdatedAt": "2027-01-01T08:35:13Z",
+      "lastStartedAt": "2027-01-02T08:26:46Z",
+      "lastUpdatedAt": "2027-01-02T08:33:03Z",
       "recentConclusions": [
         "success",
         "success"
@@ -251,28 +248,28 @@
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 1.95,
+      "ageHours": 0.05,
       "staleAfterHours": 48
     },
     {
       "name": "RUM Field Pull",
       "lastConclusion": "success",
-      "lastStartedAt": "2027-01-01T06:27:29Z",
-      "lastUpdatedAt": "2027-01-01T06:33:54Z",
+      "lastStartedAt": "2027-01-02T06:23:46Z",
+      "lastUpdatedAt": "2027-01-02T06:30:41Z",
       "recentConclusions": [
         "success"
       ],
       "dead": false,
       "streak": 0,
       "state": "healthy",
-      "ageHours": 3.97,
+      "ageHours": 2.09,
       "staleAfterHours": 48
     },
     {
       "name": "uptime-probe",
       "lastConclusion": "success",
-      "lastStartedAt": "2027-01-01T10:31:31Z",
-      "lastUpdatedAt": "2027-01-01T10:31:34Z",
+      "lastStartedAt": "2027-01-02T08:31:16Z",
+      "lastUpdatedAt": "2027-01-02T08:35:29Z",
       "recentConclusions": [
         "success",
         "success",
