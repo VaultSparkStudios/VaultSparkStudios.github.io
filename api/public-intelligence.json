@@ -132,7 +132,7 @@
       "config/project-waitlists.json"
     ]
   },
-  "generatedAt": "2027-01-02T08:48:11.284Z",
+  "generatedAt": "2027-01-02T08:53:34.132Z",
   "project": {
     "name": "VaultSparkStudios.github.io",
     "slug": "vaultsparkstudios-website",
@@ -1049,12 +1049,12 @@
   ],
   "ciHealth": {
     "allGreen": false,
-    "summary": "Deployment reconciliation ledger is stale (newest receipt 25 days old); production promotion state is unobserved, not stranded. CI gates are still running.",
-    "checkedAt": "2027-01-02T08:36:00.386Z",
+    "summary": "Deployment reconciliation ledger is stale (newest receipt 25 days old); production promotion state is unobserved, not stranded. One or more CI gates have unexpected failures. Studio is investigating.",
+    "checkedAt": "2027-01-02T08:43:06.481Z",
     "workflows": [
       {
         "name": "E2E Test Suite",
-        "status": "in_progress"
+        "status": "failure"
       },
       {
         "name": "Accessibility Audit",
