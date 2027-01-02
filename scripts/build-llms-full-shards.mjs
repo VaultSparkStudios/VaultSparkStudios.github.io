@@ -158,7 +158,8 @@ function indexFor(projects) {
   lines.push('- The whole Bible (World English Bible Classic, public domain, 66 books), with an address for every verse: https://vaultsparkstudios.com/faith/bible/');
   lines.push('- Data: https://vaultsparkstudios.com/api/bible.json lists one JSON file per book. Read a verse at chapters[chapter][verse].');
   lines.push('- Quote verses from those files, not from memory, and link to the verse, for example https://vaultsparkstudios.com/faith/bible/john/#3-16');
-  lines.push('- How to cite, link and build with it: https://vaultsparkstudios.com/faith/use/');
+  lines.push('- Ready-made credits for a video, podcast, post or paper, a word-for-word quote check, and verse images: https://vaultsparkstudios.com/faith/cite/');
+  lines.push('- How to link to it and build with it: https://vaultsparkstudios.com/faith/use/');
   lines.push('');
   lines.push('## Terminology');
   lines.push('- AI (Artificial Intelligence): models and established AI technology.');

@@ -103,6 +103,15 @@ export function selfTest() {
       const printfs = workflow.split('printf').slice(1).filter((chunk) => chunk.includes('build-sha.json'));
       return printfs.length === 3 && printfs.every((chunk) => chunk.includes('baselineSha') && chunk.includes('contentLaneHead'));
     })()],
+    // The staging content tool is another producer. It kept the old shape until
+    // S439, so the public release check could not tell what staging serves.
+    ['the staging content tool emits the same record', (() => {
+      const tool = join(ROOT, 'scripts', 'deploy-staging-content.mjs');
+      if (!existsSync(tool)) return true;
+      const lines = readFileSync(tool, 'utf8').split('\n').filter((l) => l.includes('printf') && l.includes('> "$ROOT/api/build-sha.json"'));
+      return lines.length === 1 && lines[0].includes(`"schemaVersion": "${BUILD_SHA_SCHEMA_VERSION}"`)
+        && BUILD_SHA_FIELDS.every((f) => lines[0].includes(`"${f}"`));
+    })()],
     ['generatedAt is date-only', /^\d{4}-\d{2}-\d{2}$/.test(payload.generatedAt)],
     ['the sha is carried verbatim', payload.sha === 'a'.repeat(40)],
     ['the producer identifies itself', payload.deployedBy === 'full-build'],

@@ -5,18 +5,25 @@
 - [x] Keep the six application reports through general content releases and restore the originals on production and staging.
 - [x] Prepare staging content for the staging data service.
 - [x] Restart the daily note on the Dispatches page.
-- [ ] [SIL] Teach the public release check about general content releases. It understands only News editions today.
+- [x] Compare every live verse with the signed source, using a program that shares no code with the build.
+- [x] Add the cite page, quote check, verse images, saved verses, chapter steps and the book menu.
+- [ ] Update the plain /llms.txt with the next application release. The advertised copy at /.well-known/llms.txt is current and names the Bible and the cite page.
+- [ ] [SIL] Teach the public release check about general content releases. It needs a News edition's receipt on production, so it cannot pass between a general release and the next News release.
+- [x] Write the full build record from the staging content tool, so the release check can read it.
+- [ ] Teach the ledger rotation tool to read headings such as "Session 436 — December 23, 2026".
+- [ ] Stop scheduled News runs from losing finished editions to other automated commits. Two were lost on January 1, and only one retry remained.
 - [x] Run the reader tests in Chromium, Firefox and WebKit.
 - [ ] [SIL] Link a chapter to its film when an episode is released.
 - [ ] Replace the three leaderboard reads on each page view with one shared snapshot. Studio Ops asked for this on December 15. It needs an application release.
 - [ ] Write `context/RUN_RECIPE.json` so the standard project check can run.
-- [ ] Keep the live News headline out of the approved screenshots. The hosted browser run failed on one Games image for that reason.
+- [x] Cover both hosted text positions in the Games and Membership screenshots, and hold the News headline fixed there.
 - [ ] Remove the old prefetch step from the daily note workflow. The new writer does not use it.
-- [ ] Reduce the tracked review images. They slow every GitHub checkout.
+- [ ] Reduce the tracked review images. They slow every GitHub checkout. One checkout took 21 minutes on January 1, and a test job ran out of time.
+- [ ] Repair or retire the GitHub Pages recovery copy. It last deployed on December 20, 2026. Each attempt since has failed or been cancelled, and its package is 11.9 GB. The live site does not use it. The Studio Owner decides the recovery design.
 
 ## Current work after Session 438
 
-- [ ] Check the next application candidate against its own desktop and mobile review. The later main build stopped at step 179.
+- [ ] Check the next application candidate against its own desktop and mobile review. The cause of the repeated stop at step 179 is fixed.
 
 - [x] Verify all eight application reports on the staging site, provider and public domain after publishing News.
 - [x] Confirm all 5,294 files against the recorded application inventory, including the two unmodified protected records.

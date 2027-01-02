@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-01T00:00:00.000Z",
+  "generatedBy": "scripts/build-news-critique-packets.mjs",
+  "generatedFrom": "published Desk claim receipts and hash-bound visual review evidence; no runtime model call",
+  "story": {
+    "id": "2027-01-01/agentic-resource-discovery-1-0-and-banyan-connecting-agents",
+    "url": "https://vaultsparkstudios.com/news/2027-01-01/agentic-resource-discovery-1-0-and-banyan-connecting-agents/",
+    "claimsFeed": "https://vaultsparkstudios.com/api/news-desk-claims.ndjson"
+  },
+  "facts": [
+    {
+      "id": "fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-01-00f168a0a96c",
+      "hash": "00f168a0a96c4d15fed27575e7faa25d369ea36e82981ceb7d9e4692d5ac399d",
+      "text": "Spain's 2023 R&D expenditure was 1.49% of a $1,619B GDP—about $24.2B —from the World Bank WDI.",
+      "sourceUrl": "https://huggingface.co/blog/agentic-resource-discovery",
+      "sourceHost": "huggingface.co",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2027-01-01/agentic-resource-discovery-1-0-and-banyan-connecting-agents/#fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-01-00f168a0a96c"
+    },
+    {
+      "id": "fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-02-2fd7e0634cfd",
+      "hash": "2fd7e0634cfd78a91aec4beac3434a86cd109b5abf49e50d6da33a3a533878ed",
+      "text": "Banyan , a discovery service built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census.",
+      "sourceUrl": "https://huggingface.co/blog/agentic-resource-discovery",
+      "sourceHost": "huggingface.co",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2027-01-01/agentic-resource-discovery-1-0-and-banyan-connecting-agents/#fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-02-2fd7e0634cfd"
+    },
+    {
+      "id": "fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-03-f3b8d9441e76",
+      "hash": "f3b8d9441e76f876a68b9875e610a82b516b9751d239028572dcd3bfa4195cf2",
+      "text": "Using Banyan's search_datasets tool (backed by ARD 1.0 search), the agent looks up Apple's research and development expense, R&D expenditure as a share of GDP, and GDP in current US dollars.",
+      "sourceUrl": "https://huggingface.co/blog/agentic-resource-discovery",
+      "sourceHost": "huggingface.co",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2027-01-01/agentic-resource-discovery-1-0-and-banyan-connecting-agents/#fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-03-f3b8d9441e76"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "stance",
+      "id": "mara:fair",
+      "persona": "mara",
+      "text": "The article demos one lookup chain (F3) and one Spain figure (F1). It gives no error rate, so accuracy across 125,000 variables (F2) is unproven.",
+      "confidence": 0.6,
+      "verdict": "fair",
+      "direction": 0,
+      "factRefs": [
+        "fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-01-00f168a0a96c",
+        "fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-02-2fd7e0634cfd",
+        "fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-03-f3b8d9441e76"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "stance",
+      "id": "rex:underhyped",
+      "persona": "rex",
+      "text": "Banyan covers over 125,000 public variables from the SEC, World Bank, Eurostat and US Census (F2). Agents that can search that catalog can pull sources without a human pointing them at each one.",
+      "confidence": 0.55,
+      "verdict": "underhyped",
+      "direction": 1,
+      "factRefs": [
+        "fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-01-00f168a0a96c",
+        "fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-02-2fd7e0634cfd",
+        "fact-2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-03-f3b8d9441e76"
+      ],
+      "evidenceStatus": "linked"
+    }
+  ],
+  "visualEvidence": {
+    "art": "data/news-desk/art/2027-01-01--agentic-resource-discovery-1-0-and-banyan-connecting-agents.png",
+    "artSha256": "9ca1de425d94bd999eeab96fab7e05bdae539c40d99d38fe7e3df340fd5a649f",
+    "pageSha256": "ac9c38965a73aa1c6b90dd17dd049c16d3771a916df4d59cea6244bd42f06871",
+    "safeZone": {
+      "xPct": 5,
+      "yPct": 8,
+      "widthPct": 90,
+      "heightPct": 84,
+      "contract": "editorial focal content and legible text stay inside this inset"
+    },
+    "review": {
+      "pixelsReviewed": true,
+      "semanticVerified": false,
+      "reviewer": "auto-review:codex (D-S368.10)"
+    },
+    "sceneFingerprint": "456a3187d5b4047f98834860e3fc8ade706b1d942b7abced131cfb5c413a29ab",
+    "promotionEligible": false
+  },
+  "critiqueProtocol": {
+    "posture": "Treat facts as sourced evidence, stances as arguments, predictions as falsifiable claims, and unlinked claims as unsupported by this packet.",
+    "questions": [
+      "Do the cited facts entail the linked claim, merely support it, or leave a gap?",
+      "Which material counterevidence or alternative explanation is absent?",
+      "Is the stated confidence calibrated to the evidence and uncertainty?",
+      "Does the visual framing clarify the argument or bias interpretation?",
+      "What observation would falsify each prediction by its resolve-by date?"
+    ]
+  }
+}

@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BOOKS, GROUPS, addressOf, citations, makePlan, parseReference } from '../scripts/lib/faith/books.mjs';
+import vm from 'node:vm';
+import { BOOKS, GROUPS, addressOf, citations, credits, makePlan, parseReference } from '../scripts/lib/faith/books.mjs';
 import { bookData, indexData, lines, search } from '../scripts/lib/faith/data.mjs';
 import { decode, differences, digest, fold, parseChapter, readBack, renderChapter, verseText } from '../scripts/lib/faith/scripture.mjs';
 import { parseUsfm } from '../scripts/lib/faith/usfm.mjs';
+import { compareQuote } from '../scripts/lib/faith/quote.mjs';
 
 // The publisher's own web page for Revelation 1, kept to compare with the text files.
 const page = fs.readFileSync(new URL('./fixtures/web-classic-revelation-1.htm', import.meta.url), 'utf8');
@@ -158,12 +160,42 @@ test('anything unexpected stops the build', () => {
 });
 }
 
+test('every credit names the passage and the translation', () => {
+  for (const [use, text] of Object.entries(credits({ reference: 'Revelation 1:1–20', url: 'https://vaultsparkstudios.com/faith/bible/revelation/#1-1-20' }))) { assert.match(text, /Revelation 1:1–20/, use); assert.match(text, /World English Bible Classic/, use); }
+});
+test('a quote check separates exact words, punctuation and real differences', () => {
+  const verse = '“I am the Alpha and the Omega,” says the Lord God, “who is and who was and who is to come, the Almighty.”';
+  const result = typed => compareQuote(typed, verse).result;
+  assert.deepEqual(compareQuote(verse, verse), { result: 'exact', whole: true, parts: [] });
+  assert.equal(result('8 "I am the Alpha and the Omega,"\nsays the Lord God'), 'exact', 'straight quotes, a verse number and a line break');
+  assert.equal(result('who is and who was'), 'exact', 'part of a verse');
+  assert.equal(result('i am the alpha and the omega says the Lord God'), 'words');
+  assert.equal(result('   '), 'empty'); assert.equal(result('Genesis beginnings'), 'none');
+  assert.deepEqual(compareQuote('I am the Alpha and Omega, says the Lord our God', verse).parts.filter(p => p.kind !== 'same'), [{ kind: 'missing', text: 'the' }, { kind: 'extra', text: 'our' }]);
+  assert.equal(result('I am the Alpha and the Omegas'), 'different', 'a longer word is not a match');
+});
+test('a quote check stays in one place in a long passage, and finds a skipped line', () => {
+  const verses = JSON.parse(fs.readFileSync(new URL('../api/bible-REV.json', import.meta.url), 'utf8')).chapters[1], passage = Object.values(verses).join(' ');
+  const changed = quote => compareQuote(quote, passage).parts.filter(p => p.kind !== 'same').map(p => [p.kind, p.text]);
+  assert.deepEqual(changed('This is the Revelation of Jesus Christ, which the Lord gave him').sort(), [['extra', 'the Lord'], ['missing', 'God']]);
+  assert.deepEqual(changed(verses[3] + ' ' + verses[5]), [['missing', verses[4].match(/[A-Za-z]+(?:[’-][A-Za-z]+)*/g).join(' ').replace(/’/g, "'")]]);
+  for (const text of Object.values(verses)) assert.equal(compareQuote(text, passage).result, 'exact');
+  assert.equal(compareQuote(passage, passage).whole, true);
+});
+test('a dash keeps two words apart in a quote check', () => {
+  assert.equal(compareQuote('by his blood -- and he made', 'by his blood—and he made').result, 'exact');
+  assert.equal(compareQuote('by his blood-and he made', 'by his blood—and he made').result, 'different');
+});
+
 test('every Faith page has its preview image, and every page address is in the sitemap', () => {
   const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
-  for (const path of ['faith/', 'faith/bible/', 'faith/plan/', 'faith/use/', ...BOOKS.map(b => 'faith/bible/' + b.slug + '/')]) {
+  for (const path of ['faith/', 'faith/bible/', 'faith/plan/', 'faith/use/', 'faith/cite/', ...BOOKS.map(b => 'faith/bible/' + b.slug + '/')]) {
     const html = fs.readFileSync(new URL('../' + path + 'index.html', import.meta.url), 'utf8');
     const card = html.match(/property="og:image" content="https:\/\/vaultsparkstudios\.com\/([^"]+)"/)?.[1];
     assert.ok(card && fs.existsSync(new URL('../' + card, import.meta.url)), path + ' ' + card);
     assert.ok(sitemap.includes('<loc>https://vaultsparkstudios.com/' + path + '</loc>'), path);
   }
+});
+test('the finished page scripts are valid JavaScript', () => {
+  for (const name of ['bible-reader', 'faith-page', 'faith-tools']) assert.doesNotThrow(() => new vm.Script(fs.readFileSync(new URL('../assets/' + name + '.js', import.meta.url), 'utf8')), name);
 });

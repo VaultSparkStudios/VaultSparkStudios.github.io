@@ -1,12 +1,12 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2027-01-01 (last closed Session 439; active/next Session 440) -->
+<!-- generated-at: 2027-01-02 (last closed Session 439; active/next Session 440) -->
 <!-- semantic-freshness: hash=009f9d7af0fd6008 next=440 silSession=439 silScore=873 handoff=439 tests=- -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 
 # Startup Brief — VaultSparkStudios.github.io
 
-> **Fast-boot brief** — last closed Session 439 · active/next Session 440 · generated 2027-01-01.
+> **Fast-boot brief** — last closed Session 439 · active/next Session 440 · generated 2027-01-02.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -15,7 +15,7 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🚀 VAULTSPARKSTUDIOS.GITHUB.IO                                  ║
 ║  website · deployed/public-live · SPARKED                        ║
-║  Session 440 · 2027-01-01 · FOUNDER MODE                         ║
+║  Session 440 · 2027-01-02 · FOUNDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -43,7 +43,7 @@
 ║                                                                  ║
 ║    873/1000   ████████████████████░░░░   87%                     ║
 ║    SIL v3.0  ·  Avg3: 865  ·  Velocity 5→                        ║
-║    Last active: 1d  ·  Last closeout: 1d  ·  (active = newest…   ║
+║    Last active: 0d  ·  Last closeout: 2d  ·  (active = newest…   ║
 ║    Trend  ▂▂▂▄  →  (last 4 sessions)                             ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -77,8 +77,8 @@
 ║  ⚠  Tests         Source UNVERIFIED: 173/570 steps; 1 failed;…   ║
 ║  ✓  Velocity      5   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
-║  ✓  Context age   1d                                             ║
-║  ✓  IGNIS         45385 FORGE  ·  2d old                         ║
+║  ✓  Context age   2d                                             ║
+║  ✓  IGNIS         45385 FORGE  ·  3d old                         ║
 ║  ⛔  Truth         yellow — catalog content verified; original…   ║
 ║  ⛔  Compliance   0/0 (0%) ↓ ▄▄▄▄▄▄▄▁                             ║
 ║  ✓  Genome dims   all stable  (23/25)                            ║
@@ -96,8 +96,8 @@
 
 ╔══ FOUNDER UNLOCKS ═════════════════════════════════════════════╗
 ║  Single founder actions that reopen sprint surface:              ║
-║   131d · Authorize or decline immutable warm-origin migrati      ║
-║   131d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
+║   132d · Authorize or decline immutable warm-origin migrati      ║
+║   132d · [S323][ARK] Ship a `pattern-share` to studio-ops o      ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ ORCHESTRATOR ════════════════════════════════════════════════╗
@@ -121,20 +121,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ══════════════════════════════════════════════╗
-║   96  [PRODUCT]      Teach the public release check about gener  ║
+║   96  [PRODUCT]      Update the plain /llms.txt with the next a  ║
+║        Update the plain /llms.txt with the next application rel  ║
+║                                                                  ║
+║   93  [PRODUCT]      Teach the public release check about gener  ║
 ║        Teach the public release check about general content rel  ║
 ║                                                                  ║
-║   96  [VERIFY]       Post-push CI confirmation                   ║
-║        The current implementation is only complete once the rem  ║
+║   90  [PRODUCT]      Teach the ledger rotation tool to read hea  ║
+║        Teach the ledger rotation tool to read headings such as   ║
 ║                                                                  ║
-║   93  [PRODUCT]      Link a chapter to its film when an episode  ║
+║   87  [PRODUCT]      Stop scheduled News runs from losing finis  ║
+║        Stop scheduled News runs from losing finished editions t  ║
+║                                                                  ║
+║   84  [PRODUCT]      Link a chapter to its film when an episode  ║
 ║        Link a chapter to its film when an episode is released.   ║
-║                                                                  ║
-║   87  [PRODUCT]      Write context/RUN_RECIPE.json so the stand  ║
-║        Write context/RUN_RECIPE.json so the standard project ch  ║
-║                                                                  ║
-║   86  [REVENUE]      Reduce the tracked review images. They slo  ║
-║        Reduce the tracked review images. They slow every GitHub  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -142,5 +142,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 439 · active/next Session 440 · 2027-01-01*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · last closed Session 439 · active/next Session 440 · 2027-01-02*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

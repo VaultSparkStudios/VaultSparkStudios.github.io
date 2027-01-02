@@ -3072,3 +3072,15 @@ All five audit items shipped, along with the owner's request for the Bible. Velo
 1. Teach the public release check about general content releases. Added to the task board.
 2. Link a chapter to its film when an episode is released. Added to the task board.
 3. Serve the Bible data from its own address so heavy use cannot affect the website.
+
+**Follow-up, January 1, 2027**
+
+The score is unchanged. Two recorded causes of the hosted test failures were wrong and are corrected. Each came from explaining a failure before measuring it. Measuring how far the text moved gave the real cause in minutes. Capturing every scene on GitHub's own machines found the remaining case in one pass, after several runs had each found one.
+
+**Second follow-up, January 1, 2027**
+
+The score is unchanged. The name clash passed the unit tests and the build, and only using the page found it. A test now reads each finished script as JavaScript. The quote check looked right on short passages and wrong on Revelation 1, so its tests now use a whole chapter.
+
+**Third follow-up, January 2, 2027**
+
+The score is unchanged. Two reports in this session claimed more than the evidence showed. One gave a guessed cause for the failed release check. The other added two partial check runs together and called the result 581 of 582. Reading the live report found the real cause in one step, and one complete run replaced the partial ones. Report a cause only after measuring it, and a check only from a single full run.

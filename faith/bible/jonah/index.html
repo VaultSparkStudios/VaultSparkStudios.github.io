@@ -81,6 +81,18 @@ html { scroll-behavior:auto; }
 .sc-title { font-style:italic; color:var(--muted); } .sc-title-note { font:400 .9rem/1.5 system-ui,sans-serif; color:var(--muted); }
 @media (max-width:600px) { .sc p[class^="q"], .sc p[class^="li"] { padding-left:2.4rem; text-indent:-1.6rem; } .sc p[class^="q2"], .sc p[class^="li2"] { padding-left:3.4rem; } .sc p[class^="q3"] { padding-left:4.4rem; } }
 .sc p.sc-label { margin:1.8em 0 .5em; font:700 .95rem/1.4 system-ui,sans-serif; color:var(--gold); }
+.sr-hero .sr-how { margin-top:.8rem; font-size:.95rem; }
+.sr-open { overflow:hidden; max-width:16rem; margin-right:auto; text-overflow:ellipsis; white-space:nowrap; } .sr-bar .sr-open { font:400 1.05rem Georgia,serif; } .sr-open::after { content:"▾"; margin-left:.45rem; color:var(--gold); }
+.sr-step { font-size:1.3rem !important; }
+.sr-go { position:absolute; left:0; right:0; top:100%; overflow:auto; max-height:min(70vh,38rem); padding:1.2rem max(1.25rem,calc((100% - 60rem) / 2)) 1.6rem; border-bottom:1px solid var(--line); background:var(--bg-soft); box-shadow:var(--shadow); } .sr-go[hidden] { display:none; }
+.sr-go form { display:flex; gap:.5rem; max-width:30rem; } .sr-go input { flex:1; min-width:0; min-height:48px; padding:0 1rem; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--text); font:400 1.05rem Georgia,serif; }
+.sr-go > p { min-height:1.5em; margin:.4rem 0; color:var(--muted); }
+.sr-go-books { display:flex; flex-wrap:wrap; gap:0 1.2rem; padding:.5rem 0; border-top:1px solid var(--line); } .sr-go-books p { width:100%; margin:.4rem 0 0; font-weight:700; font-size:.9rem; color:var(--gold); }
+.sr-go-books a { display:inline-flex; align-items:center; min-height:44px; font:400 1.05rem Georgia,serif; color:var(--text); } .sr-go-books a[aria-current] { color:var(--gold); text-decoration:none; }
+.sv.is-saved .sv-n { color:var(--gold); text-decoration:underline; text-decoration-thickness:2px; }
+.sr-tools button[aria-pressed="true"] { border-color:var(--gold); color:var(--gold); }
+.sr-cite a { display:inline-flex; align-items:center; min-height:44px; padding:0 .8rem; color:var(--gold); }
+@media (max-width:600px) { .sr-bar button.sr-step { display:none !important; } .sr-pick { font-size:0; gap:0; } .sr-pick select { font-size:1rem; } .sr-bar .sr-open { flex:0 1 auto; display:block; min-width:0; padding:0 .7rem; text-align:left; } .sr-tools button { padding:0 .5rem; } }
 </style>
 
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -249,8 +261,8 @@ html { scroll-behavior:auto; }
   </header>
 
   <main id="main-content"><article class="sr" data-book="Jonah" data-code="JON">
-<header class="sr-hero"><div class="container"><nav class="sr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/faith/">Faith</a> / <a href="/faith/bible/">Bible</a></nav><h1>Jonah</h1><p>World English Bible Classic, 4 chapters</p></div></header>
-<div class="sr-bar" role="group" aria-label="Reading controls"><div class="container"><strong>Jonah</strong><label class="sr-pick">Chapter <select><option>1</option><option>2</option><option>3</option><option>4</option></select></label><button type="button" data-size="-1" aria-label="A−, smaller text">A−</button><button type="button" data-size="1" aria-label="A+, larger text">A+</button></div></div>
+<header class="sr-hero"><div class="container"><nav class="sr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/faith/">Faith</a> / <a href="/faith/bible/">Bible</a></nav><h1>Jonah</h1><p>World English Bible Classic, 4 chapters</p><p class="sr-how">Select a verse number to copy, cite, save or share that verse. Select a second number for a longer passage.</p></div></header>
+<div class="sr-bar" role="group" aria-label="Reading controls"><div class="container"><strong>Jonah</strong><button type="button" class="sr-step" data-step="-1" aria-label="Previous chapter">‹</button><label class="sr-pick">Chapter <select><option>1</option><option>2</option><option>3</option><option>4</option></select></label><button type="button" class="sr-step" data-step="1" aria-label="Next chapter">›</button><button type="button" data-size="-1" aria-label="A−, smaller text">A−</button><button type="button" data-size="1" aria-label="A+, larger text">A+</button></div><div class="sr-go" id="sr-go" hidden><form role="search"><input name="ref" type="search" aria-label="Go to a verse, or search for words" placeholder="John 3:16 or “living water”" autocomplete="off"><button type="submit">Go</button></form><p role="status"></p></div></div>
 <div class="container"><div class="sr-text">
 <section class="sc" id="1" aria-labelledby="h1">
 <header class="sc-head"><h2 id="h1"><span>Chapter</span> 1</h2><button type="button" data-listen="1" aria-pressed="false" hidden>Listen</button></header>
@@ -313,8 +325,8 @@ html { scroll-behavior:auto; }
 
 </section>
 </div><nav class="sr-near" aria-label="Other books"><a rel="prev" href="/faith/bible/obadiah/">← Obadiah</a><a rel="next" href="/faith/bible/micah/">Micah →</a></nav>
-<p class="sr-source">The text is the <a href="https://ebible.org/find/details.php?id=eng-web">World English Bible Classic</a> from eBible.org, dated 2026-12-25. It is in the public domain. An automatic check compares every verse on this page with that text. “World English Bible” is a trademark of eBible.org. <a href="/faith/use/">Use this text in your own work</a>.</p></div>
-<div class="sr-tools" hidden role="group" aria-label="Selected verses"><div class="sr-cite" hidden></div><strong></strong><button type="button" data-act="copy">Copy</button><button type="button" data-act="cite" aria-expanded="false">Cite</button><button type="button" data-act="share">Share</button><button type="button" data-act="close" aria-label="Clear selection">✕</button></div>
+<p class="sr-source">The text is the <a href="https://ebible.org/find/details.php?id=eng-web">World English Bible Classic</a> from eBible.org, dated 2026-12-25. It is in the public domain. An automatic check compares every verse on this page with that text. “World English Bible” is a trademark of eBible.org. <a href="/faith/cite/">Cite it in a video, post or paper</a>, or <a href="/faith/use/">build with the text</a>.</p></div>
+<div class="sr-tools" hidden role="group" aria-label="Selected verses"><div class="sr-cite" hidden></div><strong></strong><button type="button" data-act="copy">Copy</button><button type="button" data-act="cite" aria-expanded="false">Cite</button><button type="button" data-act="save" aria-pressed="false">Save</button><button type="button" data-act="share">Share</button><button type="button" data-act="close" aria-label="Clear selection">✕</button></div>
 <p class="sr-say" role="status" data-status></p></article></main>
 
   <footer class="site-footer" aria-label="Site footer">
@@ -483,7 +495,7 @@ html { scroll-behavior:auto; }
 
   <script src="/assets/kit.js" defer></script>
   <script src="/assets/nav-toggle.shell-4575e28d41.js" defer></script>
-  <script src="/assets/bible-reader.shell-85fae5a0f9.js" defer></script>
+  <script src="/assets/bible-reader.shell-2c5d180ec4.js" defer></script>
   <!-- vs-ambient:start -->
 <script src="/assets/ambient-core.shell-56374e7b88.js" defer integrity="sha384-sPsslcqitqqLQucdSE8Sw18P4QhxQmY81r6Bw6tA5YNxxhfONAnOiDCpMAEqEpZd" crossorigin="anonymous"></script>
 <script src="/assets/ambient-feature.shell-dbfd95a4bb.js" defer></script>

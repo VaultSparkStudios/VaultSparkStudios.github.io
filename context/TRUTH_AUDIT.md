@@ -4,7 +4,7 @@ The Faith area matches Git on both sites: 141 files read, none different. The fi
 
 One statement made during the session was wrong. The public release check was first reported as passed, and it had exited 1.
 
-The public release check still exits 1. It cannot read a general content release, and it expects a News edition. The sitemaps agree on all 521 addresses, and every Faith file was compared directly.
+The public release check passed at 08:22 UTC on January 1, with 524 addresses. It had failed after the general content releases because it reads only News editions. It also needs a current copy of main, or it refuses a new story. The attended account check is still incomplete.
 
 [Session 439 record](../audits/2026-12-31-S439.json)
 

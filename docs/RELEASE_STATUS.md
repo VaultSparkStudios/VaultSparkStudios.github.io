@@ -14,6 +14,8 @@ Exit 0 means the public checks passed. Read `workflowConclusion` and `accountRes
 
 The unattended result leaves the release on hold with `fullReleaseAccepted: false`. It cannot create a production sign-in receipt, finalize account metadata or retire the recovery site.
 
+The hold does not keep a session open. A session is finished when its authorized work is deployed and the public checks pass. Record the open account check once and close. The owner chooses whether and when to run it.
+
 ## Inspect the full workflow
 
 Run `npm run release:status:live` from the repository. For raw JSON output, use `node scripts/release-status.mjs --live`. The command reads the last recorded application release in `context/PROJECT_STATUS.json`, its GitHub Actions run through the GitHub CLI, and three public files from each environment. It has no deployment, browser or account actions.

@@ -50,3 +50,50 @@ test('a reading plan is not cleared without asking', async ({ page }) => {
   await make.click();
   await expect(told).toHaveText('0 of 89 days done. At one chapter a day, this plan takes 89 days.');
 });
+
+test('the book name opens every book and takes any reference', async ({ page }) => {
+  await page.goto('/faith/bible/revelation/');
+  const open = page.getByRole('button', { name: /^Revelation\. Choose/ });
+  await open.click();
+  await expect(page.locator('.sr-go-books a')).toHaveCount(66);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.sr-go')).toBeHidden();
+  await expect(open).toBeFocused();
+  await open.click();
+  await page.locator('.sr-go input').fill('rev 21:4');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.sr-tools strong')).toHaveText('Revelation 21:4');
+  await open.click();
+  await page.locator('.sr-go input').fill('Jude 3');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/faith\/bible\/jude\/#1-3$/);
+});
+
+test('a saved verse and the reading place wait on the Bible page', async ({ page }) => {
+  await page.goto('/faith/bible/jude/#1-24');
+  await page.locator('[data-act="save"]').click();
+  await expect(page.locator('[data-act="save"]')).toHaveText('Saved');
+  await page.goto('/faith/bible/');
+  await expect(page.locator('[data-resume]')).toHaveText('Continue: Jude 1');
+  await expect(page.locator('#saved li a')).toHaveAttribute('href', '/faith/bible/jude/#1-24');
+  await page.getByRole('button', { name: 'Remove Jude 1:24' }).click();
+  await expect(page.locator('#saved li')).toHaveCount(0);
+});
+
+test('the cite page makes credits, checks a quote and makes an image', async ({ page }) => {
+  await page.goto('/faith/cite/?ref=Revelation+1:1-20');
+  await expect(page.locator('.fc-list pre').first()).toHaveText('Scripture: Revelation 1:1–20, World English Bible Classic (public domain). Read along: https://vaultsparkstudios.com/faith/bible/revelation/#1-1-20');
+  const quote = page.locator('[name=quote]'), check = page.getByRole('button', { name: 'Check', exact: true }), verdict = page.locator('.fc-verdict');
+  await quote.fill('This is the Revelation of Jesus Christ, which God gave him');
+  await check.click();
+  await expect(verdict).toHaveText('Exact match. These are the words of Revelation 1:1–20.');
+  await quote.fill('This is the Revelation of Jesus Christ, which the Lord gave him');
+  await check.click();
+  await expect(page.locator('.fc-marks ins')).toHaveText('God');
+  await expect(page.locator('.fc-marks del')).toHaveText('the Lord');
+  await page.locator('.ft-search input').fill('John 3:16');
+  await page.getByRole('button', { name: 'Get credit' }).click();
+  await expect(page.locator('canvas')).toHaveAttribute('aria-label', /John 3:16, World English Bible Classic$/);
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download image' }).click()]);
+  expect(file.suggestedFilename()).toBe('john-3-16-1080x1080.png');
+});
