@@ -88,22 +88,23 @@ const BOOKS = rows.map(row => {
 const key = text => text.toLowerCase().replace(/^(first|1st|i)\s+(?=[a-z])/, '1').replace(/^(second|2nd|ii)\s+(?=[a-z])/, '2').replace(/^(third|3rd|iii)\s+(?=[a-z])/, '3').replace(/[^a-z0-9]/g, '');
 const names = new Map(BOOKS.flatMap(b => [b.code, b.name, ...b.short].map(n => [key(n), b])));
 
-/** "Jn 3:16", "1 Cor 13", "Psalm 23:1-4" → a book, chapter and verse range, or null. */
+/** "Jn 3:16", "1 Cor 13", "Psalm 23:1-4" → a book, chapter and verse range, or null. through: the last chapter, when the range crosses chapters. */
 function parseReference(text) {
-  const m = String(text).trim().replace(/[–—]/g, '-').match(/^((?:[123]|i{1,3}|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z .]*?)\.?\s*(?:(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?(?:\s*-\s*(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?)?)?$/i);
+  const m = String(text).trim().replace(/[‐‑‒–—−]/g, '-').match(/^((?:[123]|i{1,3}|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z .]*?)\.?\s*(?:(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?(?:\s*-\s*(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?)?)?$/i);
   if (!m) return null;
   const typed = key(m[1]);
   let book = names.get(typed);
   if (!book && typed.length >= 3) { const near = BOOKS.filter(b => key(b.name).startsWith(typed)); if (near.length === 1) book = near[0]; }
   if (!book) return null;
   let chapter = m[2] ? Number(m[2]) : null, verse = m[3] ? Number(m[3]) : null;
-  let last = m[4] ? Number(m[4]) : null;
+  let last = m[4] ? Number(m[4]) : null, through = null;
   if (book.chapters === 1 && chapter && !verse && !m[5]) { verse = chapter; chapter = 1; }
+  else if (verse && m[5] && last === chapter) last = Number(m[5]);
   // A range that crosses chapters ("Psalm 23-24", "Genesis 1:1-2:3") opens where it starts.
-  else if (last !== null && (!verse || m[5])) { if (last < chapter || last > book.chapters) return null; last = null; }
+  else if (last !== null && (!verse || m[5])) { if (last < chapter || last > book.chapters) return null; through = last > chapter ? last : null; last = null; }
   if (chapter !== null && (chapter < 1 || chapter > book.chapters)) return null;
   if (last !== null && last < verse) return null;
-  return { book, chapter, verse, last };
+  return { book, chapter, verse, last, through };
 }
 const addressOf = ref => `/faith/bible/${ref.book.slug}/${ref.chapter ? '#' + ref.chapter + (ref.verse ? '-' + ref.verse + (ref.last > ref.verse ? '-' + ref.last : '') : '') : ''}`;
 
@@ -113,7 +114,7 @@ function citations({ reference, url, accessed }) {
   const long = show({ month: 'long', day: 'numeric', year: 'numeric' });
   return {
     plain: `${reference}, World English Bible Classic, ${url}`,
-    MLA: `World English Bible Classic. eBible.org. VaultSpark Studios, ${url}. Accessed ${day.getUTCDate()} ${show({ month: 'short' })}. ${day.getUTCFullYear()}. ${reference}.`,
+    MLA: `World English Bible Classic. eBible.org. VaultSpark Studios, ${url}. Accessed ${day.getUTCDate()} ${['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'][day.getUTCMonth()]} ${day.getUTCFullYear()}. ${reference}.`,
     APA: `World English Bible Classic. (n.d.). eBible.org. Retrieved ${long}, from ${url} (${reference})`,
     Chicago: `${reference} (World English Bible Classic), accessed ${long}, ${url}.`,
     BibTeX: `@misc{web-classic,\n  title = {World English Bible Classic},\n  publisher = {eBible.org},\n  note = {${reference}. Accessed ${accessed}},\n  url = {${url}}\n}`,
@@ -166,10 +167,16 @@ function makePlan(what, days) {
   }
   return { total, hits: near.concat(hits).slice(0, limit) };
 }
-  function compareQuote(quote, source) {
-  const tidy = s => s.normalize('NFC').replace(/[‘’ʼ´`]/g, "'").replace(/[“”]/g, '"').replace(/\s*(?:—|–|--+)\s*/g, '—').replace(/[\[(]?\d+[\])]?/g, ' ').replace(/\s+/g, ' ').trim();
-  const mine = tidy(quote), theirs = tidy(source);
-  const split = s => [...s.matchAll(/[\p{L}]+(?:['-][\p{L}]+)*/gu)].map(m => ({ word: m[0], key: m[0].toLowerCase(), at: m.index, end: m.index + m[0].length }));
+  function compareQuote(quote, source, verses = {}) {
+  const wordIn = s => s.match(/^[^\p{L}\d]*([\p{L}]+)/u)?.[1].toLowerCase();
+  const unmark = s => s.replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, n => ' ' + n.normalize('NFKC') + ' ').replace(/[‐‑]/g, '-')
+    .replace(/(^|[^\p{L}\d:])[\[(]?(?:\d{1,3}:)?(\d{1,3})(?!\d)[\])]?/gu, (all, before, number, at, text) => {
+      const starts = /(?:^|\n)\s*$/.test(text.slice(0, at) + before), next = wordIn(text.slice(at + all.length));
+      return verses[number] && next && (starts || next === wordIn(verses[number])) ? before + ' ' : all;
+    });
+  const tidy = s => s.normalize('NFC').replace(/[‘’ʼ´`]/g, "'").replace(/[“”]/g, '"').replace(/\s*(?:—|–|--+)\s*/g, '—').replace(/\s+/g, ' ').trim();
+  const mine = tidy(unmark(quote)), theirs = tidy(source);
+  const split = s => [...s.matchAll(/[\p{L}\d]+(?:['-][\p{L}\d]+)*/gu)].map(m => ({ word: m[0], key: m[0].toLowerCase(), at: m.index, end: m.index + m[0].length }));
   const a = split(mine), b = split(theirs);
   if (!a.length) return { result: 'empty', parts: [] };
   const span = (s, from, to) => s.slice(from.at, to.end);
@@ -272,15 +279,17 @@ function makePlan(what, days) {
       var ref = parseReference(typed), turn = find1.turn = (find1.turn || 0) + 1;
       if (!typed.trim()) { answer.textContent = 'Type a passage, such as John 3:16.'; return; }
       if (!ref) { answer.textContent = 'We could not find that reference. Try a form like John 3:16-18.'; return; }
+      if (ref.through) { answer.textContent = 'A credit covers one chapter. Get one for ' + called(ref.book, ref.chapter) + ' and another for ' + called(ref.book, ref.through) + '.'; return; }
+      var single = ref.book.chapters === 1 && !ref.chapter; if (single) ref.chapter = 1;
       if (!ref.chapter) { answer.textContent = 'Add a chapter, such as ' + called(ref.book, 1) + '.'; return; }
       book(ref.book).then(function (data) {
         if (turn !== find1.turn) return;
-        var chapter = data.chapters[ref.chapter], count = Object.keys(chapter).length, from = ref.verse || 1, to = ref.verse ? (ref.last || ref.verse) : count, words = [];
+        var chapter = data.chapters[ref.chapter], count = Object.keys(chapter).length, from = ref.verse || 1, to = ref.verse ? (ref.last || ref.verse) : count, words = [], numbered = {};
         if (from > count || from < 1 || to > count) { answer.textContent = called(ref.book, ref.chapter) + ' has ' + count + ' verses.'; return; }
-        for (var v = from; v <= to; v++) if (chapter[v]) words.push(chapter[v]);
+        for (var v = from; v <= to; v++) if (chapter[v]) { words.push(chapter[v]); numbered[v] = chapter[v]; }
         if (!words.length) { answer.textContent = 'This translation gives that verse only as a note.'; return; }
-        var whole = !ref.verse, label = called(ref.book, ref.chapter) + (whole ? '' : ':' + from + (to > from ? '–' + to : ''));
-        passage = { book: ref.book, reference: label, url: 'https://vaultsparkstudios.com' + addressOf({ book: ref.book, chapter: ref.chapter, verse: whole ? null : from, last: to }), text: words.join(' ') };
+        var whole = !ref.verse && !single, label = called(ref.book, ref.chapter) + (whole ? '' : ':' + from + (to > from ? '–' + to : ''));
+        passage = { book: ref.book, reference: label, url: 'https://vaultsparkstudios.com' + addressOf({ book: ref.book, chapter: ref.chapter, verse: whole ? null : from, last: to }), text: words.join(' '), verses: numbered };
         show(); answer.textContent = quiet ? '' : label + ' is ready.';
         if (!quiet) history.replaceState(null, '', '?ref=' + encodeURIComponent(label.replace('–', '-')));
       }).catch(function () { if (turn === find1.turn) answer.textContent = 'The passage did not load. Check your connection and try again.'; });
@@ -294,7 +303,7 @@ function makePlan(what, days) {
         var button = el('button', { type: 'button', className: 'fa-copy', textContent: 'Copy' }); button.setAttribute('aria-label', 'Copy: ' + k); button.dataset.copy = forms[k];
         return el('li', {}, [el('h3', { textContent: k }), el('pre', { className: 'fa-code', tabIndex: 0, textContent: forms[k] }), button]);
       }));
-      copied.forEach(function (c) { c.textContent = ''; }); verdict.textContent = ''; marks.replaceChildren();
+      copied.forEach(function (c) { c.textContent = ''; }); verdict.textContent = ''; marks.replaceChildren(); cite.querySelector('.fc-key').hidden = true;
       cite.querySelectorAll('[data-named]').forEach(function (n) { n.textContent = passage.reference; }); paint();
     };
     var paint = function () {
@@ -338,15 +347,19 @@ function makePlan(what, days) {
     });
     check.addEventListener('submit', function (event) {
       event.preventDefault(); if (!passage) return;
-      var typed = check.elements.quote.value, found = typed.length > 8000 ? { result: 'long', parts: [] } : compareQuote(typed, passage.text);
-      verdict.textContent = { empty: 'Paste the words you want to check.', long: 'That is too long to check at once. Paste a shorter part.', exact: 'Exact match. These are the words of ' + passage.reference + '.', words: 'Every word matches ' + passage.reference + '. The punctuation or capital letters differ.', different: 'The words differ from ' + passage.reference + ':', none: 'None of these words match ' + passage.reference + '. Check the reference above.' }[found.result];
+      var typed = check.elements.quote.value, found = typed.length > 8000 ? { result: 'long', parts: [] } : compareQuote(typed, passage.text, passage.verses);
+      // Say the differences too. Screen readers do not all announce underlined and crossed-out words.
+      var listed = function (kind, title) { var all = found.parts.filter(function (p) { return p.kind === kind; }); return all.length ? ' ' + title + ': ' + all.slice(0, 5).map(function (p) { return p.text.length > 60 ? p.text.slice(0, 60).replace(/ [^ ]*$/, '') + '…' : p.text; }).join('; ') + (all.length > 5 ? '; and ' + (all.length - 5) + ' more' : '') + '.' : ''; };
+      verdict.textContent = { empty: 'Paste the words you want to check.', long: 'That is too long to check at once. Paste a shorter part.', exact: 'Exact match. These are the words of ' + passage.reference + '.', words: 'Every word matches ' + passage.reference + '. The punctuation or capital letters differ.', different: 'The words differ from ' + passage.reference + '.' + listed('missing', 'Missing') + listed('extra', 'Not in the passage'), none: 'None of these words match ' + passage.reference + '. Check the reference above.' }[found.result];
       verdict.dataset.result = found.result;
       marks.replaceChildren.apply(marks, found.result === 'different' ? found.parts.reduce(function (out, p) { out.push(p.kind === 'same' ? p.text : el(p.kind === 'extra' ? 'del' : 'ins', { textContent: p.text }), ' '); return out; }, []) : []);
       cite.querySelector('.fc-key').hidden = found.result !== 'different';
     });
     cite.querySelectorAll('[data-live]').forEach(function (n) { n.hidden = false; });
-    var wanted = new URLSearchParams(location.search).get('ref'); if (wanted) ask.elements.q.value = wanted;
-    find1(wanted || ask.elements.q.value, true);
+    // The page arrives with one passage in it. Every tool works with that until another one loads.
+    var shown = box.querySelector('p').textContent, first = parseReference(head.textContent);
+    passage = { book: first.book, reference: head.textContent, url: box.cite, text: shown, verses: {} }; passage.verses[first.verse] = shown; show();
+    var wanted = new URLSearchParams(location.search).get('ref'); if (wanted) { ask.elements.q.value = wanted; find1(wanted, true); }
   }
 
   var plan = document.querySelector('.ft-plan');

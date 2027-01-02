@@ -89,22 +89,23 @@ const BOOKS = rows.map(row => {
 const key = text => text.toLowerCase().replace(/^(first|1st|i)\s+(?=[a-z])/, '1').replace(/^(second|2nd|ii)\s+(?=[a-z])/, '2').replace(/^(third|3rd|iii)\s+(?=[a-z])/, '3').replace(/[^a-z0-9]/g, '');
 const names = new Map(BOOKS.flatMap(b => [b.code, b.name, ...b.short].map(n => [key(n), b])));
 
-/** "Jn 3:16", "1 Cor 13", "Psalm 23:1-4" → a book, chapter and verse range, or null. */
+/** "Jn 3:16", "1 Cor 13", "Psalm 23:1-4" → a book, chapter and verse range, or null. through: the last chapter, when the range crosses chapters. */
 function parseReference(text) {
-  const m = String(text).trim().replace(/[–—]/g, '-').match(/^((?:[123]|i{1,3}|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z .]*?)\.?\s*(?:(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?(?:\s*-\s*(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?)?)?$/i);
+  const m = String(text).trim().replace(/[‐‑‒–—−]/g, '-').match(/^((?:[123]|i{1,3}|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z .]*?)\.?\s*(?:(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?(?:\s*-\s*(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?)?)?$/i);
   if (!m) return null;
   const typed = key(m[1]);
   let book = names.get(typed);
   if (!book && typed.length >= 3) { const near = BOOKS.filter(b => key(b.name).startsWith(typed)); if (near.length === 1) book = near[0]; }
   if (!book) return null;
   let chapter = m[2] ? Number(m[2]) : null, verse = m[3] ? Number(m[3]) : null;
-  let last = m[4] ? Number(m[4]) : null;
+  let last = m[4] ? Number(m[4]) : null, through = null;
   if (book.chapters === 1 && chapter && !verse && !m[5]) { verse = chapter; chapter = 1; }
+  else if (verse && m[5] && last === chapter) last = Number(m[5]);
   // A range that crosses chapters ("Psalm 23-24", "Genesis 1:1-2:3") opens where it starts.
-  else if (last !== null && (!verse || m[5])) { if (last < chapter || last > book.chapters) return null; last = null; }
+  else if (last !== null && (!verse || m[5])) { if (last < chapter || last > book.chapters) return null; through = last > chapter ? last : null; last = null; }
   if (chapter !== null && (chapter < 1 || chapter > book.chapters)) return null;
   if (last !== null && last < verse) return null;
-  return { book, chapter, verse, last };
+  return { book, chapter, verse, last, through };
 }
 const addressOf = ref => `/faith/bible/${ref.book.slug}/${ref.chapter ? '#' + ref.chapter + (ref.verse ? '-' + ref.verse + (ref.last > ref.verse ? '-' + ref.last : '') : '') : ''}`;
 
@@ -114,7 +115,7 @@ function citations({ reference, url, accessed }) {
   const long = show({ month: 'long', day: 'numeric', year: 'numeric' });
   return {
     plain: `${reference}, World English Bible Classic, ${url}`,
-    MLA: `World English Bible Classic. eBible.org. VaultSpark Studios, ${url}. Accessed ${day.getUTCDate()} ${show({ month: 'short' })}. ${day.getUTCFullYear()}. ${reference}.`,
+    MLA: `World English Bible Classic. eBible.org. VaultSpark Studios, ${url}. Accessed ${day.getUTCDate()} ${['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'][day.getUTCMonth()]} ${day.getUTCFullYear()}. ${reference}.`,
     APA: `World English Bible Classic. (n.d.). eBible.org. Retrieved ${long}, from ${url} (${reference})`,
     Chicago: `${reference} (World English Bible Classic), accessed ${long}, ${url}.`,
     BibTeX: `@misc{web-classic,\n  title = {World English Bible Classic},\n  publisher = {eBible.org},\n  note = {${reference}. Accessed ${accessed}},\n  url = {${url}}\n}`,
