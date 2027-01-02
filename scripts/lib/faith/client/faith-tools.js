@@ -5,6 +5,10 @@
   /* @@SEARCH@@ */
   /* @@QUOTE@@ */
   /* @@VERSIONS@@ */
+  /* @@TOPICS@@ */
+  /* @@SCENES@@ */
+  /* @@PASSAGE@@ */
+  /* @@PICKER@@ */
   function el(tag, props, kids) { var node = Object.assign(document.createElement(tag), props || {}); (kids || []).forEach(function (k) { node.append(k); }); return node; }
   var byCode = {}; BOOKS.forEach(function (b) { byCode[b.code] = b; });
 
@@ -35,7 +39,6 @@
     if (asked) { find.elements.q.value = asked; run(asked); }
   }
 
-  function called(book, chapter) { return (book.code === 'PSA' ? 'Psalm' : book.name) + ' ' + chapter; }
   function copyText(value, status, done) {
     if (!navigator.clipboard) { status.textContent = 'Select the text to copy it.'; return; }
     navigator.clipboard.writeText(value).then(function () { status.textContent = done; }, function () { status.textContent = 'The browser blocked copying.'; });
@@ -70,98 +73,96 @@
   // Credits, quote checks and verse images, all made from one passage.
   var cite = document.querySelector('.fc');
   if (cite) {
-    var ask = cite.querySelector('.ft-search'), answer = cite.querySelector('[data-cite-say]'), passage = null, files = {};
-    var box = cite.querySelector('.fc-words'), head = box.querySelector('footer a'), copied = cite.querySelectorAll('[data-copied]'), check = cite.querySelector('.fc-check'), verdict = cite.querySelector('.fc-verdict'), marks = cite.querySelector('.fc-marks');
-    var canvas = cite.querySelector('canvas'), shape = cite.querySelector('[name="shape"]'), drawn = cite.querySelector('[data-image-say]'), keepImage = cite.querySelector('[data-download]');
+    var ask = cite.querySelector('.ft-search'), answer = cite.querySelector('[data-cite-say]'), passage = null, turn = 0;
+    var box = cite.querySelector('.fc-words'), copied = cite.querySelectorAll('[data-copied]'), check = cite.querySelector('.fc-check'), verdict = cite.querySelector('.fc-verdict'), marks = cite.querySelector('.fc-marks'), gapNote = cite.querySelector('.fc-gap');
+    var canvas = cite.querySelector('[data-verse-image]'), shape = cite.querySelector('[name="shape"]'), drawn = cite.querySelector('[data-image-say]'), keepImage = cite.querySelector('[data-download]'), sendImage = cite.querySelector('[data-share-image]'), copyImage = cite.querySelector('[data-copy-image]'), sendLink = cite.querySelector('[data-share]');
     var todayIs = function () { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-    var inBox = ask.elements['in'];
-    var book = function (b, code) { var at = dataFile(code, b.code); files[at] = files[at] || fetch(at).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).catch(function (e) { delete files[at]; throw e; }); return files[at]; };
-    // The words of a passage in one version, or null when that version does not have them. gaps: verses inside it without words.
-    var take = function (data, chapter, from, to) {
-      var words = [], numbered = {}, gaps = [];
-      for (var v = from; v <= to; v++) { var said = data.chapters[chapter][v]; if (said) { words.push(said); numbered[v] = said; } else gaps.push({ verse: v, note: data.notes.some(function (n) { return n.chapter === chapter && n.verse === v; }) }); }
-      return words.length ? { text: words.join(' '), verses: numbered, gaps: gaps } : null;
+    // When a choice has no words to show, the page says why and keeps the passage it has.
+    var find1 = function (typed, quiet, code) {
+      var mine = ++turn; code = code || picker.version(); picker.expect(typed, code);
+      return findPassage(typed, code).then(function (found) {
+        if (mine !== turn) return;
+        if (found.why) { picker.back(); answer.textContent = found.why; return; }
+        passage = found.passage; ask.elements.q.value = askedFor(passage); show();
+        if (!quiet) { answer.textContent = passage.reference + ' is ready.' + (passage.caution ? ' ' + passage.caution : ''); history.replaceState(null, '', askAddress(passage).replace('/faith/cite/', '')); }
+      });
     };
-    // What a reader should know before quoting: verses this version leaves out, or numbers in its own way.
-    var caution = function (version, b, chapter, from, to, gaps) {
-      var out = gaps.map(function (g) { return 'The ' + version.name + (g.note ? ' gives verse ' + g.verse + ' only as a note' : ' leaves out verse ' + g.verse) + ', so it is not in these words.'; });
-      var off = numberedApart(version, b.code, chapter) || shiftedIn(version, b.code, chapter).some(function (r) { return from <= r[1] && to >= r[0]; });
-      if (off) out.push('The ' + version.name + ' numbers the verses here differently from most Bibles, so check that these are the words you want.');
-      return out.join(' ');
-    };
-    var gapNote = el('p', { className: 'fc-gap' }); box.after(gapNote);
-    var find1 = function (typed, quiet, chosen) {
-      // When a new choice of translation has no words to show, the choice goes back to the words on the page.
-      var refuse = function (why) { answer.textContent = why; if (chosen) inBox.value = passage.version.code; };
-      var ref = parseReference(typed), turn = find1.turn = (find1.turn || 0) + 1;
-      if (!typed.trim()) { answer.textContent = 'Type a passage, such as John 3:16.'; return; }
-      if (!ref) { answer.textContent = 'We could not find that reference. Try a form like John 3:16-18.'; return; }
-      if (ref.through) { answer.textContent = 'A credit covers one chapter. Get one for ' + called(ref.book, ref.chapter) + ' and another for ' + called(ref.book, ref.through) + '.'; return; }
-      var single = ref.book.chapters === 1 && !ref.chapter; if (single) ref.chapter = 1;
-      if (!ref.chapter) { answer.textContent = 'Add a chapter, such as ' + called(ref.book, 1) + '.'; return; }
-      var version = versionOf(inBox.value), moved = '';
-      if (ref.verse) {
-        var a = samePlace(version.code, ref.book.code, ref.chapter, ref.verse), z = samePlace(version.code, ref.book.code, ref.chapter, ref.last || ref.verse);
-        if (a[0] !== z[0]) { refuse('The ' + version.name + ' prints part of that passage in another chapter. Get one credit for ' + (version.code === 'WEB' ? 'Romans 14:24-26 and another for the rest of Romans 16.' : 'Romans 16:25-27 and another for the rest of Romans 14.')); return; }
-        if (a[0] !== ref.chapter) { moved = 'The ' + version.name + ' prints these words at ' + called(ref.book, a[0]) + ':' + a[1] + (z[1] > a[1] ? '–' + z[1] : '') + '.'; ref = { book: ref.book, chapter: a[0], verse: a[1], last: z[1] }; }
-      }
-      book(ref.book, version.code).then(function (data) {
-        if (turn !== find1.turn) return;
-        var count = Math.max.apply(null, Object.keys(data.chapters[ref.chapter]).map(Number)), from = ref.verse || 1, to = ref.verse ? (ref.last || ref.verse) : count, words = take(data, ref.chapter, from, to);
-        if (from > count || from < 1 || to > count) { refuse(called(ref.book, ref.chapter) + ' has ' + count + ' verses in the ' + version.name + '.'); return; }
-        if (!words) { refuse('The ' + version.name + ' has no words at that verse.'); return; }
-        var whole = !ref.verse && !single, label = called(ref.book, ref.chapter) + (whole ? '' : ':' + from + (to > from ? '–' + to : ''));
-        var place = ref.chapter + (whole ? '' : '-' + from + (to > from ? '-' + to : ''));
-        passage = { book: ref.book, chapter: ref.chapter, from: from, to: to, version: version, reference: label, url: 'https://vaultsparkstudios.com' + versionAddress(version.code, ref.book.slug, place), text: words.text, verses: words.verses, caution: [moved, caution(version, ref.book, ref.chapter, from, to, words.gaps)].filter(Boolean).join(' ') };
-        show(); if (!quiet) answer.textContent = label + ' is ready.' + (passage.caution ? ' ' + passage.caution : '');
-        if (!quiet) history.replaceState(null, '', '?ref=' + encodeURIComponent(label.replace('–', '-')) + (version.code === 'WEB' ? '' : '&in=' + version.code));
-      }).catch(function () { if (turn === find1.turn) answer.textContent = 'The passage did not load. Check your connection and try again.'; });
-    };
+    var picker = versePicker(cite.querySelector('[data-picker]'), function (typed, code) { find1(typed, false, code); });
     var show = function () {
-      box.cite = passage.url; box.querySelector('p').textContent = passage.text; head.href = passage.url; head.textContent = passage.reference; box.querySelector('[data-version]').textContent = passage.version.name;
+      showQuote(box, passage); picker.show(passage);
       var forms = credits({ reference: passage.reference, url: passage.url, name: passage.version.name }), styles = citations({ reference: passage.reference, url: passage.url, accessed: todayIs(), name: passage.version.name, code: passage.version.code });
-      forms['Website (HTML)'] = '<blockquote cite="' + passage.url + '">\n  <p>' + passage.text.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>\n  <footer><a href="' + passage.url + '">' + passage.reference + '</a>, ' + passage.version.name + '</footer>\n</blockquote>';
+      forms['Website (HTML)'] = websiteQuote(passage);
       ['MLA', 'APA', 'Chicago', 'BibTeX'].forEach(function (k) { forms[k] = styles[k]; });
       cite.querySelector('.fc-list').replaceChildren.apply(cite.querySelector('.fc-list'), Object.keys(forms).map(function (k) {
         var button = el('button', { type: 'button', className: 'fa-copy', textContent: 'Copy' }); button.setAttribute('aria-label', 'Copy: ' + k); button.dataset.copy = forms[k];
         return el('li', {}, [el('h3', { textContent: k }), el('pre', { className: 'fa-code', tabIndex: 0, textContent: forms[k] }), button]);
       }));
-      gapNote.textContent = passage.caution || ''; cite.querySelector('.fc-other').replaceChildren();
+      gapNote.textContent = passage.caution; cite.querySelector('.fc-other').replaceChildren();
       copied.forEach(function (c) { c.textContent = ''; }); verdict.textContent = ''; marks.replaceChildren(); cite.querySelector('.fc-key').hidden = true;
       cite.querySelectorAll('[data-named]').forEach(function (n) { n.textContent = passage.reference + ', ' + passage.version.name; }); paint();
     };
+    // The background, then the words. Where the background is too bright or dark behind the words, a soft band evens it out.
+    var scenes = {}; SCENES.forEach(function (s) { scenes[s.id] = s; });
+    var chosenScene = function () { var on = cite.querySelector('[name="scene"]:checked'); return scenes[on && on.value] || SCENES[0]; };
+    var light = function (c) { return c.reduce(function (sum, v, i) { v /= 255; return sum + [0.2126, 0.7152, 0.0722][i] * (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); }, 0); };
+    var rgb = function (hex) { return [1, 3, 5].map(function (i) { return parseInt(hex.slice(i, i + 2), 16); }); };
+    var calm = function (pen, w, h, scene, top, bottom, side, soft, colors) {
+      var small = el('canvas', { width: 40, height: 40 }), look = small.getContext('2d', { willReadFrequently: true }), dark = light(rgb(scene.ink)) < 0.4, inks = colors.map(function (c) { return light(rgb(c)); });
+      for (var i = 0; i < 14; i++) {
+        look.drawImage(canvas, w * side, top, w * (1 - 2 * side), bottom - top, 0, 0, 40, 40);
+        var data = look.getImageData(0, 0, 40, 40).data, all = []; for (var p = 0; p < data.length; p += 4) all.push(light([data[p], data[p + 1], data[p + 2]]));
+        all.sort(function (a, b) { return a - b; }); var at = all[Math.floor(all.length * (dark ? 0.03 : 0.97))];
+        if (Math.min.apply(null, inks.map(function (ink) { return (Math.max(ink, at) + 0.05) / (Math.min(ink, at) + 0.05); })) >= 4.7) return;
+        var reach = h * soft, band = pen.createLinearGradient(0, top - reach, 0, bottom + reach), tint = dark ? '255,250,236' : '8,9,24', edge = reach / (bottom - top + 2 * reach);
+        band.addColorStop(0, 'rgba(' + tint + ',0)'); band.addColorStop(edge, 'rgba(' + tint + ',.13)'); band.addColorStop(1 - edge, 'rgba(' + tint + ',.13)'); band.addColorStop(1, 'rgba(' + tint + ',0)'); pen.fillStyle = band; pen.fillRect(0, top - reach, w, bottom - top + 2 * reach);
+      }
+    };
     var paint = function () {
-      var size = shape.value.split('x').map(Number), w = size[0], h = size[1], pen = canvas.getContext('2d'), unit = Math.min(w, h) / 1080, serif = 'Georgia, "Times New Roman", serif';
-      canvas.width = w; canvas.height = h;
-      var fillWith = function (gradient, stops) { stops.forEach(function (s) { gradient.addColorStop(s[0], s[1]); }); pen.fillStyle = gradient; pen.fillRect(0, 0, w, h); };
-      fillWith(pen.createLinearGradient(0, 0, 0, h), [[0, '#0b1026'], [0.55, '#2c2347'], [1, '#6b3430']]);
-      fillWith(pen.createRadialGradient(w / 2, h * 1.05, 0, w / 2, h * 1.05, Math.max(w, h) * 0.62), [[0, 'rgba(255,214,130,.95)'], [0.3, 'rgba(226,132,58,.6)'], [1, 'rgba(226,132,58,0)']]);
-      var ground = h * 0.17, gap = 3 * unit, side = 30 * unit, step = (w - side * 2 + gap) / BOOKS.length;
-      BOOKS.forEach(function (b, i) { var tall = ground * (0.14 + 0.86 * Math.sqrt(b.chapters / 150)); pen.fillStyle = b === passage.book ? '#ffd36a' : '#0d1226'; pen.fillRect(side + i * step, h - tall, step - gap, tall); });
+      var size = shape.value.split('x').map(Number), w = size[0], h = size[1], pen = canvas.getContext('2d'), unit = Math.min(w, h) / 1080, serif = 'Georgia, "Times New Roman", serif', scene = chosenScene();
+      canvas.width = w; canvas.height = h; drawScene(pen, w, h, scene.id, passage.book, BOOKS);
       pen.textAlign = 'center'; pen.textBaseline = 'alphabetic';
-      var wide = w - 150 * unit, top = 90 * unit, room = h - ground - top - 210 * unit, font = 84 * unit, lines;
+      var wide = w - 150 * unit, top = h * (scene.top || 0) + 90 * unit, room = h * (1 - scene.foot) - top - 190 * unit, font = 84 * unit, lines;
       for (;; font -= 2 * unit) {
         pen.font = font + 'px ' + serif; lines = ['']; var fits = true;
         passage.text.split(' ').forEach(function (word) { var next = lines[lines.length - 1] + (lines[lines.length - 1] ? ' ' : '') + word; if (pen.measureText(next).width <= wide) lines[lines.length - 1] = next; else { lines.push(word); if (pen.measureText(word).width > wide) fits = false; } });
         if ((fits && lines.length * font * 1.36 <= room) || font < 30 * unit) break;
       }
-      var tooLong = font < 30 * unit; keepImage.disabled = tooLong; canvas.hidden = tooLong;
+      var tooLong = font < 30 * unit; [keepImage, sendImage, copyImage].forEach(function (b) { b.disabled = tooLong; }); canvas.hidden = tooLong;
       drawn.textContent = tooLong ? passage.reference + ' is too long for an image. Choose fewer verses.' : '';
       if (tooLong) return;
-      var line = font * 1.36, y = top + (room - lines.length * line) / 2 + font;
-      pen.fillStyle = '#fff'; lines.forEach(function (words, i) { pen.fillText(words, w / 2, y + i * line); });
-      var foot = y + lines.length * line + 24 * unit;
-      pen.fillStyle = '#ffd98a'; pen.font = 'bold ' + 42 * unit + 'px ' + serif; pen.fillText(passage.reference, w / 2, foot);
-      pen.fillStyle = '#f5e8d2'; pen.font = 27 * unit + 'px system-ui, sans-serif'; pen.fillText(passage.version.name + ' · vaultsparkstudios.com/faith', w / 2, foot + 50 * unit);
-      canvas.setAttribute('aria-label', passage.text + ' ' + passage.reference + ', ' + passage.version.name);
+      var line = font * 1.36, y = top + (room - lines.length * line) / 2 + font, foot = y + lines.length * line + 24 * unit;
+      // First behind all the words, then once more behind the small credit.
+      calm(pen, w, h, scene, y - font, foot + 66 * unit, 0.06, 0.09, [scene.ink]); calm(pen, w, h, scene, foot - 44 * unit, foot + 64 * unit, w > h ? 0.3 : 0.16, 0.06, [scene.accent, scene.soft]);
+      pen.fillStyle = scene.ink; pen.font = font + 'px ' + serif; lines.forEach(function (words, i) { pen.fillText(words, w / 2, y + i * line); });
+      pen.fillStyle = scene.accent; pen.font = 'bold ' + 42 * unit + 'px ' + serif; pen.fillText(passage.reference, w / 2, foot);
+      pen.fillStyle = scene.soft; pen.font = 27 * unit + 'px system-ui, sans-serif'; pen.fillText(passage.version.name + ' · vaultsparkstudios.com/faith', w / 2, foot + 50 * unit);
+      canvas.setAttribute('aria-label', passage.text + ' ' + passage.reference + ', ' + passage.version.name + '. Background: ' + scene.name);
     };
     ask.addEventListener('submit', function (event) { event.preventDefault(); find1(ask.elements.q.value); });
-    inBox.addEventListener('change', function () { find1(ask.elements.q.value, false, true); });
-    shape.addEventListener('change', function () { if (passage) paint(); });
+    // The backgrounds to choose from, each drawn small. The last choice waits in this browser.
+    var choices = cite.querySelector('.fc-scenes'), liked = null; try { liked = localStorage.getItem('vs_verse_scene'); } catch (e) { /* private mode */ }
+    var first = pagePassage(box);
+    SCENES.forEach(function (s, i) {
+      var small = el('canvas', { width: 132, height: 132 }), input = el('input', { type: 'radio', name: 'scene', value: s.id, checked: scenes[liked] ? s.id === liked : i === 0 }); small.setAttribute('aria-hidden', 'true');
+      drawScene(small.getContext('2d'), 132, 132, s.id, first.book, BOOKS); choices.append(el('label', {}, [input, small, el('span', { textContent: s.name })]));
+    });
+    choices.addEventListener('change', function () { paint(); try { localStorage.setItem('vs_verse_scene', chosenScene().id); } catch (e) { /* private mode */ } });
+    shape.addEventListener('change', paint);
+    var fileName = function () { return passage.reference.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + shape.value + '.png'; };
+    // Share the picture, the words and the link together, where the device can.
+    var canShareFiles = false; try { canShareFiles = !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.png', { type: 'image/png' })] }); } catch (e) { /* not here */ }
+    sendImage.hidden = !canShareFiles; copyImage.hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
+    sendImage.addEventListener('click', function () {
+      var p = passage; canvas.toBlob(function (blob) { navigator.share({ files: [new File([blob], fileName(), { type: 'image/png' })], title: p.reference, text: p.reference + ', ' + p.version.name + '\n' + p.url }).catch(function (e) { if (e.name !== 'AbortError') drawn.textContent = 'This device could not share the image. Download it instead.'; }); }, 'image/png');
+    });
+    copyImage.addEventListener('click', function () {
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': new Promise(function (done) { canvas.toBlob(done, 'image/png'); }) })]).then(function () { drawn.textContent = 'Image copied. Paste it into a message, slide or document.'; }, function () { drawn.textContent = 'The browser blocked copying. Download the image instead.'; });
+    });
+    cite.querySelector('[data-copy-words]').addEventListener('click', function () { copyText(withCredit(passage), answer, passage.reference + ' copied with its credit.'); });
+    sendLink.addEventListener('click', function () { if (navigator.share) navigator.share({ title: passage.reference, text: passage.text, url: passage.url }).catch(function () { /* closed by the reader */ }); else copyText(passage.url, answer, 'Link copied.'); });
     keepImage.addEventListener('click', function () {
-      if (!passage) return;
       canvas.toBlob(function (blob) {
-        var link = el('a', { href: URL.createObjectURL(blob), download: passage.reference.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + shape.value + '.png' });
+        var link = el('a', { href: URL.createObjectURL(blob), download: fileName() });
         document.body.append(link); link.click(); link.remove(); setTimeout(function () { URL.revokeObjectURL(link.href); }, 10000); drawn.textContent = 'Image saved.';
       }, 'image/png');
     });
@@ -171,7 +172,7 @@
       copyText(from, button.closest('.fa-band').querySelector('[data-copied]'), 'Copied');
     });
     check.addEventListener('submit', function (event) {
-      event.preventDefault(); if (!passage) return;
+      event.preventDefault();
       var typed = check.elements.quote.value, found = typed.length > 8000 ? { result: 'long', parts: [] } : compareQuote(typed, passage.text, passage.verses);
       // Say the differences too. Screen readers do not all announce underlined and crossed-out words.
       var listed = function (kind, title) { var all = found.parts.filter(function (p) { return p.kind === kind; }); return all.length ? ' ' + title + ': ' + all.slice(0, 5).map(function (p) { return p.text.length > 60 ? p.text.slice(0, 60).replace(/ [^ ]*$/, '') + '…' : p.text; }).join('; ') + (all.length > 5 ? '; and ' + (all.length - 5) + ' more' : '') + '.' : ''; };
@@ -182,19 +183,18 @@
       // The words may be another version's. Say which one, so the credit can name it.
       var others = cite.querySelector('.fc-other'), mineNow = passage; others.replaceChildren();
       if (found.result !== 'different' && found.result !== 'none') return;
-      Promise.all(TRANSLATIONS.filter(function (t) { return t !== mineNow.version; }).map(function (t) { return book(mineNow.book, t.code).then(function (data) { var a = samePlace(t.code, mineNow.book.code, mineNow.chapter, mineNow.from), z = samePlace(t.code, mineNow.book.code, mineNow.chapter, mineNow.to), fits = a[0] === z[0] && data.chapters[z[0]][z[1]] !== undefined, words = fits && take(data, a[0], a[1], z[1]), same = words && compareQuote(typed, words.text, words.verses).result; return same === 'exact' || same === 'words' ? t : null; }, function () { return null; }); })).then(function (hits) {
+      Promise.all(TRANSLATIONS.filter(function (t) { return t !== mineNow.version; }).map(function (t) { return bookFile(mineNow.book, t.code).then(function (data) { var a = samePlace(t.code, mineNow.book.code, mineNow.chapter, mineNow.from), z = samePlace(t.code, mineNow.book.code, mineNow.chapter, mineNow.to), fits = a[0] === z[0] && data.chapters[z[0]][z[1]] !== undefined, words = fits && take(data, a[0], a[1], z[1]), same = words && compareQuote(typed, words.text, words.verses).result; return same === 'exact' || same === 'words' ? t : null; }, function () { return null; }); })).then(function (hits) {
         hits = hits.filter(Boolean); if (!hits.length || passage !== mineNow || check.elements.quote.value !== typed) return;
-        var use = el('button', { type: 'button', textContent: 'Credit the ' + hits[0].name }); use.addEventListener('click', function () { inBox.value = hits[0].code; find1(mineNow.reference); ask.elements.q.focus(); });
+        var use = el('button', { type: 'button', textContent: 'Credit the ' + hits[0].name }); use.addEventListener('click', function () { find1(mineNow.reference, false, hits[0].code); ask.elements.q.focus(); });
         others.append('Your words match the ' + hits.map(function (t) { return t.name; }).join(' and the ') + '. ', use);
       });
     });
     cite.querySelectorAll('[data-live]').forEach(function (n) { n.hidden = false; });
     // The page arrives with one passage in it. Every tool works with that until another one loads.
-    var shown = box.querySelector('p').textContent, first = parseReference(head.textContent);
-    passage = { book: first.book, chapter: first.chapter, from: first.verse, to: first.verse, version: versionOf('WEB'), reference: head.textContent, url: box.cite, text: shown, verses: {} }; passage.verses[first.verse] = shown; show();
-    var wanted = new URLSearchParams(location.search).get('ref'), wantedIn = versionOf((new URLSearchParams(location.search).get('in') || '').toUpperCase()); if (wantedIn) inBox.value = wantedIn.code;
-    var unheard = (new URLSearchParams(location.search).get('in') || '').slice(0, 12); if (unheard && !wantedIn) answer.textContent = 'We do not have ' + unheard.toUpperCase() + ', so this is the World English Bible Classic.';
-    if (!wanted && wantedIn) wanted = head.textContent; if (wanted) { ask.elements.q.value = wanted; find1(wanted, true); }
+    passage = first; show();
+    var query = new URLSearchParams(location.search), wanted = query.get('ref'), code = (query.get('in') || '').toUpperCase(), version = versionOf(code);
+    if (code && !version) answer.textContent = 'We do not have ' + code.slice(0, 12) + ', so this is the World English Bible Classic.';
+    if (wanted || version) find1(wanted || passage.reference, true, version ? version.code : 'WEB').then(function () { if (location.hash) { var to = document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView(); } });
   }
 
   var plan = document.querySelector('.ft-plan');

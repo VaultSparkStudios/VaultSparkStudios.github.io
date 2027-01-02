@@ -1,0 +1,18 @@
+.fq { min-width:0; } .fq[hidden], .fq-panel[hidden] { display:none; }
+.fq-row { display:flex; flex-wrap:wrap; gap:.5rem; }
+.fq button { min-width:44px; min-height:46px; padding:0 1rem; border:1px solid var(--line); border-radius:10px; background:var(--bg-soft); color:var(--text); font:400 1.05rem Georgia,"Times New Roman",serif; cursor:pointer; }
+.fq-row [data-step]::after { content:"▾"; margin-left:.5rem; color:var(--gold); } .fq-row [data-step][aria-expanded="true"] { border-color:var(--gold); background:color-mix(in srgb, var(--gold) 14%, transparent); }
+.fq button:disabled { opacity:.5; cursor:default; } .fq-row [data-today] { border-color:transparent; background:transparent; color:var(--gold); text-decoration:underline; text-underline-offset:.3em; padding:0 .5rem; }
+.fq-panel { position:relative; max-height:min(30rem,64vh); overflow:auto; margin-top:.7rem; padding:1.1rem 1.2rem 1.3rem; border:1px solid var(--line); border-radius:12px; background:var(--bg-soft); overscroll-behavior:contain; }
+.fq-title { margin:0 0 .8rem; color:var(--muted); } .fq-title:last-child { margin:0; }
+.fq-panel h3 { margin:1rem 0 .5rem; font:400 1.35rem/1.2 Georgia,serif; letter-spacing:normal; } .fq-panel section:first-of-type h3 { margin-top:0; }
+.fq-books { display:flex; flex-wrap:wrap; gap:.4rem; } .fq-versions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.fq-grid { display:flex; flex-wrap:wrap; gap:.4rem; }
+.fq-panel button { min-height:44px; padding:0 .75rem; background:var(--bg); font-variant-numeric:tabular-nums; } .fq-panel button:hover { border-color:var(--gold); }
+.fq-panel button[aria-current] { border-color:var(--gold); background:#ffd36a; color:#1a1204; }
+.fq-do { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-top:1.2rem; }
+.fq-do button, .fq-do a { display:inline-flex; align-items:center; min-height:46px; padding:0 1.1rem; border:1px solid var(--line); border-radius:10px; background:transparent; color:var(--text); font:inherit; text-decoration:none; cursor:pointer; } .fq-do button:first-child { border:0; background:#ffd36a; color:#1a1204; font-weight:800; }
+.fq-do [hidden] { display:none; } .fq-said { min-height:1.6em; margin:.7rem 0 0; color:var(--muted); }
+.fc-gap { max-width:60ch; margin:.8rem 0 0; color:var(--muted); line-height:1.6; } .fc-gap:empty { display:none; }
+.fq + .fa-use { margin-top:1.6rem; }
+@media (max-width:600px) { .fq-row button { flex:1 1 auto; } .fq-do button, .fq-do a { flex:1 1 40%; justify-content:center; padding:0 .6rem; } .fq-panel { padding:1rem .9rem; } }

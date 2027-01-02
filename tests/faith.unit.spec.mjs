@@ -207,7 +207,7 @@ test('a dash keeps two words apart in a quote check', () => {
 
 test('every Faith page has its preview image, and every page address is in the sitemap', () => {
   const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
-  for (const path of ['faith/', 'faith/bible/', 'faith/plan/', 'faith/use/', 'faith/cite/', 'faith/compare/', 'faith/topics/', 'faith/versions/', ...BOOKS.map(b => 'faith/bible/' + b.slug + '/')]) {
+  for (const path of ['faith/', 'faith/bible/', 'faith/plan/', 'faith/use/', 'faith/cite/', 'faith/compare/', 'faith/topics/', 'faith/versions/', 'faith/series/', ...BOOKS.map(b => 'faith/bible/' + b.slug + '/')]) {
     const html = fs.readFileSync(new URL('../' + path + 'index.html', import.meta.url), 'utf8');
     const card = html.match(/property="og:image" content="https:\/\/vaultsparkstudios\.com\/([^"]+)"/)?.[1];
     assert.ok(card && fs.existsSync(new URL('../' + card, import.meta.url)), path + ' ' + card);

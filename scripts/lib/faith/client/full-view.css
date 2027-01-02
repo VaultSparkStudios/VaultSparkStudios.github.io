@@ -1,0 +1,10 @@
+[data-full] { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; } [data-full][hidden] { display:none; } [data-full] svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; } [data-full][aria-pressed="true"] { border-color:var(--gold) !important; }
+html.faith-full, html.faith-full body { --nav-height:0px !important; --desk-wire-offset:0px !important; padding-top:0 !important; }
+html.faith-full body > :not(main) { display:none !important; } html.faith-full body > main { margin-top:0 !important; padding-top:0 !important; }
+html.faith-full :is(.sr-hero, .sr-source, .sr-film, .fa-top, .fv-pick) { display:none; }
+html.faith-full :is(.sr, .fv) { min-height:100vh; }
+html.faith-full :is(.sr-bar, .fv-bar) { transition:transform .22s ease; } html.faith-full :is(.sr-bar, .fv-bar).is-away { transform:translateY(-102%); }
+@media (prefers-reduced-motion:reduce) { html.faith-full :is(.sr-bar, .fv-bar) { transition:none; } }
+@media (max-width:900px) { [data-full] span { display:none; } }
+/* The mascot steps aside while a panel is open. */
+body:has(:is(.sr-bar,.fv-bar) [aria-expanded="true"]) .spark-buddy { visibility:hidden; }

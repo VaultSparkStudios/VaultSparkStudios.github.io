@@ -77,6 +77,7 @@ export const GROUPS = {
   letters: ['Letters', 'Teaching written to early churches and leaders.'],
   revelation: ['Revelation', 'John’s vision, written to seven churches.'],
 };
+export const TESTAMENTS = [['Old Testament', ['law', 'history', 'poetry', 'prophets']], ['New Testament', ['gospels', 'letters', 'revelation']]];
 export const BOOKS = rows.map(row => {
   const [code, name, chapters, group, short] = row.split('|');
   return { code, name, slug: name.toLowerCase().replaceAll(' ', '-'), chapters: Number(chapters), group, short: short ? short.split(' ') : [] };
