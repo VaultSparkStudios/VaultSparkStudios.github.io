@@ -51,7 +51,8 @@ Read D-S439.1 to D-S439.6 in the decisions file first. Staging content goes out 
 2. The public release check passed at 08:22 UTC on January 1, with 524 addresses. It had failed after the general content releases because it reads only News editions. It also needs a current copy of main, or it refuses a new story. The attended account check is still incomplete.
 
 3. The session does not wait for the account check (D-S439.9).
-4. Obelisk now offers two shared staging test accounts. They have no email address, so the website cannot use them. Keep website-staging-test.
+4. The full project check passed in one run on commit d6b6a904e7 (tag check-s439-d6b6a90), locally and on GitHub. Main contains that commit. Its screenshot receipts belong to that commit, so step 179 needs a new capture for the next candidate.
+5. Obelisk now offers two shared staging test accounts. They have no email address, so the website cannot use them. Keep website-staging-test.
 
 ## Local evidence
 

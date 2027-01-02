@@ -3080,3 +3080,7 @@ The score is unchanged. Two recorded causes of the hosted test failures were wro
 **Second follow-up, January 1, 2027**
 
 The score is unchanged. The name clash passed the unit tests and the build, and only using the page found it. A test now reads each finished script as JavaScript. The quote check looked right on short passages and wrong on Revelation 1, so its tests now use a whole chapter.
+
+**Third follow-up, January 2, 2027**
+
+The score is unchanged. Two reports in this session claimed more than the evidence showed. One gave a guessed cause for the failed release check. The other added two partial check runs together and called the result 581 of 582. Reading the live report found the real cause in one step, and one complete run replaced the partial ones. Report a cause only after measuring it, and a check only from a single full run.
