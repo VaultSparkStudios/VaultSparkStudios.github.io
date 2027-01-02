@@ -57,6 +57,8 @@ test('references people actually type reach the right verse', () => {
 });
 test('a range opens where it starts, and impossible ranges are refused', () => {
   for (const [typed, address] of Object.entries({ 'Psalm 23-24': '/faith/bible/psalms/#23', 'Genesis 1:1-2:3': '/faith/bible/genesis/#1-1', 'Jude 3-5': '/faith/bible/jude/#1-3-5', 'Matthew 5–7': '/faith/bible/matthew/#5' })) assert.equal(addressOf(parseReference(typed)), address, typed);
+  assert.equal(parseReference('Isaiah 52:13-53:12').through, 53); assert.equal(parseReference('Psalm 23-24').through, 24);
+  for (const typed of ['John 3:16-3:18', 'John 3:16‑18', 'John 3:16−18']) { const ref = parseReference(typed); assert.equal(addressOf(ref), '/faith/bible/john/#3-16-18', typed); assert.equal(ref.through, null, typed); }
   for (const typed of ['Psalm 24-23', 'John 20-22', 'Genesis 2:1-1:3', 'Jude 5-3']) assert.equal(parseReference(typed), null, typed);
 });
 test('the whole-text file names the verses this translation gives only as notes', () => {
@@ -71,6 +73,8 @@ test('citations name the translation, the verse and the address', () => {
   const all = citations({ reference: 'Revelation 1:8', url: 'https://vaultsparkstudios.com/faith/bible/revelation/#1-8', accessed: '2026-12-31' });
   for (const [style, text] of Object.entries(all)) { assert.match(text, /World English Bible Classic/, style); assert.match(text, /Revelation 1:8/, style); assert.match(text, /#1-8/, style); }
   assert.match(all.MLA, /Accessed 31 Dec\. 2026/);
+  const month = m => citations({ reference: 'John 3:16', url: 'x', accessed: '2027-' + m + '-01' }).MLA.match(/Accessed 1 (\S+) 2027/)[1];
+  assert.deepEqual(['05', '06', '07', '08', '09'].map(month), ['May', 'June', 'July', 'Aug.', 'Sept.']);
 });
 
 test('a reading plan covers every chapter once and shares them evenly', () => {
@@ -165,7 +169,7 @@ test('every credit names the passage and the translation', () => {
 });
 test('a quote check separates exact words, punctuation and real differences', () => {
   const verse = '“I am the Alpha and the Omega,” says the Lord God, “who is and who was and who is to come, the Almighty.”';
-  const result = typed => compareQuote(typed, verse).result;
+  const result = typed => compareQuote(typed, verse, { 8: verse }).result;
   assert.deepEqual(compareQuote(verse, verse), { result: 'exact', whole: true, parts: [] });
   assert.equal(result('8 "I am the Alpha and the Omega,"\nsays the Lord God'), 'exact', 'straight quotes, a verse number and a line break');
   assert.equal(result('who is and who was'), 'exact', 'part of a verse');
@@ -173,6 +177,12 @@ test('a quote check separates exact words, punctuation and real differences', ()
   assert.equal(result('   '), 'empty'); assert.equal(result('Genesis beginnings'), 'none');
   assert.deepEqual(compareQuote('I am the Alpha and Omega, says the Lord our God', verse).parts.filter(p => p.kind !== 'same'), [{ kind: 'missing', text: 'the' }, { kind: 'extra', text: 'our' }]);
   assert.equal(result('I am the Alpha and the Omegas'), 'different', 'a longer word is not a match');
+});
+test('a quote check skips verse numbers and hidden characters, and no other numbers', () => {
+  const john = JSON.parse(fs.readFileSync(new URL('../api/bible-JHN.json', import.meta.url), 'utf8')).chapters[3], verses = { 16: john[16], 17: john[17] }, passage = john[16] + ' ' + john[17];
+  const result = typed => compareQuote(typed, passage, verses).result;
+  for (const typed of [`16 ${john[16]} 17 ${john[17]}`, `[16] ${john[16]}\n(17) ${john[17]}`, `¹⁶${john[16]} ¹⁷${john[17]}`, `3:16 ${john[16]}`, `16${john[16]}`, john[16].replace('loved', 'lo\u00adved').replace('world', '\u200bworld')]) assert.equal(result(typed), 'exact', typed);
+  for (const typed of [john[16].replace('only', '2 only'), john[16].replace('only', '16 only'), '777 ' + john[16], john[16].replace('world', 'world2')]) assert.equal(result(typed), 'different', typed);
 });
 test('a quote check stays in one place in a long passage, and finds a skipped line', () => {
   const verses = JSON.parse(fs.readFileSync(new URL('../api/bible-REV.json', import.meta.url), 'utf8')).chapters[1], passage = Object.values(verses).join(' ');

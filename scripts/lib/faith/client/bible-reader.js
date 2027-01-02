@@ -82,7 +82,8 @@
     if (act === 'save') {
       var mine = savedNow(), list = saved().filter(function (s) { return s !== mine && !(mine && same(s, mine)); });
       if (!mine) list.unshift({ code: code, c: at.c, from: at.from, to: at.to, text: text(at) });
-      if (!save('vs_bible_saved', JSON.stringify(list.slice(0, 500)))) { say('This browser does not allow saving.'); return; }
+      if (!mine && list.length > 500) { say('You have 500 saved verses. Remove one on the Bible page before you save another.'); return; }
+      if (!save('vs_bible_saved', JSON.stringify(list))) { say('This browser does not allow saving.'); return; }
       showSaved(); markSaved(); say(reference(at) + (mine ? ' removed from your saved verses.' : ' saved on this device. Find it on the Bible page.'));
     }
     if (act === 'copy') copy(text(at) + '\n' + reference(at) + ', World English Bible Classic\n' + link(at), 'Copied');
@@ -125,7 +126,9 @@
   if (speech && window.SpeechSynthesisUtterance) { all('[data-listen]').forEach(function (b) { b.hidden = false; }); window.addEventListener('pagehide', stop); }
 
   var pick = root.querySelector('.sr-pick select'), here = BOOKS.filter(function (b) { return b.code === code; })[0], order = BOOKS.indexOf(here);
-  pick.addEventListener('change', function () { location.hash = pick.value; });
+  // Setting the address to what it already is does not scroll, so scroll there directly.
+  function toChapter(c) { if (location.hash === '#' + c) document.getElementById(String(c)).scrollIntoView(); else location.hash = String(c); }
+  pick.addEventListener('change', function () { toChapter(pick.value); });
 
   // One chapter back or forward. The first and last chapters lead to the neighboring book.
   function neighbor(step) {
@@ -144,7 +147,7 @@
     button.addEventListener('click', function () {
       var to = neighbor(Number(button.dataset.step)); if (!to) return;
       if (to.book !== here) { location.href = addressOf(to); return; }
-      if (at) choose(null); location.hash = String(to.chapter); pick.value = String(to.chapter); steps();
+      if (at) choose(null); toChapter(to.chapter); pick.value = String(to.chapter); steps();
     });
   });
   steps();

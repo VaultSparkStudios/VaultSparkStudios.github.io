@@ -74,15 +74,17 @@
       var ref = parseReference(typed), turn = find1.turn = (find1.turn || 0) + 1;
       if (!typed.trim()) { answer.textContent = 'Type a passage, such as John 3:16.'; return; }
       if (!ref) { answer.textContent = 'We could not find that reference. Try a form like John 3:16-18.'; return; }
+      if (ref.through) { answer.textContent = 'A credit covers one chapter. Get one for ' + called(ref.book, ref.chapter) + ' and another for ' + called(ref.book, ref.through) + '.'; return; }
+      var single = ref.book.chapters === 1 && !ref.chapter; if (single) ref.chapter = 1;
       if (!ref.chapter) { answer.textContent = 'Add a chapter, such as ' + called(ref.book, 1) + '.'; return; }
       book(ref.book).then(function (data) {
         if (turn !== find1.turn) return;
-        var chapter = data.chapters[ref.chapter], count = Object.keys(chapter).length, from = ref.verse || 1, to = ref.verse ? (ref.last || ref.verse) : count, words = [];
+        var chapter = data.chapters[ref.chapter], count = Object.keys(chapter).length, from = ref.verse || 1, to = ref.verse ? (ref.last || ref.verse) : count, words = [], numbered = {};
         if (from > count || from < 1 || to > count) { answer.textContent = called(ref.book, ref.chapter) + ' has ' + count + ' verses.'; return; }
-        for (var v = from; v <= to; v++) if (chapter[v]) words.push(chapter[v]);
+        for (var v = from; v <= to; v++) if (chapter[v]) { words.push(chapter[v]); numbered[v] = chapter[v]; }
         if (!words.length) { answer.textContent = 'This translation gives that verse only as a note.'; return; }
-        var whole = !ref.verse, label = called(ref.book, ref.chapter) + (whole ? '' : ':' + from + (to > from ? '–' + to : ''));
-        passage = { book: ref.book, reference: label, url: 'https://vaultsparkstudios.com' + addressOf({ book: ref.book, chapter: ref.chapter, verse: whole ? null : from, last: to }), text: words.join(' ') };
+        var whole = !ref.verse && !single, label = called(ref.book, ref.chapter) + (whole ? '' : ':' + from + (to > from ? '–' + to : ''));
+        passage = { book: ref.book, reference: label, url: 'https://vaultsparkstudios.com' + addressOf({ book: ref.book, chapter: ref.chapter, verse: whole ? null : from, last: to }), text: words.join(' '), verses: numbered };
         show(); answer.textContent = quiet ? '' : label + ' is ready.';
         if (!quiet) history.replaceState(null, '', '?ref=' + encodeURIComponent(label.replace('–', '-')));
       }).catch(function () { if (turn === find1.turn) answer.textContent = 'The passage did not load. Check your connection and try again.'; });
@@ -96,7 +98,7 @@
         var button = el('button', { type: 'button', className: 'fa-copy', textContent: 'Copy' }); button.setAttribute('aria-label', 'Copy: ' + k); button.dataset.copy = forms[k];
         return el('li', {}, [el('h3', { textContent: k }), el('pre', { className: 'fa-code', tabIndex: 0, textContent: forms[k] }), button]);
       }));
-      copied.forEach(function (c) { c.textContent = ''; }); verdict.textContent = ''; marks.replaceChildren();
+      copied.forEach(function (c) { c.textContent = ''; }); verdict.textContent = ''; marks.replaceChildren(); cite.querySelector('.fc-key').hidden = true;
       cite.querySelectorAll('[data-named]').forEach(function (n) { n.textContent = passage.reference; }); paint();
     };
     var paint = function () {
@@ -140,15 +142,19 @@
     });
     check.addEventListener('submit', function (event) {
       event.preventDefault(); if (!passage) return;
-      var typed = check.elements.quote.value, found = typed.length > 8000 ? { result: 'long', parts: [] } : compareQuote(typed, passage.text);
-      verdict.textContent = { empty: 'Paste the words you want to check.', long: 'That is too long to check at once. Paste a shorter part.', exact: 'Exact match. These are the words of ' + passage.reference + '.', words: 'Every word matches ' + passage.reference + '. The punctuation or capital letters differ.', different: 'The words differ from ' + passage.reference + ':', none: 'None of these words match ' + passage.reference + '. Check the reference above.' }[found.result];
+      var typed = check.elements.quote.value, found = typed.length > 8000 ? { result: 'long', parts: [] } : compareQuote(typed, passage.text, passage.verses);
+      // Say the differences too. Screen readers do not all announce underlined and crossed-out words.
+      var listed = function (kind, title) { var all = found.parts.filter(function (p) { return p.kind === kind; }); return all.length ? ' ' + title + ': ' + all.slice(0, 5).map(function (p) { return p.text.length > 60 ? p.text.slice(0, 60).replace(/ [^ ]*$/, '') + '…' : p.text; }).join('; ') + (all.length > 5 ? '; and ' + (all.length - 5) + ' more' : '') + '.' : ''; };
+      verdict.textContent = { empty: 'Paste the words you want to check.', long: 'That is too long to check at once. Paste a shorter part.', exact: 'Exact match. These are the words of ' + passage.reference + '.', words: 'Every word matches ' + passage.reference + '. The punctuation or capital letters differ.', different: 'The words differ from ' + passage.reference + '.' + listed('missing', 'Missing') + listed('extra', 'Not in the passage'), none: 'None of these words match ' + passage.reference + '. Check the reference above.' }[found.result];
       verdict.dataset.result = found.result;
       marks.replaceChildren.apply(marks, found.result === 'different' ? found.parts.reduce(function (out, p) { out.push(p.kind === 'same' ? p.text : el(p.kind === 'extra' ? 'del' : 'ins', { textContent: p.text }), ' '); return out; }, []) : []);
       cite.querySelector('.fc-key').hidden = found.result !== 'different';
     });
     cite.querySelectorAll('[data-live]').forEach(function (n) { n.hidden = false; });
-    var wanted = new URLSearchParams(location.search).get('ref'); if (wanted) ask.elements.q.value = wanted;
-    find1(wanted || ask.elements.q.value, true);
+    // The page arrives with one passage in it. Every tool works with that until another one loads.
+    var shown = box.querySelector('p').textContent, first = parseReference(head.textContent);
+    passage = { book: first.book, reference: head.textContent, url: box.cite, text: shown, verses: {} }; passage.verses[first.verse] = shown; show();
+    var wanted = new URLSearchParams(location.search).get('ref'); if (wanted) { ask.elements.q.value = wanted; find1(wanted, true); }
   }
 
   var plan = document.querySelector('.ft-plan');
