@@ -1175,3 +1175,9 @@ The hosted tests passed on commit 7ca4adfae1: [full suite](https://github.com/Va
 The public release check failed after the Faith tools release because it could not read the staging build record. The staging content tool is fixed for the next release. A scheduled News content release then reached both sites at 22:35 UTC as content 3a8e9cab1c and wrote complete records. The public check passed at 22:39 UTC with 528 addresses. Both sites still serve the released Faith scripts.
 
 The decision ledger passed its size limit. Its rotation tool cannot read the older headings, so the oldest entries were moved to the archive word for word.
+
+### Session 439 full project check, January 2, 2027
+
+The staging tool fix first landed with two partial check runs that had both ended in an error. That was not a pass. A new candidate from current main was captured and reviewed in every theme. All 582 steps then passed in one run on commit d6b6a904e7, locally and in [hosted run 53222033862](https://github.com/VaultSparkStudios/VaultSparkStudios.github.io/actions/runs/53222033862). The hosted browser suite had 825 passes, 48 skipped and 2 that passed on a second try. Both are Membership screenshots in the light theme on phones.
+
+One local attempt stopped at step 51. The Stop hook had changed the date in `PROJECT_STATUS.json` while the check was running.
