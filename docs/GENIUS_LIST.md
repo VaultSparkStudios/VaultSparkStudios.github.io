@@ -1,6 +1,6 @@
 # Genius Hit List — Session 439
 
-Generated: 2027-01-01
+Generated: 2027-01-02
 Project: `VaultSparkStudios.github.io`
 Source: deterministic repo-truth scan of PROJECT_STATUS.json, TASK_BOARD.md, and LATEST_HANDOFF.md
 
@@ -22,69 +22,69 @@ The strongest near-term leverage is release confidence first, then cross-surface
 
 ### NOW
 
-#### 1. [PRODUCT] Teach the public release check about general content releases. It und…
+#### 1. [PRODUCT] Update the plain /llms.txt with the next application release. The adv…
 Final score: **96**
-[SIL] Teach the public release check about general content releases. It understands only News editions today.
-Why it matters: Teach the public release check about general content releases. It unde is open, local, and unblocked — can ship this session.
+Update the plain /llms.txt with the next application release. The advertised copy at /.well-known/llms.txt is current and names the Bible and the cite page.
+Why it matters: Update the plain /llms.txt with the next application release. The adve is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Stop scheduled News runs from losing finished editions to other autom…
+#### 2. [PRODUCT] Teach the public release check about general content releases. It nee…
 Final score: **93**
+[SIL] Teach the public release check about general content releases. It needs a News edition's receipt on production, so it cannot pass between a general release and the next News release.
+Why it matters: Teach the public release check about general content releases. It need is open, local, and unblocked — can ship this session.
+
+#### 3. [PRODUCT] Teach the ledger rotation tool to read headings such as "Session 436
+Final score: **90**
+Teach the ledger rotation tool to read headings such as "Session 436 — December 23, 2026".
+Why it matters: Teach the ledger rotation tool to read headings such as "Session 436 is open, local, and unblocked — can ship this session.
+
+#### 4. [PRODUCT] Stop scheduled News runs from losing finished editions to other autom…
+Final score: **87**
 Stop scheduled News runs from losing finished editions to other automated commits. Two were lost on January 1, and only one retry remained.
 Why it matters: Stop scheduled News runs from losing finished editions to other automa is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Link a chapter to its film when an episode is released.
-Final score: **90**
+### NEXT
+
+#### 1. [PRODUCT] Link a chapter to its film when an episode is released.
+Final score: **84**
 [SIL] Link a chapter to its film when an episode is released.
 Why it matters: Link a chapter to its film when an episode is released. is open, local, and unblocked — can ship this session.
 
-#### 4. [REVENUE] Reduce the tracked review images. They slow every GitHub checkout. On…
-Final score: **86**
+#### 2. [REVENUE] Reduce the tracked review images. They slow every GitHub checkout. On…
+Final score: **80**
 Reduce the tracked review images. They slow every GitHub checkout. One checkout took 21 minutes on January 1, and a test job ran out of time.
 Why it matters: Reduce the tracked review images. They slow every GitHub checkout. One is on the direct checkout path; unblocking it can activate income without building new features.
 
-### NEXT
-
-#### 1. [PRODUCT] Write context/RUN_RECIPE.json so the standard project check can run.
-Final score: **84**
+#### 3. [PRODUCT] Write context/RUN_RECIPE.json so the standard project check can run.
+Final score: **78**
 Write context/RUN_RECIPE.json so the standard project check can run.
 Why it matters: Write context/RUN_RECIPE.json so the standard project check can run. is open, local, and unblocked — can ship this session.
 
-#### 2. [PRODUCT] Remove the old prefetch step from the daily note workflow. The new wr…
-Final score: **81**
+#### 4. [PRODUCT] Remove the old prefetch step from the daily note workflow. The new wr…
+Final score: **75**
 Remove the old prefetch step from the daily note workflow. The new writer does not use it.
 Why it matters: Remove the old prefetch step from the daily note workflow. The new wri is open, local, and unblocked — can ship this session.
 
-#### 3. [PRODUCT] Replace the three leaderboard reads on each page view with one shared…
-Final score: **75**
+#### 5. [PRODUCT] Replace the three leaderboard reads on each page view with one shared…
+Final score: **69**
 Replace the three leaderboard reads on each page view with one shared snapshot. Studio Ops asked for this on December 15. It needs an application release.
 Why it matters: Replace the three leaderboard reads on each page view with one shared  is open, local, and unblocked — can ship this session.
 
-#### 4. [PRODUCT] Repair or retire the GitHub Pages recovery copy. It last deployed on …
-Final score: **75**
+### LATER
+
+#### 1. [PRODUCT] Repair or retire the GitHub Pages recovery copy. It last deployed on …
+Final score: **69**
 Repair or retire the GitHub Pages recovery copy. It last deployed on December 20, 2026. Each attempt since has failed or been cancelled, and its package is 11.9 GB. The live site does not use it. The Studio Owner decides the recovery design.
 Why it matters: Repair or retire the GitHub Pages recovery copy. It last deployed on D is open, local, and unblocked — can ship this session.
 
-#### 5. [PRODUCT] Check the next application candidate against its own desktop and mobi…
-Final score: **72**
+#### 2. [PRODUCT] Check the next application candidate against its own desktop and mobi…
+Final score: **66**
 Check the next application candidate against its own desktop and mobile review. The cause of the repeated stop at step 179 is fixed.
 Why it matters: Check the next application candidate against its own desktop and mobil is open, local, and unblocked — can ship this session.
 
-### LATER
-
-#### 1. [PRODUCT] Before the next website build reaches the News publisher, compare the…
-Final score: **69**
+#### 3. [PRODUCT] Before the next website build reaches the News publisher, compare the…
+Final score: **63**
 [SIL] Before the next website build reaches the News publisher, compare the deployed files with the latest reviewed inventory. Exercise the first edition and the following edition.
 Why it matters: Before the next website build reaches the News publisher, compare the  is open, local, and unblocked — can ship this session.
-
-#### 2. [PRODUCT] Check the mobile status page’s service indicator against the staging …
-Final score: **66**
-[SIL] Check the mobile status page’s service indicator against the staging data service and report the result separately from the website sign-in check.
-Why it matters: Check the mobile status page’s service indicator against the staging d is open, local, and unblocked — can ship this session.
-
-#### 3. [PRODUCT] Review the two development dependency alerts for ws in the existing d…
-Final score: **63**
-Review the two development dependency alerts for ws in the existing dependency review. The deployed archive contains no copy of the package.
-Why it matters: Review the two development dependency alerts for ws in the existing de is open, local, and unblocked — can ship this session.
 
 ### DEFERRED / GATED
 
@@ -130,18 +130,18 @@ Why it matters: Requires missing credential, provider dashboard data, or an exte
 
 ## Recommended Build Order
 
-1. Teach the public release check about general content releases. It und…
-2. Stop scheduled News runs from losing finished editions to other autom…
-3. Link a chapter to its film when an episode is released.
-4. Reduce the tracked review images. They slow every GitHub checkout. On…
-5. Write context/RUN_RECIPE.json so the standard project check can run.
-6. Remove the old prefetch step from the daily note workflow. The new wr…
-7. Replace the three leaderboard reads on each page view with one shared…
-8. Repair or retire the GitHub Pages recovery copy. It last deployed on …
-9. Check the next application candidate against its own desktop and mobi…
-10. Before the next website build reaches the News publisher, compare the…
-11. Check the mobile status page’s service indicator against the staging …
-12. Review the two development dependency alerts for ws in the existing d…
+1. Update the plain /llms.txt with the next application release. The adv…
+2. Teach the public release check about general content releases. It nee…
+3. Teach the ledger rotation tool to read headings such as "Session 436
+4. Stop scheduled News runs from losing finished editions to other autom…
+5. Link a chapter to its film when an episode is released.
+6. Reduce the tracked review images. They slow every GitHub checkout. On…
+7. Write context/RUN_RECIPE.json so the standard project check can run.
+8. Remove the old prefetch step from the daily note workflow. The new wr…
+9. Replace the three leaderboard reads on each page view with one shared…
+10. Repair or retire the GitHub Pages recovery copy. It last deployed on …
+11. Check the next application candidate against its own desktop and mobi…
+12. Before the next website build reaches the News publisher, compare the…
 
 ## Best Immediate Move
 
