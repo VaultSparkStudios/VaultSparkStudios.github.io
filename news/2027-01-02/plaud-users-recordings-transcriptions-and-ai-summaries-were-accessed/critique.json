@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-02T00:00:00.000Z",
+  "generatedBy": "scripts/build-news-critique-packets.mjs",
+  "generatedFrom": "published Desk claim receipts and hash-bound visual review evidence; no runtime model call",
+  "story": {
+    "id": "2027-01-02/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed",
+    "url": "https://vaultsparkstudios.com/news/2027-01-02/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed/",
+    "claimsFeed": "https://vaultsparkstudios.com/api/news-desk-claims.ndjson"
+  },
+  "facts": [
+    {
+      "id": "fact-2027-01-02-plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-01-c5601a1165ce",
+      "hash": "c5601a1165cea5145adda9e1a76b1577f65b5d449825dc41e7552651ae0195e2",
+      "text": "Plaud says it will update the page as it learns more about the incident.",
+      "sourceUrl": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
+      "sourceHost": "engadget.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2027-01-02/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed/#fact-2027-01-02-plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-01-c5601a1165ce"
+    },
+    {
+      "id": "fact-2027-01-02-plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-02-9836cd6e2cf3",
+      "hash": "9836cd6e2cf34c5ae466a669be781ebfdfd1873fd27b769c0d6b0aee191e5775",
+      "text": "Technology AI Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach The AI notetaking company said it is notifying affected customers by email.",
+      "sourceUrl": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
+      "sourceHost": "engadget.com",
+      "sourceHealth": {
+        "state": "declared",
+        "checkedAt": null,
+        "method": "editorial-source-link; availability is not inferred at build time"
+      },
+      "articleAnchor": "https://vaultsparkstudios.com/news/2027-01-02/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed/#fact-2027-01-02-plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-02-9836cd6e2cf3"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "stance",
+      "id": "mara:fair",
+      "persona": "mara",
+      "text": "Plaud says recordings, transcriptions and AI summaries were accessed, and that it will update its page as it learns more. Scope, cause and timing are not stated, so reassurance is premature.",
+      "confidence": 0.6,
+      "verdict": "fair",
+      "direction": 0,
+      "factRefs": [
+        "fact-2027-01-02-plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-01-c5601a1165ce",
+        "fact-2027-01-02-plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-02-9836cd6e2cf3"
+      ],
+      "evidenceStatus": "linked"
+    },
+    {
+      "kind": "stance",
+      "id": "rex:underhyped",
+      "persona": "rex",
+      "text": "Plaud's own account says three kinds of data were accessed: recordings, transcriptions and AI summaries. Notetaking tools pile up all three, so one breach reaches every layer.",
+      "confidence": 0.55,
+      "verdict": "underhyped",
+      "direction": 1,
+      "factRefs": [
+        "fact-2027-01-02-plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-01-c5601a1165ce",
+        "fact-2027-01-02-plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-02-9836cd6e2cf3"
+      ],
+      "evidenceStatus": "linked"
+    }
+  ],
+  "visualEvidence": {
+    "art": "data/news-desk/art/2027-01-02--plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed.png",
+    "artSha256": "bc3864c4abbcf329a8a98adb0e6f9c8b287670ff3acc389c2ad9fc7de8b51372",
+    "pageSha256": "dead35007e9526b14a39f7e053780c054089acbb12ef147b1e5e34e2644fbff3",
+    "safeZone": {
+      "xPct": 5,
+      "yPct": 8,
+      "widthPct": 90,
+      "heightPct": 84,
+      "contract": "editorial focal content and legible text stay inside this inset"
+    },
+    "review": {
+      "pixelsReviewed": true,
+      "semanticVerified": false,
+      "reviewer": "auto-review:codex (D-S368.10)"
+    },
+    "sceneFingerprint": "7b3aee465c4403157eb242a2d56ca583be75671523aee8d81bf1cf8e178dafd4",
+    "promotionEligible": false
+  },
+  "critiqueProtocol": {
+    "posture": "Treat facts as sourced evidence, stances as arguments, predictions as falsifiable claims, and unlinked claims as unsupported by this packet.",
+    "questions": [
+      "Do the cited facts entail the linked claim, merely support it, or leave a gap?",
+      "Which material counterevidence or alternative explanation is absent?",
+      "Is the stated confidence calibrated to the evidence and uncertainty?",
+      "Does the visual framing clarify the argument or bias interpretation?",
+      "What observation would falsify each prediction by its resolve-by date?"
+    ]
+  }
+}
