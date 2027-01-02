@@ -1,4 +1,5 @@
 // Build every Faith page, data file and script from one parsed text.
+import { ORG_REF } from '../org-entity.mjs';
 import { BOOKS, GROUPS, PLANS, TESTAMENTS, credits } from './books.mjs';
 import { compareChapter } from './compare.mjs';
 import { aboutVersion, bookData, indexData, lines, search } from './data.mjs';
@@ -196,7 +197,7 @@ ${TOPICS.map(t => band(t.id, t.name, '', `<ul class="fb-verses">${t.passages.map
 <div class="container"><p class="fa-lead fb-end">All passages are from the ${NAME}, which is in the public domain.</p></div></div>` }));
 
   if (!partial) out.set('faith/series/index.html', page(shell, { ...tools, path: '/faith/series/', card: 'og-faith-series', title: 'FAITH: the Bible on film', description: 'FAITH is a cinematic Bible series from The Montage Showroom. Watch Revelation one chapter at a time, hear every verse, and read along here.',
-    data: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CreativeWorkSeries', name: 'FAITH', url: `${ORIGIN}/faith/series/`, inLanguage: 'en-US', isAccessibleForFree: true, productionCompany: { '@type': 'Organization', name: 'VaultSpark Studios', url: `${ORIGIN}/` }, hasPart: EPISODES.map(e => ({ '@type': 'VideoObject', name: `FAITH Episode ${e.number}: ${e.title}`, description: e.about, uploadDate: e.date, thumbnailUrl: `${ORIGIN}/assets/faith/${e.image}`, url: watch(e), embedUrl: `https://www.youtube.com/embed/${e.video}` })) }, crumbs(['The FAITH series', '/faith/series/'])] },
+    data: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CreativeWorkSeries', name: 'FAITH', url: `${ORIGIN}/faith/series/`, inLanguage: 'en-US', isAccessibleForFree: true, productionCompany: ORG_REF, hasPart: EPISODES.map(e => ({ '@type': 'VideoObject', name: `FAITH Episode ${e.number}: ${e.title}`, description: e.about, uploadDate: e.date, thumbnailUrl: `${ORIGIN}/assets/faith/${e.image}`, url: watch(e), embedUrl: `https://www.youtube.com/embed/${e.video}` })) }, crumbs(['The FAITH series', '/faith/series/'])] },
     main: `<div class="fa">${head('The FAITH series', 'A cinematic Bible series from The Montage Showroom, our film channel. Each episode gives you one chapter in full. You hear every verse and read it as it is spoken.')}
 ${[...EPISODES].reverse().map(e => band('s-' + e.number, readFilm(e).name, '', film(e, `<a href="${readFilm(e).url}">Read ${readFilm(e).name}</a>`))).join('\n')}
 ${EPISODES.length ? band('s-guide', `Follow ${readFilm(latest).name} in the film`, 'Open the film at any passage, or read that passage here.', `<ul class="fs-guide">${latest.guide.map(([at, text, a, b]) => `<li><a href="${escape(watch(latest, at))}" ${out2} aria-label="Watch from ${clock(at)}: ${text}">${clock(at)}</a><span>${text}</span><a href="/faith/bible/${readFilm(latest).book.slug}/#${latest.chapter}-${a}-${b}">Verses ${a}–${b}</a></li>`).join('')}</ul>`) : ''}

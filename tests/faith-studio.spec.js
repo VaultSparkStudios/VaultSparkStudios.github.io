@@ -95,7 +95,10 @@ test('every background draws, stays readable, and the choice is kept', async ({ 
 test('the film and its passages link to each other', async ({ page }) => {
   await page.goto('/faith/series/'); await expect(page.locator('.fs-guide li')).toHaveCount(7);
   await expect(page.getByRole('link', { name: 'Watch from 2:42: Among the golden lamp stands' })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=16puwwoul9c&t=162s');
-  await page.getByRole('link', { name: 'Read verses 12 to 16' }).click(); await expect(page.locator('.sr-tools strong')).toHaveText('Revelation 1:12–16');
+  const passages = page.locator('.fs-guide a[href^="/faith/bible/"]');
+  await expect(passages).toHaveCount(7);
+  for (const link of await passages.all()) await expect(link).toHaveAccessibleName(await link.innerText());
+  await page.getByRole('link', { name: 'Verses 12–16', exact: true }).click(); await expect(page.locator('.sr-tools strong')).toHaveText('Revelation 1:12–16');
   await expect(page.locator('[data-watch]')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=16puwwoul9c&t=162s'); await page.goto('/faith/bible/revelation/#2-1'); await expect(page.locator('.sr-tools')).toBeVisible(); await expect(page.locator('[data-watch]')).toBeHidden();
 });
 
