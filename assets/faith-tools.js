@@ -109,25 +109,25 @@ function parseReference(text) {
 const addressOf = ref => `/faith/bible/${ref.book.slug}/${ref.chapter ? '#' + ref.chapter + (ref.verse ? '-' + ref.verse + (ref.last > ref.verse ? '-' + ref.last : '') : '') : ''}`;
 
 /** Ready-to-paste citations. The page address is the only thing that is ours. */
-function citations({ reference, url, accessed }) {
+function citations({ reference, url, accessed, name = 'World English Bible Classic', code = 'WEB' }) {
   const day = new Date(accessed + 'T00:00:00Z'), show = o => day.toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
   const long = show({ month: 'long', day: 'numeric', year: 'numeric' });
   return {
-    plain: `${reference}, World English Bible Classic, ${url}`,
-    MLA: `World English Bible Classic. eBible.org. VaultSpark Studios, ${url}. Accessed ${day.getUTCDate()} ${['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'][day.getUTCMonth()]} ${day.getUTCFullYear()}. ${reference}.`,
-    APA: `World English Bible Classic. (n.d.). eBible.org. Retrieved ${long}, from ${url} (${reference})`,
-    Chicago: `${reference} (World English Bible Classic), accessed ${long}, ${url}.`,
-    BibTeX: `@misc{web-classic,\n  title = {World English Bible Classic},\n  publisher = {eBible.org},\n  note = {${reference}. Accessed ${accessed}},\n  url = {${url}}\n}`,
+    plain: `${reference}, ${name}, ${url}`,
+    MLA: `${name}. eBible.org. VaultSpark Studios, ${url}. Accessed ${day.getUTCDate()} ${['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'][day.getUTCMonth()]} ${day.getUTCFullYear()}. ${reference}.`,
+    APA: `${name}. (n.d.). eBible.org. Retrieved ${long}, from ${url} (${reference})`,
+    Chicago: `${reference} (${name}), accessed ${long}, ${url}.`,
+    BibTeX: `@misc{${code === 'WEB' ? 'web-classic' : code.toLowerCase()},\n  title = {${name}},\n  publisher = {eBible.org},\n  note = {${reference}. Accessed ${accessed}},\n  url = {${url}}\n}`,
   };
 }
 
 /** Credit lines for the places people quote Scripture, in the order a creator is likely to need them. */
-function credits({ reference, url }) {
+function credits({ reference, url, name = 'World English Bible Classic' }) {
   return {
-    'Video or podcast description': `Scripture: ${reference}, World English Bible Classic (public domain). Read along: ${url}`,
-    'On screen': `${reference} · World English Bible Classic`,
-    'Social post': `${reference} (World English Bible Classic) ${url}`,
-    'Slide, print or book': `${reference}, World English Bible Classic (public domain), ${url}`,
+    'Video or podcast description': `Scripture: ${reference}, ${name} (public domain). Read along: ${url}`,
+    'On screen': `${reference} · ${name}`,
+    'Social post': `${reference} (${name}) ${url}`,
+    'Slide, print or book': `${reference}, ${name} (public domain), ${url}`,
   };
 }
 
@@ -209,29 +209,71 @@ function makePlan(what, days) {
   }
   return { result: 'different', parts };
 }
+  // The translations people can read, compare and cite. All are public domain and come from eBible.org.
+// The first one is the version our reading pages use. This file also runs in the browser.
+const TRANSLATIONS = [
+  { code: 'WEB', id: 'eng-web', name: 'World English Bible Classic', year: 'Today’s English', best: 'Clear modern English',
+    about: 'This is an update of the American Standard Version in the English people speak now. It prints God’s name as “Yahweh” in the Old Testament.', shifted: 'MAT 23:13-14' },
+  { code: 'KJV', id: 'eng-kjv2006', name: 'King James Version', year: '1611, in the 1769 text', best: 'The words many people know by heart',
+    about: 'Many English speakers quote this Bible from memory. It keeps “thee” and “thou”, and in the Old Testament it prints God’s name as “LORD”.' },
+  { code: 'ASV', id: 'eng-asv', name: 'American Standard Version', year: '1901', best: 'Careful study in traditional English',
+    about: 'This is the American edition of a careful revision of the King James Version. It prints God’s name as “Jehovah”.', shifted: 'PHP 1:16-17;1JN 5:6-8' },
+  { code: 'YLT', id: 'engylt', name: 'Young’s Literal Translation', year: '1862, later revised', best: 'Seeing the shape of the original languages',
+    about: 'Robert Young kept the word order and verb tenses of the Hebrew and Greek as far as English allows. Words he added are in square brackets.',
+    shifted: 'GEN 8:15-17;GEN 18:10-14;JOB 1:10-11;PSA 73:2-4;SNG 1:17;SNG 2:1-2;HOS 13:8-10;ZEC 7:5-6;JHN 7:53;JHN 8:1-2' },
+  { code: 'DBY', id: 'engDBY', name: 'Darby Translation', year: '1890', best: 'Close, plain study of the text',
+    about: 'John Nelson Darby made this translation for study, not for reading aloud. It stays near the Greek and Hebrew and prints God’s name as “Jehovah”.', shifted: 'PHP 1:16-17' },
+  { code: 'WBS', id: 'engwebster', name: 'Webster Bible', year: '1833', best: 'The King James Version with fewer hard words',
+    about: 'Noah Webster, who wrote the famous dictionary, replaced words in the King James Version that Americans no longer used.' },
+  { code: 'GNV', id: 'enggnv', name: 'Geneva Bible', year: '1599', best: 'Reading what people read before the King James Version',
+    about: 'Many English homes had this Bible first. The spelling is the original spelling, so “love” is “loue” and “world” is “worlde”.',
+    // Chapters with a different number of verses, so verse 5 here may not be verse 5 elsewhere.
+    apart: 'NUM 12,13,29,30;1SA 20,23,24;2SA 1;EST 2;JOB 6,38,39,40,41;PSA 13,72;PRO 8;ECC 4,5,6,7;SNG 1,5,6;ISA 52;JER 49;EZK 1,20;DAN 3,4;HOS 13,14;HAG 1,2;LUK 15;ROM 1;2CO 13;GAL 1;2JN 1;REV 12', shifted: 'HEB 13:5-8' },
+];
+const versionOf = code => TRANSLATIONS.find(t => t.code === code);
+/** True when this version splits the chapter into verses differently from the others. */
+const numberedApart = (version, book, chapter) => (version.apart || '').split(';').some(part => { const [code, list] = part.split(' '); return code === book && list.split(',').includes(String(chapter)); });
+/** Passages where the numbers hold other words than in the King James Version, though the chapter has as many verses: [from, to]. */
+const shiftedIn = (version, book, chapter) => (version.shifted || '').split(';').map(s => s.match(/^(\S+) (\d+):(\d+)(?:-(\d+))?$/)).filter(m => m && m[1] === book && Number(m[2]) === chapter).map(m => [Number(m[3]), Number(m[4] || m[3])]);
+const shiftedAt = (version, book, chapter, verse) => shiftedIn(version, book, chapter).some(r => verse >= r[0] && verse <= r[1]);
+/**
+ * Where a version prints the words that stand at this place in the others. The World English Bible Classic
+ * has the closing praise of Romans at 14:24–26, and the others have it at 16:25–27.
+ */
+const samePlace = (code, book, chapter, verse) => book !== 'ROM' ? [chapter, verse] : code !== 'WEB' && chapter === 14 && verse >= 24 && verse <= 26 ? [16, verse + 1] : code === 'WEB' && chapter === 16 && verse >= 25 && verse <= 27 ? [14, verse - 1] : [chapter, verse];
+/** Where a version's data lives. */
+const dataFile = (code, book) => `/api/bible-${code === 'WEB' ? '' : code + '-'}${book}.json`;
+const textFile = code => `/api/bible-text${code === 'WEB' ? '' : '-' + code}.json`;
+/** The address of a passage in the version it was quoted from. hash: "3-16" or "3-16-18". */
+const versionAddress = (code, slug, hash) => code === 'WEB' ? `/faith/bible/${slug}/${hash ? '#' + hash : ''}` : `/faith/compare/?book=${slug}&in=${code}${hash ? '#' + hash : ''}`;
+
   function el(tag, props, kids) { var node = Object.assign(document.createElement(tag), props || {}); (kids || []).forEach(function (k) { node.append(k); }); return node; }
   var byCode = {}; BOOKS.forEach(function (b) { byCode[b.code] = b; });
 
   var find = document.querySelector('.ft-search[data-source]');
   if (find) {
-    var list = document.querySelector('.ft-hits'), say = document.querySelector('[data-search-say]'), whole = null;
+    var list = document.querySelector('.ft-hits'), say = document.querySelector('[data-search-say]'), texts = {}, within = find.elements['in'];
     var run = function (query) {
       var ref = parseReference(query);
-      if (ref && ref.chapter) { location.href = addressOf(ref); return; }
+      var code = within.value, turn = run.turn = (run.turn || 0) + 1, whole = texts[code];
+      if (ref && ref.chapter) { location.href = versionAddress(code, ref.book.slug, addressOf(ref).split('#')[1]); return; }
       say.textContent = whole ? '' : 'Loading the text…';
-      whole = whole || fetch(find.dataset.source).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (file) { return file.text; });
+      whole = texts[code] = whole || fetch(textFile(code)).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (file) { return file.text; });
       whole.then(function (text) {
+        if (turn !== run.turn) return;
         var found = search(text, query);
-        history.replaceState(null, '', '?q=' + encodeURIComponent(query));
+        history.replaceState(null, '', '?q=' + encodeURIComponent(query) + (code === 'WEB' ? '' : '&in=' + code));
         say.textContent = found.total === 0 ? 'No verse has all of those words. Try fewer words.' : found.total === 1 ? '1 verse' : found.total.toLocaleString('en-US') + ' verses' + (found.total > found.hits.length ? '. Showing the first ' + found.hits.length + '.' : '');
         list.replaceChildren.apply(list, found.hits.map(function (hit) {
           var m = hit.at.match(/^(\S+) (\d+):(\d+)$/), book = byCode[m[1]];
-          return el('li', {}, [el('a', { href: addressOf({ book: book, chapter: m[2], verse: m[3] }), textContent: book.name + ' ' + m[2] + ':' + m[3] }), el('p', { textContent: hit.text })]);
+          return el('li', {}, [el('a', { href: versionAddress(code, book.slug, m[2] + '-' + m[3]), textContent: book.name + ' ' + m[2] + ':' + m[3] }), el('p', { textContent: hit.text })]);
         }));
-      }).catch(function () { whole = null; say.textContent = 'The text did not load. Check your connection and search again.'; });
+      }).catch(function () { delete texts[code]; if (turn === run.turn) say.textContent = 'The text did not load. Check your connection and search again.'; });
     };
     find.addEventListener('submit', function (event) { event.preventDefault(); var q = find.elements.q.value.trim(); if (q) run(q); });
-    var asked = new URLSearchParams(location.search).get('q');
+    // A new translation searches again. A reference waits for the button, so the arrow keys can pass through the list.
+    within.addEventListener('change', function () { var q = find.elements.q.value.trim(), ref = parseReference(q); if (q && !(ref && ref.chapter)) run(q); });
+    var asked = new URLSearchParams(location.search).get('q'), askedIn = versionOf((new URLSearchParams(location.search).get('in') || '').toUpperCase()); if (askedIn) within.value = askedIn.code;
     if (asked) { find.elements.q.value = asked; run(asked); }
   }
 
@@ -274,37 +316,61 @@ function makePlan(what, days) {
     var box = cite.querySelector('.fc-words'), head = box.querySelector('footer a'), copied = cite.querySelectorAll('[data-copied]'), check = cite.querySelector('.fc-check'), verdict = cite.querySelector('.fc-verdict'), marks = cite.querySelector('.fc-marks');
     var canvas = cite.querySelector('canvas'), shape = cite.querySelector('[name="shape"]'), drawn = cite.querySelector('[data-image-say]'), keepImage = cite.querySelector('[data-download]');
     var todayIs = function () { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-    var book = function (b) { files[b.code] = files[b.code] || fetch('/api/bible-' + b.code + '.json').then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).catch(function (e) { delete files[b.code]; throw e; }); return files[b.code]; };
-    var find1 = function (typed, quiet) {
+    var inBox = ask.elements['in'];
+    var book = function (b, code) { var at = dataFile(code, b.code); files[at] = files[at] || fetch(at).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).catch(function (e) { delete files[at]; throw e; }); return files[at]; };
+    // The words of a passage in one version, or null when that version does not have them. gaps: verses inside it without words.
+    var take = function (data, chapter, from, to) {
+      var words = [], numbered = {}, gaps = [];
+      for (var v = from; v <= to; v++) { var said = data.chapters[chapter][v]; if (said) { words.push(said); numbered[v] = said; } else gaps.push({ verse: v, note: data.notes.some(function (n) { return n.chapter === chapter && n.verse === v; }) }); }
+      return words.length ? { text: words.join(' '), verses: numbered, gaps: gaps } : null;
+    };
+    // What a reader should know before quoting: verses this version leaves out, or numbers in its own way.
+    var caution = function (version, b, chapter, from, to, gaps) {
+      var out = gaps.map(function (g) { return 'The ' + version.name + (g.note ? ' gives verse ' + g.verse + ' only as a note' : ' leaves out verse ' + g.verse) + ', so it is not in these words.'; });
+      var off = numberedApart(version, b.code, chapter) || shiftedIn(version, b.code, chapter).some(function (r) { return from <= r[1] && to >= r[0]; });
+      if (off) out.push('The ' + version.name + ' numbers the verses here differently from most Bibles, so check that these are the words you want.');
+      return out.join(' ');
+    };
+    var gapNote = el('p', { className: 'fc-gap' }); box.after(gapNote);
+    var find1 = function (typed, quiet, chosen) {
+      // When a new choice of translation has no words to show, the choice goes back to the words on the page.
+      var refuse = function (why) { answer.textContent = why; if (chosen) inBox.value = passage.version.code; };
       var ref = parseReference(typed), turn = find1.turn = (find1.turn || 0) + 1;
       if (!typed.trim()) { answer.textContent = 'Type a passage, such as John 3:16.'; return; }
       if (!ref) { answer.textContent = 'We could not find that reference. Try a form like John 3:16-18.'; return; }
       if (ref.through) { answer.textContent = 'A credit covers one chapter. Get one for ' + called(ref.book, ref.chapter) + ' and another for ' + called(ref.book, ref.through) + '.'; return; }
       var single = ref.book.chapters === 1 && !ref.chapter; if (single) ref.chapter = 1;
       if (!ref.chapter) { answer.textContent = 'Add a chapter, such as ' + called(ref.book, 1) + '.'; return; }
-      book(ref.book).then(function (data) {
+      var version = versionOf(inBox.value), moved = '';
+      if (ref.verse) {
+        var a = samePlace(version.code, ref.book.code, ref.chapter, ref.verse), z = samePlace(version.code, ref.book.code, ref.chapter, ref.last || ref.verse);
+        if (a[0] !== z[0]) { refuse('The ' + version.name + ' prints part of that passage in another chapter. Get one credit for ' + (version.code === 'WEB' ? 'Romans 14:24-26 and another for the rest of Romans 16.' : 'Romans 16:25-27 and another for the rest of Romans 14.')); return; }
+        if (a[0] !== ref.chapter) { moved = 'The ' + version.name + ' prints these words at ' + called(ref.book, a[0]) + ':' + a[1] + (z[1] > a[1] ? '–' + z[1] : '') + '.'; ref = { book: ref.book, chapter: a[0], verse: a[1], last: z[1] }; }
+      }
+      book(ref.book, version.code).then(function (data) {
         if (turn !== find1.turn) return;
-        var chapter = data.chapters[ref.chapter], count = Object.keys(chapter).length, from = ref.verse || 1, to = ref.verse ? (ref.last || ref.verse) : count, words = [], numbered = {};
-        if (from > count || from < 1 || to > count) { answer.textContent = called(ref.book, ref.chapter) + ' has ' + count + ' verses.'; return; }
-        for (var v = from; v <= to; v++) if (chapter[v]) { words.push(chapter[v]); numbered[v] = chapter[v]; }
-        if (!words.length) { answer.textContent = 'This translation gives that verse only as a note.'; return; }
+        var count = Math.max.apply(null, Object.keys(data.chapters[ref.chapter]).map(Number)), from = ref.verse || 1, to = ref.verse ? (ref.last || ref.verse) : count, words = take(data, ref.chapter, from, to);
+        if (from > count || from < 1 || to > count) { refuse(called(ref.book, ref.chapter) + ' has ' + count + ' verses in the ' + version.name + '.'); return; }
+        if (!words) { refuse('The ' + version.name + ' has no words at that verse.'); return; }
         var whole = !ref.verse && !single, label = called(ref.book, ref.chapter) + (whole ? '' : ':' + from + (to > from ? '–' + to : ''));
-        passage = { book: ref.book, reference: label, url: 'https://vaultsparkstudios.com' + addressOf({ book: ref.book, chapter: ref.chapter, verse: whole ? null : from, last: to }), text: words.join(' '), verses: numbered };
-        show(); answer.textContent = quiet ? '' : label + ' is ready.';
-        if (!quiet) history.replaceState(null, '', '?ref=' + encodeURIComponent(label.replace('–', '-')));
+        var place = ref.chapter + (whole ? '' : '-' + from + (to > from ? '-' + to : ''));
+        passage = { book: ref.book, chapter: ref.chapter, from: from, to: to, version: version, reference: label, url: 'https://vaultsparkstudios.com' + versionAddress(version.code, ref.book.slug, place), text: words.text, verses: words.verses, caution: [moved, caution(version, ref.book, ref.chapter, from, to, words.gaps)].filter(Boolean).join(' ') };
+        show(); if (!quiet) answer.textContent = label + ' is ready.' + (passage.caution ? ' ' + passage.caution : '');
+        if (!quiet) history.replaceState(null, '', '?ref=' + encodeURIComponent(label.replace('–', '-')) + (version.code === 'WEB' ? '' : '&in=' + version.code));
       }).catch(function () { if (turn === find1.turn) answer.textContent = 'The passage did not load. Check your connection and try again.'; });
     };
     var show = function () {
-      box.cite = passage.url; box.querySelector('p').textContent = passage.text; head.href = passage.url; head.textContent = passage.reference;
-      var forms = credits(passage), styles = citations({ reference: passage.reference, url: passage.url, accessed: todayIs() });
-      forms['Website (HTML)'] = '<blockquote cite="' + passage.url + '">\n  <p>' + passage.text.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>\n  <footer><a href="' + passage.url + '">' + passage.reference + '</a>, World English Bible Classic</footer>\n</blockquote>';
+      box.cite = passage.url; box.querySelector('p').textContent = passage.text; head.href = passage.url; head.textContent = passage.reference; box.querySelector('[data-version]').textContent = passage.version.name;
+      var forms = credits({ reference: passage.reference, url: passage.url, name: passage.version.name }), styles = citations({ reference: passage.reference, url: passage.url, accessed: todayIs(), name: passage.version.name, code: passage.version.code });
+      forms['Website (HTML)'] = '<blockquote cite="' + passage.url + '">\n  <p>' + passage.text.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>\n  <footer><a href="' + passage.url + '">' + passage.reference + '</a>, ' + passage.version.name + '</footer>\n</blockquote>';
       ['MLA', 'APA', 'Chicago', 'BibTeX'].forEach(function (k) { forms[k] = styles[k]; });
       cite.querySelector('.fc-list').replaceChildren.apply(cite.querySelector('.fc-list'), Object.keys(forms).map(function (k) {
         var button = el('button', { type: 'button', className: 'fa-copy', textContent: 'Copy' }); button.setAttribute('aria-label', 'Copy: ' + k); button.dataset.copy = forms[k];
         return el('li', {}, [el('h3', { textContent: k }), el('pre', { className: 'fa-code', tabIndex: 0, textContent: forms[k] }), button]);
       }));
+      gapNote.textContent = passage.caution || ''; cite.querySelector('.fc-other').replaceChildren();
       copied.forEach(function (c) { c.textContent = ''; }); verdict.textContent = ''; marks.replaceChildren(); cite.querySelector('.fc-key').hidden = true;
-      cite.querySelectorAll('[data-named]').forEach(function (n) { n.textContent = passage.reference; }); paint();
+      cite.querySelectorAll('[data-named]').forEach(function (n) { n.textContent = passage.reference + ', ' + passage.version.name; }); paint();
     };
     var paint = function () {
       var size = shape.value.split('x').map(Number), w = size[0], h = size[1], pen = canvas.getContext('2d'), unit = Math.min(w, h) / 1080, serif = 'Georgia, "Times New Roman", serif';
@@ -328,10 +394,11 @@ function makePlan(what, days) {
       pen.fillStyle = '#fff'; lines.forEach(function (words, i) { pen.fillText(words, w / 2, y + i * line); });
       var foot = y + lines.length * line + 24 * unit;
       pen.fillStyle = '#ffd98a'; pen.font = 'bold ' + 42 * unit + 'px ' + serif; pen.fillText(passage.reference, w / 2, foot);
-      pen.fillStyle = '#f5e8d2'; pen.font = 27 * unit + 'px system-ui, sans-serif'; pen.fillText('World English Bible Classic · vaultsparkstudios.com/faith', w / 2, foot + 50 * unit);
-      canvas.setAttribute('aria-label', passage.text + ' ' + passage.reference + ', World English Bible Classic');
+      pen.fillStyle = '#f5e8d2'; pen.font = 27 * unit + 'px system-ui, sans-serif'; pen.fillText(passage.version.name + ' · vaultsparkstudios.com/faith', w / 2, foot + 50 * unit);
+      canvas.setAttribute('aria-label', passage.text + ' ' + passage.reference + ', ' + passage.version.name);
     };
     ask.addEventListener('submit', function (event) { event.preventDefault(); find1(ask.elements.q.value); });
+    inBox.addEventListener('change', function () { find1(ask.elements.q.value, false, true); });
     shape.addEventListener('change', function () { if (passage) paint(); });
     keepImage.addEventListener('click', function () {
       if (!passage) return;
@@ -354,12 +421,22 @@ function makePlan(what, days) {
       verdict.dataset.result = found.result;
       marks.replaceChildren.apply(marks, found.result === 'different' ? found.parts.reduce(function (out, p) { out.push(p.kind === 'same' ? p.text : el(p.kind === 'extra' ? 'del' : 'ins', { textContent: p.text }), ' '); return out; }, []) : []);
       cite.querySelector('.fc-key').hidden = found.result !== 'different';
+      // The words may be another version's. Say which one, so the credit can name it.
+      var others = cite.querySelector('.fc-other'), mineNow = passage; others.replaceChildren();
+      if (found.result !== 'different' && found.result !== 'none') return;
+      Promise.all(TRANSLATIONS.filter(function (t) { return t !== mineNow.version; }).map(function (t) { return book(mineNow.book, t.code).then(function (data) { var a = samePlace(t.code, mineNow.book.code, mineNow.chapter, mineNow.from), z = samePlace(t.code, mineNow.book.code, mineNow.chapter, mineNow.to), fits = a[0] === z[0] && data.chapters[z[0]][z[1]] !== undefined, words = fits && take(data, a[0], a[1], z[1]), same = words && compareQuote(typed, words.text, words.verses).result; return same === 'exact' || same === 'words' ? t : null; }, function () { return null; }); })).then(function (hits) {
+        hits = hits.filter(Boolean); if (!hits.length || passage !== mineNow || check.elements.quote.value !== typed) return;
+        var use = el('button', { type: 'button', textContent: 'Credit the ' + hits[0].name }); use.addEventListener('click', function () { inBox.value = hits[0].code; find1(mineNow.reference); ask.elements.q.focus(); });
+        others.append('Your words match the ' + hits.map(function (t) { return t.name; }).join(' and the ') + '. ', use);
+      });
     });
     cite.querySelectorAll('[data-live]').forEach(function (n) { n.hidden = false; });
     // The page arrives with one passage in it. Every tool works with that until another one loads.
     var shown = box.querySelector('p').textContent, first = parseReference(head.textContent);
-    passage = { book: first.book, reference: head.textContent, url: box.cite, text: shown, verses: {} }; passage.verses[first.verse] = shown; show();
-    var wanted = new URLSearchParams(location.search).get('ref'); if (wanted) { ask.elements.q.value = wanted; find1(wanted, true); }
+    passage = { book: first.book, chapter: first.chapter, from: first.verse, to: first.verse, version: versionOf('WEB'), reference: head.textContent, url: box.cite, text: shown, verses: {} }; passage.verses[first.verse] = shown; show();
+    var wanted = new URLSearchParams(location.search).get('ref'), wantedIn = versionOf((new URLSearchParams(location.search).get('in') || '').toUpperCase()); if (wantedIn) inBox.value = wantedIn.code;
+    var unheard = (new URLSearchParams(location.search).get('in') || '').slice(0, 12); if (unheard && !wantedIn) answer.textContent = 'We do not have ' + unheard.toUpperCase() + ', so this is the World English Bible Classic.';
+    if (!wanted && wantedIn) wanted = head.textContent; if (wanted) { ask.elements.q.value = wanted; find1(wanted, true); }
   }
 
   var plan = document.querySelector('.ft-plan');

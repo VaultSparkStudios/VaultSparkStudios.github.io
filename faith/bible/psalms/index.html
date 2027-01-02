@@ -92,7 +92,8 @@ html { scroll-behavior:auto; }
 .sv.is-saved .sv-n { color:var(--gold); text-decoration:underline; text-decoration-thickness:2px; }
 .sr-tools button[aria-pressed="true"] { border-color:var(--gold); color:var(--gold); }
 .sr-cite a { display:inline-flex; align-items:center; min-height:44px; padding:0 .8rem; color:var(--gold); }
-@media (max-width:600px) { .sr-bar button.sr-step { display:none !important; } .sr-pick { font-size:0; gap:0; } .sr-pick select { font-size:1rem; } .sr-bar .sr-open { flex:0 1 auto; display:block; min-width:0; padding:0 .7rem; text-align:left; } .sr-tools button { padding:0 .5rem; } }
+@media (max-width:600px) { .sr-bar button.sr-step { display:none !important; } .sr-pick { font-size:0; gap:0; } .sr-pick select { font-size:1rem; } .sr-bar .sr-open { flex:0 1 auto; display:block; min-width:0; padding:0 .7rem; text-align:left; } .sr-tools > button { flex:1 1 30%; padding:0 .5rem; } }
+.sr-hero .sr-how a { display:inline-flex; align-items:center; min-height:44px; color:var(--gold); }
 </style>
 
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -261,7 +262,7 @@ html { scroll-behavior:auto; }
   </header>
 
   <main id="main-content"><article class="sr" data-book="Psalm" data-code="PSA">
-<header class="sr-hero"><div class="container"><nav class="sr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/faith/">Faith</a> / <a href="/faith/bible/">Bible</a></nav><h1>Psalms</h1><p>World English Bible Classic, 150 chapters</p><p class="sr-how">Select a verse number to copy, cite, save or share that verse. Select a second number for a longer passage.</p></div></header>
+<header class="sr-hero"><div class="container"><nav class="sr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/faith/">Faith</a> / <a href="/faith/bible/">Bible</a></nav><h1>Psalms</h1><p>World English Bible Classic, 150 chapters</p><p class="sr-how">Select a verse number to copy, cite, save or share that verse. Select a second number for a longer passage.</p><p class="sr-how"><a href="/faith/compare/?book=psalms&amp;in=WEB,KJV">Compare Psalms with six older translations</a></p></div></header>
 <div class="sr-bar" role="group" aria-label="Reading controls"><div class="container"><strong>Psalms</strong><button type="button" class="sr-step" data-step="-1" aria-label="Previous chapter">‹</button><label class="sr-pick">Psalm <select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option><option>47</option><option>48</option><option>49</option><option>50</option><option>51</option><option>52</option><option>53</option><option>54</option><option>55</option><option>56</option><option>57</option><option>58</option><option>59</option><option>60</option><option>61</option><option>62</option><option>63</option><option>64</option><option>65</option><option>66</option><option>67</option><option>68</option><option>69</option><option>70</option><option>71</option><option>72</option><option>73</option><option>74</option><option>75</option><option>76</option><option>77</option><option>78</option><option>79</option><option>80</option><option>81</option><option>82</option><option>83</option><option>84</option><option>85</option><option>86</option><option>87</option><option>88</option><option>89</option><option>90</option><option>91</option><option>92</option><option>93</option><option>94</option><option>95</option><option>96</option><option>97</option><option>98</option><option>99</option><option>100</option><option>101</option><option>102</option><option>103</option><option>104</option><option>105</option><option>106</option><option>107</option><option>108</option><option>109</option><option>110</option><option>111</option><option>112</option><option>113</option><option>114</option><option>115</option><option>116</option><option>117</option><option>118</option><option>119</option><option>120</option><option>121</option><option>122</option><option>123</option><option>124</option><option>125</option><option>126</option><option>127</option><option>128</option><option>129</option><option>130</option><option>131</option><option>132</option><option>133</option><option>134</option><option>135</option><option>136</option><option>137</option><option>138</option><option>139</option><option>140</option><option>141</option><option>142</option><option>143</option><option>144</option><option>145</option><option>146</option><option>147</option><option>148</option><option>149</option><option>150</option></select></label><button type="button" class="sr-step" data-step="1" aria-label="Next chapter">›</button><button type="button" data-size="-1" aria-label="A−, smaller text">A−</button><button type="button" data-size="1" aria-label="A+, larger text">A+</button></div><div class="sr-go" id="sr-go" hidden><form role="search"><input name="ref" type="search" aria-label="Go to a verse, or search for words" placeholder="John 3:16 or “living water”" autocomplete="off"><button type="submit">Go</button></form><p role="status"></p></div></div>
 <div class="container"><div class="sr-text">
 <section class="sc" id="1" aria-labelledby="h1">
@@ -5244,7 +5245,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="7">when I learn your righteous judgments. </span></p>
 <p class="q1"><span class="sv" data-v="8" id="119-8"><a class="sv-n" href="#119-8" aria-label="Psalm 119:8">8</a>I will observe your statutes. </span></p>
 <p class="q2"><span class="sv" data-v="8">Don’t utterly forsake me. </span></p>
-<p class="sc-label">BETH</p>
+<p class="d"><span class="sv" data-v="8">BETH </span></p>
 <p class="q1"><span class="sv" data-v="9" id="119-9"><a class="sv-n" href="#119-9" aria-label="Psalm 119:9">9</a>How can a young man keep his way pure? </span></p>
 <p class="q2"><span class="sv" data-v="9">By living according to your word. </span></p>
 <p class="q1"><span class="sv" data-v="10" id="119-10"><a class="sv-n" href="#119-10" aria-label="Psalm 119:10">10</a>With my whole heart I have sought you. </span></p>
@@ -5261,7 +5262,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="15">and consider your ways. </span></p>
 <p class="q1"><span class="sv" data-v="16" id="119-16"><a class="sv-n" href="#119-16" aria-label="Psalm 119:16">16</a>I will delight myself in your statutes. </span></p>
 <p class="q2"><span class="sv" data-v="16">I will not forget your word. </span></p>
-<p class="sc-label">GIMEL</p>
+<p class="d"><span class="sv" data-v="16">GIMEL </span></p>
 <p class="q1"><span class="sv" data-v="17" id="119-17"><a class="sv-n" href="#119-17" aria-label="Psalm 119:17">17</a>Do good to your servant. </span></p>
 <p class="q2"><span class="sv" data-v="17">I will live and I will obey your word. </span></p>
 <p class="q1"><span class="sv" data-v="18" id="119-18"><a class="sv-n" href="#119-18" aria-label="Psalm 119:18">18</a>Open my eyes, </span></p>
@@ -5277,7 +5278,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="23">your servant will meditate on your statutes. </span></p>
 <p class="q1"><span class="sv" data-v="24" id="119-24"><a class="sv-n" href="#119-24" aria-label="Psalm 119:24">24</a>Indeed your statutes are my delight, </span></p>
 <p class="q2"><span class="sv" data-v="24">and my counselors. </span></p>
-<p class="sc-label">DALETH</p>
+<p class="d"><span class="sv" data-v="24">DALETH </span></p>
 <p class="q1"><span class="sv" data-v="25" id="119-25"><a class="sv-n" href="#119-25" aria-label="Psalm 119:25">25</a>My soul is laid low in the dust. </span></p>
 <p class="q2"><span class="sv" data-v="25">Revive me according to your word! </span></p>
 <p class="q1"><span class="sv" data-v="26" id="119-26"><a class="sv-n" href="#119-26" aria-label="Psalm 119:26">26</a>I declared my ways, and you answered me. </span></p>
@@ -5294,7 +5295,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="31">Don’t let me be disappointed. </span></p>
 <p class="q1"><span class="sv" data-v="32" id="119-32"><a class="sv-n" href="#119-32" aria-label="Psalm 119:32">32</a>I run in the path of your commandments, </span></p>
 <p class="q2"><span class="sv" data-v="32">for you have set my heart free. </span></p>
-<p class="sc-label">HE</p>
+<p class="d"><span class="sv" data-v="32">HE </span></p>
 <p class="q1"><span class="sv" data-v="33" id="119-33"><a class="sv-n" href="#119-33" aria-label="Psalm 119:33">33</a>Teach me, Yahweh, the way of your statutes. </span></p>
 <p class="q2"><span class="sv" data-v="33">I will keep them to the end. </span></p>
 <p class="q1"><span class="sv" data-v="34" id="119-34"><a class="sv-n" href="#119-34" aria-label="Psalm 119:34">34</a>Give me understanding, and I will keep your law. </span></p>
@@ -5311,7 +5312,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="39">for your ordinances are good. </span></p>
 <p class="q1"><span class="sv" data-v="40" id="119-40"><a class="sv-n" href="#119-40" aria-label="Psalm 119:40">40</a>Behold, I long for your precepts! </span></p>
 <p class="q2"><span class="sv" data-v="40">Revive me in your righteousness. </span></p>
-<p class="sc-label">VAV</p>
+<p class="d"><span class="sv" data-v="40">VAV </span></p>
 <p class="q1"><span class="sv" data-v="41" id="119-41"><a class="sv-n" href="#119-41" aria-label="Psalm 119:41">41</a>Let your loving kindness also come to me, Yahweh, </span></p>
 <p class="q2"><span class="sv" data-v="41">your salvation, according to your word. </span></p>
 <p class="q1"><span class="sv" data-v="42" id="119-42"><a class="sv-n" href="#119-42" aria-label="Psalm 119:42">42</a>So I will have an answer for him who reproaches me, </span></p>
@@ -5328,7 +5329,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="47">because I love them. </span></p>
 <p class="q1"><span class="sv" data-v="48" id="119-48"><a class="sv-n" href="#119-48" aria-label="Psalm 119:48">48</a>I reach out my hands for your commandments, which I love. </span></p>
 <p class="q2"><span class="sv" data-v="48">I will meditate on your statutes. </span></p>
-<p class="sc-label">ZAYIN</p>
+<p class="d"><span class="sv" data-v="48">ZAYIN </span></p>
 <p class="q1"><span class="sv" data-v="49" id="119-49"><a class="sv-n" href="#119-49" aria-label="Psalm 119:49">49</a>Remember your word to your servant, </span></p>
 <p class="q2"><span class="sv" data-v="49">because you gave me hope. </span></p>
 <p class="q1"><span class="sv" data-v="50" id="119-50"><a class="sv-n" href="#119-50" aria-label="Psalm 119:50">50</a>This is my comfort in my affliction, </span></p>
@@ -5345,7 +5346,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="55">and I obey your law. </span></p>
 <p class="q1"><span class="sv" data-v="56" id="119-56"><a class="sv-n" href="#119-56" aria-label="Psalm 119:56">56</a>This is my way, </span></p>
 <p class="q2"><span class="sv" data-v="56">that I keep your precepts. </span></p>
-<p class="sc-label">HETH</p>
+<p class="d"><span class="sv" data-v="56">HETH </span></p>
 <p class="q1"><span class="sv" data-v="57" id="119-57"><a class="sv-n" href="#119-57" aria-label="Psalm 119:57">57</a>Yahweh is my portion. </span></p>
 <p class="q2"><span class="sv" data-v="57">I promised to obey your words. </span></p>
 <p class="q1"><span class="sv" data-v="58" id="119-58"><a class="sv-n" href="#119-58" aria-label="Psalm 119:58">58</a>I sought your favor with my whole heart. </span></p>
@@ -5362,7 +5363,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="63">of those who observe your precepts. </span></p>
 <p class="q1"><span class="sv" data-v="64" id="119-64"><a class="sv-n" href="#119-64" aria-label="Psalm 119:64">64</a>The earth is full of your loving kindness, Yahweh. </span></p>
 <p class="q2"><span class="sv" data-v="64">Teach me your statutes. </span></p>
-<p class="sc-label">TETH</p>
+<p class="d"><span class="sv" data-v="64">TETH </span></p>
 <p class="q1"><span class="sv" data-v="65" id="119-65"><a class="sv-n" href="#119-65" aria-label="Psalm 119:65">65</a>You have treated your servant well, </span></p>
 <p class="q2"><span class="sv" data-v="65">according to your word, Yahweh. </span></p>
 <p class="q1"><span class="sv" data-v="66" id="119-66"><a class="sv-n" href="#119-66" aria-label="Psalm 119:66">66</a>Teach me good judgment and knowledge, </span></p>
@@ -5378,7 +5379,7 @@ html { scroll-behavior:auto; }
 <p class="q1"><span class="sv" data-v="71" id="119-71"><a class="sv-n" href="#119-71" aria-label="Psalm 119:71">71</a>It is good for me that I have been afflicted, </span></p>
 <p class="q2"><span class="sv" data-v="71">that I may learn your statutes. </span></p>
 <p class="q1"><span class="sv" data-v="72" id="119-72"><a class="sv-n" href="#119-72" aria-label="Psalm 119:72">72</a>The law of your mouth is better to me than thousands of pieces of gold and silver. </span></p>
-<p class="sc-label">YODH</p>
+<p class="d"><span class="sv" data-v="72">YODH </span></p>
 <p class="q1"><span class="sv" data-v="73" id="119-73"><a class="sv-n" href="#119-73" aria-label="Psalm 119:73">73</a>Your hands have made me and formed me. </span></p>
 <p class="q2"><span class="sv" data-v="73">Give me understanding, that I may learn your commandments. </span></p>
 <p class="q1"><span class="sv" data-v="74" id="119-74"><a class="sv-n" href="#119-74" aria-label="Psalm 119:74">74</a>Those who fear you will see me and be glad, </span></p>
@@ -5395,7 +5396,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="79">They will know your statutes. </span></p>
 <p class="q1"><span class="sv" data-v="80" id="119-80"><a class="sv-n" href="#119-80" aria-label="Psalm 119:80">80</a>Let my heart be blameless toward your decrees, </span></p>
 <p class="q2"><span class="sv" data-v="80">that I may not be disappointed. </span></p>
-<p class="sc-label">KAPH</p>
+<p class="d"><span class="sv" data-v="80">KAPH </span></p>
 <p class="q1"><span class="sv" data-v="81" id="119-81"><a class="sv-n" href="#119-81" aria-label="Psalm 119:81">81</a>My soul faints for your salvation. </span></p>
 <p class="q2"><span class="sv" data-v="81">I hope in your word. </span></p>
 <p class="q1"><span class="sv" data-v="82" id="119-82"><a class="sv-n" href="#119-82" aria-label="Psalm 119:82">82</a>My eyes fail for your word. </span></p>
@@ -5413,7 +5414,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="87">but I didn’t forsake your precepts. </span></p>
 <p class="q1"><span class="sv" data-v="88" id="119-88"><a class="sv-n" href="#119-88" aria-label="Psalm 119:88">88</a>Preserve my life according to your loving kindness, </span></p>
 <p class="q2"><span class="sv" data-v="88">so I will obey the statutes of your mouth. </span></p>
-<p class="sc-label">LAMEDH</p>
+<p class="d"><span class="sv" data-v="88">LAMEDH </span></p>
 <p class="q1"><span class="sv" data-v="89" id="119-89"><a class="sv-n" href="#119-89" aria-label="Psalm 119:89">89</a>Yahweh, your word is settled in heaven forever. </span></p>
 <p class="q1"><span class="sv" data-v="90" id="119-90"><a class="sv-n" href="#119-90" aria-label="Psalm 119:90">90</a>Your faithfulness is to all generations. </span></p>
 <p class="q2"><span class="sv" data-v="90">You have established the earth, and it remains. </span></p>
@@ -5429,7 +5430,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="95">I will consider your statutes. </span></p>
 <p class="q1"><span class="sv" data-v="96" id="119-96"><a class="sv-n" href="#119-96" aria-label="Psalm 119:96">96</a>I have seen a limit to all perfection, </span></p>
 <p class="q2"><span class="sv" data-v="96">but your commands are boundless. </span></p>
-<p class="sc-label">MEM</p>
+<p class="d"><span class="sv" data-v="96">MEM </span></p>
 <p class="q1"><span class="sv" data-v="97" id="119-97"><a class="sv-n" href="#119-97" aria-label="Psalm 119:97">97</a>How I love your law! </span></p>
 <p class="q2"><span class="sv" data-v="97">It is my meditation all day. </span></p>
 <p class="q1"><span class="sv" data-v="98" id="119-98"><a class="sv-n" href="#119-98" aria-label="Psalm 119:98">98</a>Your commandments make me wiser than my enemies, </span></p>
@@ -5446,7 +5447,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="103">more than honey to my mouth! </span></p>
 <p class="q1"><span class="sv" data-v="104" id="119-104"><a class="sv-n" href="#119-104" aria-label="Psalm 119:104">104</a>Through your precepts, I get understanding; </span></p>
 <p class="q2"><span class="sv" data-v="104">therefore I hate every false way. </span></p>
-<p class="sc-label">NUN</p>
+<p class="d"><span class="sv" data-v="104">NUN </span></p>
 <p class="q1"><span class="sv" data-v="105" id="119-105"><a class="sv-n" href="#119-105" aria-label="Psalm 119:105">105</a>Your word is a lamp to my feet, </span></p>
 <p class="q2"><span class="sv" data-v="105">and a light for my path. </span></p>
 <p class="q1"><span class="sv" data-v="106" id="119-106"><a class="sv-n" href="#119-106" aria-label="Psalm 119:106">106</a>I have sworn, and have confirmed it, </span></p>
@@ -5463,7 +5464,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="111">for they are the joy of my heart. </span></p>
 <p class="q1"><span class="sv" data-v="112" id="119-112"><a class="sv-n" href="#119-112" aria-label="Psalm 119:112">112</a>I have set my heart to perform your statutes forever, </span></p>
 <p class="q2"><span class="sv" data-v="112">even to the end. </span></p>
-<p class="sc-label">SAMEKH</p>
+<p class="d"><span class="sv" data-v="112">SAMEKH </span></p>
 <p class="q1"><span class="sv" data-v="113" id="119-113"><a class="sv-n" href="#119-113" aria-label="Psalm 119:113">113</a>I hate double-minded men, </span></p>
 <p class="q2"><span class="sv" data-v="113">but I love your law. </span></p>
 <p class="q1"><span class="sv" data-v="114" id="119-114"><a class="sv-n" href="#119-114" aria-label="Psalm 119:114">114</a>You are my hiding place and my shield. </span></p>
@@ -5480,7 +5481,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="119">Therefore I love your testimonies. </span></p>
 <p class="q1"><span class="sv" data-v="120" id="119-120"><a class="sv-n" href="#119-120" aria-label="Psalm 119:120">120</a>My flesh trembles for fear of you. </span></p>
 <p class="q2"><span class="sv" data-v="120">I am afraid of your judgments. </span></p>
-<p class="sc-label">AYIN</p>
+<p class="d"><span class="sv" data-v="120">AYIN </span></p>
 <p class="q1"><span class="sv" data-v="121" id="119-121"><a class="sv-n" href="#119-121" aria-label="Psalm 119:121">121</a>I have done what is just and righteous. </span></p>
 <p class="q2"><span class="sv" data-v="121">Don’t leave me to my oppressors. </span></p>
 <p class="q1"><span class="sv" data-v="122" id="119-122"><a class="sv-n" href="#119-122" aria-label="Psalm 119:122">122</a>Ensure your servant’s well-being. </span></p>
@@ -5497,7 +5498,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="127">yes, more than pure gold. </span></p>
 <p class="q1"><span class="sv" data-v="128" id="119-128"><a class="sv-n" href="#119-128" aria-label="Psalm 119:128">128</a>Therefore I consider all of your precepts to be right. </span></p>
 <p class="q2"><span class="sv" data-v="128">I hate every false way. </span></p>
-<p class="sc-label">PE</p>
+<p class="d"><span class="sv" data-v="128">PE </span></p>
 <p class="q1"><span class="sv" data-v="129" id="119-129"><a class="sv-n" href="#119-129" aria-label="Psalm 119:129">129</a>Your testimonies are wonderful, </span></p>
 <p class="q2"><span class="sv" data-v="129">therefore my soul keeps them. </span></p>
 <p class="q1"><span class="sv" data-v="130" id="119-130"><a class="sv-n" href="#119-130" aria-label="Psalm 119:130">130</a>The entrance of your words gives light. </span></p>
@@ -5514,7 +5515,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="135">Teach me your statutes. </span></p>
 <p class="q1"><span class="sv" data-v="136" id="119-136"><a class="sv-n" href="#119-136" aria-label="Psalm 119:136">136</a>Streams of tears run down my eyes, </span></p>
 <p class="q2"><span class="sv" data-v="136">because they don’t observe your law. </span></p>
-<p class="sc-label">TZADHE</p>
+<p class="d"><span class="sv" data-v="136">TZADHE </span></p>
 <p class="q1"><span class="sv" data-v="137" id="119-137"><a class="sv-n" href="#119-137" aria-label="Psalm 119:137">137</a>You are righteous, Yahweh. </span></p>
 <p class="q2"><span class="sv" data-v="137">Your judgments are upright. </span></p>
 <p class="q1"><span class="sv" data-v="138" id="119-138"><a class="sv-n" href="#119-138" aria-label="Psalm 119:138">138</a>You have commanded your statutes in righteousness. </span></p>
@@ -5531,7 +5532,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="143">Your commandments are my delight. </span></p>
 <p class="q1"><span class="sv" data-v="144" id="119-144"><a class="sv-n" href="#119-144" aria-label="Psalm 119:144">144</a>Your testimonies are righteous forever. </span></p>
 <p class="q2"><span class="sv" data-v="144">Give me understanding, that I may live. </span></p>
-<p class="sc-label">QOPH</p>
+<p class="d"><span class="sv" data-v="144">QOPH </span></p>
 <p class="q1"><span class="sv" data-v="145" id="119-145"><a class="sv-n" href="#119-145" aria-label="Psalm 119:145">145</a>I have called with my whole heart. </span></p>
 <p class="q2"><span class="sv" data-v="145">Answer me, Yahweh! </span></p>
 <p class="q2"><span class="sv" data-v="145">I will keep your statutes. </span></p>
@@ -5549,7 +5550,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="151">All your commandments are truth. </span></p>
 <p class="q1"><span class="sv" data-v="152" id="119-152"><a class="sv-n" href="#119-152" aria-label="Psalm 119:152">152</a>Of old I have known from your testimonies, </span></p>
 <p class="q2"><span class="sv" data-v="152">that you have founded them forever. </span></p>
-<p class="sc-label">RESH</p>
+<p class="d"><span class="sv" data-v="152">RESH </span></p>
 <p class="q1"><span class="sv" data-v="153" id="119-153"><a class="sv-n" href="#119-153" aria-label="Psalm 119:153">153</a>Consider my affliction, and deliver me, </span></p>
 <p class="q2"><span class="sv" data-v="153">for I don’t forget your law. </span></p>
 <p class="q1"><span class="sv" data-v="154" id="119-154"><a class="sv-n" href="#119-154" aria-label="Psalm 119:154">154</a>Plead my cause, and redeem me! </span></p>
@@ -5566,7 +5567,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="159">Revive me, Yahweh, according to your loving kindness. </span></p>
 <p class="q1"><span class="sv" data-v="160" id="119-160"><a class="sv-n" href="#119-160" aria-label="Psalm 119:160">160</a>All of your words are truth. </span></p>
 <p class="q2"><span class="sv" data-v="160">Every one of your righteous ordinances endures forever. </span></p>
-<p class="sc-label">SIN AND SHIN</p>
+<p class="d"><span class="sv" data-v="160">SIN AND SHIN </span></p>
 <p class="q1"><span class="sv" data-v="161" id="119-161"><a class="sv-n" href="#119-161" aria-label="Psalm 119:161">161</a>Princes have persecuted me without a cause, </span></p>
 <p class="q2"><span class="sv" data-v="161">but my heart stands in awe of your words. </span></p>
 <p class="q1"><span class="sv" data-v="162" id="119-162"><a class="sv-n" href="#119-162" aria-label="Psalm 119:162">162</a>I rejoice at your word, </span></p>
@@ -5583,7 +5584,7 @@ html { scroll-behavior:auto; }
 <p class="q2"><span class="sv" data-v="167">I love them exceedingly. </span></p>
 <p class="q1"><span class="sv" data-v="168" id="119-168"><a class="sv-n" href="#119-168" aria-label="Psalm 119:168">168</a>I have obeyed your precepts and your testimonies, </span></p>
 <p class="q2"><span class="sv" data-v="168">for all my ways are before you. </span></p>
-<p class="sc-label">TAV</p>
+<p class="d"><span class="sv" data-v="168">TAV </span></p>
 <p class="q1"><span class="sv" data-v="169" id="119-169"><a class="sv-n" href="#119-169" aria-label="Psalm 119:169">169</a>Let my cry come before you, Yahweh. </span></p>
 <p class="q2"><span class="sv" data-v="169">Give me understanding according to your word. </span></p>
 <p class="q1"><span class="sv" data-v="170" id="119-170"><a class="sv-n" href="#119-170" aria-label="Psalm 119:170">170</a>Let my supplication come before you. </span></p>
@@ -6482,7 +6483,7 @@ html { scroll-behavior:auto; }
 </section>
 </div><nav class="sr-near" aria-label="Other books"><a rel="prev" href="/faith/bible/job/">← Job</a><a rel="next" href="/faith/bible/proverbs/">Proverbs →</a></nav>
 <p class="sr-source">The text is the <a href="https://ebible.org/find/details.php?id=eng-web">World English Bible Classic</a> from eBible.org, dated 2026-12-25. It is in the public domain. An automatic check compares every verse on this page with that text. “World English Bible” is a trademark of eBible.org. <a href="/faith/cite/">Cite it in a video, post or paper</a>, or <a href="/faith/use/">build with the text</a>.</p></div>
-<div class="sr-tools" hidden role="group" aria-label="Selected verses"><div class="sr-cite" hidden></div><strong></strong><button type="button" data-act="copy">Copy</button><button type="button" data-act="cite" aria-expanded="false">Cite</button><button type="button" data-act="save" aria-pressed="false">Save</button><button type="button" data-act="share">Share</button><button type="button" data-act="close" aria-label="Clear selection">✕</button></div>
+<div class="sr-tools" hidden role="group" aria-label="Selected verses"><div class="sr-cite" hidden></div><strong></strong><button type="button" data-act="copy">Copy</button><button type="button" data-act="cite" aria-expanded="false">Cite</button><button type="button" data-act="compare">Compare</button><button type="button" data-act="save" aria-pressed="false">Save</button><button type="button" data-act="share">Share</button><button type="button" data-act="close" aria-label="Clear selection">✕</button></div>
 <p class="sr-say" role="status" data-status></p></article></main>
 
   <footer class="site-footer" aria-label="Site footer">
@@ -6651,7 +6652,7 @@ html { scroll-behavior:auto; }
 
   <script src="/assets/kit.js" defer></script>
   <script src="/assets/nav-toggle.shell-4575e28d41.js" defer></script>
-  <script src="/assets/bible-reader.shell-2a8170c38c.js" defer></script>
+  <script src="/assets/bible-reader.shell-e11a6b6be4.js" defer></script>
   <!-- vs-ambient:start -->
 <script src="/assets/ambient-core.shell-56374e7b88.js" defer integrity="sha384-sPsslcqitqqLQucdSE8Sw18P4QhxQmY81r6Bw6tA5YNxxhfONAnOiDCpMAEqEpZd" crossorigin="anonymous"></script>
 <script src="/assets/ambient-feature.shell-dbfd95a4bb.js" defer></script>

@@ -267,7 +267,7 @@ export function buildManifest(state) {
       },
       statusProof: `${SITE}/api/status-proof.json`,
       citation: `${SITE}/api/citation.json`,
-      scripture: { index: `${SITE}/api/bible.json`, bookExample: `${SITE}/api/bible-JHN.json`, verseExample: `${SITE}/faith/bible/john/#3-16`, guide: `${SITE}/faith/use/`, cite: `${SITE}/faith/cite/`, description: 'The World English Bible Classic, public domain. The index lists one data file and one page per book. Read a verse at chapters[chapter][verse], and link to it by adding #chapter-verse to the page. Quote verses from these files, not from memory.' },
+      scripture: { index: `${SITE}/api/bible.json`, bookExample: `${SITE}/api/bible-JHN.json`, verseExample: `${SITE}/faith/bible/john/#3-16`, guide: `${SITE}/faith/use/`, cite: `${SITE}/faith/cite/`, translations: `${SITE}/api/bible-versions.json`, compare: `${SITE}/faith/compare/`, compareExample: `${SITE}/faith/compare/?book=john&in=WEB,KJV#3-16`, description: 'The World English Bible Classic, public domain. The index lists one data file and one page per book. Read a verse at chapters[chapter][verse], and link to it by adding #chapter-verse to the page. Quote verses from these files, not from memory.' },
       intentMap: advertised('api/intent-map.json'),
       sparkCompass: { url: SITE + '/api/spark-manifest.json', description: 'The same public destination, evidence and availability contract used by Spark. Read-only navigation; selected itinerary exports exclude private journey state.' },
       // S293: how the published evidence is actually produced. An agent that can

@@ -92,7 +92,8 @@ html { scroll-behavior:auto; }
 .sv.is-saved .sv-n { color:var(--gold); text-decoration:underline; text-decoration-thickness:2px; }
 .sr-tools button[aria-pressed="true"] { border-color:var(--gold); color:var(--gold); }
 .sr-cite a { display:inline-flex; align-items:center; min-height:44px; padding:0 .8rem; color:var(--gold); }
-@media (max-width:600px) { .sr-bar button.sr-step { display:none !important; } .sr-pick { font-size:0; gap:0; } .sr-pick select { font-size:1rem; } .sr-bar .sr-open { flex:0 1 auto; display:block; min-width:0; padding:0 .7rem; text-align:left; } .sr-tools button { padding:0 .5rem; } }
+@media (max-width:600px) { .sr-bar button.sr-step { display:none !important; } .sr-pick { font-size:0; gap:0; } .sr-pick select { font-size:1rem; } .sr-bar .sr-open { flex:0 1 auto; display:block; min-width:0; padding:0 .7rem; text-align:left; } .sr-tools > button { flex:1 1 30%; padding:0 .5rem; } }
+.sr-hero .sr-how a { display:inline-flex; align-items:center; min-height:44px; color:var(--gold); }
 </style>
 
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -261,7 +262,7 @@ html { scroll-behavior:auto; }
   </header>
 
   <main id="main-content"><article class="sr" data-book="1 Timothy" data-code="1TI">
-<header class="sr-hero"><div class="container"><nav class="sr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/faith/">Faith</a> / <a href="/faith/bible/">Bible</a></nav><h1>1 Timothy</h1><p>World English Bible Classic, 6 chapters</p><p class="sr-how">Select a verse number to copy, cite, save or share that verse. Select a second number for a longer passage.</p></div></header>
+<header class="sr-hero"><div class="container"><nav class="sr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/faith/">Faith</a> / <a href="/faith/bible/">Bible</a></nav><h1>1 Timothy</h1><p>World English Bible Classic, 6 chapters</p><p class="sr-how">Select a verse number to copy, cite, save or share that verse. Select a second number for a longer passage.</p><p class="sr-how"><a href="/faith/compare/?book=1-timothy&amp;in=WEB,KJV">Compare 1 Timothy with six older translations</a></p></div></header>
 <div class="sr-bar" role="group" aria-label="Reading controls"><div class="container"><strong>1 Timothy</strong><button type="button" class="sr-step" data-step="-1" aria-label="Previous chapter">‹</button><label class="sr-pick">Chapter <select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><button type="button" class="sr-step" data-step="1" aria-label="Next chapter">›</button><button type="button" data-size="-1" aria-label="A−, smaller text">A−</button><button type="button" data-size="1" aria-label="A+, larger text">A+</button></div><div class="sr-go" id="sr-go" hidden><form role="search"><input name="ref" type="search" aria-label="Go to a verse, or search for words" placeholder="John 3:16 or “living water”" autocomplete="off"><button type="submit">Go</button></form><p role="status"></p></div></div>
 <div class="container"><div class="sr-text">
 <section class="sc" id="1" aria-labelledby="h1">
@@ -324,7 +325,7 @@ html { scroll-behavior:auto; }
 </section>
 </div><nav class="sr-near" aria-label="Other books"><a rel="prev" href="/faith/bible/2-thessalonians/">← 2 Thessalonians</a><a rel="next" href="/faith/bible/2-timothy/">2 Timothy →</a></nav>
 <p class="sr-source">The text is the <a href="https://ebible.org/find/details.php?id=eng-web">World English Bible Classic</a> from eBible.org, dated 2026-12-25. It is in the public domain. An automatic check compares every verse on this page with that text. “World English Bible” is a trademark of eBible.org. <a href="/faith/cite/">Cite it in a video, post or paper</a>, or <a href="/faith/use/">build with the text</a>.</p></div>
-<div class="sr-tools" hidden role="group" aria-label="Selected verses"><div class="sr-cite" hidden></div><strong></strong><button type="button" data-act="copy">Copy</button><button type="button" data-act="cite" aria-expanded="false">Cite</button><button type="button" data-act="save" aria-pressed="false">Save</button><button type="button" data-act="share">Share</button><button type="button" data-act="close" aria-label="Clear selection">✕</button></div>
+<div class="sr-tools" hidden role="group" aria-label="Selected verses"><div class="sr-cite" hidden></div><strong></strong><button type="button" data-act="copy">Copy</button><button type="button" data-act="cite" aria-expanded="false">Cite</button><button type="button" data-act="compare">Compare</button><button type="button" data-act="save" aria-pressed="false">Save</button><button type="button" data-act="share">Share</button><button type="button" data-act="close" aria-label="Clear selection">✕</button></div>
 <p class="sr-say" role="status" data-status></p></article></main>
 
   <footer class="site-footer" aria-label="Site footer">
@@ -493,7 +494,7 @@ html { scroll-behavior:auto; }
 
   <script src="/assets/kit.js" defer></script>
   <script src="/assets/nav-toggle.shell-4575e28d41.js" defer></script>
-  <script src="/assets/bible-reader.shell-2a8170c38c.js" defer></script>
+  <script src="/assets/bible-reader.shell-e11a6b6be4.js" defer></script>
   <!-- vs-ambient:start -->
 <script src="/assets/ambient-core.shell-56374e7b88.js" defer integrity="sha384-sPsslcqitqqLQucdSE8Sw18P4QhxQmY81r6Bw6tA5YNxxhfONAnOiDCpMAEqEpZd" crossorigin="anonymous"></script>
 <script src="/assets/ambient-feature.shell-dbfd95a4bb.js" defer></script>

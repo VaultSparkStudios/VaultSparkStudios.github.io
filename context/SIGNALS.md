@@ -1,5 +1,5 @@
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
-║  ⚠  Tests         Source UNVERIFIED: 173/570 steps; 1 failed;…   ║
+║  ⚠  Tests         Source UNVERIFIED: 582/582 steps (changed…     ║
 ║  ✓  Velocity      5   ·  Debt: →                                 ║
 ║  ⚠  Runway        UNRECOGNISED — no runway measure in the…       ║
 ║  ✓  Context age   2d                                             ║
@@ -11,7 +11,7 @@
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
-║  ✓  Revenue sig.  1d old (2026-12-31)                            ║
+║  ✓  Revenue sig.  2d old (2026-12-31)                            ║
 ║  ⚠  Deploy gaps   UNMEASURED — never generated; run: node…       ║
 ║  ⛔  Doctor        13/17 (76%)  ·  2 failing                      ║
 ║  ✓  Codex trust   trusted project active                         ║

@@ -8,7 +8,11 @@ const HEADING = new Set(['ms', 'ms1', 'ms2', 'mr', 's', 's1', 's2', 'r', 'sr', ]
 const INLINE = new Set(['w', 'wh', 'wg', 'add', 'nd', 'qs', 'bk', 'tl', 'sc', 'it', 'bd', 'em', 'k', 'pn', 'ord', 'qt', 'sig', 'dc']);
 const NOTE_TEXT = new Set(['ft', 'fq', 'fqa', 'fl', 'fk', 'fw', 'fp', 'xt', 'xq', 'xta', 'xk']);
 
-export function parseUsfm(source, { book }) {
+/**
+ * absent: verses ("23:14") this translation leaves out, so the numbers skip them. Any other gap stops the build.
+ * labels: extra markers this publisher uses for the Hebrew letters of an acrostic.
+ */
+export function parseUsfm(source, { book, absent = [], labels = [] }) {
   const chapters = [], headings = [];
   let chapter = null, block = null, verse = null, jesus = false, note = null, line = null, want = null;
   const where = () => `${book} ${chapter?.chapter ?? 0}:${verse ?? 0}`;
@@ -44,6 +48,7 @@ export function parseUsfm(source, { book }) {
           if (n !== chapters.length + 1) stop(`chapter ${chapters.length + 1} is missing or out of order`);
           chapter = { book, chapter: n, verses: 0, title: null, blocks: [], notes: [] }; chapters.push(chapter); block = null; verse = null;
         } else {
+          while (absent.includes(`${chapter.chapter}:${chapter.verses + 1}`) && n > chapter.verses + 1) chapter.verses++;
           if (n !== chapter.verses + 1) stop(`verse ${chapter.verses + 1} is missing or out of order (found ${n})`);
           verse = n; chapter.verses = n; block.items.push({ kind: 'verse', verse });
         }
@@ -84,8 +89,10 @@ export function parseUsfm(source, { book }) {
     if (jesus && name === 'c') stop('wj is still open at the end of a chapter');
     if (name === 'c') want = 'c';
     else if (ABOUT_BOOK.has(name)) { block = null; line = { kind: 'about', text: '' }; }
-    else if (name === 'sp' || name === 'qa' || (name === 'd' && chapter?.verses)) { if (!chapter) stop('label before chapter 1'); block = null; line = { kind: 'label', text: '' }; }
+    else if (name === 'sp' || name === 'qa' || labels.includes(name)) { if (!chapter) stop('label before chapter 1'); block = null; line = { kind: 'label', text: '' }; }
     else if (HEADING.has(name)) { block = null; line = { kind: 'heading', style: name, text: '' }; }
+    // After the last verse this marker holds closing words, as in Habakkuk 3:19. They belong to that verse.
+    else if (name === 'd' && chapter?.verses) { block = { style: 'd', items: [] }; chapter.blocks.push(block); }
     else if (name === 'd') { if (!chapter) stop('a title before chapter 1'); block = null; line = { kind: 'title', text: '' }; }
     else if (name === 'b') { if (!chapter) stop('space before chapter 1'); block = null; chapter.gap = true; }
     else if (PARAGRAPH.has(name)) {
@@ -105,10 +112,10 @@ export function parseUsfm(source, { book }) {
 }
 
 /** A second reading that shares no code with the parser: cut the notes, drop the markers, split at verses. */
-export function readPlainly(source) {
+export function readPlainly(source, { labels = [] } = {}) {
   const out = {};
   const text = source.replace(/\\f .*?\\f\*/gs, '').replace(/\\x .*?\\x\*/gs, '').replace(/\|strong="[^"]*"/g, '')
-    .split(/\r?\n/).filter(l => !/^\\(id|ide|h|toc\d|mt\d?|ms\d|sp|d|cl|cp|rem|s\d?|r|ip|is\d|b|usfm)\b/.test(l)).join('\n');
+    .split(/\r?\n/).filter(l => !labels.some(m => l.startsWith(`\\${m} `)) && !/^\\(id|ide|h|toc\d|mt\d?|ms\d|sp|cl|cp|rem|s\d?|r|ip|is\d|b|usfm)\b/.test(l)).join('\n');
   for (const [i, part] of text.split(/\\c (?=\d)/).slice(1).entries()) {
     const c = parseInt(part, 10); if (c !== i + 1) throw new Error('chapter order');
     for (const v of part.split(/\\v (?=\d)/).slice(1)) { const n = v.match(/^\d+/)[0]; out[`${c}:${n}`] = v.slice(n.length).replace(/\\\+?[a-z]+\d*\*/g, '').replace(/\\\+?[a-z]+\d*[ \n]?/g, m => (/^\\(q|p|m|li|pi|nb|mi|pc)\d*/.test(m) && !/^\\(qs|pn)/.test(m) ? ' ' : '')).replace(/\s+/g, ' ').trim(); }

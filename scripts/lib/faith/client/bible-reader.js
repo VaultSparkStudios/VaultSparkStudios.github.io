@@ -78,7 +78,7 @@
     var action = event.target.closest('[data-act]');
     if (!action || !at) return;
     var act = action.dataset.act;
-    if (act !== 'close' && act !== 'share' && wordless()) return;
+    if (act !== 'close' && act !== 'share' && act !== 'compare' && wordless()) return;
     if (act === 'save') {
       var mine = savedNow(), list = saved().filter(function (s) { return s !== mine && !(mine && same(s, mine)); });
       if (!mine) list.unshift({ code: code, c: at.c, from: at.from, to: at.to, text: text(at) });
@@ -88,6 +88,7 @@
     }
     if (act === 'copy') copy(text(at) + '\n' + reference(at) + ', World English Bible Classic\n' + link(at), 'Copied');
     if (act === 'share') { if (navigator.share) navigator.share({ title: reference(at), text: text(at), url: link(at) }).catch(function () { /* closed by the reader */ }); else copy(link(at), 'Link copied'); }
+    if (act === 'compare') { location.href = '/faith/compare/?ref=' + encodeURIComponent(reference(at).replace('–', '-')); return; }
     if (act === 'close') choose(null);
     if (act === 'cite') {
       citeBox.hidden = !citeBox.hidden; action.setAttribute('aria-expanded', String(!citeBox.hidden));

@@ -92,7 +92,8 @@ html { scroll-behavior:auto; }
 .sv.is-saved .sv-n { color:var(--gold); text-decoration:underline; text-decoration-thickness:2px; }
 .sr-tools button[aria-pressed="true"] { border-color:var(--gold); color:var(--gold); }
 .sr-cite a { display:inline-flex; align-items:center; min-height:44px; padding:0 .8rem; color:var(--gold); }
-@media (max-width:600px) { .sr-bar button.sr-step { display:none !important; } .sr-pick { font-size:0; gap:0; } .sr-pick select { font-size:1rem; } .sr-bar .sr-open { flex:0 1 auto; display:block; min-width:0; padding:0 .7rem; text-align:left; } .sr-tools button { padding:0 .5rem; } }
+@media (max-width:600px) { .sr-bar button.sr-step { display:none !important; } .sr-pick { font-size:0; gap:0; } .sr-pick select { font-size:1rem; } .sr-bar .sr-open { flex:0 1 auto; display:block; min-width:0; padding:0 .7rem; text-align:left; } .sr-tools > button { flex:1 1 30%; padding:0 .5rem; } }
+.sr-hero .sr-how a { display:inline-flex; align-items:center; min-height:44px; color:var(--gold); }
 </style>
 
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -261,7 +262,7 @@ html { scroll-behavior:auto; }
   </header>
 
   <main id="main-content"><article class="sr" data-book="Numbers" data-code="NUM">
-<header class="sr-hero"><div class="container"><nav class="sr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/faith/">Faith</a> / <a href="/faith/bible/">Bible</a></nav><h1>Numbers</h1><p>World English Bible Classic, 36 chapters</p><p class="sr-how">Select a verse number to copy, cite, save or share that verse. Select a second number for a longer passage.</p></div></header>
+<header class="sr-hero"><div class="container"><nav class="sr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/faith/">Faith</a> / <a href="/faith/bible/">Bible</a></nav><h1>Numbers</h1><p>World English Bible Classic, 36 chapters</p><p class="sr-how">Select a verse number to copy, cite, save or share that verse. Select a second number for a longer passage.</p><p class="sr-how"><a href="/faith/compare/?book=numbers&amp;in=WEB,KJV">Compare Numbers with six older translations</a></p></div></header>
 <div class="sr-bar" role="group" aria-label="Reading controls"><div class="container"><strong>Numbers</strong><button type="button" class="sr-step" data-step="-1" aria-label="Previous chapter">‹</button><label class="sr-pick">Chapter <select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option></select></label><button type="button" class="sr-step" data-step="1" aria-label="Next chapter">›</button><button type="button" data-size="-1" aria-label="A−, smaller text">A−</button><button type="button" data-size="1" aria-label="A+, larger text">A+</button></div><div class="sr-go" id="sr-go" hidden><form role="search"><input name="ref" type="search" aria-label="Go to a verse, or search for words" placeholder="John 3:16 or “living water”" autocomplete="off"><button type="submit">Go</button></form><p role="status"></p></div></div>
 <div class="container"><div class="sr-text">
 <section class="sc" id="1" aria-labelledby="h1">
@@ -1020,7 +1021,7 @@ html { scroll-behavior:auto; }
 </section>
 </div><nav class="sr-near" aria-label="Other books"><a rel="prev" href="/faith/bible/leviticus/">← Leviticus</a><a rel="next" href="/faith/bible/deuteronomy/">Deuteronomy →</a></nav>
 <p class="sr-source">The text is the <a href="https://ebible.org/find/details.php?id=eng-web">World English Bible Classic</a> from eBible.org, dated 2026-12-25. It is in the public domain. An automatic check compares every verse on this page with that text. “World English Bible” is a trademark of eBible.org. <a href="/faith/cite/">Cite it in a video, post or paper</a>, or <a href="/faith/use/">build with the text</a>.</p></div>
-<div class="sr-tools" hidden role="group" aria-label="Selected verses"><div class="sr-cite" hidden></div><strong></strong><button type="button" data-act="copy">Copy</button><button type="button" data-act="cite" aria-expanded="false">Cite</button><button type="button" data-act="save" aria-pressed="false">Save</button><button type="button" data-act="share">Share</button><button type="button" data-act="close" aria-label="Clear selection">✕</button></div>
+<div class="sr-tools" hidden role="group" aria-label="Selected verses"><div class="sr-cite" hidden></div><strong></strong><button type="button" data-act="copy">Copy</button><button type="button" data-act="cite" aria-expanded="false">Cite</button><button type="button" data-act="compare">Compare</button><button type="button" data-act="save" aria-pressed="false">Save</button><button type="button" data-act="share">Share</button><button type="button" data-act="close" aria-label="Clear selection">✕</button></div>
 <p class="sr-say" role="status" data-status></p></article></main>
 
   <footer class="site-footer" aria-label="Site footer">
@@ -1189,7 +1190,7 @@ html { scroll-behavior:auto; }
 
   <script src="/assets/kit.js" defer></script>
   <script src="/assets/nav-toggle.shell-4575e28d41.js" defer></script>
-  <script src="/assets/bible-reader.shell-2a8170c38c.js" defer></script>
+  <script src="/assets/bible-reader.shell-e11a6b6be4.js" defer></script>
   <!-- vs-ambient:start -->
 <script src="/assets/ambient-core.shell-56374e7b88.js" defer integrity="sha384-sPsslcqitqqLQucdSE8Sw18P4QhxQmY81r6Bw6tA5YNxxhfONAnOiDCpMAEqEpZd" crossorigin="anonymous"></script>
 <script src="/assets/ambient-feature.shell-dbfd95a4bb.js" defer></script>

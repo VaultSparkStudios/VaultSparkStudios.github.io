@@ -3,7 +3,7 @@
  * Draw the preview image people see when a Faith link is shared: one per book,
  * and one for the section. The book's own tower is lit in the skyline.
  *
- * Usage: node scripts/build-faith-cards.mjs      writes assets/faith/og-faith*.png
+ * Usage: node scripts/build-faith-cards.mjs [name …]      writes assets/faith/og-faith*.png, or only the ones named
  * Run it only when the design or the book list changes; the images are committed.
  */
 import fs from 'node:fs';
@@ -21,11 +21,15 @@ small{position:absolute;left:44px;top:34px;font:700 24px system-ui,sans-serif;co
 div{position:absolute;left:36px;right:36px;bottom:0;height:270px;display:flex;align-items:flex-end;gap:4px}i{flex:1;background:linear-gradient(#2b2438,#10162b 40%);border-top:3px solid rgba(255,214,130,.55)}i.on{background:#ffd36a;border-color:#fff3d0;box-shadow:0 0 44px 8px rgba(255,211,106,.75)}
 </style><small>VaultSpark Studios · Faith</small><h1>${title}</h1><p>${line}</p><div>${BOOKS.map(b => `<i class="${b === lit ? 'on' : ''}" style="height:${(Math.sqrt(b.chapters / 150) * 100).toFixed(1)}%"></i>`).join('')}</div>`;
 
+const only = process.argv.slice(2);
 fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch(), tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 let bytes = 0;
 for (const [file, title, line, lit] of [['og-faith', 'Read the Bible', 'All 66 books. Every verse has its own link.', null],
-  ...BOOKS.map(b => [`og-faith-${b.slug}`, b.name, `World English Bible Classic · ${b.chapters} ${b.chapters === 1 ? 'chapter' : 'chapters'}`, b])]) {
+  ['og-faith-compare', 'Compare versions', 'Seven translations, word for word, side by side', null],
+  ['og-faith-topics', 'Verses by topic', 'Worry, grief, hope, love and more', null],
+  ['og-faith-versions', 'Bible versions', 'Seven public domain translations, and how to choose', null],
+  ...BOOKS.map(b => [`og-faith-${b.slug}`, b.name, `World English Bible Classic · ${b.chapters} ${b.chapters === 1 ? 'chapter' : 'chapters'}`, b])].filter(([name]) => !only.length || only.includes(name))) {
   await tab.setContent(page(title, line, lit));
   const info = await sharp(await tab.screenshot()).png({ palette: true, colours: 128, dither: 0.6, effort: 8 }).toFile(path.join(OUT, `${file}.png`));
   bytes += info.size;

@@ -62,4 +62,5 @@ html { scroll-behavior:auto; }
 .sv.is-saved .sv-n { color:var(--gold); text-decoration:underline; text-decoration-thickness:2px; }
 .sr-tools button[aria-pressed="true"] { border-color:var(--gold); color:var(--gold); }
 .sr-cite a { display:inline-flex; align-items:center; min-height:44px; padding:0 .8rem; color:var(--gold); }
-@media (max-width:600px) { .sr-bar button.sr-step { display:none !important; } .sr-pick { font-size:0; gap:0; } .sr-pick select { font-size:1rem; } .sr-bar .sr-open { flex:0 1 auto; display:block; min-width:0; padding:0 .7rem; text-align:left; } .sr-tools button { padding:0 .5rem; } }
+@media (max-width:600px) { .sr-bar button.sr-step { display:none !important; } .sr-pick { font-size:0; gap:0; } .sr-pick select { font-size:1rem; } .sr-bar .sr-open { flex:0 1 auto; display:block; min-width:0; padding:0 .7rem; text-align:left; } .sr-tools > button { flex:1 1 30%; padding:0 .5rem; } }
+.sr-hero .sr-how a { display:inline-flex; align-items:center; min-height:44px; color:var(--gold); }

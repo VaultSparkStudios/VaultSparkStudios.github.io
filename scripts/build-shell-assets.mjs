@@ -16,6 +16,7 @@ const SHELL_ASSETS = [
   { key: 'studioPagesStyle', source: 'assets/studio-pages.css', stem: 'studio-pages.shell', attribute: 'href' },
   { key: 'bibleReader', source: 'assets/bible-reader.js', stem: 'bible-reader.shell', attribute: 'src' },
   { key: 'faithPage', source: 'assets/faith-page.js', stem: 'faith-page.shell', attribute: 'src' },
+  { key: 'faithCompare', source: 'assets/faith-compare.js', stem: 'faith-compare.shell', attribute: 'src' },
   { key: 'faithTools', source: 'assets/faith-tools.js', stem: 'faith-tools.shell', attribute: 'src' },
   { key: 'contentReport', source: 'assets/report-content.js', stem: 'report-content.shell', attribute: 'src' },
   { key: 'projectWaitlist', source: 'assets/notify-me.js', stem: 'notify-me.shell', attribute: 'src' },

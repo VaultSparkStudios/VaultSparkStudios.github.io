@@ -110,25 +110,25 @@ function parseReference(text) {
 const addressOf = ref => `/faith/bible/${ref.book.slug}/${ref.chapter ? '#' + ref.chapter + (ref.verse ? '-' + ref.verse + (ref.last > ref.verse ? '-' + ref.last : '') : '') : ''}`;
 
 /** Ready-to-paste citations. The page address is the only thing that is ours. */
-function citations({ reference, url, accessed }) {
+function citations({ reference, url, accessed, name = 'World English Bible Classic', code = 'WEB' }) {
   const day = new Date(accessed + 'T00:00:00Z'), show = o => day.toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
   const long = show({ month: 'long', day: 'numeric', year: 'numeric' });
   return {
-    plain: `${reference}, World English Bible Classic, ${url}`,
-    MLA: `World English Bible Classic. eBible.org. VaultSpark Studios, ${url}. Accessed ${day.getUTCDate()} ${['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'][day.getUTCMonth()]} ${day.getUTCFullYear()}. ${reference}.`,
-    APA: `World English Bible Classic. (n.d.). eBible.org. Retrieved ${long}, from ${url} (${reference})`,
-    Chicago: `${reference} (World English Bible Classic), accessed ${long}, ${url}.`,
-    BibTeX: `@misc{web-classic,\n  title = {World English Bible Classic},\n  publisher = {eBible.org},\n  note = {${reference}. Accessed ${accessed}},\n  url = {${url}}\n}`,
+    plain: `${reference}, ${name}, ${url}`,
+    MLA: `${name}. eBible.org. VaultSpark Studios, ${url}. Accessed ${day.getUTCDate()} ${['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'][day.getUTCMonth()]} ${day.getUTCFullYear()}. ${reference}.`,
+    APA: `${name}. (n.d.). eBible.org. Retrieved ${long}, from ${url} (${reference})`,
+    Chicago: `${reference} (${name}), accessed ${long}, ${url}.`,
+    BibTeX: `@misc{${code === 'WEB' ? 'web-classic' : code.toLowerCase()},\n  title = {${name}},\n  publisher = {eBible.org},\n  note = {${reference}. Accessed ${accessed}},\n  url = {${url}}\n}`,
   };
 }
 
 /** Credit lines for the places people quote Scripture, in the order a creator is likely to need them. */
-function credits({ reference, url }) {
+function credits({ reference, url, name = 'World English Bible Classic' }) {
   return {
-    'Video or podcast description': `Scripture: ${reference}, World English Bible Classic (public domain). Read along: ${url}`,
-    'On screen': `${reference} · World English Bible Classic`,
-    'Social post': `${reference} (World English Bible Classic) ${url}`,
-    'Slide, print or book': `${reference}, World English Bible Classic (public domain), ${url}`,
+    'Video or podcast description': `Scripture: ${reference}, ${name} (public domain). Read along: ${url}`,
+    'On screen': `${reference} · ${name}`,
+    'Social post': `${reference} (${name}) ${url}`,
+    'Slide, print or book': `${reference}, ${name} (public domain), ${url}`,
   };
 }
 

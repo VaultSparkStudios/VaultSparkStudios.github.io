@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Build the Faith section: the World English Bible Classic as pages and open data.
+ * Build the Faith section: the World English Bible Classic as pages and open data,
+ * and six older public domain translations as open data to read and compare.
  *
- * Source: content/scripture/eng-web/, the publisher's own files, unchanged. Each
- * one is checked against the SHA-256 list the publisher signed (signature.txt.asc).
+ * Source: content/scripture/<translation>/, the publisher's own files, unchanged. The
+ * older translations are stored compressed. Each file is checked against the SHA-256 list the publisher signed (signature.txt.asc).
  * Every verse is then read a second time by code that shares nothing with the
  * parser, and every finished page is read back and compared with the source. One
  * different word stops the build.
@@ -16,10 +17,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 import { BOOKS } from './lib/faith/books.mjs';
 import { differences, digest, verseText } from './lib/faith/scripture.mjs';
 import { parseUsfm, readPlainly } from './lib/faith/usfm.mjs';
 import { buildSite } from './lib/faith/site.mjs';
+import { TRANSLATIONS, numberedApart } from './lib/faith/translations.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SOURCE = 'content/scripture/eng-web', CLIENT = 'scripts/lib/faith/client';
@@ -33,21 +36,32 @@ export function signedList(message) {
   return list;
 }
 
-export function loadTexts(readBytes, list) {
+export function loadTexts(readBytes, list, { id = 'eng-web', labels = [], absent = [] } = {}) {
   let verses = 0;
   const texts = BOOKS.map(book => {
-    const name = [...list.keys()].find(n => new RegExp(`^\\d+-${book.code}eng-web\\.usfm$`).test(n));
+    const name = [...list.keys()].find(n => new RegExp(`^\\d+-${book.code}${id}\\.usfm$`).test(n));
     if (!name) throw new Error(`${book.name} is not in the signed list`);
     const bytes = readBytes(name);
     if (digest(bytes) !== list.get(name)) throw new Error(`${name} differs from the file the publisher signed`);
-    const source = bytes.toString('utf8'), parsed = parseUsfm(source, { book: book.name }).chapters, second = readPlainly(source);
+    // The King James files mark paragraphs inside the verses with ¶. It is a printer's mark, not a word.
+    const source = bytes.toString('utf8').replace(/¶\s?/g, ''), left = absent.filter(a => a.startsWith(book.code + ' ')).map(a => a.split(' ')[1]);
+    const { chapters: parsed, headings } = parseUsfm(source, { book: book.name, labels, absent: left }), second = readPlainly(source, { labels });
+    // Both readings skip headings, so each skipped line must be one we know. A line of scripture marked as a heading would stop the build here.
+    const extra = [...headings.map(x => ({ ...x, c: x.chapter })), ...parsed.flatMap(c => c.blocks.filter(b => b.label).map(b => ({ style: 'label', c: c.chapter, text: b.label })))]; let closing = null;
+    for (const x of extra) {
+      if (book.code === 'PSA' && (x.style === 'ms1' || x.c === 119)) continue; // "BOOK I", and the Hebrew letters of Psalm 119
+      if (book.code === 'SNG' && x.style === 'label') continue; // who is speaking
+      if (x.style === 's1' && x.c === parsed.length && x.after === parsed.at(-1).verses && !closing) { closing = x.text; continue; } // the note after a letter, published as "closing"
+      throw new Error(`${book.name} ${x.c}: this line would be left out: ${x.text.slice(0, 60)}`);
+    }
+    for (const a of left) if (second[a] !== undefined) throw new Error(`${book.name} ${a} is listed as left out, but the source has it`);
     for (const c of parsed) for (const [v, text] of Object.entries(verseText(c))) {
       const key = `${c.chapter}:${v}`; verses++;
       if (second[key] !== text) throw new Error(`${book.name} ${key}: the two readings differ`);
       delete second[key];
     }
     if (Object.keys(second).length) throw new Error(`${book.name}: verses were missed: ${Object.keys(second).slice(0, 3).join(', ')}`);
-    return { book, parsed };
+    return { book, parsed, closing };
   });
   return { texts, verses };
 }
@@ -55,10 +69,17 @@ export function loadTexts(readBytes, list) {
 function generate() {
   const list = signedList(read(`${SOURCE}/signature.txt.asc`));
   const { texts, verses } = loadTexts(name => fs.readFileSync(path.join(ROOT, SOURCE, name)), list);
+  const others = TRANSLATIONS.slice(1).map(t => {
+    const from = `content/scripture/${t.id}`, about = JSON.parse(read(`${from}/source.json`)), loaded = loadTexts(name => zlib.gunzipSync(fs.readFileSync(path.join(ROOT, from, name + '.gz'))), signedList(read(`${from}/signature.txt.asc`)), { ...about, id: t.id });
+    return { ...t, sourceDate: about.sourceDate, ...loaded };
+  });
+  // The list of chapters that are divided differently must be exactly the chapters whose verse counts differ from the King James Version.
+  const kjv = new Map(others.find(t => t.code === 'KJV').texts.map(x => [x.book.code, x.parsed]));
+  for (const t of others) for (const { book, parsed } of t.texts) for (const c of parsed) if ((c.verses !== kjv.get(book.code)[c.chapter - 1].verses) !== numberedApart(t, book.code, c.chapter)) throw new Error(`${t.name}, ${book.name} ${c.chapter}: the list of chapters divided differently is wrong`);
   const assets = Object.fromEntries(fs.readdirSync(path.join(ROOT, CLIENT)).map(f => [f, read(`${CLIENT}/${f}`).replaceAll('\r\n', '\n')]));
-  assets['books.mjs'] = read('scripts/lib/faith/books.mjs').replaceAll('\r\n', '\n');
+  for (const f of ['books.mjs', 'translations.mjs', 'compare.mjs']) assets[f] = read(`scripts/lib/faith/${f}`).replaceAll('\r\n', '\n');
   const { sourceDate } = JSON.parse(read(`${SOURCE}/source.json`));
-  return { texts, verses, site: buildSite({ shell: read(SHELL).replaceAll('\r\n', '\n'), assets, texts, sourceDate }) };
+  return { texts, verses, others, site: buildSite({ shell: read(SHELL).replaceAll('\r\n', '\n'), assets, texts, others, sourceDate }) };
 }
 
 const main = html => { const m = html.match(/<main id="main-content">[\s\S]*<\/main>/); if (!m) throw new Error('page has no main content'); return m[0]; };
@@ -78,7 +99,7 @@ export function stale(file, want, have) {
 }
 
 function check() {
-  const { texts, verses, site } = generate(), problems = [];
+  const { texts, verses, others, site } = generate(), problems = [];
   for (const [file, want] of site) {
     const to = path.join(ROOT, file), have = fs.existsSync(to) ? fs.readFileSync(to, 'utf8') : null, why = stale(file, want, have);
     if (why) problems.push(`${file} ${why}`);
@@ -91,6 +112,7 @@ function check() {
   }
   if (problems.length) { console.error(`build-faith: ${problems.length} problem(s)`); problems.slice(0, 12).forEach(p => console.error('  ' + p)); console.error('  fix: node scripts/build-faith.mjs, then npm run build'); process.exit(1); }
   console.log(`build-faith: ${texts.length} books, ${verses} verses match the signed source`);
+  console.log(`build-faith: ${others.map(t => `${t.code} ${t.verses}`).join(', ')} verses match their signed sources`);
 }
 
 function selfTest() {
